@@ -44,7 +44,33 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <defs>
     <clipPath id="e5ayg"><rect x="30" y="156" width="300" height="170"/></clipPath>
@@ -53,39 +79,39 @@ text {
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
     <g clip-path="url(#e5ayg)">
-    <line x1="-90" y1="326" x2="30" y2="156" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="-30" y1="326" x2="90" y2="156" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="30" y1="326" x2="150" y2="156" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="90" y1="326" x2="210" y2="156" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="150" y1="326" x2="270" y2="156" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="210" y1="326" x2="330" y2="156" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="270" y1="326" x2="390" y2="156" stroke="var(--s1)" stroke-width="2"/>
+    <g class="aD" style="--d:0.15s;--l:209.09"><line x1="-90" y1="326" x2="30" y2="156" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:0.27s;--l:209.09"><line x1="-30" y1="326" x2="90" y2="156" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:0.39s;--l:209.09"><line x1="30" y1="326" x2="150" y2="156" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:0.51s;--l:209.09"><line x1="90" y1="326" x2="210" y2="156" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:0.63s;--l:209.09"><line x1="150" y1="326" x2="270" y2="156" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:0.75s;--l:209.09"><line x1="210" y1="326" x2="330" y2="156" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:0.87s;--l:209.09"><line x1="270" y1="326" x2="390" y2="156" stroke="var(--s1)" stroke-width="2"/></g>
     </g>
-    <line x1="30" y1="326" x2="330" y2="326" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="30" y1="156" x2="330" y2="156" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="90" y1="156" x2="90" y2="326" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="210" y1="156" x2="210" y2="326" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="330" y1="156" x2="330" y2="326" stroke="var(--s1)" stroke-width="2"/>
-    <circle cx="48" cy="215.5" r="6.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.5"/>
-    <circle cx="102" cy="224" r="6.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.5"/>
-    <circle cx="132" cy="181.5" r="6.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.5"/>
-    <circle cx="150" cy="241" r="6.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.5"/>
-    <circle cx="180" cy="283.5" r="6.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.5"/>
-    <circle cx="246" cy="190" r="6.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.5"/>
-    <circle cx="282" cy="224" r="6.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.5"/>
-    <polygon points="90,326 210,326 210,156 90,156" fill="var(--s1)" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>
+    <g class="aD" style="--d:0.99s;--l:301"><line x1="30" y1="326" x2="330" y2="326" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:1.11s;--l:301"><line x1="30" y1="156" x2="330" y2="156" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:1.23s;--l:171"><line x1="90" y1="156" x2="90" y2="326" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:1.35s;--l:171"><line x1="210" y1="156" x2="210" y2="326" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:1.47s;--l:171"><line x1="330" y1="156" x2="330" y2="326" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:1.59s"><circle cx="48" cy="215.5" r="6.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.5"/></g>
+    <g class="aF" style="--d:1.64s"><circle cx="102" cy="224" r="6.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.5"/></g>
+    <g class="aF" style="--d:1.69s"><circle cx="132" cy="181.5" r="6.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.5"/></g>
+    <g class="aF" style="--d:1.74s"><circle cx="150" cy="241" r="6.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.5"/></g>
+    <g class="aF" style="--d:1.79s"><circle cx="180" cy="283.5" r="6.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.5"/></g>
+    <g class="aF" style="--d:1.84s"><circle cx="246" cy="190" r="6.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.5"/></g>
+    <g class="aF" style="--d:1.89s"><circle cx="282" cy="224" r="6.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.5"/></g>
+    <g class="aW" style="--d:1.94s"><polygon points="90,326 210,326 210,156 90,156" fill="var(--s1)" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/></g>
     <g clip-path="url(#e5ayr)">
-    <circle cx="48" cy="215.5" r="6.5" fill="var(--surf)"/>
-    <circle cx="102" cy="224" r="6.5" fill="var(--surf)"/>
-    <circle cx="132" cy="181.5" r="6.5" fill="var(--surf)"/>
-    <circle cx="150" cy="241" r="6.5" fill="var(--surf)"/>
-    <circle cx="180" cy="283.5" r="6.5" fill="var(--surf)"/>
-    <circle cx="246" cy="190" r="6.5" fill="var(--surf)"/>
-    <circle cx="282" cy="224" r="6.5" fill="var(--surf)"/>
+    <g class="aF" style="--d:2.09s"><circle cx="48" cy="215.5" r="6.5" fill="var(--surf)"/></g>
+    <g class="aF" style="--d:2.14s"><circle cx="102" cy="224" r="6.5" fill="var(--surf)"/></g>
+    <g class="aF" style="--d:2.19s"><circle cx="132" cy="181.5" r="6.5" fill="var(--surf)"/></g>
+    <g class="aF" style="--d:2.24s"><circle cx="150" cy="241" r="6.5" fill="var(--surf)"/></g>
+    <g class="aF" style="--d:2.29s"><circle cx="180" cy="283.5" r="6.5" fill="var(--surf)"/></g>
+    <g class="aF" style="--d:2.34s"><circle cx="246" cy="190" r="6.5" fill="var(--surf)"/></g>
+    <g class="aF" style="--d:2.39s"><circle cx="282" cy="224" r="6.5" fill="var(--surf)"/></g>
     </g>
-    <text x="60.00" y="350.00" text-anchor="middle" style="font-size:14.4px">2023</text>
-    <text x="150.00" y="350.00" text-anchor="middle" style="font-size:14.4px">2024</text>
-    <text x="270.00" y="350.00" text-anchor="middle" style="font-size:14.4px">2025</text>
-    <text x="150.00" y="140.00" text-anchor="middle" class="bold" style="font-size:15.6px">AY 2024</text>
+    <g class="aF" style="--d:2.44s"><text x="60.00" y="350.00" text-anchor="middle" style="font-size:14.4px">2023</text></g>
+    <g class="aF" style="--d:2.49s"><text x="150.00" y="350.00" text-anchor="middle" style="font-size:14.4px">2024</text></g>
+    <g class="aF" style="--d:2.54s"><text x="270.00" y="350.00" text-anchor="middle" style="font-size:14.4px">2025</text></g>
+    <g class="aF" style="--d:2.59s"><text x="150.00" y="140.00" text-anchor="middle" class="bold" style="font-size:15.6px">AY 2024</text></g>
   </g>
 </svg>

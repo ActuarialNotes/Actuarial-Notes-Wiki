@@ -44,58 +44,84 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <defs>
     <marker id="ahvars1" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--s1)"/></marker>
   </defs>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <rect x="30" y="114" width="34" height="216" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
-    <text x="47.00" y="88.00" text-anchor="middle" class="bold" style="font-size:13.2px">lump sum</text>
-    <text x="47.00" y="104.00" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">$1M</tspan></text>
-    <rect x="104" y="135.6" width="34" height="194.4" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <text x="121.00" y="109.60" text-anchor="middle" class="bold" style="font-size:13.2px">annuity cost</text>
-    <text x="121.00" y="125.60" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">$900k</tspan></text>
-    <line x1="18" y1="330" x2="334" y2="330" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="173.03" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/>
-    <rect x="178.3" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/>
-    <rect x="183.57" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/>
-    <rect x="188.83" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/>
-    <rect x="194.1" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/>
-    <rect x="199.37" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/>
-    <rect x="204.63" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/>
-    <rect x="209.9" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/>
-    <rect x="215.17" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/>
-    <rect x="220.43" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/>
-    <rect x="225.7" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/>
-    <rect x="230.97" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/>
-    <rect x="236.23" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/>
-    <rect x="241.5" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/>
-    <rect x="246.77" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/>
-    <rect x="252.03" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/>
-    <rect x="257.3" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/>
-    <rect x="262.57" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/>
-    <rect x="267.83" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/>
-    <rect x="273.1" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/>
-    <rect x="278.37" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/>
-    <rect x="283.63" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/>
-    <rect x="288.9" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/>
-    <rect x="294.17" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/>
-    <rect x="299.43" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/>
-    <rect x="304.7" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/>
-    <rect x="309.97" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/>
-    <rect x="315.23" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/>
-    <rect x="320.5" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/>
-    <rect x="325.77" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/>
-    <line x1="142.00" y1="270.00" x2="174.00" y2="270.00" fill="none" stroke="var(--s1)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ahvars1)"/>
-    <line x1="174" y1="270" x2="174" y2="312.77" stroke="var(--s1)" stroke-width="2"/>
-    <text x="157.00" y="262.00" text-anchor="middle" class="bold" style="font-size:13.2px">buys</text>
-    <line x1="174.63" y1="330" x2="174.63" y2="336" stroke="var(--s1)" stroke-width="2"/>
-    <text x="174.63" y="354.00" text-anchor="middle" style="font-size:13.2px">1</text>
-    <line x1="327.37" y1="330" x2="327.37" y2="336" stroke="var(--s1)" stroke-width="2"/>
-    <text x="327.37" y="354.00" text-anchor="middle" style="font-size:13.2px">30</text>
-    <text x="251.00" y="354.00" text-anchor="middle" style="font-size:13.2px">years</text>
-    <text x="263.00" y="304.77" text-anchor="middle" class="bold" style="font-size:14.4px">$52k a year</text>
+    <g class="aF" style="--d:0.15s"><rect x="30" y="114" width="34" height="216" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/></g>
+    <g class="aF" style="--d:0.19s"><text x="47.00" y="88.00" text-anchor="middle" class="bold" style="font-size:13.2px">lump sum</text></g>
+    <g class="aF" style="--d:0.22s"><text x="47.00" y="104.00" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">$1M</tspan></text></g>
+    <g class="aD" style="--d:0.26s;--l:457.8"><rect x="104" y="135.6" width="34" height="194.4" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.34s"><text x="121.00" y="109.60" text-anchor="middle" class="bold" style="font-size:13.2px">annuity cost</text></g>
+    <g class="aF" style="--d:0.38s"><text x="121.00" y="125.60" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">$900k</tspan></text></g>
+    <g class="aD" style="--d:0.42s;--l:317"><line x1="18" y1="330" x2="334" y2="330" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aU" style="--d:0.5s"><rect x="173.03" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:0.57s"><rect x="178.3" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:0.63s"><rect x="183.57" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:0.7s"><rect x="188.83" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:0.76s"><rect x="194.1" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:0.82s"><rect x="199.37" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:0.89s"><rect x="204.63" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:0.95s"><rect x="209.9" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:1.02s"><rect x="215.17" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:1.08s"><rect x="220.43" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:1.15s"><rect x="225.7" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:1.21s"><rect x="230.97" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:1.28s"><rect x="236.23" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:1.34s"><rect x="241.5" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:1.41s"><rect x="246.77" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:1.47s"><rect x="252.03" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:1.54s"><rect x="257.3" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:1.6s"><rect x="262.57" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:1.66s"><rect x="267.83" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:1.73s"><rect x="273.1" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:1.79s"><rect x="278.37" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:1.86s"><rect x="283.63" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:1.92s"><rect x="288.9" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:1.99s"><rect x="294.17" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:2.05s"><rect x="299.43" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:2.12s"><rect x="304.7" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:2.18s"><rect x="309.97" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:2.25s"><rect x="315.23" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:2.31s"><rect x="320.5" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:2.38s"><rect x="325.77" y="318.77" width="3.2" height="11.23" fill="var(--s1)"/></g>
+    <g class="aA" style="--d:2.44s;--x:-12.8px;--y:0px"><line x1="142.00" y1="270.00" x2="174.00" y2="270.00" fill="none" stroke="var(--s1)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ahvars1)"/></g>
+    <g class="aD" style="--d:2.55s;--l:43.77"><line x1="174" y1="270" x2="174" y2="312.77" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:2.63s"><text x="157.00" y="262.00" text-anchor="middle" class="bold" style="font-size:13.2px">buys</text></g>
+    <g class="aD" style="--d:2.67s;--l:7"><line x1="174.63" y1="330" x2="174.63" y2="336" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:2.76s"><text x="174.63" y="354.00" text-anchor="middle" style="font-size:13.2px">1</text></g>
+    <g class="aD" style="--d:2.79s;--l:7"><line x1="327.37" y1="330" x2="327.37" y2="336" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:2.88s"><text x="327.37" y="354.00" text-anchor="middle" style="font-size:13.2px">30</text></g>
+    <g class="aF" style="--d:2.91s"><text x="251.00" y="354.00" text-anchor="middle" style="font-size:13.2px">years</text></g>
+    <g class="aF" style="--d:2.95s"><text x="263.00" y="304.77" text-anchor="middle" class="bold" style="font-size:14.4px">$52k a year</text></g>
   </g>
 </svg>

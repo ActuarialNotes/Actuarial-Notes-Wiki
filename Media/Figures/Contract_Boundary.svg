@@ -44,30 +44,56 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <line x1="44" y1="336" x2="332" y2="336" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="52" y1="336" x2="52" y2="343" stroke="var(--s1)" stroke-width="2"/>
-    <text x="52.00" y="362.00" text-anchor="middle" style="font-size:13.2px">issue</text>
-    <line x1="144" y1="336" x2="144" y2="343" stroke="var(--s1)" stroke-width="2"/>
-    <text x="144.00" y="362.00" text-anchor="middle" style="font-size:13.2px">renew</text>
-    <line x1="236" y1="336" x2="236" y2="343" stroke="var(--s1)" stroke-width="2"/>
-    <text x="236.00" y="362.00" text-anchor="middle" style="font-size:13.2px">renew</text>
-    <line x1="328" y1="336" x2="328" y2="343" stroke="var(--s1)" stroke-width="2"/>
-    <text x="328.00" y="362.00" text-anchor="middle" style="font-size:13.2px">renew</text>
-    <rect x="52" y="132" width="276" height="50" fill="var(--s1)"/>
-    <line x1="144" y1="132" x2="144" y2="182" stroke="var(--surf)" stroke-width="3"/>
-    <line x1="236" y1="132" x2="236" y2="182" stroke="var(--surf)" stroke-width="3"/>
-    <text x="52.00" y="120.00" text-anchor="start" class="bold" style="font-size:14.4px">guaranteed renewable</text>
-    <rect x="52" y="240" width="92" height="50" fill="var(--s1)"/>
-    <rect x="148" y="240" width="88" height="50" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
-    <rect x="240" y="240" width="88" height="50" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
-    <text x="52.00" y="228.00" text-anchor="start" class="bold" style="font-size:14.4px">annual</text>
-    <line x1="144" y1="210" x2="144" y2="300" stroke="var(--s1)" stroke-width="4"/>
-    <line x1="328" y1="102" x2="328" y2="192" stroke="var(--s1)" stroke-width="4"/>
-    <text x="154.00" y="228.00" text-anchor="start" class="bold" style="font-size:14.4px">reprice</text>
-    <text x="238.00" y="318.00" text-anchor="middle" class="bold" style="font-size:13.2px">expected renewals</text>
+    <g class="aD" style="--d:0.15s;--l:289"><line x1="44" y1="336" x2="332" y2="336" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:0.27s;--l:8"><line x1="52" y1="336" x2="52" y2="343" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.39s"><text x="52.00" y="362.00" text-anchor="middle" style="font-size:13.2px">issue</text></g>
+    <g class="aD" style="--d:0.44s;--l:8"><line x1="144" y1="336" x2="144" y2="343" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.56s"><text x="144.00" y="362.00" text-anchor="middle" style="font-size:13.2px">renew</text></g>
+    <g class="aD" style="--d:0.61s;--l:8"><line x1="236" y1="336" x2="236" y2="343" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.73s"><text x="236.00" y="362.00" text-anchor="middle" style="font-size:13.2px">renew</text></g>
+    <g class="aD" style="--d:0.78s;--l:8"><line x1="328" y1="336" x2="328" y2="343" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.9s"><text x="328.00" y="362.00" text-anchor="middle" style="font-size:13.2px">renew</text></g>
+    <g class="aR" style="--d:0.95s"><rect x="52" y="132" width="276" height="50" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:1.04s"><line x1="144" y1="132" x2="144" y2="182" stroke="var(--surf)" stroke-width="3"/></g>
+    <g class="aF" style="--d:1.09s"><line x1="236" y1="132" x2="236" y2="182" stroke="var(--surf)" stroke-width="3"/></g>
+    <g class="aF" style="--d:1.14s"><text x="52.00" y="120.00" text-anchor="start" class="bold" style="font-size:14.4px">guaranteed renewable</text></g>
+    <g class="aU" style="--d:1.19s"><rect x="52" y="240" width="92" height="50" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:1.28s"><rect x="148" y="240" width="88" height="50" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/></g>
+    <g class="aF" style="--d:1.33s"><rect x="240" y="240" width="88" height="50" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/></g>
+    <g class="aF" style="--d:1.38s"><text x="52.00" y="228.00" text-anchor="start" class="bold" style="font-size:14.4px">annual</text></g>
+    <g class="aD" style="--d:1.43s;--l:91"><line x1="144" y1="210" x2="144" y2="300" stroke="var(--s1)" stroke-width="4"/></g>
+    <g class="aD" style="--d:1.55s;--l:91"><line x1="328" y1="102" x2="328" y2="192" stroke="var(--s1)" stroke-width="4"/></g>
+    <g class="aF" style="--d:1.67s"><text x="154.00" y="228.00" text-anchor="start" class="bold" style="font-size:14.4px">reprice</text></g>
+    <g class="aF" style="--d:1.72s"><text x="238.00" y="318.00" text-anchor="middle" class="bold" style="font-size:13.2px">expected renewals</text></g>
   </g>
 </svg>

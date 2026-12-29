@@ -44,32 +44,58 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <defs>
     <pattern id="hvars154512" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="var(--s1)" stroke-width="1.2"/></pattern>
   </defs>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <rect x="39.55" y="203.05" width="37.7" height="142.95" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="35.55" y1="329" x2="81.25" y2="319" stroke="var(--surf)" stroke-width="3.5"/>
-    <line x1="35.55" y1="337" x2="81.25" y2="327" stroke="var(--surf)" stroke-width="3.5"/>
-    <text x="58.40" y="193.05" text-anchor="middle" class="bold" style="font-size:14.4px">245</text>
-    <text x="58.40" y="370.00" text-anchor="middle" class="bold" style="font-size:12.6px">open</text>
-    <rect x="100.35" y="100.56" width="37.7" height="102.49" fill="var(--s1)"/>
-    <text x="119.20" y="90.56" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">+39</tspan></text>
-    <text x="119.20" y="370.00" text-anchor="middle" class="bold" style="font-size:12.6px">net inc.</text>
-    <rect x="161.15" y="100.56" width="37.7" height="36.4" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/>
-    <text x="180.00" y="90.56" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">−14</tspan></text>
-    <text x="180.00" y="370.00" text-anchor="middle" class="bold" style="font-size:12.6px">OCI</text>
-    <rect x="221.95" y="136.96" width="37.7" height="27.04" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/>
-    <text x="240.80" y="126.96" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">−10</tspan></text>
-    <text x="240.80" y="370.00" text-anchor="middle" class="bold" style="font-size:12.6px">dividends</text>
-    <rect x="282.75" y="164" width="37.7" height="182" fill="var(--s1)"/>
-    <line x1="278.75" y1="329" x2="324.45" y2="319" stroke="var(--surf)" stroke-width="3.5"/>
-    <line x1="278.75" y1="337" x2="324.45" y2="327" stroke="var(--surf)" stroke-width="3.5"/>
-    <text x="301.60" y="154.00" text-anchor="middle" class="bold" style="font-size:14.4px">260</text>
-    <text x="301.60" y="370.00" text-anchor="middle" class="bold" style="font-size:12.6px">close</text>
-    <line x1="22" y1="346" x2="338" y2="346" stroke="var(--s1)" stroke-width="2"/>
+    <g class="aD" style="--d:0.15s;--l:362.3"><rect x="39.55" y="203.05" width="37.7" height="142.95" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:0.27s;--l:47.78"><line x1="35.55" y1="329" x2="81.25" y2="319" stroke="var(--surf)" stroke-width="3.5"/></g>
+    <g class="aD" style="--d:0.39s;--l:47.78"><line x1="35.55" y1="337" x2="81.25" y2="327" stroke="var(--surf)" stroke-width="3.5"/></g>
+    <g class="aF" style="--d:0.51s"><text x="58.40" y="193.05" text-anchor="middle" class="bold" style="font-size:14.4px">245</text></g>
+    <g class="aF" style="--d:0.56s"><text x="58.40" y="370.00" text-anchor="middle" class="bold" style="font-size:12.6px">open</text></g>
+    <g class="aU" style="--d:0.61s"><rect x="100.35" y="100.56" width="37.7" height="102.49" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:0.7s"><text x="119.20" y="90.56" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">+39</tspan></text></g>
+    <g class="aF" style="--d:0.75s"><text x="119.20" y="370.00" text-anchor="middle" class="bold" style="font-size:12.6px">net inc.</text></g>
+    <g class="aU" style="--d:0.8s"><rect x="161.15" y="100.56" width="37.7" height="36.4" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.89s"><text x="180.00" y="90.56" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">−14</tspan></text></g>
+    <g class="aF" style="--d:0.94s"><text x="180.00" y="370.00" text-anchor="middle" class="bold" style="font-size:12.6px">OCI</text></g>
+    <g class="aU" style="--d:0.99s"><rect x="221.95" y="136.96" width="37.7" height="27.04" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:1.08s"><text x="240.80" y="126.96" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">−10</tspan></text></g>
+    <g class="aF" style="--d:1.13s"><text x="240.80" y="370.00" text-anchor="middle" class="bold" style="font-size:12.6px">dividends</text></g>
+    <g class="aU" style="--d:1.18s"><rect x="282.75" y="164" width="37.7" height="182" fill="var(--s1)"/></g>
+    <g class="aD" style="--d:1.27s;--l:47.78"><line x1="278.75" y1="329" x2="324.45" y2="319" stroke="var(--surf)" stroke-width="3.5"/></g>
+    <g class="aD" style="--d:1.39s;--l:47.78"><line x1="278.75" y1="337" x2="324.45" y2="327" stroke="var(--surf)" stroke-width="3.5"/></g>
+    <g class="aF" style="--d:1.51s"><text x="301.60" y="154.00" text-anchor="middle" class="bold" style="font-size:14.4px">260</text></g>
+    <g class="aF" style="--d:1.56s"><text x="301.60" y="370.00" text-anchor="middle" class="bold" style="font-size:12.6px">close</text></g>
+    <g class="aD" style="--d:1.61s;--l:317"><line x1="22" y1="346" x2="338" y2="346" stroke="var(--s1)" stroke-width="2"/></g>
   </g>
 </svg>

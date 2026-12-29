@@ -44,26 +44,52 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <line x1="180" y1="138" x2="100" y2="200" stroke="var(--s1)" stroke-linecap="round" stroke-width="4"/>
-    <line x1="180" y1="138" x2="262" y2="200" stroke="var(--s1)" stroke-linecap="round" stroke-width="2"/>
-    <line x1="100" y1="236" x2="52" y2="296" stroke="var(--s1)" stroke-linecap="round" stroke-width="4"/>
-    <line x1="100" y1="236" x2="150" y2="296" stroke="var(--s1)" stroke-linecap="round" stroke-width="2"/>
-    <rect x="124" y="102" width="112" height="36" rx="4.0" fill="var(--s1)"/>
-    <text x="180.00" y="125.50" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">age &lt; 25</text>
-    <rect x="44" y="200" width="112" height="36" rx="4.0" fill="var(--s1)"/>
-    <text x="100.00" y="223.50" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">power &lt; 150</text>
-    <rect x="236" y="200" width="52" height="36" rx="4.0" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <text x="262.00" y="223.50" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">R</tspan><tspan font-size="10.4" dy="3.74">3</tspan><tspan dy="-3.74"></tspan></text>
-    <rect x="26" y="296" width="52" height="36" rx="4.0" fill="var(--s1)"/>
-    <text x="52.00" y="319.50" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)"><tspan font-size="14.4">R</tspan><tspan font-size="10.4" dy="3.74">1</tspan><tspan dy="-3.74"></tspan></text>
-    <rect x="124" y="296" width="52" height="36" rx="4.0" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <text x="150.00" y="319.50" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">R</tspan><tspan font-size="10.4" dy="3.74">2</tspan><tspan dy="-3.74"></tspan></text>
-    <text x="114.00" y="168.00" text-anchor="middle" class="bold" style="font-size:14.4px">yes</text>
-    <text x="246.00" y="168.00" text-anchor="middle" class="bold" style="font-size:14.4px">no</text>
-    <text x="52.00" y="358.00" text-anchor="middle" class="bold" style="font-size:14.4px">ŷ = mean</text>
+    <g class="aD" style="--d:0.15s;--l:102.21"><line x1="180" y1="138" x2="100" y2="200" stroke="var(--s1)" stroke-linecap="round" stroke-width="4"/></g>
+    <g class="aD" style="--d:0.27s;--l:103.8"><line x1="180" y1="138" x2="262" y2="200" stroke="var(--s1)" stroke-linecap="round" stroke-width="2"/></g>
+    <g class="aD" style="--d:0.39s;--l:77.84"><line x1="100" y1="236" x2="52" y2="296" stroke="var(--s1)" stroke-linecap="round" stroke-width="4"/></g>
+    <g class="aD" style="--d:0.51s;--l:79.1"><line x1="100" y1="236" x2="150" y2="296" stroke="var(--s1)" stroke-linecap="round" stroke-width="2"/></g>
+    <g class="aR" style="--d:0.63s"><rect x="124" y="102" width="112" height="36" rx="4.0" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:0.72s"><text x="180.00" y="125.50" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">age &lt; 25</text></g>
+    <g class="aR" style="--d:0.77s"><rect x="44" y="200" width="112" height="36" rx="4.0" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:0.86s"><text x="100.00" y="223.50" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">power &lt; 150</text></g>
+    <g class="aD" style="--d:0.91s;--l:177"><rect x="236" y="200" width="52" height="36" rx="4.0" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:1.03s"><text x="262.00" y="223.50" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">R</tspan><tspan font-size="10.4" dy="3.74">3</tspan><tspan dy="-3.74"></tspan></text></g>
+    <g class="aU" style="--d:1.08s"><rect x="26" y="296" width="52" height="36" rx="4.0" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:1.17s"><text x="52.00" y="319.50" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)"><tspan font-size="14.4">R</tspan><tspan font-size="10.4" dy="3.74">1</tspan><tspan dy="-3.74"></tspan></text></g>
+    <g class="aD" style="--d:1.22s;--l:177"><rect x="124" y="296" width="52" height="36" rx="4.0" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:1.34s"><text x="150.00" y="319.50" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">R</tspan><tspan font-size="10.4" dy="3.74">2</tspan><tspan dy="-3.74"></tspan></text></g>
+    <g class="aF" style="--d:1.39s"><text x="114.00" y="168.00" text-anchor="middle" class="bold" style="font-size:14.4px">yes</text></g>
+    <g class="aF" style="--d:1.44s"><text x="246.00" y="168.00" text-anchor="middle" class="bold" style="font-size:14.4px">no</text></g>
+    <g class="aF" style="--d:1.49s"><text x="52.00" y="358.00" text-anchor="middle" class="bold" style="font-size:14.4px">ŷ = mean</text></g>
   </g>
 </svg>

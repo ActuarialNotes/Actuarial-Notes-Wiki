@@ -44,21 +44,47 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <rect x="40" y="128" width="140.26" height="48" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
-    <rect x="180.26" y="128" width="126.25" height="48" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <text x="40.00" y="114.00" text-anchor="start" class="bold" style="font-size:14.4px">expected 2,600</text>
-    <text x="110.13" y="158.00" text-anchor="middle" class="bold" style="font-size:13.2px">52.6%</text>
-    <text x="243.38" y="158.00" text-anchor="middle" class="bold" style="font-size:14.4px">47.4%</text>
-    <line x1="180.26" y1="176" x2="193.75" y2="268" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="306.51" y1="176" x2="320" y2="268" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="40" y="268" width="153.75" height="48" fill="var(--s1)"/>
-    <rect x="193.75" y="268" width="126.25" height="48" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <text x="116.88" y="298.00" text-anchor="middle" class="bold" style="font-size:13.2px;fill:var(--surf)">reported 1,500</text>
-    <text x="256.88" y="298.00" text-anchor="middle" class="bold" style="font-size:14.4px">1,232</text>
-    <text x="320.00" y="344.00" text-anchor="end" class="bold" style="font-size:15.6px">BF 2,732</text>
+    <g class="aF" style="--d:0.15s"><rect x="40" y="128" width="140.26" height="48" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/></g>
+    <g class="aD" style="--d:0.22s;--l:349.5"><rect x="180.26" y="128" width="126.25" height="48" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.4s"><text x="40.00" y="114.00" text-anchor="start" class="bold" style="font-size:14.4px">expected 2,600</text></g>
+    <g class="aF" style="--d:0.48s"><text x="110.13" y="158.00" text-anchor="middle" class="bold" style="font-size:13.2px">52.6%</text></g>
+    <g class="aF" style="--d:0.55s"><text x="243.38" y="158.00" text-anchor="middle" class="bold" style="font-size:14.4px">47.4%</text></g>
+    <g class="aD" style="--d:0.63s;--l:93.98"><line x1="180.26" y1="176" x2="193.75" y2="268" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:0.81s;--l:93.98"><line x1="306.51" y1="176" x2="320" y2="268" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aR" style="--d:0.99s"><rect x="40" y="268" width="153.75" height="48" fill="var(--s1)"/></g>
+    <g class="aD" style="--d:1.12s;--l:349.5"><rect x="193.75" y="268" width="126.25" height="48" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:1.3s"><text x="116.88" y="298.00" text-anchor="middle" class="bold" style="font-size:13.2px;fill:var(--surf)">reported 1,500</text></g>
+    <g class="aF" style="--d:1.38s"><text x="256.88" y="298.00" text-anchor="middle" class="bold" style="font-size:14.4px">1,232</text></g>
+    <g class="aF" style="--d:1.45s"><text x="320.00" y="344.00" text-anchor="end" class="bold" style="font-size:15.6px">BF 2,732</text></g>
   </g>
 </svg>

@@ -44,37 +44,63 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <rect x="26" y="72" width="308" height="314" rx="8" fill="none" stroke="var(--s1)" stroke-width="1.8"/>
-    <circle cx="118.4" cy="164.8" r="52" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
-    <circle cx="247.2" cy="170.4" r="52" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
-    <circle cx="180" cy="296.4" r="52" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
-    <circle cx="110.82" cy="185.69" r="6" fill="var(--s1)"/>
-    <circle cx="99.45" cy="143.13" r="6" fill="var(--s1)"/>
-    <circle cx="123.55" cy="160.62" r="6" fill="var(--s1)"/>
-    <circle cx="134.01" cy="145.94" r="6" fill="var(--s1)"/>
-    <circle cx="118.05" cy="146.82" r="6" fill="var(--s1)"/>
-    <circle cx="151.22" cy="172.18" r="6" fill="var(--s1)"/>
-    <circle cx="132.48" cy="184.55" r="6" fill="var(--s1)"/>
-    <circle cx="117.14" cy="155.38" r="6" fill="var(--s1)"/>
-    <circle cx="214.56" cy="144.19" r="6" fill="var(--s1)"/>
-    <circle cx="231.54" cy="164.41" r="6" fill="var(--s1)"/>
-    <circle cx="258.22" cy="200.68" r="6" fill="var(--s1)"/>
-    <circle cx="221.3" cy="142.08" r="6" fill="var(--s1)"/>
-    <circle cx="256.41" cy="141.6" r="6" fill="var(--s1)"/>
-    <circle cx="263.16" cy="180.57" r="6" fill="var(--s1)"/>
-    <circle cx="237.91" cy="143.73" r="6" fill="var(--s1)"/>
-    <circle cx="226.95" cy="191.52" r="6" fill="var(--s1)"/>
-    <circle cx="174.48" cy="288.91" r="6" fill="var(--s1)"/>
-    <circle cx="171.72" cy="321.57" r="6" fill="var(--s1)"/>
-    <circle cx="199.2" cy="285.36" r="6" fill="var(--s1)"/>
-    <circle cx="162.91" cy="305.29" r="6" fill="var(--s1)"/>
-    <circle cx="199.5" cy="255.71" r="6" fill="var(--s1)"/>
-    <circle cx="172.96" cy="270.33" r="6" fill="var(--s1)"/>
-    <circle cx="162.9" cy="282.41" r="6" fill="var(--s1)"/>
-    <circle cx="193.63" cy="292.57" r="6" fill="var(--s1)"/>
+    <g class="aD" style="--d:0.15s;--l:1245"><rect x="26" y="72" width="308" height="314" rx="8" fill="none" stroke="var(--s1)" stroke-width="1.8"/></g>
+    <g class="aF" style="--d:0.27s"><circle cx="118.4" cy="164.8" r="52" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/></g>
+    <g class="aF" style="--d:0.32s"><circle cx="247.2" cy="170.4" r="52" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/></g>
+    <g class="aF" style="--d:0.37s"><circle cx="180" cy="296.4" r="52" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/></g>
+    <g class="aP" style="--d:0.42s"><circle cx="110.82" cy="185.69" r="6" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:0.52s"><circle cx="99.45" cy="143.13" r="6" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:0.62s"><circle cx="123.55" cy="160.62" r="6" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:0.72s"><circle cx="134.01" cy="145.94" r="6" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:0.82s"><circle cx="118.05" cy="146.82" r="6" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:0.92s"><circle cx="151.22" cy="172.18" r="6" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:1.02s"><circle cx="132.48" cy="184.55" r="6" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:1.12s"><circle cx="117.14" cy="155.38" r="6" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:1.22s"><circle cx="214.56" cy="144.19" r="6" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:1.32s"><circle cx="231.54" cy="164.41" r="6" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:1.42s"><circle cx="258.22" cy="200.68" r="6" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:1.52s"><circle cx="221.3" cy="142.08" r="6" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:1.62s"><circle cx="256.41" cy="141.6" r="6" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:1.72s"><circle cx="263.16" cy="180.57" r="6" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:1.82s"><circle cx="237.91" cy="143.73" r="6" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:1.92s"><circle cx="226.95" cy="191.52" r="6" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:2.02s"><circle cx="174.48" cy="288.91" r="6" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:2.12s"><circle cx="171.72" cy="321.57" r="6" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:2.22s"><circle cx="199.2" cy="285.36" r="6" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:2.32s"><circle cx="162.91" cy="305.29" r="6" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:2.42s"><circle cx="199.5" cy="255.71" r="6" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:2.52s"><circle cx="172.96" cy="270.33" r="6" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:2.62s"><circle cx="162.9" cy="282.41" r="6" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:2.72s"><circle cx="193.63" cy="292.57" r="6" fill="var(--s1)"/></g>
   </g>
 </svg>

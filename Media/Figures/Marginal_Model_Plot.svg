@@ -44,27 +44,53 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <defs>
     <pattern id="hvars154512" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="var(--s1)" stroke-width="1.2"/></pattern>
   </defs>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <polygon points="62.88,326 97.2,294 131.52,238 165.84,166 200.16,118 234.48,110 268.8,134 303.12,182 303.12,113.2 268.8,142 234.48,170.8 200.16,199.6 165.84,228.4 131.52,257.2 97.2,286 62.88,314.8" fill="url(#hvars154512)" stroke="none"/>
-    <line x1="62.88" y1="314.8" x2="303.12" y2="113.2" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/>
-    <polyline points="62.88,326 97.2,294 131.52,238 165.84,166 200.16,118 234.48,110 268.8,134 303.12,182" class="curve" fill="none" stroke="var(--s1)" stroke-width="3.2" stroke-linejoin="round"/>
-    <circle cx="62.88" cy="326" r="6" fill="var(--s1)"/>
-    <circle cx="97.2" cy="294" r="6" fill="var(--s1)"/>
-    <circle cx="131.52" cy="238" r="6" fill="var(--s1)"/>
-    <circle cx="165.84" cy="166" r="6" fill="var(--s1)"/>
-    <circle cx="200.16" cy="118" r="6" fill="var(--s1)"/>
-    <circle cx="234.48" cy="110" r="6" fill="var(--s1)"/>
-    <circle cx="268.8" cy="134" r="6" fill="var(--s1)"/>
-    <circle cx="303.12" cy="182" r="6" fill="var(--s1)"/>
-    <line x1="40" y1="372" x2="326" y2="372" stroke="var(--s1)" stroke-width="2"/>
-    <text x="180.00" y="398.00" text-anchor="middle" class="bold" style="font-size:14.4px">vehicle age</text>
-    <text x="208.74" y="94.00" text-anchor="middle" class="bold" style="font-size:15.6px">data</text>
-    <text x="307.12" y="99.20" text-anchor="end" class="bold" style="font-size:15.6px">model</text>
+    <g class="aW" style="--d:0.15s"><polygon points="62.88,326 97.2,294 131.52,238 165.84,166 200.16,118 234.48,110 268.8,134 303.12,182 303.12,113.2 268.8,142 234.48,170.8 200.16,199.6 165.84,228.4 131.52,257.2 97.2,286 62.88,314.8" fill="url(#hvars154512)" stroke="none"/></g>
+    <g class="aD" style="--d:0.3s;--l:314.62"><line x1="62.88" y1="314.8" x2="303.12" y2="113.2" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/></g>
+    <g class="aD" style="--d:0.42s;--l:388.5"><polyline points="62.88,326 97.2,294 131.52,238 165.84,166 200.16,118 234.48,110 268.8,134 303.12,182" class="curve" fill="none" stroke="var(--s1)" stroke-width="3.2" stroke-linejoin="round"/></g>
+    <g class="aP" style="--d:0.54s"><circle cx="62.88" cy="326" r="6" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:0.64s"><circle cx="97.2" cy="294" r="6" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:0.74s"><circle cx="131.52" cy="238" r="6" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:0.84s"><circle cx="165.84" cy="166" r="6" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:0.94s"><circle cx="200.16" cy="118" r="6" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:1.04s"><circle cx="234.48" cy="110" r="6" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:1.14s"><circle cx="268.8" cy="134" r="6" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:1.24s"><circle cx="303.12" cy="182" r="6" fill="var(--s1)"/></g>
+    <g class="aD" style="--d:1.34s;--l:287"><line x1="40" y1="372" x2="326" y2="372" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:1.46s"><text x="180.00" y="398.00" text-anchor="middle" class="bold" style="font-size:14.4px">vehicle age</text></g>
+    <g class="aF" style="--d:1.51s"><text x="208.74" y="94.00" text-anchor="middle" class="bold" style="font-size:15.6px">data</text></g>
+    <g class="aF" style="--d:1.56s"><text x="307.12" y="99.20" text-anchor="end" class="bold" style="font-size:15.6px">model</text></g>
   </g>
 </svg>

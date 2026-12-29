@@ -44,28 +44,54 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <defs>
     <pattern id="hvars154512" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="var(--s1)" stroke-width="1.2"/></pattern>
   </defs>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <rect x="39.55" y="197.8" width="37.7" height="148.2" fill="var(--s1)"/>
-    <text x="58.40" y="187.80" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">+38</tspan></text>
-    <text x="58.40" y="370.00" text-anchor="middle" class="bold" style="font-size:12.6px">service</text>
-    <rect x="100.35" y="112" width="37.7" height="85.8" fill="var(--s1)"/>
-    <text x="119.20" y="102.00" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">+22</tspan></text>
-    <text x="119.20" y="370.00" text-anchor="middle" class="bold" style="font-size:12.6px">financial</text>
-    <rect x="161.15" y="112" width="37.7" height="23.4" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/>
-    <text x="180.00" y="102.00" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">−6</tspan></text>
-    <text x="180.00" y="370.00" text-anchor="middle" class="bold" style="font-size:12.6px">other</text>
-    <rect x="221.95" y="135.4" width="37.7" height="56.86" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/>
-    <text x="240.80" y="125.40" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">−15</tspan></text>
-    <text x="240.80" y="370.00" text-anchor="middle" class="bold" style="font-size:12.6px">tax</text>
-    <rect x="282.75" y="192.26" width="37.7" height="153.74" fill="var(--s1)"/>
-    <text x="301.60" y="182.26" text-anchor="middle" class="bold" style="font-size:14.4px">39</text>
-    <text x="301.60" y="370.00" text-anchor="middle" class="bold" style="font-size:12.6px">net</text>
-    <line x1="22" y1="346" x2="338" y2="346" stroke="var(--s1)" stroke-width="2"/>
+    <g class="aU" style="--d:0.15s"><rect x="39.55" y="197.8" width="37.7" height="148.2" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:0.27s"><text x="58.40" y="187.80" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">+38</tspan></text></g>
+    <g class="aF" style="--d:0.34s"><text x="58.40" y="370.00" text-anchor="middle" class="bold" style="font-size:12.6px">service</text></g>
+    <g class="aU" style="--d:0.41s"><rect x="100.35" y="112" width="37.7" height="85.8" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:0.53s"><text x="119.20" y="102.00" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">+22</tspan></text></g>
+    <g class="aF" style="--d:0.6s"><text x="119.20" y="370.00" text-anchor="middle" class="bold" style="font-size:12.6px">financial</text></g>
+    <g class="aU" style="--d:0.67s"><rect x="161.15" y="112" width="37.7" height="23.4" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.79s"><text x="180.00" y="102.00" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">−6</tspan></text></g>
+    <g class="aF" style="--d:0.86s"><text x="180.00" y="370.00" text-anchor="middle" class="bold" style="font-size:12.6px">other</text></g>
+    <g class="aU" style="--d:0.93s"><rect x="221.95" y="135.4" width="37.7" height="56.86" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:1.05s"><text x="240.80" y="125.40" text-anchor="middle" class="bold" style="font-size:14.4px"><tspan font-size="14.4">−15</tspan></text></g>
+    <g class="aF" style="--d:1.12s"><text x="240.80" y="370.00" text-anchor="middle" class="bold" style="font-size:12.6px">tax</text></g>
+    <g class="aU" style="--d:1.19s"><rect x="282.75" y="192.26" width="37.7" height="153.74" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:1.31s"><text x="301.60" y="182.26" text-anchor="middle" class="bold" style="font-size:14.4px">39</text></g>
+    <g class="aF" style="--d:1.38s"><text x="301.60" y="370.00" text-anchor="middle" class="bold" style="font-size:12.6px">net</text></g>
+    <g class="aD" style="--d:1.45s;--l:317"><line x1="22" y1="346" x2="338" y2="346" stroke="var(--s1)" stroke-width="2"/></g>
   </g>
 </svg>

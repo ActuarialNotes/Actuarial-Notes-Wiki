@@ -44,23 +44,49 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <rect x="76" y="100" width="220" height="220" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <polygon points="190,320 296,320 296,214" fill="var(--s1)"/>
-    <line x1="186" y1="320" x2="296" y2="210" stroke="var(--s1)" stroke-width="2"/>
-    <text x="164.00" y="192.40" text-anchor="middle" class="bold" style="font-size:15.6px">old rates</text>
-    <text x="164.00" y="212.40" text-anchor="middle" style="font-size:15.6px">0.875</text>
-    <text x="260.80" y="298.00" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">0.125</text>
-    <text x="291.60" y="184.00" text-anchor="end" class="bold" style="font-size:14.4px">new +12%</text>
-    <line x1="76" y1="320" x2="76" y2="326" stroke="var(--s1)" stroke-width="2"/>
-    <text x="76.00" y="342.00" text-anchor="middle" style="font-size:14.4px">1/1</text>
-    <line x1="186" y1="320" x2="186" y2="326" stroke="var(--s1)" stroke-width="2"/>
-    <text x="186.00" y="342.00" text-anchor="middle" style="font-size:14.4px">7/1</text>
-    <line x1="296" y1="320" x2="296" y2="326" stroke="var(--s1)" stroke-width="2"/>
-    <text x="296.00" y="342.00" text-anchor="middle" style="font-size:14.4px">12/31</text>
-    <text x="186.00" y="86.00" text-anchor="middle" class="bold" style="font-size:15.6px">CY 2023</text>
+    <g class="aD" style="--d:0.15s;--l:881"><rect x="76" y="100" width="220" height="220" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aW" style="--d:0.29s"><polygon points="190,320 296,320 296,214" fill="var(--s1)"/></g>
+    <g class="aD" style="--d:0.47s;--l:156.56"><line x1="186" y1="320" x2="296" y2="210" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.61s"><text x="164.00" y="192.40" text-anchor="middle" class="bold" style="font-size:15.6px">old rates</text></g>
+    <g class="aF" style="--d:0.67s"><text x="164.00" y="212.40" text-anchor="middle" style="font-size:15.6px">0.875</text></g>
+    <g class="aF" style="--d:0.73s"><text x="260.80" y="298.00" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">0.125</text></g>
+    <g class="aF" style="--d:0.79s"><text x="291.60" y="184.00" text-anchor="end" class="bold" style="font-size:14.4px">new +12%</text></g>
+    <g class="aD" style="--d:0.85s;--l:7"><line x1="76" y1="320" x2="76" y2="326" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.99s"><text x="76.00" y="342.00" text-anchor="middle" style="font-size:14.4px">1/1</text></g>
+    <g class="aD" style="--d:1.05s;--l:7"><line x1="186" y1="320" x2="186" y2="326" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:1.19s"><text x="186.00" y="342.00" text-anchor="middle" style="font-size:14.4px">7/1</text></g>
+    <g class="aD" style="--d:1.25s;--l:7"><line x1="296" y1="320" x2="296" y2="326" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:1.39s"><text x="296.00" y="342.00" text-anchor="middle" style="font-size:14.4px">12/31</text></g>
+    <g class="aF" style="--d:1.45s"><text x="186.00" y="86.00" text-anchor="middle" class="bold" style="font-size:15.6px">CY 2023</text></g>
   </g>
 </svg>

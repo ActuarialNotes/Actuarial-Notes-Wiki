@@ -44,36 +44,62 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <defs>
     <pattern id="hvars154512" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="var(--s1)" stroke-width="1.2"/></pattern>
   </defs>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <rect x="77" y="188.2" width="38" height="151.8" fill="var(--s1)"/>
-    <text x="96.00" y="270.10" text-anchor="middle" class="bold" style="font-size:13.2px;fill:var(--surf)">66%</text>
-    <rect x="77" y="137.6" width="38" height="50.6" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/>
-    <text x="96.00" y="127.60" text-anchor="middle" class="bold" style="font-size:13.2px">88%</text>
-    <text x="96.00" y="364.00" text-anchor="middle" style="font-size:13.2px">2020</text>
-    <rect x="129" y="181.3" width="38" height="158.7" fill="var(--s1)"/>
-    <text x="148.00" y="266.65" text-anchor="middle" class="bold" style="font-size:13.2px;fill:var(--surf)">69%</text>
-    <rect x="129" y="128.4" width="38" height="52.9" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/>
-    <text x="148.00" y="118.40" text-anchor="middle" class="bold" style="font-size:13.2px">92%</text>
-    <text x="148.00" y="364.00" text-anchor="middle" style="font-size:13.2px">2021</text>
-    <rect x="181" y="179" width="38" height="161" fill="var(--s1)"/>
-    <text x="200.00" y="265.50" text-anchor="middle" class="bold" style="font-size:13.2px;fill:var(--surf)">70%</text>
-    <text x="200.00" y="364.00" text-anchor="middle" style="font-size:13.2px">2022</text>
-    <rect x="233" y="174.4" width="38" height="165.6" fill="var(--s1)"/>
-    <text x="252.00" y="263.20" text-anchor="middle" class="bold" style="font-size:13.2px;fill:var(--surf)">72%</text>
-    <text x="252.00" y="364.00" text-anchor="middle" style="font-size:13.2px">2023</text>
-    <rect x="285" y="169.8" width="38" height="170.2" fill="var(--s1)"/>
-    <text x="304.00" y="260.90" text-anchor="middle" class="bold" style="font-size:13.2px;fill:var(--surf)">74%</text>
-    <text x="304.00" y="364.00" text-anchor="middle" style="font-size:13.2px">2024</text>
-    <line x1="174" y1="84" x2="174" y2="340" stroke="var(--s1)" stroke-width="2.5" stroke-dasharray="7 5"/>
-    <text x="184.00" y="96.00" text-anchor="start" class="bold" style="font-size:15.6px">reform</text>
-    <text x="71.00" y="167.90" text-anchor="end" class="bold" style="font-size:14.4px"><tspan font-size="14.4" font-weight="400">×</tspan><tspan font-size="14.4"> 0.75</tspan></text>
-    <text x="24.00" y="96.00" text-anchor="start" class="bold" style="font-size:14.4px">claim ratio</text>
-    <line x1="30" y1="340" x2="330" y2="340" stroke="var(--s1)" stroke-width="2"/>
+    <g class="aU" style="--d:0.15s"><rect x="77" y="188.2" width="38" height="151.8" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:0.24s"><text x="96.00" y="270.10" text-anchor="middle" class="bold" style="font-size:13.2px;fill:var(--surf)">66%</text></g>
+    <g class="aU" style="--d:0.29s"><rect x="77" y="137.6" width="38" height="50.6" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.38s"><text x="96.00" y="127.60" text-anchor="middle" class="bold" style="font-size:13.2px">88%</text></g>
+    <g class="aF" style="--d:0.43s"><text x="96.00" y="364.00" text-anchor="middle" style="font-size:13.2px">2020</text></g>
+    <g class="aU" style="--d:0.48s"><rect x="129" y="181.3" width="38" height="158.7" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:0.57s"><text x="148.00" y="266.65" text-anchor="middle" class="bold" style="font-size:13.2px;fill:var(--surf)">69%</text></g>
+    <g class="aU" style="--d:0.62s"><rect x="129" y="128.4" width="38" height="52.9" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.71s"><text x="148.00" y="118.40" text-anchor="middle" class="bold" style="font-size:13.2px">92%</text></g>
+    <g class="aF" style="--d:0.76s"><text x="148.00" y="364.00" text-anchor="middle" style="font-size:13.2px">2021</text></g>
+    <g class="aU" style="--d:0.81s"><rect x="181" y="179" width="38" height="161" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:0.9s"><text x="200.00" y="265.50" text-anchor="middle" class="bold" style="font-size:13.2px;fill:var(--surf)">70%</text></g>
+    <g class="aF" style="--d:0.95s"><text x="200.00" y="364.00" text-anchor="middle" style="font-size:13.2px">2022</text></g>
+    <g class="aU" style="--d:1s"><rect x="233" y="174.4" width="38" height="165.6" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:1.09s"><text x="252.00" y="263.20" text-anchor="middle" class="bold" style="font-size:13.2px;fill:var(--surf)">72%</text></g>
+    <g class="aF" style="--d:1.14s"><text x="252.00" y="364.00" text-anchor="middle" style="font-size:13.2px">2023</text></g>
+    <g class="aU" style="--d:1.19s"><rect x="285" y="169.8" width="38" height="170.2" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:1.28s"><text x="304.00" y="260.90" text-anchor="middle" class="bold" style="font-size:13.2px;fill:var(--surf)">74%</text></g>
+    <g class="aF" style="--d:1.33s"><text x="304.00" y="364.00" text-anchor="middle" style="font-size:13.2px">2024</text></g>
+    <g class="aF" style="--d:1.38s"><line x1="174" y1="84" x2="174" y2="340" stroke="var(--s1)" stroke-width="2.5" stroke-dasharray="7 5"/></g>
+    <g class="aF" style="--d:1.43s"><text x="184.00" y="96.00" text-anchor="start" class="bold" style="font-size:15.6px">reform</text></g>
+    <g class="aF" style="--d:1.48s"><text x="71.00" y="167.90" text-anchor="end" class="bold" style="font-size:14.4px"><tspan font-size="14.4" font-weight="400">×</tspan><tspan font-size="14.4"> 0.75</tspan></text></g>
+    <g class="aF" style="--d:1.53s"><text x="24.00" y="96.00" text-anchor="start" class="bold" style="font-size:14.4px">claim ratio</text></g>
+    <g class="aD" style="--d:1.58s;--l:301"><line x1="30" y1="340" x2="330" y2="340" stroke="var(--s1)" stroke-width="2"/></g>
   </g>
 </svg>

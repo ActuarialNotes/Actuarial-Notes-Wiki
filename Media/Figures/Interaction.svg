@@ -44,25 +44,51 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <defs>
     <pattern id="hvars154512" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="var(--s1)" stroke-width="1.2"/></pattern>
   </defs>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <polygon points="52,225 300,120 300,190" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="1.8"/>
-    <line x1="52" y1="225" x2="300" y2="120" stroke="var(--s1)" stroke-width="2" stroke-dasharray="6 5"/>
-    <line x1="52" y1="316" x2="300" y2="211" stroke="var(--s1)" stroke-width="4" stroke-linecap="round"/>
-    <line x1="52" y1="225" x2="300" y2="190" stroke="var(--s1)" stroke-width="4" stroke-linecap="round"/>
-    <line x1="46" y1="344" x2="306" y2="344" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="46" y1="344" x2="46" y2="99" stroke="var(--s1)" stroke-width="2"/>
-    <text x="306.00" y="195.00" text-anchor="start" class="bold" style="font-size:14.4px">young</text>
-    <text x="306.00" y="216.00" text-anchor="start" class="bold" style="font-size:14.4px">mature</text>
-    <text x="166.08" y="164.70" text-anchor="end" class="bold" style="font-size:14.4px">parallel</text>
-    <rect x="205.92" y="155.25" width="84" height="20" rx="4" fill="var(--surf)"/>
-    <text x="247.92" y="171.25" text-anchor="middle" class="bold" style="font-size:14.4px">interaction</text>
-    <text x="180.00" y="370.00" text-anchor="middle" style="font-size:13.2px">territory</text>
-    <text x="38.00" y="87.00" text-anchor="start" style="font-size:13.2px">frequency</text>
+    <g class="aW" style="--d:0.15s"><polygon points="52,225 300,120 300,190" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="1.8"/></g>
+    <g class="aF" style="--d:0.35s"><line x1="52" y1="225" x2="300" y2="120" stroke="var(--s1)" stroke-width="2" stroke-dasharray="6 5"/></g>
+    <g class="aD" style="--d:0.42s;--l:270.31"><line x1="52" y1="316" x2="300" y2="211" stroke="var(--s1)" stroke-width="4" stroke-linecap="round"/></g>
+    <g class="aD" style="--d:0.57s;--l:251.46"><line x1="52" y1="225" x2="300" y2="190" stroke="var(--s1)" stroke-width="4" stroke-linecap="round"/></g>
+    <g class="aD" style="--d:0.73s;--l:261"><line x1="46" y1="344" x2="306" y2="344" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:0.89s;--l:246"><line x1="46" y1="344" x2="46" y2="99" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:1.05s"><text x="306.00" y="195.00" text-anchor="start" class="bold" style="font-size:14.4px">young</text></g>
+    <g class="aF" style="--d:1.12s"><text x="306.00" y="216.00" text-anchor="start" class="bold" style="font-size:14.4px">mature</text></g>
+    <g class="aF" style="--d:1.18s"><text x="166.08" y="164.70" text-anchor="end" class="bold" style="font-size:14.4px">parallel</text></g>
+    <g class="aF" style="--d:1.25s"><rect x="205.92" y="155.25" width="84" height="20" rx="4" fill="var(--surf)"/></g>
+    <g class="aF" style="--d:1.32s"><text x="247.92" y="171.25" text-anchor="middle" class="bold" style="font-size:14.4px">interaction</text></g>
+    <g class="aF" style="--d:1.38s"><text x="180.00" y="370.00" text-anchor="middle" style="font-size:13.2px">territory</text></g>
+    <g class="aF" style="--d:1.45s"><text x="38.00" y="87.00" text-anchor="start" style="font-size:13.2px">frequency</text></g>
   </g>
 </svg>

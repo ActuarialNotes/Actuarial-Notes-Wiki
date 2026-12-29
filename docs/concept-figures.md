@@ -85,6 +85,52 @@ the short version:
   the reserving pages one 5×5 triangle, the solvency pages one insurer, and each page changes
   only what its concept is about.
 
+## Motion
+
+Since 2026-12-29 every figure **plays in**: it builds itself up in the order its builder drew
+it, one piece after another, and then holds on the finished picture. The order a figure is
+drawn in is the order its idea runs in (the curve, then the strips under it, then the value
+they add up to), so the build is the demonstration. It plays once and does not loop: a picture
+that keeps moving beside the words is a distraction (style guide §1, "motion confirms").
+
+What each piece does is read off what it is (`figure_kit.infer_motion`):
+
+| Piece | Motion |
+|---|---|
+| a solid bar | rises from the line it stands on; a wide one runs from its left edge |
+| a line or an outline | is drawn from its start to its end |
+| a solid area (a density, a slice) | sweeps in from the left, as it accumulates |
+| a disc, a pictogram | pops from its centre |
+| an arrow | travels a short way along its own direction |
+| a label, a dashed line, a cut in the ground's colour | fades in |
+
+The delays run in drawing order and are fitted to the figure: the last piece starts between
+1.3 s and 2.8 s after the first, whether there are five pieces or eighty.
+
+A builder changes this only where the reading is wrong for its picture:
+
+- `f.beat()` puts a pause before the next piece, between two steps of the idea.
+- `with f.motion("U"):` makes everything drawn inside play in as that kind (`mass_kit.payment`
+  does this, so a short, wide payment still rises from the time axis).
+- `with f.group():` makes everything drawn inside one piece (the pictograms are each one).
+
+Three rules keep an animated figure safe everywhere it is shown, and `test_figure_kit.py`
+holds them:
+
+- **The finished picture is the plain SVG.** Each animation only has a hidden *start*, held
+  through its delay; none ends on a state the markup doesn't already have. A renderer that
+  runs no animation (a rasteriser, a print, a canvas, an older reader) shows the whole
+  figure, never an empty card.
+- **Reduced motion means none.** Every rule sits inside
+  `@media (prefers-reduced-motion: no-preference)`.
+- **CSS only.** An `<img>` runs no script, so the motion is CSS keyframes in the figure's own
+  stylesheet. Nothing in the app has to know a figure moves.
+
+In the app the figure plays when its image loads, and again when it is opened full screen.
+To look at a batch part-way through, `node scripts/figures/mass_film.js DIR OUT.png` lays out
+six frames of each figure; `mass_sheet.js` asks for reduced motion and shows the finished ones.
+Checked in Chromium only. Safari has not been looked at.
+
 ## Modules
 
 | File | Role |
@@ -92,7 +138,7 @@ the short version:
 | `scripts/figure_kit.py` | The SVG toolkit underneath: the `vcard()` card, `Fig` and its primitives, the theme palettes and the stylesheet. Pure Python. |
 | `scripts/figures/mass_kit.py` | The Mass layer: `@mass(concept, alt)` registration, `label()` with its math typesetting, `hatch`, `density`, `disc`, the time-axis helpers, the pictograms, and the `MassFig` card with its line-weight floor. |
 | `scripts/figures/mass_<exam>_<n>.py` | The builders, one module per batch of an exam's concepts in syllabus order: `mass_p_*`, `mass_fm_*`, `mass_mas1_*`, `mass_mas2_*`, `mass_e5_*`, `mass_6c_*`. |
-| `scripts/figures/mass_render.py`, `mass_sheet.js` | Draw a set of modules into a folder and check its labels and bounds; lay the result out as a contact sheet to look at (dark or light). |
+| `scripts/figures/mass_render.py`, `mass_sheet.js`, `mass_film.js` | Draw a set of modules into a folder and check its labels and bounds; lay the result out as a contact sheet to look at (dark or light), or as a filmstrip of each figure playing in. |
 | `scripts/figure_registry.py` | `load_registry()`: every builder as a spec with its slug and the `|340` width. |
 | `scripts/generate_concept_figures.py` | Walks the registry, writes the SVGs, optionally embeds them. |
 
@@ -110,7 +156,7 @@ reasons:
    ink on a transparent background, are close to invisible on the app's default theme.
 2. **Diagrams, not plots.** Most of this material is timelines, Venn diagrams, step
    functions and stacked bars, which matplotlib is a poor fit for.
-3. **Size.** A hand-written figure is ~6 KB; the equivalent matplotlib output is ~40 KB.
+3. **Size.** A hand-written figure is ~9 KB with its motion; the equivalent matplotlib output is ~40 KB.
 
 Every variable swaps by theme, the inks included. A Mass figure names only `INK` and
 `SURF` (the ground, for knock-outs and holes); `GREY` and `DIM` remain in the kit for

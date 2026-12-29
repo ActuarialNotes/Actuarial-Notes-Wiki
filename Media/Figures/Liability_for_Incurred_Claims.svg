@@ -44,33 +44,59 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <defs>
     <pattern id="hvars154512" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="var(--s1)" stroke-width="1.2"/></pattern>
   </defs>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <rect x="50" y="196" width="84" height="156" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="50" y="116.8" width="84" height="79.2" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="46" y1="335" x2="138" y2="325" stroke="var(--surf)" stroke-width="3.5"/>
-    <line x1="46" y1="343" x2="138" y2="333" stroke="var(--surf)" stroke-width="3.5"/>
-    <text x="92.00" y="106.80" text-anchor="middle" class="bold" style="font-size:14.4px">486</text>
-    <text x="44.00" y="161.40" text-anchor="end" class="bold" style="font-size:13.2px"><tspan font-size="13.2">−66</tspan></text>
-    <text x="92.00" y="376.00" text-anchor="middle" class="bold" style="font-size:13.2px">undiscounted</text>
-    <rect x="186" y="160" width="84" height="192" fill="var(--s1)"/>
-    <line x1="186" y1="196" x2="270" y2="196" stroke="var(--surf)" stroke-width="3"/>
-    <line x1="182" y1="335" x2="274" y2="325" stroke="var(--surf)" stroke-width="3.5"/>
-    <line x1="182" y1="343" x2="274" y2="333" stroke="var(--surf)" stroke-width="3.5"/>
-    <text x="228.00" y="266.00" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)">PV</text>
-    <text x="228.00" y="286.00" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)">420</text>
-    <text x="228.00" y="183.00" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">RA 30</text>
-    <rect x="186" y="120" width="84" height="36" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
-    <text x="228.00" y="143.00" text-anchor="middle" class="bold" style="font-size:13.2px">no CSM</text>
-    <path d="M278.0,160.0 h6 V352.0 h-6" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <text x="290.00" y="261.00" text-anchor="start" class="bold" style="font-size:15.6px">450</text>
-    <text x="228.00" y="376.00" text-anchor="middle" class="bold" style="font-size:14.4px">LIC</text>
-    <line x1="138" y1="196" x2="182" y2="196" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
-    <line x1="36" y1="352" x2="318" y2="352" stroke="var(--s1)" stroke-width="2"/>
+    <g class="aD" style="--d:0.15s;--l:481"><rect x="50" y="196" width="84" height="156" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aU" style="--d:0.27s"><rect x="50" y="116.8" width="84" height="79.2" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:0.36s;--l:93.54"><line x1="46" y1="335" x2="138" y2="325" stroke="var(--surf)" stroke-width="3.5"/></g>
+    <g class="aD" style="--d:0.48s;--l:93.54"><line x1="46" y1="343" x2="138" y2="333" stroke="var(--surf)" stroke-width="3.5"/></g>
+    <g class="aF" style="--d:0.6s"><text x="92.00" y="106.80" text-anchor="middle" class="bold" style="font-size:14.4px">486</text></g>
+    <g class="aF" style="--d:0.65s"><text x="44.00" y="161.40" text-anchor="end" class="bold" style="font-size:13.2px"><tspan font-size="13.2">−66</tspan></text></g>
+    <g class="aF" style="--d:0.7s"><text x="92.00" y="376.00" text-anchor="middle" class="bold" style="font-size:13.2px">undiscounted</text></g>
+    <g class="aU" style="--d:0.75s"><rect x="186" y="160" width="84" height="192" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:0.84s"><line x1="186" y1="196" x2="270" y2="196" stroke="var(--surf)" stroke-width="3"/></g>
+    <g class="aD" style="--d:0.89s;--l:93.54"><line x1="182" y1="335" x2="274" y2="325" stroke="var(--surf)" stroke-width="3.5"/></g>
+    <g class="aD" style="--d:1.01s;--l:93.54"><line x1="182" y1="343" x2="274" y2="333" stroke="var(--surf)" stroke-width="3.5"/></g>
+    <g class="aF" style="--d:1.13s"><text x="228.00" y="266.00" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)">PV</text></g>
+    <g class="aF" style="--d:1.18s"><text x="228.00" y="286.00" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)">420</text></g>
+    <g class="aF" style="--d:1.23s"><text x="228.00" y="183.00" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">RA 30</text></g>
+    <g class="aF" style="--d:1.28s"><rect x="186" y="120" width="84" height="36" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/></g>
+    <g class="aF" style="--d:1.33s"><text x="228.00" y="143.00" text-anchor="middle" class="bold" style="font-size:13.2px">no CSM</text></g>
+    <g class="aD" style="--d:1.38s"><path pathLength="1" d="M278.0,160.0 h6 V352.0 h-6" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:1.5s"><text x="290.00" y="261.00" text-anchor="start" class="bold" style="font-size:15.6px">450</text></g>
+    <g class="aF" style="--d:1.55s"><text x="228.00" y="376.00" text-anchor="middle" class="bold" style="font-size:14.4px">LIC</text></g>
+    <g class="aF" style="--d:1.6s"><line x1="138" y1="196" x2="182" y2="196" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/></g>
+    <g class="aD" style="--d:1.65s;--l:283"><line x1="36" y1="352" x2="318" y2="352" stroke="var(--s1)" stroke-width="2"/></g>
   </g>
 </svg>

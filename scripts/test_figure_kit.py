@@ -206,5 +206,84 @@ class AFigureIsOnlyAPicture(unittest.TestCase):
             with self.subTest(figure=spec.concept):
                 self.assertIsNone(grey.search(drawing), grey.search(drawing) and grey.search(drawing).group(0))
 
+class AFigurePlaysIn(unittest.TestCase):
+    """A concept figure builds itself up and holds (docs/concept-figures.md,
+    "Motion"). What must stay true is that the finished picture is the plain
+    SVG: a renderer that runs no animation, and a reader who asked for less
+    motion, see the whole figure."""
+
+    def setUp(self):
+        self.fig = fk.Fig(w=100, h=60, animate=True)
+        self.fig.rect(10, 20, 10, 30, fill=fk.INK)
+        self.fig.line(0, 50, 100, 50, cls="", stroke=fk.INK)
+        self.fig.text(50, 10, "x")
+        self.svg = self.fig.svg()
+
+    def test_a_plain_fig_is_still(self):
+        fig = fk.Fig(w=100, h=60)
+        fig.rect(10, 20, 10, 30, fill=fk.INK)
+        self.assertNotIn("animation", fig.svg())
+        self.assertIsNone(re.search(r'class="a[A-Z]"', fig.svg()))
+
+    def test_motion_is_only_for_a_reader_who_has_not_asked_for_less(self):
+        css = self.svg[self.svg.index("<style>"):self.svg.index("</style>")]
+        gate = css.index("@media (prefers-reduced-motion: no-preference)")
+        self.assertGreater(css.index("animation"), gate)
+        self.assertGreater(css.index("@keyframes"), gate)
+
+    def test_every_piece_ends_as_it_was_drawn(self):
+        # Each animation holds its start through the delay and ends on the
+        # element's own attributes. `forwards` or `both` would mean the picture
+        # depends on the animation having run.
+        self.assertIn("backwards", fk.MOTION_STYLE)
+        self.assertNotIn("forwards", fk.MOTION_STYLE)
+        self.assertNotIn(" both", fk.MOTION_STYLE)
+        self.assertNotIn("infinite", fk.MOTION_STYLE)
+
+    def test_pieces_play_in_the_order_they_were_drawn(self):
+        delays = [float(d) for d in re.findall(r'--d:([\d.]+)s', self.svg)]
+        self.assertEqual(len(delays), 3)
+        self.assertEqual(delays, sorted(delays))
+        self.assertEqual(re.findall(r'<g class="a(\w)"', self.svg), ["U", "D", "F"])
+
+    def test_the_last_piece_starts_inside_the_span(self):
+        for spec in REGISTRY:
+            delays = [float(d) for d in re.findall(r'--d:([\d.]+)s', spec.build().svg())]
+            with self.subTest(figure=spec.concept):
+                self.assertTrue(delays)
+                self.assertLessEqual(max(delays), fk.MOTION_START + fk.MOTION_SPAN + 0.01)
+
+    def test_what_a_piece_is_decides_how_it_plays_in(self):
+        ink = fk.INK
+        cases = {
+            f'<rect x="0" y="0" width="10" height="40" fill="{ink}"/>': "U",
+            f'<rect x="0" y="0" width="90" height="10" fill="{ink}"/>': "R",
+            f'<rect x="0" y="0" width="10" height="40" fill="none" stroke="{ink}"/>': "D",
+            f'<rect x="0" y="0" width="10" height="40" fill="none" stroke="{ink}" stroke-dasharray="4 3"/>': "F",
+            '<rect x="0" y="0" width="10" height="40" fill="var(--surf)"/>': "F",
+            f'<circle cx="0" cy="0" r="5" fill="{ink}"/>': "P",
+            f'<polygon points="0,0 5,5 0,5" fill="{ink}"/>': "W",
+            f'<line x1="0" y1="0" x2="9" y2="0" stroke="{ink}"/>': "D",
+            f'<line x1="0" y1="0" x2="9" y2="0" stroke="{ink}" marker-end="url(#a)"/>': "A",
+            '<text x="0" y="0">x</text>': "F",
+        }
+        for part, kind in cases.items():
+            with self.subTest(part=part):
+                self.assertEqual(fk.infer_motion(part)[0], kind)
+
+    def test_a_group_of_the_builders_own_is_left_whole(self):
+        fig = fk.Fig(w=100, h=60, animate=True)
+        fig.raw('<g clip-path="url(#c)">')
+        fig.rect(10, 20, 10, 30, fill=fk.INK)
+        fig.raw("</g>")
+        self.assertIn('<g clip-path="url(#c)">\n    <g class="aU"', fig.svg())
+
+    def test_every_figure_is_still_well_formed(self):
+        from xml.dom import minidom
+        for spec in REGISTRY:
+            with self.subTest(figure=spec.concept):
+                minidom.parseString(spec.build().svg())
+
+
 if __name__ == "__main__":
     unittest.main()

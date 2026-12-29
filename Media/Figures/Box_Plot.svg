@@ -44,26 +44,52 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <rect x="62.86" y="177" width="47" height="112" fill="var(--s1)"/>
-    <line x1="83" y1="177" x2="83" y2="289" stroke="var(--surf)" stroke-width="3"/>
-    <line x1="49.43" y1="233" x2="62.86" y2="233" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/>
-    <line x1="109.86" y1="233" x2="130" y2="233" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/>
-    <line x1="49.43" y1="213" x2="49.43" y2="253" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/>
-    <line x1="130" y1="213" x2="130" y2="253" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/>
-    <line x1="180.36" y1="149" x2="180.36" y2="317" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 4"/>
-    <circle cx="304.57" cy="233" r="7" fill="var(--s1)"/>
-    <circle cx="304.57" cy="233" r="16" fill="none" stroke="var(--s1)" stroke-width="2.4"/>
-    <text x="62.86" y="165.00" text-anchor="middle" class="bold" style="font-size:15.6px">4</text>
-    <text x="83.00" y="165.00" text-anchor="middle" class="bold" style="font-size:15.6px">7</text>
-    <text x="109.86" y="165.00" text-anchor="middle" class="bold" style="font-size:15.6px">11</text>
-    <text x="49.43" y="277.00" text-anchor="middle" class="bold" style="font-size:15.6px">2</text>
-    <text x="130.00" y="277.00" text-anchor="middle" class="bold" style="font-size:15.6px">14</text>
-    <text x="180.36" y="137.00" text-anchor="middle" class="bold" style="font-size:15.6px">21.5</text>
-    <text x="180.36" y="341.00" text-anchor="middle" class="bold" style="font-size:14.4px">fence</text>
-    <text x="304.57" y="277.00" text-anchor="middle" class="bold" style="font-size:15.6px">40</text>
+    <g class="aU" style="--d:0.15s"><rect x="62.86" y="177" width="47" height="112" fill="var(--s1)"/></g>
+    <g class="aD" style="--d:0.24s;--l:113"><line x1="83" y1="177" x2="83" y2="289" stroke="var(--surf)" stroke-width="3"/></g>
+    <g class="aD" style="--d:0.36s;--l:14.43"><line x1="49.43" y1="233" x2="62.86" y2="233" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/></g>
+    <g class="aD" style="--d:0.48s;--l:21.14"><line x1="109.86" y1="233" x2="130" y2="233" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/></g>
+    <g class="aD" style="--d:0.6s;--l:41"><line x1="49.43" y1="213" x2="49.43" y2="253" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/></g>
+    <g class="aD" style="--d:0.72s;--l:41"><line x1="130" y1="213" x2="130" y2="253" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/></g>
+    <g class="aF" style="--d:0.84s"><line x1="180.36" y1="149" x2="180.36" y2="317" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 4"/></g>
+    <g class="aP" style="--d:0.89s"><circle cx="304.57" cy="233" r="7" fill="var(--s1)"/></g>
+    <g class="aD" style="--d:0.99s;--l:101.53"><circle cx="304.57" cy="233" r="16" fill="none" stroke="var(--s1)" stroke-width="2.4"/></g>
+    <g class="aF" style="--d:1.11s"><text x="62.86" y="165.00" text-anchor="middle" class="bold" style="font-size:15.6px">4</text></g>
+    <g class="aF" style="--d:1.16s"><text x="83.00" y="165.00" text-anchor="middle" class="bold" style="font-size:15.6px">7</text></g>
+    <g class="aF" style="--d:1.21s"><text x="109.86" y="165.00" text-anchor="middle" class="bold" style="font-size:15.6px">11</text></g>
+    <g class="aF" style="--d:1.26s"><text x="49.43" y="277.00" text-anchor="middle" class="bold" style="font-size:15.6px">2</text></g>
+    <g class="aF" style="--d:1.31s"><text x="130.00" y="277.00" text-anchor="middle" class="bold" style="font-size:15.6px">14</text></g>
+    <g class="aF" style="--d:1.36s"><text x="180.36" y="137.00" text-anchor="middle" class="bold" style="font-size:15.6px">21.5</text></g>
+    <g class="aF" style="--d:1.41s"><text x="180.36" y="341.00" text-anchor="middle" class="bold" style="font-size:14.4px">fence</text></g>
+    <g class="aF" style="--d:1.46s"><text x="304.57" y="277.00" text-anchor="middle" class="bold" style="font-size:15.6px">40</text></g>
   </g>
 </svg>

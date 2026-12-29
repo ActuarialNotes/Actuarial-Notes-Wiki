@@ -44,49 +44,75 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <circle cx="51.67" cy="296" r="7.5" fill="var(--s1)"/>
-    <circle cx="75" cy="296" r="7.5" fill="var(--s1)"/>
-    <circle cx="75" cy="277" r="7.5" fill="var(--s1)"/>
-    <circle cx="75" cy="258" r="7.5" fill="var(--s1)"/>
-    <circle cx="75" cy="239" r="7.5" fill="var(--s1)"/>
-    <circle cx="75" cy="220" r="7.5" fill="var(--s1)"/>
-    <circle cx="98.33" cy="296" r="7.5" fill="var(--s1)"/>
-    <circle cx="98.33" cy="277" r="7.5" fill="var(--s1)"/>
-    <circle cx="98.33" cy="258" r="7.5" fill="var(--s1)"/>
-    <circle cx="98.33" cy="239" r="7.5" fill="var(--s1)"/>
-    <circle cx="98.33" cy="220" r="7.5" fill="var(--s1)"/>
-    <circle cx="98.33" cy="201" r="7.5" fill="var(--s1)"/>
-    <circle cx="98.33" cy="182" r="7.5" fill="var(--s1)"/>
-    <circle cx="98.33" cy="163" r="7.5" fill="var(--s1)"/>
-    <circle cx="121.67" cy="296" r="7.5" fill="var(--s1)"/>
-    <circle cx="121.67" cy="277" r="7.5" fill="var(--s1)"/>
-    <circle cx="121.67" cy="258" r="7.5" fill="var(--s1)"/>
-    <circle cx="121.67" cy="239" r="7.5" fill="var(--s1)"/>
-    <circle cx="121.67" cy="220" r="7.5" fill="var(--s1)"/>
-    <circle cx="121.67" cy="201" r="7.5" fill="var(--s1)"/>
-    <circle cx="145" cy="296" r="7.5" fill="var(--s1)"/>
-    <circle cx="145" cy="277" r="7.5" fill="var(--s1)"/>
-    <circle cx="145" cy="258" r="7.5" fill="var(--s1)"/>
-    <circle cx="145" cy="239" r="7.5" fill="var(--s1)"/>
-    <circle cx="168.33" cy="296" r="7.5" fill="var(--s1)"/>
-    <circle cx="168.33" cy="277" r="7.5" fill="var(--s1)"/>
-    <circle cx="191.67" cy="296" r="7.5" fill="var(--s1)"/>
-    <circle cx="191.67" cy="277" r="7.5" fill="var(--s1)"/>
-    <circle cx="215" cy="296" r="7.5" fill="var(--s1)"/>
-    <circle cx="308.33" cy="296" r="7.5" fill="var(--s1)"/>
-    <circle cx="308.33" cy="296" r="16" fill="none" stroke="var(--s1)" stroke-width="2.4"/>
-    <line x1="32" y1="308" x2="328" y2="308" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="40" y1="308" x2="40" y2="314" stroke="var(--s1)" stroke-width="2"/>
-    <text x="40.00" y="332.00" text-anchor="middle" style="font-size:13.2px">0</text>
-    <line x1="156.67" y1="308" x2="156.67" y2="314" stroke="var(--s1)" stroke-width="2"/>
-    <text x="156.67" y="332.00" text-anchor="middle" style="font-size:13.2px">10</text>
-    <line x1="273.33" y1="308" x2="273.33" y2="314" stroke="var(--s1)" stroke-width="2"/>
-    <text x="273.33" y="332.00" text-anchor="middle" style="font-size:13.2px">20</text>
-    <text x="308.33" y="268.00" text-anchor="middle" class="bold" style="font-size:14.4px">outlier</text>
-    <text x="180.00" y="358.00" text-anchor="middle" class="bold" style="font-size:14.4px">claim size</text>
+    <g class="aP" style="--d:0.15s"><circle cx="51.67" cy="296" r="7.5" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:0.22s"><circle cx="75" cy="296" r="7.5" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:0.3s"><circle cx="75" cy="277" r="7.5" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:0.37s"><circle cx="75" cy="258" r="7.5" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:0.44s"><circle cx="75" cy="239" r="7.5" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:0.52s"><circle cx="75" cy="220" r="7.5" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:0.59s"><circle cx="98.33" cy="296" r="7.5" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:0.67s"><circle cx="98.33" cy="277" r="7.5" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:0.74s"><circle cx="98.33" cy="258" r="7.5" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:0.81s"><circle cx="98.33" cy="239" r="7.5" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:0.89s"><circle cx="98.33" cy="220" r="7.5" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:0.96s"><circle cx="98.33" cy="201" r="7.5" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:1.03s"><circle cx="98.33" cy="182" r="7.5" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:1.11s"><circle cx="98.33" cy="163" r="7.5" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:1.18s"><circle cx="121.67" cy="296" r="7.5" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:1.26s"><circle cx="121.67" cy="277" r="7.5" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:1.33s"><circle cx="121.67" cy="258" r="7.5" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:1.4s"><circle cx="121.67" cy="239" r="7.5" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:1.48s"><circle cx="121.67" cy="220" r="7.5" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:1.55s"><circle cx="121.67" cy="201" r="7.5" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:1.62s"><circle cx="145" cy="296" r="7.5" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:1.7s"><circle cx="145" cy="277" r="7.5" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:1.77s"><circle cx="145" cy="258" r="7.5" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:1.84s"><circle cx="145" cy="239" r="7.5" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:1.92s"><circle cx="168.33" cy="296" r="7.5" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:1.99s"><circle cx="168.33" cy="277" r="7.5" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:2.07s"><circle cx="191.67" cy="296" r="7.5" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:2.14s"><circle cx="191.67" cy="277" r="7.5" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:2.21s"><circle cx="215" cy="296" r="7.5" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:2.29s"><circle cx="308.33" cy="296" r="7.5" fill="var(--s1)"/></g>
+    <g class="aD" style="--d:2.36s;--l:101.53"><circle cx="308.33" cy="296" r="16" fill="none" stroke="var(--s1)" stroke-width="2.4"/></g>
+    <g class="aD" style="--d:2.45s;--l:297"><line x1="32" y1="308" x2="328" y2="308" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:2.54s;--l:7"><line x1="40" y1="308" x2="40" y2="314" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:2.63s"><text x="40.00" y="332.00" text-anchor="middle" style="font-size:13.2px">0</text></g>
+    <g class="aD" style="--d:2.66s;--l:7"><line x1="156.67" y1="308" x2="156.67" y2="314" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:2.75s"><text x="156.67" y="332.00" text-anchor="middle" style="font-size:13.2px">10</text></g>
+    <g class="aD" style="--d:2.79s;--l:7"><line x1="273.33" y1="308" x2="273.33" y2="314" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:2.88s"><text x="273.33" y="332.00" text-anchor="middle" style="font-size:13.2px">20</text></g>
+    <g class="aF" style="--d:2.91s"><text x="308.33" y="268.00" text-anchor="middle" class="bold" style="font-size:14.4px">outlier</text></g>
+    <g class="aF" style="--d:2.95s"><text x="180.00" y="358.00" text-anchor="middle" class="bold" style="font-size:14.4px">claim size</text></g>
   </g>
 </svg>

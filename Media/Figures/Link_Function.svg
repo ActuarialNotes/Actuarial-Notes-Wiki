@@ -44,21 +44,47 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <defs>
     <pattern id="hvars154512" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="var(--s1)" stroke-width="1.2"/></pattern>
   </defs>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <rect x="44" y="270" width="280" height="85.8" fill="url(#hvars154512)" stroke="none"/>
-    <line x1="163" y1="355.8" x2="324" y2="204" stroke="var(--s1)" stroke-width="2.4" stroke-dasharray="7 5"/>
-    <path d="M44.0,266.7 L46.0,266.6 L48.0,266.5 L50.0,266.4 L52.0,266.3 L54.0,266.2 L56.0,266.1 L58.0,266.0 L60.0,265.9 L62.0,265.8 L64.0,265.6 L66.0,265.5 L68.0,265.4 L70.0,265.2 L72.0,265.1 L74.0,265.0 L76.0,264.8 L78.0,264.7 L80.0,264.5 L82.0,264.3 L84.0,264.2 L86.0,264.0 L88.0,263.8 L90.0,263.7 L92.0,263.5 L94.0,263.3 L96.0,263.1 L98.0,262.9 L100.0,262.7 L102.0,262.5 L104.0,262.3 L106.0,262.0 L108.0,261.8 L110.0,261.6 L112.0,261.3 L114.0,261.1 L116.0,260.8 L118.0,260.5 L120.0,260.3 L122.0,260.0 L124.0,259.7 L126.0,259.4 L128.0,259.1 L130.0,258.8 L132.0,258.4 L134.0,258.1 L136.0,257.8 L138.0,257.4 L140.0,257.1 L142.0,256.7 L144.0,256.3 L146.0,255.9 L148.0,255.5 L150.0,255.1 L152.0,254.6 L154.0,254.2 L156.0,253.7 L158.0,253.3 L160.0,252.8 L162.0,252.3 L164.0,251.8 L166.0,251.2 L168.0,250.7 L170.0,250.1 L172.0,249.5 L174.0,249.0 L176.0,248.3 L178.0,247.7 L180.0,247.1 L182.0,246.4 L184.0,245.7 L186.0,245.0 L188.0,244.3 L190.0,243.5 L192.0,242.8 L194.0,242.0 L196.0,241.2 L198.0,240.3 L200.0,239.5 L202.0,238.6 L204.0,237.7 L206.0,236.8 L208.0,235.8 L210.0,234.8 L212.0,233.8 L214.0,232.7 L216.0,231.6 L218.0,230.5 L220.0,229.4 L222.0,228.2 L224.0,227.0 L226.0,225.8 L228.0,224.5 L230.0,223.2 L232.0,221.8 L234.0,220.4 L236.0,219.0 L238.0,217.5 L240.0,216.0 L242.0,214.4 L244.0,212.8 L246.0,211.1 L248.0,209.4 L250.0,207.7 L252.0,205.9 L254.0,204.0 L256.0,202.1 L258.0,200.1 L260.0,198.1 L262.0,196.0 L264.0,193.9 L266.0,191.7 L268.0,189.4 L270.0,187.1 L272.0,184.6 L274.0,182.2 L276.0,179.6 L278.0,177.0 L280.0,174.3 L282.0,171.5 L284.0,168.7 L286.0,165.7 L288.0,162.7 L290.0,159.6 L292.0,156.4 L294.0,153.1 L296.0,149.7 L298.0,146.3 L300.0,142.7 L302.0,139.0 L304.0,135.2 L306.0,131.3 L308.0,127.3 L310.0,123.1 L312.0,118.9 L314.0,114.5 L316.0,110.0 L318.0,105.3 L320.0,100.6 L322.0,95.6 L324.0,90.6" fill="none" stroke="var(--s1)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-    <line x1="44" y1="270" x2="324" y2="270" stroke="var(--s1)" stroke-width="2"/>
-    <circle cx="93" cy="263.4" r="7" fill="var(--s1)" stroke="var(--surf)" stroke-width="2"/>
-    <text x="93.00" y="247.40" text-anchor="middle" class="bold" style="font-size:15.6px">0.10</text>
-    <text x="310.40" y="108.39" text-anchor="end" class="bold" style="font-size:18.0px"><tspan font-size="18.0">e</tspan><tspan font-size="13.0" dy="-7.56">η</tspan><tspan dy="7.56"></tspan></text>
-    <text x="309.40" y="243.08" text-anchor="start" class="bold" style="font-size:18.0px"><tspan font-size="18.0">η</tspan></text>
-    <text x="121.00" y="381.80" text-anchor="middle" class="bold" style="font-size:15.6px"><tspan font-size="15.6">μ &lt; 0</tspan></text>
+    <g class="aR" style="--d:0.15s"><rect x="44" y="270" width="280" height="85.8" fill="url(#hvars154512)" stroke="none"/></g>
+    <g class="aF" style="--d:0.34s"><line x1="163" y1="355.8" x2="324" y2="204" stroke="var(--s1)" stroke-width="2.4" stroke-dasharray="7 5"/></g>
+    <g class="aD" style="--d:0.44s"><path pathLength="1" d="M44.0,266.7 L46.0,266.6 L48.0,266.5 L50.0,266.4 L52.0,266.3 L54.0,266.2 L56.0,266.1 L58.0,266.0 L60.0,265.9 L62.0,265.8 L64.0,265.6 L66.0,265.5 L68.0,265.4 L70.0,265.2 L72.0,265.1 L74.0,265.0 L76.0,264.8 L78.0,264.7 L80.0,264.5 L82.0,264.3 L84.0,264.2 L86.0,264.0 L88.0,263.8 L90.0,263.7 L92.0,263.5 L94.0,263.3 L96.0,263.1 L98.0,262.9 L100.0,262.7 L102.0,262.5 L104.0,262.3 L106.0,262.0 L108.0,261.8 L110.0,261.6 L112.0,261.3 L114.0,261.1 L116.0,260.8 L118.0,260.5 L120.0,260.3 L122.0,260.0 L124.0,259.7 L126.0,259.4 L128.0,259.1 L130.0,258.8 L132.0,258.4 L134.0,258.1 L136.0,257.8 L138.0,257.4 L140.0,257.1 L142.0,256.7 L144.0,256.3 L146.0,255.9 L148.0,255.5 L150.0,255.1 L152.0,254.6 L154.0,254.2 L156.0,253.7 L158.0,253.3 L160.0,252.8 L162.0,252.3 L164.0,251.8 L166.0,251.2 L168.0,250.7 L170.0,250.1 L172.0,249.5 L174.0,249.0 L176.0,248.3 L178.0,247.7 L180.0,247.1 L182.0,246.4 L184.0,245.7 L186.0,245.0 L188.0,244.3 L190.0,243.5 L192.0,242.8 L194.0,242.0 L196.0,241.2 L198.0,240.3 L200.0,239.5 L202.0,238.6 L204.0,237.7 L206.0,236.8 L208.0,235.8 L210.0,234.8 L212.0,233.8 L214.0,232.7 L216.0,231.6 L218.0,230.5 L220.0,229.4 L222.0,228.2 L224.0,227.0 L226.0,225.8 L228.0,224.5 L230.0,223.2 L232.0,221.8 L234.0,220.4 L236.0,219.0 L238.0,217.5 L240.0,216.0 L242.0,214.4 L244.0,212.8 L246.0,211.1 L248.0,209.4 L250.0,207.7 L252.0,205.9 L254.0,204.0 L256.0,202.1 L258.0,200.1 L260.0,198.1 L262.0,196.0 L264.0,193.9 L266.0,191.7 L268.0,189.4 L270.0,187.1 L272.0,184.6 L274.0,182.2 L276.0,179.6 L278.0,177.0 L280.0,174.3 L282.0,171.5 L284.0,168.7 L286.0,165.7 L288.0,162.7 L290.0,159.6 L292.0,156.4 L294.0,153.1 L296.0,149.7 L298.0,146.3 L300.0,142.7 L302.0,139.0 L304.0,135.2 L306.0,131.3 L308.0,127.3 L310.0,123.1 L312.0,118.9 L314.0,114.5 L316.0,110.0 L318.0,105.3 L320.0,100.6 L322.0,95.6 L324.0,90.6" fill="none" stroke="var(--s1)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g>
+    <g class="aD" style="--d:0.69s;--l:281"><line x1="44" y1="270" x2="324" y2="270" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aP" style="--d:0.93s"><circle cx="93" cy="263.4" r="7" fill="var(--s1)" stroke="var(--surf)" stroke-width="2"/></g>
+    <g class="aF" style="--d:1.14s"><text x="93.00" y="247.40" text-anchor="middle" class="bold" style="font-size:15.6px">0.10</text></g>
+    <g class="aF" style="--d:1.24s"><text x="310.40" y="108.39" text-anchor="end" class="bold" style="font-size:18.0px"><tspan font-size="18.0">e</tspan><tspan font-size="13.0" dy="-7.56">η</tspan><tspan dy="7.56"></tspan></text></g>
+    <g class="aF" style="--d:1.35s"><text x="309.40" y="243.08" text-anchor="start" class="bold" style="font-size:18.0px"><tspan font-size="18.0">η</tspan></text></g>
+    <g class="aF" style="--d:1.45s"><text x="121.00" y="381.80" text-anchor="middle" class="bold" style="font-size:15.6px"><tspan font-size="15.6">μ &lt; 0</tspan></text></g>
   </g>
 </svg>

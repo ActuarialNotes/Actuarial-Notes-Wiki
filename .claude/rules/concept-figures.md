@@ -22,7 +22,9 @@ paths:
   concepts) draws the per-concept SVGs in `Media/Figures/` and inserts their embeds. Every
   figure is black and white in the **Mass** style (ink and ground only, no grey — the test
   fails one that draws grey); read `scripts/figures/BRIEF.md` before drawing one. The figures
-  are **generated** — edit the builder, not the SVG. See `docs/concept-figures.md`. In the app
+  are **generated** — edit the builder, not the SVG. See `docs/concept-figures.md`. Each figure
+  **plays in** once, piece by piece in drawing order (CSS in the SVG, written by `figure_kit.py`;
+  the finished picture must be the plain markup, and reduced motion gets no animation). In the app
   a figure is shown by default under a small **Hide figure** link at the top right that stays put and reads **Show figure** once hidden, one
   choice for the concept page and the reader (`components/wiki/FigureFold.tsx`,
   `hooks/useFiguresCollapsed.ts`; `docs/image-refresh-plan.md`).

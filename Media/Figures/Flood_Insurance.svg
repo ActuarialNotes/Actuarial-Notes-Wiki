@@ -44,28 +44,50 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <polygon points="283.64,328 340,328 340,388 320,388" fill="var(--s1)"/>
-    <line x1="147" y1="222" x2="338" y2="222" stroke="var(--s1)" stroke-width="2.5" stroke-dasharray="7 5"/>
-    <line x1="221.04" y1="276" x2="338" y2="276" stroke="var(--s1)" stroke-width="2.5" stroke-dasharray="7 5"/>
-    <polyline points="20,168 120,168 170,268 216,268 250,322 280,322 320,388" fill="none" stroke="var(--s1)" stroke-width="2.5"/>
-    <polygon points="30.32,147.56 30.32,167 57.68,167 57.68,147.56 44,132.44" fill="var(--s1)"/>
-    <rect x="40.76" y="156.2" width="6.48" height="10.8" fill="var(--surf)"/>
-    <polygon points="74.32,147.56 74.32,167 101.68,167 101.68,147.56 88,132.44" fill="var(--s1)"/>
-    <rect x="84.76" y="156.2" width="6.48" height="10.8" fill="var(--surf)"/>
-    <text x="66.00" y="128.00" text-anchor="middle" class="bold" style="font-size:14.4px">insurable</text>
-    <polygon points="179.32,247.56 179.32,267 206.68,267 206.68,247.56 193,232.44" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="189.76" y="256.2" width="6.48" height="10.8" fill="var(--s1)"/>
-    <polygon points="251.32,301.56 251.32,321 278.68,321 278.68,301.56 265,286.44" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="261.76" y="310.2" width="6.48" height="10.8" fill="var(--s1)"/>
-    <line x1="249" y1="288" x2="281" y2="320" stroke="var(--s1)" stroke-width="3.5" stroke-linecap="round"/>
-    <line x1="249" y1="320" x2="281" y2="288" stroke="var(--s1)" stroke-width="3.5" stroke-linecap="round"/>
-    <text x="214.00" y="242.00" text-anchor="start" class="bold" style="font-size:14.4px">priced high</text>
-    <text x="235.00" y="316.00" text-anchor="end" class="bold" style="font-size:14.4px">uninsurable</text>
-    <text x="338.00" y="214.00" text-anchor="end" class="bold" style="font-size:14.4px">rare flood</text>
-    <text x="338.00" y="268.00" text-anchor="end" class="bold" style="font-size:14.4px">frequent flood</text>
+    <g class="aW" style="--d:0.15s"><polygon points="283.64,328 340,328 340,388 320,388" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:0.31s"><line x1="147" y1="222" x2="338" y2="222" stroke="var(--s1)" stroke-width="2.5" stroke-dasharray="7 5"/></g>
+    <g class="aF" style="--d:0.36s"><line x1="221.04" y1="276" x2="338" y2="276" stroke="var(--s1)" stroke-width="2.5" stroke-dasharray="7 5"/></g>
+    <g class="aD" style="--d:0.42s;--l:429.79"><polyline points="20,168 120,168 170,268 216,268 250,322 280,322 320,388" fill="none" stroke="var(--s1)" stroke-width="2.5"/></g>
+    <g class="aP" style="--d:0.55s"><g><polygon points="30.32,147.56 30.32,167 57.68,167 57.68,147.56 44,132.44" fill="var(--s1)"/><rect x="40.76" y="156.2" width="6.48" height="10.8" fill="var(--surf)"/></g></g>
+    <g class="aP" style="--d:0.65s"><g><polygon points="74.32,147.56 74.32,167 101.68,167 101.68,147.56 88,132.44" fill="var(--s1)"/><rect x="84.76" y="156.2" width="6.48" height="10.8" fill="var(--surf)"/></g></g>
+    <g class="aF" style="--d:0.76s"><text x="66.00" y="128.00" text-anchor="middle" class="bold" style="font-size:14.4px">insurable</text></g>
+    <g class="aP" style="--d:0.82s"><g><polygon points="179.32,247.56 179.32,267 206.68,267 206.68,247.56 193,232.44" fill="none" stroke="var(--s1)" stroke-width="2"/><rect x="189.76" y="256.2" width="6.48" height="10.8" fill="var(--s1)"/></g></g>
+    <g class="aP" style="--d:0.92s"><g><polygon points="251.32,301.56 251.32,321 278.68,321 278.68,301.56 265,286.44" fill="none" stroke="var(--s1)" stroke-width="2"/><rect x="261.76" y="310.2" width="6.48" height="10.8" fill="var(--s1)"/></g></g>
+    <g class="aD" style="--d:1.03s;--l:46.25"><line x1="249" y1="288" x2="281" y2="320" stroke="var(--s1)" stroke-width="3.5" stroke-linecap="round"/></g>
+    <g class="aD" style="--d:1.16s;--l:46.25"><line x1="249" y1="320" x2="281" y2="288" stroke="var(--s1)" stroke-width="3.5" stroke-linecap="round"/></g>
+    <g class="aF" style="--d:1.29s"><text x="214.00" y="242.00" text-anchor="start" class="bold" style="font-size:14.4px">priced high</text></g>
+    <g class="aF" style="--d:1.34s"><text x="235.00" y="316.00" text-anchor="end" class="bold" style="font-size:14.4px">uninsurable</text></g>
+    <g class="aF" style="--d:1.4s"><text x="338.00" y="214.00" text-anchor="end" class="bold" style="font-size:14.4px">rare flood</text></g>
+    <g class="aF" style="--d:1.45s"><text x="338.00" y="268.00" text-anchor="end" class="bold" style="font-size:14.4px">frequent flood</text></g>
   </g>
 </svg>

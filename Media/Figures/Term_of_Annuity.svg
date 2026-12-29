@@ -44,37 +44,63 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <line x1="64" y1="318" x2="300" y2="318" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="72" y1="318" x2="72" y2="324" stroke="var(--s1)" stroke-width="2"/>
-    <text x="72.00" y="340.00" text-anchor="middle" style="font-size:14.4px">0</text>
-    <line x1="116" y1="318" x2="116" y2="324" stroke="var(--s1)" stroke-width="2"/>
-    <text x="116.00" y="340.00" text-anchor="middle" style="font-size:14.4px">1</text>
-    <line x1="160" y1="318" x2="160" y2="324" stroke="var(--s1)" stroke-width="2"/>
-    <text x="160.00" y="340.00" text-anchor="middle" style="font-size:14.4px">2</text>
-    <line x1="204" y1="318" x2="204" y2="324" stroke="var(--s1)" stroke-width="2"/>
-    <text x="204.00" y="340.00" text-anchor="middle" style="font-size:14.4px">3</text>
-    <line x1="248" y1="318" x2="248" y2="324" stroke="var(--s1)" stroke-width="2"/>
-    <text x="248.00" y="340.00" text-anchor="middle" style="font-size:14.4px">4</text>
-    <line x1="292" y1="318" x2="292" y2="324" stroke="var(--s1)" stroke-width="2"/>
-    <text x="292.00" y="340.00" text-anchor="middle" style="font-size:14.4px">5</text>
-    <rect x="103" y="226.8" width="26" height="91.2" fill="var(--s1)"/>
-    <text x="116.00" y="248.80" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)">1</text>
-    <rect x="147" y="226.8" width="26" height="91.2" fill="var(--s1)"/>
-    <text x="160.00" y="248.80" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)">2</text>
-    <rect x="191" y="226.8" width="26" height="91.2" fill="var(--s1)"/>
-    <text x="204.00" y="248.80" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)">3</text>
-    <rect x="235" y="226.8" width="26" height="91.2" fill="var(--s1)"/>
-    <text x="248.00" y="248.80" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)">4</text>
-    <rect x="279" y="226.8" width="26" height="91.2" fill="var(--s1)"/>
-    <text x="292.00" y="248.80" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)">5</text>
-    <line x1="72" y1="366" x2="292" y2="366" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="72" y1="358" x2="72" y2="374" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="292" y1="358" x2="292" y2="374" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="150" y="354" width="60" height="24" fill="var(--surf)"/>
-    <text x="180.00" y="372.00" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">n = 5</tspan></text>
+    <g class="aD" style="--d:0.15s;--l:237"><line x1="64" y1="318" x2="300" y2="318" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:0.27s;--l:7"><line x1="72" y1="318" x2="72" y2="324" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.39s"><text x="72.00" y="340.00" text-anchor="middle" style="font-size:14.4px">0</text></g>
+    <g class="aD" style="--d:0.44s;--l:7"><line x1="116" y1="318" x2="116" y2="324" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.56s"><text x="116.00" y="340.00" text-anchor="middle" style="font-size:14.4px">1</text></g>
+    <g class="aD" style="--d:0.61s;--l:7"><line x1="160" y1="318" x2="160" y2="324" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.73s"><text x="160.00" y="340.00" text-anchor="middle" style="font-size:14.4px">2</text></g>
+    <g class="aD" style="--d:0.78s;--l:7"><line x1="204" y1="318" x2="204" y2="324" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.9s"><text x="204.00" y="340.00" text-anchor="middle" style="font-size:14.4px">3</text></g>
+    <g class="aD" style="--d:0.95s;--l:7"><line x1="248" y1="318" x2="248" y2="324" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:1.07s"><text x="248.00" y="340.00" text-anchor="middle" style="font-size:14.4px">4</text></g>
+    <g class="aD" style="--d:1.12s;--l:7"><line x1="292" y1="318" x2="292" y2="324" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:1.24s"><text x="292.00" y="340.00" text-anchor="middle" style="font-size:14.4px">5</text></g>
+    <g class="aU" style="--d:1.29s"><rect x="103" y="226.8" width="26" height="91.2" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:1.38s"><text x="116.00" y="248.80" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)">1</text></g>
+    <g class="aU" style="--d:1.43s"><rect x="147" y="226.8" width="26" height="91.2" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:1.52s"><text x="160.00" y="248.80" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)">2</text></g>
+    <g class="aU" style="--d:1.57s"><rect x="191" y="226.8" width="26" height="91.2" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:1.66s"><text x="204.00" y="248.80" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)">3</text></g>
+    <g class="aU" style="--d:1.71s"><rect x="235" y="226.8" width="26" height="91.2" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:1.8s"><text x="248.00" y="248.80" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)">4</text></g>
+    <g class="aU" style="--d:1.85s"><rect x="279" y="226.8" width="26" height="91.2" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:1.94s"><text x="292.00" y="248.80" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)">5</text></g>
+    <g class="aD" style="--d:1.99s;--l:221"><line x1="72" y1="366" x2="292" y2="366" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:2.11s;--l:17"><line x1="72" y1="358" x2="72" y2="374" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:2.23s;--l:17"><line x1="292" y1="358" x2="292" y2="374" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:2.35s"><rect x="150" y="354" width="60" height="24" fill="var(--surf)"/></g>
+    <g class="aF" style="--d:2.4s"><text x="180.00" y="372.00" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">n = 5</tspan></text></g>
   </g>
 </svg>

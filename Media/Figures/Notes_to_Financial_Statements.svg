@@ -44,33 +44,53 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <rect x="58" y="232" width="70" height="116" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <text x="93.00" y="295.00" text-anchor="middle" class="bold" style="font-size:15.6px">PV</text>
-    <rect x="58" y="132" width="70" height="100" fill="var(--s1)"/>
-    <text x="93.00" y="187.00" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)">RA</text>
-    <text x="93.00" y="372.00" text-anchor="middle" class="bold" style="font-size:13.2px">insurer A</text>
-    <polygon points="145.6,162 165.6,162 174.4,170.8 174.4,202 145.6,202" fill="var(--s1)"/>
-    <line x1="152" y1="178.8" x2="168" y2="178.8" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/>
-    <line x1="152" y1="185.6" x2="168" y2="185.6" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/>
-    <line x1="152" y1="192.4" x2="162.4" y2="192.4" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/>
-    <line x1="130" y1="182" x2="144" y2="182" stroke="var(--s1)" stroke-width="2"/>
-    <text x="160.00" y="152.00" text-anchor="middle" class="bold" style="font-size:13.2px">note</text>
-    <rect x="196" y="232" width="70" height="116" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <text x="231.00" y="295.00" text-anchor="middle" class="bold" style="font-size:15.6px">PV</text>
-    <rect x="196" y="184" width="70" height="48" fill="var(--s1)"/>
-    <text x="231.00" y="213.00" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)">RA</text>
-    <text x="231.00" y="372.00" text-anchor="middle" class="bold" style="font-size:13.2px">insurer B</text>
-    <polygon points="283.6,188 303.6,188 312.4,196.8 312.4,228 283.6,228" fill="var(--s1)"/>
-    <line x1="290" y1="204.8" x2="306" y2="204.8" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/>
-    <line x1="290" y1="211.6" x2="306" y2="211.6" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/>
-    <line x1="290" y1="218.4" x2="300.4" y2="218.4" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/>
-    <line x1="268" y1="208" x2="282" y2="208" stroke="var(--s1)" stroke-width="2"/>
-    <text x="298.00" y="178.00" text-anchor="middle" class="bold" style="font-size:13.2px">note</text>
-    <line x1="46" y1="232" x2="276" y2="232" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
-    <line x1="44" y1="348" x2="316" y2="348" stroke="var(--s1)" stroke-width="2"/>
+    <g class="aD" style="--d:0.15s;--l:373"><rect x="58" y="232" width="70" height="116" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.27s"><text x="93.00" y="295.00" text-anchor="middle" class="bold" style="font-size:15.6px">PV</text></g>
+    <g class="aU" style="--d:0.32s"><rect x="58" y="132" width="70" height="100" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:0.41s"><text x="93.00" y="187.00" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)">RA</text></g>
+    <g class="aF" style="--d:0.46s"><text x="93.00" y="372.00" text-anchor="middle" class="bold" style="font-size:13.2px">insurer A</text></g>
+    <g class="aP" style="--d:0.51s"><g><polygon points="145.6,162 165.6,162 174.4,170.8 174.4,202 145.6,202" fill="var(--s1)"/><line x1="152" y1="178.8" x2="168" y2="178.8" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/><line x1="152" y1="185.6" x2="168" y2="185.6" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/><line x1="152" y1="192.4" x2="162.4" y2="192.4" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/></g></g>
+    <g class="aD" style="--d:0.61s;--l:15"><line x1="130" y1="182" x2="144" y2="182" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.73s"><text x="160.00" y="152.00" text-anchor="middle" class="bold" style="font-size:13.2px">note</text></g>
+    <g class="aD" style="--d:0.78s;--l:373"><rect x="196" y="232" width="70" height="116" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.9s"><text x="231.00" y="295.00" text-anchor="middle" class="bold" style="font-size:15.6px">PV</text></g>
+    <g class="aU" style="--d:0.95s"><rect x="196" y="184" width="70" height="48" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:1.04s"><text x="231.00" y="213.00" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)">RA</text></g>
+    <g class="aF" style="--d:1.09s"><text x="231.00" y="372.00" text-anchor="middle" class="bold" style="font-size:13.2px">insurer B</text></g>
+    <g class="aP" style="--d:1.14s"><g><polygon points="283.6,188 303.6,188 312.4,196.8 312.4,228 283.6,228" fill="var(--s1)"/><line x1="290" y1="204.8" x2="306" y2="204.8" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/><line x1="290" y1="211.6" x2="306" y2="211.6" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/><line x1="290" y1="218.4" x2="300.4" y2="218.4" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/></g></g>
+    <g class="aD" style="--d:1.24s;--l:15"><line x1="268" y1="208" x2="282" y2="208" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:1.36s"><text x="298.00" y="178.00" text-anchor="middle" class="bold" style="font-size:13.2px">note</text></g>
+    <g class="aF" style="--d:1.41s"><line x1="46" y1="232" x2="276" y2="232" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/></g>
+    <g class="aD" style="--d:1.46s;--l:273"><line x1="44" y1="348" x2="316" y2="348" stroke="var(--s1)" stroke-width="2"/></g>
   </g>
 </svg>

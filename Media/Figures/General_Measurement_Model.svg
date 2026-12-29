@@ -44,26 +44,52 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <defs>
     <marker id="ahvars1" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--s1)"/></marker>
   </defs>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <rect x="70" y="176" width="104" height="176" fill="var(--s1)"/>
-    <rect x="70" y="156" width="104" height="20" fill="var(--s1)"/>
-    <rect x="70" y="112" width="104" height="44" fill="var(--s1)"/>
-    <line x1="70" y1="176" x2="174" y2="176" stroke="var(--surf)" stroke-width="3"/>
-    <line x1="70" y1="156" x2="174" y2="156" stroke="var(--surf)" stroke-width="3"/>
-    <text x="122.00" y="260.00" text-anchor="middle" class="bold" style="font-size:16.8px;fill:var(--surf)">PV</text>
-    <text x="122.00" y="282.00" text-anchor="middle" class="bold" style="font-size:16.8px;fill:var(--surf)">44</text>
-    <text x="122.00" y="171.00" text-anchor="middle" class="bold" style="font-size:13.2px;fill:var(--surf)">RA 5</text>
-    <text x="122.00" y="140.00" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)">CSM 11</text>
-    <text x="122.00" y="100.00" text-anchor="middle" class="bold" style="font-size:14.4px">liability 60</text>
-    <path d="M186,338 C250,338 250,126.0 200,126.0" fill="none" stroke="var(--s1)" stroke-width="2.5"/>
-    <line x1="202.00" y1="126.00" x2="188.00" y2="126.00" fill="none" stroke="var(--s1)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ahvars1)"/>
-    <text x="288.00" y="228.00" text-anchor="middle" class="bold" style="font-size:14.4px">remeasured</text>
-    <text x="288.00" y="248.00" text-anchor="middle" class="bold" style="font-size:14.4px">each period</text>
+    <g class="aU" style="--d:0.15s"><rect x="70" y="176" width="104" height="176" fill="var(--s1)"/></g>
+    <g class="aR" style="--d:0.27s"><rect x="70" y="156" width="104" height="20" fill="var(--s1)"/></g>
+    <g class="aR" style="--d:0.4s"><rect x="70" y="112" width="104" height="44" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:0.52s"><line x1="70" y1="176" x2="174" y2="176" stroke="var(--surf)" stroke-width="3"/></g>
+    <g class="aF" style="--d:0.59s"><line x1="70" y1="156" x2="174" y2="156" stroke="var(--surf)" stroke-width="3"/></g>
+    <g class="aF" style="--d:0.66s"><text x="122.00" y="260.00" text-anchor="middle" class="bold" style="font-size:16.8px;fill:var(--surf)">PV</text></g>
+    <g class="aF" style="--d:0.73s"><text x="122.00" y="282.00" text-anchor="middle" class="bold" style="font-size:16.8px;fill:var(--surf)">44</text></g>
+    <g class="aF" style="--d:0.8s"><text x="122.00" y="171.00" text-anchor="middle" class="bold" style="font-size:13.2px;fill:var(--surf)">RA 5</text></g>
+    <g class="aF" style="--d:0.87s"><text x="122.00" y="140.00" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)">CSM 11</text></g>
+    <g class="aF" style="--d:0.94s"><text x="122.00" y="100.00" text-anchor="middle" class="bold" style="font-size:14.4px">liability 60</text></g>
+    <g class="aD" style="--d:1.01s"><path pathLength="1" d="M186,338 C250,338 250,126.0 200,126.0" fill="none" stroke="var(--s1)" stroke-width="2.5"/></g>
+    <g class="aA" style="--d:1.17s;--x:5.6px;--y:0px"><line x1="202.00" y1="126.00" x2="188.00" y2="126.00" fill="none" stroke="var(--s1)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ahvars1)"/></g>
+    <g class="aF" style="--d:1.38s"><text x="288.00" y="228.00" text-anchor="middle" class="bold" style="font-size:14.4px">remeasured</text></g>
+    <g class="aF" style="--d:1.45s"><text x="288.00" y="248.00" text-anchor="middle" class="bold" style="font-size:14.4px">each period</text></g>
   </g>
 </svg>

@@ -39,6 +39,8 @@ and builders draw into the fixed box `(BX0, BY0)-(BX1, BY1)` inside it.
 from __future__ import annotations
 
 import math
+import re
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -152,6 +154,126 @@ text {
 
 STYLE = (_THEME_RULES + _RULES).strip()
 
+# ── motion ───────────────────────────────────────────────────────────────────
+# A figure that animates builds itself up in the order its builder drew it, one
+# piece after another, and then holds: the finished picture is the plain SVG,
+# and each piece only has a hidden *start* (`from`) it plays in from, held
+# through its delay (`backwards`). So a renderer that runs no animation (a
+# rasteriser, a print, a canvas) and a reader who asked for less motion both get
+# the finished figure, never an empty card. CSS animation is the only motion an
+# `<img>` allows: the embedded document runs no script.
+#
+# The kinds, by the class a piece's wrapper carries:
+#     aF  fade     a label, a dashed line, a cut in the ground's colour
+#     aD  draw     a line or an outline, drawn from its start to its end
+#     aU  rise     a bar growing up from the line it stands on
+#     aR  run      a bar growing rightwards from its left edge
+#     aP  pop      a disc or a pictogram, from its centre
+#     aW  sweep    an area revealed left to right, as it accumulates
+#     aA  travel   an arrow, moving a short way along its own direction
+MOTION_EASE = "cubic-bezier(0.25, 0.6, 0.3, 1)"   # the app's travel curve (style guide §9)
+MOTION_START = 0.15       # s before the first piece
+MOTION_SPAN = 2.8         # s by which the last piece has started, however many there are
+MOTION_MIN_SPAN = 1.3     # ...and no sooner than this, so a figure of five pieces can be followed
+MOTION_STRETCH = 2.5      # the most a short figure's gaps are stretched to get there
+MOTION_BEAT = 0.4         # the pause `Fig.beat()` adds
+# kind → (seconds it takes, seconds before the next piece starts)
+MOTION = {"F": (0.35, 0.05), "D": (0.6, 0.12), "U": (0.5, 0.09), "R": (0.5, 0.09),
+          "P": (0.4, 0.10), "W": (0.7, 0.15), "A": (0.45, 0.15)}
+
+MOTION_STYLE = f"""
+@media (prefers-reduced-motion: no-preference) {{
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {{
+    animation: aF 0.35s {MOTION_EASE} var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }}
+  .aD {{ animation-name: aD; animation-duration: 0.6s; }}
+  .aU {{ animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }}
+  .aR {{ animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }}
+  .aP {{ animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }}
+  .aW {{ animation-name: aW; animation-duration: 0.7s; }}
+  .aA {{ animation-name: aA; animation-duration: 0.45s; }}
+  @keyframes aF {{ from {{ opacity: 0; }} }}
+  @keyframes aD {{
+    from {{ stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }}
+    10% {{ opacity: 1; }}
+    to {{ stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }}
+  }}
+  @keyframes aU {{ from {{ transform: scaleY(0); }} }}
+  @keyframes aR {{ from {{ transform: scaleX(0); }} }}
+  @keyframes aP {{ from {{ transform: scale(0.4); opacity: 0; }} }}
+  @keyframes aW {{
+    from {{ clip-path: inset(-6px 100% -6px -6px); }}
+    to {{ clip-path: inset(-6px); }}
+  }}
+  @keyframes aA {{ from {{ transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; }} }}
+}}"""
+
+_LINE_CLASSES = {"curve", "thin", "axis", "tick", "rule", "grid"}
+
+
+def _attr(tag: str, name: str) -> str | None:
+    m = re.search(rf'\s{name}="([^"]*)"', tag)
+    return m.group(1) if m else None
+
+
+def stroke_length(part: str) -> float | None:
+    """The length of a line or outline, for the dash that draws it. At least
+    the true length (a longer dash draws the same line); None for a `<path>`,
+    whose length is not worked out here and is set with `pathLength` instead."""
+    m = re.match(r"\s*<(\w+)[^>]*>", part)
+    tag, head = m.group(1), m.group(0)
+    num = lambda k: float(_attr(head, k) or 0)
+    if tag == "line":
+        return math.hypot(num("x2") - num("x1"), num("y2") - num("y1"))
+    if tag == "rect":
+        return 2 * (num("width") + num("height"))
+    if tag == "circle":
+        return 2 * math.pi * num("r")
+    if tag == "ellipse":
+        return 2 * math.pi * max(num("rx"), num("ry"))
+    if tag in ("polyline", "polygon"):
+        pts = [tuple(map(float, p.split(","))) for p in (_attr(head, "points") or "").split()]
+        if tag == "polygon" and pts:
+            pts.append(pts[0])
+        return sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:]))
+    return None
+
+
+def infer_motion(part: str) -> tuple[str, dict]:
+    """How a drawn piece plays in when its builder did not say: read off what
+    the piece is. A bar rises, a line draws, an area sweeps, a label fades."""
+    m = re.match(r"\s*<(\w+)[^>]*>", part)
+    if not m:
+        return "F", {}
+    tag, head = m.group(1), m.group(0)
+    if tag in ("text", "g"):
+        return "F", {}
+    classes = set((_attr(head, "class") or "").split())
+    fill = _attr(head, "fill")
+    stroke = _attr(head, "stroke")
+    dashed = "stroke-dasharray" in head or bool(classes & {"dash", "dot"})
+    stroked = (stroke not in (None, "none")) or bool(classes & _LINE_CLASSES)
+    if tag in ("line", "polyline") or (tag == "path" and "curve" in classes and fill is None):
+        filled = False
+    else:
+        filled = fill != "none"
+    if "marker-end" in head and tag == "line":
+        x1, y1, x2, y2 = (float(_attr(head, k) or 0) for k in ("x1", "y1", "x2", "y2"))
+        d = math.hypot(x2 - x1, y2 - y1) or 1
+        back = min(16.0, d * 0.4)
+        return "A", {"x": -(x2 - x1) / d * back, "y": -(y2 - y1) / d * back}
+    if not filled:
+        return ("F", {}) if dashed or not stroked else ("D", {})
+    if fill == "var(--surf)":
+        return "F", {}
+    if tag == "rect":
+        w, h = float(_attr(head, "width") or 0), float(_attr(head, "height") or 0)
+        return ("R" if w > 2 * h else "U"), {}
+    if tag in ("circle", "ellipse"):
+        return "P", {}
+    return "W", {}
+
 
 def _fmt(v: float) -> str:
     """Trim float noise so the SVG stays small and diff-friendly."""
@@ -186,10 +308,92 @@ class Fig:
     parts: list[str] = field(default_factory=list)
     defs: list[str] = field(default_factory=list)
     _marker_ids: set[str] = field(default_factory=set)
+    # Motion (see MOTION_STYLE). `animate` is off for a plain Fig, so anything
+    # else drawn with this kit stays a still. `_motion[i]` is what the builder
+    # said about parts[i]: (kind or None, options, pause before it).
+    animate: bool = False
+    _motion: list[tuple] = field(default_factory=list)
+    _kind: str | None = None
+    _opts: dict = field(default_factory=dict)
+    _pause: float = 0.0
 
     # -- primitives ----------------------------------------------------------
     def raw(self, s: str) -> None:
         self.parts.append(s)
+        self._motion.append((self._kind, dict(self._opts), self._pause))
+        self._pause = 0.0
+
+    # -- motion --------------------------------------------------------------
+    def beat(self, pause: float = MOTION_BEAT) -> None:
+        """A pause before the next piece: the break between two steps of the idea."""
+        self._pause += pause
+
+    @contextmanager
+    def motion(self, kind: str, **opts):
+        """Everything drawn inside plays in as `kind` (a key of MOTION), instead
+        of what `infer_motion` would read off each piece."""
+        before = (self._kind, self._opts)
+        self._kind, self._opts = kind, opts
+        try:
+            yield
+        finally:
+            self._kind, self._opts = before
+
+    @contextmanager
+    def group(self, kind: str = "P", **opts):
+        """Everything drawn inside is one piece (a pictogram, a tile of small
+        squares) and plays in together as `kind`."""
+        start = len(self.parts)
+        pause, self._pause = self._pause, 0.0
+        try:
+            yield
+        finally:
+            inner = self.parts[start:]
+            del self.parts[start:]
+            del self._motion[start:]
+            if inner:
+                self.parts.append("<g>" + "".join(inner) + "</g>")
+                self._motion.append((kind, opts, pause))
+
+    def _animated_parts(self) -> list[str]:
+        """Each part in a wrapper carrying its kind and its delay. The delays
+        run in drawing order and are squeezed to MOTION_SPAN, so a figure of
+        eighty pieces takes no longer than one of eight, and stretched for a
+        figure of very few."""
+        plan, t = [], 0.0
+        for part, (kind, opts, pause) in zip(self.parts, self._motion):
+            if part.count("<g") != part.count("</g>"):
+                # a builder opening or closing a group of its own (a clip, a
+                # rotation): left as it is, and the pieces inside play in
+                plan.append((part, None, {}, t))
+                continue
+            if kind is None:
+                kind, opts = infer_motion(part)
+            t += pause
+            plan.append((part, kind, opts, t))
+            t += MOTION[kind][1]
+        last = max((t for _, kind, _, t in plan if kind), default=0.0)
+        squeeze = 1.0
+        if last:
+            squeeze = min(max(1.0, min(MOTION_STRETCH, MOTION_MIN_SPAN / last)),
+                          MOTION_SPAN / last)
+        out = []
+        for part, kind, opts, t in plan:
+            if kind is None:
+                out.append(part)
+                continue
+            style = f"--d:{_fmt(MOTION_START + t * squeeze)}s"
+            if kind == "A":
+                style += f";--x:{_fmt(opts.get('x', 0))}px;--y:{_fmt(opts.get('y', 0))}px"
+            if kind == "D":
+                # one dash as long as the line, slid along it
+                length = stroke_length(part)
+                if length is None:
+                    part = re.sub(r"<path\b", '<path pathLength="1"', part)
+                else:
+                    style += f";--l:{_fmt(length + 1)}"
+            out.append(f'<g class="a{kind}" style="{style}">{part}</g>')
+        return out
 
     def rect(self, x, y, w, h, cls="", rx=None, **kw) -> None:
         self.raw(
@@ -321,14 +525,15 @@ class Fig:
         since a marker takes its custom properties from where it is defined
         rather than from the element referencing it.
         """
-        body = "\n    ".join(self.parts)
+        body = "\n    ".join(self._animated_parts() if self.animate else self.parts)
+        style = STYLE + (MOTION_STYLE if self.animate else "")
         defs = ("\n  <defs>\n    " + "\n    ".join(self.defs) + "\n  </defs>") if self.defs else ""
         title = f"\n  <title>{escape(self.alt)}</title>" if self.alt else ""
         return (
             f'<svg xmlns="http://www.w3.org/2000/svg" '
             f'viewBox="0 {_fmt(self.oy)} {_fmt(self.w)} {_fmt(self.h)}" '
             f'width="{_fmt(self.w)}" height="{_fmt(self.h)}" role="img">{title}\n'
-            f"  <style>{STYLE}</style>\n"
+            f"  <style>{style}</style>\n"
             f"  {THEME_ANCHORS}{defs}\n"
             f'  <g class="art">\n'
             f'    <rect class="card" x="0.6" y="{_fmt(self.oy + 0.6)}" width="{_fmt(self.w - 1.2)}" '

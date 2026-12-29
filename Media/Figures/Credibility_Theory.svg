@@ -44,25 +44,51 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <text x="44.00" y="116.00" text-anchor="start" class="bold" style="font-size:15.6px">own data</text>
-    <rect x="44" y="128" width="137.96" height="40" fill="var(--s1)"/>
-    <rect x="181.96" y="129" width="123.04" height="38" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
-    <text x="112.98" y="155.00" text-anchor="middle" class="bold" style="font-size:18.0px;fill:var(--surf)"><tspan font-size="18.0">Z</tspan></text>
-    <text x="314.00" y="155.00" text-anchor="start" class="bold" style="font-size:16.8px">420</text>
-    <text x="44.00" y="200.00" text-anchor="start" class="bold" style="font-size:15.6px">complement</text>
-    <rect x="45" y="213" width="110.23" height="38" fill="none" stroke="var(--s1)" stroke-width="3"/>
-    <rect x="156.23" y="213" width="123.82" height="38" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
-    <text x="100.11" y="239.00" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">1 − Z</tspan></text>
-    <text x="289.05" y="239.00" text-anchor="start" class="bold" style="font-size:16.8px">380</text>
-    <text x="44.00" y="308.00" text-anchor="start" class="bold" style="font-size:15.6px">estimate</text>
-    <rect x="44" y="320" width="137.96" height="48" fill="var(--s1)"/>
-    <rect x="184.96" y="321" width="111.23" height="46" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <text x="112.98" y="351.00" text-anchor="middle" class="bold" style="font-size:16.8px;fill:var(--surf)">221</text>
-    <text x="240.07" y="351.00" text-anchor="middle" class="bold" style="font-size:16.8px">180</text>
-    <text x="306.19" y="351.00" text-anchor="start" class="bold" style="font-size:20.4px">401</text>
+    <g class="aF" style="--d:0.15s"><text x="44.00" y="116.00" text-anchor="start" class="bold" style="font-size:15.6px">own data</text></g>
+    <g class="aR" style="--d:0.22s"><rect x="44" y="128" width="137.96" height="40" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:0.34s"><rect x="181.96" y="129" width="123.04" height="38" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/></g>
+    <g class="aF" style="--d:0.4s"><text x="112.98" y="155.00" text-anchor="middle" class="bold" style="font-size:18.0px;fill:var(--surf)"><tspan font-size="18.0">Z</tspan></text></g>
+    <g class="aF" style="--d:0.47s"><text x="314.00" y="155.00" text-anchor="start" class="bold" style="font-size:16.8px">420</text></g>
+    <g class="aF" style="--d:0.54s"><text x="44.00" y="200.00" text-anchor="start" class="bold" style="font-size:15.6px">complement</text></g>
+    <g class="aD" style="--d:0.61s;--l:297.46"><rect x="45" y="213" width="110.23" height="38" fill="none" stroke="var(--s1)" stroke-width="3"/></g>
+    <g class="aF" style="--d:0.77s"><rect x="156.23" y="213" width="123.82" height="38" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/></g>
+    <g class="aF" style="--d:0.83s"><text x="100.11" y="239.00" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">1 − Z</tspan></text></g>
+    <g class="aF" style="--d:0.9s"><text x="289.05" y="239.00" text-anchor="start" class="bold" style="font-size:16.8px">380</text></g>
+    <g class="aF" style="--d:0.97s"><text x="44.00" y="308.00" text-anchor="start" class="bold" style="font-size:15.6px">estimate</text></g>
+    <g class="aR" style="--d:1.03s"><rect x="44" y="320" width="137.96" height="48" fill="var(--s1)"/></g>
+    <g class="aD" style="--d:1.16s;--l:315.46"><rect x="184.96" y="321" width="111.23" height="46" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:1.32s"><text x="112.98" y="351.00" text-anchor="middle" class="bold" style="font-size:16.8px;fill:var(--surf)">221</text></g>
+    <g class="aF" style="--d:1.38s"><text x="240.07" y="351.00" text-anchor="middle" class="bold" style="font-size:16.8px">180</text></g>
+    <g class="aF" style="--d:1.45s"><text x="306.19" y="351.00" text-anchor="start" class="bold" style="font-size:20.4px">401</text></g>
   </g>
 </svg>

@@ -44,47 +44,69 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <polygon points="150,101.2 180,82 210,101.2" fill="var(--s1)"/>
-    <rect x="150" y="104.8" width="60" height="37.2" fill="var(--s1)"/>
-    <rect x="158.4" y="110.8" width="7.2" height="25.2" fill="var(--surf)" stroke="none" stroke-width="2"/>
-    <rect x="176.4" y="110.8" width="7.2" height="25.2" fill="var(--surf)" stroke="none" stroke-width="2"/>
-    <rect x="194.4" y="110.8" width="7.2" height="25.2" fill="var(--surf)" stroke="none" stroke-width="2"/>
-    <text x="180.00" y="166.00" text-anchor="middle" class="bold" style="font-size:15.6px">OSFI</text>
-    <text x="36.00" y="196.00" text-anchor="start" class="bold" style="font-size:14.4px">principles</text>
-    <rect x="42" y="208" width="84" height="52" rx="10" fill="var(--s1)"/>
-    <text x="84.00" y="240.00" text-anchor="middle" class="bold" style="font-size:16.8px;fill:var(--surf)">ORSA</text>
-    <rect x="138" y="208" width="84" height="52" rx="10" fill="var(--s1)"/>
-    <text x="180.00" y="240.00" text-anchor="middle" class="bold" style="font-size:16.8px;fill:var(--surf)">FCT</text>
-    <rect x="234" y="208" width="84" height="52" rx="10" fill="var(--s1)"/>
-    <text x="276.00" y="240.00" text-anchor="middle" class="bold" style="font-size:16.8px;fill:var(--surf)"><tspan font-size="16.8">B-15</tspan></text>
-    <rect x="42" y="274" width="276" height="58" rx="4" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="54" y1="274" x2="54" y2="283" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="66" y1="274" x2="66" y2="283" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="78" y1="274" x2="78" y2="283" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="90" y1="274" x2="90" y2="283" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="102" y1="274" x2="102" y2="290" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="114" y1="274" x2="114" y2="283" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="126" y1="274" x2="126" y2="283" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="138" y1="274" x2="138" y2="283" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="150" y1="274" x2="150" y2="283" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="162" y1="274" x2="162" y2="290" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="174" y1="274" x2="174" y2="283" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="186" y1="274" x2="186" y2="283" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="198" y1="274" x2="198" y2="283" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="210" y1="274" x2="210" y2="283" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="222" y1="274" x2="222" y2="290" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="234" y1="274" x2="234" y2="283" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="246" y1="274" x2="246" y2="283" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="258" y1="274" x2="258" y2="283" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="270" y1="274" x2="270" y2="283" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="282" y1="274" x2="282" y2="290" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="294" y1="274" x2="294" y2="283" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="306" y1="274" x2="306" y2="283" stroke="var(--s1)" stroke-width="2"/>
-    <text x="180.00" y="318.00" text-anchor="middle" class="bold" style="font-size:16.8px">MCT</text>
-    <text x="36.00" y="354.00" text-anchor="start" class="bold" style="font-size:14.4px">rules</text>
+    <g class="aP" style="--d:0.15s"><g><polygon points="150,101.2 180,82 210,101.2" fill="var(--s1)"/><rect x="150" y="104.8" width="60" height="37.2" fill="var(--s1)"/><rect x="158.4" y="110.8" width="7.2" height="25.2" fill="var(--surf)" stroke="none" stroke-width="2"/><rect x="176.4" y="110.8" width="7.2" height="25.2" fill="var(--surf)" stroke="none" stroke-width="2"/><rect x="194.4" y="110.8" width="7.2" height="25.2" fill="var(--surf)" stroke="none" stroke-width="2"/></g></g>
+    <g class="aF" style="--d:0.23s"><text x="180.00" y="166.00" text-anchor="middle" class="bold" style="font-size:15.6px">OSFI</text></g>
+    <g class="aF" style="--d:0.27s"><text x="36.00" y="196.00" text-anchor="start" class="bold" style="font-size:14.4px">principles</text></g>
+    <g class="aU" style="--d:0.31s"><rect x="42" y="208" width="84" height="52" rx="10" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:0.39s"><text x="84.00" y="240.00" text-anchor="middle" class="bold" style="font-size:16.8px;fill:var(--surf)">ORSA</text></g>
+    <g class="aU" style="--d:0.43s"><rect x="138" y="208" width="84" height="52" rx="10" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:0.5s"><text x="180.00" y="240.00" text-anchor="middle" class="bold" style="font-size:16.8px;fill:var(--surf)">FCT</text></g>
+    <g class="aU" style="--d:0.54s"><rect x="234" y="208" width="84" height="52" rx="10" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:0.62s"><text x="276.00" y="240.00" text-anchor="middle" class="bold" style="font-size:16.8px;fill:var(--surf)"><tspan font-size="16.8">B-15</tspan></text></g>
+    <g class="aD" style="--d:0.66s;--l:669"><rect x="42" y="274" width="276" height="58" rx="4" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:0.75s;--l:10"><line x1="54" y1="274" x2="54" y2="283" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:0.85s;--l:10"><line x1="66" y1="274" x2="66" y2="283" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:0.95s;--l:10"><line x1="78" y1="274" x2="78" y2="283" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:1.05s;--l:10"><line x1="90" y1="274" x2="90" y2="283" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:1.15s;--l:17"><line x1="102" y1="274" x2="102" y2="290" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:1.24s;--l:10"><line x1="114" y1="274" x2="114" y2="283" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:1.34s;--l:10"><line x1="126" y1="274" x2="126" y2="283" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:1.44s;--l:10"><line x1="138" y1="274" x2="138" y2="283" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:1.54s;--l:10"><line x1="150" y1="274" x2="150" y2="283" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:1.64s;--l:17"><line x1="162" y1="274" x2="162" y2="290" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:1.73s;--l:10"><line x1="174" y1="274" x2="174" y2="283" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:1.83s;--l:10"><line x1="186" y1="274" x2="186" y2="283" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:1.93s;--l:10"><line x1="198" y1="274" x2="198" y2="283" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:2.03s;--l:10"><line x1="210" y1="274" x2="210" y2="283" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:2.13s;--l:17"><line x1="222" y1="274" x2="222" y2="290" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:2.22s;--l:10"><line x1="234" y1="274" x2="234" y2="283" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:2.32s;--l:10"><line x1="246" y1="274" x2="246" y2="283" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:2.42s;--l:10"><line x1="258" y1="274" x2="258" y2="283" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:2.52s;--l:10"><line x1="270" y1="274" x2="270" y2="283" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:2.62s;--l:17"><line x1="282" y1="274" x2="282" y2="290" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:2.71s;--l:10"><line x1="294" y1="274" x2="294" y2="283" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:2.81s;--l:10"><line x1="306" y1="274" x2="306" y2="283" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:2.91s"><text x="180.00" y="318.00" text-anchor="middle" class="bold" style="font-size:16.8px">MCT</text></g>
+    <g class="aF" style="--d:2.95s"><text x="36.00" y="354.00" text-anchor="start" class="bold" style="font-size:14.4px">rules</text></g>
   </g>
 </svg>

@@ -471,6 +471,15 @@ order below stands.
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
 
+- **Concept figures that play in (the maintainer's request, proposed and built 2026-12-29).**
+  Each of the 545 concept figures builds itself up once, in the order it was drawn, and holds
+  on the finished picture: bars rise, lines draw, areas sweep in, arrows travel, labels fade in.
+  The motion is CSS in each SVG, written by `scripts/figure_kit.py`; the finished picture is the
+  plain markup and reduced motion gets none (`docs/concept-figures.md`, "Motion"). The order
+  is each builder's drawing order, which no one has gone through figure by figure. Open: that
+  pass, with `f.beat()` where an idea has steps; a look in Safari; and whether a figure
+  should play again when it is scrolled back into view.
+
 - **A19: what can be typed in, and bringing data in (the maintainer's request, proposed and built
   2026-12-28).** "It's difficult to distinguish what can be edited vs what is displayed / calculated."
   In Tools and Workflows **a box means it can be typed in** (`style-guide.md` §13.17,

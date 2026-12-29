@@ -44,23 +44,49 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <rect x="40" y="212" width="58.94" height="64" fill="var(--s1)"/>
-    <rect x="98.94" y="212" width="88.42" height="64" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="187.36" y="212" width="132.64" height="64" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
-    <text x="69.47" y="250.00" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">paid</text>
-    <text x="69.47" y="302.00" text-anchor="middle" class="bold" style="font-size:15.6px">600</text>
-    <text x="143.15" y="250.00" text-anchor="middle" class="bold" style="font-size:14.4px">case</text>
-    <text x="143.15" y="302.00" text-anchor="middle" class="bold" style="font-size:15.6px">900</text>
-    <text x="253.68" y="250.00" text-anchor="middle" class="bold" style="font-size:14.4px">IBNR</text>
-    <text x="253.68" y="302.00" text-anchor="middle" class="bold" style="font-size:15.6px">1,350</text>
-    <line x1="100.94" y1="196" x2="320" y2="196" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="100.94" y1="196" x2="100.94" y2="204" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="320" y1="196" x2="320" y2="204" stroke="var(--s1)" stroke-width="2"/>
-    <text x="209.47" y="184.00" text-anchor="middle" class="bold" style="font-size:15.6px">unpaid 2,250</text>
-    <text x="320.00" y="338.00" text-anchor="end" class="bold" style="font-size:14.4px">ultimate 2,850</text>
+    <g class="aU" style="--d:0.15s"><rect x="40" y="212" width="58.94" height="64" fill="var(--s1)"/></g>
+    <g class="aD" style="--d:0.27s;--l:305.84"><rect x="98.94" y="212" width="88.42" height="64" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.43s"><rect x="187.36" y="212" width="132.64" height="64" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/></g>
+    <g class="aF" style="--d:0.5s"><text x="69.47" y="250.00" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">paid</text></g>
+    <g class="aF" style="--d:0.57s"><text x="69.47" y="302.00" text-anchor="middle" class="bold" style="font-size:15.6px">600</text></g>
+    <g class="aF" style="--d:0.63s"><text x="143.15" y="250.00" text-anchor="middle" class="bold" style="font-size:14.4px">case</text></g>
+    <g class="aF" style="--d:0.7s"><text x="143.15" y="302.00" text-anchor="middle" class="bold" style="font-size:15.6px">900</text></g>
+    <g class="aF" style="--d:0.77s"><text x="253.68" y="250.00" text-anchor="middle" class="bold" style="font-size:14.4px">IBNR</text></g>
+    <g class="aF" style="--d:0.83s"><text x="253.68" y="302.00" text-anchor="middle" class="bold" style="font-size:15.6px">1,350</text></g>
+    <g class="aD" style="--d:0.9s;--l:220.06"><line x1="100.94" y1="196" x2="320" y2="196" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:1.06s;--l:9"><line x1="100.94" y1="196" x2="100.94" y2="204" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:1.22s;--l:9"><line x1="320" y1="196" x2="320" y2="204" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:1.38s"><text x="209.47" y="184.00" text-anchor="middle" class="bold" style="font-size:15.6px">unpaid 2,250</text></g>
+    <g class="aF" style="--d:1.45s"><text x="320.00" y="338.00" text-anchor="end" class="bold" style="font-size:14.4px">ultimate 2,850</text></g>
   </g>
 </svg>

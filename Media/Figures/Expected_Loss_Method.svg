@@ -44,19 +44,45 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <rect x="88" y="96" width="84" height="260" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="88" y="187" width="84" height="169" fill="var(--s1)"/>
-    <text x="130.00" y="84.00" text-anchor="middle" class="bold" style="font-size:14.4px">premium 4,000</text>
-    <text x="130.00" y="265.50" text-anchor="middle" class="bold" style="font-size:16.8px;fill:var(--surf)">2,600</text>
-    <text x="130.00" y="287.50" text-anchor="middle" class="bold" style="font-size:13.2px;fill:var(--surf)">65%</text>
-    <rect x="220" y="258.5" width="84" height="97.5" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
-    <text x="262.00" y="303.25" text-anchor="middle" class="bold" style="font-size:14.4px">reported</text>
-    <text x="262.00" y="323.25" text-anchor="middle" class="bold" style="font-size:14.4px">1,500</text>
-    <text x="262.00" y="246.50" text-anchor="middle" class="bold" style="font-size:14.4px">not used</text>
-    <line x1="68" y1="356" x2="324" y2="356" stroke="var(--s1)" stroke-width="2"/>
+    <g class="aD" style="--d:0.15s;--l:689"><rect x="88" y="96" width="84" height="260" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aU" style="--d:0.43s"><rect x="88" y="187" width="84" height="169" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:0.64s"><text x="130.00" y="84.00" text-anchor="middle" class="bold" style="font-size:14.4px">premium 4,000</text></g>
+    <g class="aF" style="--d:0.75s"><text x="130.00" y="265.50" text-anchor="middle" class="bold" style="font-size:16.8px;fill:var(--surf)">2,600</text></g>
+    <g class="aF" style="--d:0.87s"><text x="130.00" y="287.50" text-anchor="middle" class="bold" style="font-size:13.2px;fill:var(--surf)">65%</text></g>
+    <g class="aF" style="--d:0.99s"><rect x="220" y="258.5" width="84" height="97.5" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/></g>
+    <g class="aF" style="--d:1.1s"><text x="262.00" y="303.25" text-anchor="middle" class="bold" style="font-size:14.4px">reported</text></g>
+    <g class="aF" style="--d:1.22s"><text x="262.00" y="323.25" text-anchor="middle" class="bold" style="font-size:14.4px">1,500</text></g>
+    <g class="aF" style="--d:1.33s"><text x="262.00" y="246.50" text-anchor="middle" class="bold" style="font-size:14.4px">not used</text></g>
+    <g class="aD" style="--d:1.45s;--l:257"><line x1="68" y1="356" x2="324" y2="356" stroke="var(--s1)" stroke-width="2"/></g>
   </g>
 </svg>

@@ -44,38 +44,64 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <rect x="40" y="150" width="120" height="52" fill="var(--s1)"/>
-    <line x1="80" y1="150" x2="80" y2="202" stroke="var(--surf)" stroke-width="3"/>
-    <line x1="120" y1="150" x2="120" y2="202" stroke="var(--surf)" stroke-width="3"/>
-    <rect x="163" y="151" width="36" height="50" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="203" y="151" width="36" height="50" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="243" y="151" width="36" height="50" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="283" y="151" width="36" height="50" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <text x="40.00" y="136.00" text-anchor="start" class="bold" style="font-size:16.8px"><tspan font-size="16.8">n = 3</tspan></text>
-    <text x="320.00" y="136.00" text-anchor="end" class="bold" style="font-size:16.8px"><tspan font-size="16.8">k = 4</tspan></text>
-    <text x="100.00" y="228.00" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">Z = 3/7</tspan></text>
-    <rect x="40" y="282" width="210" height="52" fill="var(--s1)"/>
-    <line x1="57.5" y1="282" x2="57.5" y2="334" stroke="var(--surf)" stroke-width="3"/>
-    <line x1="75" y1="282" x2="75" y2="334" stroke="var(--surf)" stroke-width="3"/>
-    <line x1="92.5" y1="282" x2="92.5" y2="334" stroke="var(--surf)" stroke-width="3"/>
-    <line x1="110" y1="282" x2="110" y2="334" stroke="var(--surf)" stroke-width="3"/>
-    <line x1="127.5" y1="282" x2="127.5" y2="334" stroke="var(--surf)" stroke-width="3"/>
-    <line x1="145" y1="282" x2="145" y2="334" stroke="var(--surf)" stroke-width="3"/>
-    <line x1="162.5" y1="282" x2="162.5" y2="334" stroke="var(--surf)" stroke-width="3"/>
-    <line x1="180" y1="282" x2="180" y2="334" stroke="var(--surf)" stroke-width="3"/>
-    <line x1="197.5" y1="282" x2="197.5" y2="334" stroke="var(--surf)" stroke-width="3"/>
-    <line x1="215" y1="282" x2="215" y2="334" stroke="var(--surf)" stroke-width="3"/>
-    <line x1="232.5" y1="282" x2="232.5" y2="334" stroke="var(--surf)" stroke-width="3"/>
-    <rect x="253" y="283" width="13.5" height="50" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="270.5" y="283" width="13.5" height="50" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="288" y="283" width="13.5" height="50" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="305.5" y="283" width="13.5" height="50" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <text x="40.00" y="268.00" text-anchor="start" class="bold" style="font-size:16.8px"><tspan font-size="16.8">n = 12</tspan></text>
-    <text x="320.00" y="268.00" text-anchor="end" class="bold" style="font-size:16.8px"><tspan font-size="16.8">k = 4</tspan></text>
-    <text x="145.00" y="360.00" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">Z = 12/16</tspan></text>
+    <g class="aR" style="--d:0.15s"><rect x="40" y="150" width="120" height="52" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:0.24s"><line x1="80" y1="150" x2="80" y2="202" stroke="var(--surf)" stroke-width="3"/></g>
+    <g class="aF" style="--d:0.29s"><line x1="120" y1="150" x2="120" y2="202" stroke="var(--surf)" stroke-width="3"/></g>
+    <g class="aD" style="--d:0.34s;--l:173"><rect x="163" y="151" width="36" height="50" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:0.46s;--l:173"><rect x="203" y="151" width="36" height="50" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:0.58s;--l:173"><rect x="243" y="151" width="36" height="50" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:0.7s;--l:173"><rect x="283" y="151" width="36" height="50" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.82s"><text x="40.00" y="136.00" text-anchor="start" class="bold" style="font-size:16.8px"><tspan font-size="16.8">n = 3</tspan></text></g>
+    <g class="aF" style="--d:0.87s"><text x="320.00" y="136.00" text-anchor="end" class="bold" style="font-size:16.8px"><tspan font-size="16.8">k = 4</tspan></text></g>
+    <g class="aF" style="--d:0.92s"><text x="100.00" y="228.00" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">Z = 3/7</tspan></text></g>
+    <g class="aR" style="--d:0.97s"><rect x="40" y="282" width="210" height="52" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:1.06s"><line x1="57.5" y1="282" x2="57.5" y2="334" stroke="var(--surf)" stroke-width="3"/></g>
+    <g class="aF" style="--d:1.11s"><line x1="75" y1="282" x2="75" y2="334" stroke="var(--surf)" stroke-width="3"/></g>
+    <g class="aF" style="--d:1.16s"><line x1="92.5" y1="282" x2="92.5" y2="334" stroke="var(--surf)" stroke-width="3"/></g>
+    <g class="aF" style="--d:1.21s"><line x1="110" y1="282" x2="110" y2="334" stroke="var(--surf)" stroke-width="3"/></g>
+    <g class="aF" style="--d:1.26s"><line x1="127.5" y1="282" x2="127.5" y2="334" stroke="var(--surf)" stroke-width="3"/></g>
+    <g class="aF" style="--d:1.31s"><line x1="145" y1="282" x2="145" y2="334" stroke="var(--surf)" stroke-width="3"/></g>
+    <g class="aF" style="--d:1.36s"><line x1="162.5" y1="282" x2="162.5" y2="334" stroke="var(--surf)" stroke-width="3"/></g>
+    <g class="aF" style="--d:1.41s"><line x1="180" y1="282" x2="180" y2="334" stroke="var(--surf)" stroke-width="3"/></g>
+    <g class="aF" style="--d:1.46s"><line x1="197.5" y1="282" x2="197.5" y2="334" stroke="var(--surf)" stroke-width="3"/></g>
+    <g class="aF" style="--d:1.51s"><line x1="215" y1="282" x2="215" y2="334" stroke="var(--surf)" stroke-width="3"/></g>
+    <g class="aF" style="--d:1.56s"><line x1="232.5" y1="282" x2="232.5" y2="334" stroke="var(--surf)" stroke-width="3"/></g>
+    <g class="aD" style="--d:1.61s;--l:128"><rect x="253" y="283" width="13.5" height="50" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:1.73s;--l:128"><rect x="270.5" y="283" width="13.5" height="50" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:1.85s;--l:128"><rect x="288" y="283" width="13.5" height="50" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:1.97s;--l:128"><rect x="305.5" y="283" width="13.5" height="50" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:2.09s"><text x="40.00" y="268.00" text-anchor="start" class="bold" style="font-size:16.8px"><tspan font-size="16.8">n = 12</tspan></text></g>
+    <g class="aF" style="--d:2.14s"><text x="320.00" y="268.00" text-anchor="end" class="bold" style="font-size:16.8px"><tspan font-size="16.8">k = 4</tspan></text></g>
+    <g class="aF" style="--d:2.19s"><text x="145.00" y="360.00" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">Z = 12/16</tspan></text></g>
   </g>
 </svg>

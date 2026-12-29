@@ -44,45 +44,71 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <defs>
     <marker id="ahvars1" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--s1)"/></marker>
   </defs>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <line x1="80.74" y1="112.84" x2="50.34" y2="136.4" stroke="var(--s1)" stroke-linecap="round" stroke-width="2"/>
-    <line x1="80.74" y1="112.84" x2="111.9" y2="136.4" stroke="var(--s1)" stroke-linecap="round" stroke-width="2"/>
-    <line x1="50.34" y1="150.08" x2="32.1" y2="172.88" stroke="var(--s1)" stroke-linecap="round" stroke-width="2"/>
-    <line x1="50.34" y1="150.08" x2="69.34" y2="172.88" stroke="var(--s1)" stroke-linecap="round" stroke-width="2"/>
-    <rect x="59.46" y="99.16" width="42.56" height="13.68" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="29.06" y="136.4" width="42.56" height="13.68" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="102.02" y="136.4" width="19.76" height="13.68" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="22.22" y="172.88" width="19.76" height="13.68" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="59.46" y="172.88" width="19.76" height="13.68" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="72.00" y1="202.00" x2="156.24" y2="278.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/>
-    <line x1="188.74" y1="112.84" x2="158.34" y2="136.4" stroke="var(--s1)" stroke-linecap="round" stroke-width="2"/>
-    <line x1="188.74" y1="112.84" x2="219.9" y2="136.4" stroke="var(--s1)" stroke-linecap="round" stroke-width="2"/>
-    <line x1="158.34" y1="150.08" x2="140.1" y2="172.88" stroke="var(--s1)" stroke-linecap="round" stroke-width="2"/>
-    <line x1="158.34" y1="150.08" x2="177.34" y2="172.88" stroke="var(--s1)" stroke-linecap="round" stroke-width="2"/>
-    <rect x="167.46" y="99.16" width="42.56" height="13.68" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="137.06" y="136.4" width="42.56" height="13.68" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="210.02" y="136.4" width="19.76" height="13.68" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="130.22" y="172.88" width="19.76" height="13.68" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="167.46" y="172.88" width="19.76" height="13.68" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="180.00" y1="202.00" x2="180.00" y2="278.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/>
-    <line x1="296.74" y1="112.84" x2="266.34" y2="136.4" stroke="var(--s1)" stroke-linecap="round" stroke-width="2"/>
-    <line x1="296.74" y1="112.84" x2="327.9" y2="136.4" stroke="var(--s1)" stroke-linecap="round" stroke-width="2"/>
-    <line x1="266.34" y1="150.08" x2="248.1" y2="172.88" stroke="var(--s1)" stroke-linecap="round" stroke-width="2"/>
-    <line x1="266.34" y1="150.08" x2="285.34" y2="172.88" stroke="var(--s1)" stroke-linecap="round" stroke-width="2"/>
-    <rect x="275.46" y="99.16" width="42.56" height="13.68" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="245.06" y="136.4" width="42.56" height="13.68" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="318.02" y="136.4" width="19.76" height="13.68" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="238.22" y="172.88" width="19.76" height="13.68" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="275.46" y="172.88" width="19.76" height="13.68" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="288.00" y1="202.00" x2="203.76" y2="278.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/>
-    <circle cx="180" cy="306" r="24" fill="var(--s1)"/>
-    <text x="180.00" y="312.00" text-anchor="middle" class="bold" style="font-size:16.8px;fill:var(--surf)">ŷ</text>
-    <text x="180.00" y="358.00" text-anchor="middle" class="bold" style="font-size:15.6px">combined</text>
+    <g class="aD" style="--d:0.15s;--l:39.46"><line x1="80.74" y1="112.84" x2="50.34" y2="136.4" stroke="var(--s1)" stroke-linecap="round" stroke-width="2"/></g>
+    <g class="aD" style="--d:0.24s;--l:40.06"><line x1="80.74" y1="112.84" x2="111.9" y2="136.4" stroke="var(--s1)" stroke-linecap="round" stroke-width="2"/></g>
+    <g class="aD" style="--d:0.32s;--l:30.2"><line x1="50.34" y1="150.08" x2="32.1" y2="172.88" stroke="var(--s1)" stroke-linecap="round" stroke-width="2"/></g>
+    <g class="aD" style="--d:0.41s;--l:30.68"><line x1="50.34" y1="150.08" x2="69.34" y2="172.88" stroke="var(--s1)" stroke-linecap="round" stroke-width="2"/></g>
+    <g class="aD" style="--d:0.5s;--l:113.48"><rect x="59.46" y="99.16" width="42.56" height="13.68" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:0.59s;--l:113.48"><rect x="29.06" y="136.4" width="42.56" height="13.68" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:0.67s;--l:67.88"><rect x="102.02" y="136.4" width="19.76" height="13.68" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:0.76s;--l:67.88"><rect x="22.22" y="172.88" width="19.76" height="13.68" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:0.85s;--l:67.88"><rect x="59.46" y="172.88" width="19.76" height="13.68" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aA" style="--d:0.94s;--x:-11.88px;--y:-10.72px"><line x1="72.00" y1="202.00" x2="156.24" y2="278.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/></g>
+    <g class="aD" style="--d:1.05s;--l:39.46"><line x1="188.74" y1="112.84" x2="158.34" y2="136.4" stroke="var(--s1)" stroke-linecap="round" stroke-width="2"/></g>
+    <g class="aD" style="--d:1.13s;--l:40.06"><line x1="188.74" y1="112.84" x2="219.9" y2="136.4" stroke="var(--s1)" stroke-linecap="round" stroke-width="2"/></g>
+    <g class="aD" style="--d:1.22s;--l:30.2"><line x1="158.34" y1="150.08" x2="140.1" y2="172.88" stroke="var(--s1)" stroke-linecap="round" stroke-width="2"/></g>
+    <g class="aD" style="--d:1.31s;--l:30.68"><line x1="158.34" y1="150.08" x2="177.34" y2="172.88" stroke="var(--s1)" stroke-linecap="round" stroke-width="2"/></g>
+    <g class="aD" style="--d:1.4s;--l:113.48"><rect x="167.46" y="99.16" width="42.56" height="13.68" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:1.48s;--l:113.48"><rect x="137.06" y="136.4" width="42.56" height="13.68" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:1.57s;--l:67.88"><rect x="210.02" y="136.4" width="19.76" height="13.68" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:1.66s;--l:67.88"><rect x="130.22" y="172.88" width="19.76" height="13.68" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:1.75s;--l:67.88"><rect x="167.46" y="172.88" width="19.76" height="13.68" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aA" style="--d:1.83s;--x:0px;--y:-16px"><line x1="180.00" y1="202.00" x2="180.00" y2="278.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/></g>
+    <g class="aD" style="--d:1.94s;--l:39.46"><line x1="296.74" y1="112.84" x2="266.34" y2="136.4" stroke="var(--s1)" stroke-linecap="round" stroke-width="2"/></g>
+    <g class="aD" style="--d:2.03s;--l:40.06"><line x1="296.74" y1="112.84" x2="327.9" y2="136.4" stroke="var(--s1)" stroke-linecap="round" stroke-width="2"/></g>
+    <g class="aD" style="--d:2.12s;--l:30.2"><line x1="266.34" y1="150.08" x2="248.1" y2="172.88" stroke="var(--s1)" stroke-linecap="round" stroke-width="2"/></g>
+    <g class="aD" style="--d:2.21s;--l:30.68"><line x1="266.34" y1="150.08" x2="285.34" y2="172.88" stroke="var(--s1)" stroke-linecap="round" stroke-width="2"/></g>
+    <g class="aD" style="--d:2.29s;--l:113.48"><rect x="275.46" y="99.16" width="42.56" height="13.68" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:2.38s;--l:113.48"><rect x="245.06" y="136.4" width="42.56" height="13.68" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:2.47s;--l:67.88"><rect x="318.02" y="136.4" width="19.76" height="13.68" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:2.56s;--l:67.88"><rect x="238.22" y="172.88" width="19.76" height="13.68" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:2.64s;--l:67.88"><rect x="275.46" y="172.88" width="19.76" height="13.68" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aA" style="--d:2.73s;--x:11.88px;--y:-10.72px"><line x1="288.00" y1="202.00" x2="203.76" y2="278.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/></g>
+    <g class="aP" style="--d:2.84s"><circle cx="180" cy="306" r="24" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:2.91s"><text x="180.00" y="312.00" text-anchor="middle" class="bold" style="font-size:16.8px;fill:var(--surf)">ŷ</text></g>
+    <g class="aF" style="--d:2.95s"><text x="180.00" y="358.00" text-anchor="middle" class="bold" style="font-size:15.6px">combined</text></g>
   </g>
 </svg>

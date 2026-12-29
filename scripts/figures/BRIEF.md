@@ -49,6 +49,10 @@ Probability); look at them rendered before you start.
   (x 20 to 340, y 66 to 392; centre `BCX, BCY`), leaving some air at the edges. The card is
   360 × 366 and is read at phone width (about 340 px) and in a reader capped at 200 px tall,
   so nothing smaller than 11 px text, lines at least 1.2 px, and big simple shapes.
+- **It plays in.** A figure builds itself up in the order you draw it, so draw it in the
+  order the idea runs: what is given first, then what is done to it, then the result and its
+  label. `f.beat()` pauses between two steps. See "Motion" in `docs/concept-figures.md`, and
+  look at yours with `node scripts/figures/mass_film.js`.
 - **Both themes.** The variables swap by theme; you only ever name `INK`, `SURF`, etc.
 
 ## How to work

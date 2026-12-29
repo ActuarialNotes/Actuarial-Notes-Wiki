@@ -44,29 +44,55 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <path d="M164.0,346.0 V262.0 H236.0 V346.0" fill="none" stroke="var(--s1)" stroke-width="5" stroke-linejoin="miter"/>
-    <path d="M200.0,262.0 V178.0 H300.0 V346.0" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="miter"/>
-    <path d="M104.0,346.0 V94.0 H250.0 V178.0" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="miter"/>
-    <line x1="64" y1="348" x2="64" y2="88" stroke="var(--s1)" stroke-width="2" stroke-linecap="butt"/>
-    <line x1="57" y1="346" x2="64" y2="346" stroke="var(--s1)" stroke-width="2" stroke-linecap="butt"/>
-    <text x="52.00" y="351.00" text-anchor="end" style="font-size:14.4px">0</text>
-    <line x1="57" y1="262" x2="64" y2="262" stroke="var(--s1)" stroke-width="2" stroke-linecap="butt"/>
-    <text x="52.00" y="267.00" text-anchor="end" style="font-size:14.4px">3</text>
-    <line x1="57" y1="178" x2="64" y2="178" stroke="var(--s1)" stroke-width="2" stroke-linecap="butt"/>
-    <text x="52.00" y="183.00" text-anchor="end" style="font-size:14.4px">6</text>
-    <line x1="57" y1="94" x2="64" y2="94" stroke="var(--s1)" stroke-width="2" stroke-linecap="butt"/>
-    <text x="52.00" y="99.00" text-anchor="end" style="font-size:14.4px">9</text>
-    <circle cx="104" cy="346" r="9" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.4"/>
-    <text x="104.00" y="378.00" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">B</tspan></text>
-    <circle cx="164" cy="346" r="9" fill="var(--s1)"/>
-    <text x="164.00" y="378.00" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">A</tspan></text>
-    <circle cx="236" cy="346" r="9" fill="var(--s1)"/>
-    <text x="236.00" y="378.00" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">C</tspan></text>
-    <circle cx="300" cy="346" r="9" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.4"/>
-    <text x="300.00" y="378.00" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">D</tspan></text>
+    <g class="aD" style="--d:0.15s"><path pathLength="1" d="M164.0,346.0 V262.0 H236.0 V346.0" fill="none" stroke="var(--s1)" stroke-width="5" stroke-linejoin="miter"/></g>
+    <g class="aD" style="--d:0.27s"><path pathLength="1" d="M200.0,262.0 V178.0 H300.0 V346.0" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="miter"/></g>
+    <g class="aD" style="--d:0.39s"><path pathLength="1" d="M104.0,346.0 V94.0 H250.0 V178.0" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="miter"/></g>
+    <g class="aD" style="--d:0.51s;--l:261"><line x1="64" y1="348" x2="64" y2="88" stroke="var(--s1)" stroke-width="2" stroke-linecap="butt"/></g>
+    <g class="aD" style="--d:0.63s;--l:8"><line x1="57" y1="346" x2="64" y2="346" stroke="var(--s1)" stroke-width="2" stroke-linecap="butt"/></g>
+    <g class="aF" style="--d:0.75s"><text x="52.00" y="351.00" text-anchor="end" style="font-size:14.4px">0</text></g>
+    <g class="aD" style="--d:0.8s;--l:8"><line x1="57" y1="262" x2="64" y2="262" stroke="var(--s1)" stroke-width="2" stroke-linecap="butt"/></g>
+    <g class="aF" style="--d:0.92s"><text x="52.00" y="267.00" text-anchor="end" style="font-size:14.4px">3</text></g>
+    <g class="aD" style="--d:0.97s;--l:8"><line x1="57" y1="178" x2="64" y2="178" stroke="var(--s1)" stroke-width="2" stroke-linecap="butt"/></g>
+    <g class="aF" style="--d:1.09s"><text x="52.00" y="183.00" text-anchor="end" style="font-size:14.4px">6</text></g>
+    <g class="aD" style="--d:1.14s;--l:8"><line x1="57" y1="94" x2="64" y2="94" stroke="var(--s1)" stroke-width="2" stroke-linecap="butt"/></g>
+    <g class="aF" style="--d:1.26s"><text x="52.00" y="99.00" text-anchor="end" style="font-size:14.4px">9</text></g>
+    <g class="aF" style="--d:1.31s"><circle cx="104" cy="346" r="9" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.4"/></g>
+    <g class="aF" style="--d:1.36s"><text x="104.00" y="378.00" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">B</tspan></text></g>
+    <g class="aP" style="--d:1.41s"><circle cx="164" cy="346" r="9" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:1.51s"><text x="164.00" y="378.00" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">A</tspan></text></g>
+    <g class="aP" style="--d:1.56s"><circle cx="236" cy="346" r="9" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:1.66s"><text x="236.00" y="378.00" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">C</tspan></text></g>
+    <g class="aF" style="--d:1.71s"><circle cx="300" cy="346" r="9" fill="var(--surf)" stroke="var(--s1)" stroke-width="2.4"/></g>
+    <g class="aF" style="--d:1.76s"><text x="300.00" y="378.00" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">D</tspan></text></g>
   </g>
 </svg>

@@ -44,39 +44,52 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <defs>
     <marker id="ahvars1" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--s1)"/></marker>
   </defs>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <polygon points="148,100.48 180,80 212,100.48" fill="var(--s1)"/>
-    <rect x="148" y="104.32" width="64" height="39.68" fill="var(--s1)"/>
-    <rect x="156.96" y="110.72" width="7.68" height="26.88" fill="var(--surf)" stroke="none" stroke-width="2"/>
-    <rect x="176.16" y="110.72" width="7.68" height="26.88" fill="var(--surf)" stroke="none" stroke-width="2"/>
-    <rect x="195.36" y="110.72" width="7.68" height="26.88" fill="var(--surf)" stroke="none" stroke-width="2"/>
-    <text x="224.00" y="124.00" text-anchor="start" class="bold" style="font-size:15.6px">board</text>
-    <circle cx="64" cy="183.68" r="7.48" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <path d="M49.9,218.0 V200.4 A14.1,10.6 0 0 1 78.1,200.4 V218.0 Z" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <text x="64.00" y="236.00" text-anchor="middle" class="bold" style="font-size:13.2px">management</text>
-    <rect x="47.2" y="290" width="33.6" height="56" rx="2" fill="var(--s1)"/>
-    <rect x="53.92" y="297.84" width="6.72" height="6.72" fill="var(--surf)"/>
-    <rect x="67.36" y="297.84" width="6.72" height="6.72" fill="var(--surf)"/>
-    <rect x="53.92" y="311.28" width="6.72" height="6.72" fill="var(--surf)"/>
-    <rect x="67.36" y="311.28" width="6.72" height="6.72" fill="var(--surf)"/>
-    <rect x="53.92" y="324.72" width="6.72" height="6.72" fill="var(--surf)"/>
-    <rect x="67.36" y="324.72" width="6.72" height="6.72" fill="var(--surf)"/>
-    <circle cx="180" cy="303.44" r="8.84" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <path d="M163.4,344.0 V323.2 A16.6,12.5 0 0 1 196.6,323.2 V344.0 Z" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <circle cx="296" cy="303.44" r="8.84" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <path d="M279.4,344.0 V323.2 A16.6,12.5 0 0 1 312.6,323.2 V344.0 Z" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <text x="64.00" y="366.00" text-anchor="middle" class="bold" style="font-size:14.4px">1  business</text>
-    <text x="180.00" y="366.00" text-anchor="middle" class="bold" style="font-size:14.4px">2  oversight</text>
-    <text x="296.00" y="366.00" text-anchor="middle" class="bold" style="font-size:14.4px">3  audit</text>
-    <line x1="64.00" y1="286.00" x2="64.00" y2="250.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/>
-    <line x1="88.00" y1="180.00" x2="140.00" y2="136.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/>
-    <line x1="180.00" y1="288.00" x2="180.00" y2="152.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/>
-    <line x1="290.00" y1="286.00" x2="216.00" y2="140.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/>
+    <g class="aP" style="--d:0.15s"><g><polygon points="148,100.48 180,80 212,100.48" fill="var(--s1)"/><rect x="148" y="104.32" width="64" height="39.68" fill="var(--s1)"/><rect x="156.96" y="110.72" width="7.68" height="26.88" fill="var(--surf)" stroke="none" stroke-width="2"/><rect x="176.16" y="110.72" width="7.68" height="26.88" fill="var(--surf)" stroke="none" stroke-width="2"/><rect x="195.36" y="110.72" width="7.68" height="26.88" fill="var(--surf)" stroke="none" stroke-width="2"/></g></g>
+    <g class="aF" style="--d:0.26s"><text x="224.00" y="124.00" text-anchor="start" class="bold" style="font-size:15.6px">board</text></g>
+    <g class="aP" style="--d:0.31s"><g><circle cx="64" cy="183.68" r="7.48" fill="none" stroke="var(--s1)" stroke-width="2"/><path d="M49.9,218.0 V200.4 A14.1,10.6 0 0 1 78.1,200.4 V218.0 Z" fill="none" stroke="var(--s1)" stroke-width="2"/></g></g>
+    <g class="aF" style="--d:0.42s"><text x="64.00" y="236.00" text-anchor="middle" class="bold" style="font-size:13.2px">management</text></g>
+    <g class="aP" style="--d:0.47s"><g><rect x="47.2" y="290" width="33.6" height="56" rx="2" fill="var(--s1)"/><rect x="53.92" y="297.84" width="6.72" height="6.72" fill="var(--surf)"/><rect x="67.36" y="297.84" width="6.72" height="6.72" fill="var(--surf)"/><rect x="53.92" y="311.28" width="6.72" height="6.72" fill="var(--surf)"/><rect x="67.36" y="311.28" width="6.72" height="6.72" fill="var(--surf)"/><rect x="53.92" y="324.72" width="6.72" height="6.72" fill="var(--surf)"/><rect x="67.36" y="324.72" width="6.72" height="6.72" fill="var(--surf)"/></g></g>
+    <g class="aP" style="--d:0.58s"><g><circle cx="180" cy="303.44" r="8.84" fill="none" stroke="var(--s1)" stroke-width="2"/><path d="M163.4,344.0 V323.2 A16.6,12.5 0 0 1 196.6,323.2 V344.0 Z" fill="none" stroke="var(--s1)" stroke-width="2"/></g></g>
+    <g class="aP" style="--d:0.69s"><g><circle cx="296" cy="303.44" r="8.84" fill="none" stroke="var(--s1)" stroke-width="2"/><path d="M279.4,344.0 V323.2 A16.6,12.5 0 0 1 312.6,323.2 V344.0 Z" fill="none" stroke="var(--s1)" stroke-width="2"/></g></g>
+    <g class="aF" style="--d:0.8s"><text x="64.00" y="366.00" text-anchor="middle" class="bold" style="font-size:14.4px">1  business</text></g>
+    <g class="aF" style="--d:0.85s"><text x="180.00" y="366.00" text-anchor="middle" class="bold" style="font-size:14.4px">2  oversight</text></g>
+    <g class="aF" style="--d:0.91s"><text x="296.00" y="366.00" text-anchor="middle" class="bold" style="font-size:14.4px">3  audit</text></g>
+    <g class="aA" style="--d:0.96s;--x:0px;--y:14.4px"><line x1="64.00" y1="286.00" x2="64.00" y2="250.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/></g>
+    <g class="aA" style="--d:1.13s;--x:-12.21px;--y:10.34px"><line x1="88.00" y1="180.00" x2="140.00" y2="136.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/></g>
+    <g class="aA" style="--d:1.29s;--x:0px;--y:16px"><line x1="180.00" y1="288.00" x2="180.00" y2="152.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/></g>
+    <g class="aA" style="--d:1.45s;--x:7.23px;--y:14.27px"><line x1="290.00" y1="286.00" x2="216.00" y2="140.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/></g>
   </g>
 </svg>

@@ -44,38 +44,64 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <ellipse cx="182" cy="223.72" rx="166.16" ry="30" fill="none" stroke="var(--s1)" stroke-width="2.5" transform="rotate(41.3 182.0 223.7)"/>
-    <circle cx="215.05" cy="245.11" r="4.2" fill="var(--s1)"/>
-    <circle cx="130.34" cy="182.62" r="4.2" fill="var(--s1)"/>
-    <circle cx="99.31" cy="138.38" r="4.2" fill="var(--s1)"/>
-    <circle cx="290.62" cy="306.08" r="4.2" fill="var(--s1)"/>
-    <circle cx="217.75" cy="260.98" r="4.2" fill="var(--s1)"/>
-    <circle cx="271.2" cy="307.57" r="4.2" fill="var(--s1)"/>
-    <circle cx="298.33" cy="326.55" r="4.2" fill="var(--s1)"/>
-    <circle cx="228.08" cy="253.89" r="4.2" fill="var(--s1)"/>
-    <circle cx="203.5" cy="244.4" r="4.2" fill="var(--s1)"/>
-    <circle cx="169.82" cy="204.77" r="4.2" fill="var(--s1)"/>
-    <circle cx="138.75" cy="178.28" r="4.2" fill="var(--s1)"/>
-    <circle cx="140.04" cy="175.14" r="4.2" fill="var(--s1)"/>
-    <circle cx="107.01" cy="165.44" r="4.2" fill="var(--s1)"/>
-    <circle cx="231.81" cy="268.22" r="4.2" fill="var(--s1)"/>
-    <circle cx="105.29" cy="151.1" r="4.2" fill="var(--s1)"/>
-    <circle cx="220.14" cy="249.37" r="4.2" fill="var(--s1)"/>
-    <circle cx="83" cy="142.71" r="4.2" fill="var(--s1)"/>
-    <circle cx="131.86" cy="175.06" r="4.2" fill="var(--s1)"/>
-    <circle cx="215" cy="241.94" r="4.2" fill="var(--s1)"/>
-    <circle cx="124.12" cy="162.56" r="4.2" fill="var(--s1)"/>
-    <circle cx="273.15" cy="289.76" r="4.2" fill="var(--s1)"/>
-    <circle cx="283.15" cy="322.61" r="4.2" fill="var(--s1)"/>
-    <circle cx="64.23" cy="126.21" r="4.2" fill="var(--s1)"/>
-    <circle cx="129.66" cy="184.47" r="4.2" fill="var(--s1)"/>
-    <line x1="42" y1="344" x2="322" y2="344" stroke="var(--s1)" stroke-width="2"/>
-    <text x="180.00" y="370.00" text-anchor="middle" style="font-size:13.2px">vehicle age</text>
-    <text x="52.00" y="82.00" text-anchor="start" style="font-size:13.2px">vehicle value</text>
-    <text x="246.32" y="140.64" text-anchor="middle" class="bold" style="font-size:15.6px"><tspan font-size="15.6">R</tspan><tspan font-size="11.2" dy="-6.55">2</tspan><tspan font-size="15.6" dy="6.55"> = 0.92</tspan></text>
+    <g class="aD" style="--d:0.15s;--l:1045.01"><ellipse cx="182" cy="223.72" rx="166.16" ry="30" fill="none" stroke="var(--s1)" stroke-width="2.5" transform="rotate(41.3 182.0 223.7)"/></g>
+    <g class="aP" style="--d:0.27s"><circle cx="215.05" cy="245.11" r="4.2" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:0.37s"><circle cx="130.34" cy="182.62" r="4.2" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:0.47s"><circle cx="99.31" cy="138.38" r="4.2" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:0.57s"><circle cx="290.62" cy="306.08" r="4.2" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:0.67s"><circle cx="217.75" cy="260.98" r="4.2" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:0.77s"><circle cx="271.2" cy="307.57" r="4.2" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:0.87s"><circle cx="298.33" cy="326.55" r="4.2" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:0.97s"><circle cx="228.08" cy="253.89" r="4.2" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:1.07s"><circle cx="203.5" cy="244.4" r="4.2" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:1.17s"><circle cx="169.82" cy="204.77" r="4.2" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:1.27s"><circle cx="138.75" cy="178.28" r="4.2" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:1.37s"><circle cx="140.04" cy="175.14" r="4.2" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:1.47s"><circle cx="107.01" cy="165.44" r="4.2" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:1.57s"><circle cx="231.81" cy="268.22" r="4.2" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:1.67s"><circle cx="105.29" cy="151.1" r="4.2" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:1.77s"><circle cx="220.14" cy="249.37" r="4.2" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:1.87s"><circle cx="83" cy="142.71" r="4.2" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:1.97s"><circle cx="131.86" cy="175.06" r="4.2" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:2.07s"><circle cx="215" cy="241.94" r="4.2" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:2.17s"><circle cx="124.12" cy="162.56" r="4.2" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:2.27s"><circle cx="273.15" cy="289.76" r="4.2" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:2.37s"><circle cx="283.15" cy="322.61" r="4.2" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:2.47s"><circle cx="64.23" cy="126.21" r="4.2" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:2.57s"><circle cx="129.66" cy="184.47" r="4.2" fill="var(--s1)"/></g>
+    <g class="aD" style="--d:2.67s;--l:281"><line x1="42" y1="344" x2="322" y2="344" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:2.79s"><text x="180.00" y="370.00" text-anchor="middle" style="font-size:13.2px">vehicle age</text></g>
+    <g class="aF" style="--d:2.84s"><text x="52.00" y="82.00" text-anchor="start" style="font-size:13.2px">vehicle value</text></g>
+    <g class="aF" style="--d:2.89s"><text x="246.32" y="140.64" text-anchor="middle" class="bold" style="font-size:15.6px"><tspan font-size="15.6">R</tspan><tspan font-size="11.2" dy="-6.55">2</tspan><tspan font-size="15.6" dy="6.55"> = 0.92</tspan></text></g>
   </g>
 </svg>

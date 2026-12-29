@@ -44,27 +44,53 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <path d="M180.0,219.0 L180.00,95.00 A124,124 0 0 1 242.00,111.61 Z" fill="var(--s1)" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M180.0,219.0 L242.00,111.61 A124,124 0 0 1 287.39,157.00 Z" fill="var(--s1)" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M180.0,219.0 L287.39,157.00 A124,124 0 0 1 304.00,219.00 Z" fill="var(--s1)" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M180.0,219.0 L304.00,219.00 A124,124 0 0 1 287.39,281.00 Z" fill="var(--s1)" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M180.0,219.0 L287.39,281.00 A124,124 0 0 1 242.00,326.39 Z" fill="var(--s1)" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M180.0,219.0 L242.00,326.39 A124,124 0 0 1 180.00,343.00 Z" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M180.0,219.0 L180.00,343.00 A124,124 0 0 1 118.00,326.39 Z" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M180.0,219.0 L118.00,326.39 A124,124 0 0 1 72.61,281.00 Z" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M180.0,219.0 L72.61,281.00 A124,124 0 0 1 56.00,219.00 Z" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M180.0,219.0 L56.00,219.00 A124,124 0 0 1 72.61,157.00 Z" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M180.0,219.0 L72.61,157.00 A124,124 0 0 1 118.00,111.61 Z" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M180.0,219.0 L118.00,111.61 A124,124 0 0 1 180.00,95.00 Z" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>
-    <line x1="180" y1="219" x2="242" y2="111.61" stroke="var(--surf)" stroke-width="3"/>
-    <line x1="180" y1="219" x2="287.39" y2="157" stroke="var(--surf)" stroke-width="3"/>
-    <line x1="180" y1="219" x2="304" y2="219" stroke="var(--surf)" stroke-width="3"/>
-    <line x1="180" y1="219" x2="287.39" y2="281" stroke="var(--surf)" stroke-width="3"/>
-    <text x="254.26" y="205.10" text-anchor="middle" class="bold" style="font-size:19.2px;fill:var(--surf)"><tspan font-size="19.2">E</tspan></text>
-    <text x="180.00" y="373.00" text-anchor="middle" class="bold" style="font-size:16.8px">5 of 12</text>
+    <g class="aW" style="--d:0.15s"><path d="M180.0,219.0 L180.00,95.00 A124,124 0 0 1 242.00,111.61 Z" fill="var(--s1)" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/></g>
+    <g class="aW" style="--d:0.3s"><path d="M180.0,219.0 L242.00,111.61 A124,124 0 0 1 287.39,157.00 Z" fill="var(--s1)" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/></g>
+    <g class="aW" style="--d:0.45s"><path d="M180.0,219.0 L287.39,157.00 A124,124 0 0 1 304.00,219.00 Z" fill="var(--s1)" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/></g>
+    <g class="aW" style="--d:0.6s"><path d="M180.0,219.0 L304.00,219.00 A124,124 0 0 1 287.39,281.00 Z" fill="var(--s1)" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/></g>
+    <g class="aW" style="--d:0.75s"><path d="M180.0,219.0 L287.39,281.00 A124,124 0 0 1 242.00,326.39 Z" fill="var(--s1)" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/></g>
+    <g class="aD" style="--d:0.9s"><path pathLength="1" d="M180.0,219.0 L242.00,326.39 A124,124 0 0 1 180.00,343.00 Z" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/></g>
+    <g class="aD" style="--d:1.02s"><path pathLength="1" d="M180.0,219.0 L180.00,343.00 A124,124 0 0 1 118.00,326.39 Z" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/></g>
+    <g class="aD" style="--d:1.14s"><path pathLength="1" d="M180.0,219.0 L118.00,326.39 A124,124 0 0 1 72.61,281.00 Z" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/></g>
+    <g class="aD" style="--d:1.26s"><path pathLength="1" d="M180.0,219.0 L72.61,281.00 A124,124 0 0 1 56.00,219.00 Z" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/></g>
+    <g class="aD" style="--d:1.38s"><path pathLength="1" d="M180.0,219.0 L56.00,219.00 A124,124 0 0 1 72.61,157.00 Z" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/></g>
+    <g class="aD" style="--d:1.5s"><path pathLength="1" d="M180.0,219.0 L72.61,157.00 A124,124 0 0 1 118.00,111.61 Z" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/></g>
+    <g class="aD" style="--d:1.62s"><path pathLength="1" d="M180.0,219.0 L118.00,111.61 A124,124 0 0 1 180.00,95.00 Z" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/></g>
+    <g class="aD" style="--d:1.74s;--l:125"><line x1="180" y1="219" x2="242" y2="111.61" stroke="var(--surf)" stroke-width="3"/></g>
+    <g class="aD" style="--d:1.86s;--l:125"><line x1="180" y1="219" x2="287.39" y2="157" stroke="var(--surf)" stroke-width="3"/></g>
+    <g class="aD" style="--d:1.98s;--l:125"><line x1="180" y1="219" x2="304" y2="219" stroke="var(--surf)" stroke-width="3"/></g>
+    <g class="aD" style="--d:2.1s;--l:125"><line x1="180" y1="219" x2="287.39" y2="281" stroke="var(--surf)" stroke-width="3"/></g>
+    <g class="aF" style="--d:2.22s"><text x="254.26" y="205.10" text-anchor="middle" class="bold" style="font-size:19.2px;fill:var(--surf)"><tspan font-size="19.2">E</tspan></text></g>
+    <g class="aF" style="--d:2.27s"><text x="180.00" y="373.00" text-anchor="middle" class="bold" style="font-size:16.8px">5 of 12</text></g>
   </g>
 </svg>

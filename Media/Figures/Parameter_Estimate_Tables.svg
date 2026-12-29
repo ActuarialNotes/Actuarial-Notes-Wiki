@@ -44,32 +44,58 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <defs>
     <pattern id="hvars154512" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="var(--s1)" stroke-width="1.2"/></pattern>
   </defs>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <rect x="128" y="103" width="68.12" height="30" fill="var(--s1)"/>
-    <line x1="154.2" y1="147" x2="238.04" y2="147" stroke="var(--s1)" stroke-width="3"/>
-    <line x1="154.2" y1="140" x2="154.2" y2="154" stroke="var(--s1)" stroke-width="3"/>
-    <line x1="238.04" y1="140" x2="238.04" y2="154" stroke="var(--s1)" stroke-width="3"/>
-    <text x="114.00" y="124.00" text-anchor="end" class="bold" style="font-size:14.4px">urban</text>
-    <text x="248.04" y="124.00" text-anchor="start" class="bold" style="font-size:14.4px"><tspan font-size="14.4" font-weight="400">×</tspan><tspan font-size="14.4"> 1.30</tspan></text>
-    <rect x="128" y="189" width="107.42" height="30" fill="var(--s1)"/>
-    <line x1="188.26" y1="233" x2="282.58" y2="233" stroke="var(--s1)" stroke-width="3"/>
-    <line x1="188.26" y1="226" x2="188.26" y2="240" stroke="var(--s1)" stroke-width="3"/>
-    <line x1="282.58" y1="226" x2="282.58" y2="240" stroke="var(--s1)" stroke-width="3"/>
-    <text x="114.00" y="210.00" text-anchor="end" class="bold" style="font-size:14.4px">young</text>
-    <text x="292.58" y="210.00" text-anchor="start" class="bold" style="font-size:14.4px"><tspan font-size="14.4" font-weight="400">×</tspan><tspan font-size="14.4"> 1.51</tspan></text>
-    <rect x="128" y="275" width="47.16" height="30" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="122.76" y1="319" x2="227.56" y2="319" stroke="var(--s1)" stroke-width="3"/>
-    <line x1="122.76" y1="312" x2="122.76" y2="326" stroke="var(--s1)" stroke-width="3"/>
-    <line x1="227.56" y1="312" x2="227.56" y2="326" stroke="var(--s1)" stroke-width="3"/>
-    <text x="114.00" y="296.00" text-anchor="end" class="bold" style="font-size:14.4px">prior claim</text>
-    <text x="237.56" y="296.00" text-anchor="start" class="bold" style="font-size:14.4px"><tspan font-size="14.4" font-weight="400">×</tspan><tspan font-size="14.4"> 1.20</tspan></text>
-    <line x1="128" y1="88" x2="128" y2="334" stroke="var(--s1)" stroke-width="2"/>
-    <text x="128.00" y="356.00" text-anchor="middle" style="font-size:14.4px">0</text>
+    <g class="aR" style="--d:0.15s"><rect x="128" y="103" width="68.12" height="30" fill="var(--s1)"/></g>
+    <g class="aD" style="--d:0.24s;--l:84.84"><line x1="154.2" y1="147" x2="238.04" y2="147" stroke="var(--s1)" stroke-width="3"/></g>
+    <g class="aD" style="--d:0.36s;--l:15"><line x1="154.2" y1="140" x2="154.2" y2="154" stroke="var(--s1)" stroke-width="3"/></g>
+    <g class="aD" style="--d:0.48s;--l:15"><line x1="238.04" y1="140" x2="238.04" y2="154" stroke="var(--s1)" stroke-width="3"/></g>
+    <g class="aF" style="--d:0.6s"><text x="114.00" y="124.00" text-anchor="end" class="bold" style="font-size:14.4px">urban</text></g>
+    <g class="aF" style="--d:0.65s"><text x="248.04" y="124.00" text-anchor="start" class="bold" style="font-size:14.4px"><tspan font-size="14.4" font-weight="400">×</tspan><tspan font-size="14.4"> 1.30</tspan></text></g>
+    <g class="aR" style="--d:0.7s"><rect x="128" y="189" width="107.42" height="30" fill="var(--s1)"/></g>
+    <g class="aD" style="--d:0.79s;--l:95.32"><line x1="188.26" y1="233" x2="282.58" y2="233" stroke="var(--s1)" stroke-width="3"/></g>
+    <g class="aD" style="--d:0.91s;--l:15"><line x1="188.26" y1="226" x2="188.26" y2="240" stroke="var(--s1)" stroke-width="3"/></g>
+    <g class="aD" style="--d:1.03s;--l:15"><line x1="282.58" y1="226" x2="282.58" y2="240" stroke="var(--s1)" stroke-width="3"/></g>
+    <g class="aF" style="--d:1.15s"><text x="114.00" y="210.00" text-anchor="end" class="bold" style="font-size:14.4px">young</text></g>
+    <g class="aF" style="--d:1.2s"><text x="292.58" y="210.00" text-anchor="start" class="bold" style="font-size:14.4px"><tspan font-size="14.4" font-weight="400">×</tspan><tspan font-size="14.4"> 1.51</tspan></text></g>
+    <g class="aU" style="--d:1.25s"><rect x="128" y="275" width="47.16" height="30" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:1.34s;--l:105.8"><line x1="122.76" y1="319" x2="227.56" y2="319" stroke="var(--s1)" stroke-width="3"/></g>
+    <g class="aD" style="--d:1.46s;--l:15"><line x1="122.76" y1="312" x2="122.76" y2="326" stroke="var(--s1)" stroke-width="3"/></g>
+    <g class="aD" style="--d:1.58s;--l:15"><line x1="227.56" y1="312" x2="227.56" y2="326" stroke="var(--s1)" stroke-width="3"/></g>
+    <g class="aF" style="--d:1.7s"><text x="114.00" y="296.00" text-anchor="end" class="bold" style="font-size:14.4px">prior claim</text></g>
+    <g class="aF" style="--d:1.75s"><text x="237.56" y="296.00" text-anchor="start" class="bold" style="font-size:14.4px"><tspan font-size="14.4" font-weight="400">×</tspan><tspan font-size="14.4"> 1.20</tspan></text></g>
+    <g class="aD" style="--d:1.8s;--l:247"><line x1="128" y1="88" x2="128" y2="334" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:1.92s"><text x="128.00" y="356.00" text-anchor="middle" style="font-size:14.4px">0</text></g>
   </g>
 </svg>

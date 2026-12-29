@@ -44,39 +44,55 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <defs>
     <pattern id="hvars154512" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="var(--s1)" stroke-width="1.2"/></pattern>
   </defs>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <line x1="160" y1="76" x2="160" y2="384" stroke="var(--s1)" stroke-width="2"/>
-    <path d="M36.0,102.2 V95.9 L46.4,93.8 L53.7,85.5 H71.4 L78.6,93.8 L88.0,97.0 V102.2 Z" fill="var(--s1)"/>
-    <circle cx="47.44" cy="103.2" r="5.2" fill="var(--s1)" stroke="var(--surf)" stroke-width="2.5"/>
-    <circle cx="76.56" cy="103.2" r="5.2" fill="var(--s1)" stroke="var(--surf)" stroke-width="2.5"/>
-    <text x="62.00" y="138.00" text-anchor="middle" class="bold" style="font-size:12.0px">Personal auto</text>
-    <rect x="160" y="90" width="62.05" height="28" fill="var(--s1)"/>
-    <text x="230.05" y="110.00" text-anchor="start" class="bold" style="font-size:14.4px"><tspan font-size="14.4">+7.3%</tspan></text>
-    <polygon points="46.8,174.4 46.8,196 77.2,196 77.2,174.4 62,157.6" fill="var(--s1)"/>
-    <rect x="58.4" y="184" width="7.2" height="12" fill="var(--surf)"/>
-    <text x="62.00" y="216.00" text-anchor="middle" class="bold" style="font-size:12.0px">Homeowners</text>
-    <rect x="160" y="168" width="106.25" height="28" fill="var(--s1)"/>
-    <text x="274.25" y="188.00" text-anchor="start" class="bold" style="font-size:14.4px"><tspan font-size="14.4">+12.5%</tspan></text>
-    <circle cx="62" cy="242.8" r="6.8" fill="var(--s1)"/>
-    <path d="M49.2,274.0 V258.0 A12.8,9.6 0 0 1 74.8,258.0 V274.0 Z" fill="var(--s1)"/>
-    <text x="62.00" y="294.00" text-anchor="middle" class="bold" style="font-size:12.0px">Workers comp</text>
-    <rect x="139.6" y="246" width="20.4" height="28" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/>
-    <text x="168.00" y="266.00" text-anchor="start" class="bold" style="font-size:14.4px"><tspan font-size="14.4">−2.4%</tspan></text>
-    <rect x="50.6" y="313" width="22.8" height="38" rx="2" fill="var(--s1)"/>
-    <rect x="55.16" y="318.32" width="4.56" height="4.56" fill="var(--surf)"/>
-    <rect x="64.28" y="318.32" width="4.56" height="4.56" fill="var(--surf)"/>
-    <rect x="55.16" y="327.44" width="4.56" height="4.56" fill="var(--surf)"/>
-    <rect x="64.28" y="327.44" width="4.56" height="4.56" fill="var(--surf)"/>
-    <rect x="55.16" y="336.56" width="4.56" height="4.56" fill="var(--surf)"/>
-    <rect x="64.28" y="336.56" width="4.56" height="4.56" fill="var(--surf)"/>
-    <text x="62.00" y="372.00" text-anchor="middle" class="bold" style="font-size:12.0px">Liability</text>
-    <rect x="160" y="324" width="34.85" height="28" fill="var(--s1)"/>
-    <text x="202.85" y="344.00" text-anchor="start" class="bold" style="font-size:14.4px"><tspan font-size="14.4">+4.1%</tspan></text>
+    <g class="aD" style="--d:0.15s;--l:309"><line x1="160" y1="76" x2="160" y2="384" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aP" style="--d:0.28s"><g><path d="M36.0,102.2 V95.9 L46.4,93.8 L53.7,85.5 H71.4 L78.6,93.8 L88.0,97.0 V102.2 Z" fill="var(--s1)"/><circle cx="47.44" cy="103.2" r="5.2" fill="var(--s1)" stroke="var(--surf)" stroke-width="2.5"/><circle cx="76.56" cy="103.2" r="5.2" fill="var(--s1)" stroke="var(--surf)" stroke-width="2.5"/></g></g>
+    <g class="aF" style="--d:0.38s"><text x="62.00" y="138.00" text-anchor="middle" class="bold" style="font-size:12.0px">Personal auto</text></g>
+    <g class="aR" style="--d:0.44s"><rect x="160" y="90" width="62.05" height="28" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:0.53s"><text x="230.05" y="110.00" text-anchor="start" class="bold" style="font-size:14.4px"><tspan font-size="14.4">+7.3%</tspan></text></g>
+    <g class="aP" style="--d:0.58s"><g><polygon points="46.8,174.4 46.8,196 77.2,196 77.2,174.4 62,157.6" fill="var(--s1)"/><rect x="58.4" y="184" width="7.2" height="12" fill="var(--surf)"/></g></g>
+    <g class="aF" style="--d:0.69s"><text x="62.00" y="216.00" text-anchor="middle" class="bold" style="font-size:12.0px">Homeowners</text></g>
+    <g class="aR" style="--d:0.74s"><rect x="160" y="168" width="106.25" height="28" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:0.84s"><text x="274.25" y="188.00" text-anchor="start" class="bold" style="font-size:14.4px"><tspan font-size="14.4">+12.5%</tspan></text></g>
+    <g class="aP" style="--d:0.89s"><g><circle cx="62" cy="242.8" r="6.8" fill="var(--s1)"/><path d="M49.2,274.0 V258.0 A12.8,9.6 0 0 1 74.8,258.0 V274.0 Z" fill="var(--s1)"/></g></g>
+    <g class="aF" style="--d:1s"><text x="62.00" y="294.00" text-anchor="middle" class="bold" style="font-size:12.0px">Workers comp</text></g>
+    <g class="aU" style="--d:1.05s"><rect x="139.6" y="246" width="20.4" height="28" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:1.14s"><text x="168.00" y="266.00" text-anchor="start" class="bold" style="font-size:14.4px"><tspan font-size="14.4">−2.4%</tspan></text></g>
+    <g class="aP" style="--d:1.2s"><g><rect x="50.6" y="313" width="22.8" height="38" rx="2" fill="var(--s1)"/><rect x="55.16" y="318.32" width="4.56" height="4.56" fill="var(--surf)"/><rect x="64.28" y="318.32" width="4.56" height="4.56" fill="var(--surf)"/><rect x="55.16" y="327.44" width="4.56" height="4.56" fill="var(--surf)"/><rect x="64.28" y="327.44" width="4.56" height="4.56" fill="var(--surf)"/><rect x="55.16" y="336.56" width="4.56" height="4.56" fill="var(--surf)"/><rect x="64.28" y="336.56" width="4.56" height="4.56" fill="var(--surf)"/></g></g>
+    <g class="aF" style="--d:1.3s"><text x="62.00" y="372.00" text-anchor="middle" class="bold" style="font-size:12.0px">Liability</text></g>
+    <g class="aU" style="--d:1.35s"><rect x="160" y="324" width="34.85" height="28" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:1.45s"><text x="202.85" y="344.00" text-anchor="start" class="bold" style="font-size:14.4px"><tspan font-size="14.4">+4.1%</tspan></text></g>
   </g>
 </svg>

@@ -44,20 +44,46 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <rect x="130" y="191.47" width="96" height="168.53" fill="var(--s1)"/>
-    <line x1="130" y1="275.73" x2="226" y2="275.73" stroke="var(--surf)" stroke-width="2.5"/>
-    <rect x="130" y="107.2" width="96" height="84.27" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
-    <path d="M232.0,107.2 H240.0 V360.0 H232.0" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <text x="252.00" y="229.60" text-anchor="start" class="bold" style="font-size:18.0px">158</text>
-    <text x="252.00" y="249.60" text-anchor="start" class="bold" style="font-size:13.2px">required</text>
-    <path d="M124.0,191.5 H116.0 V360.0 H124.0" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <text x="104.00" y="271.73" text-anchor="end" class="bold" style="font-size:18.0px">105.3</text>
-    <text x="104.00" y="291.73" text-anchor="end" class="bold" style="font-size:13.2px">minimum</text>
-    <text x="104.00" y="311.73" text-anchor="end" class="bold" style="font-size:13.2px"><tspan font-size="13.2">158 ÷ 1.5</tspan></text>
-    <line x1="34" y1="360" x2="326" y2="360" stroke="var(--s1)" stroke-width="2"/>
+    <g class="aU" style="--d:0.15s"><rect x="130" y="191.47" width="96" height="168.53" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:0.32s"><line x1="130" y1="275.73" x2="226" y2="275.73" stroke="var(--surf)" stroke-width="2.5"/></g>
+    <g class="aF" style="--d:0.42s"><rect x="130" y="107.2" width="96" height="84.27" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/></g>
+    <g class="aD" style="--d:0.51s"><path pathLength="1" d="M232.0,107.2 H240.0 V360.0 H232.0" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.74s"><text x="252.00" y="229.60" text-anchor="start" class="bold" style="font-size:18.0px">158</text></g>
+    <g class="aF" style="--d:0.84s"><text x="252.00" y="249.60" text-anchor="start" class="bold" style="font-size:13.2px">required</text></g>
+    <g class="aD" style="--d:0.93s"><path pathLength="1" d="M124.0,191.5 H116.0 V360.0 H124.0" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:1.16s"><text x="104.00" y="271.73" text-anchor="end" class="bold" style="font-size:18.0px">105.3</text></g>
+    <g class="aF" style="--d:1.26s"><text x="104.00" y="291.73" text-anchor="end" class="bold" style="font-size:13.2px">minimum</text></g>
+    <g class="aF" style="--d:1.35s"><text x="104.00" y="311.73" text-anchor="end" class="bold" style="font-size:13.2px"><tspan font-size="13.2">158 ÷ 1.5</tspan></text></g>
+    <g class="aD" style="--d:1.45s;--l:293"><line x1="34" y1="360" x2="326" y2="360" stroke="var(--s1)" stroke-width="2"/></g>
   </g>
 </svg>

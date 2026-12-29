@@ -44,32 +44,58 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <rect x="27" y="299.2" width="306" height="52.8" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <text x="180.00" y="331.60" text-anchor="middle" class="bold" style="font-size:15.6px"><tspan font-size="15.6">Var(ε)</tspan></text>
-    <rect x="33" y="131.65" width="28" height="167.55" fill="var(--s1)"/>
-    <rect x="34" y="119.67" width="26" height="10.98" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="71" y="202.53" width="28" height="96.67" fill="var(--s1)"/>
-    <rect x="72" y="185.3" width="26" height="16.24" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="109" y="243.43" width="28" height="55.77" fill="var(--s1)"/>
-    <rect x="110" y="218.8" width="26" height="23.62" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="147" y="267.02" width="28" height="32.18" fill="var(--s1)"/>
-    <rect x="148" y="232.02" width="26" height="34" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="185" y="280.64" width="28" height="18.56" fill="var(--s1)"/>
-    <rect x="186" y="231.06" width="26" height="48.58" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="223" y="288.49" width="28" height="10.71" fill="var(--s1)"/>
-    <rect x="224" y="218.43" width="26" height="69.06" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="261" y="293.02" width="28" height="6.18" fill="var(--s1)"/>
-    <rect x="262" y="194.18" width="26" height="97.84" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="299" y="295.63" width="28" height="3.57" fill="var(--s1)"/>
-    <rect x="300" y="156.37" width="26" height="138.27" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <polygon points="152,209.02 170,209.02 161,223.02" fill="var(--s1)"/>
-    <text x="69.00" y="147.65" text-anchor="start" class="bold" style="font-size:15.6px">bias²</text>
-    <text x="317.00" y="143.37" text-anchor="end" class="bold" style="font-size:15.6px">variance</text>
-    <line x1="23" y1="352" x2="337" y2="352" stroke="var(--s1)" stroke-width="2"/>
-    <text x="180.00" y="378.00" text-anchor="middle" class="bold" style="font-size:14.4px">complexity</text>
+    <g class="aD" style="--d:0.15s;--l:718.6"><rect x="27" y="299.2" width="306" height="52.8" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.27s"><text x="180.00" y="331.60" text-anchor="middle" class="bold" style="font-size:15.6px"><tspan font-size="15.6">Var(ε)</tspan></text></g>
+    <g class="aU" style="--d:0.32s"><rect x="33" y="131.65" width="28" height="167.55" fill="var(--s1)"/></g>
+    <g class="aD" style="--d:0.41s;--l:74.96"><rect x="34" y="119.67" width="26" height="10.98" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aU" style="--d:0.53s"><rect x="71" y="202.53" width="28" height="96.67" fill="var(--s1)"/></g>
+    <g class="aD" style="--d:0.62s;--l:85.48"><rect x="72" y="185.3" width="26" height="16.24" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aU" style="--d:0.74s"><rect x="109" y="243.43" width="28" height="55.77" fill="var(--s1)"/></g>
+    <g class="aD" style="--d:0.83s;--l:100.24"><rect x="110" y="218.8" width="26" height="23.62" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aU" style="--d:0.95s"><rect x="147" y="267.02" width="28" height="32.18" fill="var(--s1)"/></g>
+    <g class="aD" style="--d:1.04s;--l:121"><rect x="148" y="232.02" width="26" height="34" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aU" style="--d:1.16s"><rect x="185" y="280.64" width="28" height="18.56" fill="var(--s1)"/></g>
+    <g class="aD" style="--d:1.25s;--l:150.16"><rect x="186" y="231.06" width="26" height="48.58" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aR" style="--d:1.37s"><rect x="223" y="288.49" width="28" height="10.71" fill="var(--s1)"/></g>
+    <g class="aD" style="--d:1.46s;--l:191.12"><rect x="224" y="218.43" width="26" height="69.06" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aR" style="--d:1.58s"><rect x="261" y="293.02" width="28" height="6.18" fill="var(--s1)"/></g>
+    <g class="aD" style="--d:1.67s;--l:248.68"><rect x="262" y="194.18" width="26" height="97.84" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aR" style="--d:1.79s"><rect x="299" y="295.63" width="28" height="3.57" fill="var(--s1)"/></g>
+    <g class="aD" style="--d:1.88s;--l:329.54"><rect x="300" y="156.37" width="26" height="138.27" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aW" style="--d:2s"><polygon points="152,209.02 170,209.02 161,223.02" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:2.15s"><text x="69.00" y="147.65" text-anchor="start" class="bold" style="font-size:15.6px">bias²</text></g>
+    <g class="aF" style="--d:2.2s"><text x="317.00" y="143.37" text-anchor="end" class="bold" style="font-size:15.6px">variance</text></g>
+    <g class="aD" style="--d:2.25s;--l:315"><line x1="23" y1="352" x2="337" y2="352" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:2.37s"><text x="180.00" y="378.00" text-anchor="middle" class="bold" style="font-size:14.4px">complexity</text></g>
   </g>
 </svg>

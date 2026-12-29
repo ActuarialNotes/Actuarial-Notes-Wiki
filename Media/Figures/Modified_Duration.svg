@@ -44,23 +44,49 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <line x1="30" y1="348" x2="330" y2="348" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="46" y1="348" x2="46" y2="355" stroke="var(--s1)" stroke-width="2"/>
-    <text x="46.00" y="372.00" text-anchor="middle" style="font-size:14.4px">2%</text>
-    <line x1="180" y1="348" x2="180" y2="355" stroke="var(--s1)" stroke-width="2"/>
-    <text x="180.00" y="372.00" text-anchor="middle" style="font-size:14.4px">5%</text>
-    <line x1="314" y1="348" x2="314" y2="355" stroke="var(--s1)" stroke-width="2"/>
-    <text x="314.00" y="372.00" text-anchor="middle" style="font-size:14.4px">8%</text>
-    <polyline points="46,108.54 49.35,111.73 52.7,114.89 56.05,118.03 59.4,121.15 62.75,124.24 66.1,127.31 69.45,130.36 72.8,133.39 76.15,136.39 79.5,139.37 82.85,142.33 86.2,145.26 89.55,148.18 92.9,151.07 96.25,153.94 99.6,156.79 102.95,159.62 106.3,162.43 109.65,165.21 113,167.98 116.35,170.72 119.7,173.45 123.05,176.15 126.4,178.84 129.75,181.5 133.1,184.15 136.45,186.77 139.8,189.38 143.15,191.97 146.5,194.54 149.85,197.09 153.2,199.62 156.55,202.13 159.9,204.63 163.25,207.1 166.6,209.56 169.95,212 173.3,214.42 176.65,216.83 180,219.21 183.35,221.58 186.7,223.94 190.05,226.27 193.4,228.59 196.75,230.89 200.1,233.18 203.45,235.45 206.8,237.7 210.15,239.94 213.5,242.16 216.85,244.36 220.2,246.55 223.55,248.72 226.9,250.88 230.25,253.02 233.6,255.15 236.95,257.26 240.3,259.36 243.65,261.44 247,263.5 250.35,265.55 253.7,267.59 257.05,269.61 260.4,271.62 263.75,273.62 267.1,275.6 270.45,277.56 273.8,279.51 277.15,281.45 280.5,283.38 283.85,285.29 287.2,287.18 290.55,289.07 293.9,290.94 297.25,292.8 300.6,294.64 303.95,296.47 307.3,298.29 310.65,300.1 314,301.89" fill="none" stroke="var(--s1)" stroke-width="2.5"/>
-    <line x1="68.33" y1="139.93" x2="305.07" y2="308.01" stroke="var(--s1)" stroke-width="4" stroke-linecap="round"/>
-    <polygon points="180,219.21 224.67,219.21 224.67,250.93" fill="var(--s1)"/>
-    <text x="202.33" y="209.21" text-anchor="middle" class="bold" style="font-size:15.6px"><tspan font-size="15.6">+1%</tspan></text>
-    <text x="232.67" y="241.07" text-anchor="start" class="bold" style="font-size:15.6px"><tspan font-size="15.6">−77</tspan></text>
-    <circle cx="180" cy="219.21" r="6" fill="var(--s1)"/>
-    <text x="168.00" y="241.21" text-anchor="end" class="bold" style="font-size:15.6px">1,000</text>
+    <g class="aD" style="--d:0.15s;--l:301"><line x1="30" y1="348" x2="330" y2="348" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:0.28s;--l:8"><line x1="46" y1="348" x2="46" y2="355" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.41s"><text x="46.00" y="372.00" text-anchor="middle" style="font-size:14.4px">2%</text></g>
+    <g class="aD" style="--d:0.46s;--l:8"><line x1="180" y1="348" x2="180" y2="355" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.59s"><text x="180.00" y="372.00" text-anchor="middle" style="font-size:14.4px">5%</text></g>
+    <g class="aD" style="--d:0.64s;--l:8"><line x1="314" y1="348" x2="314" y2="355" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.77s"><text x="314.00" y="372.00" text-anchor="middle" style="font-size:14.4px">8%</text></g>
+    <g class="aD" style="--d:0.82s;--l:332.51"><polyline points="46,108.54 49.35,111.73 52.7,114.89 56.05,118.03 59.4,121.15 62.75,124.24 66.1,127.31 69.45,130.36 72.8,133.39 76.15,136.39 79.5,139.37 82.85,142.33 86.2,145.26 89.55,148.18 92.9,151.07 96.25,153.94 99.6,156.79 102.95,159.62 106.3,162.43 109.65,165.21 113,167.98 116.35,170.72 119.7,173.45 123.05,176.15 126.4,178.84 129.75,181.5 133.1,184.15 136.45,186.77 139.8,189.38 143.15,191.97 146.5,194.54 149.85,197.09 153.2,199.62 156.55,202.13 159.9,204.63 163.25,207.1 166.6,209.56 169.95,212 173.3,214.42 176.65,216.83 180,219.21 183.35,221.58 186.7,223.94 190.05,226.27 193.4,228.59 196.75,230.89 200.1,233.18 203.45,235.45 206.8,237.7 210.15,239.94 213.5,242.16 216.85,244.36 220.2,246.55 223.55,248.72 226.9,250.88 230.25,253.02 233.6,255.15 236.95,257.26 240.3,259.36 243.65,261.44 247,263.5 250.35,265.55 253.7,267.59 257.05,269.61 260.4,271.62 263.75,273.62 267.1,275.6 270.45,277.56 273.8,279.51 277.15,281.45 280.5,283.38 283.85,285.29 287.2,287.18 290.55,289.07 293.9,290.94 297.25,292.8 300.6,294.64 303.95,296.47 307.3,298.29 310.65,300.1 314,301.89" fill="none" stroke="var(--s1)" stroke-width="2.5"/></g>
+    <g class="aD" style="--d:0.95s;--l:291.34"><line x1="68.33" y1="139.93" x2="305.07" y2="308.01" stroke="var(--s1)" stroke-width="4" stroke-linecap="round"/></g>
+    <g class="aW" style="--d:1.08s"><polygon points="180,219.21 224.67,219.21 224.67,250.93" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:1.24s"><text x="202.33" y="209.21" text-anchor="middle" class="bold" style="font-size:15.6px"><tspan font-size="15.6">+1%</tspan></text></g>
+    <g class="aF" style="--d:1.29s"><text x="232.67" y="241.07" text-anchor="start" class="bold" style="font-size:15.6px"><tspan font-size="15.6">−77</tspan></text></g>
+    <g class="aP" style="--d:1.34s"><circle cx="180" cy="219.21" r="6" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:1.45s"><text x="168.00" y="241.21" text-anchor="end" class="bold" style="font-size:15.6px">1,000</text></g>
   </g>
 </svg>

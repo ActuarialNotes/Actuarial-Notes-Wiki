@@ -44,29 +44,55 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <rect x="53" y="152" width="46" height="200" fill="var(--s1)"/>
-    <rect x="53" y="135" width="46" height="17" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <text x="76.00" y="125.00" text-anchor="middle" class="bold" style="font-size:14.4px">8.5%</text>
-    <text x="76.00" y="372.00" text-anchor="middle" style="font-size:13.2px">12</text>
-    <rect x="123" y="152" width="46" height="200" fill="var(--s1)"/>
-    <rect x="123" y="125" width="46" height="27" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <text x="146.00" y="115.00" text-anchor="middle" class="bold" style="font-size:14.4px">13.5%</text>
-    <text x="146.00" y="372.00" text-anchor="middle" style="font-size:13.2px">36</text>
-    <rect x="193" y="152" width="46" height="200" fill="var(--s1)"/>
-    <rect x="193" y="119.4" width="46" height="32.6" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <text x="216.00" y="109.40" text-anchor="middle" class="bold" style="font-size:14.4px">16.3%</text>
-    <text x="216.00" y="372.00" text-anchor="middle" style="font-size:13.2px">60</text>
-    <rect x="263" y="152" width="46" height="200" fill="var(--s1)"/>
-    <rect x="263" y="118" width="46" height="34" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <text x="286.00" y="108.00" text-anchor="middle" class="bold" style="font-size:14.4px">17%</text>
-    <text x="286.00" y="372.00" text-anchor="middle" style="font-size:13.2px">84</text>
-    <line x1="42" y1="352" x2="320" y2="352" stroke="var(--s1)" stroke-width="2"/>
-    <text x="76.00" y="258.00" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">loss</text>
-    <text x="47.00" y="148.50" text-anchor="end" class="bold" style="font-size:13.2px">ALAE</text>
-    <text x="180.00" y="392.00" text-anchor="middle" style="font-size:13.2px">age in months</text>
+    <g class="aU" style="--d:0.15s"><rect x="53" y="152" width="46" height="200" fill="var(--s1)"/></g>
+    <g class="aD" style="--d:0.24s;--l:127"><rect x="53" y="135" width="46" height="17" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.36s"><text x="76.00" y="125.00" text-anchor="middle" class="bold" style="font-size:14.4px">8.5%</text></g>
+    <g class="aF" style="--d:0.41s"><text x="76.00" y="372.00" text-anchor="middle" style="font-size:13.2px">12</text></g>
+    <g class="aU" style="--d:0.46s"><rect x="123" y="152" width="46" height="200" fill="var(--s1)"/></g>
+    <g class="aD" style="--d:0.55s;--l:147"><rect x="123" y="125" width="46" height="27" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.67s"><text x="146.00" y="115.00" text-anchor="middle" class="bold" style="font-size:14.4px">13.5%</text></g>
+    <g class="aF" style="--d:0.72s"><text x="146.00" y="372.00" text-anchor="middle" style="font-size:13.2px">36</text></g>
+    <g class="aU" style="--d:0.77s"><rect x="193" y="152" width="46" height="200" fill="var(--s1)"/></g>
+    <g class="aD" style="--d:0.86s;--l:158.2"><rect x="193" y="119.4" width="46" height="32.6" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.98s"><text x="216.00" y="109.40" text-anchor="middle" class="bold" style="font-size:14.4px">16.3%</text></g>
+    <g class="aF" style="--d:1.03s"><text x="216.00" y="372.00" text-anchor="middle" style="font-size:13.2px">60</text></g>
+    <g class="aU" style="--d:1.08s"><rect x="263" y="152" width="46" height="200" fill="var(--s1)"/></g>
+    <g class="aD" style="--d:1.17s;--l:161"><rect x="263" y="118" width="46" height="34" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:1.29s"><text x="286.00" y="108.00" text-anchor="middle" class="bold" style="font-size:14.4px">17%</text></g>
+    <g class="aF" style="--d:1.34s"><text x="286.00" y="372.00" text-anchor="middle" style="font-size:13.2px">84</text></g>
+    <g class="aD" style="--d:1.39s;--l:279"><line x1="42" y1="352" x2="320" y2="352" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:1.51s"><text x="76.00" y="258.00" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">loss</text></g>
+    <g class="aF" style="--d:1.56s"><text x="47.00" y="148.50" text-anchor="end" class="bold" style="font-size:13.2px">ALAE</text></g>
+    <g class="aF" style="--d:1.61s"><text x="180.00" y="392.00" text-anchor="middle" style="font-size:13.2px">age in months</text></g>
   </g>
 </svg>

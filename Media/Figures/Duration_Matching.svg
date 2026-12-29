@@ -44,29 +44,55 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <defs>
     <pattern id="hvars154512" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="var(--s1)" stroke-width="1.2"/></pattern>
   </defs>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <line x1="42" y1="292" x2="318" y2="292" stroke="var(--s1)" stroke-width="4" stroke-linecap="round"/>
-    <rect x="198.5" y="100" width="28" height="190" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="101" y="242.5" width="28" height="47.5" fill="var(--s1)"/>
-    <rect x="166" y="242.5" width="28" height="47.5" fill="var(--s1)"/>
-    <rect x="263.5" y="195" width="28" height="95" fill="var(--s1)"/>
-    <line x1="50" y1="292" x2="50" y2="299" stroke="var(--s1)" stroke-width="2"/>
-    <text x="50.00" y="316.00" text-anchor="middle" style="font-size:14.4px">0</text>
-    <line x1="115" y1="292" x2="115" y2="299" stroke="var(--s1)" stroke-width="2"/>
-    <text x="115.00" y="316.00" text-anchor="middle" style="font-size:14.4px">2</text>
-    <line x1="180" y1="292" x2="180" y2="299" stroke="var(--s1)" stroke-width="2"/>
-    <text x="180.00" y="316.00" text-anchor="middle" style="font-size:14.4px">4</text>
-    <line x1="277.5" y1="292" x2="277.5" y2="299" stroke="var(--s1)" stroke-width="2"/>
-    <text x="277.50" y="316.00" text-anchor="middle" style="font-size:14.4px">7</text>
-    <polygon points="212.5,295 194.5,330 230.5,330" fill="var(--s1)"/>
-    <text x="212.50" y="352.00" text-anchor="middle" class="bold" style="font-size:18.0px"><tspan font-size="18.0">D = 5</tspan></text>
-    <text x="277.50" y="185.00" text-anchor="middle" class="bold" style="font-size:15.6px">assets</text>
-    <text x="212.50" y="90.00" text-anchor="middle" class="bold" style="font-size:15.6px">liability</text>
+    <g class="aD" style="--d:0.15s;--l:277"><line x1="42" y1="292" x2="318" y2="292" stroke="var(--s1)" stroke-width="4" stroke-linecap="round"/></g>
+    <g class="aU" style="--d:0.27s"><rect x="198.5" y="100" width="28" height="190" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aU" style="--d:0.36s"><rect x="101" y="242.5" width="28" height="47.5" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:0.45s"><rect x="166" y="242.5" width="28" height="47.5" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:0.54s"><rect x="263.5" y="195" width="28" height="95" fill="var(--s1)"/></g>
+    <g class="aD" style="--d:0.63s;--l:8"><line x1="50" y1="292" x2="50" y2="299" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.75s"><text x="50.00" y="316.00" text-anchor="middle" style="font-size:14.4px">0</text></g>
+    <g class="aD" style="--d:0.8s;--l:8"><line x1="115" y1="292" x2="115" y2="299" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.92s"><text x="115.00" y="316.00" text-anchor="middle" style="font-size:14.4px">2</text></g>
+    <g class="aD" style="--d:0.97s;--l:8"><line x1="180" y1="292" x2="180" y2="299" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:1.09s"><text x="180.00" y="316.00" text-anchor="middle" style="font-size:14.4px">4</text></g>
+    <g class="aD" style="--d:1.14s;--l:8"><line x1="277.5" y1="292" x2="277.5" y2="299" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:1.26s"><text x="277.50" y="316.00" text-anchor="middle" style="font-size:14.4px">7</text></g>
+    <g class="aW" style="--d:1.31s"><polygon points="212.5,295 194.5,330 230.5,330" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:1.46s"><text x="212.50" y="352.00" text-anchor="middle" class="bold" style="font-size:18.0px"><tspan font-size="18.0">D = 5</tspan></text></g>
+    <g class="aF" style="--d:1.51s"><text x="277.50" y="185.00" text-anchor="middle" class="bold" style="font-size:15.6px">assets</text></g>
+    <g class="aF" style="--d:1.56s"><text x="212.50" y="90.00" text-anchor="middle" class="bold" style="font-size:15.6px">liability</text></g>
   </g>
 </svg>

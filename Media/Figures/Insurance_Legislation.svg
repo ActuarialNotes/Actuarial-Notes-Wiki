@@ -44,32 +44,46 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <polygon points="91.84,82 119.84,82 132.16,94.32 132.16,138 91.84,138" fill="var(--s1)"/>
-    <line x1="100.8" y1="105.52" x2="123.2" y2="105.52" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/>
-    <line x1="100.8" y1="115.04" x2="123.2" y2="115.04" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/>
-    <line x1="100.8" y1="124.56" x2="115.36" y2="124.56" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/>
-    <text x="152.00" y="116.00" text-anchor="start" class="bold" style="font-size:15.6px">statute</text>
-    <polygon points="94.72,160 118.72,160 129.28,170.56 129.28,208 94.72,208" fill="var(--s1)"/>
-    <line x1="102.4" y1="180.16" x2="121.6" y2="180.16" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/>
-    <line x1="102.4" y1="188.32" x2="121.6" y2="188.32" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/>
-    <line x1="102.4" y1="196.48" x2="114.88" y2="196.48" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/>
-    <text x="152.00" y="190.00" text-anchor="start" class="bold" style="font-size:15.6px">regulation</text>
-    <polygon points="96.16,248 118.16,248 127.84,257.68 127.84,292 96.16,292" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="103.2" y1="266.48" x2="120.8" y2="266.48" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/>
-    <line x1="103.2" y1="273.96" x2="120.8" y2="273.96" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/>
-    <line x1="103.2" y1="281.44" x2="114.64" y2="281.44" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/>
-    <text x="152.00" y="276.00" text-anchor="start" class="bold" style="font-size:15.6px">guideline</text>
-    <polygon points="97.6,318 117.6,318 126.4,326.8 126.4,358 97.6,358" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="104" y1="334.8" x2="120" y2="334.8" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/>
-    <line x1="104" y1="341.6" x2="120" y2="341.6" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/>
-    <line x1="104" y1="348.4" x2="114.4" y2="348.4" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/>
-    <text x="152.00" y="344.00" text-anchor="start" class="bold" style="font-size:15.6px">bulletin</text>
-    <line x1="30" y1="228" x2="330" y2="228" stroke="var(--s1)" stroke-width="2" stroke-dasharray="6 5"/>
-    <text x="326.00" y="218.00" text-anchor="end" class="bold" style="font-size:15.6px">law</text>
-    <text x="326.00" y="252.00" text-anchor="end" class="bold" style="font-size:15.6px">not law</text>
+    <g class="aP" style="--d:0.15s"><g><polygon points="91.84,82 119.84,82 132.16,94.32 132.16,138 91.84,138" fill="var(--s1)"/><line x1="100.8" y1="105.52" x2="123.2" y2="105.52" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/><line x1="100.8" y1="115.04" x2="123.2" y2="115.04" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/><line x1="100.8" y1="124.56" x2="115.36" y2="124.56" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/></g></g>
+    <g class="aF" style="--d:0.34s"><text x="152.00" y="116.00" text-anchor="start" class="bold" style="font-size:15.6px">statute</text></g>
+    <g class="aP" style="--d:0.43s"><g><polygon points="94.72,160 118.72,160 129.28,170.56 129.28,208 94.72,208" fill="var(--s1)"/><line x1="102.4" y1="180.16" x2="121.6" y2="180.16" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/><line x1="102.4" y1="188.32" x2="121.6" y2="188.32" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/><line x1="102.4" y1="196.48" x2="114.88" y2="196.48" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/></g></g>
+    <g class="aF" style="--d:0.61s"><text x="152.00" y="190.00" text-anchor="start" class="bold" style="font-size:15.6px">regulation</text></g>
+    <g class="aP" style="--d:0.71s"><g><polygon points="96.16,248 118.16,248 127.84,257.68 127.84,292 96.16,292" fill="none" stroke="var(--s1)" stroke-width="2"/><line x1="103.2" y1="266.48" x2="120.8" y2="266.48" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/><line x1="103.2" y1="273.96" x2="120.8" y2="273.96" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/><line x1="103.2" y1="281.44" x2="114.64" y2="281.44" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/></g></g>
+    <g class="aF" style="--d:0.89s"><text x="152.00" y="276.00" text-anchor="start" class="bold" style="font-size:15.6px">guideline</text></g>
+    <g class="aP" style="--d:0.99s"><g><polygon points="97.6,318 117.6,318 126.4,326.8 126.4,358 97.6,358" fill="none" stroke="var(--s1)" stroke-width="2"/><line x1="104" y1="334.8" x2="120" y2="334.8" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/><line x1="104" y1="341.6" x2="120" y2="341.6" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/><line x1="104" y1="348.4" x2="114.4" y2="348.4" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/></g></g>
+    <g class="aF" style="--d:1.17s"><text x="152.00" y="344.00" text-anchor="start" class="bold" style="font-size:15.6px">bulletin</text></g>
+    <g class="aF" style="--d:1.26s"><line x1="30" y1="228" x2="330" y2="228" stroke="var(--s1)" stroke-width="2" stroke-dasharray="6 5"/></g>
+    <g class="aF" style="--d:1.36s"><text x="326.00" y="218.00" text-anchor="end" class="bold" style="font-size:15.6px">law</text></g>
+    <g class="aF" style="--d:1.45s"><text x="326.00" y="252.00" text-anchor="end" class="bold" style="font-size:15.6px">not law</text></g>
   </g>
 </svg>

@@ -44,19 +44,45 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <rect x="24" y="84" width="312" height="296" rx="8" fill="none" stroke="var(--s1)" stroke-width="1.8"/>
-    <text x="38.00" y="106.00" text-anchor="start" class="bold" style="font-size:15.6px"><tspan font-size="15.6">S</tspan></text>
-    <circle cx="144" cy="236" r="70" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <circle cx="216" cy="236" r="70" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <text x="89.40" y="158.00" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">E</tspan></text>
-    <text x="270.60" y="158.00" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">F</tspan></text>
-    <text x="114.00" y="241.00" text-anchor="middle" class="bold" style="font-size:15.6px">0.50</text>
-    <text x="180.00" y="241.00" text-anchor="middle" class="bold" style="font-size:15.6px">0.20</text>
-    <text x="246.00" y="241.00" text-anchor="middle" class="bold" style="font-size:15.6px">0.20</text>
-    <text x="320.00" y="364.00" text-anchor="end" class="bold" style="font-size:15.6px">0.10</text>
+    <g class="aD" style="--d:0.15s;--l:1217"><rect x="24" y="84" width="312" height="296" rx="8" fill="none" stroke="var(--s1)" stroke-width="1.8"/></g>
+    <g class="aF" style="--d:0.39s"><text x="38.00" y="106.00" text-anchor="start" class="bold" style="font-size:15.6px"><tspan font-size="15.6">S</tspan></text></g>
+    <g class="aD" style="--d:0.48s;--l:440.82"><circle cx="144" cy="236" r="70" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:0.72s;--l:440.82"><circle cx="216" cy="236" r="70" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.96s"><text x="89.40" y="158.00" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">E</tspan></text></g>
+    <g class="aF" style="--d:1.06s"><text x="270.60" y="158.00" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">F</tspan></text></g>
+    <g class="aF" style="--d:1.15s"><text x="114.00" y="241.00" text-anchor="middle" class="bold" style="font-size:15.6px">0.50</text></g>
+    <g class="aF" style="--d:1.25s"><text x="180.00" y="241.00" text-anchor="middle" class="bold" style="font-size:15.6px">0.20</text></g>
+    <g class="aF" style="--d:1.35s"><text x="246.00" y="241.00" text-anchor="middle" class="bold" style="font-size:15.6px">0.20</text></g>
+    <g class="aF" style="--d:1.45s"><text x="320.00" y="364.00" text-anchor="end" class="bold" style="font-size:15.6px">0.10</text></g>
   </g>
 </svg>

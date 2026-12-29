@@ -44,58 +44,84 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <defs>
     <pattern id="hvars1454512" patternUnits="userSpaceOnUse" width="4.5" height="4.5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4.5" stroke="var(--s1)" stroke-width="1.2"/></pattern>
   </defs>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <rect x="74" y="102" width="48" height="48" fill="var(--s1)"/>
-    <rect x="126" y="102" width="48" height="48" fill="var(--s1)"/>
-    <rect x="178" y="102" width="48" height="48" fill="var(--s1)"/>
-    <rect x="230" y="102" width="48" height="48" fill="var(--s1)"/>
-    <rect x="282" y="102" width="48" height="48" fill="var(--s1)"/>
-    <rect x="74" y="154" width="48" height="48" fill="var(--s1)"/>
-    <rect x="126" y="154" width="48" height="48" fill="var(--s1)"/>
-    <rect x="178" y="154" width="48" height="48" fill="var(--s1)"/>
-    <rect x="230" y="154" width="48" height="48" fill="var(--s1)"/>
-    <rect x="282" y="154" width="48" height="48" fill="url(#hvars1454512)"/>
-    <rect x="282" y="154" width="48" height="48" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="74" y="206" width="48" height="48" fill="var(--s1)"/>
-    <rect x="126" y="206" width="48" height="48" fill="var(--s1)"/>
-    <rect x="178" y="206" width="48" height="48" fill="var(--s1)"/>
-    <rect x="230" y="206" width="48" height="48" fill="url(#hvars1454512)"/>
-    <rect x="230" y="206" width="48" height="48" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="282" y="206" width="48" height="48" fill="url(#hvars1454512)"/>
-    <rect x="282" y="206" width="48" height="48" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="74" y="258" width="48" height="48" fill="var(--s1)"/>
-    <rect x="126" y="258" width="48" height="48" fill="var(--s1)"/>
-    <rect x="178" y="258" width="48" height="48" fill="url(#hvars1454512)"/>
-    <rect x="178" y="258" width="48" height="48" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="230" y="258" width="48" height="48" fill="url(#hvars1454512)"/>
-    <rect x="230" y="258" width="48" height="48" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="282" y="258" width="48" height="48" fill="url(#hvars1454512)"/>
-    <rect x="282" y="258" width="48" height="48" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="74" y="310" width="48" height="48" fill="var(--s1)"/>
-    <rect x="126" y="310" width="48" height="48" fill="url(#hvars1454512)"/>
-    <rect x="126" y="310" width="48" height="48" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="178" y="310" width="48" height="48" fill="url(#hvars1454512)"/>
-    <rect x="178" y="310" width="48" height="48" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="230" y="310" width="48" height="48" fill="url(#hvars1454512)"/>
-    <rect x="230" y="310" width="48" height="48" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="282" y="310" width="48" height="48" fill="url(#hvars1454512)"/>
-    <rect x="282" y="310" width="48" height="48" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <text x="98.00" y="90.00" text-anchor="middle" style="font-size:14.4px">12</text>
-    <text x="150.00" y="90.00" text-anchor="middle" style="font-size:14.4px">24</text>
-    <text x="202.00" y="90.00" text-anchor="middle" style="font-size:14.4px">36</text>
-    <text x="254.00" y="90.00" text-anchor="middle" style="font-size:14.4px">48</text>
-    <text x="306.00" y="90.00" text-anchor="middle" style="font-size:14.4px">60</text>
-    <text x="64.00" y="131.00" text-anchor="end" style="font-size:14.4px">2020</text>
-    <text x="64.00" y="183.00" text-anchor="end" style="font-size:14.4px">2021</text>
-    <text x="64.00" y="235.00" text-anchor="end" style="font-size:14.4px">2022</text>
-    <text x="64.00" y="287.00" text-anchor="end" style="font-size:14.4px">2023</text>
-    <text x="64.00" y="339.00" text-anchor="end" style="font-size:14.4px">2024</text>
-    <text x="332.00" y="382.00" text-anchor="end" class="bold" style="font-size:15.6px">to estimate</text>
+    <g class="aU" style="--d:0.15s"><rect x="74" y="102" width="48" height="48" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:0.21s"><rect x="126" y="102" width="48" height="48" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:0.28s"><rect x="178" y="102" width="48" height="48" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:0.34s"><rect x="230" y="102" width="48" height="48" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:0.41s"><rect x="282" y="102" width="48" height="48" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:0.47s"><rect x="74" y="154" width="48" height="48" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:0.53s"><rect x="126" y="154" width="48" height="48" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:0.6s"><rect x="178" y="154" width="48" height="48" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:0.66s"><rect x="230" y="154" width="48" height="48" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:0.72s"><rect x="282" y="154" width="48" height="48" fill="url(#hvars1454512)"/></g>
+    <g class="aD" style="--d:0.79s;--l:193"><rect x="282" y="154" width="48" height="48" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aU" style="--d:0.87s"><rect x="74" y="206" width="48" height="48" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:0.94s"><rect x="126" y="206" width="48" height="48" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:1s"><rect x="178" y="206" width="48" height="48" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:1.06s"><rect x="230" y="206" width="48" height="48" fill="url(#hvars1454512)"/></g>
+    <g class="aD" style="--d:1.13s;--l:193"><rect x="230" y="206" width="48" height="48" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aU" style="--d:1.21s"><rect x="282" y="206" width="48" height="48" fill="url(#hvars1454512)"/></g>
+    <g class="aD" style="--d:1.28s;--l:193"><rect x="282" y="206" width="48" height="48" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aU" style="--d:1.36s"><rect x="74" y="258" width="48" height="48" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:1.43s"><rect x="126" y="258" width="48" height="48" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:1.49s"><rect x="178" y="258" width="48" height="48" fill="url(#hvars1454512)"/></g>
+    <g class="aD" style="--d:1.55s;--l:193"><rect x="178" y="258" width="48" height="48" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aU" style="--d:1.64s"><rect x="230" y="258" width="48" height="48" fill="url(#hvars1454512)"/></g>
+    <g class="aD" style="--d:1.7s;--l:193"><rect x="230" y="258" width="48" height="48" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aU" style="--d:1.79s"><rect x="282" y="258" width="48" height="48" fill="url(#hvars1454512)"/></g>
+    <g class="aD" style="--d:1.85s;--l:193"><rect x="282" y="258" width="48" height="48" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aU" style="--d:1.94s"><rect x="74" y="310" width="48" height="48" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:2s"><rect x="126" y="310" width="48" height="48" fill="url(#hvars1454512)"/></g>
+    <g class="aD" style="--d:2.06s;--l:193"><rect x="126" y="310" width="48" height="48" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aU" style="--d:2.15s"><rect x="178" y="310" width="48" height="48" fill="url(#hvars1454512)"/></g>
+    <g class="aD" style="--d:2.21s;--l:193"><rect x="178" y="310" width="48" height="48" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aU" style="--d:2.3s"><rect x="230" y="310" width="48" height="48" fill="url(#hvars1454512)"/></g>
+    <g class="aD" style="--d:2.36s;--l:193"><rect x="230" y="310" width="48" height="48" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aU" style="--d:2.45s"><rect x="282" y="310" width="48" height="48" fill="url(#hvars1454512)"/></g>
+    <g class="aD" style="--d:2.51s;--l:193"><rect x="282" y="310" width="48" height="48" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:2.6s"><text x="98.00" y="90.00" text-anchor="middle" style="font-size:14.4px">12</text></g>
+    <g class="aF" style="--d:2.63s"><text x="150.00" y="90.00" text-anchor="middle" style="font-size:14.4px">24</text></g>
+    <g class="aF" style="--d:2.67s"><text x="202.00" y="90.00" text-anchor="middle" style="font-size:14.4px">36</text></g>
+    <g class="aF" style="--d:2.7s"><text x="254.00" y="90.00" text-anchor="middle" style="font-size:14.4px">48</text></g>
+    <g class="aF" style="--d:2.74s"><text x="306.00" y="90.00" text-anchor="middle" style="font-size:14.4px">60</text></g>
+    <g class="aF" style="--d:2.77s"><text x="64.00" y="131.00" text-anchor="end" style="font-size:14.4px">2020</text></g>
+    <g class="aF" style="--d:2.81s"><text x="64.00" y="183.00" text-anchor="end" style="font-size:14.4px">2021</text></g>
+    <g class="aF" style="--d:2.84s"><text x="64.00" y="235.00" text-anchor="end" style="font-size:14.4px">2022</text></g>
+    <g class="aF" style="--d:2.88s"><text x="64.00" y="287.00" text-anchor="end" style="font-size:14.4px">2023</text></g>
+    <g class="aF" style="--d:2.91s"><text x="64.00" y="339.00" text-anchor="end" style="font-size:14.4px">2024</text></g>
+    <g class="aF" style="--d:2.95s"><text x="332.00" y="382.00" text-anchor="end" class="bold" style="font-size:15.6px">to estimate</text></g>
   </g>
 </svg>

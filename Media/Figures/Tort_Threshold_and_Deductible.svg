@@ -44,31 +44,57 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <defs>
     <pattern id="hvars144512" patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" stroke="var(--s1)" stroke-width="1.2"/></pattern>
   </defs>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <text x="62.00" y="115.00" text-anchor="end" class="bold" style="font-size:13.2px"><tspan font-size="13.2">$350k</tspan></text>
-    <rect x="70" y="96" width="33.3" height="28" fill="url(#hvars144512)" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="103.3" y="96" width="225.7" height="28" fill="var(--s1)"/>
-    <text x="216.15" y="116.00" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">$305,000</text>
-    <text x="62.00" y="185.00" text-anchor="end" class="bold" style="font-size:13.2px"><tspan font-size="13.2">$120k</tspan></text>
-    <rect x="70" y="166" width="33.3" height="28" fill="url(#hvars144512)" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="103.3" y="166" width="55.5" height="28" fill="var(--s1)"/>
-    <text x="168.80" y="186.00" text-anchor="start" class="bold" style="font-size:14.4px">$75,000</text>
-    <text x="62.00" y="255.00" text-anchor="end" class="bold" style="font-size:13.2px"><tspan font-size="13.2">$40k</tspan></text>
-    <rect x="70" y="236" width="29.6" height="28" fill="url(#hvars144512)" stroke="var(--s1)" stroke-width="2"/>
-    <text x="109.60" y="256.00" text-anchor="start" class="bold" style="font-size:14.4px">$0</text>
-    <line x1="28" y1="304" x2="332" y2="304" stroke="var(--s1)" stroke-width="3"/>
-    <text x="332.00" y="294.00" text-anchor="end" class="bold" style="font-size:14.4px">meets threshold</text>
-    <text x="332.00" y="326.00" text-anchor="end" class="bold" style="font-size:14.4px">fails</text>
-    <text x="62.00" y="349.00" text-anchor="end" class="bold" style="font-size:13.2px"><tspan font-size="13.2">$18k</tspan></text>
-    <rect x="70" y="330" width="13.32" height="28" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
-    <text x="93.32" y="350.00" text-anchor="start" class="bold" style="font-size:14.4px">$0</text>
-    <line x1="103.3" y1="84" x2="103.3" y2="278" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
-    <text x="109.30" y="80.00" text-anchor="start" class="bold" style="font-size:14.4px">deductible</text>
+    <g class="aF" style="--d:0.15s"><text x="62.00" y="115.00" text-anchor="end" class="bold" style="font-size:13.2px"><tspan font-size="13.2">$350k</tspan></text></g>
+    <g class="aU" style="--d:0.21s"><rect x="70" y="96" width="33.3" height="28" fill="url(#hvars144512)" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aR" style="--d:0.31s"><rect x="103.3" y="96" width="225.7" height="28" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:0.41s"><text x="216.15" y="116.00" text-anchor="middle" class="bold" style="font-size:14.4px;fill:var(--surf)">$305,000</text></g>
+    <g class="aF" style="--d:0.46s"><text x="62.00" y="185.00" text-anchor="end" class="bold" style="font-size:13.2px"><tspan font-size="13.2">$120k</tspan></text></g>
+    <g class="aU" style="--d:0.52s"><rect x="70" y="166" width="33.3" height="28" fill="url(#hvars144512)" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aU" style="--d:0.62s"><rect x="103.3" y="166" width="55.5" height="28" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:0.72s"><text x="168.80" y="186.00" text-anchor="start" class="bold" style="font-size:14.4px">$75,000</text></g>
+    <g class="aF" style="--d:0.77s"><text x="62.00" y="255.00" text-anchor="end" class="bold" style="font-size:13.2px"><tspan font-size="13.2">$40k</tspan></text></g>
+    <g class="aU" style="--d:0.83s"><rect x="70" y="236" width="29.6" height="28" fill="url(#hvars144512)" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.93s"><text x="109.60" y="256.00" text-anchor="start" class="bold" style="font-size:14.4px">$0</text></g>
+    <g class="aD" style="--d:0.98s;--l:305"><line x1="28" y1="304" x2="332" y2="304" stroke="var(--s1)" stroke-width="3"/></g>
+    <g class="aF" style="--d:1.12s"><text x="332.00" y="294.00" text-anchor="end" class="bold" style="font-size:14.4px">meets threshold</text></g>
+    <g class="aF" style="--d:1.17s"><text x="332.00" y="326.00" text-anchor="end" class="bold" style="font-size:14.4px">fails</text></g>
+    <g class="aF" style="--d:1.23s"><text x="62.00" y="349.00" text-anchor="end" class="bold" style="font-size:13.2px"><tspan font-size="13.2">$18k</tspan></text></g>
+    <g class="aF" style="--d:1.28s"><rect x="70" y="330" width="13.32" height="28" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/></g>
+    <g class="aF" style="--d:1.34s"><text x="93.32" y="350.00" text-anchor="start" class="bold" style="font-size:14.4px">$0</text></g>
+    <g class="aF" style="--d:1.39s"><line x1="103.3" y1="84" x2="103.3" y2="278" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/></g>
+    <g class="aF" style="--d:1.45s"><text x="109.30" y="80.00" text-anchor="start" class="bold" style="font-size:14.4px">deductible</text></g>
   </g>
 </svg>

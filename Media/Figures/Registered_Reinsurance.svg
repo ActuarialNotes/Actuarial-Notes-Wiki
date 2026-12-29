@@ -44,49 +44,53 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <defs>
     <marker id="ahvars1" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--s1)"/></marker>
   </defs>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <line x1="24" y1="236" x2="336" y2="236" stroke="var(--s1)" stroke-width="2" stroke-dasharray="6 5"/>
-    <text x="28.00" y="94.00" text-anchor="start" class="bold" style="font-size:14.4px">Canada</text>
-    <text x="28.00" y="388.00" text-anchor="start" class="bold" style="font-size:14.4px">offshore</text>
-    <polygon points="42,149.92 70,132 98,149.92" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="42" y="153.28" width="56" height="34.72" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="49.84" y="158.88" width="6.72" height="23.52" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="66.64" y="158.88" width="6.72" height="23.52" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="83.44" y="158.88" width="6.72" height="23.52" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <text x="70.00" y="212.00" text-anchor="middle" class="bold" style="font-size:14.4px">OSFI</text>
-    <rect x="158" y="130" width="36" height="60" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="165.2" y="138.4" width="7.2" height="7.2" fill="var(--s1)"/>
-    <rect x="179.6" y="138.4" width="7.2" height="7.2" fill="var(--s1)"/>
-    <rect x="165.2" y="152.8" width="7.2" height="7.2" fill="var(--s1)"/>
-    <rect x="179.6" y="152.8" width="7.2" height="7.2" fill="var(--s1)"/>
-    <rect x="165.2" y="167.2" width="7.2" height="7.2" fill="var(--s1)"/>
-    <rect x="179.6" y="167.2" width="7.2" height="7.2" fill="var(--s1)"/>
-    <text x="176.00" y="212.00" text-anchor="middle" class="bold" style="font-size:14.4px">cedant</text>
-    <rect x="268" y="130" width="36" height="60" rx="2" fill="var(--s1)"/>
-    <rect x="275.2" y="138.4" width="7.2" height="7.2" fill="var(--surf)"/>
-    <rect x="289.6" y="138.4" width="7.2" height="7.2" fill="var(--surf)"/>
-    <rect x="275.2" y="152.8" width="7.2" height="7.2" fill="var(--surf)"/>
-    <rect x="289.6" y="152.8" width="7.2" height="7.2" fill="var(--surf)"/>
-    <rect x="275.2" y="167.2" width="7.2" height="7.2" fill="var(--surf)"/>
-    <rect x="289.6" y="167.2" width="7.2" height="7.2" fill="var(--surf)"/>
-    <text x="286.00" y="212.00" text-anchor="middle" class="bold" style="font-size:14.4px">registered</text>
-    <rect x="268" y="286" width="36" height="60" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="275.2" y="294.4" width="7.2" height="7.2" fill="var(--s1)"/>
-    <rect x="289.6" y="294.4" width="7.2" height="7.2" fill="var(--s1)"/>
-    <rect x="275.2" y="308.8" width="7.2" height="7.2" fill="var(--s1)"/>
-    <rect x="289.6" y="308.8" width="7.2" height="7.2" fill="var(--s1)"/>
-    <rect x="275.2" y="323.2" width="7.2" height="7.2" fill="var(--s1)"/>
-    <rect x="289.6" y="323.2" width="7.2" height="7.2" fill="var(--s1)"/>
-    <text x="286.00" y="368.00" text-anchor="middle" class="bold" style="font-size:14.4px">unregistered</text>
-    <line x1="200.00" y1="150.00" x2="258.00" y2="150.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/>
-    <text x="229.00" y="136.00" text-anchor="middle" class="bold" style="font-size:13.2px">credit</text>
-    <line x1="208.00" y1="186.00" x2="262.00" y2="292.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3" marker-end="url(#ahvars1)"/>
-    <text x="230.00" y="276.00" text-anchor="end" class="bold" style="font-size:13.2px">no credit</text>
+    <g class="aF" style="--d:0.15s"><line x1="24" y1="236" x2="336" y2="236" stroke="var(--s1)" stroke-width="2" stroke-dasharray="6 5"/></g>
+    <g class="aF" style="--d:0.21s"><text x="28.00" y="94.00" text-anchor="start" class="bold" style="font-size:14.4px">Canada</text></g>
+    <g class="aF" style="--d:0.27s"><text x="28.00" y="388.00" text-anchor="start" class="bold" style="font-size:14.4px">offshore</text></g>
+    <g class="aP" style="--d:0.33s"><g><polygon points="42,149.92 70,132 98,149.92" fill="none" stroke="var(--s1)" stroke-width="2"/><rect x="42" y="153.28" width="56" height="34.72" fill="none" stroke="var(--s1)" stroke-width="2"/><rect x="49.84" y="158.88" width="6.72" height="23.52" fill="none" stroke="var(--s1)" stroke-width="2"/><rect x="66.64" y="158.88" width="6.72" height="23.52" fill="none" stroke="var(--s1)" stroke-width="2"/><rect x="83.44" y="158.88" width="6.72" height="23.52" fill="none" stroke="var(--s1)" stroke-width="2"/></g></g>
+    <g class="aF" style="--d:0.45s"><text x="70.00" y="212.00" text-anchor="middle" class="bold" style="font-size:14.4px">OSFI</text></g>
+    <g class="aP" style="--d:0.5s"><g><rect x="158" y="130" width="36" height="60" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/><rect x="165.2" y="138.4" width="7.2" height="7.2" fill="var(--s1)"/><rect x="179.6" y="138.4" width="7.2" height="7.2" fill="var(--s1)"/><rect x="165.2" y="152.8" width="7.2" height="7.2" fill="var(--s1)"/><rect x="179.6" y="152.8" width="7.2" height="7.2" fill="var(--s1)"/><rect x="165.2" y="167.2" width="7.2" height="7.2" fill="var(--s1)"/><rect x="179.6" y="167.2" width="7.2" height="7.2" fill="var(--s1)"/></g></g>
+    <g class="aF" style="--d:0.62s"><text x="176.00" y="212.00" text-anchor="middle" class="bold" style="font-size:14.4px">cedant</text></g>
+    <g class="aP" style="--d:0.68s"><g><rect x="268" y="130" width="36" height="60" rx="2" fill="var(--s1)"/><rect x="275.2" y="138.4" width="7.2" height="7.2" fill="var(--surf)"/><rect x="289.6" y="138.4" width="7.2" height="7.2" fill="var(--surf)"/><rect x="275.2" y="152.8" width="7.2" height="7.2" fill="var(--surf)"/><rect x="289.6" y="152.8" width="7.2" height="7.2" fill="var(--surf)"/><rect x="275.2" y="167.2" width="7.2" height="7.2" fill="var(--surf)"/><rect x="289.6" y="167.2" width="7.2" height="7.2" fill="var(--surf)"/></g></g>
+    <g class="aF" style="--d:0.8s"><text x="286.00" y="212.00" text-anchor="middle" class="bold" style="font-size:14.4px">registered</text></g>
+    <g class="aP" style="--d:0.86s"><g><rect x="268" y="286" width="36" height="60" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/><rect x="275.2" y="294.4" width="7.2" height="7.2" fill="var(--s1)"/><rect x="289.6" y="294.4" width="7.2" height="7.2" fill="var(--s1)"/><rect x="275.2" y="308.8" width="7.2" height="7.2" fill="var(--s1)"/><rect x="289.6" y="308.8" width="7.2" height="7.2" fill="var(--s1)"/><rect x="275.2" y="323.2" width="7.2" height="7.2" fill="var(--s1)"/><rect x="289.6" y="323.2" width="7.2" height="7.2" fill="var(--s1)"/></g></g>
+    <g class="aF" style="--d:0.98s"><text x="286.00" y="368.00" text-anchor="middle" class="bold" style="font-size:14.4px">unregistered</text></g>
+    <g class="aA" style="--d:1.04s;--x:-16px;--y:0px"><line x1="200.00" y1="150.00" x2="258.00" y2="150.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/></g>
+    <g class="aF" style="--d:1.21s"><text x="229.00" y="136.00" text-anchor="middle" class="bold" style="font-size:13.2px">credit</text></g>
+    <g class="aA" style="--d:1.27s;--x:-7.26px;--y:-14.26px"><line x1="208.00" y1="186.00" x2="262.00" y2="292.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3" marker-end="url(#ahvars1)"/></g>
+    <g class="aF" style="--d:1.45s"><text x="230.00" y="276.00" text-anchor="end" class="bold" style="font-size:13.2px">no credit</text></g>
   </g>
 </svg>

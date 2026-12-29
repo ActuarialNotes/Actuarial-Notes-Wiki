@@ -44,34 +44,60 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <line x1="28" y1="318" x2="332" y2="318" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="35" y="143.06" width="16" height="174.94" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="53" y="105.44" width="16" height="212.56" fill="var(--s1)"/>
-    <text x="52.00" y="342.00" text-anchor="middle" style="font-size:15.6px">0</text>
-    <rect x="77" y="143.06" width="16" height="174.94" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="95" y="176.29" width="16" height="141.71" fill="var(--s1)"/>
-    <text x="94.00" y="342.00" text-anchor="middle" style="font-size:15.6px">1</text>
-    <rect x="119" y="231.03" width="16" height="86.97" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="137" y="247.15" width="16" height="70.85" fill="var(--s1)"/>
-    <text x="136.00" y="342.00" text-anchor="middle" style="font-size:15.6px">2</text>
-    <rect x="161" y="289.68" width="16" height="28.32" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="179" y="286.51" width="16" height="31.49" fill="var(--s1)"/>
-    <text x="178.00" y="342.00" text-anchor="middle" style="font-size:15.6px">3</text>
-    <rect x="203" y="311.67" width="16" height="6.33" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="221" y="304.88" width="16" height="13.12" fill="var(--s1)"/>
-    <text x="220.00" y="342.00" text-anchor="middle" style="font-size:15.6px">4</text>
-    <rect x="245" y="317.53" width="16" height="0.47" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="263" y="312.75" width="16" height="5.25" fill="var(--s1)"/>
-    <text x="262.00" y="342.00" text-anchor="middle" style="font-size:15.6px">5</text>
-    <rect x="287" y="318.76" width="16" height="-0.76" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="305" y="315.96" width="16" height="2.04" fill="var(--s1)"/>
-    <text x="304.00" y="342.00" text-anchor="middle" style="font-size:15.6px">6</text>
-    <text x="61.00" y="93.44" text-anchor="start" class="bold" style="font-size:15.6px">predictive</text>
-    <text x="85.00" y="130.06" text-anchor="start" class="bold" style="font-size:15.6px">Poisson</text>
-    <text x="180.00" y="368.00" text-anchor="middle" style="font-size:14.4px">claims</text>
+    <g class="aD" style="--d:0.15s;--l:305"><line x1="28" y1="318" x2="332" y2="318" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:0.27s;--l:382.88"><rect x="35" y="143.06" width="16" height="174.94" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aU" style="--d:0.39s"><rect x="53" y="105.44" width="16" height="212.56" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:0.48s"><text x="52.00" y="342.00" text-anchor="middle" style="font-size:15.6px">0</text></g>
+    <g class="aD" style="--d:0.53s;--l:382.88"><rect x="77" y="143.06" width="16" height="174.94" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aU" style="--d:0.65s"><rect x="95" y="176.29" width="16" height="141.71" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:0.74s"><text x="94.00" y="342.00" text-anchor="middle" style="font-size:15.6px">1</text></g>
+    <g class="aD" style="--d:0.79s;--l:206.94"><rect x="119" y="231.03" width="16" height="86.97" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aU" style="--d:0.91s"><rect x="137" y="247.15" width="16" height="70.85" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:1s"><text x="136.00" y="342.00" text-anchor="middle" style="font-size:15.6px">2</text></g>
+    <g class="aD" style="--d:1.05s;--l:89.64"><rect x="161" y="289.68" width="16" height="28.32" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aU" style="--d:1.17s"><rect x="179" y="286.51" width="16" height="31.49" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:1.26s"><text x="178.00" y="342.00" text-anchor="middle" style="font-size:15.6px">3</text></g>
+    <g class="aD" style="--d:1.31s;--l:45.66"><rect x="203" y="311.67" width="16" height="6.33" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aU" style="--d:1.43s"><rect x="221" y="304.88" width="16" height="13.12" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:1.52s"><text x="220.00" y="342.00" text-anchor="middle" style="font-size:15.6px">4</text></g>
+    <g class="aD" style="--d:1.57s;--l:33.94"><rect x="245" y="317.53" width="16" height="0.47" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aR" style="--d:1.69s"><rect x="263" y="312.75" width="16" height="5.25" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:1.78s"><text x="262.00" y="342.00" text-anchor="middle" style="font-size:15.6px">5</text></g>
+    <g class="aD" style="--d:1.83s;--l:31.48"><rect x="287" y="318.76" width="16" height="-0.76" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aR" style="--d:1.95s"><rect x="305" y="315.96" width="16" height="2.04" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:2.04s"><text x="304.00" y="342.00" text-anchor="middle" style="font-size:15.6px">6</text></g>
+    <g class="aF" style="--d:2.09s"><text x="61.00" y="93.44" text-anchor="start" class="bold" style="font-size:15.6px">predictive</text></g>
+    <g class="aF" style="--d:2.14s"><text x="85.00" y="130.06" text-anchor="start" class="bold" style="font-size:15.6px">Poisson</text></g>
+    <g class="aF" style="--d:2.19s"><text x="180.00" y="368.00" text-anchor="middle" style="font-size:14.4px">claims</text></g>
   </g>
 </svg>

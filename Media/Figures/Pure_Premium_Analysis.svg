@@ -44,19 +44,45 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <rect x="44" y="188" width="128" height="128" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <text x="108.00" y="248.00" text-anchor="middle" class="bold" style="font-size:15.6px">2020</text>
-    <text x="108.00" y="270.00" text-anchor="middle" class="bold" style="font-size:15.6px">1.00</text>
-    <rect x="198" y="162.91" width="121.98" height="153.09" fill="var(--s1)"/>
-    <text x="258.99" y="235.46" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)">2024</text>
-    <text x="258.99" y="257.46" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)">1.14</text>
-    <line x1="44" y1="188" x2="319.98" y2="188" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
-    <line x1="198" y1="188" x2="319.98" y2="188" stroke="var(--surf)" stroke-width="2"/>
-    <text x="258.99" y="150.91" text-anchor="middle" class="bold" style="font-size:13.2px">severity × 1.20</text>
-    <text x="258.99" y="342.00" text-anchor="middle" class="bold" style="font-size:13.2px">frequency × 0.95</text>
+    <g class="aD" style="--d:0.15s;--l:513"><rect x="44" y="188" width="128" height="128" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.43s"><text x="108.00" y="248.00" text-anchor="middle" class="bold" style="font-size:15.6px">2020</text></g>
+    <g class="aF" style="--d:0.54s"><text x="108.00" y="270.00" text-anchor="middle" class="bold" style="font-size:15.6px">1.00</text></g>
+    <g class="aU" style="--d:0.66s"><rect x="198" y="162.91" width="121.98" height="153.09" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:0.87s"><text x="258.99" y="235.46" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)">2024</text></g>
+    <g class="aF" style="--d:0.99s"><text x="258.99" y="257.46" text-anchor="middle" class="bold" style="font-size:15.6px;fill:var(--surf)">1.14</text></g>
+    <g class="aF" style="--d:1.1s"><line x1="44" y1="188" x2="319.98" y2="188" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/></g>
+    <g class="aF" style="--d:1.22s"><line x1="198" y1="188" x2="319.98" y2="188" stroke="var(--surf)" stroke-width="2"/></g>
+    <g class="aF" style="--d:1.33s"><text x="258.99" y="150.91" text-anchor="middle" class="bold" style="font-size:13.2px">severity × 1.20</text></g>
+    <g class="aF" style="--d:1.45s"><text x="258.99" y="342.00" text-anchor="middle" class="bold" style="font-size:13.2px">frequency × 0.95</text></g>
   </g>
 </svg>

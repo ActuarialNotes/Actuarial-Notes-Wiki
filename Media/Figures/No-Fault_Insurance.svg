@@ -44,42 +44,56 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <defs>
     <marker id="ahvars1" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--s1)"/></marker>
   </defs>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <path d="M68.0,148.8 V135.6 L90.0,131.2 L105.4,113.6 H142.8 L158.2,131.2 L178.0,137.8 V148.8 Z" fill="var(--s1)"/>
-    <circle cx="92.2" cy="151" r="11" fill="var(--s1)" stroke="var(--surf)" stroke-width="2.5"/>
-    <circle cx="153.8" cy="151" r="11" fill="var(--s1)" stroke="var(--surf)" stroke-width="2.5"/>
+    <g class="aP" style="--d:0.15s"><g><path d="M68.0,148.8 V135.6 L90.0,131.2 L105.4,113.6 H142.8 L158.2,131.2 L178.0,137.8 V148.8 Z" fill="var(--s1)"/><circle cx="92.2" cy="151" r="11" fill="var(--s1)" stroke="var(--surf)" stroke-width="2.5"/><circle cx="153.8" cy="151" r="11" fill="var(--s1)" stroke="var(--surf)" stroke-width="2.5"/></g></g>
     <g transform="translate(474,0) scale(-1,1)">
-    <path d="M182.0,148.8 V135.6 L204.0,131.2 L219.4,113.6 H256.8 L272.2,131.2 L292.0,137.8 V148.8 Z" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <circle cx="206.2" cy="151" r="11" fill="var(--s1)" stroke="var(--surf)" stroke-width="2.5"/>
-    <circle cx="267.8" cy="151" r="11" fill="var(--s1)" stroke="var(--surf)" stroke-width="2.5"/>
+    <g class="aP" style="--d:0.25s"><g><path d="M182.0,148.8 V135.6 L204.0,131.2 L219.4,113.6 H256.8 L272.2,131.2 L292.0,137.8 V148.8 Z" fill="none" stroke="var(--s1)" stroke-width="2"/><circle cx="206.2" cy="151" r="11" fill="var(--s1)" stroke="var(--surf)" stroke-width="2.5"/><circle cx="267.8" cy="151" r="11" fill="var(--s1)" stroke="var(--surf)" stroke-width="2.5"/></g></g>
     </g>
-    <rect x="32.8" y="258" width="38.4" height="64" rx="2" fill="var(--s1)"/>
-    <rect x="40.48" y="266.96" width="7.68" height="7.68" fill="var(--surf)"/>
-    <rect x="55.84" y="266.96" width="7.68" height="7.68" fill="var(--surf)"/>
-    <rect x="40.48" y="282.32" width="7.68" height="7.68" fill="var(--surf)"/>
-    <rect x="55.84" y="282.32" width="7.68" height="7.68" fill="var(--surf)"/>
-    <rect x="40.48" y="297.68" width="7.68" height="7.68" fill="var(--surf)"/>
-    <rect x="55.84" y="297.68" width="7.68" height="7.68" fill="var(--surf)"/>
-    <text x="52.00" y="350.00" text-anchor="middle" class="bold" style="font-size:13.2px">own insurer</text>
-    <line x1="88.00" y1="290.00" x2="130.00" y2="290.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/>
-    <text x="109.00" y="270.00" text-anchor="middle" class="bold" style="font-size:13.2px">benefits</text>
-    <circle cx="166" cy="272.64" r="10.54" fill="var(--s1)"/>
-    <path d="M146.2,321.0 V296.2 A19.8,14.9 0 0 1 185.8,296.2 V321.0 Z" fill="var(--s1)"/>
-    <text x="166.00" y="350.00" text-anchor="middle" class="bold" style="font-size:14.4px">you</text>
-    <line x1="204.00" y1="300.00" x2="268.00" y2="300.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3" marker-end="url(#ahvars1)"/>
-    <line x1="246" y1="290" x2="226" y2="310" stroke="var(--surf)" stroke-width="7" stroke-linecap="round"/>
-    <line x1="246" y1="290" x2="226" y2="310" stroke="var(--s1)" stroke-width="3" stroke-linecap="round"/>
-    <line x1="226" y1="290" x2="246" y2="310" stroke="var(--surf)" stroke-width="7" stroke-linecap="round"/>
-    <line x1="226" y1="290" x2="246" y2="310" stroke="var(--s1)" stroke-width="3" stroke-linecap="round"/>
-    <text x="236.00" y="276.00" text-anchor="middle" class="bold" style="font-size:14.4px">sue</text>
-    <circle cx="306" cy="272.64" r="10.54" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <path d="M286.2,321.0 V296.2 A19.8,14.9 0 0 1 325.8,296.2 V321.0 Z" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <text x="306.00" y="350.00" text-anchor="middle" class="bold" style="font-size:14.4px">at fault</text>
+    <g class="aP" style="--d:0.35s"><g><rect x="32.8" y="258" width="38.4" height="64" rx="2" fill="var(--s1)"/><rect x="40.48" y="266.96" width="7.68" height="7.68" fill="var(--surf)"/><rect x="55.84" y="266.96" width="7.68" height="7.68" fill="var(--surf)"/><rect x="40.48" y="282.32" width="7.68" height="7.68" fill="var(--surf)"/><rect x="55.84" y="282.32" width="7.68" height="7.68" fill="var(--surf)"/><rect x="40.48" y="297.68" width="7.68" height="7.68" fill="var(--surf)"/><rect x="55.84" y="297.68" width="7.68" height="7.68" fill="var(--surf)"/></g></g>
+    <g class="aF" style="--d:0.45s"><text x="52.00" y="350.00" text-anchor="middle" class="bold" style="font-size:13.2px">own insurer</text></g>
+    <g class="aA" style="--d:0.5s;--x:-16px;--y:0px"><line x1="88.00" y1="290.00" x2="130.00" y2="290.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/></g>
+    <g class="aF" style="--d:0.65s"><text x="109.00" y="270.00" text-anchor="middle" class="bold" style="font-size:13.2px">benefits</text></g>
+    <g class="aP" style="--d:0.7s"><g><circle cx="166" cy="272.64" r="10.54" fill="var(--s1)"/><path d="M146.2,321.0 V296.2 A19.8,14.9 0 0 1 185.8,296.2 V321.0 Z" fill="var(--s1)"/></g></g>
+    <g class="aF" style="--d:0.8s"><text x="166.00" y="350.00" text-anchor="middle" class="bold" style="font-size:14.4px">you</text></g>
+    <g class="aA" style="--d:0.85s;--x:-16px;--y:0px"><line x1="204.00" y1="300.00" x2="268.00" y2="300.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3" marker-end="url(#ahvars1)"/></g>
+    <g class="aD" style="--d:1s;--l:29.28"><line x1="246" y1="290" x2="226" y2="310" stroke="var(--surf)" stroke-width="7" stroke-linecap="round"/></g>
+    <g class="aD" style="--d:1.12s;--l:29.28"><line x1="246" y1="290" x2="226" y2="310" stroke="var(--s1)" stroke-width="3" stroke-linecap="round"/></g>
+    <g class="aD" style="--d:1.24s;--l:29.28"><line x1="226" y1="290" x2="246" y2="310" stroke="var(--surf)" stroke-width="7" stroke-linecap="round"/></g>
+    <g class="aD" style="--d:1.36s;--l:29.28"><line x1="226" y1="290" x2="246" y2="310" stroke="var(--s1)" stroke-width="3" stroke-linecap="round"/></g>
+    <g class="aF" style="--d:1.48s"><text x="236.00" y="276.00" text-anchor="middle" class="bold" style="font-size:14.4px">sue</text></g>
+    <g class="aP" style="--d:1.53s"><g><circle cx="306" cy="272.64" r="10.54" fill="none" stroke="var(--s1)" stroke-width="2"/><path d="M286.2,321.0 V296.2 A19.8,14.9 0 0 1 325.8,296.2 V321.0 Z" fill="none" stroke="var(--s1)" stroke-width="2"/></g></g>
+    <g class="aF" style="--d:1.63s"><text x="306.00" y="350.00" text-anchor="middle" class="bold" style="font-size:14.4px">at fault</text></g>
   </g>
 </svg>

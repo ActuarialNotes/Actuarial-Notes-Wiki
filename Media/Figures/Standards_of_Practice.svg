@@ -44,42 +44,55 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <defs>
     <marker id="ahvars1" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--s1)"/></marker>
   </defs>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <text x="96.00" y="86.00" text-anchor="middle" class="bold" style="font-size:15.6px">binding</text>
-    <text x="264.00" y="86.00" text-anchor="middle" class="bold" style="font-size:15.6px">guidance</text>
-    <polygon points="37.28,114 63.28,114 74.72,125.44 74.72,166 37.28,166" fill="var(--s1)"/>
-    <line x1="45.6" y1="135.84" x2="66.4" y2="135.84" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/>
-    <line x1="45.6" y1="144.68" x2="66.4" y2="144.68" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/>
-    <line x1="45.6" y1="153.52" x2="59.12" y2="153.52" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/>
-    <text x="56.00" y="186.00" text-anchor="middle" class="bold" style="font-size:13.2px">conduct</text>
-    <line x1="65.92" y1="200.00" x2="155.20" y2="282.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/>
-    <polygon points="117.28,114 143.28,114 154.72,125.44 154.72,166 117.28,166" fill="var(--s1)"/>
-    <line x1="125.6" y1="135.84" x2="146.4" y2="135.84" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/>
-    <line x1="125.6" y1="144.68" x2="146.4" y2="144.68" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/>
-    <line x1="125.6" y1="153.52" x2="139.12" y2="153.52" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/>
-    <text x="136.00" y="186.00" text-anchor="middle" class="bold" style="font-size:13.2px">standards</text>
-    <line x1="139.52" y1="200.00" x2="171.20" y2="282.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/>
-    <polygon points="205.28,114 231.28,114 242.72,125.44 242.72,166 205.28,166" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="213.6" y1="135.84" x2="234.4" y2="135.84" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/>
-    <line x1="213.6" y1="144.68" x2="234.4" y2="144.68" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/>
-    <line x1="213.6" y1="153.52" x2="227.12" y2="153.52" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/>
-    <text x="224.00" y="186.00" text-anchor="middle" class="bold" style="font-size:13.2px">notes</text>
-    <line x1="220.48" y1="200.00" x2="188.80" y2="282.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3" marker-end="url(#ahvars1)"/>
-    <polygon points="285.28,114 311.28,114 322.72,125.44 322.72,166 285.28,166" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="293.6" y1="135.84" x2="314.4" y2="135.84" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/>
-    <line x1="293.6" y1="144.68" x2="314.4" y2="144.68" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/>
-    <line x1="293.6" y1="153.52" x2="307.12" y2="153.52" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/>
-    <text x="304.00" y="186.00" text-anchor="middle" class="bold" style="font-size:13.2px">research</text>
-    <line x1="294.08" y1="200.00" x2="204.80" y2="282.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3" marker-end="url(#ahvars1)"/>
-    <line x1="180" y1="76" x2="180" y2="196" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 4"/>
-    <circle cx="180" cy="306.08" r="10.88" fill="var(--s1)"/>
-    <path d="M159.5,356.0 V330.4 A20.5,15.4 0 0 1 200.5,330.4 V356.0 Z" fill="var(--s1)"/>
-    <text x="180.00" y="376.00" text-anchor="middle" class="bold" style="font-size:14.4px">actuary</text>
+    <g class="aF" style="--d:0.15s"><text x="96.00" y="86.00" text-anchor="middle" class="bold" style="font-size:15.6px">binding</text></g>
+    <g class="aF" style="--d:0.2s"><text x="264.00" y="86.00" text-anchor="middle" class="bold" style="font-size:15.6px">guidance</text></g>
+    <g class="aP" style="--d:0.25s"><g><polygon points="37.28,114 63.28,114 74.72,125.44 74.72,166 37.28,166" fill="var(--s1)"/><line x1="45.6" y1="135.84" x2="66.4" y2="135.84" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/><line x1="45.6" y1="144.68" x2="66.4" y2="144.68" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/><line x1="45.6" y1="153.52" x2="59.12" y2="153.52" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/></g></g>
+    <g class="aF" style="--d:0.35s"><text x="56.00" y="186.00" text-anchor="middle" class="bold" style="font-size:13.2px">conduct</text></g>
+    <g class="aA" style="--d:0.4s;--x:-11.78px;--y:-10.82px"><line x1="65.92" y1="200.00" x2="155.20" y2="282.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/></g>
+    <g class="aP" style="--d:0.55s"><g><polygon points="117.28,114 143.28,114 154.72,125.44 154.72,166 117.28,166" fill="var(--s1)"/><line x1="125.6" y1="135.84" x2="146.4" y2="135.84" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/><line x1="125.6" y1="144.68" x2="146.4" y2="144.68" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/><line x1="125.6" y1="153.52" x2="139.12" y2="153.52" stroke="var(--surf)" stroke-width="2.4" stroke-linecap="round"/></g></g>
+    <g class="aF" style="--d:0.65s"><text x="136.00" y="186.00" text-anchor="middle" class="bold" style="font-size:13.2px">standards</text></g>
+    <g class="aA" style="--d:0.7s;--x:-5.77px;--y:-14.92px"><line x1="139.52" y1="200.00" x2="171.20" y2="282.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/></g>
+    <g class="aP" style="--d:0.85s"><g><polygon points="205.28,114 231.28,114 242.72,125.44 242.72,166 205.28,166" fill="none" stroke="var(--s1)" stroke-width="2"/><line x1="213.6" y1="135.84" x2="234.4" y2="135.84" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/><line x1="213.6" y1="144.68" x2="234.4" y2="144.68" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/><line x1="213.6" y1="153.52" x2="227.12" y2="153.52" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/></g></g>
+    <g class="aF" style="--d:0.95s"><text x="224.00" y="186.00" text-anchor="middle" class="bold" style="font-size:13.2px">notes</text></g>
+    <g class="aA" style="--d:1s;--x:5.77px;--y:-14.92px"><line x1="220.48" y1="200.00" x2="188.80" y2="282.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3" marker-end="url(#ahvars1)"/></g>
+    <g class="aP" style="--d:1.15s"><g><polygon points="285.28,114 311.28,114 322.72,125.44 322.72,166 285.28,166" fill="none" stroke="var(--s1)" stroke-width="2"/><line x1="293.6" y1="135.84" x2="314.4" y2="135.84" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/><line x1="293.6" y1="144.68" x2="314.4" y2="144.68" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/><line x1="293.6" y1="153.52" x2="307.12" y2="153.52" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round"/></g></g>
+    <g class="aF" style="--d:1.25s"><text x="304.00" y="186.00" text-anchor="middle" class="bold" style="font-size:13.2px">research</text></g>
+    <g class="aA" style="--d:1.3s;--x:11.78px;--y:-10.82px"><line x1="294.08" y1="200.00" x2="204.80" y2="282.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3" marker-end="url(#ahvars1)"/></g>
+    <g class="aF" style="--d:1.45s"><line x1="180" y1="76" x2="180" y2="196" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 4"/></g>
+    <g class="aP" style="--d:1.5s"><g><circle cx="180" cy="306.08" r="10.88" fill="var(--s1)"/><path d="M159.5,356.0 V330.4 A20.5,15.4 0 0 1 200.5,330.4 V356.0 Z" fill="var(--s1)"/></g></g>
+    <g class="aF" style="--d:1.6s"><text x="180.00" y="376.00" text-anchor="middle" class="bold" style="font-size:14.4px">actuary</text></g>
   </g>
 </svg>

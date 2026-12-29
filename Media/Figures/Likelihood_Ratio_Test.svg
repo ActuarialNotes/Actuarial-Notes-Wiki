@@ -44,20 +44,46 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <polygon points="42,336 42,336 44.33,328.8 46.67,321.67 49,314.66 51.34,307.78 53.67,301.02 56.01,294.37 58.34,287.85 60.67,281.46 63.01,275.18 65.34,269.03 67.68,263 70.01,257.08 72.35,251.3 74.68,245.63 77.01,240.09 79.35,234.66 81.68,229.36 84.02,224.18 86.35,219.12 88.69,214.19 91.02,209.38 93.35,204.68 95.69,200.11 98.02,195.67 100.36,191.34 102.69,187.14 105.03,183.05 107.36,179.09 109.69,175.25 112.03,171.54 114.36,167.94 116.7,164.47 119.03,161.12 121.36,157.89 123.7,154.78 126.03,151.8 128.37,148.93 130.7,146.19 133.04,143.57 135.37,141.07 137.7,138.7 140.04,136.44 142.37,134.31 144.71,132.3 147.04,130.41 149.38,128.64 151.71,127 154.04,125.47 156.38,124.07 158.71,122.79 161.05,121.64 163.38,120.6 165.72,119.69 168.05,118.89 170.38,118.22 172.72,117.67 175.05,117.25 177.39,116.94 179.72,116.76 182.06,116.7 184.39,116.76 186.72,116.94 189.06,117.25 191.39,117.67 193.73,118.22 196.06,118.89 198.4,119.69 200.73,120.6 203.06,121.64 205.4,122.79 207.73,124.07 210.07,125.47 212.4,127 214.74,128.64 217.07,130.41 219.4,132.3 221.74,134.31 224.07,136.44 226.41,138.7 228.74,141.07 231.08,143.57 233.41,146.19 235.74,148.93 238.08,151.8 240.41,154.78 242.75,157.89 245.08,161.12 247.41,164.47 249.75,167.94 252.08,171.54 254.42,175.25 256.75,179.09 259.09,183.05 261.42,187.14 263.75,191.34 266.09,195.67 268.42,200.11 270.76,204.68 273.09,209.38 275.43,214.19 277.76,219.12 280.09,224.18 282.43,229.36 284.76,234.66 287.1,240.09 289.43,245.63 291.77,251.3 294.1,257.08 296.43,263 298.77,269.03 301.1,275.18 303.44,281.46 305.77,287.85 308.11,294.37 310.44,301.02 312.77,307.78 315.11,314.66 317.44,321.67 319.78,328.8 322.11,336 322.11,336" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>
-    <line x1="34" y1="336" x2="330.11" y2="336" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="76.62" y="210.2" width="28" height="125.8" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="168.06" y="210.2" width="28" height="125.8" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="168.06" y="116.7" width="28" height="93.5" fill="var(--s1)"/>
-    <line x1="104.62" y1="210.2" x2="168.06" y2="210.2" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
-    <text x="206.06" y="169.45" text-anchor="start" class="bold" style="font-size:18.0px">5.5</text>
-    <text x="90.62" y="370.00" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">θ</tspan><tspan font-size="12.1" dy="4.37">0</tspan><tspan dy="-4.37"></tspan></text>
-    <path d="M82.1,352.0 L87.1,346.0 L92.1,352.0" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>
-    <text x="182.06" y="370.00" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">θ</tspan></text>
-    <path d="M177.1,352.0 L182.1,346.0 L187.1,352.0" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>
+    <g class="aW" style="--d:0.15s"><polygon points="42,336 42,336 44.33,328.8 46.67,321.67 49,314.66 51.34,307.78 53.67,301.02 56.01,294.37 58.34,287.85 60.67,281.46 63.01,275.18 65.34,269.03 67.68,263 70.01,257.08 72.35,251.3 74.68,245.63 77.01,240.09 79.35,234.66 81.68,229.36 84.02,224.18 86.35,219.12 88.69,214.19 91.02,209.38 93.35,204.68 95.69,200.11 98.02,195.67 100.36,191.34 102.69,187.14 105.03,183.05 107.36,179.09 109.69,175.25 112.03,171.54 114.36,167.94 116.7,164.47 119.03,161.12 121.36,157.89 123.7,154.78 126.03,151.8 128.37,148.93 130.7,146.19 133.04,143.57 135.37,141.07 137.7,138.7 140.04,136.44 142.37,134.31 144.71,132.3 147.04,130.41 149.38,128.64 151.71,127 154.04,125.47 156.38,124.07 158.71,122.79 161.05,121.64 163.38,120.6 165.72,119.69 168.05,118.89 170.38,118.22 172.72,117.67 175.05,117.25 177.39,116.94 179.72,116.76 182.06,116.7 184.39,116.76 186.72,116.94 189.06,117.25 191.39,117.67 193.73,118.22 196.06,118.89 198.4,119.69 200.73,120.6 203.06,121.64 205.4,122.79 207.73,124.07 210.07,125.47 212.4,127 214.74,128.64 217.07,130.41 219.4,132.3 221.74,134.31 224.07,136.44 226.41,138.7 228.74,141.07 231.08,143.57 233.41,146.19 235.74,148.93 238.08,151.8 240.41,154.78 242.75,157.89 245.08,161.12 247.41,164.47 249.75,167.94 252.08,171.54 254.42,175.25 256.75,179.09 259.09,183.05 261.42,187.14 263.75,191.34 266.09,195.67 268.42,200.11 270.76,204.68 273.09,209.38 275.43,214.19 277.76,219.12 280.09,224.18 282.43,229.36 284.76,234.66 287.1,240.09 289.43,245.63 291.77,251.3 294.1,257.08 296.43,263 298.77,269.03 301.1,275.18 303.44,281.46 305.77,287.85 308.11,294.37 310.44,301.02 312.77,307.78 315.11,314.66 317.44,321.67 319.78,328.8 322.11,336 322.11,336" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/></g>
+    <g class="aD" style="--d:0.36s;--l:297.11"><line x1="34" y1="336" x2="330.11" y2="336" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:0.53s;--l:308.6"><rect x="76.62" y="210.2" width="28" height="125.8" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:0.7s;--l:308.6"><rect x="168.06" y="210.2" width="28" height="125.8" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aU" style="--d:0.87s"><rect x="168.06" y="116.7" width="28" height="93.5" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:1s"><line x1="104.62" y1="210.2" x2="168.06" y2="210.2" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/></g>
+    <g class="aF" style="--d:1.07s"><text x="206.06" y="169.45" text-anchor="start" class="bold" style="font-size:18.0px">5.5</text></g>
+    <g class="aF" style="--d:1.14s"><text x="90.62" y="370.00" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">θ</tspan><tspan font-size="12.1" dy="4.37">0</tspan><tspan dy="-4.37"></tspan></text></g>
+    <g class="aD" style="--d:1.21s"><path pathLength="1" d="M82.1,352.0 L87.1,346.0 L92.1,352.0" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/></g>
+    <g class="aF" style="--d:1.38s"><text x="182.06" y="370.00" text-anchor="middle" class="bold" style="font-size:16.8px"><tspan font-size="16.8">θ</tspan></text></g>
+    <g class="aD" style="--d:1.45s"><path pathLength="1" d="M177.1,352.0 L182.1,346.0 L187.1,352.0" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/></g>
   </g>
 </svg>

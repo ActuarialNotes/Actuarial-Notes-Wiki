@@ -44,46 +44,72 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <rect x="24" y="170" width="144" height="144" rx="3" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="27" y="173" width="30" height="30" fill="var(--s1)"/>
-    <rect x="66.38" y="176.38" width="23.24" height="23.24" fill="var(--s1)"/>
-    <rect x="102.38" y="176.38" width="23.24" height="23.24" fill="var(--s1)"/>
-    <rect x="138.38" y="176.38" width="23.24" height="23.24" fill="var(--s1)"/>
-    <rect x="30.38" y="212.38" width="23.24" height="23.24" fill="var(--s1)"/>
-    <rect x="63" y="209" width="30" height="30" fill="var(--s1)"/>
-    <rect x="102.38" y="212.38" width="23.24" height="23.24" fill="var(--s1)"/>
-    <rect x="138.38" y="212.38" width="23.24" height="23.24" fill="var(--s1)"/>
-    <rect x="30.38" y="248.38" width="23.24" height="23.24" fill="var(--s1)"/>
-    <rect x="66.38" y="248.38" width="23.24" height="23.24" fill="var(--s1)"/>
-    <rect x="99" y="245" width="30" height="30" fill="var(--s1)"/>
-    <rect x="138.38" y="248.38" width="23.24" height="23.24" fill="var(--s1)"/>
-    <rect x="30.38" y="284.38" width="23.24" height="23.24" fill="var(--s1)"/>
-    <rect x="66.38" y="284.38" width="23.24" height="23.24" fill="var(--s1)"/>
-    <rect x="102.38" y="284.38" width="23.24" height="23.24" fill="var(--s1)"/>
-    <rect x="135" y="281" width="30" height="30" fill="var(--s1)"/>
-    <text x="96.00" y="154.00" text-anchor="middle" class="bold" style="font-size:15.6px">symmetry</text>
-    <rect x="192" y="170" width="144" height="144" rx="3" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="195" y="173" width="30" height="30" fill="var(--s1)"/>
-    <rect x="234.38" y="176.38" width="23.24" height="23.24" fill="var(--s1)"/>
-    <rect x="273" y="179" width="18" height="18" fill="var(--s1)"/>
-    <rect x="311.03" y="181.03" width="13.94" height="13.94" fill="var(--s1)"/>
-    <rect x="198.38" y="212.38" width="23.24" height="23.24" fill="var(--s1)"/>
-    <rect x="231" y="209" width="30" height="30" fill="var(--s1)"/>
-    <rect x="270.38" y="212.38" width="23.24" height="23.24" fill="var(--s1)"/>
-    <rect x="309" y="215" width="18" height="18" fill="var(--s1)"/>
-    <rect x="201" y="251" width="18" height="18" fill="var(--s1)"/>
-    <rect x="234.38" y="248.38" width="23.24" height="23.24" fill="var(--s1)"/>
-    <rect x="267" y="245" width="30" height="30" fill="var(--s1)"/>
-    <rect x="306.38" y="248.38" width="23.24" height="23.24" fill="var(--s1)"/>
-    <rect x="203.03" y="289.03" width="13.94" height="13.94" fill="var(--s1)"/>
-    <rect x="237" y="287" width="18" height="18" fill="var(--s1)"/>
-    <rect x="270.38" y="284.38" width="23.24" height="23.24" fill="var(--s1)"/>
-    <rect x="303" y="281" width="30" height="30" fill="var(--s1)"/>
-    <text x="264.00" y="154.00" text-anchor="middle" class="bold" style="font-size:15.6px">AR(1)</text>
-    <text x="96.00" y="132.00" text-anchor="middle" class="bold" style="font-size:15.6px">compound</text>
+    <g class="aD" style="--d:0.15s;--l:577"><rect x="24" y="170" width="144" height="144" rx="3" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aU" style="--d:0.25s"><rect x="27" y="173" width="30" height="30" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:0.33s"><rect x="66.38" y="176.38" width="23.24" height="23.24" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:0.41s"><rect x="102.38" y="176.38" width="23.24" height="23.24" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:0.49s"><rect x="138.38" y="176.38" width="23.24" height="23.24" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:0.57s"><rect x="30.38" y="212.38" width="23.24" height="23.24" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:0.65s"><rect x="63" y="209" width="30" height="30" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:0.72s"><rect x="102.38" y="212.38" width="23.24" height="23.24" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:0.8s"><rect x="138.38" y="212.38" width="23.24" height="23.24" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:0.88s"><rect x="30.38" y="248.38" width="23.24" height="23.24" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:0.96s"><rect x="66.38" y="248.38" width="23.24" height="23.24" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:1.04s"><rect x="99" y="245" width="30" height="30" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:1.12s"><rect x="138.38" y="248.38" width="23.24" height="23.24" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:1.19s"><rect x="30.38" y="284.38" width="23.24" height="23.24" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:1.27s"><rect x="66.38" y="284.38" width="23.24" height="23.24" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:1.35s"><rect x="102.38" y="284.38" width="23.24" height="23.24" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:1.43s"><rect x="135" y="281" width="30" height="30" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:1.51s"><text x="96.00" y="154.00" text-anchor="middle" class="bold" style="font-size:15.6px">symmetry</text></g>
+    <g class="aD" style="--d:1.55s;--l:577"><rect x="192" y="170" width="144" height="144" rx="3" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aU" style="--d:1.65s"><rect x="195" y="173" width="30" height="30" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:1.73s"><rect x="234.38" y="176.38" width="23.24" height="23.24" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:1.81s"><rect x="273" y="179" width="18" height="18" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:1.89s"><rect x="311.03" y="181.03" width="13.94" height="13.94" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:1.97s"><rect x="198.38" y="212.38" width="23.24" height="23.24" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:2.05s"><rect x="231" y="209" width="30" height="30" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:2.12s"><rect x="270.38" y="212.38" width="23.24" height="23.24" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:2.2s"><rect x="309" y="215" width="18" height="18" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:2.28s"><rect x="201" y="251" width="18" height="18" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:2.36s"><rect x="234.38" y="248.38" width="23.24" height="23.24" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:2.44s"><rect x="267" y="245" width="30" height="30" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:2.52s"><rect x="306.38" y="248.38" width="23.24" height="23.24" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:2.59s"><rect x="203.03" y="289.03" width="13.94" height="13.94" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:2.67s"><rect x="237" y="287" width="18" height="18" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:2.75s"><rect x="270.38" y="284.38" width="23.24" height="23.24" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:2.83s"><rect x="303" y="281" width="30" height="30" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:2.91s"><text x="264.00" y="154.00" text-anchor="middle" class="bold" style="font-size:15.6px">AR(1)</text></g>
+    <g class="aF" style="--d:2.95s"><text x="96.00" y="132.00" text-anchor="middle" class="bold" style="font-size:15.6px">compound</text></g>
   </g>
 </svg>

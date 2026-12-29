@@ -44,37 +44,52 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <defs>
     <marker id="ahvars1" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.6 L7.4,4 L0,7.4 z" fill="var(--s1)"/></marker>
   </defs>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <circle cx="72" cy="110.08" r="10.88" fill="var(--s1)"/>
-    <path d="M51.5,160.0 V134.4 A20.5,15.4 0 0 1 92.5,134.4 V160.0 Z" fill="var(--s1)"/>
-    <text x="72.00" y="180.00" text-anchor="middle" class="bold" style="font-size:14.4px">worker</text>
-    <rect x="268.8" y="96" width="38.4" height="64" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="276.48" y="104.96" width="7.68" height="7.68" fill="var(--s1)"/>
-    <rect x="291.84" y="104.96" width="7.68" height="7.68" fill="var(--s1)"/>
-    <rect x="276.48" y="120.32" width="7.68" height="7.68" fill="var(--s1)"/>
-    <rect x="291.84" y="120.32" width="7.68" height="7.68" fill="var(--s1)"/>
-    <rect x="276.48" y="135.68" width="7.68" height="7.68" fill="var(--s1)"/>
-    <rect x="291.84" y="135.68" width="7.68" height="7.68" fill="var(--s1)"/>
-    <text x="288.00" y="180.00" text-anchor="middle" class="bold" style="font-size:14.4px">employer</text>
-    <line x1="106.00" y1="128.00" x2="258.00" y2="128.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3" marker-end="url(#ahvars1)"/>
-    <line x1="168" y1="116" x2="192" y2="140" stroke="var(--s1)" stroke-width="3" stroke-linecap="round"/>
-    <line x1="168" y1="140" x2="192" y2="116" stroke="var(--s1)" stroke-width="3" stroke-linecap="round"/>
-    <text x="180.00" y="106.00" text-anchor="middle" class="bold" style="font-size:14.4px">sue</text>
-    <polygon points="142,292.32 180,268 218,292.32" fill="var(--s1)"/>
-    <rect x="142" y="296.88" width="76" height="47.12" fill="var(--s1)"/>
-    <rect x="152.64" y="304.48" width="9.12" height="31.92" fill="var(--surf)" stroke="none" stroke-width="2"/>
-    <rect x="175.44" y="304.48" width="9.12" height="31.92" fill="var(--surf)" stroke="none" stroke-width="2"/>
-    <rect x="198.24" y="304.48" width="9.12" height="31.92" fill="var(--surf)" stroke="none" stroke-width="2"/>
-    <text x="180.00" y="368.00" text-anchor="middle" class="bold" style="font-size:14.4px">board</text>
-    <line x1="278.00" y1="202.00" x2="224.00" y2="276.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/>
-    <text x="256.00" y="254.00" text-anchor="start" class="bold" style="font-size:13.2px">assessment</text>
-    <line x1="136.00" y1="276.00" x2="82.00" y2="202.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/>
-    <text x="104.00" y="254.00" text-anchor="end" class="bold" style="font-size:13.2px">benefit</text>
+    <g class="aP" style="--d:0.15s"><g><circle cx="72" cy="110.08" r="10.88" fill="var(--s1)"/><path d="M51.5,160.0 V134.4 A20.5,15.4 0 0 1 92.5,134.4 V160.0 Z" fill="var(--s1)"/></g></g>
+    <g class="aF" style="--d:0.25s"><text x="72.00" y="180.00" text-anchor="middle" class="bold" style="font-size:14.4px">worker</text></g>
+    <g class="aP" style="--d:0.31s"><g><rect x="268.8" y="96" width="38.4" height="64" rx="2" fill="none" stroke="var(--s1)" stroke-width="2"/><rect x="276.48" y="104.96" width="7.68" height="7.68" fill="var(--s1)"/><rect x="291.84" y="104.96" width="7.68" height="7.68" fill="var(--s1)"/><rect x="276.48" y="120.32" width="7.68" height="7.68" fill="var(--s1)"/><rect x="291.84" y="120.32" width="7.68" height="7.68" fill="var(--s1)"/><rect x="276.48" y="135.68" width="7.68" height="7.68" fill="var(--s1)"/><rect x="291.84" y="135.68" width="7.68" height="7.68" fill="var(--s1)"/></g></g>
+    <g class="aF" style="--d:0.41s"><text x="288.00" y="180.00" text-anchor="middle" class="bold" style="font-size:14.4px">employer</text></g>
+    <g class="aA" style="--d:0.46s;--x:-16px;--y:0px"><line x1="106.00" y1="128.00" x2="258.00" y2="128.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3" marker-end="url(#ahvars1)"/></g>
+    <g class="aD" style="--d:0.62s;--l:34.94"><line x1="168" y1="116" x2="192" y2="140" stroke="var(--s1)" stroke-width="3" stroke-linecap="round"/></g>
+    <g class="aD" style="--d:0.75s;--l:34.94"><line x1="168" y1="140" x2="192" y2="116" stroke="var(--s1)" stroke-width="3" stroke-linecap="round"/></g>
+    <g class="aF" style="--d:0.87s"><text x="180.00" y="106.00" text-anchor="middle" class="bold" style="font-size:14.4px">sue</text></g>
+    <g class="aP" style="--d:0.93s"><g><polygon points="142,292.32 180,268 218,292.32" fill="var(--s1)"/><rect x="142" y="296.88" width="76" height="47.12" fill="var(--s1)"/><rect x="152.64" y="304.48" width="9.12" height="31.92" fill="var(--surf)" stroke="none" stroke-width="2"/><rect x="175.44" y="304.48" width="9.12" height="31.92" fill="var(--surf)" stroke="none" stroke-width="2"/><rect x="198.24" y="304.48" width="9.12" height="31.92" fill="var(--surf)" stroke="none" stroke-width="2"/></g></g>
+    <g class="aF" style="--d:1.03s"><text x="180.00" y="368.00" text-anchor="middle" class="bold" style="font-size:14.4px">board</text></g>
+    <g class="aA" style="--d:1.08s;--x:9.43px;--y:-12.92px"><line x1="278.00" y1="202.00" x2="224.00" y2="276.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/></g>
+    <g class="aF" style="--d:1.24s"><text x="256.00" y="254.00" text-anchor="start" class="bold" style="font-size:13.2px">assessment</text></g>
+    <g class="aA" style="--d:1.29s;--x:9.43px;--y:12.92px"><line x1="136.00" y1="276.00" x2="82.00" y2="202.00" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" marker-end="url(#ahvars1)"/></g>
+    <g class="aF" style="--d:1.45s"><text x="104.00" y="254.00" text-anchor="end" class="bold" style="font-size:13.2px">benefit</text></g>
   </g>
 </svg>

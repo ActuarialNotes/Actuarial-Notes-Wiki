@@ -44,29 +44,55 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <line x1="51.2" y1="299.48" x2="185.6" y2="269.24" stroke="var(--s1)" stroke-width="3"/>
-    <circle cx="59.6" cy="293.92" r="4.5" fill="var(--s1)"/>
-    <circle cx="83.12" cy="299.89" r="4.5" fill="var(--s1)"/>
-    <circle cx="106.64" cy="293.37" r="4.5" fill="var(--s1)"/>
-    <circle cx="130.16" cy="274.46" r="4.5" fill="var(--s1)"/>
-    <circle cx="153.68" cy="257.79" r="4.5" fill="var(--s1)"/>
-    <circle cx="177.2" cy="286.15" r="4.5" fill="var(--s1)"/>
-    <line x1="168.8" y1="163.82" x2="308.8" y2="132.32" stroke="var(--s1)" stroke-width="3"/>
-    <circle cx="177.2" cy="143.88" r="4.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
-    <circle cx="201.84" cy="138.61" r="4.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
-    <circle cx="226.48" cy="160.53" r="4.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
-    <circle cx="251.12" cy="151.61" r="4.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
-    <circle cx="275.76" cy="145.72" r="4.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
-    <circle cx="300.4" cy="123.85" r="4.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/>
-    <line x1="45.6" y1="318.8" x2="314.4" y2="117.2" stroke="var(--s1)" stroke-width="2" stroke-dasharray="6 5"/>
-    <line x1="34" y1="344" x2="326" y2="344" stroke="var(--s1)" stroke-width="2"/>
-    <text x="191.20" y="275.98" text-anchor="start" class="bold" style="font-size:14.4px">low mileage</text>
-    <text x="163.20" y="161.08" text-anchor="end" class="bold" style="font-size:14.4px">high mileage</text>
-    <text x="232.00" y="200.50" text-anchor="start" class="bold" style="font-size:14.4px">pooled</text>
-    <text x="180.00" y="370.00" text-anchor="middle" style="font-size:13.2px">vehicle age</text>
+    <g class="aD" style="--d:0.15s;--l:138.76"><line x1="51.2" y1="299.48" x2="185.6" y2="269.24" stroke="var(--s1)" stroke-width="3"/></g>
+    <g class="aP" style="--d:0.27s"><circle cx="59.6" cy="293.92" r="4.5" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:0.37s"><circle cx="83.12" cy="299.89" r="4.5" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:0.47s"><circle cx="106.64" cy="293.37" r="4.5" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:0.57s"><circle cx="130.16" cy="274.46" r="4.5" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:0.67s"><circle cx="153.68" cy="257.79" r="4.5" fill="var(--s1)"/></g>
+    <g class="aP" style="--d:0.77s"><circle cx="177.2" cy="286.15" r="4.5" fill="var(--s1)"/></g>
+    <g class="aD" style="--d:0.87s;--l:144.5"><line x1="168.8" y1="163.82" x2="308.8" y2="132.32" stroke="var(--s1)" stroke-width="3"/></g>
+    <g class="aF" style="--d:0.99s"><circle cx="177.2" cy="143.88" r="4.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:1.04s"><circle cx="201.84" cy="138.61" r="4.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:1.09s"><circle cx="226.48" cy="160.53" r="4.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:1.14s"><circle cx="251.12" cy="151.61" r="4.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:1.19s"><circle cx="275.76" cy="145.72" r="4.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:1.24s"><circle cx="300.4" cy="123.85" r="4.5" fill="var(--surf)" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:1.29s"><line x1="45.6" y1="318.8" x2="314.4" y2="117.2" stroke="var(--s1)" stroke-width="2" stroke-dasharray="6 5"/></g>
+    <g class="aD" style="--d:1.34s;--l:293"><line x1="34" y1="344" x2="326" y2="344" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:1.46s"><text x="191.20" y="275.98" text-anchor="start" class="bold" style="font-size:14.4px">low mileage</text></g>
+    <g class="aF" style="--d:1.51s"><text x="163.20" y="161.08" text-anchor="end" class="bold" style="font-size:14.4px">high mileage</text></g>
+    <g class="aF" style="--d:1.56s"><text x="232.00" y="200.50" text-anchor="start" class="bold" style="font-size:14.4px">pooled</text></g>
+    <g class="aF" style="--d:1.61s"><text x="180.00" y="370.00" text-anchor="middle" style="font-size:13.2px">vehicle age</text></g>
   </g>
 </svg>

@@ -44,29 +44,55 @@ text {
          stroke-linejoin: round; }
 .thin  { fill: none; stroke-width: 1.8; stroke-linecap: round; }
 .dash  { stroke-dasharray: 4 3; }
-.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }</style>
+.dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+    animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
+    transform-box: fill-box;
+  }
+  .aD { animation-name: aD; animation-duration: 0.6s; }
+  .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aW { animation-name: aW; animation-duration: 0.7s; }
+  .aA { animation-name: aA; animation-duration: 0.45s; }
+  @keyframes aF { from { opacity: 0; } }
+  @keyframes aD {
+    from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
+    10% { opacity: 1; }
+    to { stroke-dasharray: var(--l, 1); stroke-dashoffset: 0; }
+  }
+  @keyframes aU { from { transform: scaleY(0); } }
+  @keyframes aR { from { transform: scaleX(0); } }
+  @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aW {
+    from { clip-path: inset(-6px 100% -6px -6px); }
+    to { clip-path: inset(-6px); }
+  }
+  @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+}</style>
   <g id="light"/><g id="dark"/>
   <defs>
     <pattern id="hvars154512" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="var(--s1)" stroke-width="1.2"/></pattern>
   </defs>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <rect x="41" y="204.8" width="62" height="147.2" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <text x="72.00" y="283.40" text-anchor="middle" class="bold" style="font-size:14.4px">loss</text>
-    <rect x="41" y="186.4" width="62" height="18.4" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <text x="72.00" y="200.60" text-anchor="middle" class="bold" style="font-size:13.2px">LAE</text>
-    <rect x="41" y="140.4" width="62" height="46" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <text x="72.00" y="168.40" text-anchor="middle" class="bold" style="font-size:14.4px">expense</text>
-    <rect x="41" y="122" width="62" height="18.4" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <text x="72.00" y="136.20" text-anchor="middle" class="bold" style="font-size:13.2px">capital</text>
-    <line x1="103" y1="122" x2="330" y2="122" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/>
-    <rect x="134" y="163.4" width="44" height="188.6" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/>
-    <rect x="200" y="122" width="44" height="230" fill="var(--s1)"/>
-    <rect x="266" y="122" width="44" height="230" fill="none" stroke="var(--s1)" stroke-width="2"/>
-    <rect x="266" y="71.4" width="44" height="50.6" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/>
-    <text x="222.00" y="110.00" text-anchor="middle" class="bold" style="font-size:14.4px">sound</text>
-    <text x="156.00" y="374.00" text-anchor="middle" style="font-size:13.2px">too low</text>
-    <text x="288.00" y="59.40" text-anchor="middle" class="bold" style="font-size:13.2px">too high</text>
-    <line x1="30" y1="352" x2="330" y2="352" stroke="var(--s1)" stroke-width="2"/>
+    <g class="aD" style="--d:0.15s;--l:419.4"><rect x="41" y="204.8" width="62" height="147.2" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.28s"><text x="72.00" y="283.40" text-anchor="middle" class="bold" style="font-size:14.4px">loss</text></g>
+    <g class="aD" style="--d:0.33s;--l:161.8"><rect x="41" y="186.4" width="62" height="18.4" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.46s"><text x="72.00" y="200.60" text-anchor="middle" class="bold" style="font-size:13.2px">LAE</text></g>
+    <g class="aD" style="--d:0.51s;--l:217"><rect x="41" y="140.4" width="62" height="46" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.64s"><text x="72.00" y="168.40" text-anchor="middle" class="bold" style="font-size:14.4px">expense</text></g>
+    <g class="aD" style="--d:0.69s;--l:161.8"><rect x="41" y="122" width="62" height="18.4" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.82s"><text x="72.00" y="136.20" text-anchor="middle" class="bold" style="font-size:13.2px">capital</text></g>
+    <g class="aF" style="--d:0.87s"><line x1="103" y1="122" x2="330" y2="122" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/></g>
+    <g class="aF" style="--d:0.92s"><rect x="134" y="163.4" width="44" height="188.6" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/></g>
+    <g class="aU" style="--d:0.97s"><rect x="200" y="122" width="44" height="230" fill="var(--s1)"/></g>
+    <g class="aD" style="--d:1.07s;--l:549"><rect x="266" y="122" width="44" height="230" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aU" style="--d:1.2s"><rect x="266" y="71.4" width="44" height="50.6" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:1.29s"><text x="222.00" y="110.00" text-anchor="middle" class="bold" style="font-size:14.4px">sound</text></g>
+    <g class="aF" style="--d:1.34s"><text x="156.00" y="374.00" text-anchor="middle" style="font-size:13.2px">too low</text></g>
+    <g class="aF" style="--d:1.4s"><text x="288.00" y="59.40" text-anchor="middle" class="bold" style="font-size:13.2px">too high</text></g>
+    <g class="aD" style="--d:1.45s;--l:301"><line x1="30" y1="352" x2="330" y2="352" stroke="var(--s1)" stroke-width="2"/></g>
   </g>
 </svg>

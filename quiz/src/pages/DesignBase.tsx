@@ -244,7 +244,7 @@ export default function DesignBase() {
           </div>
           <p className="flex items-baseline gap-3">
             <span className="text-[56px] font-bold leading-none tracking-tight">6</span>
-            <span className="text-[22px] font-medium">of 9</span>
+            <span className="text-title font-medium">of 9</span>
             <span className={cn('ml-auto text-[17px] font-semibold', ANSWER_TEXT.correct)}>▲ 2 today</span>
           </p>
         </Section>

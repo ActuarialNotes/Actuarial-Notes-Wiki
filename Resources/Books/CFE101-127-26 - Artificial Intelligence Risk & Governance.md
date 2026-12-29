@@ -6,13 +6,14 @@ Year: "2021"
 date: "2021"
 Type: "Paper"
 Code: "CFE101-127-26"
+Topics: "Artificial intelligence"
 Available from: "[ai.wharton.upenn.edu](https://ai.wharton.upenn.edu/artificial-intelligence-risk-governance/)"
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:7af22a1152109688eedc3d1550cc431d118ac47185b4e3e07efdb08b876aaaf6
+  content_hash: sha256:b72bbdb9f6eb2207381046b6b09827419f25b805d96b8db3a4cdc897dba8af89
   sources: []
   open_findings: 0
   open_critical: 0

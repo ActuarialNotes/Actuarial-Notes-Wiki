@@ -1,5 +1,5 @@
-import { useRef } from 'react'
-import { FileText, FileUp, Library, LogIn, Plus, RotateCcw, X } from 'lucide-react'
+import { useState, type ClipboardEvent } from 'react'
+import { FileText, Library, LogIn, Plus, RotateCcw, X } from 'lucide-react'
 import { InputMark } from '@/components/tools/StepCard'
 import { EntityLogo } from '@/components/cowork/EntityLogo'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
@@ -25,14 +25,18 @@ import {
 import {
   columnKind,
   mappableFields,
+  mappingSentences,
+  pasteCells,
   readCsvFile,
   triangleShaped,
   type CsvMapping,
   type CsvTable,
   type FieldMap,
 } from '@/lib/workflowCsv'
+import { wellFor } from '@/components/ui/well'
 import { cn } from '@/lib/utils'
 import { playSound } from '@/lib/soundEngine'
+import { DataDrop, type DataFile } from './DataDrop'
 
 /** A document in Data Sources, with who published it. */
 export interface OpenSource {
@@ -61,12 +65,15 @@ export function TableTargets({ workflow, step, onTable }: { workflow: Workflow; 
       <p className={fieldLabel}>Choose what it fills</p>
       <ul className="space-y-1">
         {targets.map(s => {
-          const filled = Object.keys(tableMap(s, step.id)).length
+          const table = stepTable(step)
+          const uses = table ? mappingSentences(table, stepTool(s)!, tableMap(s, step.id)) : []
           return (
             <li key={s.id}>
               <button type="button" onClick={() => onTable(s.id)} className={listRow} data-testid="workflow-table-target">
-                <span className="min-w-0 flex-1 truncate">{stepName(s)}</span>
-                {filled > 0 && <span className="shrink-0 text-[13px] text-foreground">{filled} {filled === 1 ? 'input' : 'inputs'}</span>}
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate">{stepName(s)}</span>
+                  {uses.map(u => <span key={u} className="block text-[13px] text-foreground [overflow-wrap:anywhere]">{u}</span>)}
+                </span>
               </button>
             </li>
           )
@@ -88,6 +95,7 @@ export function SubWorkflowView({
   run,
   workflow,
   resolve,
+  held,
   onOpen,
   onSelectStep,
 }: {
@@ -95,6 +103,8 @@ export function SubWorkflowView({
   run: StepRun | undefined
   workflow: Workflow
   resolve?: WorkflowResolver
+  /** Why a strict run shows no result for it, or for the steps inside it. */
+  held?: string
   onOpen: () => void
   onSelectStep: (id: string) => void
 }) {
@@ -106,6 +116,7 @@ export function SubWorkflowView({
   return (
     <div className="space-y-3">
       {inner.goal && <p className="text-[15px] text-foreground">{inner.goal}</p>}
+      {held && <p className="text-[16px]" data-testid="step-held"><span className="font-bold">No result yet.</span> {held}</p>}
       {run?.piped.map(p => {
         const from = workflow.steps.find(n => n.id === p.from)
         return from ? (
@@ -119,7 +130,7 @@ export function SubWorkflowView({
       <ol className="space-y-1" data-testid="workflow-inner-steps">
         {runOrder(inner).map((n, i) => {
           const r = run?.inner?.runs.get(n.id)
-          const tile = leadTile(r)
+          const tile = held ? undefined : leadTile(r)
           return (
             <li key={n.id} className="flex items-baseline gap-2 rounded-[14px] border border-border px-3 py-1.5 text-[15px]">
               <span className="w-4 shrink-0 text-[13px] tabular-nums text-foreground">{i + 1}</span>
@@ -250,6 +261,69 @@ export function SourceView({
 }
 
 /**
+ * A table typed in cell by cell: every cell editable, and a row taken out by
+ * its cross. A block pasted from a spreadsheet or a chat fills from the cell it
+ * lands on, adding the rows it needs.
+ */
+export function TableGrid({ table, onChange }: { table: CsvTable; onChange: (table: CsvTable) => void }) {
+  const setCell = (i: number, j: number, value: string) =>
+    onChange({ ...table, rows: table.rows.map((r, ri) => (ri === i ? r.map((c, cj) => (cj === j ? value : c)) : r)) })
+  const paste = (e: ClipboardEvent, i: number, j: number) => {
+    const text = e.clipboardData.getData('text/plain').replace(/\r/g, '').replace(/\n+$/, '')
+    if (!/[\t\n]/.test(text)) return
+    e.preventDefault()
+    onChange(pasteCells(table, i, j, text))
+  }
+  return (
+    <div className="overflow-x-auto rounded-[14px] border border-border">
+      <table className="w-full border-collapse text-[13px]">
+        <thead>
+          <tr className="border-b border-border">
+            {table.columns.map((c, j) => (
+              <th key={j} scope="col" className={cn('whitespace-nowrap px-2 py-1.5 font-semibold', j === 0 ? 'text-left' : 'text-right')}>{c}</th>
+            ))}
+            <th className="w-6" aria-hidden />
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map((r, i) => (
+            <tr key={i} className="border-b border-border last:border-0">
+              {r.map((c, j) => (
+                <td key={j} className="p-0.5">
+                  <input
+                    value={c}
+                    onChange={e => setCell(i, j, e.target.value)}
+                    onPaste={e => paste(e, i, j)}
+                    aria-label={j === 0 ? `Row ${i + 1}: ${table.columns[0]}` : `${r[0] || `Row ${i + 1}`}: ${table.columns[j]}`}
+                    placeholder={j === 0 ? '' : '—'}
+                    // Every cell is typed in, the row's name included, so every one is a box.
+                    className={cn('h-9 w-full rounded-[8px] px-1.5 text-[14px] tabular-nums', j === 0 ? 'min-w-[9rem] font-semibold' : 'min-w-[4.5rem] text-right', wellFor({ missing: j > 0 && c.trim() === '' }))}
+                    data-testid="workflow-source-cell"
+                    data-row={i}
+                    data-col={j}
+                  />
+                </td>
+              ))}
+              <td className="p-0.5">
+                <button
+                  type="button"
+                  onClick={() => onChange({ ...table, rows: table.rows.filter((_, ri) => ri !== i) })}
+                  disabled={table.rows.length <= 1}
+                  aria-label={`Remove ${r[0] || `row ${i + 1}`}`}
+                  className="flex h-6 w-6 items-center justify-center rounded text-foreground transition-colors hover:bg-foreground/10 hover:text-foreground disabled:opacity-30"
+                >
+                  <X className="h-3.5 w-3.5" aria-hidden />
+                </button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+/**
  * A source's table, to fill in from the document: every cell editable, the
  * row labels included (an edition can add a line), rows added and taken out,
  * and the publisher's own shape restored on request. A blank figure stays
@@ -268,8 +342,6 @@ function SourceTableEditor({
   onReset: () => void
 }) {
   const blanks = table.rows.reduce((n, r) => n + r.slice(1).filter(c => c.trim() === '').length, 0)
-  const setCell = (i: number, j: number, value: string) =>
-    onChange({ ...table, rows: table.rows.map((r, ri) => (ri === i ? r.map((c, cj) => (cj === j ? value : c)) : r)) })
   return (
     <div className="space-y-2" data-testid="workflow-source-table">
       <p className={fieldLabel}>{locator}</p>
@@ -278,53 +350,7 @@ function SourceTableEditor({
           ? `Read ${blanks === 1 ? 'the blank figure' : `the ${blanks} blank figures`} off the document, a rate as it is printed (“8.6%”). Then add a calculation and choose which cells fill it.`
           : 'Add a calculation, then choose which cells fill it.'}
       </p>
-      <div className="overflow-x-auto rounded-[14px] border border-border">
-        <table className="w-full border-collapse text-[13px]">
-          <thead>
-            <tr className="border-b border-border">
-              {table.columns.map((c, j) => (
-                <th key={j} scope="col" className="whitespace-nowrap px-2 py-1.5 text-left font-semibold">{c}</th>
-              ))}
-              <th className="w-6" aria-hidden />
-            </tr>
-          </thead>
-          <tbody>
-            {table.rows.map((r, i) => (
-              <tr key={i} className="border-b border-border last:border-0">
-                {r.map((c, j) => (
-                  <td key={j} className="p-0.5">
-                    <input
-                      value={c}
-                      onChange={e => setCell(i, j, e.target.value)}
-                      aria-label={j === 0 ? `Row ${i + 1}: ${table.columns[0]}` : `${r[0] || `Row ${i + 1}`}: ${table.columns[j]}`}
-                      placeholder={j === 0 ? '' : '—'}
-                      className={cn(
-                        'h-7 w-full rounded px-1.5 tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                        j === 0 ? 'min-w-[9rem] bg-transparent' : 'min-w-[4.5rem] bg-ground',
-                        j > 0 && c.trim() === '' && 'ring-1 ring-inset ring-foreground',
-                      )}
-                      data-testid="workflow-source-cell"
-                      data-row={i}
-                      data-col={j}
-                    />
-                  </td>
-                ))}
-                <td className="p-0.5">
-                  <button
-                    type="button"
-                    onClick={() => onChange({ ...table, rows: table.rows.filter((_, ri) => ri !== i) })}
-                    disabled={table.rows.length <= 1}
-                    aria-label={`Remove ${r[0] || `row ${i + 1}`}`}
-                    className="flex h-6 w-6 items-center justify-center rounded text-foreground transition-colors hover:bg-foreground/10 hover:text-foreground disabled:opacity-30"
-                  >
-                    <X className="h-3.5 w-3.5" aria-hidden />
-                  </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <TableGrid table={table} onChange={onChange} />
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
@@ -346,24 +372,40 @@ function SourceTableEditor({
 
 const KIND_HINT = { date: 'dates', number: 'values', text: 'text' } as const
 
-/** An uploaded CSV: its columns, with what each holds, and its first rows. */
+/** Rows of a file drawn before the rest are asked for. */
+const CSV_ROWS = 8
+
+/**
+ * An uploaded CSV: its columns, with what each holds, and its rows. It is read,
+ * not typed in, so no cell is a box: the step keeps the file as it was, and a
+ * figure is changed in the calculation it fills, where the change is said.
+ * Another file dropped on it, chosen or pasted replaces it.
+ */
 export function CsvView({ table, onReplace, onNotice }: { table: CsvTable; onReplace: (t: CsvTable) => void; onNotice: (text: string) => void }) {
-  const fileRef = useRef<HTMLInputElement>(null)
-  const shown = table.rows.slice(0, 8)
+  const [all, setAll] = useState(false)
+  const kinds = table.columns.map((_, j) => columnKind(table, j))
+  const shown = all ? table.rows : table.rows.slice(0, CSV_ROWS)
+  const replace = async (file: DataFile) => {
+    const read = await readCsvFile(file)
+    if (read.ok) {
+      playSound('fileIn')
+      onReplace(read.table)
+    } else onNotice(read.error)
+  }
   return (
-    <div className="space-y-3">
+    <DataDrop onFile={file => void replace(file)} onNotice={onNotice} choose="Replace the file">
       <p className="text-[15px] text-foreground">
         {table.rows.length} {table.rows.length === 1 ? 'row' : 'rows'} · {table.columns.length} columns. Add a calculation, then choose which columns
         fill it.
       </p>
-      <div className="overflow-x-auto rounded-[14px] border border-border" data-testid="workflow-csv-preview">
-        <table className="w-full border-collapse text-[13px]">
+      <div className={cn('overflow-auto rounded-[14px] border border-border', all && 'max-h-[26rem]')} data-testid="workflow-csv-preview">
+        <table className="w-full border-collapse text-[14px]">
           <thead>
-            <tr className="border-b border-border">
+            <tr>
               {table.columns.map((c, j) => (
-                <th key={j} scope="col" className="whitespace-nowrap px-2 py-1.5 text-left font-semibold">
+                <th key={j} scope="col" className={cn('sticky top-0 whitespace-nowrap border-b border-border bg-ground px-2 py-1.5 text-[13px] font-semibold', kinds[j] === 'number' ? 'text-right' : 'text-left')}>
                   {c}
-                  <span className="block font-normal text-foreground">{KIND_HINT[columnKind(table, j)]}</span>
+                  <span className="block font-normal text-foreground">{KIND_HINT[kinds[j]]}</span>
                 </th>
               ))}
             </tr>
@@ -371,34 +413,18 @@ export function CsvView({ table, onReplace, onNotice }: { table: CsvTable; onRep
           <tbody>
             {shown.map((r, i) => (
               <tr key={i} className="border-b border-border last:border-0">
-                {r.map((c, j) => <td key={j} className="whitespace-nowrap px-2 py-1 tabular-nums">{c}</td>)}
+                {r.map((c, j) => <td key={j} className={cn('whitespace-nowrap px-2 py-1.5 tabular-nums', kinds[j] === 'number' && 'text-right')}>{c}</td>)}
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      {table.rows.length > shown.length && <p className="text-[13px] text-foreground">and {table.rows.length - shown.length} more rows</p>}
-      <button type="button" onClick={() => fileRef.current?.click()} className={secondaryButton}>
-        <FileUp className="h-4 w-4" aria-hidden />
-        Replace the file
-      </button>
-      <input
-        ref={fileRef}
-        type="file"
-        accept=".csv,.tsv,.txt,text/csv,text/plain"
-        className="hidden"
-        onChange={async e => {
-          const file = e.target.files?.[0]
-          e.target.value = ''
-          if (!file) return
-          const read = await readCsvFile(file)
-          if (read.ok) {
-            playSound('fileIn')
-            onReplace(read.table)
-          } else onNotice(read.error)
-        }}
-      />
-    </div>
+      {table.rows.length > CSV_ROWS && (
+        <button type="button" onClick={() => setAll(a => !a)} aria-expanded={all} className="min-h-8 text-[15px] font-semibold underline underline-offset-4" data-testid="workflow-csv-all">
+          {all ? 'Show fewer rows' : `Show all ${table.rows.length} rows`}
+        </button>
+      )}
+    </DataDrop>
   )
 }
 

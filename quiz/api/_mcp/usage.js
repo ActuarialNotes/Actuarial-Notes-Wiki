@@ -17,7 +17,7 @@
 // No dependencies; tested by src/lib/mcpUsage.test.ts.
 
 /** Tool arguments recorded as they are: they name what was asked for, never who asked. */
-const KEPT_ARGUMENTS = ['exam', 'concept', 'objective', 'topic', 'difficulty', 'sitting', 'type', 'area', 'tool', 'question_id', 'count', 'limit']
+const KEPT_ARGUMENTS = ['exam', 'concept', 'objective', 'topic', 'difficulty', 'sitting', 'type', 'area', 'tool', 'question_id', 'count', 'limit', 'kind', 'publisher', 'jurisdiction', 'as_of', 'assumption']
 
 /** Free-text arguments recorded cut short and redacted. */
 const TEXT_ARGUMENTS = ['query']

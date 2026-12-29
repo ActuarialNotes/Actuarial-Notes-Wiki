@@ -116,7 +116,7 @@ function Seats({ players, me }: { players: SessionSnapshot['players']; me: Seat 
       </div>
     ) : (
       <div className="flex flex-col items-center gap-2">
-        <span aria-hidden className="deck-blink deck-display flex h-[108px] w-[78px] items-center justify-center rounded-xl border-2 border-dashed border-[#86198F] text-[34px] text-[#F0ABFC]">?</span>
+        <span aria-hidden className="deck-blink deck-display flex h-[108px] w-[78px] items-center justify-center rounded-xl border-2 border-dashed border-[#86198F] text-figure text-[#F0ABFC]">?</span>
         <span className="text-[13px] text-[var(--deck-soft)]">Empty seat</span>
       </div>
     )

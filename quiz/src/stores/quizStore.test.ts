@@ -235,6 +235,15 @@ describe('a partly right answer (lib/masteryCredit.ts, pointsEarned)', () => {
     expect(records().get('Annuity')).toMatchObject({ state: 'new', points: 0, incorrect_streak: 1 })
     expect(readLastSession()?.conceptOutcomes?.find(o => o.conceptSlug === 'Annuity')?.missed).toBe(true)
   })
+
+  it('marks the concept a lettered part mainly tests on that part alone', async () => {
+    const q = {
+      ...written(4, 4), credited: ['Annuity', 'Perpetuity'], partMains: { a: 'Annuity', b: 'Perpetuity' },
+    } as Question
+    await finish([[q, aRight]])
+    expect(records().get('Annuity')).toMatchObject({ state: 'level1', points: 1 })
+    expect(records().get('Perpetuity')).toMatchObject({ state: 'new', points: 0, incorrect_streak: 1 })
+  })
 })
 
 describe('a quiz in progress is kept for a reload', () => {

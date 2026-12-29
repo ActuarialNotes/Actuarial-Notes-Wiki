@@ -1,4 +1,4 @@
-// The exam page's compact bar on a phone (components/wiki/ScrollUpBar.tsx):
+// A page's compact bar on a phone (components/wiki/ScrollUpBar.tsx):
 // the top row scrolls away with the page, and once the page's title has gone
 // with it, scrolling back up brings a slim bar naming the page. Scrolling down
 // puts it away again. Pure: the hook feeds it the window's scroll.

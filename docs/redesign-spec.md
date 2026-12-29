@@ -487,6 +487,16 @@ Today's Study Plan is not on this page; the day's session is on Today. Games sta
 > with a back arrow to Practice. Flashcards says how many cards the exam in focus has, as level
 > squares, and where the reader left off. Projects was a third card here for part of the day,
 > and went back to Apply (§7c.1) by the maintainer's decision.
+>
+> **Changed 2026-12-29.** **Practice Exam** is a card of its own on Practice's home, between
+> Quiz and Flashcards, saying the paper's time (its length where no pace is on file). It opens the same popup the row did
+> (`components/practice/PracticeExamPopup.tsx`), which loads the bank only when opened. The
+> Quiz screen no longer has the row.
+
+> **Changed 2026-12-29.** The quiz card is filled again, with a pale wash of the exam's colour
+> (the maintainer's request; style guide §13.1). Everything on it stays black and white.
+> It was simplified the same day: the settings are plain labels, Shuffle is a round icon beside
+> Start, and nothing on the card is outlined (style guide §13.10).
 
 ### 7a.2 The setup sheet
 
@@ -528,7 +538,7 @@ Show answers after each question, Tap concepts to read them); and its own filled
 - **Add cards** is one search drawn like the deck: the same tiles (+ to add, a tick to take
   out), the same switch. Before anything is typed, the exam in focus offers *In today's
   session*, *Levelled up, not in your deck* and its learning objectives, each folding open to
-  its concepts with *Add all*. Typed, each result names the reader's exams it is on, the exam in
+  its concepts under a filled *Add all N*. Typed, each result names the reader's exams it is on, the exam in
   focus first, then *Not on your exams*.
 
 ### 7a.4 Search
@@ -1161,7 +1171,7 @@ For every phase:
   (`e2e/dashboard-session.spec.ts`, `e2e/exam-switcher.spec.ts`, `e2e/quiz.spec.ts`, `e2e/reveal.spec.ts`,
   `e2e/analytics-locked.spec.ts`, `e2e/wiki.spec.ts`, `e2e/you.spec.ts`).
 - Check each screen at 390 × 844 and 1440 × 900, in both themes.
-- Update the lines in `CLAUDE.md`, `docs/roadmap.md` (X11), `docs/design-review.md` §6 and
+- Update the area's rule in `.claude/rules/`, `docs/roadmap.md` (X11), `docs/design-review.md` §6 and
   the design doc of whatever was changed (`docs/exam-readiness.md`,
   `docs/study-plan-generation.md`) in the same PR.
 - Keep `npm run size` green: nothing here may pull the question bank or the wiki bundle into

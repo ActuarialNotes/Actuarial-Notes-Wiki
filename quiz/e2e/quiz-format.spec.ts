@@ -1,9 +1,9 @@
 import { test, expect } from './test'
 import { signIn } from './fixtures/signedIn'
 
-// Practice's home (pages/Landing.tsx, docs/redesign-spec.md §7a): the quiz
-// card, whose pills open the setup popup, and rows for a Practice Exam, the
-// past papers and the flashcards. And, in the quiz, a concept the question
+// Practice (docs/redesign-spec.md §7a): the Quiz screen's quiz card, whose
+// pills open the setup popup, its row for the past papers, and the Practice
+// Exam card on Practice's home. And, in the quiz, a concept the question
 // names opens in the concept popup, highlighted on the card, the way a study
 // guide's link is.
 
@@ -128,8 +128,9 @@ test.describe('practice home', () => {
   })
 
   test('a Practice Exam is drawn from the whole bank', async ({ page }) => {
-    await page.goto('/?topic=Exam%205')
-    await page.getByRole('button', { name: /Practice Exam/ }).click()
+    await signIn(page, { examProgress: [{ exam_id: 'CAS-5', status: 'in_progress', target_date: '2027-05-01' }] })
+    await page.goto('/')
+    await page.getByTestId('practice-exam-card-open').click()
     await page.getByRole('dialog', { name: 'Practice Exam' })
       .getByRole('button', { name: 'Start Practice Exam' }).click()
     await expect(page).toHaveURL(/mode=mock-exam/)
@@ -140,7 +141,7 @@ test.describe('practice home', () => {
     await signIn(page, { examProgress: [{ exam_id: 'CAS-5', status: 'in_progress', target_date: '2027-05-01' }] })
     await page.goto('/')
     await expect(page.getByRole('heading', { name: 'Practice', level: 1 })).toBeVisible()
-    await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['Quiz', 'Flashcards'])
+    await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(['Quiz', 'Practice Exam', 'Flashcards'])
     await expect(page.getByTestId('practice-quiz-count')).toHaveText(/^[\d,]+ questions$/, { timeout: 30_000 })
     await expect(page.getByTestId('practice-flashcards-count')).toHaveText('0 cards')
     await page.getByTestId('practice-quiz-open').click()

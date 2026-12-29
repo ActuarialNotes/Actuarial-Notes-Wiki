@@ -169,7 +169,7 @@ export function SubmitView({
   return (
     <div className="mx-auto max-w-3xl space-y-8 px-4 py-6 pb-24">
       <header className="space-y-1">
-        <h1 className="text-[28px] font-bold leading-[1.15] tracking-tight">Submit</h1>
+        <h1 className="text-display font-bold leading-[1.15] tracking-tight">Submit</h1>
         <p className="text-[15px]">
           {phase === 'submitted' ? `Submitted ${new Date(attempt.submittedAt!).toLocaleString()}. Submissions are final.`
             : phase === 'closed' ? 'The window has closed. A project can no longer be submitted after its deadline.'

@@ -28,7 +28,7 @@ export const chainLadder: ToolSpec = {
   name: 'Chain Ladder',
   area: 'reserving',
   answers: "What's the ultimate by development?",
-  aka: ['CL', 'development method', 'IBNR'],
+  aka: ['CL', 'development method', 'IBNR', 'reserve', 'unpaid claims'],
   fields: [
     BASIS_FIELD,
     {

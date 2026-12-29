@@ -5,13 +5,14 @@ Publisher: "International Actuarial Association"
 Year: "2021"
 date: "2021"
 Type: "Paper"
+Topics: "Climate change"
 Available from: "[casact.org](https://www.casact.org/sites/default/files/2022-05/6C_IAAClimate_082021.pdf)"
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:e12923105471681ab6d9547628eddae74ac8e86a4cbf80c9557ffc9187e6201a
+  content_hash: sha256:cfe044e154ae07a49bb2b91bba51e39be50d26163a740e12a31b9b712a6fbbc4
   sources: []
   open_findings: 0
   open_critical: 0

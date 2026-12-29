@@ -47,7 +47,7 @@ export const annuity: ToolSpec = {
   name: 'Annuity',
   area: 'finance',
   answers: "What's a level annuity worth today, and when it ends?",
-  aka: ['annuity immediate', 'annuity due', 'perpetuity', 'payment', 'number of payments', 'solve'],
+  aka: ['annuity immediate', 'annuity due', 'perpetuity', 'payment', 'number of payments', 'solve', 'compound interest'],
   fields: [
     SOLVE,
     {

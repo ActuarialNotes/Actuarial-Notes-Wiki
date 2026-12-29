@@ -111,7 +111,7 @@ export function RewardsOverlay({
             <li className="flex min-h-[56px] items-center gap-2.5 text-[17px]">
               <Gem className="h-[22px] w-[22px] shrink-0" strokeWidth={1.75} aria-hidden="true" />
               Gems
-              <span className="ml-auto text-[22px] font-bold tabular-nums">
+              <span className="ml-auto text-title font-bold tabular-nums">
                 <AnimatedNumber value={gems.balance} />
               </span>
             </li>

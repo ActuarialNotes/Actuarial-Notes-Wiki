@@ -49,7 +49,7 @@ export function QuizHistoryTile({ userId, examLabel, onOpen }: { userId: string;
       onClick={onOpen}
       aria-label={loading ? 'Quiz history' : `Quiz history: ${countLabel(count)}${keptPct !== null ? `, ${keptPct}% of points kept` : ''}`}
       data-testid="today-quiz-history"
-      className={cn(OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, 'flex min-w-0 items-center gap-4 px-4 py-3.5 text-left')}
+      className={cn(OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, 'flex w-full min-w-0 items-center gap-4 px-4 py-3.5 text-left')}
     >
       <span className="flex min-w-0 flex-1 flex-col gap-2">
         <span className="flex items-center justify-between text-sm">
@@ -116,7 +116,7 @@ export function QuizHistoryPanel({ userId, examLabel, onOpen, onOpenEntry }: {
         <>
           <div className="flex items-end gap-6">
             <p className="flex shrink-0 items-baseline gap-2">
-              <span className="text-[28px] font-bold leading-none tabular-nums">{count}</span>
+              <span className="text-display font-bold leading-none tabular-nums">{count}</span>
               <span className="text-[15px]">{countLabel(count).replace(/^\d+ /, '')}{keptPct !== null ? `, ${keptPct}% of points kept` : ''}</span>
             </p>
             <ScoreColumns columns={columns} className="h-8 max-w-[220px] flex-1" />

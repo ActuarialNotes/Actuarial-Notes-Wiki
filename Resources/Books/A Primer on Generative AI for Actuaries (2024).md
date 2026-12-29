@@ -5,13 +5,14 @@ Publisher: "Society of Actuaries Research Institute"
 Year: "2024"
 date: "2024"
 Type: "Report"
+Topics: "Artificial intelligence"
 Available from: "[soa.org](https://www.soa.org/globalassets/assets/files/resources/research-report/2024/primer-generative-ai.pdf)"
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:8d660a33acc84e3fe668cf8213ed0f7ff764a10afdea93751240a190aaba6162
+  content_hash: sha256:96c01b12ba89b3aed2ec831893bc9c68e77c1255a91a6fcfc8809656c77ce442
   sources: []
   open_findings: 0
   open_critical: 0

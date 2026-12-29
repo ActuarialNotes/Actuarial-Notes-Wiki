@@ -21,13 +21,16 @@ sign-up for updates (A15).
 
 A workflow is a procedure to be read, so its page is a numbered **list of steps** in the order
 they run, on a phone and on a wide screen. Until 2026-12-27 it was a board of cards and lines.
-Phases 0 to 2 of the redesign are built (`docs/workflows-redesign.md` §8); connecting an input by
-hand (`SourceSheet`), the list of what a new step filled in and moving a step are Phase 3.
+Every phase of the redesign is built (`docs/workflows-redesign.md` §8); the Formula tool and
+picking a number by hand are held.
+Since Phase 4 a tool's own page is the same list, opening as one step (see *A tool's page*).
 
 | Piece | Where |
 | --- | --- |
-| The model: steps and their links, edits, run order, live evaluation, status, templates | `quiz/src/lib/workflow.ts` |
+| The model: steps and their links, edits, run order, live evaluation, status, a strict run, templates | `quiz/src/lib/workflow.ts` |
+| Task and judgment steps: what they hold, what they still need, and when an answer or approval stops counting | `quiz/src/lib/workflowAsk.ts` |
 | Where each input's value can come from: the one registry | `quiz/src/lib/workflowSources.ts` |
+| What one input can be filled from, and the edits each choice makes | `quiz/src/lib/workflowConnect.ts` |
 | A workflow saved as a board of nodes and edges, read into steps | `quiz/src/lib/workflowOld.ts` |
 | An uploaded CSV: reading it, and mapping its columns onto a tool's inputs | `quiz/src/lib/workflowCsv.ts` |
 | The brief *Copy for Claude* writes | `quiz/src/lib/workflowBrief.ts` |
@@ -40,6 +43,9 @@ hand (`SourceSheet`), the list of what a new step filled in and moving a step ar
 | A step, open | `quiz/src/components/workflow/WorkflowStepView.tsx` |
 | A calculation's card: its answer, tables and inputs, and where each value comes from | `quiz/src/components/tools/StepCard.tsx` |
 | **Add a step** | `quiz/src/components/workflow/WorkflowAddMenu.tsx` |
+| An empty workflow: what do you want to work out? | `quiz/src/components/workflow/StartSheet.tsx` |
+| A task or a judgment, open | `quiz/src/components/workflow/WorkflowAskView.tsx` |
+| The popups an input is connected through: what a step filled in, where an input comes from, deleting a step others use | `quiz/src/components/workflow/ConnectSheets.tsx` |
 | What a data, document or sub-workflow step holds, and the popup that maps a table's columns | `quiz/src/components/workflow/WorkflowPanels.tsx` |
 | The *Run in Claude* popup | `quiz/src/components/workflow/WorkflowClaudePanel.tsx` |
 
@@ -48,13 +54,15 @@ The `lib/` modules are pure and tested (`workflow*.test.ts`); the flows are
 
 ## Steps
 
-A workflow is `{ version: 3, steps }`, in the reader's order. Three things are steps:
+A workflow is `{ version: 3, steps }`, in the reader's order. Five things are steps:
 
 | Kind | What it is | `ref` |
 | --- | --- | --- |
 | `data` | A Data Sources tool (life table, price index, yield curve), a **CSV** the reader uploaded, a **document's table**, or their **own data** described or pasted in | the tool id, `csv`, the document's id, or `custom` |
 | `tool` | Any other Actuarial Tool | the tool id (`reserving.chain_ladder`) |
 | `workflow` | A whole workflow as one step: one from the reader's library, or a template | the workflow's id, or `template:<id>` |
+| `task` | Something for a person or their assistant to do, with the form its answer takes | `task` |
+| `judgment` | A choice somebody makes, gives a reason for and approves | `judgment` |
 
 A **concept**, and a **document with no table**, is not a step. It sits on the steps that rest on
 it (`step.concepts`, `step.documents`; `attach`, `detach`).
@@ -77,7 +85,8 @@ entry per input and giving tool, each with a stable id that a link stores. A new
 linked through a mapping instead (`via: 'table'`).
 
 **A step fills itself in** (`autoFill`). Added after another, it takes each empty input from the
-nearest step behind it that can supply it. Something the reader typed is left alone, and so is a
+nearest step above it that can supply it, and a popup lists what it filled in (see *Connecting an
+input*). Something the reader typed is left alone, and so is a
 figure that fits more than one input of the tool (one fitted trend is a frequency's or a
 severity's). A method in the reserve review takes its **CDF** from Development to Ultimate and its
 **Latest** straight from Age-to-Age Factors, whose origins come with it.
@@ -96,7 +105,7 @@ step stops handing on a result worked from the old one.
 
 **Remove can be undone.** Removing a step shows one line with **Undo** for eight seconds, or until
 the next change. `removeStep(wf, id, now, runs)` can also keep the values its steps were running
-on, as the reader's own; no screen offers it yet.
+on, as the reader's own, which the popup that names the steps using it offers.
 
 ### Workflows saved before this
 
@@ -105,6 +114,68 @@ on, as the reader's own; no screen offers it yet.
 steps its lines led to, and a line that carried nothing is dropped.
 `fixtures/workflowsV2.json` is seventeen old workflows with the inputs, answers and errors they
 had, and `workflowOld.test.ts` holds every one to the same.
+
+## Tasks and judgments
+
+Two kinds of step are answered by a person, or by their assistant, and not by the engine
+(`lib/workflowAsk.ts`, since 2026-12-28). The app still calls no model: an answer is typed or pasted in.
+
+- **A task** holds what to do, the steps it **can use** (`step.sees`) and what to **answer as**: words,
+  a number, or a table with named columns. It is Missing its answer until that form is met: a number
+  reads as one, and a table has every cell filled. Its table is the step's `csv`, so a calculation
+  takes its columns the way it takes an uploaded file's. A block copied from a chat or a spreadsheet
+  can be pasted over the cells (`pasteCells`).
+- **A judgment** holds a question, at least two options, the choice, the reason, and the approval with a
+  name and a date. An option's number is typed, or is a step's own result (`option.from`), which is read
+  live and never copied.
+- **The number chosen can fill a later input** (`via: 'answer'` on the link), and so can a task's. It is
+  offered under the input, and never filled in by itself. It is read as it would be typed there: `5` is
+  5% in a percent input.
+- **An answer and an approval are of what they rested on.** Each keeps a fingerprint (`basis`) of what
+  was asked and what every step it uses held. When a figure behind it, the question, an option, the
+  choice or the reason changes, the step is Missing again. The approval isn't deleted, so putting the
+  figure back brings it back. A step's name isn't part of it.
+- **The marks stay the two there were.** What is left to do is Missing, one thing at a time: the
+  question and options, then the choice and reason, then the approval (`askToDo`). Until then the
+  results that use it are grey, as they are for a default.
+- What a step can use counts as using it (`uses`), so it runs after those steps, is never moved above
+  them, and can't close a loop. A new one starts out using the step it was added after.
+- **A copied workflow's judgments aren't approved** (`duplicateWorkflow`), so last quarter's approval
+  isn't taken into the next one.
+- In a sub-workflow, neither is a last step: what is handed on is still the calculations (`lastSteps`).
+  What one still needs shows on the host's Still to do.
+- The brief for Claude asks it to do the tasks, in the form given. For a judgment nobody has approved, it is
+  told to say what it would choose and why, then wait. The approver's name is left out of the brief.
+
+**The name is typed, not proven.** Workflows are kept in the browser, with no account behind them, so an
+approval records what somebody said. It isn't a signature.
+
+## A strict run
+
+A plain run still works a result out from default numbers, and draws it grey. A **strict run** shows
+no such result (since 2026-12-28). It is the workflow's own setting, `strict: true`, switched from the
+title's menu (**Strict run**, On or Off), kept when the workflow is stored or copied, and off for a
+template and on a tool's page.
+
+- **What is held is what a plain run greys** (`heldBack`, the same steps as `restsOnDefault`): a step
+  with an input Missing or still Default, a task with no answer, a judgment nobody approved, and every
+  step that uses one, at any distance. Each is held with the steps it waits on. `heldIn` is that for a
+  strict workflow and nothing for a plain one.
+- **A held step's row has no result.** One with something of its own to do keeps its mark. One with
+  nothing to do says "Waiting on Chain Ladder" where it said what it uses (`waitingOn`).
+- **Open, it says why** in place of the answer (`heldReason`, `StepCard`'s `held`): "No result yet.
+  Expected is still the tool’s default." Its working, warnings, figure and the answer's column of its
+  table go with the answer. Its inputs stay, so the reader can fill them in.
+- **A judgment can't be approved** while a step it uses is held, and shows no figure from one.
+- **Still to do** says the run is strict. Nothing else about it changes.
+- **The brief** (`STRICT_RUN`) tells the assistant to stop at the first such step, name the input and
+  wait, and gives "No result:" with the reason where a plain brief gives the result.
+- **`strictRun(wf, resolve)`** is the same run for a caller with no screen: `finished`, or `stopped`
+  with the first step, in run order, that has something to do (`at`), everything still to do, and the
+  results of the steps that aren't held.
+
+Two things a strict run doesn't do yet. A held step still shows the values it takes from the held
+steps above it, as inputs. **See the table** opens the tool's full card, which works its own answer out.
 
 ## The list
 
@@ -128,20 +199,85 @@ chosen. `WorkflowStepView` is both. A calculation is a `StepCard`:
 - It takes a tool, an input, where each value comes from and what was changed, and knows nothing
   about workflows, so Phase 4 can make it the tool's own page.
 - A number is a field to type in. A supplied one says "from **Trend Fit**" under it, the name
-  opening that step; one typed over says what it was, with **Change it back**.
+  opening where else it could come from; one typed over says what it was, with **Change it back**.
 - A table fits its card at 390 px. Each column is as wide as its figures and its header's longest
   word, a computed column that doesn't fit is left out (the answer above has it), and whole numbers
-  are shown where a column reads in them. **See the table** opens every row and column in a popup.
+  are shown where a column reads in them. The link under it opens every row and column in a popup:
+  **See all 20 rows** when the card stops at 12, **See the table** otherwise.
 - A percent box reads `5` and `5%` alike (`readTyped`). A pasted block fills from the cell it lands
   on (`pasteRows`, `pasteTriangle`).
 
-Under it: **Learn the method** (the tool's concept page, with the reader's level), the other
-concepts and documents the step rests on, a note, and **Delete step**.
+- **More** (⋯, beside the answer) is the sheet a tool's page has (`ToolMoreSheet`): Show working,
+  **Learn the method** with the reader's level, Tested against, the copies and the download. On a
+  strict run it gives no result either. It has no Start again: a step has nowhere to undo one.
 
-**Add a step** opens a popup of pages: *what kind of step?* → Data, Calculation (a practice area →
-its tools), Concept (an exam → its sections' concepts, or search), Source or Workflow. The step
+Under it: the concepts and documents put on the step, if any, a note, and **Delete step**. Until
+2026-12-29 the table, the working, the method and each concept were four rows here, each drawn its
+own way.
+
+**An empty workflow** asks *What do you want to work out?* (`StartSheet`): a search over every tool,
+a few common places to start, and a CSV.
+
+**Add a step** opens a popup of pages. The first is the same search, then **Can use what’s here**
+(`canUseHere`: the tools not in the workflow that a step in it can fill something of, most inputs
+first), then the kinds of step: Data, Calculation (a practice area →
+its tools), Task, Judgment, Concept (an exam → its sections' concepts, or search), Source or Workflow. The step
 goes after the open one, else at the end. A concept, or a document with no table, goes on that
 same step.
+
+## Connecting an input
+
+An input is connected from the input, never by drawing a line. `lib/workflowConnect.ts` is what it
+can be filled from and what each choice does; the card (`StepConnect` in `StepCard`) only draws it.
+
+- **What a new step filled in.** Each time a step links something on being added, a popup lists the
+  inputs and the step each comes from, with **Change** and **Undo** (`unlink` with exactly those keys;
+  the step stays).
+- **Where an input comes from.** The name in "from **Trend Fit**", or *Use another source*, opens
+  `SourceSheet`: steps already here (`inputChoices().here`, leaving out any that rest on this one),
+  tools that could be added for it, a CSV, typing it in, or the tool's own default. Typing in
+  (`typeInput`) starts from the numbers there now.
+- **Under an input that is Default or Missing**, two ways at most (`fillers`): *Use* the nearest step
+  that can fill it, else *Add* a tool that could, else a CSV for a table; then *Type it in*. The
+  published figures an input takes stand in place of the second.
+- **A step added for an input** (`addStepFor`) goes straight above it, fills itself in, and is linked
+  to that input.
+- **A column is chosen by itself** where a tool can fill it alone, and otherwise with its whole table
+  (`connectKey`). A file chosen for one column of a table that is already partly filled takes only
+  that column and the one naming the rows (`guessFor`).
+- **Deleting a step others use** names them first: *Delete and keep the numbers*, or go back to the
+  defaults. One nothing uses goes at once. Both can be undone.
+- **Move up** and **Move down** trade places with the next step, never past one it uses or one that
+  uses it (`canMove`).
+
+## A tool's page
+
+Since 2026-12-28 `/tools/<slug>` and `/data-sources/<slug>` are a list of steps too
+(`ToolPage` in `pages/Tools.tsx`, drawing `components/workflow/WorkflowEditor.tsx`, the editor a
+workflow's page draws; `lib/toolSteps.ts` is the page's rules, pure and tested).
+
+- **It opens as one step, drawn as the tool's own page** (`StepCard`'s `page.alone`): the answer
+  large with its picture and **More** (⋯), then the inputs, each typed where it is printed. No
+  number, no note, no way to delete it. One line under the answer says which numbers are still the
+  tool's own ("Every number here is still the tool’s default.", `defaultsLine`) in place of a Default
+  mark on each. An input a tool could fill names it as a link ("Add Trend Fit"), once per tool, with
+  **Use another source** when there are others.
+- ***Use in* adds the next tool below, on the same page** (`toolsToUseIn`: the tools that take the
+  step's result and aren't on the page yet). The new step fills itself in and says what it filled in.
+  The page is then the numbered list, with Default and Missing marks and Still to do, and every step
+  offers its own *Use in*.
+- **Learn the method** and **Practice** are rows at the end of a step (in a workflow the method is in More). There is no button held at the foot.
+- **The steps are kept for the tab** (`sessionStorage`, with the run link they started from, so a
+  different link starts again). The page's own tool still remembers its numbers on the device between visits.
+- **A run link opens as before**, as one step on the link's numbers, which are the reader's own.
+- **An account with Workflows sees Save as a workflow** once there are two steps: the steps go to the
+  library as "<first> to <last>" (`adopt` in `hooks/useWorkflows.ts`) and open at `/workflows/:id`.
+  **An account with only Tools is shown nothing of Workflows**: the title reads "<tool> + 1 more", Add a
+  step offers data and calculations only, and no popup says *workflow*.
+- **A figure is printed to two decimals, and with none when it is whole** (`shownValue` in
+  `lib/toolTemplate.ts`), on a tool's page and in a workflow alike. A focused field shows every digit,
+  and Show working, the whole table, the selection exhibit and a changed value's sentence keep the
+  engine's precision.
 
 ## Running it in Claude
 
@@ -157,14 +293,26 @@ assistant runs the workflow instead, through the connector's tools on the same e
 cards (docs/ai-connector.md).
 
 **The brief** (`describeWorkflow` in `lib/workflowBrief.ts`) is the goal, then how to run it
-(`HOW_TO_RUN`: the connector's contract as instructions — every figure from `run_tool`, never
-the arithmetic; `describe_tool` before changing a tool's input; `get_concept` for each concept
-a step rests on; judgments left at their defaults named as the reader's call; nothing invented when a step
-lacks data; warnings quoted; a short report to finish), then every step in run order: its kind,
-the question it answers, the reader's note, what it rests on, which input it takes from which
-step, and for a tool the input it currently
-runs on, its result, the judgments left at their defaults and its warnings. The reader's own
-data is included verbatim.
+(`HOW_TO_RUN`, the connector's contract as instructions: every figure from `run_tool`, never the
+arithmetic; `get_concept` for each concept a step rests on; nothing invented; warnings quoted; a
+short report to finish), then every step in run order. A calculation says:
+
+- **where each input comes from**, by the step's name and the key `run_tool` takes it under ("From
+  step 2 (Development to Ultimate): CDF (`rows.cdf`)"), or a sentence for each column of a file
+  ("Period uses the Quarter column.", `mappingSentences`). A link that brings nothing yet, such as
+  one to a judgment nobody has approved, is said to be waited on;
+- **what the reader typed over a linked value**, every one, with the linked value, and to keep theirs;
+- **what is Missing**, and **what is still the tool's own**, its numbers and its choices apart;
+- **the input to run, whole**, and what it gave with its warnings. It holds the defaults too and is
+  never cut, because a calculator given no value for a field runs on its worked example's and
+  doesn't warn. A published or filed figure stays a reference, so the assistant's run records its source.
+
+At the foot, **Published figures** lists each document once with the figures taken from it, where it
+prints them, whether they are fact checked, and the inputs that use them (`publishedIn`). The
+reader's own data is included as it is, a file up to its first 200 rows.
+
+`workflowBrief.test.ts` follows each template's brief through the connector's own `run_tool`, on
+the inputs the brief prints, and holds every step to the same result.
 
 ## The library
 
@@ -250,11 +398,18 @@ the rows are its coverages and the cells are for the reader. Link a coverage's t
 
 ## Your data, as a CSV
 
-The + menu's *Data* page takes a **CSV upload** (`parseCsv`: the header row, quoted cells,
-comma, semicolon or tab, up to 2,000 rows, 60 columns and 300 KB — a larger file says so
-rather than being cut). The step keeps the file as text, cell for cell, and shows
-its columns, what each holds (`columnKind`: dates and periods, values, or text) and its first
-rows, with **Replace the file**.
+Data comes in through **one box** (`components/workflow/DataDrop.tsx`, 2026-12-28), drawn on an
+empty workflow, on the + menu's *Data* page and round a CSV's own step: a file **dropped** on it, a
+file **chosen**, or cells copied from a spreadsheet and **pasted** (the Paste button, or the keyboard
+while the box has focus). Pasted cells are read exactly as a file is and become a step named *Pasted
+table*. `parseCsv` reads the header row, quoted cells, and comma, semicolon or tab, up to 2,000 rows,
+60 columns and 300 KB; more than that says so and nothing is cut. The step keeps the file as text,
+cell for cell, and shows its columns, what each holds (`columnKind`: dates and periods, values, or
+text) and its first eight rows, numbers set right, with **Show all N rows** and **Replace the file**.
+
+**A file's table is read, not typed in**, so none of its cells is a box (`style-guide.md` §13.17).
+A figure is changed in the calculation it fills, where the change is said and can be put back, or by
+replacing the file.
 
 The CSV is **linked** to a calculation once its columns are mapped onto the tool's inputs: open
 the file's step, choose the calculation under *Choose what it fills*, and pick the columns
@@ -268,12 +423,13 @@ the file's step, choose the calculation under *Choose what it fills*, and pick t
 - a **date** or **number** input takes one cell: a column, and its last, first or n-th row.
 
 A calculation added after a CSV starts from a guess (`guessMapping`): a table's columns by name
-first, then by kind; a triangle by shape; never a single cell, since which row is a judgment.
+first, then by kind; a triangle by shape, and a file with that shape is never taken for a table's
+columns; never a single cell, since which row is a judgment.
 The mapped values travel as the file's own text and the engine reads them as it reads anything
 typed, so a cell it can't read is named by the tool's own error. Nothing is computed from the
 file — a mapping only moves cells. Under the table the step says "Period and
-Value from **cpi.csv**". The brief for Claude carries the
-file whole (up to 200 rows) and what it is mapped into.
+Value from **cpi.csv**", and the file's own step says which column fills what, under each
+calculation ("Period uses the Quarter column.").
 
 ## Templates
 

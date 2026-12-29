@@ -6,12 +6,13 @@ Year: "2026"
 date: "2026"
 Type: "Report"
 Code: "Report PED26086, Appendix A"
+Topics: "Climate change"
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:a73dbaaa74616c46755c6e0d96939e4db251ef80cff4ffc8daffaa6ac8917246
+  content_hash: sha256:f1a47eb1ba0a5b44e73b5224107d904b12cb7dfb3bf790cd799e2692499aa547
   sources: []
   open_findings: 0
   open_critical: 0

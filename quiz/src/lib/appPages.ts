@@ -6,6 +6,7 @@
  * Pure and tested.
  */
 
+import updatesLive from 'virtual:updates-live'
 import { searchBy } from './appSearch'
 import { COMMUNITY_ENABLED, GAMES_ENABLED, STICKERS_ENABLED, TOOLS_ENABLED } from './featureFlags'
 import type { PlaceId } from './places'
@@ -28,7 +29,7 @@ const ALL_PAGES: readonly (AppPage & { shown?: boolean })[] = [
   { label: 'Past papers', to: '/papers', place: 'practice', aka: ['past exams', 'sittings', 'examiner report'] },
   { label: 'Quiz history', to: '/practice/history', place: 'practice', aka: ['past quizzes', 'my quizzes', 'results', 'scores'] },
   { label: 'Flashcards', to: '/flashcards', place: 'practice', aka: ['cards', 'deck'] },
-  { label: 'Sprints', to: '/practice/sprints', place: 'practice', aka: ['mental math', 'speed', 'calculations', 'drills'] },
+  { label: 'Sprints', to: '/practice/sprints', place: 'practice', aka: ['mental math', 'speed', 'calculations', 'drills', 'formulas', 'basic maths', 'calculus'] },
   { label: 'Games', to: '/games', place: 'practice', aka: ['quiz battle', 'concept craft'], shown: GAMES_ENABLED },
   { label: 'Apply', to: '/apply', place: 'apply', aka: [] },
   { label: 'Projects', to: '/project', place: 'apply', aka: ['pcpa', 'brief'] },
@@ -37,7 +38,8 @@ const ALL_PAGES: readonly (AppPage & { shown?: boolean })[] = [
   { label: 'You', to: '/you', place: null, aka: ['profile', 'account', 'streak'] },
   { label: 'League', to: '/you/league', place: null, aka: ['leaderboard'] },
   { label: 'Stickers', to: '/you/stickers', place: null, aka: ['achievements', 'badges', 'sticker book'], shown: STICKERS_ENABLED },
-  { label: 'Notifications', to: '/you/notifications', place: null, aka: ['what changed', 'news', 'updates', 'announcements'] },
+  { label: 'Notifications', to: '/you/notifications', place: null, aka: ['news', 'announcements'] },
+  { label: 'Updates', to: '/updates', place: null, aka: ['what changed', 'blog', 'corrections', 'changelog', 'news'], shown: updatesLive },
   { label: 'About', to: '/you/about', place: null, aka: ['about actuarial notes', 'how it works', 'fact check', 'who makes this'] },
   { label: 'Settings', to: '/settings', place: null, aka: ['preferences', 'theme', 'dark mode', 'sound', 'daily email', 'sign out'] },
   { label: 'Store', to: '/store', place: null, aka: ['registration', 'study materials', 'calculators', 'buy'] },

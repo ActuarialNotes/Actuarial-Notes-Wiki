@@ -6,13 +6,14 @@ Year: "2023"
 date: "2023"
 Type: "Guideline"
 Code: "B-15"
+Topics: "Climate change"
 Available from: "[osfi-bsif.gc.ca](https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/climate-risk-management)"
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:03aadd4bdbc9e2222f7431e59989cdf40d1a838fca97ddb33c55aa2dd01001cb
+  content_hash: sha256:0edbc8db6ec65e9297f508665b5c8a66aefd99b900f46e3d74a6399d101735b2
   sources: []
   open_findings: 0
   open_critical: 0

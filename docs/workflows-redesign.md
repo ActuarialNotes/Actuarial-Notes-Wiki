@@ -27,15 +27,20 @@ picking a number by hand are held. Where this file and the prototype differ, thi
    touch `quiz/src/lib/workflow*`, `components/workflow/` or `components/tools/`. §8.1 lists what
    was there on 2026-12-26.
 3. Build **Phase 0** (§8) as one PR and stop for review. Then one phase a PR.
-4. §2.1 has three questions the maintainer hasn't answered. None blocks Phases 0 to 3.
+4. §2.1's three questions were answered yes on 2026-12-28, and Phase 4 built what they decide.
 5. After any change under `quiz/src/lib/tools/`, run `npm run tools:bundle`.
 
 **Phase 0 is built** (2026-12-26; what it does is in `docs/workflows.md`, under Links and The library).
 **Phase 1 is built** (2026-12-27): the steps-and-links model, the one registry of sources, and old
 workflows read into it.
 **Phase 2 is built** (2026-12-27): the numbered list, the step's card, the marks, Still to do, the
-wide screen and the library's cards. The board is deleted. Phases 3 to 5 are not; until Phase 3 an
-input is connected only by adding a step after the one that supplies it, or from a table's own step.
+wide screen and the library's cards. The board is deleted.
+**Phase 3 is built** (2026-12-27): connecting from the input, what a new step filled in, the search on an
+empty workflow, deleting a step others use, and moving one.
+**Phase 4 is built** (2026-12-28): a tool's page is a list of steps that opens as one, *Use in* adds the
+next tool below, and an account with Workflows can save the page (`docs/workflows.md`, "A tool's page").
+**Phase 5 is built** (2026-12-28): the brief for Claude written from steps and links, and the code the
+phases left behind taken out. Every phase is built. What is left is under *Held*, in §8.
 
 ## 1. What changes, in one page
 
@@ -83,8 +88,9 @@ building them last, once people have used the list (§8, Held).
 
 ### 2.1 Open questions
 
-Put to the maintainer on 2026-12-26 and not answered. Don't treat the recommendation as a decision;
-until there is an answer, build the *Until answered* column.
+Put to the maintainer on 2026-12-26. **All three were answered yes on 2026-12-28**, with one more
+decision made the same day: a step prints a figure to two decimals, and with none when it is a whole
+number (`shownValue` in `lib/toolTemplate.ts`). The *Until answered* column is what was built before.
 
 | # | Question | Recommended | Until answered |
 |---|---|---|---|
@@ -107,7 +113,7 @@ prints them.
 | The list of both | **Still to do**, in two groups: Missing, Default numbers | To finish, To confirm |
 | A step filling itself in | "Benktander filled in 2 inputs" | connected itself, auto-wired |
 | A CSV's columns | "Period uses the **Quarter** column." | Period ← Quarter, mapping |
-| A step's concept | **Learn the method** (the tool page's row) | Rests on, informs, applies |
+| A step's concept | **Learn the method** (in the step's **More** since 2026-12-29; a row on a tool's page) | Rests on, informs, applies |
 | A step's result | the tile's own label and value ("IBNR 1,204") | Gives, output |
 | The formula tool | **Formula**, shown as "Formula: Loss & LAE ratio" | custom calculation, expression |
 | Buttons | what they do: "Use AIRB's 7.8%", "Add Expense Ratios", "Change it back" | Apply, Link, Reset |
@@ -438,6 +444,11 @@ as rows on the step. The board and the adapter are deleted.
 
 ### Phase 3. Connecting
 
+**Built 2026-12-27**, as the maintainer approved it from a demo. Two things differ from §7: the three
+popups are one file, `ConnectSheets.tsx`, and `fillers` is in `lib/workflowConnect.ts`, since it reads a
+workflow and the registry doesn't. A new step now looks at every step above it, as §5.2 says, and not
+only at those behind the one it was added after.
+
 `StartSheet`, `autoFill` on add with `FilledInSheet` and Undo, `SourceSheet`, `fillers` on the step
 (without *Work it out with a Formula*), the delete popup, a value changed by hand drawn as §5.5 has
 it, moving a step up or down.
@@ -449,7 +460,7 @@ it, moving a step up or down.
 *Done when:* the Reserve review can be built from an empty workflow and a triangle without drawing
 a connection, Undo removes exactly what auto-fill linked, and each of those searches finds its tool.
 
-### Phase 4. The tool pages join the list (waits on Q1)
+### Phase 4. The tool pages join the list (built 2026-12-28)
 
 A tool's page becomes `StepCard` with one step. *Use in* adds the next tool below it, filled in,
 and the page is then an unsaved workflow.
@@ -467,7 +478,24 @@ and the page is then an unsaved workflow.
 *Done when:* the triangle-to-Bornhuetter-Ferguson chain is worked on one page on a phone, with no
 page change, and `e2e/tools.spec.ts` covers a shared run link opening as before.
 
-### Phase 5. The brief and the clean-up
+*As built*, where it differs from the list above or adds to it:
+
+- The editor that was inside `pages/WorkflowBuilder.tsx` is `components/workflow/WorkflowEditor.tsx`,
+  drawn by the workflow page (the library's store) and by a tool's page (`ToolPage` in `pages/Tools.tsx`,
+  which holds the steps in `sessionStorage`). `lib/toolSteps.ts` is the page's pure rules.
+- `ToolTemplate.tsx` is deleted. With it went the sliders and the keypad sheet: a number is typed where
+  it is printed, as on a workflow's step. The value sheet's *From your clips*, its recent values and its
+  list of figures a document holds but the bank hasn't entered went with the sheet; the published
+  figures themselves are still offered on the row.
+- A tool alone names one step that would fill an input ("Add Trend Fit"), once per tool, with **Use
+  another source** beside it when there are more. That is what *Or take it from* and the From arrow did.
+- *Use selections in Development to Ultimate* adds the step with the selections as the reader's own
+  factors, since they are a judgment and not what a link would bring.
+- `?from=` on an old hand-off link is ignored: the numbers it carries arrive as the reader's own.
+- Left for Phase 5 to take out: `lib/toolChains.ts`, `takesFrom`, `handoffPath` and the `sender` option
+  of `useToolCard`.
+
+### Phase 5. The brief and the clean-up (built 2026-12-28)
 
 `describeWorkflow` in `lib/workflowBrief.ts` written from steps and links: each input's source by
 step name, changed values named as the reader's choices, Default inputs named as not yet the
@@ -477,6 +505,19 @@ paragraphs and `docs/cowork.md`'s diagram updated; style guide §13 gets the ste
 
 *Done when:* a brief pasted into Claude with the connector reproduces the Reserve review's figures,
 and `grep -r WorkflowBoard quiz/src` finds nothing.
+
+*As built:*
+
+- What the brief says is in `docs/workflows.md`, "Running it in Claude". `workflowBrief.test.ts` runs all
+  three templates' briefs through the connector's `run_tool` and compares every step's result.
+- The input was cut at 3,000 characters, which left a long table unreadable. It is now given whole.
+- Every choice still the tool's own is named, not only those marked as judgments.
+- `persist` stays: a calculator in a project's workspace (`WorkspaceApps.tsx`) keeps its numbers with it.
+- With `sender` went the origins `useToolCard` kept and the rest of the hand-off helpers in
+  `toolTemplate.ts` (`arrivalOrigins`, `originOf`, `handoffValue`, `fills`, `carried`). Only `givesTo` is left.
+- The file's step names the columns each calculation uses in place of a count of inputs (§7).
+- Not drawn: §7's list of published figures under the steps. It is in the brief only; on the page each
+  figure still names its source on its own input.
 
 ### Held
 

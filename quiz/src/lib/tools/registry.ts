@@ -38,7 +38,18 @@ import { lifeTable } from './data/lifeTable'
 import { priceIndex } from './data/priceIndex'
 import { yieldCurve } from './data/yieldCurve'
 import { insurerReturn } from './data/insurerReturn'
+import { insurerComparison } from './data/insurerComparison'
 import { mctRatio } from './capital/mctRatio'
+import { claimTriangle } from './reserving/claimTriangle'
+import { expectedEmergence } from './reserving/expectedEmergence'
+import { frequencySeverity } from './reserving/frequencySeverity'
+import { caseOutstandingDevelopment } from './reserving/caseOutstandingDevelopment'
+import { caseAdequacyAdjustment } from './reserving/caseAdequacyAdjustment'
+import { settlementRateAdjustment } from './reserving/settlementRateAdjustment'
+import { ulaeClassical, ulaeKittel } from './reserving/ulae'
+import { credibilityWeighting } from './ratemaking/credibilityWeighting'
+import { reconcile } from './general/reconcile'
+import { columnArithmetic } from './general/columnArithmetic'
 
 /** Bumped whenever the engine's shared behaviour (input reading, the envelope) changes. */
 export const ENGINE_VERSION = '0.1.0'
@@ -53,6 +64,8 @@ export const AREAS: { id: PracticeArea; label: string }[] = [
   { id: 'credibility', label: 'Credibility' },
   { id: 'finance', label: 'Financial mathematics' },
   { id: 'capital', label: 'Risk and capital' },
+  // Last: what any piece of work needs, whatever its practice area.
+  { id: 'general', label: 'General' },
 ]
 
 /** Every tool, in the order a chain runs within each area. */
@@ -61,7 +74,11 @@ export const TOOLS: ToolSpec[] = [
   priceIndex,
   yieldCurve,
   insurerReturn,
+  claimTriangle,
+  insurerComparison,
   ratioTriangle,
+  caseAdequacyAdjustment,
+  settlementRateAdjustment,
   ageToAgeFactors,
   developmentToUltimate,
   chainLadder,
@@ -69,6 +86,11 @@ export const TOOLS: ToolSpec[] = [
   bornhuetterFerguson,
   benktander,
   capeCod,
+  frequencySeverity,
+  caseOutstandingDevelopment,
+  ulaeClassical,
+  ulaeKittel,
+  expectedEmergence,
   earnedPremium,
   onLevelFactors,
   trendFit,
@@ -79,6 +101,7 @@ export const TOOLS: ToolSpec[] = [
   permissibleLossRatio,
   lossRatioMethod,
   purePremiumMethod,
+  credibilityWeighting,
   distribution,
   limitedExpectedValue,
   expectedPayment,
@@ -96,6 +119,8 @@ export const TOOLS: ToolSpec[] = [
   durationConvexity,
   redingtonImmunization,
   mctRatio,
+  reconcile,
+  columnArithmetic,
 ]
 
 const BY_ID = new Map(TOOLS.map(t => [t.id, t]))

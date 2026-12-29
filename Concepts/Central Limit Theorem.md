@@ -2,16 +2,16 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-19
+  last_checked: 2026-12-28
   last_checked_by: agent:validate-v1
-  content_hash: sha256:123611113014239e71806346a7fb81ad7d2b03f4c1f96226838c79dcf17d72c4
+  content_hash: sha256:8734a1fc3af0a021c0621294bad8a8ab66b9d742873605d95cf3fca9eafa3902
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), Thm 9.4 (discrete) and Thm 9.6 (continuous) Central Limit Theorem, common distribution with mean mu and variance sigma^2 (PDF pp.351, 365), sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
-    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-12-19), 6.4 The Central Limit Theorem: i.i.d. with 0 < sigma < infinity; E(Y_n) = n mu, var(Y_n) = n sigma^2; Z_n = (Y_n - n mu)/(sqrt(n) sigma) = (M_n - mu)/(sigma/sqrt n) converges to standard normal; the more abnormal the distribution the larger n must be; binomial standard score, sha256:ee6dc9f8e9feb14f19f96a0206c3289a4aedfc014f5e3dabf79422e1dc29f9e3 — https://www.randomservices.org/random/sample/CLT.html"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-12-19), 6.4 The Central Limit Theorem: i.i.d. with 0 < sigma < infinity; E(Y_n) = n mu, var(Y_n) = n sigma^2; Z_n = (Y_n - n mu)/(sqrt(n) sigma) = (M_n - mu)/(sigma/sqrt n) converges to standard normal; the more abnormal the distribution the larger n must be; binomial standard score; half-unit continuity correction, sha256:ee6dc9f8e9feb14f19f96a0206c3289a4aedfc014f5e3dabf79422e1dc29f9e3 — https://www.randomservices.org/random/sample/CLT.html"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-12-19), 14.4 The Poisson Distribution: infinitely divisible, a sum of independent Poisson(a/n), sha256:cf3d0aacfdb40291bb729d32f6f7692b39e4c4a13a1e09f86ef8826bef61f688 — https://www.randomservices.org/random/poisson/Poisson.html"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-12-19), 5.6 The Normal Distribution: a sum of independent normals is normal, sha256:f4e2fe70308bf064dc44f62716075c9be463a2de262cb0aca8de1d6a0c6ffc84 — https://www.randomservices.org/random/special/Normal.html"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-12-19), 5.22 Discrete Uniform Distributions: var = (n^2-1)/12, sha256:a506d04abf9a8a26ebb000acde57d76a97462be43e855e92c983e6f2d09cbac2 — https://www.randomservices.org/random/special/UniformDiscrete.html"
-    - "SOA, Exam P normal distribution table (rev. 4/29/21), standard normal table rows z = 1.2, 2.0 (PDF pp.1-2), sha256:5dbd8a242813fe585c3eb085d32617ff14bcaa0517ca547b263e7b03541a8bcb — https://www.soa.org/globalassets/assets/files/edu/2021/p-1-table-rev-4-29-21.pdf"
+    - "SOA, Exam P normal distribution table (rev. 4/29/21), standard normal table rows z = 1.2, 2.0 (2.05, 2.08) (PDF pp.1-2), sha256:5dbd8a242813fe585c3eb085d32617ff14bcaa0517ca547b263e7b03541a8bcb — https://www.soa.org/globalassets/assets/files/edu/2021/p-1-table-rev-4-29-21.pdf"
     - "SOA, Probability Exam (Exam P) syllabus, November 2026, Topic 3 Multivariate Random Variables, Central Limit Theorem (PDF p.4), sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
   open_findings: 0
   open_critical: 0
@@ -19,6 +19,9 @@ verification:
 ---
 
 ![[Media/Figures/Central_Limit_Theorem.svg|340]]
+
+> [!why] What the Central Limit Theorem is for
+> The Central Limit Theorem is for finding probabilities about a total when there are too many cases to list. You can list the 6 ways two dice can add to 7, but you can't list every way 100 dice can land. The total of 100 dice is close to a normal distribution, so the normal table shows that the total is between 315 and 385 about 96% of the time. In the same way, an insurer can estimate the probability that a year's claims add up to more than it planned for.
 
 The **Central Limit Theorem** states that the sum of a large number of [[Independent and Identically Distributed|independent and identically distributed]] random variables with finite variance is approximately [[Normal Distribution|normal]]. If each $X_i$ has mean $\mu$ and variance $\sigma^2$, then as the number of terms $n$ grows, the standardized sum approaches the standard normal distribution:
 

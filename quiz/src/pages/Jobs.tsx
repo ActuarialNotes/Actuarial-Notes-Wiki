@@ -149,7 +149,7 @@ const IN_CITY = 'city'
 /**
  * The filter: one level, practice area, location and company, each choice with
  * how many postings it would leave **of the list it was opened over**. `pool`
- * is what Remote, Ready for me and the search leave; with a city tapped on the
+ * is what Remote and the search leave; with a city tapped on the
  * globe the level, area and company are that city's own, and Location says the
  * city and is the way out of it.
  */
@@ -734,7 +734,7 @@ function PostingDetail({ job, sources, exams, status, gone, backLabel, onBack, o
         <div className="flex items-start gap-3" data-testid="job-page">
           <SellerLogo seller={postingLogo(job, from)} size="lg" className="shrink-0" />
           <div className="flex min-w-0 flex-col gap-0.5">
-            <h2 id="job-title" className="text-[22px] font-bold leading-tight tracking-tight">{job.title}</h2>
+            <h2 id="job-title" className="text-title font-bold leading-tight tracking-tight">{job.title}</h2>
             {from && <span className="text-[15px]">{from}</span>}
           </div>
         </div>
@@ -867,12 +867,9 @@ export default function Jobs() {
   }, [query]) // eslint-disable-line react-hooks/exhaustive-deps
   const searchOpen = searching || query !== ''
 
-  // What the globe and the list show: the filter, the search, Ready for me, Remote.
+  // What the globe and the list show: the filter, the search, Remote.
   const jobs = useMemo(() => filterJobs(feed.jobs, filter), [feed.jobs, filter.level, filter.area, filter.region, filter.company]) // eslint-disable-line react-hooks/exhaustive-deps
-  const found = useMemo(() => {
-    const matched = matchJobs(jobs, deferredQuery)
-    return list.ready ? readyJobs(matched, exams) : matched
-  }, [jobs, deferredQuery, list.ready, exams])
+  const found = useMemo(() => matchJobs(jobs, deferredQuery), [jobs, deferredQuery])
   // Remote: what the source calls remote work, and what names no city. Every other posting has a city on the globe.
   const remote = useMemo(() => remoteJobs(found), [found])
   const shown = list.remote ? remote : found
@@ -957,7 +954,7 @@ export default function Jobs() {
   const sorted = useMemo(() => sortJobs(scope ? jobsIn(shown, scope) : shown, sort, { exams, fresh: freshIds, near }).map(job => ({ job, gone: false })), [shown, scope, sort, exams, freshIds, near])
   const rows = list.tab === 'all' ? sorted : keptRows(list.tab)
   // Hundreds of postings, a page at a time: the next is added as the foot nears.
-  const paged = usePagedList(rows, `jobs:${JSON.stringify([list.tab, scope, sort, deferredQuery, list.ready, list.remote, filter])}`)
+  const paged = usePagedList(rows, `jobs:${JSON.stringify([list.tab, scope, sort, deferredQuery, list.remote, filter])}`)
   const tabCount: Record<JobTab, number> = { all: scoped.length, saved: savedList(saved, 'saved').length, applied: savedList(saved, 'applied').length }
   const now = useMemo(() => new Date(), [])
   const kmOf = (job: JobPosting) => (near ? jobDistance(job, near) : null)
@@ -1022,15 +1019,14 @@ export default function Jobs() {
   const scopeCity = scope ? cities.find(c => c.home.label === scope) ?? allCities.find(c => c.home.label === scope) ?? null : null
   const photo = scope && focus?.label === scope && list.tab === 'all' && !hqTab && !reading && !photoClosed ? cityPhoto(scope) : null
   const scopeCountry = scopeCity?.home.country ?? null
-  // The filter is held against the list it opens over: what Remote, Ready for me and the search leave, before the filter itself.
+  // The filter is held against the list it opens over: what Remote and the search leave, before the filter itself.
   const filterPool = useMemo(() => {
     if (open !== 'filter') return []
     const matched = matchJobs(feed.jobs, deferredQuery)
-    const ready = list.ready ? readyJobs(matched, exams) : matched
-    return list.remote ? remoteJobs(ready) : ready
-  }, [open, feed.jobs, deferredQuery, list.ready, list.remote, exams])
+    return list.remote ? remoteJobs(matched) : matched
+  }, [open, feed.jobs, deferredQuery, list.remote])
   const countLine = feed.status === 'ready'
-    ? [list.remote ? (shown.length ? `${shown.length} remote ${shown.length === 1 ? 'job' : 'jobs'}` : '') : postingsCount(shown.length, cities.length, remote.length), fresh.length > 0 ? `${fresh.length} new` : ''].filter(Boolean).join(' · ') || (filtered || list.ready || list.remote || deferredQuery ? 'No jobs match.' : '')
+    ? [list.remote ? (shown.length ? `${shown.length} remote ${shown.length === 1 ? 'job' : 'jobs'}` : '') : postingsCount(shown.length, cities.length, remote.length), fresh.length > 0 ? `${fresh.length} new` : ''].filter(Boolean).join(' · ') || (filtered || list.remote || deferredQuery ? 'No jobs match.' : '')
     : feed.status === 'unavailable' ? 'The postings can’t be read right now.' : ''
   const backLabel = list.tab !== 'all' ? TAB_LABEL[list.tab] : scope ? scope.split(',')[0] : 'Jobs'
 
@@ -1081,12 +1077,6 @@ export default function Jobs() {
                   <button type="button" className={chip(list.remote)} aria-pressed={list.remote} onClick={() => { setList({ remote: !list.remote }); toTop() }} data-testid="jobs-remote">
                     <Home className="h-4 w-4" aria-hidden />
                     Remote <span className="tabular-nums">{remote.length}</span>
-                  </button>
-                )}
-                {withExams && (
-                  <button type="button" className={chip(list.ready)} aria-pressed={list.ready} onClick={() => setList({ ready: !list.ready })} data-testid="jobs-ready">
-                    <BadgeCheck className="h-4 w-4" aria-hidden />
-                    Ready for me
                   </button>
                 )}
                 <button type="button" className={chip(filtered)} onClick={() => setOpen('filter')} data-testid="jobs-filter" aria-haspopup="dialog">
@@ -1237,7 +1227,7 @@ export default function Jobs() {
         <div className={`pointer-events-none absolute left-0 top-0 flex flex-col items-start gap-1 px-5 ${focus && wide ? 'pt-[max(56px,calc(env(safe-area-inset-top)+44px))]' : 'pt-[max(12px,env(safe-area-inset-top))]'}`}>
           <div ref={titleRef} className={`pointer-events-auto flex items-center gap-1 ${searchOpen && !(focus && wide) ? 'invisible' : ''}`}>
             <HeaderBack back={back} testId="jobs-back" />
-            <h1 className="text-[28px] font-bold tracking-tight">Jobs</h1>
+            <h1 className="text-display font-bold tracking-tight">Jobs</h1>
           </div>
           <button
             type="button"

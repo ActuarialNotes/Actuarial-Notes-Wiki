@@ -46,6 +46,7 @@ const sources: KnowledgeBaseSources = {
     'questions/exam-p/p-006.md': `---\nid: "p-006"\nexam: "Probability"\ntopic: "Premium"\nlearning_objective: "Univariate Random Variables"\ndifficulty: easy\ntype: free-entry\nwiki_link:\n  - Concepts/Annuity\nanswer: "3400"\npoints: 1\n${verification()}---\n\nWhat is the premium?\n\n## Explanation\n\nIt is 3,400.`,
     'questions/exam-5/cas5-2013f-001.md': `---\nid: "cas5-2013f-q1"\nexam: "Exam 5"\ntopic: "Exposure Base"\nlearning_objective: "Ratemaking"\ndifficulty: medium\ntype: multi-part\nyear: 2013\nsession: Fall\nwiki_link:\n  - Concepts/Exposure+Base\npoints: 2\n${verification()}---\n\nAn insurer uses payroll.\n\n## Part a (1 point)\nCalculate the ratio.\n\n### Answer\n1.25\n\n### Explanation\nDivide.\n\n## Part b (0.5 points)\nWhich base is best?\n\n- A) Payroll\n- B) Hours\n\n### Answer\nA\n\n### Explanation\nPayroll tracks wages.\n\n## Part c (0.5 points)\nDiscuss one criterion.\n\n### Explanation\nProportional to losses.\n\n### Examiner Report\nMost candidates named one.`,
   },
+  assumptions: {},
   catalog: [
     { page: 'Exam P-1 (SOA).md', exam_id: 'P-1', wiki_id: 'p-1', progress_key: 'P', body: 'SOA', bank: 'exam-p', status: 'ready' },
     { page: 'Exam 5 (CAS).md', exam_id: '5', wiki_id: '5-1', progress_key: 'CAS-5', body: 'CAS', bank: 'exam-5', status: 'beta' },
@@ -67,9 +68,9 @@ const call = async (method: string, params: Record<string, unknown>) =>
   (await (server.methods as Record<string, (p: unknown, c: unknown) => unknown>)[method](params, ctx)) as Record<string, unknown>
 
 describe('tools/list', () => {
-  it('lists ten read-only tools with object input schemas', async () => {
+  it('lists twelve read-only tools with object input schemas', async () => {
     const { tools } = (await call('tools/list', {})) as { tools: Record<string, unknown>[] }
-    expect(tools.map(t => t.name)).toEqual(['search', 'fetch', 'list_exams', 'get_exam', 'get_concept', 'get_practice_questions', 'check_answer', 'list_tools', 'describe_tool', 'run_tool'])
+    expect(tools.map(t => t.name)).toEqual(['search', 'fetch', 'list_exams', 'get_exam', 'get_concept', 'get_practice_questions', 'check_answer', 'list_tools', 'describe_tool', 'run_tool', 'search_assumptions', 'get_assumption'])
     for (const t of tools) {
       expect(t).not.toHaveProperty('run')
       expect((t.inputSchema as { type: string }).type).toBe('object')
@@ -409,7 +410,7 @@ describe('completion', () => {
 describe('the loader failing', () => {
   it('reports the knowledge base as unavailable without failing the listings', async () => {
     const broken = createActuarialNotesServer({ loadIndex: async () => { throw new Error('404') } })
-    expect(((await broken.methods['tools/list']({}, ctx)) as { tools: unknown[] }).tools).toHaveLength(10)
+    expect(((await broken.methods['tools/list']({}, ctx)) as { tools: unknown[] }).tools).toHaveLength(12)
     await expect(broken.methods['tools/call']({ name: 'list_exams', arguments: {} }, ctx)).rejects.toMatchObject({
       code: ErrorCode.INTERNAL_ERROR,
       message: expect.stringMatching(/could not be loaded/),
@@ -510,7 +511,7 @@ describe('the calculators — list_tools, describe_tool, run_tool', () => {
     const reserving = JSON.parse((await tool('list_tools', { area: 'reserving' })).text).tools
     expect(reserving.every((t: { area: string }) => t.area === 'Reserving')).toBe(true)
     const found = JSON.parse((await tool('list_tools', { query: 'credibility' })).text).tools
-    expect(found.map((t: { id: string }) => t.id)).toEqual(['credibility.full_credibility_standard', 'credibility.partial_credibility', 'credibility.buhlmann_credibility'])
+    expect(found.map((t: { id: string }) => t.id)).toEqual(['ratemaking.credibility_weighting', 'credibility.full_credibility_standard', 'credibility.partial_credibility', 'credibility.buhlmann_credibility'])
   })
 
   it('describes a tool with its schema and its method pages, linked where the notes have them', async () => {
@@ -582,7 +583,32 @@ describe('the calculators — list_tools, describe_tool, run_tool', () => {
     expect(loads).toBe(1)
     expect(ratio.values.filed_answer).toMatchObject({ agrees: true, name: 'Intact Insurance Company', period: '2026Q2' })
     expect(ratio.judgments.find((j: { field: string }) => j.field === 'insurance').filed.attribution).toBe('Contains information licensed under the Open Government Licence – Canada.')
-    expect(ratio.tested_against[0]).toBe('Every MCT and BAAT ratio filed with OSFI, Q1 2023 to Q2 2026 (1,909 filings), PC4 page 10.00, lines 10–140')
+    expect(ratio.tested_against[0]).toBe('Every MCT and BAAT ratio filed with OSFI, Q1 2023 to Q3 2026 (2,037 filings), PC4 page 10.00, lines 10–140')
+  })
+
+  it('loads another page of a return when a run names it, once', async () => {
+    const dir = path.join(REPO_ROOT, 'quiz/src/lib/tools/data/filings')
+    const asked: (string | undefined)[] = []
+    const paged = createActuarialNotesServer({
+      loadIndex: async () => ix,
+      loadFilings: async (page?: string) => {
+        asked.push(page)
+        return JSON.parse(await readFile(path.join(dir, page ? `pages/osfi-pc-${page}.json` : 'osfi-pc4-summary.json'), 'utf8'))
+      },
+    })
+    installInBundle(null)
+    const call = async (args: Record<string, unknown>) =>
+      JSON.parse(((await paged.methods['tools/call']({ name: 'run_tool', arguments: args }, ctx)) as ToolResult).content[0].text)
+    const assets = await call({ tool: 'data.insurer_return', input: { insurer: 'Intact Insurance Company', quarter: '2026Q2', page: 'P2010', line: 'P20108901' } })
+    expect(asked).toEqual([undefined, 'P2010'])
+    expect(assets.summary).toMatch(/^Intact Insurance Company filed \$[\d,]+k on PC1 page 20\.10 line 89 column 01 /)
+    // The other side of the balance sheet is on the next page, named by its line alone.
+    const other = await call({ tool: 'data.insurer_return', input: { insurer: 'Intact Insurance Company', quarter: '2026Q2', page: 'P2011', line: 'P201179901' } })
+    expect(other.values.value).toBe(assets.values.value)
+    const every = await call({ tool: 'data.insurer_comparison', input: { quarter: '2026Q2', page: 'P2010', line: 'P20108901', order: 'high' } })
+    expect(asked).toEqual([undefined, 'P2010', 'P2011'])
+    expect(every.values.figures).toContain(assets.values.value)
+    expect(every.summary).toContain("don't add up to an industry total")
   })
 
   it("says the filings aren't loaded rather than inventing a figure", async () => {

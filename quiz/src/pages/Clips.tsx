@@ -62,7 +62,7 @@ export default function ClipsPage() {
           >
             <ChevronLeft className="h-[22px] w-[22px]" strokeWidth={2.5} aria-hidden />
           </Link>
-          <h1 className="text-[22px] font-bold">Clips</h1>
+          <h1 className="text-title font-bold">Clips</h1>
         </header>
 
         {clips.length === 0 ? (
@@ -102,7 +102,7 @@ export default function ClipsPage() {
         )}
       </div>
 
-      <StickyFoot className="bg-background px-4" innerClassName="max-w-xl">
+      <StickyFoot className="bg-background px-4 [--material:var(--background)]" innerClassName="max-w-xl">
         <Button size="main" className="w-full" onClick={newClip} data-testid="clips-new">
           New clip
         </Button>

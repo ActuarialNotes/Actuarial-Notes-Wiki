@@ -8,6 +8,7 @@ import path from 'path'
 import { execFile } from 'child_process'
 import { promisify } from 'util'
 import { mkdir, readdir, readFile, writeFile } from 'fs/promises'
+import { readdirSync } from 'fs'
 import fm from 'front-matter'
 import { buildResourceExamMap, examsForResource } from './src/lib/resourceExams'
 import { buildStoreBooks, type BookPageSource } from './src/lib/storeBooks'
@@ -16,6 +17,7 @@ import { examPillLabel } from './src/lib/resourceExams'
 import { syllabusEditions } from './src/data/syllabusVintages'
 import { retiredReadings } from './src/lib/resourceVintages'
 import { isResourcePage, RESOURCE_FOLDERS, SHARED_RESOURCE_FOLDERS } from './src/lib/resourceFolders'
+import { parseResourceTopics } from './src/lib/resourceTopics'
 import { readVaultDocument, type VaultDocument } from './src/lib/coworkVault'
 import { parseKeystrokes, type ExampleKeys } from './src/lib/calculator/keySequence'
 import { parseQuestionKeys } from './src/lib/calculator/questionKeys'
@@ -34,7 +36,10 @@ import { buildZip } from './src/lib/xlsx'
 import { VAULT_MEDIA_DIR, vaultMediaUrl } from './src/lib/vaultAssets'
 import { buildSeoPages, countQuestionsByExam, lastModifiedFromGitLog, NOT_FOUND_HEAD, pageHead, sitemapXml, SITEMAP_APP_PATHS, type SeoCrumb, type SeoPage } from './src/lib/seo'
 import { renderStaticPage, staticBody } from './src/lib/seoPrerender'
-import { bankRunOpenings, buildQuestionSeoPages, CONCEPT_QUESTION_LINKS, hasQuestionPage, questionConcepts, questionMarkdown, questionName, questionNeighbours, questionPagesByConcept, questionRuns } from './src/lib/seoQuestions'
+import { bankRunOpenings, buildQuestionSeoPages, CONCEPT_QUESTION_LINKS, hasQuestionPage, questionConcepts, questionMarkdown, questionName, questionNeighbours, questionPagesByConcept, questionRoute, questionRuns } from './src/lib/seoQuestions'
+import { readUpdate, updateMarkdown, type UpdateCounts, type UpdatePost } from './src/lib/updates'
+import { UPDATES_PATH, updatePath } from './src/lib/updatesPath'
+import { UPDATES_HEAD, updateHead } from './src/lib/seoHead'
 import { filterQuestions, type Question } from './src/lib/parser'
 import { parseAllQuestions, parseQuestion } from './src/lib/questionParser'
 import { buildQuestionIndex } from './src/lib/questionIndex'
@@ -81,6 +86,7 @@ interface WikiIndexItem {
   title?: string
   edition?: string
   publisher?: string
+  topics?: string[]
   coverImage?: string
   pdf?: boolean
 }
@@ -152,6 +158,7 @@ async function collectWikiContent(): Promise<WikiBundleData> {
       title: attrs['Title'] ? String(attrs['Title']) : undefined,
       edition: attrs['Edition'] ? String(attrs['Edition']) : undefined,
       publisher: attrs['Publisher'] ? String(attrs['Publisher']) : undefined,
+      topics: parseResourceTopics(attrs['Topics']).length > 0 ? parseResourceTopics(attrs['Topics']) : undefined,
       coverImage: extractCoverImageUrl(text),
       pdf: resourcePdfUrl(attrs['Available from']) ? true : undefined,
     })
@@ -808,6 +815,43 @@ function factCheckCoveragePlugin(): Plugin {
   }
 }
 
+// Updates (docs/updates.md): the weekly posts in the vault's Updates/ folder,
+// newest first. A post whose introduction isn't written is a draft: a
+// production deploy leaves it out, and every other build shows it marked Draft.
+async function collectUpdates(): Promise<UpdatePost[]> {
+  const dir = path.join(REPO_ROOT, 'Updates')
+  const weeks = (await readdir(dir).catch(() => [] as string[]))
+    .filter(name => /^\d{4}-\d{2}-\d{2}\.md$/.test(name)).map(name => name.slice(0, -3)).sort().reverse()
+  const posts = await Promise.all(weeks.map(async week => {
+    const counts = JSON.parse(await readFile(path.join(dir, `${week}.json`), 'utf8')) as UpdateCounts
+    // Only the pages the post names are read, never the whole vault.
+    const texts = new Map(await Promise.all(counts.corrected.map(async ({ path: p }) =>
+      [p, await readFile(path.join(REPO_ROOT, p), 'utf8').catch(() => null)] as const)))
+    return readUpdate(await readFile(path.join(dir, `${week}.md`), 'utf8'), counts, {
+      exists: p => texts.get(p) != null,
+      question: p => {
+        const q = parseQuestion(texts.get(p) ?? '')
+        return q && { name: questionName(q), to: hasQuestionPage(q) ? questionRoute(q.id) : undefined }
+      },
+    })
+  }))
+  return process.env.VERCEL_ENV === 'production' ? posts.filter(p => !p.draft) : posts
+}
+
+function updatesPlugin(): Plugin {
+  const POSTS = 'virtual:updates'
+  // Whether there is a post to open, for the account menu in the first-paint bundle.
+  const LIVE = 'virtual:updates-live'
+  return {
+    name: 'updates',
+    resolveId: (id) => id === POSTS || id === LIVE ? '\0' + id : undefined,
+    load: async (id) => {
+      if (id === '\0' + LIVE) return `export default ${(await collectUpdates()).length > 0}`
+      if (id === '\0' + POSTS) return `export default ${JSON.stringify(await collectUpdates())}`
+    },
+  }
+}
+
 // The pictures a Community Project can show (lib/teamMedia.ts): the generated
 // concept figures by file name, and each resource page's first picture. A few
 // tens of KB, read only by the project screens' lazy chunk.
@@ -1060,6 +1104,54 @@ function comprehensionChecksPlugin(): Plugin {
   }
 }
 
+// Comprehension questions: three short questions per concept that check the
+// reader understood its page, under comprehension-questions/<exam-id>/<id>.md
+// in the question bank's file format but outside the bank. A chunk per exam
+// folder, each a map from a concept's lowercased name to its files, behind an
+// index of which folder holds a concept's questions, so a concept page learns
+// whether it has a check without downloading any (lib/comprehensionQuestions.ts).
+async function collectComprehensionQuestions(): Promise<{ index: Record<string, string>; folders: Record<string, Record<string, string[]>> }> {
+  const root = path.join(REPO_ROOT, 'comprehension-questions')
+  const index: Record<string, string> = {}
+  const folders: Record<string, Record<string, string[]>> = {}
+  const dirs = (await readdir(root).catch(() => [] as string[])).sort()
+  for (const dir of dirs) {
+    const names = (await readdir(path.join(root, dir)).catch(() => [] as string[])).filter(n => n.endsWith('.md')).sort()
+    for (const name of names) {
+      const text = await readFile(path.join(root, dir, name), 'utf-8').catch(() => null)
+      const topic = text?.match(/^topic:\s*"?([^"\n]+?)"?\s*$/m)?.[1]
+      if (!text || !topic) continue
+      const key = topic.toLowerCase()
+      // A concept's questions are in one folder: the first that has any.
+      index[key] ??= dir
+      if (index[key] !== dir) continue
+      ;((folders[dir] ??= {})[key] ??= []).push(text)
+    }
+  }
+  return { index, folders }
+}
+
+function comprehensionQuestionsPlugin(): Plugin {
+  const MANIFEST = 'virtual:comprehension-questions'
+  const FOLDER = 'virtual:comprehension-questions/'
+  let collected: ReturnType<typeof collectComprehensionQuestions> | null = null
+  return {
+    name: 'comprehension-questions',
+    resolveId: (id) => id === MANIFEST || id.startsWith(FOLDER) ? '\0' + id : undefined,
+    load: async (resolved) => {
+      if (!resolved.startsWith('\0' + MANIFEST)) return
+      const id = resolved.slice(1)
+      const { index, folders } = await (collected ??= collectComprehensionQuestions())
+      if (id === MANIFEST) {
+        const loaders = Object.keys(folders).map(dir => `${JSON.stringify(dir)}: () => import(${JSON.stringify(FOLDER + dir)})`)
+        return `export const index = JSON.parse(${JSON.stringify(JSON.stringify(index))})\nexport const loaders = {${loaders.join(',\n')}}`
+      }
+      const folder = folders[id.slice(FOLDER.length)]
+      if (folder) return `export default ${JSON.stringify(folder)}`
+    },
+  }
+}
+
 // ── Exam guides ──────────────────────────────────────────────────────────────
 // The tip pages behind an exam page's "How to Study" card: one markdown file
 // per tip under Guides/<exam page>/<tip>.md, ordered by each page's `order:`
@@ -1127,9 +1219,11 @@ function examGuidesPlugin(): Plugin {
 //   ai/osfi-pc4-summary.json     OSFI's filed MCT summaries, which the
 //                                connector's calculators install (the app
 //                                fetches its own hashed copy, lib/toolFilings.ts)
+//   ai/osfi-pc-P<page>.json      every other page of PC1 and PC4, and each column of a provincial page of PC2, loaded when
+//                                a run names it
 //
 // Emitted into the build rather than bundled: the app itself never imports any
-// of it, and the export is ~10 MB.
+// of it, and the export is ~25 MB.
 
 const vaultReader: VaultReader = {
   list: async (dir) =>
@@ -1176,6 +1270,9 @@ async function buildSkillZip(): Promise<Uint8Array> {
 /** Mirrors FILINGS_PATH in api/_mcp/load.js. */
 const FILINGS_ASSET = 'ai/osfi-pc4-summary.json'
 const readFilings = () => readFile(path.join(REPO_ROOT, 'quiz/src/lib/tools/data/filings/osfi-pc4-summary.json'), 'utf-8')
+// Every other page of the returns, one asset each (`ai/osfi-pc-P2010.json`), named as filingPagePath in api/_mcp/load.js names them.
+const FILING_PAGES_DIR = path.join(REPO_ROOT, 'quiz/src/lib/tools/data/filings/pages')
+const FILING_PAGES = readdirSync(FILING_PAGES_DIR).filter(name => /^osfi-pc-P\d{4,6}\.json$/.test(name))
 
 function aiConnectorAssetsPlugin(): Plugin {
   const origin = _buildEnv.VITE_SITE_URL || PUBLIC_SITE_URL
@@ -1183,6 +1280,7 @@ function aiConnectorAssetsPlugin(): Plugin {
     [KNOWLEDGE_BASE_ASSET]: { type: 'application/json', build: async () => JSON.stringify(await collectKnowledgeBase()) },
     [SKILL_ASSET]: { type: 'application/zip', build: buildSkillZip },
     [FILINGS_ASSET]: { type: 'application/json', build: readFilings },
+    ...Object.fromEntries(FILING_PAGES.map(name => [`ai/${name}`, { type: 'application/json', build: () => readFile(path.join(FILING_PAGES_DIR, name), 'utf-8') }])),
     'llms.txt': {
       type: 'text/plain; charset=utf-8',
       build: async () => buildLlmsTxt(await collectKnowledgeBase(), connectorUrl(origin), skillUrl(origin)),
@@ -1211,6 +1309,7 @@ function aiConnectorAssetsPlugin(): Plugin {
       this.emitFile({ type: 'asset', fileName: KNOWLEDGE_BASE_ASSET, source: JSON.stringify(kb) })
       this.emitFile({ type: 'asset', fileName: SKILL_ASSET, source: await buildSkillZip() })
       this.emitFile({ type: 'asset', fileName: FILINGS_ASSET, source: await readFilings() })
+      for (const name of FILING_PAGES) this.emitFile({ type: 'asset', fileName: `ai/${name}`, source: await readFile(path.join(FILING_PAGES_DIR, name), 'utf-8') })
       this.emitFile({ type: 'asset', fileName: 'llms.txt', source: buildLlmsTxt(kb, connectorUrl(origin), skillUrl(origin)) })
     },
   }
@@ -1502,10 +1601,23 @@ function seoPagesPlugin(): Plugin {
       // the SPA rewrite (quiz/vercel.json). Vercel serves this for it: the app
       // still boots and handles the path (an alias, an old link it redirects),
       // but a crawler is told there is no such page.
+      // Updates: the list and each public post (a draft has no file, wherever it is built).
+      const posts = (await collectUpdates()).filter(p => !p.draft)
+      const updatePages = posts.length === 0 ? [] : [
+        { route: UPDATES_PATH, head: UPDATES_HEAD, name: 'Updates', markdown: posts.map(p => `- [${p.title}](${updatePath(p.week)}): ${p.summary}`).join('\n') },
+        ...posts.map(p => ({ route: updatePath(p.week), head: updateHead(p), name: p.title, markdown: updateMarkdown(p) })),
+      ]
+      for (const { route, head, name, markdown } of updatePages) {
+        const body = staticBody({ page: { kind: 'hub', path: route, name, title: head.title, description: head.description }, markdown, resolve })
+        const file = path.join(outDir, ...route.split('/'), 'index.html')
+        await mkdir(path.dirname(file), { recursive: true })
+        await writeFile(file, renderStaticPage(template, head, body))
+      }
       await writeFile(path.join(outDir, '404.html'), renderStaticPage(template, NOT_FOUND_HEAD, ''))
       const modified = await vaultLastModified()
       const listed = [
         ...SITEMAP_APP_PATHS,
+        ...updatePages.map(p => p.route),
         ...indexable.map(p => ({ path: p.path, lastmod: lastModified(p, modified) })),
         ...questionPages.map(({ question, page }) => {
           const source = contentPathFromVerification(question.verification)
@@ -1520,7 +1632,7 @@ function seoPagesPlugin(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), examPagesPlugin(), examSyllabiPlugin(), wikiContentPlugin(), storeBooksPlugin(), readingRoutesPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), calculatorKeysPlugin(), calculatorQuestionKeysPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionBanksPlugin(), questionCountsPlugin(), formulaCountsPlugin(), formulaPagesPlugin(), factCheckCoveragePlugin(), unaskableConceptsPlugin(), studyPlanDataPlugin(), teamMediaPlugin(), knowledgeGraphPlugin(), learningPathsPlugin(), comprehensionChecksPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
+  plugins: [react(), examPagesPlugin(), examSyllabiPlugin(), wikiContentPlugin(), storeBooksPlugin(), readingRoutesPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), calculatorKeysPlugin(), calculatorQuestionKeysPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionBanksPlugin(), questionCountsPlugin(), formulaCountsPlugin(), formulaPagesPlugin(), factCheckCoveragePlugin(), updatesPlugin(), unaskableConceptsPlugin(), studyPlanDataPlugin(), teamMediaPlugin(), knowledgeGraphPlugin(), learningPathsPlugin(), comprehensionChecksPlugin(), comprehensionQuestionsPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
   resolve: {
     alias: { '@': path.resolve(__dirname, 'src') },
   },

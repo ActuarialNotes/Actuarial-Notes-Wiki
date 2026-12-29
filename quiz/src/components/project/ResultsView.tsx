@@ -117,7 +117,7 @@ export function ResultsView({
   return (
     <div className="mx-auto max-w-3xl space-y-10 px-4 py-6 pb-24">
       <header className="space-y-2">
-        <h1 className="text-[28px] font-bold leading-[1.15] tracking-tight">Results</h1>
+        <h1 className="text-display font-bold leading-[1.15] tracking-tight">Results</h1>
         <p className="text-[15px]">
           Submitted {attempt.submittedAt ? new Date(attempt.submittedAt).toLocaleString() : ''}
           {attempt.activeMs > 0 && <> · {formatDuration(attempt.activeMs)} in the workspace (the CAS estimates about 20 hours)</>}.

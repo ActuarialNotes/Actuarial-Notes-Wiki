@@ -494,6 +494,8 @@ Open fact-check items outside the campaigns:
   solutions now hash `24980e6d…` / `e10d2649…`. Q5 re-cited all 719 questions to them. Several
   Exam P *concept* pages still cite the old `e47245…` / `efade8…` copies. No gate fails (a page
   stays verified against the copy it read); the next Exam P sweep re-cites them as a delta.
+  On 28 Dec the files hashed `91e8823b…` / `147ff953…`, and held 64 live questions the bank lacked
+  (62, 101–105, 274 and 681–737). All 64 are now in `questions/exam-p/`, checked against those copies.
 - ~~**V9**~~ ✅ 25 Oct — a file moves by a copy to its new path and `verify_record.py withdraw`
   on the old one (the log stays, and the gate accepts a withdrawn log's missing target). E10's
   four stranded question files moved that way (Phase Q, Q5).

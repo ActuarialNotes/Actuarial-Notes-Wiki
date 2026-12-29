@@ -47,7 +47,7 @@ export function PlaceCard({
     <>
       <Icon className="h-[26px] w-[26px] shrink-0" strokeWidth={2} aria-hidden />
       <span className="flex min-w-0 flex-1 items-center gap-2">
-        <h2 className="min-w-0 truncate text-[22px] font-bold">{title}</h2>
+        <h2 className="min-w-0 truncate text-title font-bold">{title}</h2>
         {tag}
       </span>
       {count && <span className="shrink-0 text-[15px]" data-testid={`${testId}-count`}>{count}</span>}

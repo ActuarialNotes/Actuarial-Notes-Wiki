@@ -81,9 +81,19 @@ ATTACHMENTS = "Media/Attachments"
 # Canonical order. `verification:` is always last and owned by verify_check.py.
 KEY_ORDER = (
     "Title", "Authors", "Publisher", "Year", "date", "Edition", "Type", "Code", "ISBN",
-    "Available from", "description",
+    "Topics", "Available from", "description",
 )
 REQUIRED = ("Title", "Authors", "Publisher", "Type")
+
+# The emerging risks a page is filed under: the Resources shelf's Topic filter.
+# A short fixed list, written `Topics: "Climate change, Artificial intelligence"`.
+# Kept in step with RESOURCE_TOPICS in quiz/src/lib/resourceTopics.ts by
+# test_resource_pages.py. A page is filed under a topic when the document is
+# about it, not when it mentions it.
+TOPICS = (
+    "Climate change",
+    "Artificial intelligence",
+)
 DEPRECATED = {
     "Author": "use `Authors` (one key, however many authors)",
     "Find at your local library at": "drop it — the card builds its library search from `ISBN`",
@@ -319,6 +329,12 @@ def lint_frontmatter(page: Page, report: Report) -> None:
     type_ = page.get("Type")
     if type_ and type_ not in TYPES:
         report.error(rel, 1, "type", f"`Type: {type_}` is not in the vocabulary: {', '.join(TYPES)}")
+    topics = [t.strip() for t in (page.get("Topics") or "").split(",") if t.strip()]
+    for t in topics:
+        if t not in TOPICS:
+            report.error(rel, 1, "topics", f"`Topics: {t}` is not a topic: {', '.join(TOPICS)}")
+    if len(set(topics)) != len(topics):
+        report.error(rel, 1, "topics", "`Topics` names a topic twice")
 
     edition = page.get("Edition")
     if edition and not ORDINAL_RE.match(edition):

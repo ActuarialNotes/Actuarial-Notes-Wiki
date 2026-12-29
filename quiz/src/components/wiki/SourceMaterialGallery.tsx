@@ -1,12 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import { X } from 'lucide-react'
-import { OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import { MultiSelectDropdown } from '@/components/MultiSelectDropdown'
 import { buildWikiIndex, bundledWikiIndex, type WikiIndexItem } from '@/lib/wikiIndex'
 import { wikiRoute, type WikiEntryRef } from '@/lib/wikiRoutes'
-import { splitAuthors } from '@/lib/authorNames'
-import { MetaPill, PdfPill } from '@/components/wiki/ResourcePills'
-import { AddedCount, ChangePill, DroppedToggle } from '@/components/wiki/VintageChanges'
+import { ResourceCardBody } from '@/components/wiki/ResourceCard'
+import { RESOURCE_CARD, RESOURCE_GRID } from '@/components/wiki/resourceCardClasses'
+import { AddedCount, DroppedToggle } from '@/components/wiki/VintageChanges'
 import {
   RESOURCE_FACET_LABEL,
   emptyResourceFacets,
@@ -16,7 +15,6 @@ import {
   type ResourceFacet,
   type ResourceFacetSelection,
 } from '@/lib/resourceFilters'
-import { VINTAGE_CHANGE_RING } from '@/lib/resourceVintages'
 import { syllabusEditions } from '@/data/syllabusVintages'
 import { cn } from '@/lib/utils'
 import { useFlipList } from '@/hooks/useFlipList'
@@ -30,7 +28,7 @@ import {
 } from '@/lib/sourceMaterial'
 
 // The exam study guides' source-material list, rendered as the same shelf of
-// resource cards the Resources page shows (cover, title, metadata pills)
+// resource cards the Resources page shows (`ResourceCard.tsx`)
 // rather than a collapsed callout of bare links. Each card carries the reading
 // assignment the syllabus gives for that source.
 //
@@ -188,7 +186,8 @@ export function SourceMaterialGallery({ entries, objectives = NO_OBJECTIVES, exa
           </button>
         )}
       </div>
-      {vintage?.previous && (
+      {/* Only when the edition changed something. */}
+      {vintage?.previous && vintage.added.length + vintage.dropped.length > 0 && (
         <div className="mb-3 flex flex-wrap items-center gap-2" data-testid="vintage-changes">
           <span className="text-sm text-muted-foreground">Since {vintage.previous.label}</span>
           <AddedCount count={vintage.added.length} />
@@ -211,14 +210,9 @@ export function SourceMaterialGallery({ entries, objectives = NO_OBJECTIVES, exa
           </button>
         </div>
       )}
-      {/* `items-start` is what keeps a card its own size: a grid track otherwise
-          stretches every card to the tallest one in its row, and a source with two
-          pills and a one-line reading ends up as a tall box of empty space next to
-          a source with five pills and three. */}
-      <div ref={galleryRef} className="source-material-gallery grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-start gap-3">
+      <div ref={galleryRef} className={cn('source-material-gallery', RESOURCE_GRID)}>
         {shown.map(({ item, change, source }) => {
           const meta = item.path ? item : undefined
-          const dropped = change === 'dropped'
           // A reading with a resource page opens that page, whatever its link
           // calls it — a bare `[[OSFI MCT]]` would otherwise look in Concepts/.
           // One only another edition assigns opens its resource page, if any.
@@ -226,78 +220,27 @@ export function SourceMaterialGallery({ entries, objectives = NO_OBJECTIVES, exa
             ? sourceEntryRef(source, meta?.path)
             : meta ? { kind: 'resource', name: item.name } : null
           const title = item.title ?? source?.label ?? item.name
-          // Standards name the same body as author and publisher — say it once,
-          // as the resource page's own card does.
-          const publisher = meta?.publisher === meta?.author ? undefined : meta?.publisher
           const card = (
-            <div
-              className={cn(
-                OUTLINE_TILE,
-                'transition-colors duration-150 overflow-hidden flex flex-row items-stretch',
-                ref && 'hover:border-foreground active:border-foreground',
-                change && VINTAGE_CHANGE_RING[change],
-              )}
-            >
-              {/* The cover sits at the top of the card, not its middle: the
-                  title is what the card is scanned for, and a centred jacket
-                  drifts down the card as the pills wrap onto more rows. `pt-4`
-                  matches the text block's own top padding so the two start on
-                  the same line. */}
-              {meta?.coverImage && (
-                <div className={cn('flex-shrink-0 p-2 pt-4 flex items-start', dropped && 'opacity-50')}>
-                  <img
-                    src={meta.coverImage}
-                    alt={title}
-                    className="w-16 sm:w-20 rounded-[5px] border border-border object-contain max-h-28"
-                    loading="lazy"
-                    onError={e => {
-                      const p = e.currentTarget.parentElement
-                      if (p) p.style.display = 'none'
-                    }}
-                  />
-                </div>
-              )}
-              <div className="p-4 flex flex-col gap-2 flex-1 min-w-0">
-                <p
-                  className={cn(
-                    'text-sm font-semibold leading-snug',
-                    dropped && 'text-muted-foreground line-through decoration-red-500/60',
-                  )}
-                >
-                  {title}
-                </p>
-                {(change || meta?.pdf || meta?.author || meta?.year || meta?.edition || meta?.publisher) && (
-                  <div className="flex flex-wrap gap-1">
-                    {change && vintage && <ChangePill change={change} edition={vintage.edition.label} />}
-                    {meta?.pdf && <PdfPill />}
-                    {splitAuthors(meta?.author).map((author, i) => (
-                      <MetaPill key={`author-${i}`}>{author}</MetaPill>
-                    ))}
-                    {meta?.year && <MetaPill>{meta.year}</MetaPill>}
-                    {meta?.edition && <MetaPill>{meta.edition} ed.</MetaPill>}
-                    {publisher && <MetaPill>{publisher}</MetaPill>}
-                  </div>
-                )}
-                {source?.detail && (
-                  <p
-                    className="text-xs text-muted-foreground leading-relaxed line-clamp-3"
-                    title={source.detail}
-                  >
-                    {source.detail}
-                  </p>
-                )}
-              </div>
-            </div>
+            <ResourceCardBody
+              item={item}
+              title={title}
+              change={change}
+              edition={vintage?.edition.label}
+              reading={source?.detail}
+            />
           )
           const key = `${item.path || 'stub'}:${item.name}`
-          if (!ref) return <div key={key} data-flip={key}>{card}</div>
+          if (!ref) return <div key={key} data-flip={key} className={RESOURCE_CARD}>{card}</div>
           return (
             <a
               key={key}
               data-flip={key}
               href={wikiRoute(ref)}
               data-wikiref={`${ref.kind}:${ref.name.toLowerCase()}`}
-              className="source-card block no-underline text-inherit rounded-[18px] focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className={cn(
+                RESOURCE_CARD,
+                'source-card no-underline transition-colors hover:border-foreground active:border-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+              )}
               onClick={e => {
                 if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
                 onOpen(ref, e)

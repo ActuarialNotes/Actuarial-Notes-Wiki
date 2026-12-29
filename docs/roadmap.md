@@ -76,7 +76,7 @@ An item is ✅ only when all of the following are true:
 - Its logic is in **pure, tested `lib/` modules**.
 - It sends the **analytics events** that tell us whether it worked. *(This is the half of
   the template that slipped in August and September; see E-L1.)*
-- Its **doc** under `docs/` is written or updated, and `CLAUDE.md` names it.
+- Its **doc** under `docs/` is written or updated, and its area's rule in `.claude/rules/` (listed in `CLAUDE.md`) names it.
 - Its **line in this roadmap is updated in the same PR.**
 
 ### 0.5 Keeping this file true
@@ -471,11 +471,43 @@ order below stands.
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
 - **G13: printed workbooks (proposed 2026-12-27; Exam P's and FM's files built the same day).** A coil-bound book of an
-  exam's concepts, a spread each, with ruled notes at the foot, a formula sheet and distribution pages at the back, typeset from the vault by `npm run book`. Printed on
+  exam's concepts, a spread each, with ruled notes at the foot, a formula sheet and distribution pages at the back, and in Exam FM's five questions a concept beside the notes, typeset from the vault by `npm run book`. Printed on
   demand by Lulu and sold first through its bookstore. Letter size; the same command makes every exam's
   book and cover, and P and FM are boxed as the Preliminary Actuarial Exam Starter Pack (`npm run book:box`). The maintainer's: colour or black
   pages, the price ($39 proposed), and whether we ever take the payment ourselves. Next: printed proofs of both, and a box maker's quote. `study-guide-book.md`.
+- **A19: what can be typed in, and bringing data in (the maintainer's request, proposed and built
+  2026-12-28).** "It's difficult to distinguish what can be edited vs what is displayed / calculated."
+  In Tools and Workflows **a box means it can be typed in** (`style-guide.md` §13.17,
+  `components/ui/well.ts`): a shaded box is the reader's own number, an outlined box one a step or a
+  file filled, and anything read or worked out has no box. Data comes in through **one box**
+  (`components/workflow/DataDrop.tsx`): a file dropped or chosen, or cells pasted from a spreadsheet,
+  on an empty workflow, in Add a step and on a CSV's own step, whose table now shows every row on
+  request with its numbers set right. Next: `.xlsx` files, and the same box on a tool's table.
+- **Emerging Risk Library (the maintainer's request, 2026-12-28; the filter built the same day).**
+  Sources on risks that are still taking shape, kept as resource pages and found through a
+  **Topic** filter on the Resources shelf. A page names its topics in `Topics` frontmatter from a
+  short fixed list (`resourceTopics.ts`, held to the lint's list): Climate change and Artificial
+  intelligence to start, with 25 existing pages filed and 10 added (OSFI, OSFI and FCAC, the AMF,
+  Statistics Canada, EIOPA, the CIA). The new pages are AI-written from the extracted documents
+  and await the maintainer's review. Open: a way in of its own (a Library page listing the
+  topics, each a link into the filtered shelf), more topics (cyber is the next candidate), and
+  whether a topic's sources should be Fact Checked first. A search on 2026-12-28 found 534
+  candidate documents under 19 further topics (`docs/emerging-risk-library-sources.md`, and the
+  same list as data beside it); 371 links were opened and checked, and no page has been written
+  from it yet.
 
+- **Comprehension Check (the maintainer's request, 2026-12-28; built for Exam FM the same day).**
+  Three short, easy questions at the end of each concept's page that check the reader understood
+  it; getting all three right marks the page read, with a tick on its title and on its pill on the
+  exam page. The questions are `comprehension-questions/<exam-id>/`, apart from the question bank
+  (no quiz draws one, no level moves), written by the `concept-comprehension-questions` skill; the
+  read mark syncs through `user_read_concepts`. AI-written, outside Fact Check and awaiting the
+  maintainer's review. Open: the other exams (Exam P next), whether Today's Learn step should use
+  the read mark, and whether the questions join Fact Check.
+- **Updates** (Idea 94, `docs/updates.md`): built 2026-12-25. Weekly public posts at `/updates` on
+  what changed in the app and which study notes were corrected, added and fact checked. Not public
+  until the maintainer writes a post's introduction. Later: a notice on Today when a page the reader
+  has studied is corrected.
 - **L38: Calculator keys and simulator (proposed 2026-12-25; Phases 1 and 2 built the same day).** The BA II
   Plus and TI-30XS keys beside a worked example, for every calculation with a shortcut, and a working
   simulator that presses them. Built for Exam FM's examples (179 of 276), on the concept page and in the
@@ -483,6 +515,17 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   simulator, run on them in CI, ends on the answer the example prints. Phase 2 put a blank calculator in
   the quiz's More menu and keys in the solutions of 240 of FM's 460 practice questions, shown only once
   the answer is checked. Free. Next: Exam P and the MAS exams (Phase 3). `calculator.md`; D56 to D60 taken.
+
+- **X19: Apple's feel, our look (proposed 2026-12-28; four of five steps built the same day).**
+  Changes to how the app behaves, none adding a colour or a filled card. Built: **material bars**
+  (the place bar, `StickyFoot` and `PopupFoot` blur what scrolls under them; style guide §13.14);
+  **the title follows the reader** (Learn's scroll-up bar, now on Today with the days left and on
+  Practice); **one type ramp** (eight named sizes, the large four tracked; §13.15); **smooth
+  corners and half-pixel row hairlines** (§13.16). The press was already there (§9.2). Left: the
+  scroll-up bar as material (a rendering fault, §13.14), the small and off-ramp type sizes
+  (§13.15), insetting `OUTLINE_ROW_RULE` lists (§13.16), and **the page stepping back for a
+  sheet**, which changes the popup's dim that `docs/redesign-spec.md` §2.3 sets at about 30%, so
+  it needs the maintainer's word first.
 
 - **X18: Community makeover (proposed 2026-12-15).** Pictures for every kind of thing (a reader's
   Gem Shop character, a pattern drawn from an r/actuary username, organisers' own logos, a date
@@ -494,11 +537,72 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   (live profile, People tab, follows, face piles, reports and the moderator screen;
   `community-makeover.md` §4.1). D49 (18) and D50 (maintainer alone) settled; open: D48, D51, D52.
 
+- **A19: the data Workflows is still missing (proposed 2026-12-28; item 2 started the same day).** A review of
+  what a workflow's inputs can take from a published source today: five tables (Statistics
+  Canada's CPI and life table, the BLS indexes, the NCHS life tables, US Treasury par yields), one
+  capital page of each insurer's OSFI filing, three sets in the Assumptions Bank (AIRB, GISA's
+  Ontario ULAE factors, OSFI's MCT ratios) and one document's table (FSRA's loss trend benchmarks,
+  every figure blank). **Loss development** is the one need on the Data Sources page with no table
+  and no value. Six sources, in the order proposed:
+  1. **Industry loss development and loss ratios** (GISA's exhibits; OSFI's older annual returns,
+     A11 phase 4): benchmark patterns, tail factors, expected loss ratios and the complement of
+     credibility. Open: GISA's terms of use have to be read before a table ships.
+  2. **OSFI's filings, every page and every insurer** (A11 phases 1 and 2; A18's next item):
+     premiums and claims by class and province, the capital factors, and peers as one table.
+     **Built 2026-12-28:** every page of PC1 and PC4 in Insurer Return, and Insurer Comparison, one
+     line for every insurer (`osfi-tools-design.md` §9). The year-end IFRS 17 roll-forwards turned
+     out to be on the portal. Q3 2026 was added the same day, with no earlier quarter restated.
+     **Built 2026-12-29:** PC2's three provincial pages, a class of insurance in a province, in both
+     tools (§10 there): premiums written (93.30, on the portal from Q2 2024), insurance revenue
+     (67.40) and insurance service expenses (67.50). Each is read by address, so a quarter of PC2
+     isn't paged whole. None of them is claims alone: no page of claims by class and province has
+     been found yet. Still to do: the rest of PC2, PC3, Capital Factors.
+  3. **Canadian yield curves** (Bank of Canada): the only curve today is the US Treasury's. Waits
+     on D3, whose default is to leave it out.
+  4. **Regulators' trend benchmarks, entered** (FSRA, the AMF, the AIRB, the Atlantic boards):
+     A9's waiting item. FSRA's and the AMF's sites refuse automated reads, so the maintainer
+     supplies the files.
+  5. **The reader's own workbook**: an Excel file with a sheet per table, a clip as a data step
+     (A17's next item) and a table kept across workflows. Today a workflow takes one CSV at a time.
+  6. **Wage and construction cost indexes** (Statistics Canada, Open Licence), through the CPI
+     dataset's pipeline: severity drivers the five CPI series don't carry.
+
+  Not answered: no open source was found for a **catastrophe load** (CatIQ is a subscription).
+  Insured mortality, improvement scales and LICAT stay where A9 phase 4 and A11 phase 5 put them.
+  Every source keeps the Data Sources' rules: a licence that allows redistribution, figures read
+  off the publisher or left blank.
+
+- **A18: steps a person answers, in Workflows (the maintainer's direction, 2026-12-28; task and
+  judgment steps, the strict run and arithmetic down a table built 2026-12-28, the rest not).** A practising actuary's workflow is more than
+  calculations: something has to be read, looked up, decided and approved. **Task** and **Judgment** are
+  steps (`docs/workflows.md`, "Tasks and judgments"), and an answer or an approval stops counting when a
+  figure it rested on changes. A **strict run** (`docs/workflows.md`, "A strict run") is a workflow's
+  own switch: it shows no result that rests on a missing or default number, where a plain run draws it
+  grey, and says which step each one waits on. **Column Arithmetic** (`general.column_arithmetic`, `actuarial-tools.md` §16) is arithmetic down a table: two
+  columns added, subtracted, multiplied or divided row by row, and their totals the same way; one's
+  answers can be another's column. Every insurer's filed OSFI figures as one table is built too
+  (Insurer Comparison, A19 item 2).
+
 - **A17: Clips, the clipping tool (proposed and built 2026-12-19).** A box dragged over any page
   (a PDF exhibit, a concept's table, a sentence) is read into text, a table and figures, saved on
   the Tools screen's **Clips** page, and used in a tool: the figures on every value sheet under
   *From your clips*, a table opened in the tools that take one. Same accounts as Tools.
   `actuarial-tools.md` §20. Next: clips kept with the account, and a clip as a Workflows data step.
+
+- **A20: the tools around a method (proposed 2026-12-28; first three built the same day, seven more 2026-12-29).** The
+  calculators cover the methods; an analyst's work also needs the steps before and after them.
+  Built: **Triangle from Claim Listing** and **Expected Emergence**, each held to a Friedland
+  exhibit in CI, and **Reconcile**, in General, which has no
+  published check (`actuarial-tools.md` §16.4). Then **Frequency-Severity**, **Case Outstanding
+  Development**, **Case Adequacy Adjustment**, **Settlement Rate Adjustment**, **Classical ULAE**,
+  **Kittel ULAE** and **Credibility Weighting**, each held to a Friedland or Werner & Modlin
+  exhibit, and Expected Emergence takes its percentages from Development to Ultimate (§16.5).
+  Tail Factor is not built: no published worked example has been found to check it against.
+  Proposed next, none built: table steps in a
+  workflow (filter, group and sum, join), comparing two runs of a workflow, a sensitivity run
+  (one assumption changed, both results side by side), a payment pattern so Present Value can
+  discount unpaid claims, and large-loss and catastrophe loading. Formula and picking a number
+  stay held (A13), and `run_workflow` over the connector stays with A7.
 
 - **A16: team projects in Apply (proposed and Phase 1 built 2026-12-14; Phase 2 built 2026-12-14).** Student teams working a
   partner's real project, program → cohort → project, access by cohort membership through an invite
@@ -816,7 +920,7 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   It reworks part of the redesign's Phases G and I (built 2026-11-23 and 24);
   `docs/redesign-spec.md` §7a.1, §7a.3 and §7c.1 carry the decision.
 
-- **A13: Workflows redesign (proposed 2026-11-28; design decided the same day; Phase 0, the wrong-answer fixes, built 2026-12-26; Phase 1, the steps-and-links model, and Phase 2, the numbered list, 2026-12-27; Phases 3 to 5 not built).**
+- **A13: Workflows redesign (proposed 2026-11-28; design decided the same day; Phase 0, the wrong-answer fixes, built 2026-12-26; Phase 1, the steps-and-links model, Phase 2, the numbered list, and Phase 3, connecting an input, 2026-12-27; Phase 4, a tool's page as a list of steps, 2026-12-28, with Q1 to Q3 answered yes; Phase 5, the brief for Claude and the clean-up, 2026-12-28; every phase built, Formula and picking a number held).**
   A review of the board against the Laws of UX found five kinds of step and four kinds of line
   with only one kind moving numbers, two templates whose lines carry nothing, and results that
   rest on the tools' default numbers looking finished. Decided with the maintainer: a workflow
@@ -1001,7 +1105,7 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   Cowork. Proposed, in order: the source catalogue over MCP (`list_sources`, `get_source`,
   `get_document`, samples labelled and table figures blank), workflows over MCP (`run_workflow`
   on the bundled engine, `check_workflow`, the templates), a practitioner skill with the three
-  prompts §7.1 of `actuarial-tools.md` plans, then Triangle from Claim Listing and `map_table`,
+  prompts §7.1 of `actuarial-tools.md` plans, then Triangle from Claim Listing (built 2026-12-28, A20) and `map_table`,
   then Phase 2 tools led by Tail Factor and Credibility Weighting. The first three keep the
   connector read-only, public and keyless; the reader's own library waits on A1. *(Proposed
   2026-10-30.)*
@@ -1329,7 +1433,7 @@ Shipped:
 | L12 | Novelty-weighted mastery; unseen-first draws; a held-out set | ⬜ | Proposed | `learning-review.md` §3.2; D33. |
 | L13 | The Tutor's scheduler behind the study plan, every ready exam | ⬜ | Proposed | `learning-review.md` §3.3. Merges L3, L5, L6; reuses `lib/tutor/memory.ts`, `log.ts`, `scheduler.ts`. |
 | L14 | Checklist self-marking for written parts | ✅ 2026-11-08 | Built | `answer-checking.md` layer 2; `learning-review.md` §3.4. |
-| L15 | Pacing report, triage, fluency sets | 🟡 fluency sets built 2026-12-25 | Built in part | **Sprints** (`sprints.md`): 90 seconds of one-step calculations on Practice, Exams P and FM, times kept in the browser. Next: Exam 5 and MAS-I skills with an account table, then calculator sprints. The pacing report and triage are still proposed: `learning-review.md` §3.5; the data is already in `quiz_sessions`. |
+| L15 | Pacing report, triage, fluency sets | 🟡 fluency sets built 2026-12-25 | Built in part | **Sprints** (`sprints.md`): 90 seconds of one-step calculations on Practice, Exams P and FM, a card for each learning objective's sprints and for what to know first (2026-12-28), times kept in the browser. Next: Exam 5 and MAS-I skills with an account table, then calculator sprints. The pacing report and triage are still proposed: `learning-review.md` §3.5; the data is already in `quiz_sessions`. |
 | L16 | Completion problems (faded worked examples) | ⬜ | Proposed | `learning-review.md` §3.7. |
 | L17 | Placement check when an exam is added | ⬜ | Proposed | `learning-review.md` §3.7. |
 | L18 | Ask how the exam went | 🟢 | — | Built 2026-12-13; the migration `20261213_exam_outcomes.sql` is to be applied (until then answers stay in the browser only) with D34's default: a notice on Today (`components/today/ExamOutcomeNotice.tsx`) once an exam date the reader set has gone by, from the published results date where `examSittingDetails.ts` has one (`lib/examOutcome.ts`). Passed / Didn't pass / Didn't sit / Waiting for results (asks again in 14 days, or on the results date) / Rather not say; ✕ asks again in a week. Kept in the browser and `exam_outcomes` (own rows only). A pass is celebrated and offers Mark as passed; Didn't sit offers the date question; Didn't pass asks nothing more. Reading the answers in aggregate is still to do (the §7 outcome row). |
@@ -1418,7 +1522,7 @@ Subplans:
 - `actuarial-tools.md` (§15 next, §16 built)
 - `cowork.md`, `workflows.md`, `cowork-source-inventory.md`
 - `cowork-agent-tools.md` (proposed, A7)
-- `assumptions-bank.md` (A9, Phases 0–1 built)
+- `assumptions-bank.md` (A9, Phases 0–2 built)
 - `actuarial-agent-product-plan.md`
 
 Shipped:
@@ -1438,7 +1542,7 @@ A standing rule: **the app calls no model and holds no key** (see the decision l
 | A4 | Cowork: who can see it | 🅿️ one account | — | Waits on D1. After Preview, Cowork is planned to be Pro-only (D13). |
 | A5 | An in-app Actuarial Agent | 🅿️ | Parked | Phase A was delivered *outside* the app, by the connector. Phases B–D (the ontology layer, an eval harness, task assistants) wait on D2. |
 | A6 | Doc hygiene in the AI plans | 🟡 | Next | §16's "not built … all of V2" line is fixed (2026-10-17). Still to fix: §11 says "tools mode". The datasets are bundled into `engine.js`, not under `ai/datasets/`. Workflows overtook Phase 4's "Analyses". |
-| A9 | The Assumptions Bank | 🟡 Phases 0–1 built 2026-11-08 | Next | `assumptions-bank.md` §5.1–5.2. Phase 0: `Assumptions/` with three sets re-read off OSFI, GISA and the AIRB (each figure checked against its document's text by `assumption_lint.py --against`), the lint in CI, VERIFY over the folder, `lib/assumptionBank.ts`, and Cowork's rows derived from the bank. Phase 1: the bank installed into the tools engine; bank fields take `{assumption: id}` and the run records the source, verdict and edition; *From the Assumptions Bank* in field menus; the shelf (now `/data-sources/assumptions`) and the resource page's card. Waiting: the AMF and FSRA documents (both sites refuse automated reads — supply the files). Next: Phase 2, the connector (install from the export, `search_assumptions`, `get_assumption`, `data.assumption`). D-AB1–D-AB5 settled. |
+| A9 | The Assumptions Bank | 🟡 Phases 0–1 built 2026-11-08, Phase 2 2026-12-27 | Next | `assumptions-bank.md` §5.1–5.2. Phase 0: `Assumptions/` with three sets re-read off OSFI, GISA and the AIRB (each figure checked against its document's text by `assumption_lint.py --against`), the lint in CI, VERIFY over the folder, `lib/assumptionBank.ts`, and Cowork's rows derived from the bank. Phase 1: the bank installed into the tools engine; bank fields take `{assumption: id}` and the run records the source, verdict and edition; *From the Assumptions Bank* in field menus; the shelf (now `/data-sources/assumptions`) and the resource page's card. Waiting: the AMF and FSRA documents (both sites refuse automated reads — supply the files). Phase 2 (§5.3): the connector's `search_assumptions` and `get_assumption`, and `run_tool` taking a bank figure by reference; the `data.assumption` tool is left out. Next: Phase 3, the rest of Cowork's rows and extraction. D-AB1–D-AB5 settled. |
 
 ### 4.6 G: Growth, engagement and money
 
@@ -1632,7 +1736,7 @@ Every planning document in the repo, what it is for, and how healthy it is. A do
 | Document | Role | Covers | State | Last touched |
 |---|---|---|---|---|
 | `docs/roadmap.md` | **This file**: governance, priorities, status | Everything | Active | 2026-11-01 |
-| `docs/workflows-redesign.md` | Build plan: Workflows as a list of steps, links made from the input, the Formula tool | A13, A14 | Active. Phases 0 to 2 built; Phases 3 to 5 not; three questions open (§2.1) | 2026-12-27 |
+| `docs/workflows-redesign.md` | Build plan: Workflows as a list of steps, links made from the input, the Formula tool | A13, A14 | Built, every phase. Formula and picking a number held | 2026-12-28 |
 | `docs/design-review.md` | Review: the whole app against the Laws of UX, and a redesign proposal (mock-ups in `design-review-mockups.html`) | X11 (§3.4) | Active. Phase 0 built | 2026-11-15 |
 | `docs/redesign-spec.md` | Build spec for the redesign: visual rules, decisions, each designed screen mapped to its code, phases A–I (screens on a linked design canvas) | X11 (§3.4) | Active. Every place designed on a phone; every phase, A to I, built (F, the navigation, last, 2026-11-24); see the spec | 2026-11-23 |
 | `docs/redesign-consistency-review.md` | Backlog: where the app still disagrees with the redesign's rules, screen by screen | X11 (§3.4) | Active. §1 (the info popups) done | 2026-11-24 |
@@ -1647,7 +1751,7 @@ Every planning document in the repo, what it is for, and how healthy it is. A do
 | `docs/cowork-source-inventory.md` | Queue: Cowork sources | A3 | Active. **§4 counts are stale** | 2026-09-20 |
 | `docs/cowork-agent-tools.md` | Proposal: the tools a Cowork agent needs | A7 (§3.4) | Proposed | 2026-10-30 |
 | `docs/ins-actbench.md` | Proposal: evaluating the connector, tools and skill (INS-ActBench) | A8 (§3.4) | Proposed | 2026-10-30 |
-| `docs/assumptions-bank.md` | Subplan: the Assumptions Bank, published figures and facts as data for the tools, Cowork and the connector | A9 | Active. Phases 0–1 built | 2026-11-08 |
+| `docs/assumptions-bank.md` | Subplan: the Assumptions Bank, published figures and facts as data for the tools, Cowork and the connector | A9 | Active. Phases 0–2 built | 2026-12-27 |
 | `docs/tool-template-v2.md` | Build spec: the tool page's second template (navigation, connection, published figures in place) | A10 (§3.4) | Built; §8 records the build; mock-ups in `tool-template-v2-mockups.html` | 2026-11-09 |
 | `docs/tools-ux-review.md` | Review: every tool page, the catalogue and the Assumptions Bank on a phone, with redesign rounds | A12 (§3.4) | Proposed; nothing changed yet | 2026-11-09 |
 | `docs/tool-template-v3.md` | Build spec: the Ledger template (one-line rows, solve for any unknown, provenance by exception, chains) | A12 (§3.4) | Built on every page; round 0, solve-for on the finance tools and the chains done; §8 lists what's left | 2026-11-09 |
@@ -1764,6 +1868,18 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 
 ## Appendix B: Revision history
 
+- **2026-12-28, the title bar, the type ramp, corners and hairlines (X19, steps 2 to 4).** Today
+  and Practice bring back a slim bar naming the page on a scroll up, as Learn's pages do. Eight
+  type sizes have names and the large four their own tracking. Cards, tiles and grouped lists
+  draw smooth corners where the browser can, and the line between rows is one device pixel
+  (style guide §13.15, §13.16).
+- **2026-12-28, material bars (X19, step 1).** The place bar and the held foot, on a page and in a
+  popup, blur what scrolls under them. A browser that can't blur, and a reader who has asked for
+  less transparency, get the solid bar as before (style guide §13.14).
+- **2026-12-27, the Assumptions Bank over MCP (A9, Phase 2).** The connector finds a published
+  figure (`search_assumptions`, `get_assumption`) and `run_tool` takes it by reference, with its
+  source in the run and in the link to it. The `data.assumption` tool is left out
+  (`docs/assumptions-bank.md` §5.3).
 - **2026-12-26, Exam FM ready again (Phase R, step 3).** `publication_readiness.py --check FM-2`:
   8 / 8. G4 was the last gate, on *Call Premium*: the maintainer accepted glossary sources for its
   definition, since no SOA document or syllabus text found defines the term, so the page is

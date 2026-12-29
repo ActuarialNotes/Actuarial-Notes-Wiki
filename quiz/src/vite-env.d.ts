@@ -122,6 +122,18 @@ declare module 'virtual:question-counts' {
   export default counts
 }
 
+declare module 'virtual:updates' {
+  /** The weekly posts, newest first (docs/updates.md); drafts only outside production. */
+  const posts: import('./lib/updates').UpdatePost[]
+  export default posts
+}
+
+declare module 'virtual:updates-live' {
+  /** Whether there is a post to open. */
+  const live: boolean
+  export default live
+}
+
 declare module 'virtual:formula-pages' {
   /** The concept pages that write each formula, for formulas on more than one, by `texKey` (lib/formulaSymbols.ts). */
   const pages: Record<string, string[]>
@@ -188,6 +200,13 @@ declare module 'virtual:exam-guides' {
 declare module 'virtual:comprehension-checks' {
   const checks: string[]
   export default checks
+}
+
+declare module 'virtual:comprehension-questions' {
+  /** A concept's lowercased name → the folder that holds its questions. */
+  export const index: Record<string, string>
+  /** A folder's questions: a concept's lowercased name → its question files. */
+  export const loaders: Record<string, () => Promise<{ default: Record<string, string[]> }>>
 }
 
 declare module 'virtual:resource-timeline' {

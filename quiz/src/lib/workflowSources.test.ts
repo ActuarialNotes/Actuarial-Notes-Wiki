@@ -83,7 +83,8 @@ describe('the registry of sources', () => {
         expect(f, s.id).toBeDefined()
         if (column) expect(f!.kind === 'table' && f!.columns.some(c => c.key === column), s.id).toBe(true)
         expect(toolById(s.tool), s.id).toBeDefined()
-        expect(s.tool).not.toBe(spec.id)
+        // A tool fills its own input only where the reader chooses which: Column Arithmetic's answers, into its A or its B.
+        if (!s.shared) expect(s.tool).not.toBe(spec.id)
         expect(s.how).not.toBe('')
         expect(sourceById(spec.id, s.id)).toBe(s)
       }
@@ -108,6 +109,8 @@ describe('the registry of sources', () => {
     // A Trend Factor hands its trend to both of Two-Step Trend's on purpose.
     expect(sourcesFor('ratemaking.two_step_trend').filter(s => s.tool === 'ratemaking.trend_factor').every(s => !s.shared)).toBe(true)
     expect(shared('ratemaking.loss_ratio_method')).toEqual([])
+    // One column's answers fit both of the next one's columns, so neither is filled without being asked.
+    expect(shared('general.column_arithmetic')).toEqual(['rows.a<general.column_arithmetic', 'rows.b<general.column_arithmetic'])
   })
 
   it('knows what Insurer Return fills before OSFI’s filings have arrived', () => {

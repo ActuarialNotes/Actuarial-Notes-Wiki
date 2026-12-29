@@ -15,6 +15,14 @@ describe('searchTools', () => {
     expect(ids('YTM')[0]).toBe('finance.bond_yield')
   })
 
+  it('finds a tool by the plain words for what it works out', () => {
+    expect(ids('reserve')).toEqual(expect.arrayContaining(['reserving.chain_ladder', 'reserving.bornhuetter_ferguson', 'reserving.benktander', 'reserving.cape_cod', 'reserving.expected_claims']))
+    expect(ids('net present value')[0]).toBe('finance.present_value')
+    expect(ids('compound interest')).toEqual(expect.arrayContaining(['finance.interest_converter', 'finance.annuity']))
+    expect(ids('IELR')).toEqual(expect.arrayContaining(['reserving.cape_cod', 'reserving.expected_claims']))
+    expect(ids('how many claims for full credibility')[0]).toBe('credibility.full_credibility_standard')
+  })
+
   it('finds a tool by the question it answers', () => {
     expect(ids('what loss ratio do the rates allow')).toContain('ratemaking.permissible_loss_ratio')
   })

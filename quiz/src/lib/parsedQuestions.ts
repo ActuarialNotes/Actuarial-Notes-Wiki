@@ -9,8 +9,8 @@
 // The lists are shared: read them, never change them.
 
 import { fetchQuestionFilesFromGithub } from '@/lib/github'
-import { withCreditedLinks } from '@/lib/masteryCredit'
 import type { Question } from '@/lib/parser'
+import { withCredit } from '@/lib/partCredit'
 import { fetchAllBankFiles, fetchBankFiles, fetchBorrowedFiles, loadQuestionIndex } from '@/lib/questionBanks'
 import { banksFor, conceptQuestionCount, type QuestionScope } from '@/lib/questionIndex'
 import { sharedCopies } from '@/lib/sharedQuestions'
@@ -42,7 +42,7 @@ function loadBank(i: number): Promise<Bank> {
         const copies = entries ? sharedCopies(parseFiles(borrowed), { [label]: entries }) : []
         // An exam's own bank decides what each of its questions gives a full
         // point to, so a bank is worked out whole, with its copies.
-        const credited = withCreditedLinks([...own, ...copies])
+        const credited = withCredit([...own, ...copies])
         return { own: credited.slice(0, own.length), copies: credited.slice(own.length) }
       })
     // A failed load is tried again by the next surface that asks.

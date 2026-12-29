@@ -13,7 +13,7 @@
 // --covers makes the two covers alone.
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -45,6 +45,9 @@ async function appModules() {
     stdin: {
       contents: `export * from './src/lib/printBook'
         export { bookDistributions } from './src/lib/printDistributions'
+        export { workbookProblems } from './src/data/workbookProblems'
+        export { parseQuestion } from './src/lib/questionParser'
+        export { normalizeVaultMath } from './src/lib/vaultMath'
         export { remarkDisplayFormulaBoxes } from './src/lib/displayMath'
         export { examAccentVivid } from './src/lib/examColors'
         export { examMonogram } from './src/lib/examLogo'
@@ -58,7 +61,7 @@ async function appModules() {
   })
   return import(`data:text/javascript;base64,${Buffer.from(out.outputFiles[0].text).toString('base64')}`)
 }
-const { buildBook, bookFormulas, bookDistributions, standardNormalCdf, calculatorExamples, keyCaps, CALCULATOR_SETUP, remarkDisplayFormulaBoxes, toSlug, SITE_ORIGIN, CONCEPT_HREF, examAccentVivid, examMonogram, wikiExamIdToProgressKey } = await appModules()
+const { buildBook, workbookProblems, parseQuestion, normalizeVaultMath, bookFormulas, bookDistributions, standardNormalCdf, calculatorExamples, keyCaps, CALCULATOR_SETUP, remarkDisplayFormulaBoxes, toSlug, SITE_ORIGIN, CONCEPT_HREF, examAccentVivid, examMonogram, wikiExamIdToProgressKey } = await appModules()
 
 const EXAM_KEY = wikiExamIdToProgressKey(EXAM.match(/^(?:Exam )?(.+?) \(/)?.[1] ?? '')
 const ACCENT = examAccentVivid(EXAM_KEY) ?? '#000'
@@ -173,6 +176,25 @@ for (const [i, part] of book.parts.entries())
   for (const c of part.concepts)
     concepts.push({ name: c.name, part: i, html: html(c.markdown), qr: await QRCode.toString(conceptUrl(c.name), { type: 'svg', margin: 0, errorCorrectionLevel: 'L' }) })
 
+// ── The questions beside the notes: each concept's comprehension questions, then its problems ──
+const checksIn = path.join(VAULT, 'comprehension-questions', `exam-${shortCode.toLowerCase()}`)
+const checks = (existsSync(checksIn) ? readdirSync(checksIn).filter(f => f.endsWith('.md')).sort() : []).map(f => {
+  const q = parseQuestion(readFileSync(path.join(checksIn, f), 'utf8'))
+  if (!q || q.type !== 'multiple-choice' || !q.options.some(o => o.key === q.answer)) throw new Error(`${f} isn't a question with a key`)
+  return q
+})
+const small = md => html(normalizeVaultMath(md))
+for (const c of concepts) {
+  const asked = checks.filter(q => q.wiki_link[0].replace(/\+/g, ' ') === `Concepts/${c.name}`).map(q => ({
+    group: 'Check your understanding', answer: q.answer,
+    html: `${small(q.stem)}<div class="opts${q.options.every(o => o.text.length < 20) ? ' two' : ''}">${q.options.map(o => `<div><b>${o.key}</b>${small(o.text)}</div>`).join('')}</div>`,
+  }))
+  const worked = workbookProblems(shortCode, c.name).map(p => ({ group: 'Work it out', answer: p.answer, html: small(p.question) }))
+  c.exercises = [...asked, ...worked].map((e, i) => ({ ...e, html: `<div class="q"><b>${i + 1}</b><div>${e.html}</div></div>` }))
+}
+const exerciseCount = concepts.reduce((n, c) => n + c.exercises.length, 0)
+if (exerciseCount && concepts.some(c => !c.exercises.length)) throw new Error(`No questions for ${concepts.filter(c => !c.exercises.length).map(c => c.name).join(', ')}`)
+
 const z = Array.from({ length: 35 }, (_, r) => `<tr><th>${(r / 10).toFixed(1)}</th>${
   Array.from({ length: 10 }, (_, c) => `<td>${standardNormalCdf(r / 10 + c / 100).toFixed(4)}</td>`).join('')}</tr>`).join('')
 
@@ -208,6 +230,12 @@ const formulaBlocks = sheet.map(o => `<h2>${esc(o.name)}</h2>${o.concepts.map(c 
   `<div class="f${f.main ? ' main' : ''}">${f.section && f.section !== c.formulas[i - 1]?.section ? `<small>${inline(f.section)}</small>` : ''}${tex(`\\displaystyle ${f.tex}`)}</div>`).join('')}`).join('')}`).join('')
 const formulaPage = page('left sheet', '<header><h1 data-ref="formulas">Formula sheet</h1><div class="where">Main formulas are shaded.<br>The number is the concept\'s page.</div></header><div class="three"><div></div><div></div><div></div></div>')
 
+/** The answers, a concept at a time, over two facing pages. */
+const half = Math.ceil(concepts.length / 2)
+const answerPages = exerciseCount ? [concepts.slice(0, half), concepts.slice(half)].map((run, side) => page(`${side ? 'right' : 'left'} plain key-page`,
+  `<h1${side ? '' : ' data-ref="answers"'}>Answers</h1><div class="answers">${run.map((c, i) => `<div><h3><span>${esc(c.name)}</span><i data-page="${i + side * half}"></i></h3><p>${
+    c.exercises.map((e, k) => `<span><b>${k + 1}</b> ${esc(e.answer)}</span>`).join(' ')}</p></div>`).join('')}</div>`)) : []
+
 const css = `${fontCss}
 @page{size:8.5in 11in;margin:0}
 *{box-sizing:border-box}
@@ -226,6 +254,13 @@ header .where{font-size:8.5pt;text-align:right;line-height:1.2;white-space:nowra
 .notes b{color:${INK};font-size:10.5pt;font-weight:700}
 .notes .key{margin-left:auto;font-size:8.3pt;text-align:right}
 .lines{flex:1;min-height:0}.lines div{height:.28in;border-bottom:.6pt solid ${RULE}}
+.work{flex:1;min-height:0;display:grid;grid-template-columns:3.4in 3.4in;gap:.3in;margin-top:.1in;border-top:1.5pt solid ${INK};padding-top:4pt}
+.work>div{display:flex;flex-direction:column;min-height:0}.work h2{font-size:10.5pt;line-height:15pt;flex:none}.work .lines{margin-top:-2pt}
+.q{display:grid;grid-template-columns:12pt 1fr;font-size:8.8pt;line-height:1.27;padding:3pt 0 6pt;flex:1 0 auto}.q>b{color:${INK}}.q .katex{font-size:1.03em}
+.opts{padding-top:2pt;display:grid;gap:1.2pt 6pt}.opts.two{grid-template-columns:1fr 1fr}.opts>div{display:grid;grid-template-columns:11pt 1fr}.opts b{font-weight:600}
+.keyline{position:absolute;bottom:.27in;font-size:8.3pt;max-width:6.6in;white-space:nowrap}.left .keyline{right:.85in}.right .keyline{left:.85in}
+.key-page.plain{padding-top:.5in}.key-page h1{font-size:24pt;margin-bottom:.1in}.answers{columns:2;column-gap:.4in;column-fill:auto;height:9.2in;font-size:8.8pt;line-height:1.28}
+.answers>div{break-inside:avoid;padding-bottom:5.5pt}.answers h3{display:flex;margin:0;font-size:9pt;color:${INK}}.answers h3 i{font-style:normal;color:#000}.answers p span{white-space:nowrap;margin-right:4pt}.answers p b{font-weight:600;color:${INK}}
 .foot{position:absolute;bottom:.27in;font-size:8.5pt;font-weight:600}
 .left .foot{left:.55in}.right .foot{right:.55in}
 .qr{position:absolute;bottom:.6in;right:.55in;background:#fff;padding:.09in 0 .07in .1in;display:flex;gap:.08in;align-items:flex-end;font-size:7.6pt;line-height:1.2;text-align:right}
@@ -279,12 +314,12 @@ const notes = '<div class="notes"><div class="bar"><b>Notes</b><span class="key"
 const where = i => `${esc(bookName)}<br>${esc(book.parts[i].name)}`
 const spread = (c, n) => ['left', 'right'].map(side => page(`${side} concept`,
   `<header><h1>${esc(c.name)}</h1><div class="where">${where(c.part)}</div></header>
-   <div class="cols"><div class="col"></div><div class="col"></div></div>${notes}`,
+   <div class="cols"><div class="col"></div><div class="col"></div></div>${c.exercises.length ? '<div class="work"><div class="ask"></div><div><h2>Notes</h2><div class="lines"></div></div></div><div class="key keyline"></div>' : notes}`,
   side === 'right' ? `<div class="qr"><div>Practice<br>online</div>${c.qr}</div>` : '').replace('<section', `<section data-n="${n}"`)).join('')
 const tocLines = i => concepts.map((c, n) => (c.part === i ? `<div><i></i><span>${esc(c.name)}</span><b data-page="${n}"></b></div>` : '')).join('')
 const referenceName = calculator.length ? 'Calculator keys' : 'Standard normal table'
 const toc = book.parts.map((p, i) => `<h2>${esc(p.name)}</h2>${tocLines(i)}`).join('')
-  + `<h2>Reference</h2>${[distributions.length && ['Probability distributions', 'dist'], ['Formula sheet', 'formulas'], [referenceName, 'reference'], ['Index', 'index']]
+  + `<h2>Reference</h2>${[distributions.length && ['Probability distributions', 'dist'], ['Formula sheet', 'formulas'], exerciseCount && ['Answers', 'answers'], [referenceName, 'reference'], ['Index', 'index']]
     .filter(Boolean).map(([name, ref]) => `<div><span>${name}</span><b data-at="${ref}"></b></div>`).join('')}`
 
 const title = `<div style="flex:1"><h1 style="font-size:56pt;margin:0">${esc(bookName)}</h1><p style="font-size:22pt;line-height:1.2;margin-top:.12in">${esc(subject)}<br>Workbook</p></div>
@@ -302,7 +337,7 @@ const index = [...concepts.keys()].sort((a, b) => concepts[a].name.replace(/^The
 const pages = page('right plain blank', title) + page('left blank', colophon)
   + page('right plain', `<h1>Contents</h1><div class="toc">${toc}</div>`)
   + book.parts.map((p, i) => opener(p, i) + concepts.map((c, n) => (c.part === i ? spread(c, n) : '')).join('')).join('')
-  + distributionPages.join('') + formulaPage + reference(page)
+  + distributionPages.join('') + formulaPage + answerPages.join('') + reference(page)
   + page('right plain', `<h1 data-ref="index">Index</h1><div class="toc">${index.map(n => `<div><span>${esc(concepts[n].name)}</span><b data-page="${n}"></b></div>`).join('')}</div>`)
   + page('left', `<header><h1 style="font-size:14pt">Notes</h1></header>${notes.replace('<b>Notes</b>', '')}`)
 
@@ -315,6 +350,52 @@ function layout({ sources, maxHeight }) {
   const byName = new Map(sources.map((s, n) => [s.name.toLowerCase(), n]))
   const measure = document.getElementById('measure')
   const report = []
+  /** The questions down the left of each foot, the check on one page and the problems on the next where they fit. */
+  const ask = (source, pages) => {
+    const blocks = source.exercises.map(e => {
+      const t = document.createElement('template'); t.innerHTML = e.html
+      return Object.assign(t.content.firstElementChild, { group: e.group })
+    })
+    const size = blocks.map(b => { const at = pages[0].querySelector('.ask'); at.append(b); b.style.flex = 'none'; const h = b.getBoundingClientRect().height; b.style.flex = ''; b.remove(); return h })
+    const room = p => p.querySelector('.work').getBoundingClientRect().height - 8
+    const cost = list => list.reduce((h, i, k) => h + size[i] + (k === 0 || blocks[i].group !== blocks[list[k - 1]].group ? 20 : 0), 0)
+    const all = blocks.map((_, i) => i)
+    const first = all.filter(i => blocks[i].group === blocks[0].group), then = all.filter(i => !first.includes(i))
+    const greedy = on => {
+      const lists = on.map(() => [])
+      let p = 0
+      for (const i of all) {
+        while (p < on.length && cost([...lists[p], i]) > room(on[p])) p++
+        if (p === on.length) return null
+        lists[p].push(i)
+      }
+      return lists
+    }
+    let on = pages.slice(-2)
+    let lists = cost(first) <= room(on[0]) && cost(then) <= room(on[1]) ? [first, then] : greedy(on)
+    if (!lists) { // a spread of its own, all questions and notes
+      const extra = on.map(p => p.cloneNode(true))
+      extra[0].classList.add('more')
+      on[1].querySelector('.qr').remove()
+      for (const p of extra) { p.querySelector('.cols').remove(); p.querySelector('.work').style.borderTop = '0' }
+      on[1].after(...extra)
+      pages.push(...extra)
+      // The check goes under the concept if it fits there, the problems get the room.
+      on = [...on, ...extra]
+      lists = cost(first) <= room(on[0]) ? [first, [], ...then.map(i => [i])] : cost(first) <= room(on[1]) ? [[], first, ...then.map(i => [i])] : null
+      if (!lists || lists.length !== 4) lists = [[], [], first, then]
+    }
+    lists.forEach((list, k) => {
+      const at = on[k].querySelector('.ask')
+      if (!list.length) { // no questions here: the notes take the width
+        const work = on[k].querySelector('.work'); at.remove(); work.style.gridTemplateColumns = '1fr'
+      }
+      list.forEach((i, j) => {
+        if (j === 0 || blocks[i].group !== blocks[list[j - 1]].group) { const h = document.createElement('h2'); h.textContent = blocks[i].group; at.append(h) }
+        at.append(blocks[i])
+      })
+    })
+  }
   const place = (source, n, tight) => {
     measure.classList.toggle('tight', tight === true)
     measure.innerHTML = source.html
@@ -399,7 +480,8 @@ function layout({ sources, maxHeight }) {
     cols.forEach((list, c) => list.forEach(i => slots[c].append(blocks[i])))
     if (tight === true) for (const p of pages) p.classList.add('tight')
     for (const p of pages) p.querySelector('.cols').style.height = `${H}px`
-    const wide = pages.flatMap(p => [...p.querySelectorAll('.col>*')]).filter(b => b.scrollWidth > b.clientWidth + 1).length
+    if (source.exercises.length) ask(source, pages)
+    const wide = pages.flatMap(p => [...p.querySelectorAll('.col>*, .q>div, .opts>div')]).filter(b => b.scrollWidth > b.clientWidth + 1).length
     report[n] = { name: source.name, height: H, over: H > maxHeight, wide, tight: tight === true, pages: pages.length }
   }
   sources.forEach((source, n) => place(source, n, false))
@@ -491,6 +573,8 @@ function layout({ sources, maxHeight }) {
     if (!fits()) short.push(list.closest('.page').querySelector('h1').textContent)
   }
   for (const b of document.querySelectorAll('[data-page]')) b.textContent = pageOf[b.dataset.page]
+  for (const a of document.querySelectorAll('.answers')) if (a.scrollWidth > a.clientWidth + 1) short.push('Answers')
+  for (const a of document.querySelectorAll('.ask')) if (a.scrollHeight > a.clientHeight + 2) short.push(`${a.closest('.page').querySelector('h1').textContent}'s questions`)
   const refs = {}
   for (const h of document.querySelectorAll('[data-ref]')) refs[h.dataset.ref] = all.indexOf(h.closest('.page')) + 1
   for (const b of document.querySelectorAll('[data-at]')) b.textContent = refs[b.dataset.at]
@@ -502,7 +586,7 @@ function layout({ sources, maxHeight }) {
 
 /** What the covers tick, and the box: only what is in this book. */
 const included = [`${count} concepts`, `${(book.parts.flatMap(p => p.concepts).map(c => c.markdown).join('\n').match(/^> \[!example\]/gm) ?? []).length} worked examples`,
-  'Formula sheet', ...(distributions.length ? ['Probability distributions'] : []), referenceName, 'Ruled notes on every spread']
+  ...(exerciseCount ? [`${exerciseCount} questions to work`] : []), 'Formula sheet', ...(distributions.length ? ['Probability distributions'] : []), referenceName, 'Ruled notes on every spread']
 /** The app's checkmark (components/CheckMark.tsx): a filled disc and its tick, white so it reads on black. */
 const CHECK = fill => `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="${fill}"/><path d="M6.6 12.4L10.3 16.1L17.4 8.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`
 
@@ -519,7 +603,7 @@ try {
     await tab.evaluate(() => Promise.all(['400 10px Book', '600 10px Book', '700 10px Book', 'italic 10px Book', ...[...document.fonts].map(f => `${f.style} ${f.weight} 10px "${f.family.replace(/"/g, '')}"`)].map(f => document.fonts.load(f, 'aθ'))))
     // 11in less the margins, the header and at least 1.6in of notes.
     const MAX = Math.round((11 - 1 - 0.55 - 0.23 - 1.6) * 96)
-    const result = await tab.evaluate(layout, { sources: concepts.map(({ name, html }) => ({ name, html })), maxHeight: MAX })
+    const result = await tab.evaluate(layout, { sources: concepts.map(({ name, html, exercises }) => ({ name, html, exercises })), maxHeight: MAX })
     await tab.evaluate(() => Promise.all([...document.images].map(i => i.decode())))
     await tab.pdf({ path: path.join(OUT, 'interior.pdf'), preferCSSPageSize: true, printBackground: true })
     return result
@@ -576,7 +660,7 @@ try {
   const back = cover(`<p style="font-size:34pt;font-weight:700;line-height:1.1;max-width:6in">Every concept on the syllabus, with room to write.</p>
     <div style="margin-top:.5in;display:grid;gap:.2in;max-width:5.6in;font-size:16pt"><p>Concepts in syllabus order, each with its definition, formulas and worked examples.</p>
     <p>${distributions.length ? `${distributions.length} distributions on two facing pages, each with a plot, its mean and its variance.` : 'BA II Plus keys for loans, bonds, annuities and net present value.'}</p>
-    <p>A formula sheet in syllabus order, with the page each formula is taught on.</p>
+    ${exerciseCount ? '<p>Questions beside your notes on every concept, with an answer key at the back.</p>' : ''}<p>A formula sheet in syllabus order, with the page each formula is taught on.</p>
     <p>Scan the code on any concept to practice it online.</p><p>Lies flat on your desk.</p></div>
     <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end"><div>${name}<p style="font-size:10pt;margin-top:.2in;max-width:3.6in">Independent of the examining bodies, and not endorsed by them. Text and figures CC BY-SA 4.0.</p></div>
     <div style="width:2in;height:1.2in;background:#fff"></div></div>`)

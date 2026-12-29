@@ -6,13 +6,14 @@ Year: "2025"
 date: "2025"
 Type: "Report"
 Code: "CFE201-118-27"
+Topics: "Artificial intelligence"
 Available from: "[mckinsey.com](https://www.mckinsey.com/capabilities/quantumblack/our-insights/seizing-the-agentic-ai-advantage)"
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:4f41654bf197da7388585554e5bdd84e0c4101bda860ce2cfcf3d4bf5f768a7a
+  content_hash: sha256:35c23d7ca15aab558ba69612a629d72431469b3d7e7def41d77c2f49373d1187
   sources: []
   open_findings: 0
   open_critical: 0

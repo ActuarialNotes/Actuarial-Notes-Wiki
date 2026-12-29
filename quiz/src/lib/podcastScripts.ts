@@ -72,8 +72,12 @@ export function openingUnits(markdown: string): OpeningUnit[] {
   const units: OpeningUnit[] = []
   let i = 0
   // Skip a leading breadcrumb (`[[Exam]] / …`), a leading figure (`![[Media/Figures/…]]`,
-  // which a concept page opens with — conceptRecipes' `pageOpening` skips it too) and blank lines.
-  while (i < lines.length && (lines[i].trim() === '' || /^\[\[[^\]]*\]\][^\n]* \/ /.test(lines[i]) || /^\s*!\[\[[^\]]*\]\]\s*$/.test(lines[i]))) i++
+  // which a concept page opens with — conceptRecipes' `pageOpening` skips it too), a leading
+  // `[!why]` card (likewise) and blank lines.
+  while (i < lines.length && (lines[i].trim() === '' || /^\[\[[^\]]*\]\][^\n]* \/ /.test(lines[i]) || /^\s*!\[\[[^\]]*\]\]\s*$/.test(lines[i]) || /^>\s*\[!why\]/i.test(lines[i]))) {
+    if (/^>/.test(lines[i])) while (i < lines.length && /^>/.test(lines[i])) i++
+    else i++
+  }
   for (; i < lines.length; i++) {
     const line = lines[i]
     // A line that is all bold (`**Read More**`) is a heading by another name.

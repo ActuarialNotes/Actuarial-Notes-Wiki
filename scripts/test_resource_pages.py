@@ -242,6 +242,15 @@ class FolderTest(unittest.TestCase):
         ts = dict(re.findall(r"^\s*'?([A-Za-z ]+?)'?: '(\w+)',", block, re.M))
         self.assertEqual(ts, rf.TYPE_FOLDER)
 
+    def test_the_app_keeps_the_same_topics(self):
+        import re
+        path = os.path.join(rl.ROOT, "quiz", "src", "lib", "resourceTopics.ts")
+        with open(path, encoding="utf-8") as fh:
+            src = fh.read()
+        block = src[src.index("export const RESOURCE_TOPICS"):]
+        block = block[block.index("= ["):block.index("]", block.index("= ["))]
+        self.assertEqual(tuple(re.findall(r"'([^']+)'", block)), rl.TOPICS)
+
     def test_a_page_outside_books_must_match_its_type(self):
         report = rl.Report()
         page = rl.parse_page("Resources/Reports/X.md", '---\nTitle: "X"\nType: "Paper"\n---\n')

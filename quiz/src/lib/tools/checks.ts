@@ -339,6 +339,284 @@ CHECKS.push(
   }),
 )
 
+// Friedland, Chapter 5: the 15-claim listing of Table 5, and each of the four
+// triangles the chapter builds from it by hand.
+const listing = F.ch5_table_5
+CHECKS.push(
+  ...[
+    { key: 'ch5_table_8' as const, table: 'table_8', measure: 'paid', what: 'cumulative paid claims' },
+    { key: 'ch5_table_10' as const, table: 'table_10', measure: 'case', what: 'case outstanding' },
+    { key: 'ch5_table_11' as const, table: 'table_11', measure: 'reported', what: 'reported claims' },
+    { key: 'ch5_table_12' as const, table: 'table_12', measure: 'count', what: 'reported claim counts' },
+  ].map(({ key, table, measure, what }) => {
+    const printed = (F[key].tables as Record<string, { origins: string[]; ages: number[]; values: (number | null)[][] }>)[table]
+    return {
+      tool: 'reserving.claim_triangle',
+      source: friedlandRef(F[key]),
+      cases: [{
+        name: `${table.replace('table_', 'Table ')}, ${what} from the Table 5 listing`,
+        input: { measure, valuation: `${listing.years[listing.years.length - 1]}-12-31`, rows: listing.rows },
+        expect: printed.values.flatMap((row, i) => row.flatMap((value, j) => (value === null ? [] : [{
+          what: `${printed.origins[i]} at ${printed.ages[j]}`,
+          printed: value,
+          tolerance: 1e-9,
+          actual: (res: ToolResult) => (res.values.triangle as { values: (number | null)[][] }).values[i][j] ?? NaN,
+        }]))),
+      }],
+    }
+  }),
+)
+
+// Friedland, Chapter 15: the annual monitoring test. The exhibit prints its
+// percentages to a tenth of a percent and its claims to the thousand, and the
+// expected emergence it prints agrees with those to the thousand. Its total
+// actual emergence (407) is left out: the origins' printed claims sum to 408,
+// the exhibit having totalled them before rounding.
+const monitoring = F.ch15_exhibit4_sheet3
+CHECKS.push({
+  tool: 'reserving.expected_emergence',
+  source: friedlandRef(monitoring),
+  cases: [{
+    name: 'Columns (7) to (9), actual and expected emergence in 2008',
+    input: { basis: 'reported', rows: monitoring.rows.map(({ origin, ultimate, start, p_start, p_end, end }) => ({ origin, ultimate, start, p_start, p_end, end })) },
+    expect: [
+      ...monitoring.rows.flatMap((r, k) => [
+        { what: `${r.origin} expected`, printed: r.expected, tolerance: DOLLAR, actual: (res: ToolResult) => values(res, 'expected')[k] },
+        { what: `${r.origin} actual`, printed: r.actual, tolerance: 1e-9, actual: (res: ToolResult) => values(res, 'actual')[k] },
+        { what: `${r.origin} difference`, printed: r.difference, tolerance: DOLLAR, actual: (res: ToolResult) => values(res, 'difference')[k] },
+      ]),
+      { what: 'total expected', printed: monitoring.totals.expected, tolerance: DOLLAR, actual: res => Number(res.values.total_expected) },
+    ],
+  }],
+})
+
+// Friedland, Chapter 11: ultimate claims as counts times severities. Exhibit I
+// prints its severities in dollars and its claims in $000, and multiplies a
+// severity and a count it carries unrounded, so an ultimate is held to half a
+// claim at the printed severity, half a dollar on every claim, and the printed
+// thousand. Exhibits III and IV print dollars, and their counts are a
+// frequency times an exposure, printed whole: half a claim at the severity.
+const fs7 = F.ch11_exhibit1_sheet7
+const fs8 = F.ch11_exhibit1_sheet8
+const fsRounding = (r: { counts: number; severity: number }) => 0.5 + (0.5 * r.severity + 0.5 * r.counts) / 1000
+CHECKS.push(
+  {
+    tool: 'reserving.frequency_severity',
+    source: friedlandRef(fs7),
+    cases: [{
+      name: 'Column (7), ultimate claims of the auto collision insurer by accident half-year',
+      input: { rows: fs7.rows.map(({ origin, counts, severity }) => ({ origin, counts, severity })) },
+      expect: [
+        ...fs7.rows.map((r, k) => ({ what: `${r.origin} ultimate ($000)`, printed: r.ultimate, tolerance: fsRounding(r), actual: (res: ToolResult) => values(res, 'ultimate')[k] / 1000 })),
+        { what: 'total claim counts', printed: fs7.totals.counts, tolerance: 1e-9, actual: res => Number(res.values.total_counts) },
+        { what: 'total ultimate ($000)', printed: fs7.totals.ultimate, tolerance: fs7.rows.reduce((s, r) => s + fsRounding(r), 0), actual: res => Number(res.values.total_ultimate) / 1000 },
+      ],
+    }],
+  },
+  {
+    tool: 'reserving.frequency_severity',
+    source: friedlandRef(fs8),
+    cases: [{
+      // Sheet 8's reported claims are printed to the thousand too: half a thousand more.
+      name: 'Column (6), the IBNR those ultimates leave over reported claims',
+      input: { rows: fs7.rows.map(({ origin, counts, severity }, k) => ({ origin, counts, severity, reported: fs8.rows[k].reported * 1000 })) },
+      expect: fs8.rows.map((r, k) => ({ what: `${r.origin} IBNR ($000)`, printed: r.ibnr, tolerance: fsRounding(fs7.rows[k]) + 0.5, actual: (res: ToolResult) => values(res, 'ibnr')[k] / 1000 })),
+    }],
+  },
+  ...[F.ch11_exhibit3_sheet10, F.ch11_exhibit4_sheet3].map(exhibit => {
+    const line = (n: number) => (exhibit.rows as Record<string, { values: number[] }>)[String(n)].values
+    return {
+      tool: 'reserving.frequency_severity',
+      source: friedlandRef(exhibit),
+      cases: [{
+        name: 'Lines (5) and (8), projected ultimate claims and estimated IBNR',
+        input: { rows: exhibit.origins.map((origin, k) => ({ origin, counts: line(3)[k], severity: line(4)[k], reported: line(6)[k] })) },
+        expect: exhibit.origins.flatMap((origin, k) => [
+          { what: `${origin} ultimate`, printed: line(5)[k], tolerance: 0.5 * line(4)[k] + DOLLAR, actual: (res: ToolResult) => values(res, 'ultimate')[k] },
+          { what: `${origin} IBNR`, printed: line(8)[k], tolerance: 0.5 * line(4)[k] + DOLLAR, actual: (res: ToolResult) => values(res, 'ibnr')[k] },
+        ]),
+      }],
+    }
+  }),
+)
+
+// Friedland, Chapter 12: the case outstanding development technique on U.S.
+// industry auto. The exhibit prints its paid claims incremental, so the check
+// adds them up into the cumulative triangle the tool takes. Friedland selects
+// the latest three years' simple average and projects on the three decimals he
+// prints, which is the tool's "3 decimals" choice.
+const co = F.ch12_exhibit1_sheet1
+const coUnpaid = F.ch12_exhibit1_sheet5
+const coInput = {
+  latest: 3,
+  rounding: 'three',
+  to_ultimate: F.ch12_exhibit1_sheet2.to_ultimate,
+  case: { origins: co.case.origins, ages: co.case.ages, values: co.case.values },
+  paid: {
+    origins: co.incremental_paid.origins,
+    ages: co.incremental_paid.ages,
+    values: co.incremental_paid.values.map(row => {
+      let running = 0
+      return row.map(v => (v === null ? null : (running += v)))
+    }),
+  },
+}
+CHECKS.push(
+  ...[
+    { exhibit: F.ch12_exhibit1_sheet2, key: 'paid_ratios', what: 'incremental paid claims to previous case outstanding' },
+    { exhibit: F.ch12_exhibit1_sheet3, key: 'case_ratios', what: 'case outstanding to previous case outstanding' },
+  ].map(({ exhibit, key, what }) => ({
+    tool: 'reserving.case_outstanding_development',
+    source: friedlandRef(exhibit),
+    cases: [{
+      name: `The latest three years' average ratio of ${what}`,
+      input: coInput,
+      expect: exhibit.latest_3.map((printed, k) => ({ what: `${co.case.ages[k]}–${co.case.ages[k + 1]}`, printed, tolerance: FACTOR, actual: (res: ToolResult) => values(res, key)[k] })),
+    }],
+  })),
+  {
+    tool: 'reserving.case_outstanding_development',
+    source: friedlandRef(coUnpaid),
+    cases: [{
+      name: 'Columns (4), (6) and (7), projected ultimate claims, IBNR and the unpaid claim estimate',
+      input: coInput,
+      expect: [
+        ...coUnpaid.rows.flatMap((r, k) => [
+          { what: `${r.origin} ultimate`, printed: r.ultimate, tolerance: DOLLAR, actual: (res: ToolResult) => values(res, 'ultimate')[k] },
+          { what: `${r.origin} IBNR`, printed: r.ibnr, tolerance: DOLLAR, actual: (res: ToolResult) => values(res, 'ibnr')[k] },
+          { what: `${r.origin} unpaid`, printed: r.unpaid, tolerance: DOLLAR, actual: (res: ToolResult) => values(res, 'unpaid')[k] },
+        ]),
+        // Each origin is printed to the unit, and the total adds them before rounding.
+        { what: 'total ultimate', printed: coUnpaid.totals.ultimate, tolerance: 1 + 1e-6, actual: res => Number(res.values.total_ultimate) },
+        { what: 'total IBNR', printed: coUnpaid.totals.ibnr, tolerance: 1 + 1e-6, actual: res => Number(res.values.total_ibnr) },
+        { what: 'total unpaid', printed: coUnpaid.totals.unpaid, tolerance: 1 + 1e-6, actual: res => Number(res.values.total_unpaid) },
+      ],
+    }],
+  },
+)
+
+// Friedland, Chapter 13: the two Berquist-Sherman adjustments.
+type PrintedTriangle = { origins: string[]; ages: number[]; values: (number | null)[][] }
+const cells = (printed: PrintedTriangle, tolerance: (i: number, j: number, value: number) => number, read: (res: ToolResult) => (number | null)[][]) =>
+  printed.values.flatMap((row, i) => row.flatMap((value, j) => (value === null ? [] : [{
+    what: `${printed.origins[i]} at ${printed.ages[j]}`,
+    printed: value,
+    tolerance: tolerance(i, j, value),
+    actual: (res: ToolResult) => read(res)[i][j] ?? NaN,
+  }])))
+const triangleOf = (res: ToolResult) => (res.values.triangle as PrintedTriangle).values
+
+// The medical malpractice insurer's reported claims at the latest case
+// adequacy, from its reported, paid and open-count triangles and the 15% trend
+// the exhibit prints. Every cell, to the dollar.
+const bsCase = F.ch13_exhibit1_sheet6
+CHECKS.push({
+  tool: 'reserving.case_adequacy_adjustment',
+  source: friedlandRef(bsCase),
+  cases: [{
+    name: 'The adjusted reported claim triangle',
+    input: {
+      trend: bsCase.severity_trend,
+      reported: F.ch13_exhibit1_sheet1.reported,
+      paid: F.ch13_exhibit1_sheet2.paid,
+      open: F.ch13_exhibit1_sheet4.open_counts,
+    },
+    expect: [
+      ...cells(bsCase.adjusted_reported, () => DOLLAR, triangleOf),
+      ...cells(bsCase.adjusted_average_case, () => DOLLAR, res => res.values.average_case as (number | null)[][]),
+    ],
+  }],
+})
+
+// The auto bodily injury insurer's paid claims at the latest settlement rate.
+// The exhibit carries more decimals than it prints: its ultimate counts are
+// printed whole and its paid claims to the thousand. The adjusted closed
+// counts are held to half a claim on the ultimate count and half on the
+// printed figure. An adjusted paid cell is read off a curve whose slope is at
+// most the steepest b of its accident year times the cell, so it is held to
+// half a claim along that slope, half a thousand on each of the curve's two
+// points, and the printed thousand. The latest diagonal is not adjusted, and
+// is held exactly.
+const bsPaid = F.ch13_exhibit2_sheet1.paid
+const bsClosed = F.ch13_exhibit2_sheet2.closed_counts
+const bsCounts = F.ch13_exhibit2_sheet4.rows
+const steepest = bsPaid.values.map((row, i) => {
+  let b = 0
+  for (let j = 1; j < row.length && row[j] !== null; j++) {
+    b = Math.max(b, Math.abs(Math.log(row[j]! / row[j - 1]!) / (bsClosed.values[i][j]! - bsClosed.values[i][j - 1]!)))
+  }
+  return b
+})
+const onDiagonal = (i: number, j: number) => j === bsPaid.ages.length - 1 - i
+const bsSettlementInput = { paid: bsPaid, closed: bsClosed, rows: bsCounts.map(r => ({ origin: r.origin, counts: r.ultimate_counts })) }
+CHECKS.push(
+  {
+    tool: 'reserving.settlement_rate_adjustment',
+    source: friedlandRef(F.ch13_exhibit2_sheet5),
+    cases: [{
+      name: 'The adjusted closed claim counts',
+      input: bsSettlementInput,
+      expect: cells(F.ch13_exhibit2_sheet5.adjusted_closed_counts, (i, j) => (onDiagonal(i, j) ? 1e-9 : 1 + 1e-6), res => res.values.adjusted_closed as (number | null)[][]),
+    }],
+  },
+  {
+    tool: 'reserving.settlement_rate_adjustment',
+    source: friedlandRef(F.ch13_exhibit2_sheet8),
+    cases: [{
+      name: 'The adjusted paid claim triangle',
+      input: bsSettlementInput,
+      expect: cells(F.ch13_exhibit2_sheet8.adjusted_paid, (i, j, value) => (onDiagonal(i, j) ? 1e-9 : 0.5 + 1 + 0.5 * steepest[i] * value), triangleOf),
+    }],
+  },
+)
+
+// Friedland, Chapter 17: unpaid ULAE by the classical and Kittel techniques,
+// for XYZ Insurer (Exhibits I and II, each with all of the IBNR and with the
+// pure IBNR alone) and for PQR Insurer (Exhibit IV, Sheet 2, which prints both
+// techniques side by side, the classical in the first column of each line).
+type UlaeExhibit = {
+  rows: { year: string; paid_ulae: number; paid: number; reported?: number; average?: number; paid_ratio?: number; ratio: number }[]
+  totals: { paid_ratio?: number; ratio: number; average?: number }
+  lines: Record<string, { values: number[] }>
+}
+const ulaeLine = (exhibit: UlaeExhibit, n: number, column = 0) => exhibit.lines[String(n)].values[column]
+const ulaeRatios = (exhibit: UlaeExhibit, kittel: boolean) => [
+  ...exhibit.rows.map((r, k) => ({ what: `${r.year} ratio`, printed: kittel ? r.ratio : r.paid_ratio ?? r.ratio, tolerance: FACTOR, actual: (res: ToolResult) => values(res, 'ratios')[k] })),
+  { what: 'all-year ratio', printed: kittel ? exhibit.totals.ratio : exhibit.totals.paid_ratio ?? exhibit.totals.ratio, tolerance: FACTOR, actual: (res: ToolResult) => Number(res.values.all_year_ratio) },
+  ...(kittel ? exhibit.rows.map((r, k) => ({ what: `${r.year} average of paid and reported`, printed: r.average!, tolerance: DOLLAR, actual: (res: ToolResult) => values(res, 'bases')[k] })) : []),
+]
+const ulaeRows = (exhibit: UlaeExhibit, kittel: boolean) => exhibit.rows.map(r => (kittel ? { year: r.year, paid_ulae: r.paid_ulae, paid: r.paid, reported: r.reported } : { year: r.year, paid_ulae: r.paid_ulae, paid: r.paid }))
+const unpaidUlae = (what: string, printed: number) => [{ what, printed, tolerance: DOLLAR, actual: (res: ToolResult) => Number(res.values.unpaid_ulae) }]
+CHECKS.push(
+  ...[
+    { tool: 'reserving.ulae_classical', exhibit: F.ch17_exhibit1, kittel: false, selected: 5, held: 6, ibnr: 7, pure: 8, total: 9, onPure: 10 },
+    { tool: 'reserving.ulae_kittel', exhibit: F.ch17_exhibit2, kittel: true, selected: 8, held: 9, ibnr: 10, pure: 11, total: 12, onPure: 13 },
+  ].map(({ tool, exhibit, kittel, selected, held, ibnr, pure, total, onPure }) => {
+    const input = { rows: ulaeRows(exhibit, kittel), selected: ulaeLine(exhibit, selected), case: ulaeLine(exhibit, held), ibnr: ulaeLine(exhibit, ibnr) }
+    return {
+      tool,
+      source: friedlandRef(exhibit),
+      cases: [
+        { name: `The yearly ratios, and line (${total}), unpaid ULAE with all of the IBNR`, input, expect: [...ulaeRatios(exhibit, kittel), ...unpaidUlae('unpaid ULAE', ulaeLine(exhibit, total))] },
+        { name: `Line (${onPure}), unpaid ULAE with the pure IBNR alone`, input: { ...input, ibnr_basis: 'pure', pure: ulaeLine(exhibit, pure) }, expect: unpaidUlae('unpaid ULAE', ulaeLine(exhibit, onPure)) },
+      ],
+    }
+  }),
+  ...[false, true].map(kittel => {
+    const exhibit: UlaeExhibit = F.ch17_exhibit4_sheet2
+    const column = kittel ? 1 : 0
+    return {
+      tool: kittel ? 'reserving.ulae_kittel' : 'reserving.ulae_classical',
+      source: friedlandRef(F.ch17_exhibit4_sheet2),
+      cases: [{
+        name: `The yearly ratios, and line (11), unpaid ULAE by the ${kittel ? 'Kittel' : 'classical'} technique`,
+        input: { rows: ulaeRows(exhibit, kittel), selected: ulaeLine(exhibit, 8, column), case: ulaeLine(exhibit, 9, column), ibnr: ulaeLine(exhibit, 10, column) },
+        expect: [...ulaeRatios(exhibit, kittel), ...unpaidUlae('unpaid ULAE ($000)', ulaeLine(exhibit, 11, column))],
+      }],
+    }
+  }),
+)
+
 // Werner & Modlin: the loss ratio method's two worked indications, and the
 // classical credibility standard and square-root rule — the chapter's own
 // example and the three appendix exhibits that apply it.
@@ -392,6 +670,29 @@ CHECKS.push(
       name: `Row (${z}), the credibility of ${row(exhibit, claims)} claims`,
       input: { claims: row(exhibit, claims), standard: row(exhibit, standard) },
       expect: [{ what: 'Z', printed: row(exhibit, z), tolerance: PERCENT, actual: (r: ToolResult) => Number(r.values.z) }],
+    }],
+  })),
+)
+
+// Werner & Modlin's three indications, each blended with its complement at the
+// credibility the exhibit prints: Appendix A's indicated change with the
+// trended present rates indication, Appendix B's pure premium with the
+// regional one, and Appendix C's change with the countrywide indication.
+CHECKS.push(
+  ...[
+    { exhibit: W.a7_lr_indication, amounts: false, indication: 16, z: 17, complement: 18, weighted: 19 },
+    { exhibit: W.b5_pp_indication, amounts: true, indication: 8, z: 11, complement: 12, weighted: 13 },
+    { exhibit: W.c7_lr_indication, amounts: false, indication: 12, z: 15, complement: 16, weighted: 17 },
+  ].map(({ exhibit, amounts, indication, z, complement, weighted }) => ({
+    tool: 'ratemaking.credibility_weighting',
+    source: wernerRef(exhibit),
+    cases: [{
+      name: `Row (${weighted}), the credibility-weighted ${amounts ? 'pure premium' : 'indicated rate change'}`,
+      input: amounts
+        ? { kind: 'amount', z: row(exhibit, z), indication_amount: row(exhibit, indication), complement_amount: row(exhibit, complement) }
+        : { kind: 'change', z: row(exhibit, z), indication: row(exhibit, indication), complement: row(exhibit, complement) },
+      // A pure premium is printed to the cent, a rate change to a tenth of a percent.
+      expect: [{ what: 'credibility-weighted estimate', printed: row(exhibit, weighted), tolerance: amounts ? 0.005 + 1e-9 : PERCENT, actual: (r: ToolResult) => Number(r.values.weighted) }],
     }],
   })),
 )
@@ -462,6 +763,25 @@ CHECKS.push(
         { what: 'fixed expense provision', printed: W.a21_expenses.fixed_provision, tolerance: PERCENT, actual: (r: ToolResult) => Number(r.values.fixed_provision) },
         { what: 'variable expense provision', printed: W.a21_expenses.variable_provision, tolerance: PERCENT, actual: (r: ToolResult) => Number(r.values.variable_provision) },
       ],
+    }],
+  },
+  {
+    tool: 'general.column_arithmetic',
+    source: wernerRef(W.a21_expenses),
+    cases: [{
+      // Column c of each expense type: its three years of expenses over its three years of premium.
+      name: 'Rows (1)–(5) c, the three-year ratios',
+      input: {
+        operation: 'divide',
+        rows: W.a21_expenses.types.map(t => ({
+          label: t.type,
+          a: t.expenses.reduce((x, y) => x + y, 0),
+          b: t.premium.reduce((x, y) => x + y, 0),
+        })),
+      },
+      expect: W.a21_expenses.types.map((t, k) => (
+        { what: `${t.type}, three-year ratio`, printed: t.weighted, tolerance: PERCENT, actual: (r: ToolResult) => values(r, 'result')[k] }
+      )),
     }],
   },
   {
@@ -600,9 +920,9 @@ export function verifyCheck(check: ToolCheck): CheckMismatch[] {
 export const FILED_CHECKS: { tool: string; source: SourceRef; filings?: { count: number; from: string; to: string } }[] = [
   {
     tool: 'capital.mct_ratio',
-    filings: { count: 1909, from: '2023Q1', to: '2026Q2' },
+    filings: { count: 2037, from: '2023Q1', to: '2026Q3' },
     source: {
-      title: 'Every MCT and BAAT ratio filed with OSFI, Q1 2023 to Q2 2026 (1,909 filings)',
+      title: 'Every MCT and BAAT ratio filed with OSFI, Q1 2023 to Q3 2026 (2,037 filings)',
       url: 'https://open.canada.ca/data/en/dataset/4c6c515f-7c44-4bb6-ab56-c5f79f75f705',
       locator: 'PC4 page 10.00, lines 10–140',
     },

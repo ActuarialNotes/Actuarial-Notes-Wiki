@@ -243,8 +243,8 @@ foot, the search is a button at the top right, and the reader's city is chosen a
 - **The search** is a round button in the globe's top right corner, beside its full-screen button;
   it opens into a field across the top (title, company, city, level, area, exam or credential;
   every word must be found, accents and case aside: `matchJobs`, `?q=`), and its ✕ clears and closes it.
-- **The list's head** is three chips: **Remote N**, **Ready for me** (only for a reader with exams:
-  the postings every named exam of which is passed, `readyJobs`, `?ready=1`) and **Filter**. The
+- **The list's head** is two chips: **Remote N** and **Filter** (a third, *Ready for me*, was
+  removed on 2026-12-28; the globe still fills the cities it would have kept, `readyJobs`). The
   count under the title counts what the globe marks after all of them.
 - **All, Saved, Applied** are the list's tabs (`?list=saved`), each with its count, and **the sort**
   beside them cycles **Nearest** (only with a city chosen, and then first), **For you** (only with
@@ -259,7 +259,7 @@ foot, the search is a button at the top right, and the reader's city is chosen a
 - **Filter** picks one level and one practice area, each choice showing how many postings it would
   leave (`filterCounts`). The filter rides the address (`?level=&area=`). A posting whose words name
   no area shows only with no area chosen. **It is about the list it opens over**: every count, and
-  the Show button, is of what Remote, Ready for me and the search leave, and with a city tapped on the
+  the Show button, is of what Remote and the search leave, and with a city tapped on the
   globe the level, area and company are that city's own. A level or area none of those postings has
   isn't offered (`choicesIn`). Its **Location** row says that city, and choosing anything else there leaves
   it; its choices are the countries the postings are in and Canada's provinces and the US states

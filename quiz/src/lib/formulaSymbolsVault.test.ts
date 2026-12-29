@@ -4,7 +4,7 @@ import katex from 'katex'
 import { expect, it } from 'vitest'
 import sharedPages from 'virtual:formula-pages'
 import { conceptFormulas } from './formulaSheet'
-import { formulaSymbols, texKey, unexplained } from './formulaSymbols'
+import { formulaSymbols, rowProblem, texKey, unexplained } from './formulaSymbols'
 
 const DIR = resolve(__dirname, '../../../Concepts')
 const read = (name: string) => readFileSync(resolve(DIR, `${name}.md`), 'utf8')
@@ -22,8 +22,10 @@ it('explains the vault’s formulas in words that typeset', () => {
       if (notes.length > 0) explained++
       for (const n of notes) {
         n.symbols.forEach(s => math.add(s))
-        // A link, a held piece or half a formula left in a row is a misread.
-        if (/\[\[|[\uE000\uE001]|\*\*/.test(n.text) || (n.text.replace(/\\\$/g, '').match(/\$/g)?.length ?? 0) % 2) broken.add(`${file}: ${n.text}`)
+        // Half a sentence, markup or a word true of any symbol is a misread: the
+        // reader drops these itself, and a row put together later has to pass too.
+        const problem = n.via === 'standard' ? null : rowProblem(n.text)
+        if (problem) broken.add(`${file}: ${n.symbols.join()} "${n.text}" ${problem}`)
         for (const m of n.text.replace(/\\\$/g, '').matchAll(/\$([^$]+)\$/g)) math.add(m[1]!)
       }
     }

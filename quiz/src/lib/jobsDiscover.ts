@@ -276,7 +276,7 @@ export function saveSeenJobs(ids: readonly string[]): void {
   try { localStorage.setItem(SEEN_KEY, JSON.stringify(ids)) } catch { /* storage full or off: the next visit is a first one */ }
 }
 
-// ── The list beside the globe: search, Ready for me and the order ───────────
+// ── The list beside the globe: search and the order ─────────────────────────
 
 /**
  * The words a posting is found by: its title, employer, where it is, its
@@ -339,16 +339,15 @@ export function sortJobs(jobs: readonly JobPosting[], sort: JobSort, opts: { exa
   return [...jobs].sort(byNew)
 }
 
-/** The list's own state in the address: the search, Remote, Ready for me, the sort and the tab. */
+/** The list's own state in the address: the search, Remote, the sort and the tab. */
 export type JobTab = 'all' | 'saved' | 'applied'
-export interface JobListState { q: string; remote: boolean; ready: boolean; sort: JobSort | null; tab: JobTab }
+export interface JobListState { q: string; remote: boolean; sort: JobSort | null; tab: JobTab }
 
 export function readJobList(params: URLSearchParams): JobListState {
   const sort = params.get('sort'), tab = params.get('list')
   return {
     q: (params.get('q') ?? '').slice(0, 120),
     remote: params.get('remote') === '1',
-    ready: params.get('ready') === '1',
     sort: JOB_SORTS.includes(sort as JobSort) ? sort as JobSort : null,
     tab: tab === 'saved' || tab === 'applied' ? tab : 'all',
   }
@@ -358,7 +357,6 @@ export function writeJobList(params: URLSearchParams, list: Partial<JobListState
   const next = new URLSearchParams(params)
   if (list.q !== undefined) { if (list.q.trim()) next.set('q', list.q); else next.delete('q') }
   if (list.remote !== undefined) { if (list.remote) next.set('remote', '1'); else next.delete('remote') }
-  if (list.ready !== undefined) { if (list.ready) next.set('ready', '1'); else next.delete('ready') }
   if (list.sort !== undefined) { if (list.sort) next.set('sort', list.sort); else next.delete('sort') }
   if (list.tab !== undefined) { if (list.tab !== 'all') next.set('list', list.tab); else next.delete('list') }
   return next

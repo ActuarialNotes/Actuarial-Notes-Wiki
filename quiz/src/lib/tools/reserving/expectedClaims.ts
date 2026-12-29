@@ -11,7 +11,7 @@ export const expectedClaims: ToolSpec = {
   name: 'Expected Claims',
   area: 'reserving',
   answers: "What's the a priori ultimate?",
-  aka: ['ELR', 'a priori', 'expected loss ratio'],
+  aka: ['ELR', 'a priori', 'expected loss ratio', 'reserve', 'unpaid claims', 'IELR', 'initial expected loss ratio'],
   fields: [
     { kind: 'number', key: 'elr', bank: ['loss-ratio'], label: 'Expected loss ratio', symbol: 'ELR', unit: 'percent', judgment: true, min: 0, max: 3, sliderMax: 1.5, step: 0.005, default: 0.65, description: 'The a priori expected claim ratio, as a decimal.' },
     {

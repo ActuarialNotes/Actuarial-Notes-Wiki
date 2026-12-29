@@ -1,7 +1,7 @@
 # The printed workbooks
 
 Each is a coil-bound US Letter **workbook** (the maintainer's name for them, 2026-12-27) of one exam's concepts, with ruled notes at
-the foot of every spread and its formula sheet at the back. Exam P (72 concepts, 170 pages) and Exam FM (90 concepts, 202 pages) are ready to print, 2026-12-27. Together, in a box, they are the
+the foot of every spread and its formula sheet at the back. Exam P (73 concepts, 174 pages) and Exam FM (90 concepts, 216 pages, 450 questions) are ready to print, 2026-12-27. Together, in a box, they are the
 **Preliminary Actuarial Exam Starter Pack**. Built, not yet printed or sold.
 
 ```bash
@@ -16,6 +16,7 @@ npm run book:box -- book-out/p book-out/fm         # the box's artwork, from the
 |---|---|
 | Which concepts, in what order, what of a page is printed, the normal table | `quiz/src/lib/printBook.ts` (pure, tested) |
 | The distribution pages: which, their plots | `quiz/src/lib/printDistributions.ts` (pure, tested) |
+| Exam FM's problems and their answers | `quiz/src/data/workbookProblems.ts` (tested) |
 | The typesetting and the PDFs | `quiz/scripts/study-guide-book.mjs` |
 | The box's artwork | `quiz/scripts/study-guide-box.mjs` → `box.pdf`: back, edge and front on one sheet, with bleed |
 | Output | `interior.pdf` (trim size, no bleed), `cover-front.pdf`, `cover-back.pdf` (0.125 in bleed), `cover-art.svg`, `book.json` |
@@ -35,6 +36,12 @@ npm run book:box -- book-out/p book-out/fm         # the box's artwork, from the
   page's opening sentence, probability function, mean and variance, and a plot drawn from the simulators' densities. Exam P has 11;
   Exam FM's syllabus has none, so its book has no such pages. A lognormal, Pareto or Weibull isn't drawn yet (`BOOK_DISTRIBUTIONS`), so check
   FAM's and MAS-I's before printing. Moment generating functions aren't printed: Exam P's readings leave them out.
+- **Questions beside the notes** (Exam FM; the maintainer's request, 2026-12-29). The foot of each page is two columns: questions on the left,
+  ruled notes on the right. Every concept has its three comprehension questions (`comprehension-questions/exam-fm/`, the app's own check) and
+  two problems to work out, printed without answers; the key is two facing pages at the back. The problems are ours
+  (`quiz/src/data/workbookProblems.ts`): each answer is computed there from the question's figures, never typed, and all 180 were solved
+  again from the cash flows by a second reader who hadn't seen the key. A concept too long to hold them gets a spread for its questions and
+  notes (six do). Another exam's book has them once every concept has questions; until then its notes run the full width, as Exam P's do.
 - **The formula sheet**, six pages in each: the formula boxes of the book's own concepts in syllabus order (`bookFormulas`, the app's
   sheet in `formula-sheet.md`), each with its concept's page and the main ones shaded. Its type is as large as an even number of pages holds.
 - **Check marks on the front cover and the box** say what is inside: `included` in the script, read off the book being built, so a
@@ -70,8 +77,8 @@ The font is Source Sans 3 (SIL Open Font License), which may be embedded in a bo
 
 ### What each printer charges for this book
 
-Read off each printer's own calculator on 2026-12-27 for Exam P at 162 pages, before the distributions and formula sheet were added (it is 170
-now, which at Lulu works out to about US$16.50 in blue and $13.50 in black): letter, 60 lb uncoated, black coil, colour cover
+Read off each printer's own calculator on 2026-12-27 for Exam P at 162 pages, before the distributions and formula sheet were added (it is 174
+now, which at Lulu works out to about US$16.73 in blue and $13.65 in black): letter, 60 lb uncoated, black coil, colour cover
 (gloss laminated at Sure Print and Newprint). A copy, in Canadian dollars, before tax and shipping. US prices at 1.4339, the
 Bank of Canada's rate for 2026-12-24.
 
@@ -116,8 +123,8 @@ the page counts it quoted (about US$0.056 a page):
 
 | Exam | Pages | Print (US$) | Concepts ready |
 |---|---|---|---|
-| P | 170 | 16.50 | 72 of 72 |
-| FM | 202 | 18.30 | 90 of 90 |
+| P | 174 | 16.73 | 73 of 73 |
+| FM | 216 | 19.09 | 90 of 90 |
 | FAM | 228 | 19.76 | 21 of 86 |
 | SRM | 104 | 12.79 | 0 of 41 |
 | PA | 76 | 11.21 | 1 of 27 |
@@ -136,7 +143,7 @@ their column (the build names them).
 ## Box sets
 
 The coil leaves a book no spine to read, so the box carries each exam's tile on its edge. The first is the
-**Preliminary Actuarial Exam Starter Pack**, P and FM: about US$34.80 of printing in a box about 1.5 in wide. The box is black like the
+**Preliminary Actuarial Exam Starter Pack**, P and FM: about US$35.80 of printing in a box about 1.5 in wide. The box is black like the
 covers, with both tiles, both covers' pictures and a space for the barcode; its artwork is 9.25 × 11.25 × 1.5 in until a box
 maker's template replaces it (`--panel`). At $76 (15% off two $39 books, plus $10 for the box) it leaves about
 $31 before shipping, with the box and packing **guessed at $8** until a box maker quotes. Books over 300 pages are
@@ -154,8 +161,8 @@ At **$39**, a proposal (printed ASM and ACTEX manuals start at $189 with their d
 
 | Where | Colour | Black | What it takes |
 |---|---|---|---|
-| Lulu Bookstore (80% after print cost) | about $18.00 | about $20.40 | A listing. No code |
-| Our own checkout, Lulu ships | about $20.32 | about $23.32 | Stripe checkout, Lulu's API, support and tax |
+| Lulu Bookstore (80% after print cost) | about $17.80 | about $20.30 | A listing. No code |
+| Our own checkout, Lulu ships | about $20.09 | about $23.17 | Stripe checkout, Lulu's API, support and tax |
 
 The second row takes off Lulu's fee and an assumed 2.9% + $0.30 card fee. The buyer pays shipping in both.
 

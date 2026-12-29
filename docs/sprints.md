@@ -10,7 +10,10 @@ five right keeps the daily streak, and Today does not offer a sprint.
 
 ## What is built
 
-Step 1: Exams P and FM, eight skills each, times kept in the browser. Not built:
+Step 1: Exams P and FM, times kept in the browser. Since 2026-12-28 each exam's calculations are
+divided into sprints, one card each: under **What you should know first** (Basic maths, Powers and
+logs, and the calculus the exam uses), under each learning objective of its syllabus, and one
+**Mixed** sprint on every objective. Not built:
 
 - **Step 2:** Exam 5 and MAS-I skills, and an account table, so times follow a reader between devices.
 - **Step 3:** sprints done on a calculator (TVM keys, the statistics worksheet).
@@ -19,22 +22,35 @@ Step 1: Exams P and FM, eight skills each, times kept in the browser. Not built:
 
 | Piece | File |
 |---|---|
-| The skills and their draws | `quiz/src/data/sprintSkills.ts` |
+| What a skill and a sprint are, and each exam's list | `quiz/src/data/sprintSkills.ts` |
+| The skills and their draws | `quiz/src/data/sprints/`: `examP.ts`, `examFM.ts`, and `foundations.ts` for what to know first |
 | The engine: draw, marking, times, automatic | `quiz/src/lib/sprint.ts` |
 | What the browser keeps, and which exams have skills | `quiz/src/lib/sprintStore.ts` (read in first paint, so it imports neither of the above) |
 | Practice's card | `SprintsCard` in `pages/PracticeHome.tsx` |
-| Sprints, `/practice/sprints` | `pages/Sprints.tsx` |
-| One sprint and its results, `/sprint` | `pages/Sprint.tsx`, a session route (`isSessionRoute`) |
+| Sprints, `/practice/sprints` | `pages/Sprints.tsx`, `components/sprint/SprintCard.tsx` |
+| One sprint and its results, `/sprint?topic=…&set=…` | `pages/Sprint.tsx`, a session route (`isSessionRoute`) |
 
 ## Rules
 
-- **A skill is one formula of one concept page, used once.** It is named as the page is, and the
-  page must be on that exam's syllabus. The answer is picked first and the givens worked back from
+- **A sprint is three or more skills on one learning objective**, headed as the syllabus page heads
+  it, and every objective has one. Its id is in the address and keeps its best, so it is never
+  changed or reused. An address with no `set`, or an unknown one, opens Mixed.
+- **What you should know first** is chosen for the exam. Exam P has Derivatives, and Integrals and
+  series, since its syllabus assumes calculus; Exam FM has one Calculus sprint, on what a varying
+  force of interest, continuous payments and perpetuities use. A skill two exams share has one id,
+  but its times are kept for each exam. These are left out of Mixed.
+- **The Sprints screen has no subtitle.** What a sprint is, and what automatic means, are in the popup
+  its info button opens (`components/sprint/SprintsInfoButton.tsx`; the maintainer's request, 2026-12-29).
+- **The card** shows the sprint's name and how many of its formulas are automatic, and no formula
+  (the maintainer's request, 2026-12-29), on a wash of its objective's
+  own colour (`--sprint-1` to `--sprint-5`, `--sprint-0` for a sprint on no one objective). The
+  colour is identity only, clear of the answers' green, red and amber, and is on nothing else. A
+  card opens the sprint's popup: each skill's formula and time, the clock and Start sprint.
+- **A skill is one formula of one concept page, used once.** The page must be under that objective
+  on that exam's syllabus. Arithmetic, powers and logs have no page, so those skills name none. The answer is picked first and the givens worked back from
   it, so it always comes out clean. At least 30 different sets of figures. `sprintSkills.test.ts`
   holds each skill to all of this and works its formula again from the figures shown. An id is
   never changed or reused: a reader's times are kept by it.
-- **Skills on.** Until the reader chooses, those whose concept is at Level 1 or above; with fewer
-  than two, all of them. A sprint never runs on fewer than two.
 - **A right answer** shows a green popup over the keypad, **Correct** and the answer, for 1.5
   seconds (`RIGHT_POPUP_MS`). Next, or Enter, moves on sooner.
 - **The formula** can be opened at any time. While answering, **Formula** puts it in the keypad's
@@ -51,7 +67,8 @@ Step 1: Exams P and FM, eight skills each, times kept in the browser. Not built:
   figures.
 - **A skill's time** is the middle of its last five right answers. It is **automatic** when its
   last five answers are all right and that time is 5 seconds or less.
-- **The best** is the most right in one timed sprint. A sprint with no clock leaves it alone.
+- **The best** is the most right in one timed run, kept for each sprint. The one best an exam had
+  before 2026-12-28 is read as Mixed's. A sprint with no clock leaves it alone.
 - **What it pays.** Five or more right in a finished sprint keeps the day's streak, through
   `recordStreakActivity`; the results play the streak popup themselves, since the marker it reads
   would otherwise wait for the next quiz's results. No points on a concept, no XP, no gems: one
@@ -61,7 +78,7 @@ Step 1: Exams P and FM, eight skills each, times kept in the browser. Not built:
 
 ## Is it working?
 
-`sprint_finished` (`exam`, `clock`, `right`, `answered`, `skills`, `automatic`). The measure is
+`sprint_finished` (`exam`, `sprint`, `clock`, `right`, `answered`, `skills`, `automatic`). The measure is
 whether time per question falls in quizzes on the same concepts, not whether sprint times fall:
 those improve with any practice. If quiz time doesn't move, remove Sprints.
 

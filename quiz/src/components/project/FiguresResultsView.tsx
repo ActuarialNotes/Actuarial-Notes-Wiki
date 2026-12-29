@@ -41,7 +41,7 @@ export function FiguresResultsView({
   return (
     <div className="mx-auto max-w-2xl space-y-8 px-4 py-6 pb-24">
       <header className="space-y-1">
-        <h1 className="text-[28px] font-bold leading-[1.15] tracking-tight">Results</h1>
+        <h1 className="text-display font-bold leading-[1.15] tracking-tight">Results</h1>
         <p className="text-[15px]">
           {score.correct} of {score.total} figures right{score.close > 0 ? `, ${score.close} close` : ''}.
         </p>

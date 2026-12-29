@@ -126,7 +126,7 @@ export function CompareSheet({
         >
           <header className="shrink-0 space-y-2.5 border-b border-border px-5 pb-3 pt-4 sm:space-y-3">
             <div className="flex items-start gap-3">
-              <h2 id={titleId} className="min-w-0 flex-1 text-[22px] font-bold leading-tight">
+              <h2 id={titleId} className="min-w-0 flex-1 text-title font-bold leading-tight">
                 {title ?? 'Compare study materials'}
                 <span className="block text-sm font-normal">
                   {examName} · comparing {shown.length} of {listed.length}

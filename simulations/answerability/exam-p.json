@@ -5646,6 +5646,44 @@
    ],
    "relocated": "relocate-20261113-p"
   },
+  "p-062": {
+   "path": "questions/exam-p/p-062.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:40f5a3f87e460fa65f499bf82475acf298b82968de21588ba9066da8275b0f6e",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "An exponential random variable with mean θ has survival function P(T > t) = e^(-t/θ), equivalently CDF F(t) = 1 - e^(-t/θ) for t ≥ 0.",
+     "concept": "Exponential Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Exponential Distribution",
+       "quote": "So the cumulative distribution function is $F(x) = 1 - e^{-x/\\theta}$, and $P(a < X < b) = e^{-a/\\theta} - e^{-b/\\theta}$."
+      },
+      {
+       "page": "Severity Distribution",
+       "quote": "| Exponential | $e^{-x/\\theta}$ | $\\theta$ |"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "definition",
+     "statement": "The median of a continuous random variable is the value m at which the cumulative distribution function equals 0.5, so F(m) = 0.5.",
+     "concept": "Median",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Median",
+       "quote": "For a [[Continuous Random Variable|continuous]] $X$ with [[Cumulative Distribution Function (CDF)|CDF]] $F$, the median $m$ solves … $$F(m) = 0.5$$"
+      }
+     ]
+    }
+   ]
+  },
   "p-063": {
    "path": "questions/exam-p/p-063.md",
    "run": "answerability-20261025-p",
@@ -9456,6 +9494,406 @@
     }
    ],
    "relocated": "relocate-20261113-p"
+  },
+  "p-101": {
+   "path": "questions/exam-p/p-101.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:b744bf9a2b4d92fa8bed2d9cc8be5239101e2f8f923b600eaf66a61864193aed",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "fact",
+     "statement": "An exponential random variable with mean θ has variance θ².",
+     "concept": "Exponential Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Exponential Distribution",
+       "quote": "$$\\text{Var}(X) = \\theta^2$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "definition",
+     "statement": "With an ordinary deductible d, the insurer pays nothing if the loss X is at most d and pays X − d if the loss exceeds d.",
+     "concept": "Deductible",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Deductible",
+       "quote": "If the loss is at most $d$, the insurer pays nothing, and above $d$ it pays the excess $X - d$."
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "fact",
+     "statement": "The exponential distribution is memoryless: given that X exceeds d, the excess X − d is exponential with the same mean as X.",
+     "concept": "Exponential Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Exponential Distribution",
+       "quote": "So given $X > d$, the excess $X - d$ is again exponential with mean $\\theta$."
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "formula",
+     "statement": "By the law of total expectation, a moment of the per-loss payment equals P(X > d) times the corresponding moment of the payment conditional on X > d, since the payment is zero otherwise: E[Y^k] = P(X > d)·E[(X − d)^k | X > d].",
+     "concept": "Law of Total Expectation",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Deductible",
+       "quote": "$$E[X - d \\mid X > d] = \\frac{E[(X - d)_+]}{P(X > d)}$$"
+      },
+      {
+       "page": "Payment Random Variable",
+       "quote": "$$E[Y^P] = \\frac{E[Y^L]}{P(X > d)}$$"
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "kind": "formula",
+     "statement": "The variance of a random variable equals its second moment minus the square of its mean: Var(Y) = E[Y²] − (E[Y])².",
+     "concept": "Variance",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Variance",
+       "quote": "$$\\text{Var}(X) = E[X^2] - (E[X])^2$$"
+      }
+     ]
+    }
+   ]
+  },
+  "p-102": {
+   "path": "questions/exam-p/p-102.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:d84fc374ffc36fb4b0462b6d6c5f7aca2255bcf0f04a3baaf795bdba915ad13c",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "fact",
+     "statement": "A Poisson random variable has variance equal to its mean.",
+     "concept": "Poisson Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Poisson Distribution",
+       "quote": "The mean and the variance of a Poisson random variable are both $\\lambda$:"
+      },
+      {
+       "page": "Compound Poisson Process",
+       "quote": "Because $E[N(t)] = \\text{Var}(N(t)) = \\lambda t$, the variance of a compound Poisson process simplifies to"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "An exponential random variable with mean θ has variance θ².",
+     "concept": "Exponential Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Exponential Distribution",
+       "quote": "$$\\text{Var}(X) = \\theta^2$$"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "The law of total variance states that Var(X) = Var(E[X | N]) + E[Var(X | N)].",
+     "concept": "Law of Total Variance",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Mixture Distribution",
+       "quote": "$$\\text{Var}(X) = E\\left[\\text{Var}(X \\mid I)\\right] + \\text{Var}\\left(E[X \\mid I]\\right)$$"
+      },
+      {
+       "page": "Variance",
+       "quote": "$$\\text{Var}(X) = E[\\text{Var}(X \\mid Y)] + \\text{Var}(E[X \\mid Y])$$"
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "fact",
+     "statement": "The variance of a sum of independent random variables is the sum of their variances.",
+     "concept": "Variance",
+     "status": "syllabus",
+     "places": [
+      {
+       "page": "Variance",
+       "quote": "$$\\text{Var}(aX + bY) = a^2\\,\\text{Var}(X) + b^2\\,\\text{Var}(Y)$$"
+      },
+      {
+       "page": "Independent Random Variables",
+       "quote": "$$\\text{Var}(X + Y) = \\text{Var}(X) + \\text{Var}(Y)$$"
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "kind": "fact",
+     "statement": "Multiplying a random variable by a constant a multiplies its variance by a².",
+     "concept": "Variance",
+     "status": "syllabus",
+     "places": [
+      {
+       "page": "Variance",
+       "quote": "$$\\text{Var}(aX + b) = a^2\\,\\text{Var}(X)$$"
+      },
+      {
+       "page": "Linear Combinations of Random Variables",
+       "quote": "$$\\text{Var}(aX) = a^2\\,\\text{Var}(X)$$"
+      }
+     ]
+    }
+   ]
+  },
+  "p-103": {
+   "path": "questions/exam-p/p-103.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:f5113775d52e841ded2201e0f476ce1e773a36de84c52db3c71a7fcd3941ca50",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "fact",
+     "statement": "The number of successes in a fixed number of independent trials, each with the same success probability, follows a binomial distribution.",
+     "concept": "Binomial Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Binomial Distribution",
+       "quote": "A **Binomial Distribution** is the distribution of the number of successes in $n$ independent trials that each succeed with the same probability $p$."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "A binomial random variable with parameters n and p has mean np and variance np(1-p).",
+     "concept": "Binomial Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Binomial Distribution",
+       "quote": "$$\\text{Var}(X) = np(1-p)$$"
+      },
+      {
+       "page": "Normal Approximation",
+       "quote": "$$N\\big(np,\\ np(1 - p)\\big)$$"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "fact",
+     "statement": "An exponential random variable with mean θ has variance θ².",
+     "concept": "Exponential Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Exponential Distribution",
+       "quote": "$$\\text{Var}(X) = \\theta^2$$"
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "fact",
+     "statement": "Multiplying a random variable by a constant c multiplies its mean by c and its variance by c².",
+     "concept": "Variance",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Coinsurance Percentage",
+       "quote": "$$\\text{Var}(Y) = \\alpha^2\\,\\text{Var}\\big((X - d)_+\\big)$$"
+      },
+      {
+       "page": "Variance",
+       "quote": "$$\\text{Var}(aX + b) = a^2\\,\\text{Var}(X)$$"
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "kind": "procedure",
+     "statement": "When an insurer reimburses a proportion α of each loss, the unreimbursed amount retained by the insured is (1-α) times the loss.",
+     "concept": "Coinsurance",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Coinsurance Percentage",
+       "quote": "The insured pays the deductible and the remaining share $1 - \\alpha$ of the excess."
+      },
+      {
+       "page": "Coinsurance",
+       "quote": "with the policyholder responsible for the remaining fraction $1 - c$."
+      }
+     ]
+    },
+    {
+     "id": "r6",
+     "kind": "formula",
+     "statement": "The law of total variance states that Var(X) = Var(E[X|N]) + E[Var(X|N)].",
+     "concept": "Law of Total Variance",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Mixture Distribution",
+       "quote": "$$\\text{Var}(X) = E\\left[\\text{Var}(X \\mid I)\\right] + \\text{Var}\\left(E[X \\mid I]\\right)$$"
+      },
+      {
+       "page": "Variance",
+       "quote": "$$\\text{Var}(X) = E[\\text{Var}(X \\mid Y)] + \\text{Var}(E[X \\mid Y])$$"
+      }
+     ]
+    },
+    {
+     "id": "r7",
+     "kind": "fact",
+     "statement": "For a random sum of N independent, identically distributed losses that are independent of N, the conditional mean given N is N·E[X] and the conditional variance is N·Var(X).",
+     "concept": "Compound Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Variance for Conditional and Marginal Distributions",
+       "quote": "Given $N$, $E[S \\mid N] = N\\mu$ and $\\text{Var}(S \\mid N) = N\\sigma^2$, so the law of total variance gives"
+      }
+     ]
+    }
+   ]
+  },
+  "p-104": {
+   "path": "questions/exam-p/p-104.md",
+   "run": "answerability-20261228-p-soa64b",
+   "input_hash": "sha256:cd8b510cafd2159e336cf637382557b1b103cc79b6931aef8d76e8c846af44b6",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "With an ordinary deductible d, the insurer pays nothing if the loss X is at most d and pays X − d otherwise, that is, max(X − d, 0).",
+     "concept": "Deductible",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Deductible",
+       "quote": "If the loss is at most $d$, the insurer pays nothing, and above $d$ it pays the excess $X - d$."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "An exponential random variable with mean θ has cumulative distribution function F(x) = 1 − e^(−x/θ) for x > 0.",
+     "concept": "Exponential Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Exponential Distribution",
+       "quote": "So the cumulative distribution function is $F(x) = 1 - e^{-x/\\theta}$, and $P(a < X < b) = e^{-a/\\theta} - e^{-b/\\theta}$."
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "When a loss is zero with probability 1 − p and follows a continuous distribution F given that an accident occurs with probability p, its unconditional CDF for x ≥ 0 is P(X ≤ x) = (1 − p) + pF(x).",
+     "concept": "Mixed Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Payment Random Variable",
+       "quote": "The payment has a [[Mixture Distribution|mixed distribution]]: a point mass $F_X(d)$ at 0 from the losses below the deductible, a point mass $P(X > d + u/\\alpha)$ at $u$ from the losses past the cap, and a continuous part between them."
+      },
+      {
+       "page": "Mixture Distribution",
+       "quote": "The distribution function jumps by 0.6 at 0, so $P(X \\le 500) = 0.6 + 0.4\\left(1 - e^{-0.5}\\right) = 0.7574$."
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "definition",
+     "statement": "The 100p-th percentile of a random variable is the smallest value x for which P(X ≤ x) is at least p, which for a continuous increasing part of the CDF is the solution of F(x) = p.",
+     "concept": "Percentile",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Percentile",
+       "quote": "The $100p$th percentile $x_p$ is the smallest value at which the [[Cumulative Distribution Function (CDF)|CDF]] reaches $p$:"
+      },
+      {
+       "page": "Median",
+       "quote": "When no value has $F = 0.5$ exactly, the median is the smallest $m$ at which the CDF reaches one half:"
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "kind": "fact",
+     "statement": "Percentiles are preserved under nondecreasing transformations, so the percentile of a payment g(X) equals g applied to the same percentile of the loss X.",
+     "concept": "Percentile",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Percentile",
+       "quote": "If $g$ is continuous and increasing, the $100p$th percentile of $g(X)$ is $g$ of the $100p$th percentile of $X$:"
+      },
+      {
+       "page": "Median",
+       "quote": "If $g$ is a non-decreasing function, the value of $g$ at the median of $X$ is the median of $g(X)$:"
+      }
+     ]
+    }
+   ]
+  },
+  "p-105": {
+   "path": "questions/exam-p/p-105.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:df22a34fc0c3e96018d7b95eea054405a2531aeecf1bcfbf737e99506518c940",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "When n items are drawn at random without replacement from N items of which K have a given property, the number drawn with that property is hypergeometric with P(X = x) = C(K, x) C(N − K, n − x) / C(N, n).",
+     "concept": "Hypergeometric Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Hypergeometric Distribution",
+       "quote": "A **Hypergeometric Distribution** is the distribution of the number of successes in a sample of $n$ items drawn without replacement from $N$ items, $K$ of which are successes. The probability of $k$ successes is … $$P(X = k) = \\frac{\\dbinom{K}{k}\\dbinom{N-K}{n-k}}{\\dbinom{N}{n}}$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "The number of ways to choose k objects from n distinct objects without regard to order is C(n, k) = n! / (k! (n − k)!).",
+     "concept": "Combinations",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Combination",
+       "quote": "The number of combinations of $k$ objects chosen from $n$ distinct objects, $\\binom{n}{k}$, read \"$n$ choose $k$\", is … $$\\binom{n}{k} = \\frac{n!}{k!\\,(n-k)!}$$"
+      }
+     ]
+    }
+   ]
   },
   "p-106": {
    "path": "questions/exam-p/p-106.md",
@@ -24734,6 +25172,98 @@
     }
    ],
    "relocated": "relocate-20261113-p"
+  },
+  "p-274": {
+   "path": "questions/exam-p/p-274.md",
+   "run": "answerability-20261228-p-soa64c",
+   "input_hash": "sha256:ac67b802a8d88dc19b200b8582ad363f805a2b5189c629d0311a97a4b28f5404",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "The multiplication rule states that the probability of both A and B equals P(B | A) times P(A).",
+     "concept": "Conditional Probability",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Conditional Probability",
+       "quote": "$$P(E \\cap F) = P(E \\mid F)\\,P(F)$$"
+      },
+      {
+       "page": "Probability Multiplication Rule",
+       "quote": "$$P(E \\cap F) = P(F)\\,P(E \\mid F)$$"
+      },
+      {
+       "page": "Probability Rules",
+       "quote": "$$P(E \\cap F) = P(E \\mid F)\\,P(F)$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "The addition rule states that P(A or B) = P(A) + P(B) − P(A and B).",
+     "concept": "Probability Axioms and Rules",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Probability Addition Rule",
+       "quote": "$$P(E \\cup F) = P(E) + P(F) - P(E \\cap F)$$"
+      },
+      {
+       "page": "Axioms of Probability",
+       "quote": "Subtract the overlap once, by the [[Probability Addition Rule|addition rule]]: $P(E \\cup F) = P(E) + P(F) - P(E \\cap F)$."
+      },
+      {
+       "page": "Probability Rules",
+       "quote": "$$P(E \\cup F) = P(E) + P(F) - P(E \\cap F)$$"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "The probability of the complement of an event is one minus the probability of the event.",
+     "concept": "Probability Axioms and Rules",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Set Operations",
+       "quote": "The [[Axioms of Probability#The complement rule|complement rule]] gives the probability of \"not $E$\", $P(E^c) = 1 - P(E)$."
+      },
+      {
+       "page": "Axioms of Probability",
+       "quote": "$$P(E^c) = 1 - P(E)$$"
+      },
+      {
+       "page": "Probability Rules",
+       "quote": "$$P(E^c) = 1 - P(E)$$"
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "fact",
+     "statement": "By De Morgan's law, the event that neither A nor B occurs is the complement of the union of A and B.",
+     "concept": "Set Operations",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Set Operations",
+       "quote": "The first law makes \"neither $E$ nor $F$\" the complement of \"$E$ or $F$\", so the probability that neither occurs is"
+      },
+      {
+       "page": "Set Theory",
+       "quote": "\"Neither $E$ nor $F$\" is the first set."
+      },
+      {
+       "page": "Probability Rules",
+       "quote": "The probability that neither event occurs is $1 - P(E \\cup F)$, by the complement rule."
+      }
+     ]
+    }
+   ]
   },
   "p-284": {
    "path": "questions/exam-p/p-284.md",
@@ -63857,6 +64387,3762 @@
    ],
    "relocated": "relocate-20261113-p-2"
   },
+  "p-681": {
+   "path": "questions/exam-p/p-681.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:1ee4b5122a63515be0ec70d9e0cd7f1dc90d28b76119d060195d1379fc027d85",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "The expected value of a function g of a discrete random variable is the sum of g(x) times P(X = x) over all possible values x.",
+     "concept": "Expected Value",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Expected Value",
+       "quote": "$$E[g(X)] = \\sum_x g(x)\\,f(x)$$"
+      },
+      {
+       "page": "Discrete Random Variable",
+       "quote": "$$E[g(X)] = \\sum_x g(x)\\,f(x)$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "The variance of a random variable equals its second moment minus the square of its mean, Var(X) = E(X²) − [E(X)]².",
+     "concept": "Variance",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Variance",
+       "quote": "$$\\text{Var}(X) = E[X^2] - (E[X])^2$$"
+      },
+      {
+       "page": "Moment",
+       "quote": "$$\\text{Var}(X) = E[X^2] - \\mu^2$$"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "fact",
+     "statement": "The variance of a sum of independent random variables equals the sum of their variances.",
+     "concept": "Variance",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Variance",
+       "quote": "$$\\text{Var}(aX + bY) = a^2\\,\\text{Var}(X) + b^2\\,\\text{Var}(Y)$$"
+      },
+      {
+       "page": "Independent Random Variables",
+       "quote": "$$\\text{Var}(X + Y) = \\text{Var}(X) + \\text{Var}(Y)$$"
+      }
+     ]
+    }
+   ]
+  },
+  "p-682": {
+   "path": "questions/exam-p/p-682.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:cf4d8d61ea69d18a9f02cb8f4250f4f5d638fc24f8f45b8e3a55a0872f2001a0",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "fact",
+     "statement": "The number of successes in a fixed number of independent trials, each with the same success probability, follows a binomial distribution.",
+     "concept": "Binomial Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Binomial Distribution",
+       "quote": "A **Binomial Distribution** is the distribution of the number of successes in $n$ independent trials that each succeed with the same probability $p$."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "For a binomial random variable with n trials and success probability p, P(X = k) = C(n, k) p^k (1 − p)^(n − k).",
+     "concept": "Binomial Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Binomial Distribution",
+       "quote": "$$P(X = k) = \\binom{n}{k} p^k (1-p)^{n-k}$$"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "The conditional probability of A given B is P(A | B) = P(A ∩ B) / P(B), provided P(B) > 0.",
+     "concept": "Conditional Probability",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Conditional Probability",
+       "quote": "$$P(E \\mid F) = \\frac{P(E \\cap F)}{P(F)}$$"
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "fact",
+     "statement": "If event A is a subset of event B, then A ∩ B = A, so P(A | B) = P(A) / P(B).",
+     "concept": "Conditional Probability",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Conditional Probability",
+       "quote": "If every outcome of $E$ is also in $F$, $E \\subseteq F$, then $E \\cap F = E$, and … $$P(E \\mid F) = \\frac{P(E)}{P(F)}$$"
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "kind": "formula",
+     "statement": "The probability of an event equals one minus the probability of its complement, P(A) = 1 − P(A^c).",
+     "concept": "Complement Rule",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Conditional Probability",
+       "quote": "The complement rule still holds inside the condition: $P(X \\le b \\mid X > a) = 1 - P(X > b \\mid X > a)$."
+      },
+      {
+       "page": "Independent Events",
+       "quote": "\"At least one\" is the complement of \"neither\", so its probability is $1 - 0.72 = 0.28$."
+      },
+      {
+       "page": "Probability Addition Rule",
+       "quote": "\"Neither\" is the complement of the union, so $P(E \\cup F) = 1 - 0.62 = 0.38$."
+      }
+     ]
+    }
+   ]
+  },
+  "p-683": {
+   "path": "questions/exam-p/p-683.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:18b4924d0fcd7ee6a828e3c8c4081c87a263d7ea250ec52eab6394bc1dff0dc3",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "fact",
+     "statement": "The probability of an event's complement is one minus the probability of the event, P(A^c) = 1 - P(A).",
+     "concept": "Complement Rule",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Probability Rules",
+       "quote": "$$P(E^c) = 1 - P(E)$$"
+      },
+      {
+       "page": "Axioms of Probability",
+       "quote": "$$P(E^c) = 1 - P(E)$$"
+      },
+      {
+       "page": "Set Operations",
+       "quote": "The [[Axioms of Probability#The complement rule|complement rule]] gives the probability of \"not $E$\", $P(E^c) = 1 - P(E)$."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "fact",
+     "statement": "The event that neither of two events occurs is the complement of their union, so P(A ∪ B) = 1 - P(neither A nor B).",
+     "concept": "De Morgan's Laws",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Probability Rules",
+       "quote": "The probability that neither event occurs is $1 - P(E \\cup F)$, by the complement rule."
+      },
+      {
+       "page": "Set Operations",
+       "quote": "$$P(E^c \\cap F^c) = 1 - P(E \\cup F)$$"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "The addition rule states that P(A ∪ B) = P(A) + P(B) - P(A ∩ B).",
+     "concept": "Addition Rule",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Probability Rules",
+       "quote": "$$P(E \\cup F) = P(E) + P(F) - P(E \\cap F)$$"
+      },
+      {
+       "page": "Probability Addition Rule",
+       "quote": "$$P(E \\cup F) = P(E) + P(F) - P(E \\cap F)$$"
+      },
+      {
+       "page": "Axioms of Probability",
+       "quote": "Subtract the overlap once, by the [[Probability Addition Rule|addition rule]]: $P(E \\cup F) = P(E) + P(F) - P(E \\cap F)$."
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "formula",
+     "statement": "The conditional probability of A given B is P(A | B) = P(A ∩ B) / P(B), provided P(B) > 0.",
+     "concept": "Conditional Probability",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Conditional Probability",
+       "quote": "$$P(E \\mid F) = \\frac{P(E \\cap F)}{P(F)}$$"
+      },
+      {
+       "page": "Probability Rules",
+       "quote": "The rule rearranges the definition of conditional probability, $P(E \\mid F) = P(E \\cap F)/P(F)$."
+      }
+     ]
+    }
+   ]
+  },
+  "p-684": {
+   "path": "questions/exam-p/p-684.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:dd7cfdea42a1d12f15973a39201b0d8255e9707d24949118551df2fd52e9a15d",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "definition",
+     "statement": "Under an ordinary deductible d, the insurer pays nothing when the loss is at most d and pays the loss minus d when the loss exceeds d.",
+     "concept": "Deductible",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Deductible",
+       "quote": "If the loss is at most $d$, the insurer pays nothing, and above $d$ it pays the excess $X - d$."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "A uniform random variable on [a, b] has constant density 1/(b − a) on that interval and zero elsewhere.",
+     "concept": "Uniform Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Uniform Continuous Distribution",
+       "quote": "A **Uniform Continuous Distribution** is a continuous distribution whose density is constant on an interval $(a, b)$."
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "The expected value of a function g of a continuous random variable X is the integral of g(x) times the density of X over its support.",
+     "concept": "Expected Value",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Transformations of Random Variables",
+       "quote": "$$E[g(X)] = \\int_{-\\infty}^{\\infty} g(x)\\,f(x)\\,dx$$"
+      },
+      {
+       "page": "Expected Value",
+       "quote": "For a continuous $X$, the sum is the integral $\\int g(x)\\,f(x)\\,dx$."
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "formula",
+     "statement": "The variance of a random variable equals its second moment minus the square of its mean, Var(Y) = E(Y²) − E(Y)².",
+     "concept": "Variance",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Variance",
+       "quote": "$$\\text{Var}(X) = E[X^2] - (E[X])^2$$"
+      },
+      {
+       "page": "Variance and Standard Deviation",
+       "quote": "$$\\text{Var}(X) = E[X^2] - \\mu^2$$"
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "kind": "definition",
+     "statement": "The standard deviation of a random variable is the square root of its variance.",
+     "concept": "Standard Deviation",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Standard Deviation",
+       "quote": "A **Standard Deviation** is the positive square root of the [[Variance|variance]] of a [[Random Variable|random variable]]."
+      },
+      {
+       "page": "Standard Deviation (SD)",
+       "quote": "The **Standard Deviation** of a [[Random Variable|random variable]] $X$ is the positive square root of its [[Variance|variance]]."
+      }
+     ]
+    }
+   ]
+  },
+  "p-685": {
+   "path": "questions/exam-p/p-685.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:3958e649d77fbd08f497b73337251de1a33c7019b08273455d38255b2a34264d",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "definition",
+     "statement": "The conditional probability of A given B is P(A | B) = P(A ∩ B) / P(B), the probability of A once B is known to have occurred.",
+     "concept": "Conditional Probability",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Conditional Probability",
+       "quote": "A **Conditional Probability** is the probability that an [[Event|event]] $E$ occurs given that an event $F$ has occurred."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "fact",
+     "statement": "If event A is a subset of event B, then A ∩ B = A, so P(A | B) = P(A) / P(B).",
+     "concept": "Conditional Probability",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Conditional Probability",
+       "quote": "If every outcome of $E$ is also in $F$, $E \\subseteq F$, then $E \\cap F = E$, and"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "The addition rule gives the probability of a union as P(A ∪ B) = P(A) + P(B) − P(A ∩ B).",
+     "concept": "Addition Rule",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Probability Addition Rule",
+       "quote": "$$P(E \\cup F) = P(E) + P(F) - P(E \\cap F)$$"
+      },
+      {
+       "page": "Probability Rules",
+       "quote": "$$P(E \\cup F) = P(E) + P(F) - P(E \\cap F)$$"
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "formula",
+     "statement": "If events A and B are independent, then P(A ∩ B) = P(A)P(B).",
+     "concept": "Independent Events",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Independent Events",
+       "quote": "Two events $E$ and $F$ are independent when the probability that both occur is"
+      },
+      {
+       "page": "Probability Multiplication Rule",
+       "quote": "- When $E$ and $F$ are [[Independent Events|independent]], $P(F \\mid E) = P(F)$ and the rule is $P(E \\cap F) = P(E)\\,P(F)$."
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "kind": "fact",
+     "statement": "The probability of the complement of an event is one minus the probability of the event.",
+     "concept": "Complement Rule",
+     "status": "syllabus",
+     "places": [
+      {
+       "page": "Axioms of Probability",
+       "quote": "$$P(E^c) = 1 - P(E)$$"
+      },
+      {
+       "page": "Probability Rules",
+       "quote": "$$P(E^c) = 1 - P(E)$$"
+      }
+     ]
+    }
+   ]
+  },
+  "p-686": {
+   "path": "questions/exam-p/p-686.md",
+   "run": "answerability-20261228-p-soa64b",
+   "input_hash": "sha256:bdb720e95f5e79fb61eb4a63f7fd9a3fbceaaadfb40494f3a84827f40baee5d7",
+   "verdict": "untagged",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "The expected value of a linear combination of random variables, plus or minus a constant, equals the same linear combination of their expected values plus or minus that constant: E(c + aX + bY) = c + aE(X) + bE(Y).",
+     "concept": "Expected Value",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Expected Value",
+       "quote": "$$E[aX + bY + c] = aE[X] + bE[Y] + c$$"
+      },
+      {
+       "page": "Expected Value",
+       "quote": "The expected value of a total is the total of the expected values."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "definition",
+     "statement": "An insurer's profit on a policy is the premium received minus the claim payments (reimbursed losses) and any expenses.",
+     "concept": "Insurance Profit",
+     "status": "elsewhere",
+     "places": [
+      {
+       "page": "Underwriting Profit",
+       "quote": "$$\\text{UW Profit} = \\text{Earned Premium} - \\text{Losses} - \\text{LAE} - \\text{UW Expenses}$$"
+      }
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Insurance Policy",
+      "quote": "$$\\text{Premium} = E[Y] + \\text{Expenses} + \\text{Risk Load}$$",
+      "note": "The page splits the premium into expected claims, expenses and what is left over; the question has no expenses, so its profit is the premium less the expected claims.",
+      "date": "2026-12-28",
+      "run": "answerability-20261228-p-soa64b"
+     }
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "Expected aggregate loss from a type of event with a fixed loss amount per occurrence equals the expected number of occurrences times the loss amount.",
+     "concept": "Expected Value",
+     "status": "elsewhere",
+     "places": [
+      {
+       "page": "Expected Loss",
+       "quote": "It is the expected number of claims times the expected amount each claim contributes."
+      }
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Expected Value",
+      "quote": "$$E[aX + bY + c] = aE[X] + bE[Y] + c$$",
+      "note": "A total loss with a fixed amount per event is a constant times the number of events, so its expected value follows from linearity.",
+      "date": "2026-12-28",
+      "run": "answerability-20261228-p-soa64b"
+     }
+    }
+   ]
+  },
+  "p-687": {
+   "path": "questions/exam-p/p-687.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:1b525a83bd556d1329312ded0c3ca7a26b2f8d19b70c3e945d18ed5203d9e444",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "fact",
+     "statement": "The variance of a Poisson random variable equals its mean.",
+     "concept": "Poisson Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Poisson Distribution",
+       "quote": "The mean and the variance of a Poisson random variable are both $\\lambda$:"
+      },
+      {
+       "page": "Poisson Process",
+       "quote": "$$E[N(t)] = \\text{Var}(N(t)) = \\lambda t$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "fact",
+     "statement": "The mean of a sum of random variables equals the sum of their means.",
+     "concept": "Expected Value",
+     "status": "syllabus",
+     "places": [
+      {
+       "page": "Expected Value",
+       "quote": "The expected value of a total is the total of the expected values."
+      },
+      {
+       "page": "Linear Combinations of Random Variables",
+       "quote": "The mean of a sum of any number of random variables is the sum of their means."
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "fact",
+     "statement": "The variance of a sum of independent random variables equals the sum of their variances.",
+     "concept": "Variance",
+     "status": "syllabus",
+     "places": [
+      {
+       "page": "Linear Combinations of Random Variables",
+       "quote": "For independent or uncorrelated random variables, the variance of $a_1 X_1 + \\cdots + a_n X_n$ is"
+      },
+      {
+       "page": "Variance",
+       "quote": "$$\\text{Var}(aX + bY) = a^2\\,\\text{Var}(X) + b^2\\,\\text{Var}(Y)$$"
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "fact",
+     "statement": "By the central limit theorem, the sum of a large number of independent, identically distributed random variables with finite variance is approximately normally distributed with the sum's mean and variance.",
+     "concept": "Central Limit Theorem",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Central Limit Theorem",
+       "quote": "The **Central Limit Theorem** states that the sum of a large number of [[Independent and Identically Distributed|independent and identically distributed]] random variables with finite variance is approximately [[Normal Distribution|normal]]."
+      },
+      {
+       "page": "Central Limit Theorem (CLT)",
+       "quote": "For large $n$, the sum $S_n = X_1 + X_2 + \\cdots + X_n$ is approximately normal with mean and variance"
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "kind": "procedure",
+     "statement": "To find a probability for a normal random variable, standardize the value by subtracting the mean and dividing by the standard deviation, then use the standard normal distribution function (taking its complement for an upper tail).",
+     "concept": "Normal Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Normal Approximation",
+       "quote": "An upper-tail probability is $P(Z > z) = 1 - \\Phi(z)$, which by symmetry equals $\\Phi(-z)$."
+      },
+      {
+       "page": "Normal Distribution",
+       "quote": "$$P(X \\le x) = \\Phi\\!\\left(\\frac{x - \\mu}{\\sigma}\\right)$$"
+      }
+     ]
+    }
+   ]
+  },
+  "p-688": {
+   "path": "questions/exam-p/p-688.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:cf7336ccbbebbd9a462dfe0dc8236b29ca577b22036bf6b15a0ae5a09f5d8d06",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "The number of ways to choose k objects from n distinct objects without regard to order is the binomial coefficient C(n,k) = n!/(k!(n-k)!).",
+     "concept": "Combinations",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Combination",
+       "quote": "The number of combinations of $k$ objects chosen from $n$ distinct objects, $\\binom{n}{k}$, read \"$n$ choose $k$\", is … $$\\binom{n}{k} = \\frac{n!}{k!\\,(n-k)!}$$"
+      },
+      {
+       "page": "Combinatorics",
+       "quote": "[[Combination]]: $\\binom{n}{k} = \\frac{n!}{k!\\,(n-k)!}$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "When all outcomes are equally likely, the probability of an event is the number of outcomes in the event divided by the total number of outcomes.",
+     "concept": "Probability",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Combinatorics",
+       "quote": "When outcomes are equally likely, a probability is one count divided by another."
+      },
+      {
+       "page": "Probability",
+       "quote": "If all outcomes in a finite sample space $S$ are equally likely, then the probability of an event $E$ is … $$P(E) = \\frac{|E|}{|S|}$$"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "fact",
+     "statement": "Multiplication rule of counting: if a selection is made in successive independent stages, the number of ways to make it is the product of the number of choices at each stage.",
+     "concept": "Multiplication Rule of Counting",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Combinatorics",
+       "quote": "if an outcome is built in $k$ consecutive steps, with … then the total number of outcomes is … $$m_1 \\times m_2 \\times \\cdots \\times m_k$$"
+      },
+      {
+       "page": "Permutation",
+       "quote": "Any of the 10 runners could win gold. Once gold is awarded, there are 9 remaining runners who could win silver, then 8 who could win bronze."
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "fact",
+     "statement": "Addition rule of counting: the number of outcomes in a union of mutually exclusive cases is the sum of the numbers of outcomes in each case.",
+     "concept": "Addition Rule of Counting",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Mutually Exclusive Events",
+       "quote": "The probability that one of two mutually exclusive events occurs is … $$P(E \\cup F) = P(E) + P(F)$$"
+      },
+      {
+       "page": "Probability Addition Rule",
+       "quote": "When $E$ and $F$ are [[Mutually Exclusive Events|mutually exclusive]], $P(E \\cap F) = 0$ and the rule is the sum $P(E) + P(F)$."
+      }
+     ]
+    }
+   ]
+  },
+  "p-689": {
+   "path": "questions/exam-p/p-689.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:2798a6430e42a18349900a511f15d4ca3cdd97babb30830ba56599305bb5f234",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "The probability that two events both occur equals the probability of the first times the conditional probability of the second given the first: P(A and B) = P(A) P(B | A).",
+     "concept": "Conditional Probability",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Conditional Probability",
+       "quote": "$$P(E \\cap F) = P(E \\mid F)\\,P(F)$$"
+      },
+      {
+       "page": "Probability Multiplication Rule",
+       "quote": "$$P(E \\cap F) = P(E)\\,P(F \\mid E)$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "definition",
+     "statement": "A discrete uniform random variable on n equally likely outcomes assigns probability 1/n to each outcome.",
+     "concept": "Uniform Distribution",
+     "status": "syllabus",
+     "places": [
+      {
+       "page": "Uniform Discrete",
+       "quote": "A **Uniform Discrete** distribution gives the same probability to each of $n$ consecutive integers."
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "The marginal probability function of one discrete variable is found by summing the joint probabilities over all values of the other variable (law of total probability).",
+     "concept": "Marginal Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Conditional and Marginal Probability Functions",
+       "quote": "$$f_X(x) = \\sum_y f(x, y)$$"
+      },
+      {
+       "page": "Marginal Probability Function",
+       "quote": "For discrete $X$ and $Y$, the marginal probability function of $X$ adds the joint probability function over every value of $Y$:"
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "formula",
+     "statement": "The expected value of a discrete random variable is the sum of each possible value multiplied by its probability.",
+     "concept": "Expected Value",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Expected Value",
+       "quote": "$$E[X] = \\sum_x x\\,f(x)$$"
+      },
+      {
+       "page": "Discrete Random Variable",
+       "quote": "$$E[g(X)] = \\sum_x g(x)\\,f(x)$$"
+      }
+     ]
+    }
+   ]
+  },
+  "p-690": {
+   "path": "questions/exam-p/p-690.md",
+   "run": "answerability-20261228-p-soa64b",
+   "input_hash": "sha256:79e7d8c6a312e7c9acd6293c1f9d0293fa245a4ec9077794a412cac04b39b236",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "fact",
+     "statement": "The probability that independent events all occur is the product of their individual probabilities.",
+     "concept": "Independent Events",
+     "status": "syllabus",
+     "places": [
+      {
+       "page": "Independent Events",
+       "quote": "The rule applies to any mix of events and complements, so a sequence of independent trials has the product of its trials' probabilities."
+      },
+      {
+       "page": "Probability Multiplication Rule",
+       "quote": "When $E$ and $F$ are [[Independent Events|independent]], $P(F \\mid E) = P(F)$ and the rule is $P(E \\cap F) = P(E)\\,P(F)$."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "fact",
+     "statement": "The probability of an event that can occur in several mutually exclusive ways is the sum of the probabilities of those ways.",
+     "concept": "Mutually Exclusive Events",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Probability",
+       "quote": "When the outcomes of a finite sample space $S$ are not equally likely, the probability of an event $E$ is the sum of the probabilities of the outcomes in it:"
+      },
+      {
+       "page": "Mutually Exclusive Events",
+       "quote": "An event such as \"at least 3\" or \"at most 1\" is split into the mutually exclusive values it contains, and their probabilities are added."
+      },
+      {
+       "page": "Probability Addition Rule",
+       "quote": "When $E$ and $F$ are [[Mutually Exclusive Events|mutually exclusive]], $P(E \\cap F) = 0$ and the rule is the sum $P(E) + P(F)$."
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "The number of ways to choose which k of n distinct trials or individuals take a particular outcome is the binomial coefficient n!/(k!(n-k)!).",
+     "concept": "Combinations",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Combination",
+       "quote": "$$\\binom{n}{k} = \\frac{n!}{k!\\,(n-k)!}$$"
+      }
+     ]
+    }
+   ]
+  },
+  "p-691": {
+   "path": "questions/exam-p/p-691.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:94e07e120bca07695fc8a69b6d2fd091d95452f352c78d76b03a624ed69d9964",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "fact",
+     "statement": "The probability of the complement of an event equals one minus the probability of the event.",
+     "concept": "Complement Rule",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Probability Rules",
+       "quote": "$$P(E^c) = 1 - P(E)$$"
+      },
+      {
+       "page": "Axioms of Probability",
+       "quote": "$$P(E^c) = 1 - P(E)$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "definition",
+     "statement": "Mutually exclusive events are events that cannot occur together, so their intersection is empty.",
+     "concept": "Mutually Exclusive Events",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Mutually Exclusive Events",
+       "quote": "**Mutually Exclusive Events** are [[Event|events]] that cannot occur together."
+      },
+      {
+       "page": "Axioms of Probability",
+       "quote": "Events are **mutually exclusive** when no two of them can occur together."
+      },
+      {
+       "page": "Event",
+       "quote": "- Events with no outcome in common, $E \\cap F = \\varnothing$, are [[Mutually Exclusive Events|mutually exclusive]]."
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "The probability of the union of mutually exclusive events is the sum of their individual probabilities.",
+     "concept": "Addition Rule",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Mutually Exclusive Events",
+       "quote": "$$P(E \\cup F) = P(E) + P(F)$$"
+      },
+      {
+       "page": "Probability Addition Rule",
+       "quote": "When $E$ and $F$ are [[Mutually Exclusive Events|mutually exclusive]], $P(E \\cap F) = 0$ and the rule is the sum $P(E) + P(F)$."
+      },
+      {
+       "page": "Axioms of Probability",
+       "quote": "The third axiom, **additivity**, states that for any sequence of [[Mutually Exclusive Events|mutually exclusive]] events $E_1, E_2, \\ldots$, the probability of their union is the sum of their probabilities:"
+      }
+     ]
+    }
+   ]
+  },
+  "p-692": {
+   "path": "questions/exam-p/p-692.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:d792f8ad06ac394440f72bbbfd4fddac758fd25b0fdb602fae150517629a276a",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "fact",
+     "statement": "The expected value of a sum of random variables equals the sum of their expected values, so n identically distributed variables with mean μ have a total with mean nμ.",
+     "concept": "Expected Value",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Linear Combinations of Random Variables",
+       "quote": "The mean of a sum of any number of random variables is the sum of their means."
+      },
+      {
+       "page": "Expected Value",
+       "quote": "The expected value of a total is the total of the expected values."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "fact",
+     "statement": "The variance of a sum of independent random variables equals the sum of their variances, so n i.i.d. variables with standard deviation σ have a total with standard deviation σ√n.",
+     "concept": "Variance",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Linear Combinations of Random Variables",
+       "quote": "For independent or uncorrelated random variables, the variance of $a_1 X_1 + \\cdots + a_n X_n$ is"
+      },
+      {
+       "page": "Independent Random Variables",
+       "quote": "The [[Covariance|covariance]] of independent random variables is 0, so the variance of their sum is… $$\\text{Var}(X + Y) = \\text{Var}(X) + \\text{Var}(Y)$$"
+      },
+      {
+       "page": "Variance and Standard Deviation",
+       "quote": "The standard deviation of the total of $n$ independent risks with standard deviation $\\sigma$ each is $\\sqrt{n}\\,\\sigma$, not $n\\sigma$, which is why pooling independent risks reduces the risk per policy."
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "fact",
+     "statement": "By the Central Limit Theorem, the sum of a large number of independent, identically distributed random variables with finite variance is approximately normal with the sum's mean and variance.",
+     "concept": "Central Limit Theorem",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Central Limit Theorem",
+       "quote": "The **Central Limit Theorem** states that the sum of a large number of [[Independent and Identically Distributed|independent and identically distributed]] random variables with finite variance is approximately [[Normal Distribution|normal]]."
+      },
+      {
+       "page": "Central Limit Theorem (CLT)",
+       "quote": "The **Central Limit Theorem (CLT)** is the result that the sum or the average of a large number of independent, identically distributed [[Random Variable|random variables]] with finite mean $\\mu$ and variance $\\sigma^2$ is approximately [[Normal Distribution|normal]], whatever their own distribution."
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "procedure",
+     "statement": "To find a normal probability, standardize the value by subtracting the mean and dividing by the standard deviation, then evaluate it using the standard normal cumulative distribution function (table).",
+     "concept": "Normal Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Normal Approximation",
+       "quote": "$$P(S_n \\le s) \\approx \\Phi\\!\\left(\\frac{s - n\\mu}{\\sigma\\sqrt{n}}\\right)$$"
+      },
+      {
+       "page": "Normal Distribution",
+       "quote": "so a normal probability is found by [[Transformations of Random Variables#Linear transformations|standardizing]]:… $$P(X \\le x) = \\Phi\\!\\left(\\frac{x - \\mu}{\\sigma}\\right)$$"
+      },
+      {
+       "page": "Central Limit Theorem (CLT)",
+       "quote": "The threshold standardizes to $z = (2{,}050{,}000 - 2{,}000{,}000)/8{,}000 = 6.25$."
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "kind": "fact",
+     "statement": "The standard normal distribution is symmetric about zero, so P(Z > -z) = P(Z < z).",
+     "concept": "Normal Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Normal Approximation",
+       "quote": "An upper-tail probability is $P(Z > z) = 1 - \\Phi(z)$, which by symmetry equals $\\Phi(-z)$."
+      },
+      {
+       "page": "Normal Distribution",
+       "quote": "A negative $z$ uses the symmetry of the curve:… $$\\Phi(-z) = 1 - \\Phi(z)$$"
+      }
+     ]
+    }
+   ]
+  },
+  "p-693": {
+   "path": "questions/exam-p/p-693.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:6487209be3d4af418c86b09d0d879c3ed8e2f2ca44654c2c4d47e81e428f3910",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "For an exponential random variable with rate k, the survival function is P(T ≥ t) = e^(-kt) for t ≥ 0.",
+     "concept": "Exponential Distribution",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Mixture Distribution",
+       "quote": "Given $\\Lambda = \\lambda$, $P(X > x) = e^{-\\lambda x}$."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "The conditional probability of A given B is P(A | B) = P(A and B) / P(B), so for survival times with s > t, P(T ≥ s | T ≥ t) = P(T ≥ s) / P(T ≥ t).",
+     "concept": "Conditional Probability",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Conditional Probability",
+       "quote": "$$P(X > b \\mid X > a) = \\frac{P(X > b)}{P(X > a)}$$"
+      },
+      {
+       "page": "Conditional Probability Function",
+       "quote": "$$P(X = x \\mid E) = \\frac{P(X = x \\text{ and } E)}{P(E)}$$"
+      }
+     ]
+    }
+   ]
+  },
+  "p-694": {
+   "path": "questions/exam-p/p-694.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:4deef3f4c2c9d8765f96cfd879ab08debb777feceb325eaafa8b696142ae0172",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "For a sample of size n drawn without replacement from N items of which K are of a given type, the number X of that type in the sample is hypergeometric with P(X = k) = C(K, k) C(N−K, n−k) / C(N, n).",
+     "concept": "Hypergeometric Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Hypergeometric Distribution",
+       "quote": "$$P(X = k) = \\frac{\\dbinom{K}{k}\\dbinom{N-K}{n-k}}{\\dbinom{N}{n}}$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "The number of ways to choose k items from n without regard to order is C(n, k) = n! / (k! (n−k)!).",
+     "concept": "Combinations",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Combination",
+       "quote": "$$\\binom{n}{k} = \\frac{n!}{k!\\,(n-k)!}$$"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "fact",
+     "statement": "The probability of an event equals one minus the probability of its complement.",
+     "concept": "Complement Rule",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Probability Rules",
+       "quote": "Read the other way, $P(E) = 1 - P(E^c)$. This is the faster route whenever the complement has fewer outcomes."
+      },
+      {
+       "page": "Axioms of Probability",
+       "quote": "$$P(E^c) = 1 - P(E)$$"
+      }
+     ]
+    }
+   ]
+  },
+  "p-695": {
+   "path": "questions/exam-p/p-695.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:e0b599a0a4b55996a3dbb63cb37e9df3f0ff39dd4453796c36fff9760e8fc3b1",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "A Poisson random variable with parameter λ has probability function P(X = k) = e^(−λ) λ^k / k! for k = 0, 1, 2, ….",
+     "concept": "Poisson Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Poisson Distribution",
+       "quote": "$$P(X = k) = \\frac{e^{-\\lambda}\\lambda^k}{k!}$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "fact",
+     "statement": "For a Poisson distribution with parameter λ, the mean and the variance both equal λ, and λ is positive.",
+     "concept": "Poisson Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Poisson Distribution",
+       "quote": "The mean and the variance of a Poisson random variable are both $\\lambda$:"
+      },
+      {
+       "page": "Poisson Process",
+       "quote": "$$E[N(t)] = \\text{Var}(N(t)) = \\lambda t$$"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "The second moment of a random variable equals its variance plus the square of its mean: E[X²] = Var(X) + (E[X])².",
+     "concept": "Variance",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Moment",
+       "quote": "So the second moment is $E[X^2] = \\text{Var}(X) + \\mu^2$."
+      },
+      {
+       "page": "Variance",
+       "quote": "Rearranged, the second moment is the variance plus the square of the mean."
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "formula",
+     "statement": "The conditional probability of A given B is P(A | B) = P(A ∩ B) / P(B), where P(B) > 0.",
+     "concept": "Conditional Probability",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Conditional Probability",
+       "quote": "$$P(E \\mid F) = \\frac{P(E \\cap F)}{P(F)}$$"
+      },
+      {
+       "page": "Probability Rules",
+       "quote": "The rule rearranges the definition of conditional probability, $P(E \\mid F) = P(E \\cap F)/P(F)$."
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "kind": "fact",
+     "statement": "The probability of an event equals one minus the probability of its complement.",
+     "concept": "Complement Rule",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Conditional Probability",
+       "quote": "The complement rule still holds inside the condition: $P(X \\le b \\mid X > a) = 1 - P(X > b \\mid X > a)$."
+      },
+      {
+       "page": "Probability Rules",
+       "quote": "Read the other way, $P(E) = 1 - P(E^c)$."
+      }
+     ]
+    }
+   ]
+  },
+  "p-696": {
+   "path": "questions/exam-p/p-696.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:d6fbf542a9ee6b6cd39b41dae8bc55cc966043961a939641fe07e0179b825b16",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "fact",
+     "statement": "For independent events, the probability that all of them occur is the product of their individual probabilities.",
+     "concept": "Independent Events",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Independent Events",
+       "quote": "The rule applies to any mix of events and complements, so a sequence of independent trials has the product of its trials' probabilities."
+      },
+      {
+       "page": "Probability Multiplication Rule",
+       "quote": "When $E$ and $F$ are [[Independent Events|independent]], $P(F \\mid E) = P(F)$ and the rule is $P(E \\cap F) = P(E)\\,P(F)$."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "procedure",
+     "statement": "To convert between a normal random variable and the standard normal, standardize with Z = (X − μ)/σ, so that the percentiles of X are μ + σz, where z is the corresponding standard normal percentile.",
+     "concept": "Normal Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Normal Distribution",
+       "quote": "$\\Phi$ is the cumulative distribution function of the standard normal $Z = (X - \\mu)/\\sigma$, which has mean 0 and variance 1."
+      },
+      {
+       "page": "Percentile",
+       "quote": "A [[Normal Distribution|normal]] percentile comes from the standard normal percentile $z_p$ in the normal table:"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "fact",
+     "statement": "The standard normal distribution is symmetric about zero, so Φ(−z) = 1 − Φ(z) and the 100p-th percentile is the negative of the 100(1−p)-th percentile.",
+     "concept": "Normal Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Normal Distribution",
+       "quote": "$$\\Phi(-z) = 1 - \\Phi(z)$$"
+      },
+      {
+       "page": "Normal Approximation",
+       "quote": "An upper-tail probability is $P(Z > z) = 1 - \\Phi(z)$, which by symmetry equals $\\Phi(-z)$."
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "procedure",
+     "statement": "Standard normal percentiles and cumulative probabilities are found from the standard normal table or its inverse.",
+     "concept": "Normal Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Normal Distribution",
+       "quote": "- $z_p$ is the standard normal value with $\\Phi(z_p) = p$."
+      },
+      {
+       "page": "Percentile",
+       "quote": "The standard normal table gives $z_{0.95} = 1.645$."
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "kind": "definition",
+     "statement": "The 100p-th percentile of a continuous random variable is the value below which the variable falls with probability p.",
+     "concept": "Percentile",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Percentile",
+       "quote": "A **Percentile** of a [[Random Variable|random variable]] $X$ is a value at or below which a given proportion of its probability lies."
+      },
+      {
+       "page": "Normal Distribution",
+       "quote": "The value $x$ with $P(X \\le x) = p$, the $100p$th [[Percentile|percentile]], is"
+      }
+     ]
+    }
+   ]
+  },
+  "p-697": {
+   "path": "questions/exam-p/p-697.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:17a71e39c9d8f198600b317889c91ce2018be730a630abc3b48687a969a06be9",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "For an exponential random variable with mean θ, the survival function is P(X > x) = e^(-x/θ).",
+     "concept": "Exponential Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Exponential Distribution",
+       "quote": "$$P(X > x) = e^{-x/\\theta}$$"
+      },
+      {
+       "page": "Severity Distribution",
+       "quote": "| Exponential | $e^{-x/\\theta}$ | $\\theta$ |"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "fact",
+     "statement": "For independent random variables, the probability that all of their events occur is the product of the individual probabilities.",
+     "concept": "Independence",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Independent Random Variables",
+       "quote": "Then the probability that a condition on $X$ and a condition on $Y$ both hold is the product of their probabilities, such as $P(X \\le 1)\\,P(Y > 2)$."
+      },
+      {
+       "page": "Independent Events",
+       "quote": "The rule applies to any mix of events and complements, so a sequence of independent trials has the product of its trials' probabilities."
+      }
+     ]
+    }
+   ]
+  },
+  "p-698": {
+   "path": "questions/exam-p/p-698.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:1541ba8354465dfb94dd20b5cc28743773193eeb3097dc17c405d082a91cf22e",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "A Poisson random variable with mean λ has probability function P(N = n) = e^(-λ) λ^n / n! for n = 0, 1, 2, ….",
+     "concept": "Poisson Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Poisson Distribution",
+       "quote": "$$P(X = k) = \\frac{e^{-\\lambda}\\lambda^k}{k!}$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "fact",
+     "statement": "The sum of independent Poisson random variables is Poisson with mean equal to the sum of the individual means.",
+     "concept": "Poisson Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Probabilities for Linear Combinations",
+       "quote": "The sum of independent [[Poisson Distribution|Poisson]] random variables is Poisson, with mean equal to the sum of the means."
+      },
+      {
+       "page": "Poisson Distribution",
+       "quote": "If $X_1$ and $X_2$ are independent Poisson counts with means $\\lambda_1$ and $\\lambda_2$, their sum is a Poisson count with mean"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "fact",
+     "statement": "The probability of an event equals one minus the probability of its complement.",
+     "concept": "Probability Axioms",
+     "status": "syllabus",
+     "places": [
+      {
+       "page": "Axioms of Probability",
+       "quote": "The [[Event#Combining events|complement]] $E^c$ is the event that $E$ does not occur. Its probability is … $$P(E^c) = 1 - P(E)$$"
+      },
+      {
+       "page": "Probability Rules",
+       "quote": "Read the other way, $P(E) = 1 - P(E^c)$."
+      }
+     ]
+    }
+   ]
+  },
+  "p-699": {
+   "path": "questions/exam-p/p-699.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:803fae66d8459c5b938577a5b9e26c230c557f2016d9e32259d20d1182c97248",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "A Poisson random variable with mean λ has probability function P(N = n) = λ^n e^(-λ) / n!.",
+     "concept": "Poisson Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Poisson Distribution",
+       "quote": "P(X = k) = \\frac{e^{-\\lambda}\\lambda^k}{k!}"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "Bayes' theorem gives P(A_i | B) = P(B | A_i)P(A_i) / Σ_j P(B | A_j)P(A_j), where the events A_j partition the sample space and the denominator is P(B) by the law of total probability.",
+     "concept": "Bayes' Theorem",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Bayes Theorem",
+       "quote": "P(F_j \\mid E) = \\frac{P(E \\mid F_j)\\,P(F_j)}{\\sum_{i=1}^{n} P(E \\mid F_i)\\,P(F_i)}"
+      },
+      {
+       "page": "The Law of Total Probability",
+       "quote": "P(E) = \\sum_{i=1}^{n} P(E \\mid F_i)\\,P(F_i)"
+      }
+     ]
+    }
+   ]
+  },
+  "p-700": {
+   "path": "questions/exam-p/p-700.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:17fd8b7b4e6576b502eb0fa7bc0477c9fee249ba3228b2d311c1526e017fa376",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "fact",
+     "statement": "The sum of independent Poisson random variables is Poisson distributed with mean equal to the sum of the individual means.",
+     "concept": "Poisson Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Probabilities for Linear Combinations",
+       "quote": "The sum of independent [[Poisson Distribution|Poisson]] random variables is Poisson, with mean equal to the sum of the means."
+      },
+      {
+       "page": "Poisson Distribution",
+       "quote": "If $X_1$ and $X_2$ are independent Poisson counts with means $\\lambda_1$ and $\\lambda_2$, their sum is a Poisson count with mean"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "A Poisson random variable with mean λ has probability function P(N = n) = e^(-λ) λ^n / n! for n = 0, 1, 2, and so on.",
+     "concept": "Poisson Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Poisson Distribution",
+       "quote": "$$P(X = k) = \\frac{e^{-\\lambda}\\lambda^k}{k!}$$"
+      },
+      {
+       "page": "Poisson Process",
+       "quote": "$$P(N(t) = k) = \\frac{e^{-\\lambda t}(\\lambda t)^k}{k!}$$"
+      }
+     ]
+    }
+   ]
+  },
+  "p-701": {
+   "path": "questions/exam-p/p-701.md",
+   "run": "answerability-20261228-p-soa64b",
+   "input_hash": "sha256:6367110b569f25a6ca1d8b90dcb74edb58af599cae7022f04246f012999843d5",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "fact",
+     "statement": "The probabilities of a sequence of mutually exclusive and exhaustive outcomes sum to 1.",
+     "concept": "Probability Axioms",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Sample Space",
+       "quote": "Then the probabilities of the outcomes add to 1:"
+      },
+      {
+       "page": "Set Theory",
+       "quote": "Every outcome is then in exactly one of them, and their probabilities add to 1:"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "fact",
+     "statement": "The probability of a union of mutually exclusive events, including a countably infinite collection, is the sum of their individual probabilities.",
+     "concept": "Probability Axioms",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Axioms of Probability",
+       "quote": "for any sequence of [[Mutually Exclusive Events|mutually exclusive]] events $E_1, E_2, \\ldots$, the probability of their union is the sum of their probabilities:"
+      },
+      {
+       "page": "Mutually Exclusive Events",
+       "quote": "For events $E_1, E_2, \\ldots, E_n$ that are mutually exclusive in pairs, the probabilities add in the same way:"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "An infinite geometric series with first term a and common ratio r, where |r| < 1, sums to a/(1 − r).",
+     "concept": "Geometric Series",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Geometric Progression",
+       "quote": "When $-1 < x < 1$, the sum of all the terms is … $$\\frac{P}{1 - x}$$"
+      }
+     ]
+    }
+   ]
+  },
+  "p-702": {
+   "path": "questions/exam-p/p-702.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:722f11b8a6320eab08359541e394eb3d2d6a430513ddbcc61266c124bc4a8ea4",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "procedure",
+     "statement": "The marginal probability of a value of one variable is found by summing the joint probabilities over all values of the other variable.",
+     "concept": "Marginal Distribution",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Marginal Probability Function",
+       "quote": "For discrete $X$ and $Y$, the marginal probability function of $X$ adds the joint probability function over every value of $Y$:"
+      },
+      {
+       "page": "Conditional and Marginal Probability Functions",
+       "quote": "For discrete $X$ and $Y$ with [[Joint Probability Function|joint probability function]] $f(x, y)$, the marginal probability function of $X$ sums the joint probabilities over every value of $Y$:"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "A Bernoulli random variable that equals 1 with probability p and 0 otherwise has mean p.",
+     "concept": "Bernoulli Distribution",
+     "status": "syllabus",
+     "places": [
+      {
+       "page": "Binomial Distribution",
+       "quote": "A binomial count is a sum of $n$ independent Bernoulli indicators, each with mean $p$ and variance $p(1-p)$, so the means and the variances add."
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "A Bernoulli random variable that equals 1 with probability p and 0 otherwise has variance p(1 − p).",
+     "concept": "Bernoulli Distribution",
+     "status": "syllabus",
+     "places": [
+      {
+       "page": "Binomial Distribution",
+       "quote": "A binomial count is a sum of $n$ independent Bernoulli indicators, each with mean $p$ and variance $p(1-p)$, so the means and the variances add."
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "formula",
+     "statement": "The expected value of a function of two discrete random variables, such as their product, is the sum of the function's value times the joint probability over all pairs of values.",
+     "concept": "Joint Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Covariance",
+       "quote": "- Only the cells $(1, 1)$ and $(1, 2)$ have a nonzero product $xy$, so $E[XY]$ is $0.20 + 2(0.10) = 0.40$."
+      },
+      {
+       "page": "Covariance and Correlation Coefficient",
+       "quote": "From a joint probability table, $E[XY]$ is the sum of $xy\\,p(x, y)$ over every cell, and $E[X]$ and $E[Y]$ come from the marginal distributions, the row and column sums."
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "kind": "formula",
+     "statement": "The covariance of X and Y is Cov(X, Y) = E(XY) − E(X)E(Y).",
+     "concept": "Covariance",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Covariance",
+       "quote": "$$\\text{Cov}(X, Y) = E[XY] - E[X]\\,E[Y]$$"
+      },
+      {
+       "page": "Covariance and Correlation Coefficient",
+       "quote": "$$\\text{Cov}(X, Y) = E[XY] - E[X]\\,E[Y]$$"
+      }
+     ]
+    },
+    {
+     "id": "r6",
+     "kind": "formula",
+     "statement": "The correlation coefficient of X and Y is their covariance divided by the square root of the product of their variances.",
+     "concept": "Correlation Coefficient",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Correlation Coefficient",
+       "quote": "$\\rho(X, Y) = \\frac{\\text{Cov}(X, Y)}{\\sigma_X\\,\\sigma_Y}$ … $\\sigma_X = \\sqrt{\\text{Var}(X)}$ and $\\sigma_Y = \\sqrt{\\text{Var}(Y)}$ are the standard deviations."
+      },
+      {
+       "page": "Covariance and Correlation Coefficient",
+       "quote": "$$\\rho_{X,Y} = \\frac{\\text{Cov}(X, Y)}{\\sigma_X \\, \\sigma_Y}$$"
+      }
+     ]
+    }
+   ]
+  },
+  "p-703": {
+   "path": "questions/exam-p/p-703.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:96e72eb9ce72d01b4241114dc45d5c82a0a200a42d259363afc1f215a0d51ba7",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "fact",
+     "statement": "The probability of a specific sequence of outcomes from independent trials is the product of the probabilities of the individual outcomes.",
+     "concept": "Independent Events",
+     "status": "syllabus",
+     "places": [
+      {
+       "page": "Independent Events",
+       "quote": "The rule applies to any mix of events and complements, so a sequence of independent trials has the product of its trials' probabilities."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "In independent Bernoulli trials with success probability p, the probability that the first success occurs on trial n is (1-p)^(n-1) p.",
+     "concept": "Geometric Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Geometric Distribution",
+       "quote": "$$P(X = k) = (1-p)^{k-1}p$$"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "In independent Bernoulli trials with success probability p, the probability that the r-th success occurs on trial n is C(n-1, r-1) p^r (1-p)^(n-r).",
+     "concept": "Negative Binomial Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Negative Binomial Distribution",
+       "quote": "$$P(X = k) = \\binom{k-1}{r-1}p^r(1-p)^{k-r}$$"
+      }
+     ]
+    }
+   ]
+  },
+  "p-704": {
+   "path": "questions/exam-p/p-704.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:27d39912d5936800e2d506cc2abd4cbcaddb9ec21ff17f50dcc2d2a7c50f7af5",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "fact",
+     "statement": "The probability that independent events all occur is the product of their individual probabilities.",
+     "concept": "Independent Events",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Independent Events",
+       "quote": "Two events $E$ and $F$ are independent when the probability that both occur is … $$P(E \\cap F) = P(E)\\,P(F)$$"
+      },
+      {
+       "page": "Probability Multiplication Rule",
+       "quote": "When $E$ and $F$ are [[Independent Events|independent]], $P(F \\mid E) = P(F)$ and the rule is $P(E \\cap F) = P(E)\\,P(F)$."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "definition",
+     "statement": "The number of successes in a fixed number of independent trials, each with the same success probability, follows a binomial distribution.",
+     "concept": "Binomial Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Binomial Distribution",
+       "quote": "A **Binomial Distribution** is the distribution of the number of successes in $n$ independent trials that each succeed with the same probability $p$."
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "The binomial probability function is P(X = k) = C(n, k) p^k (1 − p)^(n − k).",
+     "concept": "Binomial Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Binomial Distribution",
+       "quote": "$$P(X = k) = \\binom{n}{k} p^k (1-p)^{n-k}$$"
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "fact",
+     "statement": "The probability of an event equals one minus the probability of its complement.",
+     "concept": "Complement Rule",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Probability Rules",
+       "quote": "The complement rule is that the probability that an event $E$ does not occur is … $$P(E^c) = 1 - P(E)$$"
+      },
+      {
+       "page": "Axioms of Probability",
+       "quote": "The [[Event#Combining events|complement]] $E^c$ is the event that $E$ does not occur. Its probability is … $$P(E^c) = 1 - P(E)$$"
+      }
+     ]
+    }
+   ]
+  },
+  "p-705": {
+   "path": "questions/exam-p/p-705.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:b0c66bd9e6fe773a8172c0459aeb010bb079010bb0d62655dd492427a256b0f8",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "definition",
+     "statement": "Under proportional reimbursement (coinsurance), the insurer pays a fixed percentage of each loss and the policyholder's unreimbursed amount is the remaining percentage of the loss.",
+     "concept": "Coinsurance",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Coinsurance Percentage",
+       "quote": "The insured pays the deductible and the remaining share $1 - \\alpha$ of the excess."
+      },
+      {
+       "page": "Coinsurance",
+       "quote": "**Coinsurance** is a policy provision under which the insurer pays a fixed percentage $c$ ($0 < c \\leq 1$) of the covered loss, with the policyholder responsible for the remaining fraction $1 - c$."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "For a continuous random variable with density f, the probability that it falls in an interval is the integral of f over that interval, restricted to the support.",
+     "concept": "Probability Density Function",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Continuous Univariate Distributions",
+       "quote": "The density is 0 outside the values $X$ can take, so every integral runs only over that range."
+      },
+      {
+       "page": "Probability Density Function (PDF)",
+       "quote": "The probability that $X$ falls between $a$ and $b$ is the area under $f$ over that interval: … $$P(a \\leq X \\leq b) = \\int_a^b f(x)\\,dx$$"
+      },
+      {
+       "page": "Continuous Random Variable",
+       "quote": "The probability that a continuous random variable $X$ lies between $a$ and $b$ is … $$P(a \\le X \\le b) = \\int_a^b f(x)\\,dx$$"
+      }
+     ]
+    }
+   ]
+  },
+  "p-706": {
+   "path": "questions/exam-p/p-706.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:0aa4e3581899529d88bcf8f5b3d6f17fe0f603a1053c352c136d7d6523616dca",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "An exponential random variable with mean θ has cumulative distribution function F(t) = 1 − e^(−t/θ) for t ≥ 0.",
+     "concept": "Exponential Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Exponential Distribution",
+       "quote": "So the cumulative distribution function is $F(x) = 1 - e^{-x/\\theta}$, and $P(a < X < b) = e^{-a/\\theta} - e^{-b/\\theta}$."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "definition",
+     "statement": "The 100p-th percentile of a continuous random variable is the value x at which the cumulative distribution function satisfies F(x) = p.",
+     "concept": "Percentile",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Percentile",
+       "quote": "The $100p$th percentile $x_p$ is the smallest value at which the [[Cumulative Distribution Function (CDF)|CDF]] reaches $p$:"
+      },
+      {
+       "page": "Normal Distribution",
+       "quote": "The value $x$ with $P(X \\le x) = p$, the $100p$th [[Percentile|percentile]], is"
+      }
+     ]
+    }
+   ]
+  },
+  "p-707": {
+   "path": "questions/exam-p/p-707.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:2e2321ca1ddb840617b3895b09525594063ef1595a5787959e7101a4fd6a4d13",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "A continuous random variable uniformly distributed on [a, b] has density 1/(b − a) on that interval and 0 elsewhere.",
+     "concept": "Uniform Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Uniform Continuous Distribution",
+       "quote": "$$f(x) = \\frac{1}{b - a}$$ … $a < x < b$, and $f(x) = 0$ outside the interval."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "definition",
+     "statement": "Under an ordinary deductible d, the claim payment on a loss X is X − d if X exceeds d and 0 otherwise.",
+     "concept": "Deductible",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Deductible",
+       "quote": "If the loss is at most $d$, the insurer pays nothing, and above $d$ it pays the excess $X - d$."
+      },
+      {
+       "page": "Loss Random Variable",
+       "quote": "Losses at or below the deductible produce no payment, and larger losses are reduced by $d$."
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "The expected value of a function g(X) of a continuous random variable is the integral of g(x) times the density f(x) over the support of X.",
+     "concept": "Expected Value",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Expected Value",
+       "quote": "For a continuous $X$, the sum is the integral $\\int g(x)\\,f(x)\\,dx$."
+      },
+      {
+       "page": "Continuous Random Variable",
+       "quote": "$$E[g(X)] = \\int_{-\\infty}^{\\infty} g(x)\\,f(x)\\,dx$$"
+      }
+     ]
+    }
+   ]
+  },
+  "p-708": {
+   "path": "questions/exam-p/p-708.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:45594e7ca2e9a1ef957af83867961a18a0f8ece8010dfd02ffa568453f3122d9",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "definition",
+     "statement": "The median of a continuous random variable is the value m at which the cumulative distribution function equals 0.5, so that half the probability lies on each side.",
+     "concept": "Median",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Median",
+       "quote": "A **Median** of a [[Random Variable|random variable]] $X$ is its 50th [[Percentile|percentile]], the value that splits its probability in half."
+      },
+      {
+       "page": "Continuous Univariate Distributions",
+       "quote": "Exactly half the probability lies on each side, $P(X \\le m) = P(X \\ge m) = \\tfrac{1}{2}$, so $m$ is the median."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "For a continuous random variable, the cumulative distribution function F(x), and the probability of any interval, is obtained by integrating the density over that range, adding the contributions of each piece of a piecewise density.",
+     "concept": "Probability Density Function",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Continuous Univariate Distributions",
+       "quote": "$$F(x) = \\int_{-\\infty}^{x} f(t)\\,dt$$"
+      },
+      {
+       "page": "Continuous Random Variable",
+       "quote": "$$F(x) = P(X \\le x) = \\int_{-\\infty}^{x} f(t)\\,dt$$"
+      },
+      {
+       "page": "Probability Density Function (PDF)",
+       "quote": "When a density is defined by one formula $f_1$ below a break $c$ and another $f_2$ above it, the probability of an interval that crosses the break is … $$P(a \\leq X \\leq b) = \\int_a^c f_1(x)\\,dx + \\int_c^b f_2(x)\\,dx$$"
+      }
+     ]
+    }
+   ]
+  },
+  "p-709": {
+   "path": "questions/exam-p/p-709.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:a80a24afcaa64becbecb2b82f80a74a5b9452b29ed70a905b171c79eabde38d0",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "fact",
+     "statement": "A probability density function integrates to 1 over its support, which determines the normalizing constant of a density known only up to proportionality.",
+     "concept": "Probability Density Function",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Continuous Univariate Distributions",
+       "quote": "$$\\int_{-\\infty}^{\\infty} f(x)\\,dx = 1$$"
+      },
+      {
+       "page": "Continuous Random Variable",
+       "quote": "$f(x)$ is the [[Probability Density Function (PDF)|probability density function]] of $X$, with $f(x) \\ge 0$ and $\\int_{-\\infty}^{\\infty} f(x)\\,dx = 1$."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "For a continuous random variable, the probability of falling in an interval is the integral of the density over that interval, so P(X > a) is the integral of f from a to the upper end of the support.",
+     "concept": "Probability Density Function",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Continuous Univariate Distributions",
+       "quote": "The [[Cumulative Distribution Function (CDF)|cumulative distribution function]] is the area to the left of $x$, and the **survival function** $S(x) = P(X > x)$ is the area to the right:"
+      },
+      {
+       "page": "Probability Density Function (PDF)",
+       "quote": "$$P(a \\leq X \\leq b) = \\int_a^b f(x)\\,dx$$"
+      },
+      {
+       "page": "Continuous Random Variable",
+       "quote": "$$P(a \\le X \\le b) = \\int_a^b f(x)\\,dx$$"
+      }
+     ]
+    }
+   ]
+  },
+  "p-710": {
+   "path": "questions/exam-p/p-710.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:b81155e0a0e0f061a37ac0f35c9481e0043be3b619ffee784c9d5313fdea64a3",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "The mean of a uniform distribution on [a, b] is the midpoint (a + b)/2.",
+     "concept": "Uniform Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Uniform Continuous Distribution",
+       "quote": "$$E[X] = \\frac{a + b}{2}$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "definition",
+     "statement": "The median of a continuous distribution is the value with cumulative probability 0.5, that is, the 50th percentile.",
+     "concept": "Median",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Median",
+       "quote": "A **Median** of a [[Random Variable|random variable]] $X$ is its 50th [[Percentile|percentile]], the value that splits its probability in half."
+      },
+      {
+       "page": "Percentile",
+       "quote": "The 50th percentile is the [[Median|median]]."
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "definition",
+     "statement": "The 100p-th percentile of a continuous distribution is the value π_p at which the cumulative distribution function equals p.",
+     "concept": "Percentile",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Percentile",
+       "quote": "The $100p$th percentile $x_p$ is the smallest value at which the [[Cumulative Distribution Function (CDF)|CDF]] reaches $p$:"
+      },
+      {
+       "page": "Exponential Distribution",
+       "quote": "Solving $F(x) = p$ gives the $100p$th [[Percentile|percentile]]:"
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "formula",
+     "statement": "The 100p-th percentile of a uniform distribution on [a, b] is a + p(b − a), so the median equals the midpoint.",
+     "concept": "Uniform Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Percentile",
+       "quote": "$$x_p = a + p(b - a)$$"
+      }
+     ]
+    }
+   ]
+  },
+  "p-711": {
+   "path": "questions/exam-p/p-711.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:eeb9c187b667aed75c9969445fd7d22b0fddbd797208207d66c36f22cc87a771",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "For an exponential random variable with mean θ, the survival function is P(T > t) = e^(-t/θ) for t ≥ 0.",
+     "concept": "Exponential Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Exponential Distribution",
+       "quote": "$$P(X > x) = e^{-x/\\theta}$$"
+      },
+      {
+       "page": "Severity Distribution",
+       "quote": "| Exponential | $e^{-x/\\theta}$ | $\\theta$ |"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "The conditional probability of A given B is P(A | B) = P(A ∩ B) / P(B), provided P(B) > 0.",
+     "concept": "Conditional Probability",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Conditional Probability",
+       "quote": "$$P(E \\mid F) = \\frac{P(E \\cap F)}{P(F)}$$"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "For a continuous random variable, the probability of falling in an interval is the difference of the survival function at its endpoints, P(a < T < b) = S(a) − S(b).",
+     "concept": "Survival Function",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Exponential Distribution",
+       "quote": "So the cumulative distribution function is $F(x) = 1 - e^{-x/\\theta}$, and $P(a < X < b) = e^{-a/\\theta} - e^{-b/\\theta}$."
+      },
+      {
+       "page": "Continuous Random Variable",
+       "quote": "The probability of an interval is then a difference, $P(a < X \\le b) = F(b) - F(a)$."
+      }
+     ]
+    }
+   ]
+  },
+  "p-712": {
+   "path": "questions/exam-p/p-712.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:c27ba0452671ba2aa8497a2cbea5e5e5ac19c109bb2c68a629a5b7f8f0c7b1ce",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "An exponentially distributed lifetime T with rate β has survival function P(T > t) = e^(-βt) for t ≥ 0.",
+     "concept": "Exponential Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Exponential Distribution",
+       "quote": "$$P(X > x) = e^{-x/\\theta}$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "For a continuous random variable T, the probability of falling in an interval is P(a < T < b) = P(T > a) − P(T > b).",
+     "concept": "Survival Function",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Exponential Distribution",
+       "quote": "So the cumulative distribution function is $F(x) = 1 - e^{-x/\\theta}$, and $P(a < X < b) = e^{-a/\\theta} - e^{-b/\\theta}$."
+      },
+      {
+       "page": "Cumulative Distribution Function (CDF)",
+       "quote": "$$P(a < X \\leq b) = F(b) - F(a)$$"
+      },
+      {
+       "page": "Continuous Random Variable",
+       "quote": "The probability of an interval is then a difference, $P(a < X \\le b) = F(b) - F(a)$."
+      }
+     ]
+    }
+   ]
+  },
+  "p-713": {
+   "path": "questions/exam-p/p-713.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:6128911039ea435926468ceffa484eca596bcbc4d89e785228640ad4d6a1ea6d",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "fact",
+     "statement": "A probability density function must integrate to 1 over its support, which determines its constant of proportionality.",
+     "concept": "Probability Density Function",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Continuous Univariate Distributions",
+       "quote": "It is given by a [[Probability Density Function (PDF)|probability density function]] $f(x) \\ge 0$ whose total area is 1:"
+      },
+      {
+       "page": "Probability Density Function (PDF)",
+       "quote": "A density given up to a constant, $f(x) = c\\,g(x)$, is completed by solving this equation for $c$."
+      },
+      {
+       "page": "Continuous Random Variable",
+       "quote": "$f(x)$ is the [[Probability Density Function (PDF)|probability density function]] of $X$, with $f(x) \\ge 0$ and $\\int_{-\\infty}^{\\infty} f(x)\\,dx = 1$."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "definition",
+     "statement": "The median of a continuous random variable is the value m at which the cumulative probability P(X ≤ m) equals 0.5.",
+     "concept": "Median",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Median",
+       "quote": "A **Median** of a [[Random Variable|random variable]] $X$ is its 50th [[Percentile|percentile]], the value that splits its probability in half."
+      },
+      {
+       "page": "Percentile",
+       "quote": "The $100p$th percentile $x_p$ is the smallest value at which the [[Cumulative Distribution Function (CDF)|CDF]] reaches $p$:"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "For a continuous random variable, the probability of falling at or below a value is the integral of the density from the lower end of the support to that value.",
+     "concept": "Cumulative Distribution Function",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Cumulative Distribution Function (CDF)",
+       "quote": "For a [[Continuous Random Variable|continuous random variable]] with [[Probability Density Function (PDF)|density]] $f$, the CDF is the area under $f$ up to $x$:"
+      },
+      {
+       "page": "Continuous Random Variable",
+       "quote": "$$F(x) = P(X \\le x) = \\int_{-\\infty}^{x} f(t)\\,dt$$"
+      }
+     ]
+    }
+   ]
+  },
+  "p-714": {
+   "path": "questions/exam-p/p-714.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:96c0116a4c32347a0778597cfc04b066cc8c0718a73d60071d65d184351accee",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "definition",
+     "statement": "The 100p-th percentile of a continuous random variable is the value s at which the cumulative distribution function equals p, that is, P(X ≤ s) = p.",
+     "concept": "Percentile",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Percentile",
+       "quote": "The $100p$th percentile $x_p$ is the smallest value at which the [[Cumulative Distribution Function (CDF)|CDF]] reaches $p$:"
+      },
+      {
+       "page": "Normal Distribution",
+       "quote": "The value $x$ with $P(X \\le x) = p$, the $100p$th [[Percentile|percentile]], is"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "For a continuous random variable, the cumulative distribution function is the integral of the density from the lower end of the support up to the point of evaluation.",
+     "concept": "Cumulative Distribution Function",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Continuous Univariate Distributions",
+       "quote": "$$F(x) = \\int_{-\\infty}^{x} f(t)\\,dt$$"
+      },
+      {
+       "page": "Cumulative Distribution Function (CDF)",
+       "quote": "The integral starts at the lower end of the support, below which $f$ is 0."
+      },
+      {
+       "page": "Continuous Random Variable",
+       "quote": "$$F(x) = P(X \\le x) = \\int_{-\\infty}^{x} f(t)\\,dt$$"
+      }
+     ]
+    }
+   ]
+  },
+  "p-715": {
+   "path": "questions/exam-p/p-715.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:2b724a8cbd9e06b55dc8a109a58e81984556fa22a6f3070d52659480f13cfb05",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "The law of total probability gives the unconditional probability of an outcome as the sum, over the groups in a partition, of each group's probability times the conditional probability of the outcome within that group.",
+     "concept": "Law of Total Probability",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "The Law of Total Probability",
+       "quote": "$$P(E) = \\sum_{i=1}^{n} P(E \\mid F_i)\\,P(F_i)$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "definition",
+     "statement": "The median of a discrete distribution is the smallest value at which the cumulative probability is at least 0.5.",
+     "concept": "Median",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Median",
+       "quote": "When no value has $F = 0.5$ exactly, the median is the smallest $m$ at which the CDF reaches one half:"
+      },
+      {
+       "page": "Percentile",
+       "quote": "The $100p$th percentile $x_p$ is the smallest value at which the [[Cumulative Distribution Function (CDF)|CDF]] reaches $p$:"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "definition",
+     "statement": "The cumulative distribution function at a value is the probability of being less than or equal to that value, found for a discrete variable by summing the probabilities of all values up to it.",
+     "concept": "Cumulative Distribution Function",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Cumulative Distribution Function (CDF)",
+       "quote": "A **Cumulative Distribution Function (CDF)** is the function that gives, for each $x$, the [[Probability|probability]] that a [[Random Variable|random variable]] $X$ takes a value at most $x$."
+      },
+      {
+       "page": "Discrete Random Variable",
+       "quote": "$$F(x) = P(X \\le x) = \\sum_{k \\le x} f(k)$$"
+      }
+     ]
+    }
+   ]
+  },
+  "p-716": {
+   "path": "questions/exam-p/p-716.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:fa635125226a95a2173815756158d0fbfdbb84380fc36308b81a99c080c69b96",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "The law of total probability gives the unconditional probability of an event as the sum, over a partition, of the conditional probability of the event given each part times the probability of that part.",
+     "concept": "Law of Total Probability",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "The Law of Total Probability",
+       "quote": "If the events $F_1, F_2, \\ldots, F_n$ partition the sample space, the probability of $E$ is … $$P(E) = \\sum_{i=1}^{n} P(E \\mid F_i)\\,P(F_i)$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "The expected value of a discrete random variable is the sum of each possible value multiplied by its probability.",
+     "concept": "Expected Value",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Expected Value",
+       "quote": "For a [[Discrete Random Variable|discrete]] $X$ with probability function $f(x)$, the expected value $E[X]$, also called the mean $\\mu$, is … $$E[X] = \\sum_x x\\,f(x)$$"
+      }
+     ]
+    }
+   ]
+  },
+  "p-717": {
+   "path": "questions/exam-p/p-717.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:5caba9c42eb79c0373df9463c215b0267d20925c3fcf250e234a13c8eedb799a",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "The conditional probability of an event A given an event B is P(A ∩ B) / P(B), so a conditional distribution is found by dividing the joint probabilities within the conditioning event by the probability of that event.",
+     "concept": "Conditional Probability",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Conditional Probability Function",
+       "quote": "$$P(X = x \\mid E) = \\frac{P(X = x \\text{ and } E)}{P(E)}$$"
+      },
+      {
+       "page": "Conditional Probability",
+       "quote": "$$P(E \\mid F) = \\frac{P(E \\cap F)}{P(F)}$$"
+      },
+      {
+       "page": "Conditional and Marginal Probability Functions",
+       "quote": "$$f_{X \\mid Y}(x \\mid y) = \\frac{f(x, y)}{f_Y(y)}$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "procedure",
+     "statement": "The probability of an event involving discrete random variables, including a marginal probability, is found by summing the joint probability function over all cells that belong to the event.",
+     "concept": "Joint Probability Function",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Joint Probability Function",
+       "quote": "Every probability about $X$ and $Y$ is a sum of values of their joint probability function."
+      },
+      {
+       "page": "Marginal Probability Function",
+       "quote": "the marginal probability function of $X$ adds the joint probability function over every value of $Y$:"
+      },
+      {
+       "page": "Conditional and Marginal Probability Functions",
+       "quote": "the marginal probability function of $X$ sums the joint probabilities over every value of $Y$:"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "The expected value of a function g(Y) of a discrete random variable is the sum of g(y) times the probability of y, using conditional probabilities for a conditional expectation.",
+     "concept": "Expected Value",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Conditional Probability Function",
+       "quote": "$$E[Y \\mid X = x] = \\sum_y y\\, f_{Y \\mid X}(y \\mid x)$$"
+      },
+      {
+       "page": "Conditional Probability",
+       "quote": "$$E[X \\mid F] = \\sum_x x \\, \\frac{P(\\{X = x\\} \\cap F)}{P(F)}$$"
+      },
+      {
+       "page": "Expected Value",
+       "quote": "$$E[g(X)] = \\sum_x g(x)\\,f(x)$$"
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "formula",
+     "statement": "The variance of a random variable is Var(Y) = E(Y²) − [E(Y)]², and a conditional variance uses the same formula with both moments taken under the conditional distribution.",
+     "concept": "Variance",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Variance for Conditional and Marginal Distributions",
+       "quote": "&\\text{Var}(Y \\mid X = x) \\\\ … &\\quad = E[Y^2 \\mid X = x] \\\\ … &\\quad\\quad - \\big(E[Y \\mid X = x]\\big)^2"
+      },
+      {
+       "page": "Variance",
+       "quote": "$$\\text{Var}(X) = E[X^2] - (E[X])^2$$"
+      }
+     ]
+    }
+   ]
+  },
+  "p-718": {
+   "path": "questions/exam-p/p-718.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:9c9d60fd3c5c733c63279c34167654fddc94cbec7ba873ec154afbf352306d0f",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "A Poisson random variable with mean λ has probability function P(X = k) = e^(-λ) λ^k / k! for k = 0, 1, 2, ..., so λ is its expected value.",
+     "concept": "Poisson Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Poisson Distribution",
+       "quote": "If the number of events $X$ has mean $\\lambda$, the probability of $k$ events is … $$P(X = k) = \\frac{e^{-\\lambda}\\lambda^k}{k!}$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "definition",
+     "statement": "A mode of a discrete distribution is a value at which the probability function attains its maximum, and there can be more than one mode, all with equal probability.",
+     "concept": "Mode",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Mode",
+       "quote": "A **Mode** of a [[Random Variable|random variable]] $X$ is a value at which its probability function or [[Probability Density Function (PDF)|density]] $f(x)$ is largest: … A distribution or data set with two equal peaks has two modes."
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "fact",
+     "statement": "For a Poisson distribution, P(X = k+1)/P(X = k) = λ/(k+1), so the probabilities increase while k+1 < λ and decrease once k+1 > λ, giving modes λ-1 and λ when λ is an integer and the single mode floor(λ) otherwise.",
+     "concept": "Poisson Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Poisson Distribution",
+       "quote": "The probabilities rise while $\\lambda/k > 1$. So the most likely count, the [[Mode|mode]], is the whole-number part of $\\lambda$, and it need not equal the mean. When $\\lambda$ is a whole number, $\\lambda - 1$ and $\\lambda$ tie."
+      },
+      {
+       "page": "Mode",
+       "quote": "For a [[Poisson Distribution|Poisson]] with mean $\\lambda$, the ratio is $\\frac{\\lambda}{k}$, and the mode is … $$\\lfloor \\lambda \\rfloor$$ … When $\\lambda$ is a whole number, $\\lambda - 1$ and $\\lambda$ are both modes."
+      }
+     ]
+    }
+   ]
+  },
+  "p-719": {
+   "path": "questions/exam-p/p-719.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:ec9a81b7dbe0efba947a3d889ff5ac55770921bc196776fa4ab7500b50e18b21",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "fact",
+     "statement": "A Poisson random variable with parameter λ has mean λ and variance λ.",
+     "concept": "Poisson Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Poisson Distribution",
+       "quote": "The mean and the variance of a Poisson random variable are both $\\lambda$:"
+      },
+      {
+       "page": "Poisson Process",
+       "quote": "$$E[N(t)] = \\text{Var}(N(t)) = \\lambda t$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "fact",
+     "statement": "Expectation is linear, so the expected value of a difference of random variables equals the difference of their expected values.",
+     "concept": "Expected Value",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Expected Value",
+       "quote": "$$E[aX + bY + c] = aE[X] + bE[Y] + c$$"
+      },
+      {
+       "page": "Moments for Linear Combinations",
+       "quote": "$$E[W] = a_1 E[X_1] + \\cdots + a_n E[X_n]$$"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "definition",
+     "statement": "The second moment of a random variable X is E(X²).",
+     "concept": "Moments",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Moment",
+       "quote": "\"The second moment\" said without qualification is $E[X^2]$, taken about 0, not the variance."
+      },
+      {
+       "page": "Variance",
+       "quote": "$E[X^2]$ is the second moment of $X$."
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "formula",
+     "statement": "The variance satisfies Var(X) = E(X²) − [E(X)]², so E(X²) = Var(X) + [E(X)]².",
+     "concept": "Variance",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Moment",
+       "quote": "So the second moment is $E[X^2] = \\text{Var}(X) + \\mu^2$."
+      },
+      {
+       "page": "Variance",
+       "quote": "$$\\text{Var}(X) = E[X^2] - (E[X])^2$$"
+      }
+     ]
+    }
+   ]
+  },
+  "p-720": {
+   "path": "questions/exam-p/p-720.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:a7dac3c90ea09008a3c8038120e1ebc49568d87234aeda7b62729ae06999282a",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "definition",
+     "statement": "The 100p-th percentile of a continuous random variable is the value x such that P(X ≤ x) = p.",
+     "concept": "Percentile",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Normal Distribution",
+       "quote": "The value $x$ with $P(X \\le x) = p$, the $100p$th [[Percentile|percentile]], is"
+      },
+      {
+       "page": "Percentile",
+       "quote": "The $100p$th percentile $x_p$ is the smallest value at which the [[Cumulative Distribution Function (CDF)|CDF]] reaches $p$:"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "If X is normal with mean μ and standard deviation σ, then its 100p-th percentile is μ + z_p σ, where z_p is the corresponding standard normal percentile.",
+     "concept": "Normal Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Normal Distribution",
+       "quote": "$$x = \\mu + z_p\\,\\sigma$$"
+      },
+      {
+       "page": "Percentile",
+       "quote": "$$x_p = \\mu + z_p\\,\\sigma$$"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "procedure",
+     "statement": "Standard normal percentiles are found by inverse lookup in the standard normal table, using the symmetry z_p = −z_(1−p) for probabilities below 0.5.",
+     "concept": "Standard Normal Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Normal Distribution",
+       "quote": "The standard normal table lists only $z \\ge 0$. A negative $z$ uses the symmetry of the curve: … $$\\Phi(-z) = 1 - \\Phi(z)$$"
+      },
+      {
+       "page": "Percentile",
+       "quote": "A [[Normal Distribution|normal]] percentile comes from the standard normal percentile $z_p$ in the normal table:"
+      },
+      {
+       "page": "Normal Approximation",
+       "quote": "$z_{1-\\alpha}$ is the $100(1 - \\alpha)$th [[Percentile|percentile]] of the standard normal distribution, read from the normal table in reverse."
+      }
+     ]
+    }
+   ]
+  },
+  "p-721": {
+   "path": "questions/exam-p/p-721.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:f20c76e6f5fbe663c388acfe90d2cf233025c2933ad7623d1e1edcefa8695313",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "fact",
+     "statement": "A sum of independent normal random variables is itself normally distributed.",
+     "concept": "Normal Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Linear Combinations of Random Variables",
+       "quote": "A linear combination of independent [[Normal Distribution|normal]] random variables is itself normal."
+      },
+      {
+       "page": "Normal Distribution",
+       "quote": "If $X_1, \\ldots, X_n$ are independent with $X_i \\sim N(\\mu_i, \\sigma_i^2)$, a linear combination of them is exactly normal, with"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "The variance of a sum of independent random variables equals the sum of their variances.",
+     "concept": "Variance",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Independent Random Variables",
+       "quote": "$$\\text{Var}(X + Y) = \\text{Var}(X) + \\text{Var}(Y)$$"
+      },
+      {
+       "page": "Standard Deviation",
+       "quote": "Standard deviations do not add. For [[Independent Random Variables|independent]] random variables $X$ and $Y$, the variances add, so the standard deviation of $X + Y$ is"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "definition",
+     "statement": "The standard deviation is the square root of the variance.",
+     "concept": "Standard Deviation",
+     "status": "syllabus",
+     "places": [
+      {
+       "page": "Variance",
+       "quote": "The [[Standard Deviation|standard deviation]] $\\sigma$ is the square root of the variance, so the variance is also written $\\sigma^2$."
+      },
+      {
+       "page": "Standard Deviation",
+       "quote": "A **Standard Deviation** is the positive square root of the [[Variance|variance]] of a [[Random Variable|random variable]]."
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "definition",
+     "statement": "The 100p-th percentile of a continuous random variable is the value x such that P(X ≤ x) = p.",
+     "concept": "Percentile",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Normal Distribution",
+       "quote": "The value $x$ with $P(X \\le x) = p$, the $100p$th [[Percentile|percentile]], is"
+      },
+      {
+       "page": "Percentile",
+       "quote": "The $100p$th percentile $x_p$ is the smallest value at which the [[Cumulative Distribution Function (CDF)|CDF]] reaches $p$:"
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "kind": "formula",
+     "statement": "The 100p-th percentile of a normal random variable is μ + z_p σ, where z_p is the 100p-th percentile of the standard normal distribution.",
+     "concept": "Normal Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Normal Distribution",
+       "quote": "$$x = \\mu + z_p\\,\\sigma$$"
+      },
+      {
+       "page": "Percentile",
+       "quote": "$$x_p = \\mu + z_p\\,\\sigma$$"
+      }
+     ]
+    },
+    {
+     "id": "r6",
+     "kind": "procedure",
+     "statement": "Find a standard normal percentile z_p by looking up the probability p in the standard normal distribution table (inverse lookup).",
+     "concept": "Standard Normal Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Normal Distribution",
+       "quote": "$z_p$ is the standard normal value with $\\Phi(z_p) = p$."
+      },
+      {
+       "page": "Normal Approximation",
+       "quote": "$z_{1-\\alpha}$ is the $100(1 - \\alpha)$th [[Percentile|percentile]] of the standard normal distribution, read from the normal table in reverse."
+      }
+     ]
+    }
+   ]
+  },
+  "p-722": {
+   "path": "questions/exam-p/p-722.md",
+   "run": "answerability-20261228-p-soa64d",
+   "input_hash": "sha256:1f104f1bb4a449184255f69f9cd9c5b1ebc7821257b6ae4469798c619db4abc3",
+   "verdict": "untagged",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "A Poisson random variable N with mean λ has probability mass function P(N = n) = e^(-λ) λ^n / n! for n = 0, 1, 2, ….",
+     "concept": "Poisson Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Poisson Distribution",
+       "quote": "$$P(X = k) = \\frac{e^{-\\lambda}\\lambda^k}{k!}$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "fact",
+     "statement": "The probability of an upper tail event such as N ≥ k is one minus the sum of the probabilities of all values below k (complement rule).",
+     "concept": "Complement Rule",
+     "status": "elsewhere",
+     "places": [
+      {
+       "page": "Probability Rules",
+       "quote": "For a count $N$, the event $N \\ge k$ is the complement of $N \\le k - 1$, so $P(N \\ge k) = 1 - P(N \\le k - 1)$."
+      }
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Poisson Distribution",
+      "quote": "$P(X \\ge 2) = 1 - 0.0498 - 0.1494 = 0.8009$",
+      "note": "The worked example finds an upper tail as one minus the probabilities below it.",
+      "date": "2026-12-28",
+      "run": "answerability-20261228-p-soa64d"
+     }
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "The expected value of a function g of a discrete random variable is E[g(N)] = Σ g(n) P(N = n), which also gives raw moments such as the second moment.",
+     "concept": "Expected Value",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Expected Value",
+       "quote": "$$E[g(X)] = \\sum_x g(x)\\,f(x)$$"
+      },
+      {
+       "page": "Moment",
+       "quote": "For a discrete $X$, the integral is the sum $\\sum_x x^n f(x)$."
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "formula",
+     "statement": "The variance of a random variable can be computed as Var(Y) = E[Y²] − (E[Y])².",
+     "concept": "Variance",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Variance",
+       "quote": "$$\\text{Var}(X) = E[X^2] - (E[X])^2$$"
+      },
+      {
+       "page": "Moment",
+       "quote": "$$\\text{Var}(X) = E[X^2] - \\mu^2$$"
+      }
+     ]
+    }
+   ]
+  },
+  "p-723": {
+   "path": "questions/exam-p/p-723.md",
+   "run": "answerability-20261228-p-soa64d",
+   "input_hash": "sha256:da48cae75675755cf2f916625290ec1a9f56a19355e201717de943df99e59358",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "fact",
+     "statement": "The probabilities of mutually exclusive and exhaustive events sum to 1, so the probability of a remaining category is 1 minus the sum of the others.",
+     "concept": "Probability Axioms",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Mutually Exclusive Events",
+       "quote": "Events that are mutually exclusive and together cover every outcome form a [[Set Theory#Partitions|partition]], and their probabilities add to 1. So the probability of any one of them is 1 minus the others:"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "The law of total probability states that for a partition B_1, ..., B_n of the sample space, P(A) is the sum over i of P(A | B_i) P(B_i).",
+     "concept": "Law of Total Probability",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "The Law of Total Probability",
+       "quote": "If the events $F_1, F_2, \\ldots, F_n$ partition the sample space, the probability of $E$ is … $$P(E) = \\sum_{i=1}^{n} P(E \\mid F_i)\\,P(F_i)$$"
+      }
+     ]
+    }
+   ]
+  },
+  "p-724": {
+   "path": "questions/exam-p/p-724.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:0c7ac6ac1bc53d1924b1a8a326a497d56500a958d873247ceea49bdf4c9d4f8b",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "fact",
+     "statement": "The sum of independent normally distributed random variables is itself normally distributed.",
+     "concept": "Normal Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Linear Combinations of Random Variables",
+       "quote": "A linear combination of independent [[Normal Distribution|normal]] random variables is itself normal."
+      },
+      {
+       "page": "Normal Distribution",
+       "quote": "If $X_1, \\ldots, X_n$ are independent with $X_i \\sim N(\\mu_i, \\sigma_i^2)$, a linear combination of them is exactly normal, with"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "The sum of n independent, identically distributed random variables with mean μ and variance σ² has mean nμ and variance nσ², so its standard deviation is σ√n.",
+     "concept": "Sums of Independent Random Variables",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Linear Combinations of Random Variables",
+       "quote": "For $n$ [[Independent and Identically Distributed|independent and identically distributed]] random variables with mean $\\mu$ and variance $\\sigma^2$, the sum has mean $n\\mu$, and its variance is"
+      },
+      {
+       "page": "Independent and Identically Distributed",
+       "quote": "$$\\text{Var}(S_n) = n\\sigma^2$$"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "definition",
+     "statement": "The 100p-th percentile of a continuous random variable is the value x such that P(X ≤ x) = p.",
+     "concept": "Percentile",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Normal Distribution",
+       "quote": "The value $x$ with $P(X \\le x) = p$, the $100p$th [[Percentile|percentile]], is"
+      },
+      {
+       "page": "Percentile",
+       "quote": "The $100p$th percentile $x_p$ is the smallest value at which the [[Cumulative Distribution Function (CDF)|CDF]] reaches $p$:"
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "formula",
+     "statement": "The 100p-th percentile of a normal random variable with mean μ and standard deviation σ is μ + z_p σ, where z_p is the corresponding standard normal percentile.",
+     "concept": "Normal Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Normal Distribution",
+       "quote": "$$x = \\mu + z_p\\,\\sigma$$"
+      },
+      {
+       "page": "Percentile",
+       "quote": "$$x_p = \\mu + z_p\\,\\sigma$$"
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "kind": "procedure",
+     "statement": "Standard normal percentiles, such as the z-value for a given cumulative probability, are read from the standard normal table or its inverse.",
+     "concept": "Standard Normal Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Normal Distribution",
+       "quote": "Values of $\\Phi$ are read from the standard normal table."
+      },
+      {
+       "page": "Normal Approximation",
+       "quote": "$z_{1-\\alpha}$ is the $100(1 - \\alpha)$th [[Percentile|percentile]] of the standard normal distribution, read from the normal table in reverse."
+      }
+     ]
+    }
+   ]
+  },
+  "p-725": {
+   "path": "questions/exam-p/p-725.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:8788f3868af5b16a349e7d6811573fc4770167d5ac8375ae1012be90ade18d7f",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "A Poisson random variable with mean λ has probability function P(N = k) = e^(-λ) λ^k / k! for k = 0, 1, 2, ….",
+     "concept": "Poisson Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Poisson Distribution",
+       "quote": "$$P(X = k) = \\frac{e^{-\\lambda}\\lambda^k}{k!}$$"
+      },
+      {
+       "page": "Poisson Process",
+       "quote": "$$P(N(t) = k) = \\frac{e^{-\\lambda t}(\\lambda t)^k}{k!}$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "fact",
+     "statement": "The probability of an event equals one minus the probability of its complement.",
+     "concept": "Complement Rule",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Probability Rules",
+       "quote": "$$P(E^c) = 1 - P(E)$$"
+      },
+      {
+       "page": "Axioms of Probability",
+       "quote": "$$P(E^c) = 1 - P(E)$$"
+      }
+     ]
+    }
+   ]
+  },
+  "p-726": {
+   "path": "questions/exam-p/p-726.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:868a1be41b8dcffd6fd50b9d1155bb0cad70a5ac627de73ff4a96d3b14d22362",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "The marginal probability function of one variable is obtained by summing the joint probability function over all values of the other variable.",
+     "concept": "Marginal Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Conditional and Marginal Probability Functions",
+       "quote": "For discrete $X$ and $Y$ with [[Joint Probability Function|joint probability function]] $f(x, y)$, the marginal probability function of $X$ sums the joint probabilities over every value of $Y$:"
+      },
+      {
+       "page": "Marginal Probability Function",
+       "quote": "For discrete $X$ and $Y$, the marginal probability function of $X$ adds the joint probability function over every value of $Y$:"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "The conditional probability function of Y given X = x is the joint probability p(x, y) divided by the marginal probability of X = x.",
+     "concept": "Conditional Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Conditional and Marginal Probability Functions",
+       "quote": "$$f_{X \\mid Y}(x \\mid y) = \\frac{f(x, y)}{f_Y(y)}$$"
+      },
+      {
+       "page": "Conditional Probability Function",
+       "quote": "$$f_{X \\mid Y}(x \\mid y) = \\frac{f(x, y)}{f_Y(y)}$$"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "The expected value of a function g of a discrete random variable is the sum of g(y) times the probability of y over all values y.",
+     "concept": "Expected Value",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Mixture Distribution",
+       "quote": "$$E[g(X)] = \\sum_{j} g(x_j)\\,P(X = x_j) + \\int g(x)\\,f(x)\\,dx$$"
+      },
+      {
+       "page": "Expected Value",
+       "quote": "$$E[g(X)] = \\sum_x g(x)\\,f(x)$$"
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "formula",
+     "statement": "The variance of a random variable equals its second moment minus the square of its mean, Var(Y) = E(Y²) − [E(Y)]².",
+     "concept": "Variance",
+     "status": "syllabus",
+     "places": [
+      {
+       "page": "Variance",
+       "quote": "$$\\text{Var}(X) = E[X^2] - (E[X])^2$$"
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "kind": "definition",
+     "statement": "The conditional variance Var(Y | X = x) is the variance of Y computed using its conditional distribution given X = x, namely E(Y² | X = x) − [E(Y | X = x)]².",
+     "concept": "Conditional Variance",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Variance for Conditional and Marginal Distributions",
+       "quote": "The conditional variance of $Y$ given $X = x$ is the variance of the conditional distribution of $Y$:"
+      }
+     ]
+    }
+   ]
+  },
+  "p-727": {
+   "path": "questions/exam-p/p-727.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:ad77a4042237f6ba04eebb26501fcc5a4aadb9018e12999b15b1a42ee2b0ccb0",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "definition",
+     "statement": "Under an ordinary deductible d, the insurer pays nothing for a loss of d or less and pays the loss minus d for a loss above d.",
+     "concept": "Deductible",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Deductible",
+       "quote": "If the loss is at most $d$, the insurer pays nothing, and above $d$ it pays the excess $X - d$."
+      },
+      {
+       "page": "Loss Random Variable",
+       "quote": "Losses at or below the deductible produce no payment, and larger losses are reduced by $d$."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "The expected payment per loss equals the probability that the loss exceeds the deductible times the expected payment given that it does.",
+     "concept": "Deductible",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Deductible",
+       "quote": "$$E[X - d \\mid X > d] = \\frac{E[(X - d)_+]}{P(X > d)}$$"
+      },
+      {
+       "page": "Mean Excess Loss",
+       "quote": "$$E[(X - d)_+] = e_X(d)\\,S_X(d)$$"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "For an exponential random variable with mean θ, the survival function is P(X > x) = e^(-x/θ).",
+     "concept": "Exponential Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Exponential Distribution",
+       "quote": "$$P(X > x) = e^{-x/\\theta}$$"
+      },
+      {
+       "page": "Severity Distribution",
+       "quote": "| Exponential | $e^{-x/\\theta}$ | $\\theta$ |"
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "fact",
+     "statement": "By the memoryless property, the excess of an exponential loss over a deductible, given that the loss exceeds it, is again exponential with the same mean.",
+     "concept": "Exponential Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Exponential Distribution",
+       "quote": "So given $X > d$, the excess $X - d$ is again exponential with mean $\\theta$."
+      },
+      {
+       "page": "Payment Random Variable",
+       "quote": "The exponential is memoryless, so given $X > 200$ the excess is exponential with mean 1,000."
+      }
+     ]
+    }
+   ]
+  },
+  "p-728": {
+   "path": "questions/exam-p/p-728.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:1e5176f31df7a62d7ec01588a5c63d4a4f385f1d61e00b2fcca9b4ecff2617af",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "A Poisson random variable with mean λ has probability function P(N = n) = e^(-λ) λ^n / n! for n = 0, 1, 2, ….",
+     "concept": "Poisson Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Poisson Distribution",
+       "quote": "$$P(X = k) = \\frac{e^{-\\lambda}\\lambda^k}{k!}$$"
+      },
+      {
+       "page": "Poisson Process",
+       "quote": "$$P(N(t) = k) = \\frac{e^{-\\lambda t}(\\lambda t)^k}{k!}$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "fact",
+     "statement": "The sum of independent Poisson random variables is Poisson with mean equal to the sum of their means.",
+     "concept": "Poisson Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Probabilities for Linear Combinations",
+       "quote": "The sum of independent [[Poisson Distribution|Poisson]] random variables is Poisson, with mean equal to the sum of the means."
+      },
+      {
+       "page": "Poisson Distribution",
+       "quote": "If $X_1$ and $X_2$ are independent Poisson counts with means $\\lambda_1$ and $\\lambda_2$, their sum is a Poisson count with mean"
+      }
+     ]
+    }
+   ]
+  },
+  "p-729": {
+   "path": "questions/exam-p/p-729.md",
+   "run": "answerability-20261228-p-soa64c",
+   "input_hash": "sha256:84bdeca60997bd001ecd733f80e45b6a21667c00113fb595f650373a220d60df",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "fact",
+     "statement": "The probabilities of a discrete random variable's probability function sum to 1 over all values in its support.",
+     "concept": "Probability Mass Function",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Discrete Univariate Distributions",
+       "quote": "It is given by the [[Probability Mass Function (PMF)|probability mass function]] $f(k) = P(X = k)$, whose values over all $k$ add to 1:"
+      },
+      {
+       "page": "Probability Mass Function (PMF)",
+       "quote": "and the probabilities of all possible values of $X$ sum to 1:"
+      },
+      {
+       "page": "Discrete Random Variable",
+       "quote": "$f(x) \\ge 0$ for every $x$, and $\\sum_x f(x) = 1$."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "An infinite geometric series with first term a and ratio r, where |r| < 1, sums to a/(1 − r).",
+     "concept": "Geometric Series",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Geometric Progression",
+       "quote": "When $-1 < x < 1$, the sum of all the terms is … $$\\frac{P}{1 - x}$$"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "The conditional probability of A given B is P(A | B) = P(A and B) / P(B), for P(B) > 0.",
+     "concept": "Conditional Probability",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Conditional Probability",
+       "quote": "If $P(F) > 0$, the conditional probability of $E$ given $F$ is … $$P(E \\mid F) = \\frac{P(E \\cap F)}{P(F)}$$"
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "fact",
+     "statement": "The probability of an event equals one minus the probability of its complement.",
+     "concept": "Complement Rule",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Independent Events",
+       "quote": "\"At least one\" is the complement of \"neither\", so its probability is $1 - 0.72 = 0.28$."
+      },
+      {
+       "page": "Axioms of Probability",
+       "quote": "The [[Event#Combining events|complement]] $E^c$ is the event that $E$ does not occur. Its probability is … $$P(E^c) = 1 - P(E)$$"
+      }
+     ]
+    }
+   ]
+  },
+  "p-730": {
+   "path": "questions/exam-p/p-730.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:6d107512c8198ed8891e4eb450c5dc9181857a069e46feaba5df016a469d80c7",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "An exponential random variable with mean β has survival function P(X > x) = e^(-x/β) and CDF P(X ≤ x) = 1 − e^(-x/β) for x ≥ 0.",
+     "concept": "Exponential Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Exponential Distribution",
+       "quote": "$$P(X > x) = e^{-x/\\theta}$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "definition",
+     "statement": "The 100p-th percentile of a continuous random variable X is the value π_p satisfying P(X ≤ π_p) = p.",
+     "concept": "Percentile",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Exponential Distribution",
+       "quote": "Solving $F(x) = p$ gives the $100p$th [[Percentile|percentile]]:"
+      },
+      {
+       "page": "Percentile",
+       "quote": "The $100p$th percentile $x_p$ is the smallest value at which the [[Cumulative Distribution Function (CDF)|CDF]] reaches $p$:"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "definition",
+     "statement": "The median of a distribution is its 50th percentile, the value with half of the probability at or below it.",
+     "concept": "Median",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Percentile",
+       "quote": "The 50th percentile is the [[Median|median]]."
+      },
+      {
+       "page": "Median",
+       "quote": "A **Median** of a [[Random Variable|random variable]] $X$ is its 50th [[Percentile|percentile]], the value that splits its probability in half."
+      }
+     ]
+    }
+   ]
+  },
+  "p-731": {
+   "path": "questions/exam-p/p-731.md",
+   "run": "answerability-20261228-p-soa64c",
+   "input_hash": "sha256:7919ca54b51e4bed5e7f1c0ee9cc5d18ce6f4bbf11879900d90fd188b69d0997",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "definition",
+     "statement": "The 100p-th percentile of a continuous random variable is the value x such that P(X ≤ x) = p.",
+     "concept": "Percentile",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Normal Distribution",
+       "quote": "The value $x$ with $P(X \\le x) = p$, the $100p$th [[Percentile|percentile]], is"
+      },
+      {
+       "page": "Percentile",
+       "quote": "The $100p$th percentile $x_p$ is the smallest value at which the [[Cumulative Distribution Function (CDF)|CDF]] reaches $p$:"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "The 100p-th percentile of a normal random variable is μ + z_p σ, where z_p is the 100p-th percentile of the standard normal distribution.",
+     "concept": "Normal Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Normal Distribution",
+       "quote": "$$x = \\mu + z_p\\,\\sigma$$"
+      },
+      {
+       "page": "Percentile",
+       "quote": "$$x_p = \\mu + z_p\\,\\sigma$$"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "procedure",
+     "statement": "A standard normal percentile z_p is found by reading the standard normal distribution table in reverse, from the cumulative probability to the z value.",
+     "concept": "Normal Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Normal Distribution",
+       "quote": "$z_p$ is the standard normal value with $\\Phi(z_p) = p$."
+      },
+      {
+       "page": "Normal Approximation",
+       "quote": "$z_{1-\\alpha}$ is the $100(1 - \\alpha)$th [[Percentile|percentile]] of the standard normal distribution, read from the normal table in reverse."
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "definition",
+     "statement": "The standard deviation of a random variable is the square root of its variance.",
+     "concept": "Variance",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Standard Deviation",
+       "quote": "A **Standard Deviation** is the positive square root of the [[Variance|variance]] of a [[Random Variable|random variable]]."
+      },
+      {
+       "page": "Variance and Standard Deviation",
+       "quote": "Its **Standard Deviation** is the square root of the variance, which is in the units of $X$."
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "kind": "formula",
+     "statement": "The expected value of a linear transformation is E(aX + b) = aE(X) + b.",
+     "concept": "Expected Value",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Expected Value",
+       "quote": "$$E[aX + bY + c] = aE[X] + bE[Y] + c$$"
+      },
+      {
+       "page": "Transformations of Random Variables",
+       "quote": "$$E[aX + b] = aE[X] + b$$"
+      }
+     ]
+    },
+    {
+     "id": "r6",
+     "kind": "formula",
+     "statement": "The variance of a linear transformation is Var(aX + b) = a² Var(X), so an added constant does not change the variance.",
+     "concept": "Variance",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Variance",
+       "quote": "$$\\text{Var}(aX + b) = a^2\\,\\text{Var}(X)$$"
+      },
+      {
+       "page": "Transformations of Random Variables",
+       "quote": "$$\\text{Var}(aX + b) = a^2\\,\\text{Var}(X)$$"
+      },
+      {
+       "page": "Variance and Standard Deviation",
+       "quote": "$$\\text{Var}(aX + b) = a^2\\,\\text{Var}(X)$$"
+      }
+     ]
+    }
+   ]
+  },
+  "p-732": {
+   "path": "questions/exam-p/p-732.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:d19b56945ff5bec5bb19d4065025b2c5e75438480b241ad644d90c55f47a34c5",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "fact",
+     "statement": "An exponential distribution has a standard deviation equal to its mean.",
+     "concept": "Exponential Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Exponential Distribution",
+       "quote": "So the standard deviation equals the mean, and $E[X^2] = 2\\theta^2$."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "The mean of a random sample of n independent observations has expected value equal to the population mean μ.",
+     "concept": "Sample Mean",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Central Limit Theorem",
+       "quote": "The [[Sample Mean|sample mean]] $\\bar{X} = S_n / n$ has mean $\\mu$ and standard deviation $\\sigma/\\sqrt{n}$, so for large $n$"
+      },
+      {
+       "page": "Sample Mean",
+       "quote": "If each observation has mean $\\mu$ and variance $\\sigma^2$, the mean of the sample mean is … $$E[\\bar{X}] = \\mu$$"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "The mean of a random sample of n independent observations has standard deviation σ/√n, where σ is the population standard deviation.",
+     "concept": "Sample Mean",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Central Limit Theorem",
+       "quote": "The [[Sample Mean|sample mean]] $\\bar{X} = S_n / n$ has mean $\\mu$ and standard deviation $\\sigma/\\sqrt{n}$, so for large $n$"
+      },
+      {
+       "page": "Sample Mean",
+       "quote": "The standard deviation of the sample mean, $\\sigma/\\sqrt{n}$, is its **standard error**."
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "fact",
+     "statement": "By the Central Limit Theorem, the mean of a large random sample from a distribution with finite variance is approximately normally distributed.",
+     "concept": "Central Limit Theorem",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Sample Mean",
+       "quote": "For a random sample from any distribution with finite variance, the [[Central Limit Theorem#The sample mean|central limit theorem]] makes the sample mean approximately normal for large $n$."
+      },
+      {
+       "page": "Central Limit Theorem (CLT)",
+       "quote": "The **Central Limit Theorem (CLT)** is the result that the sum or the average of a large number of independent, identically distributed [[Random Variable|random variables]] with finite mean $\\mu$ and variance $\\sigma^2$ is approximately [[Normal Distribution|normal]], whatever their own distribution."
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "kind": "procedure",
+     "statement": "A normal random variable is standardized by subtracting its mean and dividing by its standard deviation, giving a standard normal variable Z.",
+     "concept": "Normal Distribution",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Sample Mean",
+       "quote": "$$Z = \\frac{\\bar{X} - \\mu}{\\sigma/\\sqrt{n}}$$"
+      },
+      {
+       "page": "Normal Distribution",
+       "quote": "$\\Phi$ is the cumulative distribution function of the standard normal $Z = (X - \\mu)/\\sigma$, which has mean 0 and variance 1."
+      }
+     ]
+    },
+    {
+     "id": "r6",
+     "kind": "procedure",
+     "statement": "Standard normal probabilities are read from the cumulative distribution table Φ(z), with the upper tail given by P(Z > z) = 1 − Φ(z).",
+     "concept": "Normal Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Normal Approximation",
+       "quote": "An upper-tail probability is $P(Z > z) = 1 - \\Phi(z)$, which by symmetry equals $\\Phi(-z)$."
+      },
+      {
+       "page": "Normal Distribution",
+       "quote": "Values of $\\Phi$ are read from the standard normal table."
+      }
+     ]
+    }
+   ]
+  },
+  "p-733": {
+   "path": "questions/exam-p/p-733.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:1f698a1dfd816061fdf0618e4733f1252b72b2453c9559bbfe0dcafc9fabb2bb",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "definition",
+     "statement": "The conditional probability of B given A is P(B | A) = P(A ∩ B) / P(A), so a statement such as 'a given percentage of those with A also have B' gives P(B | A), and P(A ∩ B) = P(B | A) P(A).",
+     "concept": "Conditional Probability",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Conditional Probability",
+       "quote": "$$P(E \\mid F) = \\frac{P(E \\cap F)}{P(F)}$$"
+      },
+      {
+       "page": "Probability Multiplication Rule",
+       "quote": "$$P(E \\cap F) = P(F)\\,P(E \\mid F)$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "The addition rule states that the probability of A or B or both is P(A ∪ B) = P(A) + P(B) − P(A ∩ B).",
+     "concept": "Addition Rule of Probability",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Probability Addition Rule",
+       "quote": "$$P(E \\cup F) = P(E) + P(F) - P(E \\cap F)$$"
+      },
+      {
+       "page": "Probability Addition Rules",
+       "quote": "The [[Probability Addition Rule|probability addition rule]] adds the two probabilities and subtracts the probability that both occur."
+      }
+     ]
+    }
+   ]
+  },
+  "p-734": {
+   "path": "questions/exam-p/p-734.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:ef019d5bbf0cfcf2f8d6e1c50e93b5d79f410393cb82f1bfcd6ef841a931b390",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "An exponential random variable with mean θ has cumulative distribution function F(x) = 1 − e^(−x/θ) for x ≥ 0.",
+     "concept": "Exponential Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Exponential Distribution",
+       "quote": "So the cumulative distribution function is $F(x) = 1 - e^{-x/\\theta}$, and $P(a < X < b) = e^{-a/\\theta} - e^{-b/\\theta}$."
+      },
+      {
+       "page": "Percentile",
+       "quote": "Losses are exponential with mean 1,000, so $F(x) = 1 - e^{-x/1000}$."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "An exponential random variable with mean θ has variance θ².",
+     "concept": "Exponential Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Exponential Distribution",
+       "quote": "$$\\text{Var}(X) = \\theta^2$$"
+      },
+      {
+       "page": "Exponential Distribution",
+       "quote": "- The variance is $\\theta^2 = 100$, so the mean is $\\theta = 10$."
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "definition",
+     "statement": "The kth percentile of a continuous random variable X is the value π satisfying P(X ≤ π) = k/100.",
+     "concept": "Percentile",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Percentile",
+       "quote": "A **Percentile** of a [[Random Variable|random variable]] $X$ is a value at or below which a given proportion of its probability lies."
+      },
+      {
+       "page": "Normal Distribution",
+       "quote": "The value $x$ with $P(X \\le x) = p$, the $100p$th [[Percentile|percentile]], is"
+      }
+     ]
+    }
+   ]
+  },
+  "p-735": {
+   "path": "questions/exam-p/p-735.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:92aa8f6d839dd4d8d0ac7106947594c271662485d8d6473e13c5b7113696416b",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "procedure",
+     "statement": "The marginal probability function of one discrete random variable is found by summing the joint probability function over all values of the other variable.",
+     "concept": "Marginal Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Marginal Probability Function",
+       "quote": "For discrete $X$ and $Y$, the marginal probability function of $X$ adds the joint probability function over every value of $Y$:"
+      },
+      {
+       "page": "Conditional and Marginal Probability Functions",
+       "quote": "For discrete $X$ and $Y$ with [[Joint Probability Function|joint probability function]] $f(x, y)$, the marginal probability function of $X$ sums the joint probabilities over every value of $Y$:"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "The expected value of a discrete random variable is the sum of each possible value times its probability, E(X) = Σ x p(x).",
+     "concept": "Expected Value",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Moments for Joint Distributions",
+       "quote": "$$E[g(X, Y)] = \\sum_x \\sum_y g(x, y)\\,p(x, y)$$"
+      },
+      {
+       "page": "Expected Value",
+       "quote": "$$E[X] = \\sum_x x\\,f(x)$$"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "fact",
+     "statement": "Expectation is linear under scaling by a constant, so E(cX) = cE(X).",
+     "concept": "Expected Value",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Coinsurance Percentage",
+       "quote": "$$E[Y] = \\alpha\\,E[(X - d)_+]$$"
+      },
+      {
+       "page": "Expected Value",
+       "quote": "$$E[aX + bY + c] = aE[X] + bE[Y] + c$$"
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "procedure",
+     "statement": "Under proportional reimbursement, where the insurer pays a fraction α of a loss, the policyholder's unreimbursed loss is (1 − α) times the loss.",
+     "concept": "Coinsurance",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Coinsurance Percentage",
+       "quote": "A **Coinsurance Percentage** is the share of each covered loss, after any [[Deductible|deductible]], that the [[Insurer|insurer]] pays."
+      },
+      {
+       "page": "Coinsurance",
+       "quote": "the insurer pays a fixed percentage $c$ ($0 < c \\leq 1$) of the covered loss, with the policyholder responsible for the remaining fraction $1 - c$."
+      }
+     ]
+    }
+   ]
+  },
+  "p-736": {
+   "path": "questions/exam-p/p-736.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:ca66ae3d89f70ac90abbc515a1aec8d4a22d641ce33744de19ce70c413dbf42b",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "A Poisson random variable with parameter λ has probability function P(X = k) = e^(-λ) λ^k / k! for k = 0, 1, 2, ….",
+     "concept": "Poisson Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Poisson Distribution",
+       "quote": "$$P(X = k) = \\frac{e^{-\\lambda}\\lambda^k}{k!}$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "fact",
+     "statement": "The mean and variance of a Poisson distribution are both equal to its parameter λ, which is nonnegative.",
+     "concept": "Poisson Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Poisson Distribution",
+       "quote": "The mean and the variance of a Poisson random variable are both $\\lambda$:"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "The second raw moment equals the variance plus the square of the mean: E(X²) = Var(X) + [E(X)]².",
+     "concept": "Variance",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Moment",
+       "quote": "So the second moment is $E[X^2] = \\text{Var}(X) + \\mu^2$."
+      },
+      {
+       "page": "Variance",
+       "quote": "Rearranged, the second moment is the variance plus the square of the mean."
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "fact",
+     "statement": "The probability of an event equals one minus the probability of its complement, so P(X ≥ k) = 1 − P(X < k).",
+     "concept": "Complement Rule",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Probability Rules",
+       "quote": "For a count $N$, the event $N \\ge k$ is the complement of $N \\le k - 1$, so $P(N \\ge k) = 1 - P(N \\le k - 1)$."
+      }
+     ]
+    }
+   ]
+  },
+  "p-737": {
+   "path": "questions/exam-p/p-737.md",
+   "run": "answerability-20261228-p-soa64",
+   "input_hash": "sha256:146caea0b7fa18d5980d34da82258a7a32b03422bdce2f28e7f661c939469c65",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "fact",
+     "statement": "The sum of independent Poisson random variables is Poisson distributed with mean equal to the sum of their means.",
+     "concept": "Poisson Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Poisson Distribution",
+       "quote": "If $X_1$ and $X_2$ are independent Poisson counts with means $\\lambda_1$ and $\\lambda_2$, their sum is a Poisson count with mean"
+      },
+      {
+       "page": "Probabilities for Linear Combinations",
+       "quote": "The sum of independent [[Poisson Distribution|Poisson]] random variables is Poisson, with mean equal to the sum of the means."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "A Poisson random variable with mean λ has probability function P(N = n) = e^(-λ) λ^n / n! for n = 0, 1, 2, ….",
+     "concept": "Poisson Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Poisson Distribution",
+       "quote": "$$P(X = k) = \\frac{e^{-\\lambda}\\lambda^k}{k!}$$"
+      },
+      {
+       "page": "Poisson Process",
+       "quote": "$$P(N(t) = k) = \\frac{e^{-\\lambda t}(\\lambda t)^k}{k!}$$"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "definition",
+     "statement": "The conditional probability of A given B is P(A and B) divided by P(B).",
+     "concept": "Conditional Probability",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Conditional Probability Function",
+       "quote": "$$P(X = x \\mid E) = \\frac{P(X = x \\text{ and } E)}{P(E)}$$"
+      },
+      {
+       "page": "Conditional Probability",
+       "quote": "$$P(E \\mid F) = \\frac{P(E \\cap F)}{P(F)}$$"
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "fact",
+     "statement": "For independent random variables, the joint probability of their values is the product of the individual probabilities.",
+     "concept": "Independent Random Variables",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Probabilities for Linear Combinations",
+       "quote": "When $X$ and $Y$ are [[Independent Random Variables|independent]], each joint probability is a product of the marginal probabilities, so"
+      },
+      {
+       "page": "Independent Random Variables",
+       "quote": "$$f(x, y) = f_X(x)\\,f_Y(y)$$"
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "kind": "formula",
+     "statement": "A binomial random variable with parameters n and p has P(X = x) = C(n, x) p^x (1 − p)^(n − x) for x = 0, 1, …, n.",
+     "concept": "Binomial Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Binomial Distribution",
+       "quote": "$$P(X = k) = \\binom{n}{k} p^k (1-p)^{n-k}$$"
+      }
+     ]
+    }
+   ]
+  },
   "p-901": {
    "path": "questions/exam-p/p-901.md",
    "run": "answerability-20261025-p",
@@ -70506,6 +74792,1101 @@
       {
        "page": "Discrete Mathematics",
        "quote": "A statement \"if $E$, then $F$\" says that every outcome in $E$ is also in $F$:"
+      }
+     ]
+    }
+   ]
+  },
+  "p-an-015": {
+   "path": "questions/exam-p/p-an-015.md",
+   "run": "answerability-20261228-p-factcheck",
+   "input_hash": "sha256:13cac78212b25e2f4ab154e0c2a8015ab611498b202ad3b1c223e322e193fae3",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "definition",
+     "statement": "The cumulative distribution function F(t) gives the probability that a random variable is at most t.",
+     "concept": "Cumulative Distribution Function",
+     "status": "syllabus",
+     "places": [
+      {
+       "page": "Cumulative Distribution Function (CDF)",
+       "quote": "A **Cumulative Distribution Function (CDF)** is the function that gives, for each $x$, the [[Probability|probability]] that a [[Random Variable|random variable]] $X$ takes a value at most $x$."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "For n independent and identically distributed random variables, the maximum has CDF P(X_(n) ≤ x) = F(x)^n, since the maximum is at most x exactly when every variable is.",
+     "concept": "Order Statistics",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Order Statistics",
+       "quote": "The maximum is at most $x$ exactly when every observation is at most $x$"
+      },
+      {
+       "page": "Cumulative Distribution Function (CDF)",
+       "quote": "P(\\max(X_1, \\ldots, X_n) \\leq x) = F(x)^n"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "fact",
+     "statement": "For independent random variables, the probability that all of them satisfy their respective conditions is the product of the individual probabilities.",
+     "concept": "Independent Random Variables",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Independent Random Variables",
+       "quote": "Then the probability that a condition on $X$ and a condition on $Y$ both hold is the product of their probabilities, such as $P(X \\le 1)\\,P(Y > 2)$."
+      },
+      {
+       "page": "Probability Rules",
+       "quote": "It simplifies to $P(E)\\,P(F)$ exactly when $E$ and $F$ are [[Independent Events|independent]]."
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "formula",
+     "statement": "The probability that a continuous random variable falls in an interval (a, b] is F(b) − F(a).",
+     "concept": "Cumulative Distribution Function",
+     "status": "syllabus",
+     "places": [
+      {
+       "page": "Cumulative Distribution Function (CDF)",
+       "quote": "The probability that $X$ falls in an interval is how much the CDF grows across it:"
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "kind": "formula",
+     "statement": "The probability of event A occurring without event B is P(A ∩ B') = P(A) − P(A ∩ B).",
+     "concept": "Probability Rules",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Order Statistics",
+       "quote": "$$P(X_{(1)} > x,\\ X_{(n)} \\le y) = [F(y) - F(x)]^n$$ … Taking this away from $P(X_{(n)} \\le y) = [F(y)]^n$ leaves the joint CDF:"
+      }
+     ]
+    }
+   ]
+  },
+  "p-an-016": {
+   "path": "questions/exam-p/p-an-016.md",
+   "run": "answerability-20261228-p-an-016-034",
+   "input_hash": "sha256:d04ea8fc4621a7a8aa8492026f591f9aeed55e2f362e0d96434874b93a9b21be",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "definition",
+     "statement": "The complement of a set A, written A^c, is the set of all elements of the sample space (universal set) that are not in A.",
+     "concept": "Set Complement",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Set",
+       "quote": "The **complement** of a set $E$ inside a larger set $S$ is the set of everything in $S$ that is not in $E$. It is written"
+      },
+      {
+       "page": "Set Operations",
+       "quote": "| not $E$ | complement | $E^c$ | in $S$ but not in $E$ |"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "definition",
+     "statement": "The intersection of sets A and B, written A ∩ B, is the set of elements that belong to both A and B.",
+     "concept": "Set Intersection",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Set",
+       "quote": "The **intersection** of $E$ and $F$ is the set of everything in both. It is written"
+      },
+      {
+       "page": "Set Operations",
+       "quote": "| $E$ and $F$ | intersection | $E \\cap F$ | in both $E$ and $F$ |"
+      }
+     ]
+    }
+   ]
+  },
+  "p-an-017": {
+   "path": "questions/exam-p/p-an-017.md",
+   "run": "answerability-20261228-p-an-016-034",
+   "input_hash": "sha256:9e4bf70031ddff8ed53ca351a88d111950ad53be9c62294872ce4aa8b3b9c936",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "fact",
+     "statement": "The elements in neither of two sets form the complement of their union, so the size of the union equals the total size minus the number in neither.",
+     "concept": "Complement of a Set",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Set Operations",
+       "quote": "The first law makes \"neither $E$ nor $F$\" the complement of \"$E$ or $F$\", so the probability that neither occurs is"
+      },
+      {
+       "page": "Probability Addition Rule",
+       "quote": "\"Neither\" is the complement of the union, so $P(E \\cup F) = 1 - 0.62 = 0.38$."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "By inclusion-exclusion, |A ∪ B| = |A| + |B| − |A ∩ B|, because adding the two set sizes counts the overlap twice.",
+     "concept": "Inclusion-Exclusion Principle",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Inclusion-Exclusion Principle",
+       "quote": "The same formula counts the elements of a union of sets, with $|E|$ in place of $P(E)$."
+      },
+      {
+       "page": "Probability Addition Rule",
+       "quote": "$$|E \\cup F| = |E| + |F| - |E \\cap F|$$"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "The number of elements in exactly one of two sets is the size of their union minus the size of their intersection, |A ∪ B| − |A ∩ B|.",
+     "concept": "Symmetric Difference",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Probability Addition Rule",
+       "quote": "The event that exactly one of $E$ and $F$ occurs is the union with the intersection taken out. Its probability is"
+      }
+     ]
+    }
+   ]
+  },
+  "p-an-018": {
+   "path": "questions/exam-p/p-an-018.md",
+   "run": "answerability-20261228-p-an-016-034",
+   "input_hash": "sha256:f7932373246e8c01f48e4ce521631d9d07852ac514b63e22a50bbc27d5e02610",
+   "verdict": "gap",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "definition",
+     "statement": "A sample space is a set of outcomes of an experiment that are mutually exclusive (no two can occur together) and collectively exhaustive (every possible result is one of them).",
+     "concept": "Sample Space",
+     "status": "missing",
+     "places": [],
+     "resolution": {
+      "kind": "taught",
+      "page": "Sample Space",
+      "quote": "- **exhaustive**: every possible result of the experiment is one of them.",
+      "note": "On the page already, as the second of the two requirements of outcomes; the locator missed it",
+      "date": "2026-12-28",
+      "run": "answerability-20261228-p-an-016-034"
+     }
+    }
+   ]
+  },
+  "p-an-019": {
+   "path": "questions/exam-p/p-an-019.md",
+   "run": "answerability-20261228-p-an-016-034",
+   "input_hash": "sha256:d701fc0cdf65fda2385a3fd4103905c328dbbbe9ceda90e98843dcc58d95d9ba",
+   "verdict": "gap",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "definition",
+     "statement": "The sample space of a random experiment is the set of all possible outcomes, each listed once, and in a sequential experiment with a stopping rule each outcome is a complete sequence that ends when the rule is met (at the target event or at the trial limit), so sequences can differ in length.",
+     "concept": "Sample Space",
+     "status": "missing",
+     "places": [
+      {
+       "page": "Sample Space",
+       "quote": "Each outcome can then be written as the full sequence of results up to the point where the experiment stops, so the outcomes can have different lengths.",
+       "relocated": {
+        "from": "Each outcome is then the full sequence of results up to the point where the experiment stops, so the outcomes can have different lengths.",
+        "similarity": 0.934,
+        "date": "2026-12-28"
+       }
+      }
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Sample Space",
+      "quote": "Each outcome is then the full sequence of results up to the point where the experiment stops, so the outcomes can have different lengths.",
+      "note": "Taught on the page, with a different example",
+      "date": "2026-12-28",
+      "run": "answerability-20261228-p-an-016-034"
+     }
+    }
+   ]
+  },
+  "p-an-020": {
+   "path": "questions/exam-p/p-an-020.md",
+   "run": "answerability-20261228-p-factcheck",
+   "input_hash": "sha256:ac47083c3b39313f7de0a0811a41522536e4b6b501f38406ef90045b8e2762db",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "The number of ways to arrange n distinct objects in a row is n!.",
+     "concept": "Permutations",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Permutation",
+       "quote": "When all $n$ objects are arranged, $k = n$ and the number of permutations is … $${}_{n}P_{n} = n!$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "fact",
+     "statement": "The number of outcomes satisfying a condition equals the total number of outcomes minus the number that do not satisfy it.",
+     "concept": "Complement Rule",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Permutation",
+       "quote": "The arrangements that have a property and the ones that do not together make up all the arrangements. So the number without the property is the total less the number with it:"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "procedure",
+     "statement": "To count arrangements in which certain objects must be adjacent, treat them as a single block and arrange the block together with the remaining objects.",
+     "concept": "Permutations",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Permutation",
+       "quote": "When $k$ particular objects must be adjacent, glue them into a single block. The block and the other $n-k$ objects are $n-k+1$ units to arrange, and the objects inside the block can be ordered in $k!$ ways, so the number of arrangements is"
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "fact",
+     "statement": "By the multiplication principle, when a task is done in successive stages, the total number of ways is the product of the number of ways at each stage.",
+     "concept": "Multiplication Principle",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Permutation",
+       "quote": "Any of the 10 runners could win gold. Once gold is awarded, there are 9 remaining runners who could win silver, then 8 who could win bronze. … ${}_{10}P_{3} = 10 \\times 9 \\times 8 = 720$."
+      }
+     ]
+    }
+   ]
+  },
+  "p-an-021": {
+   "path": "questions/exam-p/p-an-021.md",
+   "run": "answerability-20261228-p-factcheck",
+   "input_hash": "sha256:079135c227da4521d4e8f8bba3eb3df3783854fb6e39f01cd4e2ff933255b7c4",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "The number of distinct arrangements of n objects in a line, where groups of n_1, n_2, ..., n_k objects are identical, is the multinomial coefficient n!/(n_1! n_2! ... n_k!).",
+     "concept": "Permutations with Identical Objects",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Permutation",
+       "quote": "$$\\frac{n!}{n_1!\\, n_2! \\cdots n_r!}$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "procedure",
+     "statement": "To count the outcomes that satisfy a restriction, subtract the number of outcomes that violate it from the total number of unrestricted outcomes.",
+     "concept": "Complement Rule in Counting",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Permutation",
+       "quote": "$$\\text{without} = \\text{total} - \\text{with}$$"
+      }
+     ]
+    }
+   ]
+  },
+  "p-an-022": {
+   "path": "questions/exam-p/p-an-022.md",
+   "run": "answerability-20261228-p-factcheck",
+   "input_hash": "sha256:83be0351a79731df369a54fea531d1b838a826efb6e6ce862e8f83ea62287cda",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "The cumulative distribution function of a continuous random variable is the integral of its density from the lower end of the support up to x, F(x) = ∫ f(t) dt.",
+     "concept": "Cumulative Distribution Function",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Cumulative Distribution Function (CDF)",
+       "quote": "$$F(x) = \\int_{-\\infty}^{x} f(t)\\,dt$$"
+      },
+      {
+       "page": "Continuous Random Variable",
+       "quote": "$$F(x) = P(X \\le x) = \\int_{-\\infty}^{x} f(t)\\,dt$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "definition",
+     "statement": "The median of a continuous random variable is the value m at which the cumulative distribution function equals 0.5, so that F(m) = 0.5.",
+     "concept": "Median",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Median",
+       "quote": "For a [[Continuous Random Variable|continuous]] $X$ with [[Cumulative Distribution Function (CDF)|CDF]] $F$, the median $m$ solves … $$F(m) = 0.5$$"
+      }
+     ]
+    }
+   ]
+  },
+  "p-an-023": {
+   "path": "questions/exam-p/p-an-023.md",
+   "run": "answerability-20261228-p-factcheck",
+   "input_hash": "sha256:fb9bd8e311844a05c1a02100d178d092d8168b8da1ff955cc790dc01579698cf",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "Under an ordinary deductible d, the insurer's payment per loss X is max(X − d, 0), so losses at or below the deductible are paid as 0.",
+     "concept": "Deductible",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Deductible",
+       "quote": "If the loss is at most $d$, the insurer pays nothing, and above $d$ it pays the excess $X - d$."
+      },
+      {
+       "page": "Loss Random Variable",
+       "quote": "Losses at or below the deductible produce no payment, and larger losses are reduced by $d$."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "When the insurer's payment is capped at a maximum u, the payment is the lesser of u and the amount otherwise payable, giving min(max(X − d, 0), u) with a deductible d.",
+     "concept": "Policy Limit",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Benefit Limit",
+       "quote": "The deductible comes off first, the coinsurance percentage applies to the rest, and $u$ caps the result."
+      },
+      {
+       "page": "Payment Random Variable",
+       "quote": "The deductible comes off first, the coinsurance percentage applies to the excess, and the limit caps the result."
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "definition",
+     "statement": "The median of a continuous distribution is the value m at which the probability of being at or below m is one half.",
+     "concept": "Median",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Median",
+       "quote": "A **Median** of a [[Random Variable|random variable]] $X$ is its 50th [[Percentile|percentile]], the value that splits its probability in half."
+      },
+      {
+       "page": "Percentile",
+       "quote": "$$F(x_p) = p$$"
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "fact",
+     "statement": "Percentiles, including the median, are preserved under a nondecreasing continuous transformation, so the median of g(X) equals g applied to the median of X.",
+     "concept": "Percentile",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Median",
+       "quote": "If $g$ is a non-decreasing function, the value of $g$ at the median of $X$ is the median of $g(X)$:"
+      },
+      {
+       "page": "Percentile",
+       "quote": "If $g$ is continuous and increasing, the $100p$th percentile of $g(X)$ is $g$ of the $100p$th percentile of $X$:"
+      }
+     ]
+    }
+   ]
+  },
+  "p-an-024": {
+   "path": "questions/exam-p/p-an-024.md",
+   "run": "answerability-20261228-p-an-016-034",
+   "input_hash": "sha256:f732f0c2461d9f52899ef759a18428efd9277c34fd06566896f4230c17e73bf7",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "Under an ordinary deductible d, the insurer pays nothing on a loss at or below d and pays the loss minus d on a loss above d.",
+     "concept": "Deductible",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Deductible",
+       "quote": "If the loss is at most $d$, the insurer pays nothing, and above $d$ it pays the excess $X - d$."
+      },
+      {
+       "page": "Loss Random Variable",
+       "quote": "Losses at or below the deductible produce no payment, and larger losses are reduced by $d$."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "definition",
+     "statement": "A maximum payment (policy limit) caps the amount the insurer pays on a loss, so any excess of the loss over the deductible beyond that cap is not paid by the insurer.",
+     "concept": "Policy Limit",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Benefit Limit",
+       "quote": "The insured keeps the part of the loss above the limit, $(X - u)_+$."
+      },
+      {
+       "page": "Policy Limit",
+       "quote": "Under a limit $u$ and no other modification, the insurer pays the whole loss $X$ when it is below $u$ and pays $u$ when it is not"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "The amount of a loss retained by the policyholder equals the loss minus the insurer's payment, which includes both the part below the deductible and any part above the maximum payment.",
+     "concept": "Deductible",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Policyholder",
+       "quote": "3. everything above the loss at which the limit is reached."
+      },
+      {
+       "page": "Deductible",
+       "quote": "The policyholder keeps the rest of the loss, $\\min(X, d)$, written $X \\wedge d$."
+      },
+      {
+       "page": "Benefit Limit",
+       "quote": "The insured keeps the part of the loss above the limit, $(X - u)_+$."
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "formula",
+     "statement": "The expected value of a function of a discrete random variable is the sum of the function's value at each outcome multiplied by that outcome's probability.",
+     "concept": "Expected Value",
+     "status": "syllabus",
+     "places": [
+      {
+       "page": "Expected Value",
+       "quote": "The expected value of a function $g(X)$ weights each value of $g$ by the probability of the $x$ that gives it:"
+      },
+      {
+       "page": "Discrete Random Variable",
+       "quote": "The [[Expected Value|expected value]] of a function $g(X)$ weights each value $g(x)$ by its probability:"
+      }
+     ]
+    }
+   ]
+  },
+  "p-an-025": {
+   "path": "questions/exam-p/p-an-025.md",
+   "run": "answerability-20261228-p-an-016-034",
+   "input_hash": "sha256:4e5eebd6e03190f43e75fdb6da959f456195b9c103380d26c3fa028c8f786dbd",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "definition",
+     "statement": "An ordinary deductible is the amount of loss the policyholder pays in full before the insurer begins to pay anything.",
+     "concept": "Deductible",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Deductible",
+       "quote": "A **Deductible** is the initial amount of a loss that the policyholder must pay before insurance coverage begins."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "With deductible d and coinsurance percentage α, the insurer pays α(X − d) on a loss X that exceeds d, and nothing otherwise.",
+     "concept": "Coinsurance",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Coinsurance Percentage",
+       "quote": "$$Y = \\alpha\\,(X - d)_+$$"
+      },
+      {
+       "page": "Coinsurance",
+       "quote": "$$\\text{Payment} = c \\cdot (X - d)^+$$"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "fact",
+     "statement": "The policyholder's payment is the total loss minus the insurer's payment, which for a loss above the deductible equals the deductible plus the uninsured coinsurance share of the excess.",
+     "concept": "Coinsurance",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Coinsurance Percentage",
+       "quote": "The insured pays the deductible and the remaining share $1 - \\alpha$ of the excess."
+      },
+      {
+       "page": "Coinsurance",
+       "quote": "The policyholder pays the $\\$200$ deductible and the 30% share of $\\$300$, $\\$500$ in all."
+      }
+     ]
+    }
+   ]
+  },
+  "p-an-026": {
+   "path": "questions/exam-p/p-an-026.md",
+   "run": "answerability-20261228-p-an-016-034",
+   "input_hash": "sha256:2761562ebf3b88b8bc9c3377286e917cca2f000a91c3dd7374d2eb94ce481975",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "The addition rule states that P(A ∪ B) = P(A) + P(B) − P(A ∩ B).",
+     "concept": "Addition Rule",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Probability Addition Rule",
+       "quote": "$$P(E \\cup F) = P(E) + P(F) - P(E \\cap F)$$"
+      },
+      {
+       "page": "Probability Rules",
+       "quote": "$$P(E \\cup F) = P(E) + P(F) - P(E \\cap F)$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "fact",
+     "statement": "The probability of any event, including a union of events, is at most 1.",
+     "concept": "Probability Axioms",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Axioms of Probability",
+       "quote": "$$0 \\leq P(E) \\leq 1$$"
+      },
+      {
+       "page": "Probability Addition Rule",
+       "quote": "So $P(E \\cup F)$ ranges from $\\max(P(E), P(F))$, when one event contains the other, up to $\\min(1, P(E) + P(F))$."
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "fact",
+     "statement": "The probability of an intersection of two events cannot exceed the probability of either event, because the intersection is a subset of each.",
+     "concept": "Probability Axioms",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Probability Addition Rule",
+       "quote": "The intersection lies inside both events, so its probability is at most the smaller of $P(E)$ and $P(F)$."
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "fact",
+     "statement": "The product rule P(A ∩ B) = P(A)P(B) holds only when A and B are independent, so independence cannot be assumed unless it is given or established.",
+     "concept": "Independent Events",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Independent Events",
+       "quote": "$$P(E \\cap F) = P(E)\\,P(F)$$"
+      },
+      {
+       "page": "Probability Rules",
+       "quote": "It simplifies to $P(E)\\,P(F)$ exactly when $E$ and $F$ are [[Independent Events|independent]]."
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "kind": "definition",
+     "statement": "Mutually exclusive events cannot occur together, so their intersection has probability zero and the probability of their union is the sum of their probabilities.",
+     "concept": "Mutually Exclusive Events",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Probability Addition Rule",
+       "quote": "When $E$ and $F$ are [[Mutually Exclusive Events|mutually exclusive]], $P(E \\cap F) = 0$ and the rule is the sum $P(E) + P(F)$."
+      },
+      {
+       "page": "Mutually Exclusive Events",
+       "quote": "So the [[Probability|probability]] that both occur is $P(E \\cap F) = 0$."
+      }
+     ]
+    },
+    {
+     "id": "r6",
+     "kind": "fact",
+     "statement": "One event implies another only if it is a subset of it, and having a smaller probability than the other event does not by itself establish this.",
+     "concept": "Events and Set Operations",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Axioms of Probability",
+       "quote": "If every outcome of an event $E$ is also in an event $F$, $E \\subseteq F$, then"
+      }
+     ]
+    }
+   ]
+  },
+  "p-an-027": {
+   "path": "questions/exam-p/p-an-027.md",
+   "run": "answerability-20261228-p-an-016-034",
+   "input_hash": "sha256:1e5ef7bd7de3578b6752d89f122d54cc131e023e1afa936bb00cd61240f8916d",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "The expected value of a function of a discrete random variable is the sum of the function's value at each outcome times the probability of that outcome.",
+     "concept": "Expected Value",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Expected Value",
+       "quote": "$$E[g(X)] = \\sum_x g(x)\\,f(x)$$"
+      },
+      {
+       "page": "Discrete Random Variable",
+       "quote": "$$E[g(X)] = \\sum_x g(x)\\,f(x)$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "The variance of a random variable equals its second moment minus the square of its mean, Var(X) = E[X^2] - (E[X])^2.",
+     "concept": "Variance",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Variance",
+       "quote": "$$\\text{Var}(X) = E[X^2] - (E[X])^2$$"
+      },
+      {
+       "page": "Variance and Standard Deviation",
+       "quote": "$$\\text{Var}(X) = E[X^2] - \\mu^2$$"
+      },
+      {
+       "page": "Standard Deviation (SD)",
+       "quote": "The variance is usually computed from the first two moments, $\\text{Var}(X) = E[X^2] - (E[X])^2$."
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "definition",
+     "statement": "The standard deviation of a random variable is the square root of its variance.",
+     "concept": "Standard Deviation",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Standard Deviation",
+       "quote": "A **Standard Deviation** is the positive square root of the [[Variance|variance]] of a [[Random Variable|random variable]]."
+      },
+      {
+       "page": "Variance and Standard Deviation",
+       "quote": "Its **Standard Deviation** is the square root of the variance, which is in the units of $X$."
+      },
+      {
+       "page": "Standard Deviation (SD)",
+       "quote": "The **Standard Deviation** of a [[Random Variable|random variable]] $X$ is the positive square root of its [[Variance|variance]]."
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "formula",
+     "statement": "For an aggregate loss S that sums N independent, identically distributed claim amounts X that are independent of N, Var(S) = E[N] Var(X) + Var(N) (E[X])^2.",
+     "concept": "Compound Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Claim",
+       "quote": "$$\\text{Var}(S) = E[N]\\,\\text{Var}(X) + \\text{Var}(N)\\,E[X]^2$$"
+      },
+      {
+       "page": "Variance for Conditional and Marginal Distributions",
+       "quote": "$$\\text{Var}(S) = E[N]\\,\\sigma^2 + \\text{Var}(N)\\,\\mu^2$$"
+      },
+      {
+       "page": "Aggregate Loss Model",
+       "quote": "$$\\text{Var}(S) = E[N]\\,\\text{Var}(X) + \\text{Var}(N)\\,(E[X])^2$$"
+      }
+     ]
+    }
+   ]
+  },
+  "p-an-028": {
+   "path": "questions/exam-p/p-an-028.md",
+   "run": "answerability-20261228-p-an-016-034",
+   "input_hash": "sha256:883676a2278c6e644b6bcc9379272391fd7c36e2c6402c87e92a2cc9a42bc89e",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "definition",
+     "statement": "The coefficient of variation of a random variable is its standard deviation divided by its mean.",
+     "concept": "Coefficient of Variation",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Coefficient of Variation",
+       "quote": "A **Coefficient of Variation** is the [[Standard Deviation|standard deviation]] of a [[Random Variable|random variable]] divided by its [[Expected Value|mean]]."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "fact",
+     "statement": "Expectation is linear, so E[aX + b] = aE[X] + b for constants a and b.",
+     "concept": "Expected Value",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Expected Value",
+       "quote": "$$E[aX + bY + c] = aE[X] + bE[Y] + c$$"
+      },
+      {
+       "page": "Transformations of Random Variables",
+       "quote": "$$E[aX + b] = aE[X] + b$$"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "fact",
+     "statement": "For constants a and b, SD(aX + b) = |a| SD(X), since adding a constant does not change spread and multiplying by a constant scales it.",
+     "concept": "Variance",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Standard Deviation",
+       "quote": "$$\\sigma(aX + b) = |a|\\,\\sigma(X)$$"
+      },
+      {
+       "page": "Variance and Standard Deviation",
+       "quote": "The standard deviation is $\\text{SD}(aX + b) = |a|\\,\\text{SD}(X)$. Adding $b$ moves the distribution without changing its spread."
+      }
+     ]
+    }
+   ]
+  },
+  "p-an-029": {
+   "path": "questions/exam-p/p-an-029.md",
+   "run": "answerability-20261228-p-an-016-034",
+   "input_hash": "sha256:62d1e1ba6ad1f7c7a806500ed2802dae9c813f330f799b2326ad613adc0a4158",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "fact",
+     "statement": "A conditional statement \"if P then Q\" is false only when P is true and Q is false, so it places no restriction on cases where P is false or where Q is true.",
+     "concept": "Conditional Statement",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Discrete Mathematics",
+       "quote": "The statement fails only when $E$ occurs and $F$ does not."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "fact",
+     "statement": "A conditional \"if P then Q\" is logically equivalent to its contrapositive \"if not Q then not P\".",
+     "concept": "Contrapositive",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Discrete Mathematics",
+       "quote": "Its **contrapositive**, \"if not $F$, then not $E$\", is the same statement, $F^c \\subseteq E^c$."
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "fact",
+     "statement": "The converse \"if Q then P\" is not logically equivalent to the conditional \"if P then Q\", so the conditional cannot be tested by testing its converse.",
+     "concept": "Converse",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Discrete Mathematics",
+       "quote": "\"If flood, then fire\" does not mean \"if fire, then flood\"."
+      }
+     ]
+    }
+   ]
+  },
+  "p-an-030": {
+   "path": "questions/exam-p/p-an-030.md",
+   "run": "answerability-20261228-p-an-016-034",
+   "input_hash": "sha256:8c52f374ec608beaf9f2ddef049b200a3c5656e48a3cd7585c14ac85db241928",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "definition",
+     "statement": "An event is a set of outcomes of an experiment, consisting of every outcome that satisfies the event's description.",
+     "concept": "Event",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Event",
+       "quote": "An **Event** is a set of outcomes of an experiment."
+      },
+      {
+       "page": "Set Theory",
+       "quote": "\"Less than 5\" is $E = \\{s \\in S : s < 5\\} = \\{1, 2, 3, 4\\}$."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "definition",
+     "statement": "The union \"E or F\" of two events is the set of outcomes that are in E, in F, or in both.",
+     "concept": "Union of Events",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Event",
+       "quote": "| $E$ or $F$ | $E \\cup F$ | in $E$, in $F$, or in both |"
+      },
+      {
+       "page": "Set",
+       "quote": "The **union** of two sets $E$ and $F$ is the set of everything in $E$, in $F$ or in both. It is written"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "The number of outcomes in a union of two events equals the number in the first plus the number in the second minus the number in their intersection, so shared outcomes are counted only once.",
+     "concept": "Inclusion-Exclusion Principle",
+     "status": "syllabus",
+     "places": [
+      {
+       "page": "Inclusion-Exclusion Principle",
+       "quote": "The same formula counts the elements of a union of sets, with $|E|$ in place of $P(E)$."
+      },
+      {
+       "page": "Probability Addition Rule",
+       "quote": "$$|E \\cup F| = |E| + |F| - |E \\cap F|$$"
+      }
+     ]
+    }
+   ]
+  },
+  "p-an-031": {
+   "path": "questions/exam-p/p-an-031.md",
+   "run": "answerability-20261228-p-an-016-034",
+   "input_hash": "sha256:eee5f5a47653022d633930d325fa770c75f95f036e69083791bd4e0241ad1eb8",
+   "verdict": "untagged",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "Under a constant annual rate of increase r, a cost X today becomes (1+r)^n X after n years, because the increases compound multiplicatively.",
+     "concept": "Inflation",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Inflation",
+       "quote": "Over $n$ years at a compound rate $r$, every loss is multiplied by $(1 + r)^n$."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "fact",
+     "statement": "For a random variable Y = cX with c > 0, P(Y > y) = P(X > y/c), so scaling changes the threshold applied to X rather than multiplying the probability.",
+     "concept": "Transformation of Random Variables",
+     "status": "elsewhere",
+     "places": [
+      {
+       "page": "Transformations of Random Variables",
+       "quote": "For $Y = cX$ with $c > 0$, $P(cX > y) = P(X > y/c)$."
+      }
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Inflation",
+      "quote": "The inflated loss is at most $x$ exactly when the original loss is at most $x/(1 + r)$, so its CDF is",
+      "note": "On the tagged page already; the locator quoted another page",
+      "date": "2026-12-28",
+      "run": "answerability-20261228-p-an-016-034"
+     }
+    }
+   ]
+  },
+  "p-an-032": {
+   "path": "questions/exam-p/p-an-032.md",
+   "run": "answerability-20261228-p-an-032",
+   "input_hash": "sha256:5c54e5722a4c711ef871643adf267334bc846bbbb4f10be5396ce2586a17b399",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "definition",
+     "statement": "The joint cumulative distribution function of two random variables is F(x, y) = P(X ≤ x, Y ≤ y), the probability that both are at or below the given values.",
+     "concept": "Joint Cumulative Distribution Function",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Joint Cumulative Distribution Function",
+       "quote": "A **Joint Cumulative Distribution Function** of [[Random Variable|random variables]] $X$ and $Y$ gives the probability that $X \\le x$ and $Y \\le y$ at the same time:"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "The probability of a rectangle is P(a < X ≤ b, c < Y ≤ d) = F(b, d) − F(a, d) − F(b, c) + F(a, c).",
+     "concept": "Joint Cumulative Distribution Function",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Joint Cumulative Distribution Function",
+       "quote": "& P(a < X \\le b,\\ c < Y \\le d) \\\\\n& = F(b, d) - F(a, d) \\\\\n& \\quad - F(b, c) + F(a, c)"
+      }
+     ]
+    }
+   ]
+  },
+  "p-an-033": {
+   "path": "questions/exam-p/p-an-033.md",
+   "run": "answerability-20261228-p-an-016-034",
+   "input_hash": "sha256:a1ab37e7766a3edd780d93d41cad7eb256f96fa5f5635f20fafe4908d59e1c8b",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "definition",
+     "statement": "Under an ordinary deductible, the insurer pays nothing for a loss at or below the deductible and bases its payment on only the part of a larger loss that exceeds the deductible.",
+     "concept": "Deductible",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Loss Random Variable",
+       "quote": "Losses at or below the deductible produce no payment, and larger losses are reduced by $d$."
+      },
+      {
+       "page": "Deductible",
+       "quote": "If the loss is at most $d$, the insurer pays nothing, and above $d$ it pays the excess $X - d$."
+      }
+     ]
+    }
+   ]
+  },
+  "p-an-034": {
+   "path": "questions/exam-p/p-an-034.md",
+   "run": "answerability-20261228-p-an-016-034",
+   "input_hash": "sha256:818a3f0b4562f0818aa41b1d84eae0052ae7c413aad0a8a863691f86178dbb43",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "definition",
+     "statement": "The conditional probability of A given B is P(A and B) divided by P(B), where P(B) > 0.",
+     "concept": "Conditional Probability",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Conditional Probability",
+       "quote": "$$P(E \\mid F) = \\frac{P(E \\cap F)}{P(F)}$$"
+      },
+      {
+       "page": "Conditional Probability Function",
+       "quote": "$$P(X = x \\mid E) = \\frac{P(X = x \\text{ and } E)}{P(E)}$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "For n independent trials with k categories of probabilities p_1, ..., p_k, the probability of counts n_1, ..., n_k summing to n is n!/(n_1! ... n_k!) times p_1^n_1 ... p_k^n_k.",
+     "concept": "Multinomial Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Multivariate Distribution",
+       "quote": "& = \\frac{n!}{n_1! \\cdots n_k!}\\,p_1^{n_1} \\cdots p_k^{n_k}"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "The number of successes in n independent trials with success probability p equals x with probability C(n, x) p^x (1-p)^(n-x).",
+     "concept": "Binomial Distribution",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Binomial Distribution",
+       "quote": "$$P(X = k) = \\binom{n}{k} p^k (1-p)^{n-k}$$"
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "fact",
+     "statement": "In a multinomial distribution, the count in any single category is binomial with n trials and that category's probability.",
+     "concept": "Multinomial Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Multivariate Distribution",
+       "quote": "On its own, each count $N_i$ is binomial with $n$ trials and probability $p_i$."
       }
      ]
     }

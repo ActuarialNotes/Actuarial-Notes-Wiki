@@ -32,6 +32,30 @@ front of the symbol end in the name of a quantity (`QUANTITY_RE`), since a wrong
 than a missing one. To fill a gap, or fix a row that reads badly, edit the concept page: add a
 bullet under the formula.
 
+## What keeps a row right
+
+Each row records how it was read (`SymbolNote.via`). A `bullet`, a `stated` sentence ("where $X$ is
+the loss") and a `lead-in` are the page's own sentence about the symbol. A `named` or `counted` row
+is the words beside a symbol in a sentence about something else ("face amount $F$", "$n$ trials"),
+and those are the readings that go wrong. Three things hold them:
+
+1. **The symbol has to be what the words are about.** "$x$ is the …" counts only where $x$ opens
+   the clause or follows nothing but its own name ("The sample standard deviation $S$ is"). In "the
+   excess ratio at a limit $L$ is the expected loss" the sentence is about the ratio. A phrase that
+   names several things ("parameters $\alpha$ and $\beta$"), a product ("each term $P(E \mid
+   F_i)\,P(F_i)$") or one that could go either way ("the probability of an event $E$" names an
+   event, "the probability of a claim $p$" a probability) gives no row.
+2. **`rowProblem`** refuses any row that isn't a noun phrase: one that opens on a verb ("Finds the
+   probability of an event"), stops mid-sentence, leans on the sentence before it ("This policy's
+   limit") or is a word true of any symbol ("Term", "The value"). The reader drops these itself.
+3. **`formulaSymbolsVault.test.ts`** runs every formula in `Concepts/` and fails on any row with a
+   problem, naming the page and the row.
+
+A new kind of misread is fixed in that order: a rule in the reader or in `rowProblem`, with the
+sentence as a case in `formulaSymbols.test.ts`. Built 2026-12-28 after the Law of Total Probability
+showed "Finds the probability of an event" for $E$ and "Term" for a product; the same pass took 366
+misread rows out of 12,638 across the vault.
+
 ## Which surfaces have it
 
 A surface that marks its concept with `data-focus-title` (`lib/focusTitle.ts`): the concept page,

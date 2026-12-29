@@ -160,9 +160,21 @@ function numberField(f: NumberField, raw: unknown): number {
   return n
 }
 
+/**
+ * The options a card lists for a choice: all of them, or, for a field that
+ * sits `within` another, those grouped under that field's value.
+ */
+export function choiceOptions(spec: ToolSpec, f: ChoiceField, input: Record<string, unknown>): ChoiceField['options'] {
+  if (!f.within) return f.options
+  const outer = spec.fields.find(x => x.key === f.within) as { default?: unknown } | undefined
+  const group = String(input[f.within] ?? outer?.default ?? '')
+  return f.options.filter(o => o.group === group)
+}
+
 function choiceField(f: ChoiceField, raw: unknown): string {
   const text = String(raw ?? '').trim().toLowerCase()
   const hit = f.options.find(o => o.value.toLowerCase() === text || o.label.toLowerCase() === text)
+  if (!hit && f.open && text) return String(raw).trim()
   if (!hit) throw new ToolInputError(f.key, `"${f.key}" must be one of: ${f.options.map(o => o.value).join(', ')}.`)
   return hit.value
 }

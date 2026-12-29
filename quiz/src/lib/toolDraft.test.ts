@@ -32,7 +32,7 @@ describe('the card draft', () => {
     } finally {
       installFilings(JSON.parse(readFileSync(FILINGS_FILE, 'utf8')))
     }
-    expect(initialDraft(ir)).toHaveProperty('quarter', '2026Q2')
+    expect(initialDraft(ir)).toHaveProperty('quarter', '2026Q3')
   })
 
   it('shows a field only while its controlling field allows it', () => {

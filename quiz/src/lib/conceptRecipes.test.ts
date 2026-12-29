@@ -88,6 +88,9 @@ describe('reading a page', () => {
       formulas: ['$$\\begin{aligned} \\text{Pure Premium} &= \\text{Frequency} \\times \\text{Severity} \\end{aligned}$$'],
     })
     expect(pageOpening('Lead.\n\n> [!example]- An example\n> Inside.').prose).toEqual(['Lead.'])
+    // The card saying what the concept is for is above the definition, so it is passed over.
+    expect(pageOpening('![[Media/Figures/T.svg|340]]\n\n> [!why] What it is for\n> A price.\n>\n> More.\n\nLead.\n\n> $$x = y$$'))
+      .toEqual({ prose: ['Lead.'], formulas: ['$$x = y$$'] })
   })
 
   it('takes the abbreviation a page gives its own name, and nothing else in brackets', () => {

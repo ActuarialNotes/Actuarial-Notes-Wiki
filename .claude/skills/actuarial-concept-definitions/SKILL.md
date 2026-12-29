@@ -36,6 +36,9 @@ disagree.
 ```markdown
 ![[Media/Figures/<Concept>.svg|340]]        ← if the file exists
 
+> [!why] <What the concept is for>          ← only on a page that starts a new idea
+> <three to six sentences: the purpose, then one small case>
+
 A **Term** is <the definition, with [[wiki-links]]>. <Optional second sentence.>
 
 <A sentence leading into the formula, ending in "is">
@@ -92,6 +95,22 @@ in the file name, `Sample_Space.svg`). The figures are generated
 A page with no figure starts at the definition. The code that reads a page's
 opening (Concept Craft's `pageOpening`, the SEO lead) skips a leading figure,
 so it costs nothing there.
+
+### 1b. What it is for — `> [!why] <title>` (optional)
+
+Only on a page that starts a new idea, where a reader meeting the subject for the
+first time would ask what it is for. Twelve Exam P pages have one (2026-12-28),
+*Set*, *Probability* and *Expected Value* among them. It goes between the figure and
+the definition, open. Three to six plain sentences, in this order: what the concept
+is for (*Probability is for making good decisions when you don't know what will
+happen*), then one small familiar case worked to a result the reader can see (*over
+thousands of flips, about half land heads*), and, where it is natural, what an
+insurer does with it. *Probability* is the model, approved by the maintainer. Use no
+term the reader hasn't met. Don't lean on one
+line of insurance: the maintainer turned down a *Probability* card built on auto
+claims as too specific. Name the thing rather than point at it with "them". It
+doesn't replace the definition, which stays precise below it. A page that follows
+from another (*Permutation*, *Standard Deviation*) has none.
 
 ### 2. The definition
 
@@ -258,8 +277,9 @@ example.
   `**[[Mutually Exclusive Events|mutually exclusive]]**`.
 - Sections go simple → general, and stop when the exam stops. Pick what the
   syllabus and the question bank test; leave out what neither does.
-- A page linked from another exam's syllabus (Combination from MAS-I) may end
-  with a short section for that exam's use.
+- What only another exam uses goes at the bottom of the page, under one heading,
+  `## On other exams`, so a reader on the earliest exam knows where to stop. A part
+  with its own formula gets a `###` heading inside it.
 
 ### 7. Trap — `> [!trap] <the slip>` (optional)
 

@@ -10,124 +10,26 @@
 //                    from — the library, or the workflow it is a step of
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ChevronDown, ChevronLeft, ClipboardCopy, Copy, Eraser, Plus, Trash2, Undo2 } from 'lucide-react'
+import { ChevronDown, ChevronLeft, ClipboardCopy, Copy, Eraser, Octagon, Trash2 } from 'lucide-react'
 import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { playSound } from '@/lib/soundEngine'
-import { WorkflowAddMenu, type ConceptShelf } from '@/components/workflow/WorkflowAddMenu'
-import { WorkflowClaudePanel } from '@/components/workflow/WorkflowClaudePanel'
+import { WorkflowEditor } from '@/components/workflow/WorkflowEditor'
 import { WorkflowLogo } from '@/components/workflow/WorkflowLogo'
-import { DocumentPopup, TablePopup, type OpenSource } from '@/components/workflow/WorkflowPanels'
-import { StillToDo, WorkflowSteps } from '@/components/workflow/WorkflowSteps'
-import { WorkflowStepView } from '@/components/workflow/WorkflowStepView'
 import { GROUND } from '@/components/ui/OutlineCard'
-import { guessMapping, readCsvFile } from '@/lib/workflowCsv'
 import { ConceptPopup } from '@/components/wiki/ConceptPopup'
-import { useConceptLevels } from '@/hooks/useConceptLevels'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
-import { useIsMobile } from '@/hooks/useIsMobile'
 import { usePageHead } from '@/hooks/usePageHead'
-import { useSoundEffects } from '@/hooks/useSoundEffects'
-import { SETTLE_MS, useSettledSound } from '@/hooks/useSettledSound'
 import { TEMPLATE_PARAM, useWorkflowResolver, useWorkflows } from '@/hooks/useWorkflows'
 import { backLabel, useBack, usePageLabel } from '@/hooks/useBack'
 import { WorkflowLibrary } from '@/components/workflow/WorkflowLibrary'
 import { subWorkflowChoices } from '@/lib/workflowLibrary'
-import { useCoworkLibrary } from '@/hooks/useCoworkLibrary'
-import { COWORK_ENTITIES, COWORK_RESOURCES } from '@/data/coworkSources'
-import { entityById, resourceEntryRef, type SourceResource } from '@/lib/coworkSources'
-import { craftTopics } from '@/lib/conceptCraft'
-import { installWikiBundle } from '@/lib/wikiBundle'
-import { examDisplayName } from '@/lib/wikiRoutes'
-import {
-  CSV_DATA,
-  TEMPLATES,
-  TEMPLATE_PREFIX,
-  addStep,
-  attach,
-  canNest,
-  detach,
-  evaluateWorkflow,
-  figureArrived,
-  isDocument,
-  linkTable,
-  pipedValues,
-  removeStep,
-  runOrder,
-  stepName,
-  stepTable,
-  stepTool,
-  tableMap,
-  updateStep,
-  restsOnDefault,
-  stillToDo,
-  withResolvedLabels,
-  type NewStep,
-  type Workflow,
-  type WorkflowStep,
-} from '@/lib/workflow'
-import { inputKey } from '@/lib/workflowSources'
+import { TEMPLATES, TEMPLATE_PREFIX, setStrict, type Workflow, type WorkflowStep } from '@/lib/workflow'
 import { cn } from '@/lib/utils'
-import { Button } from '@/components/ui/button'
 import { INK_MENU, INK_MENU_ICON, inkMenuDanger, inkMenuItem } from '@/components/ui/ink'
-import { isSyllabusPage } from '@/lib/wikiParser'
 
 const HEAD = {
   title: 'Workflows | Actuarial Notes',
   description: 'Connect sources, data, calculations and concepts into an actuarial workflow, and run it in the app or in Claude.',
   noindex: true,
-}
-
-// ─── The notes ───────────────────────────────────────────────────────────────
-
-interface Notes {
-  shelves: ConceptShelf[]
-  concepts: string[]
-}
-
-let notesRead: Notes | null = null
-
-/**
- * The vault, read once a visit: the concept pages the **+** offers and the
- * popup shows. Fetched with the page rather than bundled into it — the steps
- * and their calculators open at once, and the notes follow. Cowork's own
- * documents are registered with them (`lib/coworkContent.ts`), so a source
- * step opens in the same reader as it does in Sources.
- */
-function useNotes(): Notes | null {
-  const [notes, setNotes] = useState<Notes | null>(notesRead)
-  useEffect(() => {
-    if (notesRead) return
-    let live = true
-    void Promise.all([import('virtual:wiki-content'), import('@/lib/coworkContent')]).then(([{ default: bundle }]) => {
-      installWikiBundle(bundle)
-      const pages = new Map(bundle.index.filter(i => i.category === 'concept').map(i => [i.name.toLowerCase(), i.name] as const))
-      const examPages = Object.fromEntries(Object.entries(bundle.files).filter(([path]) => isSyllabusPage(path) && path.endsWith('.md')))
-      const shelves: ConceptShelf[] = []
-      for (const topic of craftTopics(examPages, name => pages.get(name.toLowerCase()))) {
-        const name = examDisplayName(topic.examPage).replace(/-\d+$/, '')
-        const last = shelves[shelves.length - 1]
-        const shelf = last && last.name === name ? last : { exam: topic.exam, name, sections: [] }
-        if (shelf !== last) shelves.push(shelf)
-        shelf.sections.push({ id: topic.id, title: topic.title, concepts: topic.concepts })
-      }
-      notesRead = { shelves, concepts: [...pages.values()].sort((a, b) => a.localeCompare(b)) }
-      if (live) setNotes(notesRead)
-    })
-    return () => { live = false }
-  }, [])
-  return notes
-}
-
-// ─── The page ────────────────────────────────────────────────────────────────
-
-/** The popup over the steps: a table's columns into a calculation, a document a step rests on, or the brief. */
-type Panel = { kind: 'table'; from: string; to: string } | { kind: 'document'; ref: string } | { kind: 'claude' } | null
-
-const documentTitle = (ref: string) => COWORK_RESOURCES.find(r => r.id === ref)?.title ?? 'A document no longer in Data Sources'
-
-const sourceOf = (ref: string): OpenSource | null => {
-  const resource = COWORK_RESOURCES.find(r => r.id === ref)
-  return resource ? { resource, entity: entityById(COWORK_ENTITIES, resource.entityId) ?? undefined } : null
 }
 
 export default function WorkflowBuilder() {
@@ -159,156 +61,38 @@ function StepsPage({ id }: { id: string }) {
 
   return (
     <div className={cn('min-h-screen', GROUND)} style={popupOpen ? { paddingBottom: 'calc(var(--concept-split-height, 50vh) + 1.5rem)' } : undefined}>
-      {currentId === id && <Builder key={id} workflow={workflow} />}
+      {currentId === id && <Steps key={id} workflow={workflow} />}
       <ConceptPopup />
     </div>
   )
 }
 
-function Builder({ workflow: stored }: { workflow: Workflow }) {
-  const wide = !useIsMobile(1023)
-  const { play } = useSoundEffects()
-  const levels = useConceptLevels()
-  const notes = useNotes()
-  const update = useWorkflows(s => s.update)
+
+/** A workflow in the library: its steps, kept by the library's store as they change. */
+function Steps({ workflow }: { workflow: Workflow }) {
+  const change = useWorkflows(s => s.update)
   const saveTemplate = useWorkflows(s => s.saveTemplate)
-  const addToLibrary = useCoworkLibrary(s => s.addResource)
-  const navigate = useNavigate()
   const allWorkflows = useWorkflows(s => s.workflows)
   const resolve = useWorkflowResolver()
-  // Sub-workflows read under what they are called now.
-  const workflow = useMemo(() => withResolvedLabels(stored, resolve), [stored, resolve])
-
-  const [panel, setPanel] = useState<Panel>(null)
-  const [chosen, setChosen] = useState<string | null>(null)
-  const [addOpen, setAddOpen] = useState(false)
-  const [notice, setNotice] = useState<string | null>(null)
-  const [announce, setAnnounce] = useState('')
-  // A removal can be taken back from the notice that says it: the workflow as
-  // it was, for as long as nothing else has changed since (`after`).
-  const [undo, setUndo] = useState<{ before: Workflow; after: number } | null>(null)
-  const canUndo = !!undo && stored.updatedAt === undo.after
-
-  // Every calculation, run live: what each row shows and each step opens on.
-  const runs = useMemo(() => evaluateWorkflow(workflow, resolve), [workflow, resolve])
-  const todo = useMemo(() => stillToDo(workflow, runs), [workflow, runs])
-  const grey = useMemo(() => restsOnDefault(workflow, todo), [workflow, todo])
-  const order = useMemo(() => runOrder(workflow), [workflow])
-  // The step that is open. A wide screen has room for one beside the list, so
-  // the last, which is the answer, is open until another is chosen.
-  const openStep = order.find(s => s.id === chosen) ?? (wide ? order[order.length - 1] : undefined) ?? null
-
-  // A figure carried down a link because its upstream changed: a pneumatic
-  // tube's whoosh and thunk, once the edit settles. Loading the page is silent. It
-  // lands a beat after the edited step's own adding machine: cause, then effect.
-  const carried = useMemo(() => pipedValues(runs), [runs])
-  const lastCarried = useRef(carried)
-  const tube = useSettledSound('pneumaticTube', SETTLE_MS + 300)
-  useEffect(() => {
-    if (figureArrived(lastCarried.current, carried)) tube()
-    lastCarried.current = carried
-  }, [carried, tube])
-
-  useEffect(() => {
-    if (!notice) return
-    // A notice with Undo on it stays long enough to be read and reached.
-    const t = window.setTimeout(() => {
-      setNotice(null)
-      setUndo(null)
-    }, canUndo ? 8000 : 2400)
-    return () => window.clearTimeout(t)
-  }, [notice, canUndo])
-
-  const say = (text: string) => {
-    setUndo(null)
-    setNotice(text)
-    setAnnounce(text)
-  }
-  /** Say something was removed, with the way to put it back exactly as it was. */
-  const sayRemoved = (text: string, before: Workflow) => {
-    say(text)
-    const after = useWorkflows.getState().workflows.find(w => w.id === before.id)?.updatedAt
-    if (after !== undefined && after !== before.updatedAt) setUndo({ before, after })
-  }
-  const undoRemoval = () => {
-    if (!undo || !canUndo) return
-    update((_, now) => ({ ...undo.before, updatedAt: now }))
-    play('select')
-    say('Put back')
-  }
-  const nameOf = useCallback((id: string) => {
-    const s = workflow.steps.find(m => m.id === id)
-    return s ? stepName(s) : ''
-  }, [workflow.steps])
-
-  // ── Adding ─────────────────────────────────────────────────────────────
-  // A new step goes after the open one, else at the end.
-  const after = openStep?.id ?? order[order.length - 1]?.id ?? null
-  // A document worked from is one the reader has taken: it joins their
-  // library in Sources (and its publisher, followed), as Add does there.
-  const takeDocument = (ref: string) => {
-    const resource = COWORK_RESOURCES.find(r => r.id === ref)
-    if (resource) addToLibrary(resource)
-  }
-  /** A concept page or a document with no table goes on that same step. */
-  const attachTo = (key: 'concepts' | 'documents', ref: string) => {
-    setAddOpen(false)
-    const to = after
-    if (!to) {
-      say('Add a data or calculation step first')
-      return
-    }
-    update((wf, now) => attach(wf, to, key, ref, now))
-    if (key === 'documents') takeDocument(ref)
-    play('collect')
-    say(`Added ${key === 'concepts' ? ref : documentTitle(ref) ?? 'the document'} to ${nameOf(to)}`)
-  }
-  const add = (step: NewStep) => {
-    if (step.kind === 'workflow' && !canNest(resolve, workflow.id, step.ref)) {
-      say('That workflow holds this one already')
-      return
-    }
-    let added = ''
-    update((wf, now) => {
-      const { workflow: next, id } = addStep(wf, step, now, after, resolve)
-      added = id
-      return next
-    })
-    setAddOpen(false)
-    play('collect')
-    if (!added) return
-    if (isDocument(step)) takeDocument(step.ref)
-    const name = stepName(step)
-    say(after ? `Added ${name} after ${nameOf(after)}` : `Added ${name}`)
-    goTo(added)
-  }
-
-  const uploadCsv = async (file: File) => {
-    setAddOpen(false)
-    const read = await readCsvFile(file)
-    if (!read.ok) {
-      say(read.error)
-      return
-    }
-    playSound('fileIn')
-    add({ kind: 'data', ref: CSV_DATA, csv: read.table })
-  }
-
-  // ── Sub-workflows ────────────────────────────────────────────────────────
+  const navigate = useNavigate()
   const library = useMemo(() => subWorkflowChoices(allWorkflows, workflow.id), [allWorkflows, workflow.id])
+  const update = useCallback((edit: (wf: Workflow, now: number) => Workflow) => {
+    change(edit)
+    return useWorkflows.getState().workflows.find(w => w.id === workflow.id) ?? null
+  }, [change, workflow.id])
   /**
    * Go into a sub-workflow, to work on it at full detail: its own steps, at
    * its own address, so Back comes up again. A template is copied into the
    * library first, and the step pointed at the copy, so what is changed inside
    * is what the step runs.
    */
-  const goInto = (node: WorkflowStep) => {
+  const goInto = (node: WorkflowStep, say: (text: string) => void) => {
     let ref = node.ref
     if (ref.startsWith(TEMPLATE_PREFIX)) {
       const template = TEMPLATES.find(t => TEMPLATE_PREFIX + t.id === ref)
       if (!template) return
       ref = saveTemplate(template)
-      update((wf, now) => ({ ...wf, updatedAt: now, steps: wf.steps.map(n => (n.id === node.id ? { ...n, ref } : n)) }))
+      change((wf, now) => ({ ...wf, updatedAt: now, steps: wf.steps.map(n => (n.id === node.id ? { ...n, ref } : n)) }))
       say(`Saved a copy of ${template.title} to your library`)
     } else if (!resolve(ref)) {
       say('That workflow is no longer in your library')
@@ -316,221 +100,17 @@ function Builder({ workflow: stored }: { workflow: Workflow }) {
     }
     navigate(`/workflows/${ref}`)
   }
-
-  const bring = (selector: string, block: ScrollLogicalPosition, focus = false) => window.setTimeout(() => {
-    const el = document.querySelector<HTMLElement>(selector)
-    el?.scrollIntoView({ block, behavior: 'smooth' })
-    if (focus) el?.querySelector<HTMLElement>('input, button')?.focus({ preventScroll: true })
-  }, 60)
-  /** Open a step and bring it into view; with an input, that input, ready to type in. */
-  const goTo = (id: string, input?: string) => {
-    setChosen(id)
-    const field = input && !input.includes('/') ? inputKey(input).field : null
-    if (field) bring(`[data-testid="workflow-step-panel"] [data-field="${field}"]`, 'center', true)
-    else bring(`[data-step-row="${id}"]`, wide ? 'nearest' : 'start')
-  }
-  const select = (id: string) => {
-    if (id === openStep?.id) return
-    setChosen(id)
-    if (!wide) {
-      useConceptPopup.getState().close()
-      // The step above it that was open has folded away: keep the tapped one on screen.
-      if (chosen) bring(`[data-step-row="${id}"]`, 'start')
-    }
-  }
-
-  /**
-   * Choose which of a table's columns fill a calculation. One it fills nothing
-   * of yet starts from a guess, for the reader to check.
-   */
-  const chooseColumns = (from: string, to: string) => {
-    const table = stepTable(workflow.steps.find(s => s.id === from)!)
-    const target = workflow.steps.find(s => s.id === to)!
-    const spec = stepTool(target)
-    if (table && spec && !Object.keys(tableMap(target, from)).length) {
-      const linked = new Set(Object.keys(target.links ?? {}).map(key => inputKey(key).field))
-      const guess = Object.fromEntries(Object.entries(guessMapping(table, spec)).filter(([field]) => !linked.has(field) && target.input?.[field] === undefined))
-      if (Object.keys(guess).length) {
-        update((wf, now) => linkTable(wf, to, from, guess, now))
-        play('connect')
-      }
-    }
-    setPanel({ kind: 'table', from, to })
-  }
-
-  // ── Reading a concept ────────────────────────────────────────────────────
-  const read = useCallback((name: string) => {
-    // A walk of the workflow's concepts, in the order the workflow runs.
-    const concepts = [...new Set(runOrder(workflow).flatMap(s => s.concepts ?? []))]
-    // The method's own page need not be one of them: it opens by itself.
-    const at = concepts.findIndex(c => c.toLowerCase() === name.toLowerCase())
-    const list = (at < 0 ? [name] : concepts).map(c => ({ kind: 'concept' as const, name: c }))
-    const index = Math.max(0, at)
-    useConceptPopup.getState().openAt(list, index, null, null, null, { walk: 'corpus' })
-  }, [workflow])
-
-  // ── Reading a source ─────────────────────────────────────────────────────
-  // A walk of the workflow's documents, in the order the workflow runs — the
-  // same reader Sources opens a document in.
-  const readSource = useCallback((resource: SourceResource) => {
-    const docs = [...new Set(runOrder(workflow).flatMap(s => [...(isDocument(s) ? [s.ref] : []), ...(s.documents ?? [])]))]
-      .map(ref => COWORK_RESOURCES.find(r => r.id === ref))
-      .filter((r): r is SourceResource => !!r && resourceEntryRef(r) !== null)
-    const index = Math.max(0, docs.findIndex(r => r.id === resource.id))
-    setPanel(null)
-    useConceptPopup.getState().openAt(docs.map(r => resourceEntryRef(r)!), index, null, null, null, { walk: 'corpus' })
-  }, [workflow])
-
-  // Esc folds the open step away on a phone. A popup and the reader mind their own.
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !useConceptPopup.getState().open && !addOpen && !panel) setChosen(null)
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [panel, addOpen])
-
-  // ── Layout ───────────────────────────────────────────────────────────────
-  const tableFrom = panel?.kind === 'table' ? workflow.steps.find(s => s.id === panel.from) : undefined
-  const tableTo = panel?.kind === 'table' ? workflow.steps.find(s => s.id === panel.to) : undefined
-  const empty = workflow.steps.length === 0
-  const usedTools = useMemo(() => {
-    const m = new Map<string, number>()
-    for (const s of workflow.steps) if (stepTool(s)) m.set(s.ref, (m.get(s.ref) ?? 0) + 1)
-    return m
-  }, [workflow.steps])
-  const usedConcepts = useMemo(() => new Set(workflow.steps.flatMap(s => s.concepts ?? []).map(c => c.toLowerCase())), [workflow.steps])
-  const usedSources = useMemo(() => new Set(workflow.steps.flatMap(s => [...(isDocument(s) ? [s.ref] : []), ...(s.documents ?? [])])), [workflow.steps])
-
-  const stepView = openStep && (
-    <WorkflowStepView
-      key={openStep.id}
-      workflow={workflow}
-      step={openStep}
-      number={order.indexOf(openStep) + 1}
-      run={runs.get(openStep.id)}
-      levels={levels}
-      resolve={resolve}
-      source={isDocument(openStep) ? sourceOf(openStep.ref) : null}
-      documentTitle={documentTitle}
-      onClose={wide ? undefined : () => setChosen(null)}
-      onUpdate={patch => update((wf, now) => updateStep(wf, openStep.id, patch, now))}
-      onRemove={() => {
-        update((wf, now) => removeStep(wf, openStep.id, now))
-        setChosen(null)
-        sayRemoved(`Removed ${stepName(openStep)}`, stored)
-      }}
-      onTable={to => chooseColumns(openStep.id, to)}
-      onSelectStep={goTo}
-      onOpenWorkflow={goInto}
-      onNotice={say}
-      onRead={read}
-      onDetach={(key, ref) => {
-        update((wf, now) => detach(wf, key, ref, now))
-        sayRemoved(`Removed ${key === 'concepts' ? ref : documentTitle(ref)}`, stored)
-      }}
-      onOpenDocument={ref => setPanel({ kind: 'document', ref })}
-      onReadSource={readSource}
-      onSourcePage={id => navigate(`/data-sources/${id}`)}
-    />
-  )
-
-  const addButton = (
-    <Button variant="edge" className="gap-2" onClick={() => setAddOpen(true)} aria-haspopup="dialog" data-testid="workflow-add">
-      <Plus className="h-4 w-4" aria-hidden />
-      Add a step
-    </Button>
-  )
-
   return (
-    <>
-      <Header
-        workflow={workflow}
-        onClaude={() => setPanel({ kind: 'claude' })}
-        onDuplicated={() => say('Copied to your library')}
-        onClear={empty ? undefined : () => {
-          update((wf, now) => ({ ...wf, steps: [], updatedAt: now }))
-          setChosen(null)
-          sayRemoved('Removed every step', stored)
-        }}
-      />
-
-      {empty ? (
-        <div className="mx-auto flex w-full max-w-md flex-col items-center gap-4 px-6 py-16 text-center" data-testid="workflow-empty">
-          <WorkflowLogo size="lg" />
-          <div className="space-y-1.5">
-            <h2 className="text-[22px] font-bold">Build a workflow</h2>
-            <p className="text-[15px]">
-              Add data and calculations, one after another. A calculation that can use the result of the step
-              before it fills that input in for you.
-            </p>
-          </div>
-          {addButton}
-        </div>
-      ) : (
-        <div className="mx-auto w-full max-w-6xl gap-10 px-4 pb-28 pt-4 lg:grid lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:px-6">
-          <div className="min-w-0 space-y-4">
-            <StillToDo workflow={workflow} runs={runs} todo={todo} onOpen={goTo} />
-            <WorkflowSteps workflow={workflow} runs={runs} todo={todo} grey={grey} openId={openStep?.id ?? null} wide={wide} onSelect={select}>
-              {!wide && stepView}
-            </WorkflowSteps>
-            {addButton}
-          </div>
-          {wide && (
-            <div className="min-w-0">
-              <div className="sticky top-[4.5rem] max-h-[calc(100dvh-5.5rem)] overflow-y-auto rounded-[22px] border-[1.5px] border-foreground [scrollbar-width:thin]">
-                {stepView}
-              </div>
-            </div>
-          )}
-        </div>
+    <WorkflowEditor
+      workflow={workflow}
+      update={update}
+      resolve={resolve}
+      library={library}
+      onOpenWorkflow={goInto}
+      header={({ say, openClaude, clear }) => (
+        <Header workflow={workflow} onClaude={openClaude} onDuplicated={() => say('Copied to your library')} onClear={clear} />
       )}
-
-      {addOpen && (
-        <WorkflowAddMenu
-          shelves={notes?.shelves ?? null}
-          allConcepts={notes?.concepts ?? []}
-          onAdd={add}
-          onAttach={attachTo}
-          onClose={() => setAddOpen(false)}
-          usedTools={usedTools}
-          usedConcepts={usedConcepts}
-          usedSources={usedSources}
-          after={after ? nameOf(after) : null}
-          library={library}
-          canNest={ref => canNest(resolve, workflow.id, ref)}
-          onUploadCsv={uploadCsv}
-        />
-      )}
-      {tableFrom && tableTo && (
-        <TablePopup from={tableFrom} to={tableTo} onClose={() => setPanel(null)} onUpdateMap={map => update((wf, now) => linkTable(wf, tableTo.id, tableFrom.id, map, now))} />
-      )}
-      {panel?.kind === 'document' && (
-        <DocumentPopup name={documentTitle(panel.ref)} source={sourceOf(panel.ref)} onClose={() => setPanel(null)} onRead={readSource} onSourcePage={id => navigate(`/data-sources/${id}`)} />
-      )}
-      {panel?.kind === 'claude' && (
-        <WorkflowClaudePanel workflow={workflow} runs={runs} onGoal={goal => update((wf, now) => ({ ...wf, goal, updatedAt: now }))} onClose={() => setPanel(null)} />
-      )}
-
-      {notice && (
-        <div className="pointer-events-none fixed inset-x-0 z-30 flex justify-center px-4" style={{ bottom: 'calc(max(var(--concept-split-height, 0px), env(safe-area-inset-bottom)) + 1rem)' }}>
-          <p role="status" className="toast-fade-in pointer-events-auto flex items-center gap-3 rounded-3xl border-[1.5px] border-foreground bg-ground px-4 py-2 text-[15px]" data-testid="workflow-notice">
-            {notice}
-            {canUndo && (
-              <button
-                type="button"
-                onClick={undoRemoval}
-                className="-mr-2 inline-flex min-h-9 items-center gap-1.5 rounded-full border-[1.5px] border-foreground px-3 text-sm font-semibold hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                data-testid="workflow-undo"
-              >
-                <Undo2 className="h-4 w-4" aria-hidden /> Undo
-              </button>
-            )}
-          </p>
-        </div>
-      )}
-      <p className="sr-only" role="status" aria-live="polite">{announce}</p>
-    </>
+    />
   )
 }
 
@@ -603,6 +183,7 @@ function WorkflowMenu({ workflow, onDuplicated, onClear, onClose }: { workflow: 
   const duplicate = useWorkflows(s => s.duplicate)
   const remove = useWorkflows(s => s.remove)
   const rename = useWorkflows(s => s.rename)
+  const update = useWorkflows(s => s.update)
   const navigate = useNavigate()
   const [name, setName] = useState(workflow.title)
   const [confirming, setConfirming] = useState(false)
@@ -646,6 +227,21 @@ function WorkflowMenu({ workflow, onDuplicated, onClear, onClose }: { workflow: 
         />
       </label>
       <div className="divide-y divide-border">
+        <button
+          type="button"
+          role="switch"
+          aria-checked={!!workflow.strict}
+          onClick={() => update((wf, now) => setStrict(wf, !wf.strict, now))}
+          className={cn(row, 'items-start py-2.5')}
+          data-testid="workflow-strict"
+        >
+          <span className={INK_MENU_ICON}><Octagon aria-hidden /></span>
+          <span className="min-w-0 flex-1">
+            <span className="block">Strict run</span>
+            <span className="block text-[14px] font-normal leading-snug">Shows no result that rests on a default or missing number.</span>
+          </span>
+          <span className="shrink-0 font-bold" data-testid="workflow-strict-value">{workflow.strict ? 'On' : 'Off'}</span>
+        </button>
         <button
           type="button"
           onClick={() => {

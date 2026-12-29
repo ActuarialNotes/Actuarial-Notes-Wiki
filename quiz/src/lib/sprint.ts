@@ -1,7 +1,7 @@
 // Sprints (docs/sprints.md): 90 seconds of one-step calculations, done in the
 // reader's head, to build speed on what should be automatic. This is the
-// engine, pure and tested: which skills are on, what comes next, marking, a
-// skill's time and when it is automatic. The calculations are
+// engine, pure and tested: what comes next, marking, a skill's time and when
+// it is automatic. The calculations are
 // data/sprintSkills.ts; what the browser keeps is lib/sprintStore.ts.
 
 import type { Calculation, SprintSkill } from '@/data/sprintSkills'
@@ -15,8 +15,6 @@ export const UNTIMED_COUNT = 15
 export const AUTOMATIC_SECONDS = 5
 /** Right answers in one finished sprint that keep the day's streak. */
 export const STREAK_RIGHT = 5
-/** A sprint never runs on fewer skills: the same one twice running is no draw. */
-export const MIN_SKILLS = 2
 /** The longest answer a reader can type. */
 const MAX_TYPED = 8
 /** Answers that pass between a miss and the same skill coming back. */
@@ -63,32 +61,12 @@ export function slowestFirst<T extends { id: string }>(skills: readonly T[], tim
   return [...skills].sort((a, b) => (skillSeconds(times[b.id]) ?? -1) - (skillSeconds(times[a.id]) ?? -1))
 }
 
-// ── Which skills are on ──────────────────────────────────────────────────────
-
-/**
- * The skills a sprint draws from: the reader's choice, else those whose
- * concept they have at Level 1 or above. With too few to alternate, all.
- */
-export function chosenSkills(
-  skills: readonly SprintSkill[],
-  chosen: readonly string[] | null,
-  learned: (concept: string) => boolean,
-): SprintSkill[] {
-  const on = skills.filter(s => (chosen ? chosen.includes(s.id) : learned(s.concept)))
-  return on.length >= MIN_SKILLS ? on : [...skills]
-}
-
-/** The choice with one skill switched, or the same choice where that would leave too few. */
-export function toggleSkill(on: readonly string[], id: string): string[] {
-  if (!on.includes(id)) return [...on, id]
-  return on.length > MIN_SKILLS ? on.filter(s => s !== id) : [...on]
-}
-
 // ── A sprint ─────────────────────────────────────────────────────────────────
 
 export interface SprintAnswer {
   skill: string
-  concept: string
+  name: string
+  concept: string | null
   right: boolean
   /** The calculation in full: "3,000 × 0.05 = 150". */
   worked: string
@@ -152,6 +130,7 @@ export function answerSprint(sprint: Sprint, answer: number): Sprint {
   const right = isRight(calculation, answer)
   const log = [...sprint.log, {
     skill: skill.id,
+    name: skill.name,
     concept: skill.concept,
     right,
     worked: `${calculation.working} = ${formatAnswer(calculation)}`,
@@ -186,13 +165,13 @@ export function rightCount(marks: readonly { right: boolean }[]): number {
   return marks.filter(m => m.right).length
 }
 
-/** The record with a finished sprint on it. An empty sprint leaves it alone. */
-export function withSprint(record: SprintRecord, sprint: Sprint, at: string): SprintRecord {
+/** The record with a finished sprint of one set on it. An empty sprint leaves it alone. */
+export function withSprint(record: SprintRecord, set: string, sprint: Sprint, at: string): SprintRecord {
   if (sprint.log.length === 0) return record
   const right = rightCount(sprint.log)
   return {
     ...record,
-    best: sprint.clock ? Math.max(record.best ?? 0, right) : record.best,
+    bests: sprint.clock ? { ...record.bests, [set]: Math.max(record.bests[set] ?? 0, right) } : record.bests,
     runs: [...record.runs, { at, marks: sprint.log.map(a => a.right), clock: sprint.clock }],
   }
 }

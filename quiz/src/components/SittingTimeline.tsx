@@ -61,7 +61,7 @@ export function SittingStatus({ steps, today }: { steps: SittingStep[]; today: s
             <p className="text-[15px] font-semibold">{headline.title}</p>
             <p className="text-[13px] tabular-nums">{headline.detail}</p>
           </div>
-          <p className="shrink-0 text-[22px] font-bold leading-none tabular-nums">
+          <p className="shrink-0 text-title font-bold leading-none tabular-nums">
             {headline.count}
           </p>
         </div>

@@ -15,6 +15,8 @@ the labels OSFI ships with each cell, and hashed. See docs/osfi-pc-data.md.
     python3 scripts/osfi_extract.py extract --dataset life --period 2026Q2
     python3 scripts/osfi_extract.py extract --period 2026Q2 --offline   # from the cache only
     python3 scripts/osfi_extract.py export-summary --to 2026Q2         # PC4 page 10.00 for the tools
+    python3 scripts/osfi_extract.py export-pages --to 2026Q2           # every other PC1 and PC4 page, one file each
+    python3 scripts/osfi_extract.py extract --period 2026Q2 --pages 67.40,93.30   # pages of PC2, read by address
 
 What the API is like (found 2026-11-08, and the reason for the code below):
 filters are exact-match and the only way in (full-text search is refused over
@@ -72,6 +74,8 @@ LICENCE = {
 
 # The datastore's field ids, found on the first page by these tests, so a
 # renamed French header or a dataset with "Life" in place of "P&C" still reads.
+ADDRESS_FIELD = "Data Point Address/Adresse de point de donnee"  # the datastore's id for it, as a filter names it
+
 FIELD_TESTS = {
     "year": lambda f: f.startswith("Fiscal Year"),
     "quarter": lambda f: f == "Fiscal Quarter",
@@ -134,12 +138,16 @@ class Api:
         self.refresh = refresh
         self.log = log
 
-    def _get(self, action: str, params: dict) -> dict:
-        url = f"{API}/{action}?" + urllib.parse.urlencode(params)
+    def _get(self, action: str, params: dict, body: dict | None = None) -> dict:
+        url = f"{API}/{action}" + ("" if body is not None else "?" + urllib.parse.urlencode(params))
         delay = 2.0
         for attempt in range(5):
             try:
                 req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+                if body is not None:
+                    # A filter that lists a page's addresses is too long for a URL: the API takes the same call as JSON.
+                    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={
+                        "User-Agent": USER_AGENT, "Content-Type": "application/json"})
                 with urllib.request.urlopen(req, timeout=120) as resp:
                     body = json.load(resp)
                 if not body.get("success"):
@@ -180,16 +188,11 @@ class Api:
             return json.loads(key.read_text())
         if self.offline:
             raise FileNotFoundError(f"offline and not cached: {key}")
-        result = self._get(
-            "datastore_search",
-            {
-                "resource_id": resource,
-                "filters": json.dumps(filters, ensure_ascii=False),
-                "limit": PAGE,
-                "offset": offset,
-                "sort": "_id",
-            },
-        )
+        query = {"resource_id": resource, "limit": PAGE, "offset": offset, "sort": "_id"}
+        if any(isinstance(v, list) for v in filters.values()):
+            result = self._get("datastore_search", {}, {**query, "filters": filters})
+        else:
+            result = self._get("datastore_search", {**query, "filters": json.dumps(filters, ensure_ascii=False)})
         page = {
             "total": result["total"],
             "fields": [f["id"] for f in result["fields"]],
@@ -480,6 +483,252 @@ def write_snapshot(out: Path, manifest: dict, institutions: dict, dictionary: di
         (out / f"{code}.values.json").write_text(dump_lines(values[code]))
 
 
+# ── PC2's provincial pages, read by address ───────────────────────────────────
+# PC2 is about 180,000 rows a quarter, and the tools read three of its pages:
+# the provincial and territorial exhibits, a class of insurance on each line
+# and a province on each column. The datastore has no filter for a page, but
+# it takes a list of addresses, so a page is asked for by every address its
+# numbering allows (`grid_addresses`): a line filed in one old quarter can't be
+# missed, and a quarter is never paged whole. A page read this way has a
+# content hash of its own, kept under the return in the manifest
+# (`returns.PC2.by_page`). A whole read of PC2 records the same hashes from its
+# slice, so the two reads can be held equal.
+#
+# OSFI's labels on these pages name the class and the province, never what the
+# page measures, so a page's title is transcribed from OSFI's filing
+# instructions. Page 67.50 has no title of its own there: it carries the
+# heading its group shares, and the export names the PC1 line its total equals
+# (`matching_line`), which is found in the figures, not typed.
+GRID_TITLES_SOURCE = {
+    "title": "Property and casualty insurance return (2026) – Section IV – Detailed Instructions",
+    "publisher": "Office of the Superintendent of Financial Institutions (OSFI)",
+    "url": "https://www.osfi-bsif.gc.ca/en/data-forms/reporting-returns/filing-financial-returns/"
+           "financial-reporting-instructions/2023-ifrs-17-pc-insurance-return-section-iv-detailed-instructions",
+    "read": "2026-12-28",
+}
+GRID_PAGES = {
+    "P6740": {"return": "PC2", "page": "67.40", "title": "Provincial and territorial exhibits of insurance revenue"},
+    # "Pages 67.40 to 67.70 – Provincial and territorial exhibits": the heading the four pages share.
+    "P6750": {"return": "PC2", "page": "67.50", "title": "Provincial and territorial exhibits", "shared_title": True},
+    "P9330": {"return": "PC2", "page": "93.30", "title": "Provincial and territorial exhibit of premiums written"},
+}
+GRID_TOTAL_COLUMN = "19"
+# PC1 page 20.22, the statement of profit or loss: where a page's total is looked for.
+MATCH_PAGE = "P2022"
+MATCH_TOLERANCE = 1.0  # $1,000, one unit of the return
+
+
+def grid_key(page: str) -> str:
+    """``67.40`` → ``P6740``, or an error naming the pages there are."""
+    key = "P" + page.replace(".", "")
+    if key not in GRID_PAGES:
+        raise ValueError(f"page {page} isn't read by address; the pages are {', '.join(g['page'] for g in GRID_PAGES.values())}")
+    return key
+
+
+def grid_addresses(key: str) -> list[str]:
+    """Every address a page's numbering allows: lines in two digits and in three, columns 01 to 20."""
+    return ([f"{key}{line:02d}{col:02d}" for line in range(1, 100) for col in range(1, 21)]
+            + [f"{key}{line:03d}{col:02d}" for line in range(1, 1000) for col in range(1, 21)])
+
+
+def read_grid(api: Api, resource: str, period: str, key: str) -> tuple[list[dict], list[dict]]:
+    """One page of PC2 for one quarter, by address → (rows, the API pages they came in)."""
+    cache_dir = api.cache / "pc" / f"PC2-{key}" / period
+    filters = {"Fiscal Quarter": api_period(period), ADDRESS_FIELD: grid_addresses(key)}
+    pages = api.all_pages(resource, filters, cache_dir)
+    rows = read_rows(pages, period, "PC2")
+    stray = sorted({r["address"] for r in rows if page_key(r["address"]) != key})
+    if stray:
+        raise RuntimeError(f"{key} {period}: rows for other pages came back: {stray[:5]}")
+    return rows, pages
+
+
+def grid_slices(rows: list[dict]) -> dict[str, dict]:
+    """A whole read of PC2 → each provincial page's row count and content hash, as a read by address would record them."""
+    out = {}
+    for key, g in GRID_PAGES.items():
+        mine = [r for r in rows if page_key(r["address"]) == key]
+        if mine:
+            out[g["page"]] = {"rows": len(mine), "content_sha256": content_hash(mine)}
+    return out
+
+
+def common_suffix(texts: list[str]) -> str:
+    out = texts[0]
+    for t in texts[1:]:
+        n = 0
+        while n < min(len(out), len(t)) and out[-1 - n] == t[-1 - n]:
+            n += 1
+        out = out[len(out) - n:]
+    return out
+
+
+def split_labels(labels: dict[str, dict]) -> tuple[dict[str, dict], dict[str, dict]]:
+    """A page's labels → (column → its name, address → the class on its line), each in OSFI's words.
+
+    Every label in a column ends with the column's name ("…, Ontario"), so the
+    ending the column's labels share is its name and what comes before it is
+    the class. A column with one line can't be told from its class, and a
+    column whose labels share nothing has no name: either stops the export.
+    """
+    by_column: dict[str, list[str]] = {}
+    for a in labels:
+        by_column.setdefault(address_parts(a)[2], []).append(a)
+    columns, classes = {}, {}
+    for col, addresses in sorted(by_column.items()):
+        if len(addresses) < 2:
+            raise RuntimeError(f"column {col} has one line ({addresses[0]}): its name can't be read off the labels")
+        name = {}
+        for lang in ("en", "fr"):
+            texts = [labels[a][lang] for a in addresses]
+            ending = common_suffix(texts)
+            # The shared ending can start mid-word ("…ty, Ontario" from "Warranty" and "Liability"): drop the part word.
+            if ending and ending[0].isalnum() and len(texts[0]) > len(ending) and texts[0][-len(ending) - 1].isalnum():
+                ending = re.sub(r"^\w+", "", ending)
+            name[lang] = ending.lstrip(" ,-:")
+            if not name[lang]:
+                raise RuntimeError(f"column {col}: its labels share no ending in {lang}")
+        columns[col] = name
+        for a in addresses:
+            classes[a] = {
+                lang: re.sub(r"^PC\d:\s*", "", labels[a][lang][: len(labels[a][lang]) - len(name[lang])].rstrip(" ,"))
+                for lang in ("en", "fr")
+            }
+    return columns, classes
+
+
+def grid_file_key(key: str, column: str) -> str:
+    """``P6740`` and column ``06`` → ``P674006``: a provincial page is one file a column."""
+    return key + column
+
+
+def matching_line(total: dict[str, float], statements: dict[str, dict[str, float]], labels: dict[str, dict]) -> dict | None:
+    """The PC1 line a page's total equals for nearly every insurer that filed both, or None.
+
+    ``total`` is institution → the page's TOTAL line, Total column. Found in the
+    figures: the line that agrees within $1,000 for at least 95% of them.
+    """
+    both = [i for i in total if i in statements]
+    if not both:
+        return None
+    hits: dict[str, int] = {}
+    for i in both:
+        for a, v in statements[i].items():
+            if page_key(a) == MATCH_PAGE and a.endswith("01") and abs(v - total[i]) <= MATCH_TOLERANCE:
+                hits[a] = hits.get(a, 0) + 1
+    if not hits:
+        return None
+    address, n = max(sorted(hits.items()), key=lambda kv: kv[1])
+    if n < 0.95 * len(both) or address not in labels:
+        return None
+    return {"address": address, "en": labels[address]["en"], "fr": labels[address]["fr"], "insurers": n, "of": len(both)}
+
+
+def build_grid_pages(per_period: dict[str, dict[str, tuple[dict, dict, dict, dict]]],
+                     statements: tuple[str, dict, dict] | None = None) -> tuple[dict[str, dict], list[dict]]:
+    """{period: {page key: (institutions, labels, values, source)}} → ({file key: file}, the pages' index entries).
+
+    ``statements`` is (period, PC1 values, PC1 labels) for the newest quarter,
+    for `matching_line`.
+    """
+    periods = sorted(per_period)
+    files: dict[str, dict] = {}
+    entries: list[dict] = []
+    for key, g in GRID_PAGES.items():
+        seen: dict[str, list[tuple[str, dict]]] = {}
+        for p in periods:
+            if key in per_period[p]:
+                for address, label in per_period[p][key][1].items():
+                    seen.setdefault(address, []).append((p, label))
+        if not seen:
+            continue
+        newest = {a: v[-1][1] for a, v in seen.items()}
+        columns, classes = split_labels(newest)
+        page_periods = [p for p in periods if key in per_period[p]]
+        for col in sorted(columns):
+            addresses = sorted((a for a in seen if address_parts(a)[2] == col), key=lambda a: int(address_parts(a)[1]))
+            at = {a: k for k, a in enumerate(addresses)}
+            lines = []
+            for a in addresses:
+                page, line, column = address_parts(a)
+                entry = {"address": a, "page": page, "line": line, "column": column,
+                         "en": newest[a]["en"], "fr": newest[a]["fr"], "class": classes[a]}
+                earlier = [{"until": p, "en": label["en"], "fr": label["fr"]}
+                           for (p, label), (_, after) in zip(seen[a], seen[a][1:]) if label != after]
+                if earlier:
+                    entry["earlier"] = earlier
+                lines.append(entry)
+            institutions: dict[str, dict] = {}
+            out_periods = []
+            for p in page_periods:
+                insts, _, values, source = per_period[p][key]
+                rows = {}
+                for inst, cells in values.items():
+                    if insts[inst]["aggregate"]:
+                        continue
+                    mine = {a: number(v) for a, v in cells.items() if a in at}
+                    if mine:
+                        rows[inst] = mine
+                        i = insts[inst]
+                        institutions[inst] = {"en": i["name"]["en"], "fr": i["name"]["fr"],
+                                              "group": i["group"]["en"], "group_fr": i["group"]["fr"]}
+                if not rows:
+                    continue
+                out_periods.append({
+                    "period": p,
+                    "resource_last_modified": source["resource_last_modified"],
+                    "read_at": source["read_at"],
+                    "page_sha256": source["content_sha256"],
+                    "sha256": page_hash(p, rows),
+                    "values": {inst: {str(at[a]): v for a, v in sorted(rows[inst].items())} for inst in sorted(rows)},
+                })
+            file_key = grid_file_key(key, col)
+            files[file_key] = {
+                "id": f"osfi-pc-{file_key}",
+                "key": file_key,
+                "page_key": key,
+                "column": col,
+                "column_label": columns[col],
+                "title": "Property and casualty companies",
+                "publisher": "Office of the Superintendent of Financial Institutions (OSFI)",
+                "return": g["return"],
+                "return_title": RETURN_TITLES[g["return"]],
+                "page": g["page"],
+                "page_title": g["title"],
+                "portal": f"https://open.canada.ca/data/en/dataset/{DATASETS['pc']['package']}",
+                "vault_page": VAULT_PAGE,
+                "units": "$ thousands, as filed",
+                "licence": LICENCE,
+                "note": "Only non-zero cells are published, so a blank is a zero. OSFI's industry total rows are left out.",
+                "lines": lines,
+                "institutions": {k: institutions[k] for k in sorted(institutions)},
+                "periods": out_periods,
+            }
+        total_file = files[grid_file_key(key, GRID_TOTAL_COLUMN)]
+        entry = {
+            "key": key,
+            "return": g["return"],
+            "page": g["page"],
+            "lines": len(total_file["lines"]),
+            "periods": [p["period"] for p in total_file["periods"]],
+            "first": {"en": total_file["lines"][0]["en"], "fr": total_file["lines"][0]["fr"]},
+            "title": g["title"],
+            "columns": [{"column": c, **columns[c]} for c in sorted(columns, key=lambda c: (c != GRID_TOTAL_COLUMN, c))],
+        }
+        if g.get("shared_title") and statements:
+            period, pc1_values, pc1_labels = statements
+            slice_ = next((x for x in total_file["periods"] if x["period"] == period), None)
+            totals = [k for k, line in enumerate(total_file["lines"]) if line["class"]["en"] == "TOTAL"]
+            if slice_ and len(totals) == 1:
+                total = {inst: cells[str(totals[0])] for inst, cells in slice_["values"].items() if str(totals[0]) in cells}
+                match = matching_line(total, pc1_values, pc1_labels)
+                if match:
+                    entry["total_equals"] = {**match, "period": period, "line": total_file["lines"][totals[0]]["address"]}
+        entries.append(entry)
+    return files, entries
+
+
 # ── Commands ──────────────────────────────────────────────────────────────────
 
 
@@ -522,6 +771,9 @@ def cmd_extract(api: Api, dataset: str, period: str, returns: list[str], out_roo
             "read_at": min(p["read_at"] for p in pages),
             "content_sha256": content_hash(rows),
         }
+        slices = grid_slices(rows)
+        if slices:
+            sources[code]["by_page"] = slices
     if not rows_by_return:
         print("nothing to write", file=sys.stderr)
         return 1
@@ -554,6 +806,41 @@ def cmd_extract(api: Api, dataset: str, period: str, returns: list[str], out_roo
     return 0
 
 
+def cmd_extract_grid(api: Api, period: str, pages: list[str], out_root: Path) -> int:
+    """Pages of PC2 read by address: each one's hash goes into the quarter's manifest, and nothing else there changes."""
+    keys = [grid_key(p) for p in pages]
+    path = out_root / "pc" / period / "manifest.json"
+    if not path.exists():
+        print(f"{period}: no manifest yet. Run extract --period {period} --returns PC1,PC4 first.", file=sys.stderr)
+        return 1
+    manifest = json.loads(path.read_text())
+    resources, _ = api.resources(DATASETS["pc"]["package"])
+    res = resources["PC2"]
+    entry = manifest["returns"].setdefault("PC2", {"resource_id": res["id"], "resource": res["name"]})
+    recorded = entry.setdefault("by_page", {})
+    status = 0
+    for key in keys:
+        page = GRID_PAGES[key]["page"]
+        rows, api_pages = read_grid(api, res["id"], period, key)
+        if not rows:
+            print(f"{period} {page}: no rows")
+            continue
+        found = {"rows": len(rows), "content_sha256": content_hash(rows)}
+        before = recorded.get(page)
+        if before and before["content_sha256"] != found["content_sha256"]:
+            # A whole read and a read by address must agree; so must two reads, unless OSFI refiled between them.
+            print(f"{period} {page}: {found['rows']:,} rows hash to {found['content_sha256']}, "
+                  f"the manifest has {before['rows']:,} rows and {before['content_sha256']}. Left as it was.", file=sys.stderr)
+            status = 1
+            continue
+        recorded[page] = {**found, "read_at": (before or {}).get("read_at") or min(p["read_at"] for p in api_pages),
+                          "resource_last_modified": (before or {}).get("resource_last_modified") or res["last_modified"]}
+        print(f"{period} {page}: {found['rows']:,} rows{' (the same as the whole read)' if before else ''}")
+    entry["by_page"] = {k: recorded[k] for k in sorted(recorded)}
+    path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+    return status
+
+
 # ── The MCT summary page, for the tools ───────────────────────────────────────
 
 # PC4 page 10.00 is the MCT (and, for a branch, the BAAT) line by line: capital
@@ -569,7 +856,8 @@ VAULT_PAGE = "Resources/Data/OSFI/Property and Casualty.md"
 
 def address_parts(address: str) -> tuple[str, str, str]:
     """``P100014001`` → page ``10.00``, line ``140``, column ``01`` (P + page + line + column)."""
-    m = re.match(r"^P(\d{2})(\d{2})(\d{3})(\d{2})$", address)
+    # PC4 numbers its lines in three digits, PC1 in two or three: the column is always the last two.
+    m = re.match(r"^P(\d{2})(\d{2})(\d{2,3})(\d{2})$", address)
     if not m:
         raise ValueError(f"address {address!r} isn't P + page + line + column")
     return f"{int(m.group(1))}.{m.group(2)}", str(int(m.group(3))), m.group(4)
@@ -699,6 +987,210 @@ def cmd_export_summary(api: Api, start: str, end: str, out: Path) -> int:
     return 0
 
 
+# ── Every other page, one file each ───────────────────────────────────────────
+# The summary above is one page. Insurer Return reads the rest of PC1 (the
+# financial statements) and PC4 (capital available, the margins' detail) the
+# same way, but a page is fetched only when a reader opens it, so each is a
+# file of its own: `pages/osfi-pc-<P + page>.json`, and `osfi-pc-pages.json`
+# lists them for the engine. Values are sparse (most insurers file a few lines
+# of a page), and a line keeps the label OSFI gave it in each quarter: the
+# newest as its own, an older wording under `earlier` with the last quarter
+# that carried it.
+PAGES_DIR = SUMMARY_OUT.parent / "pages"
+PAGES_INDEX = SUMMARY_OUT.parent / "osfi-pc-pages.json"
+PAGE_RETURNS = ("PC1", "PC4")
+RETURN_TITLES = {
+    "PC1": "PC1 - P&C Core Financial Statement Return",
+    "PC2": "PC2 - P&C Supervisory Quarterly Return",
+    "PC4": "PC4 - P&C Minimum Capital Test and Branch Adequacy of Assets Test",
+}
+
+
+def page_key(address: str) -> str:
+    """``P20100101`` → ``P2010``: the page an address is on."""
+    return address[:5]
+
+
+def page_hash(period: str, values: dict[str, dict[str, float]]) -> str:
+    """sha256 over one period's slice of one page, one ``institution⇥address⇥value`` line each, sorted."""
+    h = hashlib.sha256()
+    for inst in sorted(values):
+        for address in sorted(values[inst]):
+            h.update(f"{period}\t{inst}\t{address}\t{json.dumps(values[inst][address])}\n".encode())
+    return "sha256:" + h.hexdigest()
+
+
+def build_pages(per_period: dict[str, dict[str, tuple[dict, dict, dict, dict]]]) -> dict[str, dict]:
+    """{period: {return: (institutions, labels, values, source)}} → {page key: page file}.
+
+    The summary's page is left out: it has its own file. Two returns that
+    numbered a page alike would make one key mean two pages, so that stops the
+    export.
+    """
+    periods = sorted(per_period)
+    owner: dict[str, str] = {}
+    labels: dict[str, list[tuple[str, dict]]] = {}  # address → [(period, label)], oldest first
+    for p in periods:
+        for code, (_, page_labels, _, _) in per_period[p].items():
+            for address, label in page_labels.items():
+                key = page_key(address)
+                if key == SUMMARY_PAGE:
+                    continue
+                if owner.setdefault(key, code) != code:
+                    raise RuntimeError(f"page {key} is in {owner[key]} and in {code}; a page's key must name one return")
+                address_parts(address)
+                labels.setdefault(address, []).append((p, label))
+    pages: dict[str, dict] = {}
+    for key in sorted(owner):
+        code = owner[key]
+        addresses = sorted(a for a in labels if page_key(a) == key)
+        at = {a: k for k, a in enumerate(addresses)}
+        lines = []
+        for a in addresses:
+            page, line, column = address_parts(a)
+            seen = labels[a]
+            entry = {"address": a, "page": page, "line": line, "column": column,
+                     "en": seen[-1][1]["en"], "fr": seen[-1][1]["fr"]}
+            earlier = []
+            for (p, label), (_, after) in zip(seen, seen[1:]):
+                if label != after:
+                    earlier.append({"until": p, "en": label["en"], "fr": label["fr"]})
+            if earlier:
+                entry["earlier"] = earlier
+            lines.append(entry)
+        institutions: dict[str, dict] = {}
+        out_periods = []
+        for p in periods:
+            if code not in per_period[p]:
+                continue
+            insts, _, values, source = per_period[p][code]
+            rows: dict[str, dict[str, float]] = {}
+            for inst, cells in values.items():
+                if insts[inst]["aggregate"]:
+                    continue
+                mine = {a: number(v) for a, v in cells.items() if page_key(a) == key}
+                if not mine:
+                    continue
+                rows[inst] = mine
+                i = insts[inst]
+                institutions[inst] = {"en": i["name"]["en"], "fr": i["name"]["fr"],
+                                      "group": i["group"]["en"], "group_fr": i["group"]["fr"]}
+            if not rows:
+                continue  # a page filed at year-end only has no slice in the other quarters
+            out_periods.append({
+                "period": p,
+                "resource_last_modified": source["resource_last_modified"],
+                "read_at": source["read_at"],
+                "return_sha256": source["content_sha256"],
+                "sha256": page_hash(p, rows),
+                "values": {inst: {str(at[a]): v for a, v in sorted(rows[inst].items())} for inst in sorted(rows)},
+            })
+        pages[key] = {
+            "id": f"osfi-pc-{key}",
+            "key": key,
+            "title": "Property and casualty companies",
+            "publisher": "Office of the Superintendent of Financial Institutions (OSFI)",
+            "return": code,
+            "return_title": RETURN_TITLES[code],
+            "page": lines[0]["page"],
+            "portal": f"https://open.canada.ca/data/en/dataset/{DATASETS['pc']['package']}",
+            "vault_page": VAULT_PAGE,
+            "units": "$ thousands (ratios in %), as filed",
+            "licence": LICENCE,
+            "note": "Only non-zero cells are published, so a blank is a zero. OSFI's industry total rows are left out.",
+            "lines": lines,
+            "institutions": {k: institutions[k] for k in sorted(institutions)},
+            "periods": out_periods,
+        }
+    return pages
+
+
+def pages_index(pages: dict[str, dict]) -> dict:
+    """What the engine carries: each page's return, number, quarters and first line, never a value."""
+    return {
+        "id": "osfi-pc-pages",
+        "summary": SUMMARY_PAGE,
+        "pages": [{
+            "key": key,
+            "return": f["return"],
+            "page": f["page"],
+            "lines": len(f["lines"]),
+            "periods": [p["period"] for p in f["periods"]],
+            "first": {"en": f["lines"][0]["en"], "fr": f["lines"][0]["fr"]},
+        } for key, f in sorted(pages.items(), key=lambda kv: (kv[1]["return"], kv[0]))],
+    }
+
+
+def cmd_export_pages(api: Api, start: str, end: str, out_dir: Path, index: Path) -> int:
+    resources, _ = api.resources(DATASETS["pc"]["package"]) if not api.offline else ({}, None)
+    per_period: dict[str, dict] = {}
+    for period in quarters(start, end):
+        manifest = OUT / "pc" / period / "manifest.json"
+        recorded = json.loads(manifest.read_text())["returns"] if manifest.exists() else {}
+        rows_by_return, sources = {}, {}
+        for code in PAGE_RETURNS:
+            cache_dir = api.cache / "pc" / code / period
+            resource = resources.get(code, {}).get("id")
+            if resource is None:
+                if not (cache_dir / "page-000000.json").exists():
+                    print(f"{period}: {code} not cached, and offline", file=sys.stderr)
+                    return 1
+                resource = "offline"
+            pages = api.all_pages(resource, {"Fiscal Quarter": api_period(period)}, cache_dir)
+            rows = read_rows(pages, period, code)
+            if not rows:
+                print(f"{period}: no {code} rows", file=sys.stderr)
+                return 1
+            rows_by_return[code] = rows
+            sources[code] = {
+                "resource_last_modified": resources.get(code, {}).get("last_modified")
+                or recorded.get(code, {}).get("resource_last_modified"),
+                "read_at": min(p["read_at"] for p in pages),
+                "content_sha256": content_hash(rows),
+            }
+        institutions, dictionary, values, _, _ = build(rows_by_return)
+        per_period[period] = {code: (institutions, dictionary[code], values[code], sources[code]) for code in PAGE_RETURNS}
+        print(f"{period}: " + ", ".join(f"{code} {len(rows_by_return[code]):,} rows" for code in PAGE_RETURNS))
+    pages = build_pages(per_period)
+    # PC2's provincial pages, each quarter read by address (from the cache when `extract --pages` left it there).
+    grid_periods: dict[str, dict] = {}
+    for period in per_period:
+        recorded = {}
+        manifest = OUT / "pc" / period / "manifest.json"
+        if manifest.exists():
+            recorded = json.loads(manifest.read_text())["returns"].get("PC2", {}).get("by_page", {})
+        for key, g in GRID_PAGES.items():
+            if g["page"] not in recorded:
+                continue  # not on the portal that quarter, or not extracted yet
+            rows, api_pages = read_grid(api, resources.get("PC2", {}).get("id") or "offline", period, key)
+            institutions, dictionary, values, _, _ = build({"PC2": rows})
+            grid_periods.setdefault(period, {})[key] = (institutions, dictionary["PC2"], values["PC2"], {
+                "resource_last_modified": recorded[g["page"]].get("resource_last_modified"),
+                "read_at": min(p["read_at"] for p in api_pages),
+                "content_sha256": content_hash(rows),
+            })
+        if period in grid_periods:
+            print(f"{period}: " + ", ".join(f"PC2 {GRID_PAGES[k]['page']} {sum(len(c) for c in v[2].values()):,} rows"
+                                             for k, v in grid_periods[period].items()))
+    newest = max(per_period)
+    grid_files, grid_entries = build_grid_pages(
+        grid_periods, (newest, per_period[newest]["PC1"][2], per_period[newest]["PC1"][1]))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for stale in out_dir.glob("osfi-pc-P*.json"):
+        if stale.stem.removeprefix("osfi-pc-") not in pages and stale.stem.removeprefix("osfi-pc-") not in grid_files:
+            stale.unlink()
+    for key, page in {**pages, **grid_files}.items():
+        write_summary(out_dir / f"osfi-pc-{key}.json", page)
+    listed = pages_index(pages)
+    listed["pages"] += grid_entries
+    if grid_entries:
+        listed["titles_source"] = GRID_TITLES_SOURCE
+    index.write_text(json.dumps(listed, ensure_ascii=False, indent=1) + "\n")
+    cells = sum(len(r) for f in {**pages, **grid_files}.values() for p in f["periods"] for r in p["values"].values())
+    print(f"wrote {len(pages)} pages and {len(grid_entries)} provincial pages in {len(grid_files)} files, {cells:,} cells, to {out_dir.relative_to(ROOT) if out_dir.is_relative_to(ROOT) else out_dir}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--cache", type=Path, default=Path.home() / ".cache" / "actuarial-notes" / "osfi")
@@ -713,17 +1205,27 @@ def main(argv: list[str] | None = None) -> int:
     e.add_argument("--dataset", choices=DATASETS, default="pc")
     e.add_argument("--period", required=True, help="YYYYQn, e.g. 2026Q2")
     e.add_argument("--returns", help="comma-separated, default every current return")
+    e.add_argument("--pages", help="pages of PC2 to read by address into the quarter's manifest, e.g. 67.40,67.50,93.30")
     e.add_argument("--out", type=Path, default=OUT)
     x = sub.add_parser("export-summary", help="PC4 page 10.00, every quarter → the tools' summary file")
     x.add_argument("--from", dest="start", default="2023Q1")
     x.add_argument("--to", dest="end", required=True, help="the last complete quarter, e.g. 2026Q2")
     x.add_argument("--out", type=Path, default=SUMMARY_OUT)
+    g = sub.add_parser("export-pages", help="every other page of PC1 and PC4, every quarter → one file a page")
+    g.add_argument("--from", dest="start", default="2023Q1")
+    g.add_argument("--to", dest="end", required=True, help="the last complete quarter, e.g. 2026Q2")
+    g.add_argument("--out", type=Path, default=PAGES_DIR)
+    g.add_argument("--index", type=Path, default=PAGES_INDEX)
     args = ap.parse_args(argv)
     api = Api(args.cache, offline=args.offline, refresh=args.refresh)
     if args.cmd == "periods":
         return cmd_periods(api, args.dataset, args.start, args.end)
     if args.cmd == "export-summary":
         return cmd_export_summary(api, args.start, args.end, args.out)
+    if args.cmd == "export-pages":
+        return cmd_export_pages(api, args.start, args.end, args.out, args.index)
+    if args.pages:
+        return cmd_extract_grid(api, args.period, args.pages.split(","), args.out)
     returns = args.returns.split(",") if args.returns else DATASETS[args.dataset]["returns"]
     return cmd_extract(api, args.dataset, args.period, returns, args.out)
 

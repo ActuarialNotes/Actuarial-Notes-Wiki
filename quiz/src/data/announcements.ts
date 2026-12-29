@@ -12,6 +12,16 @@ import type { Announcement } from '@/lib/notifications'
 
 export const ANNOUNCEMENTS: readonly Announcement[] = [
   {
+    id: '2026-12-part-levels',
+    date: '2026-12-27',
+    audience: 'existing',
+    title: 'Each part of a question now counts towards its own concept',
+    body: [
+      'When the parts of a question are about different concepts, you now earn points for each concept on its own part. If you get the loss ratio part right and the pure premium part wrong, you still earn the point for Loss Ratio Method.',
+    ],
+    link: { label: 'Read how levels work', to: LEVELS_HELP_PATH },
+  },
+  {
     id: '2026-12-practice-counts',
     date: '2026-12-24',
     audience: 'existing',

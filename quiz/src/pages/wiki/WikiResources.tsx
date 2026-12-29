@@ -1,6 +1,6 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { ChevronLeft, ChevronRight, Search as SearchIcon, X } from 'lucide-react'
+import { ChevronLeft, Search as SearchIcon, X } from 'lucide-react'
 import { useOwnPageSearch } from '@/stores/pageSearch'
 import { MultiSelectDropdown } from '@/components/MultiSelectDropdown'
 import { useWikiPage } from '@/hooks/useWikiPage'
@@ -11,7 +11,6 @@ import { useConceptPopup } from '@/hooks/useConceptPopup'
 import { useFlipList } from '@/hooks/useFlipList'
 import { buildWikiIndex, bundledWikiIndex, type WikiIndexItem } from '@/lib/wikiIndex'
 import { RESOURCES_ROUTE, examDisplayName, type WikiEntryRef } from '@/lib/wikiRoutes'
-import { splitAuthors } from '@/lib/authorNames'
 import {
   RESOURCE_FACETS,
   RESOURCE_FACET_LABEL,
@@ -39,7 +38,9 @@ import {
 } from '@/lib/resourceVintages'
 import { syllabusEditions } from '@/data/syllabusVintages'
 import { cn } from '@/lib/utils'
-import { AddedCount, ChangePill, DroppedToggle } from '@/components/wiki/VintageChanges'
+import { ResourceCardBody } from '@/components/wiki/ResourceCard'
+import { RESOURCE_CARD, RESOURCE_GRID } from '@/components/wiki/resourceCardClasses'
+import { AddedCount, DroppedToggle } from '@/components/wiki/VintageChanges'
 import { usePagedList } from '@/hooks/usePagedList'
 import { ShowMore } from '@/components/ShowMore'
 
@@ -51,18 +52,15 @@ const EMPTY_TITLE: Record<ResourceFacet, string> = {
   exam: 'None of these resources is a syllabus reading',
   publisher: 'None of these resources names its publisher',
   year: 'None of these resources names its year',
+  topic: 'None of these resources is filed under a topic',
 }
 
 /**
- * One syllabus reading on the shelf, as a row of the shelf's outlined list:
- * its cover, its title, and its facts as one plain line — the exams it is a
- * reading for first (left out where the shelf is one exam's), its authors,
- * year, edition and publisher, and whether it can be read here. On a vintage's
- * shelf, a reading the edition added leads with that mark, and — while dropped
- * readings are shown — a dropped one is struck through and its cover dimmed:
- * it is on the shelf to be seen, not because the edition assigns it.
+ * One syllabus reading on the shelf (`components/wiki/ResourceCard.tsx`): a
+ * button that opens it in the reader, or a plain card for a reading the vault
+ * has no page for.
  */
-function ResourceShelfRow({
+function ResourceShelfCard({
   book,
   change,
   edition,
@@ -71,7 +69,7 @@ function ResourceShelfRow({
   reading = false,
   onOpen,
 }: {
-  /** The reader is showing it over the shelf: the row is marked. */
+  /** The reader is showing it over the shelf: the card is marked. */
   reading?: boolean
   book: WikiIndexItem
   change: VintageChange | null
@@ -81,48 +79,10 @@ function ResourceShelfRow({
   /** Absent for a reading the vault has no page for. */
   onOpen?: () => void
 }) {
-  const dropped = change === 'dropped'
-  const authors = splitAuthors(book.author)
-  const facts = [
-    ...(showExams ? book.exams ?? [] : []),
-    authors.length > 0 ? authors.join(', ') : null,
-    book.publisher && book.publisher !== book.author ? book.publisher : null,
-    book.year,
-    book.edition ? `${book.edition} ed.` : null,
-    book.pdf ? 'PDF' : null,
-  ].filter((f): f is string => !!f)
   const body = (
-    <>
-      {book.coverImage && (
-        <img
-          src={book.coverImage}
-          alt=""
-          className={cn('w-12 shrink-0 rounded-[5px] border border-border object-contain', dropped && 'opacity-40')}
-          loading="lazy"
-          onError={e => { e.currentTarget.style.display = 'none' }}
-        />
-      )}
-      <span className="flex min-w-0 flex-1 flex-col gap-1">
-        {change && edition && <ChangePill change={change} edition={edition} />}
-        <span
-          className={cn(
-            'text-base font-semibold leading-snug',
-            dropped && 'line-through decoration-answer-incorrect decoration-[1.5px]',
-          )}
-        >
-          {book.title ?? book.name}
-        </span>
-        {facts.length > 0 && <span className="text-sm leading-snug tabular-nums">{facts.join(' · ')}</span>}
-      </span>
-      {onOpen && <ChevronRight className="mt-1 h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden />}
-    </>
+    <ResourceCardBody item={book} change={change} edition={edition} exams={showExams ? book.exams : undefined} />
   )
-  const classes = cn(
-    'relative flex w-full items-start gap-3.5 px-4 py-3.5 text-left',
-    // The hairline between two rows, as `ListPanel` draws its own.
-    "before:pointer-events-none before:absolute before:left-4 before:right-0 before:top-0 before:h-px before:bg-border before:content-['']",
-  )
-  if (!onOpen) return <div data-flip={flipKey} className={classes}>{body}</div>
+  if (!onOpen) return <div data-flip={flipKey} className={RESOURCE_CARD}>{body}</div>
   return (
     <button
       type="button"
@@ -131,12 +91,10 @@ function ResourceShelfRow({
       aria-current={reading ? 'true' : undefined}
       onClick={onOpen}
       className={cn(
-        classes,
-        // The row the reader is on: a wash and a bar down its left edge.
-        reading
-          ? "bg-foreground/[0.08] after:pointer-events-none after:absolute after:inset-y-0 after:left-0 after:w-1 after:bg-foreground after:content-['']"
-          : 'hover:bg-foreground/5',
-        'transition-colors active:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring')}
+        RESOURCE_CARD,
+        // The card the reader is on: a wash and a ring.
+        reading ? 'border-foreground bg-foreground/[0.08] ring-1 ring-foreground' : 'hover:border-foreground',
+        'transition-colors active:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring')}
     >
       {body}
     </button>
@@ -248,7 +206,7 @@ export default function WikiResources() {
   // The address, as written: what a filter change is merged into.
   const urlSelection = useMemo(() => resourceFacetsFromParams(searchParams), [searchParams])
   const focusLabel = active?.fileName ? examDisplayName(active.fileName) : null
-  const shelf = useMemo(() => shelfExams(urlSelection.exam, focusLabel), [urlSelection.exam, focusLabel])
+  const shelf = useMemo(() => shelfExams(urlSelection.exam, urlSelection.topic.size > 0 ? null : focusLabel), [urlSelection.exam, urlSelection.topic, focusLabel])
   // The shelf, as shown: the address's filters, on the exams the shelf is showing.
   const selection = useMemo(() => ({ ...urlSelection, exam: shelf.exams }), [urlSelection, shelf.exams])
   const chosenExam = shelf.exams.size > 0 ? [...shelf.exams][0] : null
@@ -318,9 +276,9 @@ export default function WikiResources() {
     [opened],
   )
 
-  // The resource the reader is showing over the shelf. Its row is marked, and
+  // The resource the reader is showing over the shelf. Its card is marked, and
   // as Previous and Next walk the shelf the mark follows: the list opens far
-  // enough to hold the row and scrolls it into the room above the reader.
+  // enough to hold the card and scrolls it into the room above the reader.
   const reading = useConceptPopup(s => {
     if (!s.open || s.sourcePath !== RESOURCES_ROUTE) return null
     const at = s.list[s.index]
@@ -342,8 +300,9 @@ export default function WikiResources() {
       const pane = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--concept-split-height')) || 0
       const top = 96
       const bottom = window.innerHeight - pane - 16
-      if (bottom - top < rect.height) return
-      const by = rect.top < top ? rect.top - top : rect.bottom > bottom ? rect.bottom - bottom : 0
+      if (bottom <= top) return
+      // A card taller than the room shows its top: the cover, at least.
+      const by = rect.top < top || rect.height > bottom - top ? rect.top - top : rect.bottom > bottom ? rect.bottom - bottom : 0
       if (by !== 0) window.scrollBy({ top: by, behavior: 'smooth' })
     }
     // The reader's height is published a frame after it opens.
@@ -475,7 +434,8 @@ export default function WikiResources() {
         })}
       </div>
 
-      {vintage?.previous && (
+      {/* Only when the edition changed something. */}
+      {vintage?.previous && vintage.added.length + vintage.dropped.length > 0 && (
         <div className="-mt-3 flex flex-wrap items-center gap-2" data-testid="vintage-changes">
           <span className="text-[15px]">
             Since {vintage.previous.label}
@@ -506,17 +466,16 @@ export default function WikiResources() {
         </div>
       ) : (
         <>
-        {/* One outlined list, the first row's hairline hidden; two columns from lg. */}
         <div
           ref={shelfRef}
           data-testid="resource-shelf"
-          className="grid grid-cols-1 overflow-hidden rounded-[22px] border border-border [&>*:first-child]:before:hidden lg:grid-cols-2 lg:[&>*:nth-child(2)]:before:hidden"
+          className={RESOURCE_GRID}
         >
           {paged.shown.map(entry => {
             const at = opened.indexOf(entry)
             const key = entry.stub ? `stub:${entry.item.name}` : entry.item.path
             return (
-              <ResourceShelfRow
+              <ResourceShelfCard
                 key={key}
                 flipKey={key}
                 book={entry.item}

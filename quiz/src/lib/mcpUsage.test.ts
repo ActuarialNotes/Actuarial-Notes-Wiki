@@ -12,6 +12,8 @@ describe('argumentSummary', () => {
     })).toEqual({ exam: 'P', concept: 'Bayes Theorem', count: 3, difficulty: 'hard' })
     expect(argumentSummary({ tool: 'ratemaking.trend_fit', runs: [{}, {}, {}] })).toEqual({ tool: 'ratemaking.trend_fit', runs: 3 })
     expect(argumentSummary({ question_id: 'cas5-2019s-q12', answer: 'A' })).toEqual({ question_id: 'cas5-2019s-q12' })
+    expect(argumentSummary({ kind: 'profit-provision', publisher: 'AIRB', jurisdiction: 'CA-AB', as_of: '2026-12-27' }))
+      .toEqual({ kind: 'profit-provision', publisher: 'AIRB', jurisdiction: 'CA-AB', as_of: '2026-12-27' })
     expect(argumentSummary({ answer: 'A' })).toBeUndefined()
     expect(argumentSummary('nope')).toBeUndefined()
   })

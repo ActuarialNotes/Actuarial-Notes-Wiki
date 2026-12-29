@@ -5,8 +5,8 @@
  * it is never compiled into the engine — the committed connector bundle
  * (`api/_tools/engine.js`) would go stale with every edit. It is **installed**
  * instead: the app installs the vault's figures when the tools load
- * (`lib/toolBank.ts`), and the connector will install them from its export
- * (Phase 2). Nothing installed, nothing is offered and a reference to a
+ * (`lib/toolBank.ts`), and the connector installs them from its export
+ * before a calculator runs (`api/_mcp/server.js`). Nothing installed, nothing is offered and a reference to a
  * figure is an input error that says so.
  *
  * A number field that takes published figures names their kinds (`bank` on
@@ -82,7 +82,7 @@ export interface AssumptionSource {
 
 let installed: BankFigure[] = []
 
-/** Install the bank's figures (the app does at load; the connector will from its export). */
+/** Install the bank's figures (the app does at load, the connector from its export). */
 export function installAssumptionBank(figures: readonly BankFigure[]): void {
   installed = figures.filter(f => f.openCritical === 0 && Number.isFinite(f.value))
 }

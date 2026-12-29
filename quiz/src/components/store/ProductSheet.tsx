@@ -120,7 +120,7 @@ export function ProductSheet({ item, today, onClose }: { item: StoreItem; today:
           <div className="min-h-0 flex-1 space-y-6 overflow-y-auto overscroll-contain px-5 pb-6 pt-5">
             <header className="space-y-2">
               <p className="text-[13px] font-semibold uppercase tracking-wider">{body.kind}</p>
-              <h2 id={titleId} className="text-[22px] font-bold leading-tight">{item.name}</h2>
+              <h2 id={titleId} className="text-title font-bold leading-tight">{item.name}</h2>
               {body.byline}
             </header>
             {body.content}

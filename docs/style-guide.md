@@ -88,21 +88,20 @@ put `text-primary` on a primary fill. Use `bg-background` / `bg-card`, never `bg
 
 ### 2.3 Exam accent colours
 
-One exception to "neutral by default": every exam has a **hue of its own**, and the ramp
+One exception to "neutral by default": every exam has a **colour of its own**, and the ramp
 carries information. `lib/examColors.ts` steps chromatically around the wheel from **blue at
 Exam P** to **red at Exam 9** — two exams next to each other on the ladder are next to each
 other on the wheel, and how far round the wheel a surface is says how far along the course of
 study it is.
 
-**Every exam that is ready or in beta has a hue** (`examColors.test.ts` fails on one without).
-Off the ladder there are two ways to get one, and neither moves the ladder's own:
-
-- **Between two rungs** (`BETWEEN_RUNGS`): the three DISCs between MAS-II and Exam 5, and PCPA
-  between Exam 5 and Exam 6.
-- **Past the ladder** (`PAST_LADDER`): the wheel carries on from red through orange, yellow,
-  green and teal, back round to blue: ATPA, then the fellowship exams by practice area, each CIA
-  exam beside the SOA's courses in the same area, and the CIA's property and casualty exams last. The hues are spaced to look equally far apart, and the yellows and greens are drawn
-  darker so white text reads on them.
+**Every exam that is ready or in beta has a colour** (`examColors.test.ts` fails on one without).
+Off the ladder, an exam belongs to a **series** (`EXAM_SERIES`): the three DISCs, Cross Practice,
+each practice area's fellowship exams. **A series is one hue and only its lightness moves**, the
+first exam darkest and each one after it brighter, so the hue says which series and the shade how
+far through it. The same practice area takes neighbouring hues at the SOA and the CIA. Shades are
+set by contrast, not HSL lightness, so every series ends equally bright, carries white text and
+stays visible on black. No series sits between hue 40 and 90, where a yellow dark enough for white
+text is a mustard or an olive. PCPA, alone between Exam 5 and Exam 6, takes the hue between them.
 
 What can't be studied yet (VEE credits, the modules, the professionalism courses, the CIA's
 unfinished exams) takes the neutral treatment until it is promoted. PCPA's is the colour the
@@ -297,7 +296,7 @@ so a colour always means the same thing.
 | **Warning / caution / "at risk"** | `amber` (with `yellow`/`orange` siblings) | Forgotten/decaying concepts, cautions, "due" nudges |
 | **Info / neutral highlight** | `blue` | Informational callouts, neutral tips |
 | **An explanation — the idea behind a concept** | `violet` (not a verdict) | A concept page's `[!idea]` card (§7.2b) |
-| **A diff: added / dropped** | `green` / `red`, the correct/incorrect pairings (§4.2) | The Resources shelf's Vintage changes: a reading an edition added (ring + *New in* pill) or dropped (ring, struck title, *Dropped in* pill) |
+| **A diff: added / dropped** | `green` / `red`, the correct/incorrect pairings (§4.2) | The Resources shelf's Vintage changes: a reading an edition added (*Added in* pill) or dropped (struck title, *Dropped in* pill) |
 | **Reward / rare** | `amber`/gold + the rainbow **foil** gradient | Gems, L3 mastery, collected cards |
 | **Pro (the paid tier)** | monochrome — `bg-foreground` / `text-background` | The **Pro** label, wherever the tier is named (`components/ProBadge.tsx`) |
 | **Streak / energy** | `orange` (flame) | Streak flame & celebrations |
@@ -617,6 +616,7 @@ reading size (`text-base text-foreground`). It never folds. Three exist, one per
 | Card | Family (§4.2 pairing) | Icon | Where |
 |---|---|---|---|
 | **Examiner's report** | `blue` (info) | `ClipboardList` | A question's written part, after the sample answer (`ExaminerReportCard` in `components/AnswerReference.tsx`) |
+| **What it is for** | text colour | `Compass` | A concept page that starts a new idea, above the definition — `> [!why] What probability is for` |
 | **The idea** | `violet` | `Sparkles` | A concept page, after the bullets under the formula — `> [!idea] The idea` |
 | **Trap** | `amber` (caution) | `AlertTriangle` | A concept page, beside the formula or inside an example's answer — `> [!trap] <the slip>` |
 
@@ -1104,7 +1104,10 @@ them; the session (the quiz's question screen and its results, §13.6) is the se
 | Locked Pro feature | `PRO_LOCKED_EDGE` | A Pro feature drawn for a reader without Pro (Pace my plan, the Analytics tile and panel, Use spreadsheet, the estimated grade's row, a Pro cosmetic's Upgrade to buy) dashes its outline, beside the lock and the Pro tag. A row in a menu or a filled button has no outline to dash and keeps the Pro tag alone |
 
 All in `components/ui/OutlineCard.tsx`. The exam's hue appears on its `ExamLogo` and nowhere
-else on a redesigned screen.
+else on a redesigned screen. Two cards are filled. The Quiz screen's setup card (`QuizCard`) wears a
+pale wash of the exam's colour (`--exam-accent-vivid` mixed into the ground, 10% in light and 30% in
+dark; the maintainer's request, 2026-12-29); its controls stay black and white. A Sprints card wears a pale wash of its learning
+objective's colour (`--sprint-0` to `--sprint-5`, `docs/sprints.md`; the maintainer's request, 2026-12-28).
 
 ### 13.2 Concept levels: the level square
 
@@ -1361,11 +1364,14 @@ The profile, the league and Settings (`docs/redesign-spec.md` §7b) share `compo
 
 Built with Phase G (`docs/redesign-spec.md` §7a), in `components/practice/` unless said:
 
-- **The quiz card** (`QuizCard.tsx`): an `OUTLINE_CARD`. The count is a 56px figure with
-  "questions" beside it at 18px, between two 52px round outlined buttons; the time it should take
-  is under it at 15px. Pressing the figure turns it into a field.
-- **A setting pill**: 44px, fully rounded, a 1.5px outline in the text colour, a 17px icon and
-  the setting's *current value* (R16). Never the setting's name, never an icon alone.
+- **The quiz card** (`QuizCard.tsx`): the exam's wash (§13.1) and no outlines, so Start is the one
+  shape that stands out (simplified 2026-12-29). The count is a 56px figure with "questions"
+  beside it at 18px, between two 52px round buttons; the time it should take is under it at 15px,
+  joined by the draw's marks after a shuffle, in a row that keeps its height. Pressing the figure
+  turns it into a field. The round buttons (minus, plus, and Shuffle at 58px beside Start) are a
+  soft disc, the text colour at 10%.
+- **The card's two settings**: plain labels, 44px, a 17px icon and the words, a wash under the
+  pointer. Topics says its *current value* (R16); never an icon alone.
 - **A row that leads somewhere** (Practice Exam, Past papers, Flashcards; a sitting): 60 to 64px,
   the name at 17px semibold, one fact at the right at 15px, a chevron, a hairline between rows.
 - **The search row**: a 48px fully rounded link outlined in the line colour, a search icon and
@@ -1427,7 +1433,7 @@ A screen whose one filled button is what the reader came for holds it at the bot
 rest scrolls, so it is never a scroll away (2026-12-14). Two pieces, one shape:
 
 - **On a page, `StickyFoot`** (`components/ui/StickyFoot.tsx`): a hairline on top, the ground
-  behind, 12px above and below the buttons (a phone's home indicator below where it is the
+  behind as material (§13.14), 12px above and below the buttons (a phone's home indicator below where it is the
   screen's last thing). It sits on the place bar where the bar is drawn and publishes its height
   as `--action-bar-height`, so the resume dock, the toast and the Tutor ride above it. Pass the
   page's padding as negative margins (`className`) so it bleeds to the page's edges, and the
@@ -1452,3 +1458,109 @@ Where it is not: a screen whose filled button is already in view on arrival and 
 (Today's **Start**, the Quiz screen's **Start**), a destructive choice (Leave the league, Delete
 account, which stay at the end), a short popup that never scrolls, and a sheet whose actions are
 followed by their own provenance (a Data Sources row).
+
+### 13.13 The step list
+
+A workflow and a tool's page (`components/workflow/`, `components/tools/StepCard.tsx`;
+`docs/workflows.md`). A tool alone is drawn without the numbers and the line.
+
+- **The line**: a 30px numbered disc for each step, outlined in the text colour, joined by a 2px
+  line in the line colour. The steps the open one uses are filled discs, and the line between
+  them is the text colour (`WorkflowSteps`).
+- **A closed step**: its name, "Uses …" by name under it, and at the right its result under the
+  result's own label. One button, the whole row.
+- **The open step**: on a phone, an outlined 22px card in its place in the list. From `lg`, beside
+  the list, with its row outlined.
+- **A linked input**: "from **Trend Fit**" under the field. The name opens where it comes from.
+- **Two marks, in words** (`InputMark`): **Default** in a dashed pill, **Missing** in a solid one. A result that rests on either
+  is grey, the one use of grey for a figure. Nothing else is marked.
+- **Still to do**: above the list, every Default and Missing input by name, each opening its step.
+
+### 13.14 Material bars
+
+A bar held over the page lets what scrolls under it show through, blurred, so the page reads as
+carrying on behind the bar (2026-12-28, roadmap X19). Three bars are material: the place bar, a
+page's held foot (`StickyFoot`) and a popup's foot (`PopupFoot`). Each adds the `material-bar`
+class (`index.css`) beside its own `bg-ground`.
+
+| Part | Value |
+|---|---|
+| Fill | the ground at 62% |
+| Behind it | `blur(20px)`, `saturate(180%)` |
+| Line | the bar's own hairline, unchanged |
+
+- **Bars only.** A card, a tile, a button or a popup's sheet is never material: cards stay
+  outlines on the one ground (§13.1).
+- **The solid bar is the fallback.** A browser that can't blur, a reader who has asked for less
+  transparency (`prefers-reduced-transparency`) and a printed page get the bar's own background.
+  That is why `bg-ground` stays in the class list.
+- A bar on a screen whose page is not the ground names its colour: `[--material:var(--background)]`
+  (Clips).
+- **The scroll-up bar is not material yet.** Blurred, a tile under its lower edge showed through
+  sharp in Chromium (2026-12-28), so it keeps the solid ground until that is understood.
+
+### 13.15 The type ramp
+
+Eight named sizes (`tailwind.config.ts`, 2026-12-28, roadmap X19). The four large ones carry their
+own letter spacing, tighter as they grow, so a heading or a figure is tracked the same on every
+screen and no screen sets `tracking-*` on one by hand.
+
+| Class | Size | Tracking | Use |
+|---|---|---|---|
+| `text-caption` | 11px | 0 | A label under an icon |
+| `text-footnote` | 13px | 0 | The smallest running text (nothing under 13px is read) |
+| `text-subhead` | 15px | 0 | Controls, values, a row's second line |
+| `text-body` | 17px | 0 | A row's words, reading text |
+| `text-title` | 22px | -0.02em | A card's or popup's title |
+| `text-display` | 28px | -0.025em | A page's title |
+| `text-figure` | 34px | -0.025em | A figure with its unit beside it (days left) |
+| `text-hero` | 64px | -0.035em | A screen's one big figure (a score) |
+
+- **A size sets no line height.** Add `leading-*` where a block needs one.
+- **The large four are moved.** Every `text-[22px]`, `[28px]`, `[34px]` and `[64px]` in `src` is now
+  its name. The small four are the same value under either spelling: use the name in new code, and
+  move the old `text-[15px]` and its kin when a screen is next touched.
+- **Sizes off the ramp** (20, 24, 26, 30, 32, 44, 56 and others, about 150 uses) are a backlog: move
+  each to the nearest step when its screen is next touched, looking at the screen as you do.
+- `cn` knows the names are sizes (`TYPE_RAMP` in `lib/utils.ts`). A name added to the config and not
+  to that list is taken for a colour and dropped beside `text-foreground`; a test holds the two
+  together.
+
+### 13.16 Smooth corners and row hairlines
+
+Both are drawn by classes in `index.css` (2026-12-28, roadmap X19).
+
+- **Smooth corners.** A card and a grouped list (`corner-card`) and a tile (`corner-tile`) round
+  their corners on a curve that eases into the straight edge (`corner-shape: superellipse(1.5)`),
+  with the radius a quarter larger (28px, 23px) so the shape stays the size the arc was. A browser
+  that can't draw the curve keeps the 22px and 18px arcs: Chrome draws it today, Safari and Firefox
+  don't yet. `OUTLINE_CARD`, `OUTLINE_TILE` and `ListPanel` carry the class; nothing else needs to.
+- **Row hairlines.** The line between two rows is one device pixel, so half a CSS pixel on a sharp
+  screen: `hair-b` on a row's bottom border (`OUTLINE_ROW_RULE`), `hair-before` on the line a
+  `ListRow` draws above itself. A card's outline keeps its full pixel.
+- **Inset.** A `ListRow`'s line starts where its words start. A row parted by `OUTLINE_ROW_RULE`
+  still runs the card's full width: its rows don't share one text edge, so each list has to be
+  inset by hand.
+
+### 13.17 A box means it can be typed in
+
+Tools and Workflows (`components/ui/well.ts`; the maintainer's request, 2026-12-28: "it's difficult
+to distinguish what can be edited vs what is displayed / calculated"). Every number, date and table
+cell there is one of four things, and the box alone says which:
+
+| What it is | How it is drawn | Class |
+|---|---|---|
+| The reader's own value, or one nobody filled | A shaded box | `WELL` |
+| Filled by another step or a file | An outlined box. It can be typed over, and is then the reader's own | `WELL_SUPPLIED` |
+| Read from a file or a published table | Plain, no box | |
+| Worked out | Bold, no box, after a 1.5px line in the text colour where it shares a table with its inputs | `WORKED_OUT_EDGE` |
+
+- A needed cell that is empty is a box outlined in the text colour holding the word **Missing**
+  (`WELL_MISSING`). **Default** and **Missing** stay the only marks (§13.13).
+- Pointing at a box outlines it in the text colour; focus is the ring. Nothing with no box does either.
+- The shaded box is the one fill on the ground besides an answer state. It is a field, never a card
+  or a row.
+- A row's name that can't be changed there is text; one that can (the table behind **See the
+  table**, a table typed in on a data or task step) is a box like any other cell.
+- Numbers are set right and names left, in a box or out of one, so a column reads down.
+

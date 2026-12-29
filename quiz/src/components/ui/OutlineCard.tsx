@@ -10,11 +10,11 @@ import { cn } from '@/lib/utils'
 /** The page of a redesigned screen: the one ground, the one text colour. */
 export const GROUND = 'bg-ground text-foreground'
 
-/** A card: a 1px outline in the line colour, 22px corners, no fill. */
-export const OUTLINE_CARD = 'rounded-[22px] border border-border bg-ground text-foreground'
+/** A card: a 1px outline in the line colour, 22px corners drawn smooth where the browser can (`.corner-card`, index.css), no fill. */
+export const OUTLINE_CARD = 'corner-card rounded-[22px] border border-border bg-ground text-foreground'
 
 /** A tile: the same outline at 18px corners. */
-export const OUTLINE_TILE = 'rounded-[18px] border border-border bg-ground text-foreground'
+export const OUTLINE_TILE = 'corner-tile rounded-[18px] border border-border bg-ground text-foreground'
 
 /**
  * What a tile that is a link or a button adds: the outline steps up to the
@@ -31,8 +31,8 @@ export const OUTLINE_TILE_PRESSABLE =
  */
 export const PRO_LOCKED_EDGE = 'border-dashed'
 
-/** A hairline between the rows inside a card. */
-export const OUTLINE_ROW_RULE = 'border-b border-border last:border-b-0'
+/** A hairline between the rows inside a card: half a pixel on a sharp screen (`.hair-b`, index.css). */
+export const OUTLINE_ROW_RULE = 'hair-b border-b border-border last:border-b-0'
 
 export const OutlineCard = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (

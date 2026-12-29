@@ -35,18 +35,16 @@ export function SimpleTool({
   onResult,
   embedded = false,
   persist = false,
-  sender = null,
 }: {
   spec: ToolSpec
   initialInput?: unknown
   onOpenMethod?: () => void
   onResult?: (result: ToolResult | null) => void
   embedded?: boolean
-  /** Fields another workflow step fills: their values wear the primary colour. */
+  /** Keep the reader's inputs on this device between visits. */
   persist?: boolean
-  sender?: string | null
 }) {
-  const m = useToolCard({ spec, initialInput, onOpenMethod, onResult, embedded, persist, sender })
+  const m = useToolCard({ spec, initialInput, onOpenMethod, onResult, embedded, persist })
   const [more, setMore] = useState(false)
   const choices = m.scalars.filter((f): f is ChoiceField => f.kind === 'choice')
   const sliders = m.scalars.filter((f): f is NumberField => f.kind === 'number')
@@ -62,7 +60,7 @@ export function SimpleTool({
     <div className="space-y-4" data-testid="tool-card" data-simple>
       <header className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
-          <h2 className="text-[22px] font-bold leading-tight">{spec.name}</h2>
+          <h2 className="text-title font-bold leading-tight">{spec.name}</h2>
           {choices.map(f => (
             <ChoiceLine key={f.key} field={f} value={String(m.valueOf(f))} onChange={v => m.set(f.key, v)} />
           ))}

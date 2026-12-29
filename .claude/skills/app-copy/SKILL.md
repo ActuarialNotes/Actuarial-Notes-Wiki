@@ -87,6 +87,7 @@ One thing, one name. Use these exactly.
 | Starting a quiz from a concept or an objective | **Practice this** (a concept, with "152 questions" beside it on its page); **Practice General Probability** (an objective, by its name) | Start Quiz, Quiz this, Practice now |
 | A concept's level, as a control | the level itself ("Level 2", "New"), which opens **Learning Progress** | Mastery, Progress |
 | The menu beside a concept's level | **More** (Add to Flashcards, Listen, Fact Check) | Actions, Options |
+| The three questions at the end of a concept's page | **Comprehension Check**; its buttons **Start the check**, **Next**, **Finish**, **Take it again**; a page whose check is done is **Read** | Quiz, Reading check, Quick check, Completed, Done |
 | The concept after this one | **Next in General Probability** (the objective, by its name) | Up next, Continue |
 | The place for projects, tools and workflows | **Apply** (the page at `/apply`; its three cards **Projects**, **Tools**, **Workflows**, in that order). The fourth of the four places | Practice (that is quizzes), Lab, Workbench |
 | The Apply cards' counts | "1 in progress", "3 briefs"; "20 for Exam 5", "35 tools"; "2 saved" | active, ongoing, "20 tools for Exam 5", "0 for Exam 9" |
@@ -95,9 +96,12 @@ One thing, one name. Use these exactly.
 | The overview's button | **Continue in Workspace** (the step, by its name); **Read the brief** on a new attempt | Resume, Next step, Go to Workspace |
 | How an attempt is worked, as a tag | **Rehearsal**, **Practice**; **Window closed** once a rehearsal's deadline has passed | Timed, Untimed, Expired |
 | Starting a project without Pro | **Upgrade to start** (on a brief's page); with Pro, **Start this project** | Unlock, Go Pro, Subscribe |
-| A workflow's parts | **step**, "**Uses** Trend Fit" on a closed one, "**from** Trend Fit" under an input it fills, **Add a step**, **Delete step** | Board, card, node, connection, linked to; a step's number in a sentence |
+| A workflow's parts | **step**, "**Uses** Trend Fit" on a closed one, "**from** Trend Fit" under an input it fills, **Add a step**, **Move up**, **Move down**, **Delete step** | Board, card, node, connection, linked to; a step's number in a sentence |
+| Filling a workflow's input | a new step **filled in** 2 inputs; **Use** Trend Fit (a step here), **Add** Expected Claims (one that isn't), **Upload a CSV**, **Type it in** / **Type them in**, **Use another source**; numbers typed in are **your numbers** | Connect, link, wire, map, auto-fill |
 | A workflow's marks | **Default** (still the tool's own number), **Missing** (needed and empty); the list of both is **Still to do**, under **Missing** and **Default numbers** | Example, Unset, Incomplete, Error, To do |
-| The way from a tool to its concept | **Learn the method** (a row, with the reader's level square) | Read about the method as a link under a title, Docs, Theory |
+| A workflow that refuses default numbers | **Strict run**, **On** or **Off** ("Shows no result that rests on a default or missing number."); a step it holds says **No result yet.** and why, or "**Waiting on** Chain Ladder" | Strict mode, Blocked, Stopped, Locked, Error |
+| A workflow's steps that a person answers | **Task** (**What to do**, **Can use**, **Answer as**: **Words** / **A number** / **A table**) and **Judgment** (**Question**, **Options**, **Reason**, **Approved by**, **Approve**) | Prompt, agent, AI step, decision, sign-off |
+| The way from a tool to its concept | **Learn the method** (a row, with the reader's level square; in a workflow's step, in its **More**) | Read about the method as a link under a title, Docs, Theory |
 | The Tools screen's tabs | the exam's own label ("Exam 5") and **All**, each with its count | My exam, Everything, Other |
 | The exam page's two documents | **Official syllabus**; **Dates and fees** | Syllabus PDF, Info, About |
 | The exam page's foot rows | **Readings**; the page's own titles (**Exam format**); **What you should know first**; **Fact Check** | Source Material, Prerequisite knowledge, Prerequisites |
@@ -125,7 +129,7 @@ One thing, one name. Use these exactly.
 | A question's history, as a dot | "Answered correctly", "Answered incorrectly", "Not attempted" | Right, Wrong, New |
 | Fact Check verdicts | **Fact checked** / **Not fact checked**; a problem is an **issue** | Verified, finding |
 | Exam status | **Not started**, **In progress**, **Passed**; **In Development** ("Syllabus outline only. No practice questions yet."); **Beta** ("Questions and pages are still being added and checked.") | Completed, In Progress, Not Started |
-| Ninety seconds of one-step calculations | **Sprints**; Start sprint, Go again, Sprint my slowest 3; **Formula** / **Keypad** switch what the foot shows; a right answer's popup says **Correct**; a **skill** is **automatic**; 90 seconds or No clock | Drills, speed round, mental math mode, fluent, mastered |
+| Ninety seconds of one-step calculations | **Sprints**, each a card by its title ("Basic maths", "Counting", **Mixed**); Start sprint, Go again, Sprint my slowest 3; **Formula** / **Keypad** switch what the foot shows; a right answer's popup says **Correct**; a **skill** is **automatic**; 90 seconds or No clock | Drills, speed round, mental math mode, fluent, mastered |
 | Concept levels | **New**, **Level 1**, **Level 2**, **Level 3**, **Forgotten**; "levelled up" | L1, mastered, Decayed, Cleared |
 | The coverage figure, everywhere including the Help guide's slide | **Syllabus** | Exam Readiness, Projected readiness, Study Guide |
 | A credential's requirements | **track** | path |
@@ -214,9 +218,67 @@ Rule numbers in entries before 2026-12-26 are those of an older, longer `docs/wr
 
 By screen: **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12-24 · **Levels, before a quiz and results** 2026-12-22 · **Notifications** 2026-12-18 · **About** 2026-12-24, 2026-12-13 · **Today, exam outcome** 2026-12-13 · **Gem Shop** 2026-11-30 · **Upgrade page** 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-31,
 2026-10-24, 2026-10-23 · **Today** 2026-11-23, 2026-11-02 · **The session** 2026-11-23 ·
-**Learn** 2026-11-23 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
+**Learn** 2026-11-23 · **Sprints** 2026-12-29 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2026-12-29 · Sprints · *The maintainer: "Simplify the copy here. Put the explanation behind information
+  overlay."* The two sentences under the title are gone. An info button beside it opens **How Sprints
+  work**: "You do quick, one-step calculations in your head." and "A formula is automatic once you get
+  it right five times in a row, in about 5 seconds each." *The popup's lines are not yet reviewed.*
+- 2026-12-29 · Workflows, a step's foot · *The maintainer: "not well thought out or structured.
+  Simplify dramatically."* The rows See the table, Show working and Learn the method are gone from a
+  step. The table's link sits under it and says its size, "See all 20 rows" (was "and 8 more rows"
+  and a row further down); the other two are in **More**. *The new link is not yet reviewed.*
+- 2026-12-28 · Workflows and Tools, bringing data in and Column Arithmetic · *Seen by the maintainer
+  in a demo; the lines are not yet reviewed.* The data box: "Drop a CSV here", "Or paste cells copied
+  from a spreadsheet.", **Choose a file**, **Paste**; over it on an empty workflow, "Or start from your
+  own data". A CSV's step: **Replace the file**, "Show all 120 rows" / "Show fewer rows". Pasted cells
+  are a step named "Pasted table". When the clipboard can't be read: "Your browser won’t let the page
+  read the clipboard. Click the box and paste with your keyboard." The tool is **Column Arithmetic**,
+  its columns **A** and **B**, its choices "Divide: A ÷ B", "Change: A ÷ B − 1", and its total
+  "Sum of A ÷ sum of B".
+  → Nothing on screen explains the boxes: a shaded box is typed in, and no caption says so.
+- 2026-12-28 · Workflows, the strict run · *Not yet reviewed.* The switch in the title's menu is
+  **Strict run**, with "Shows no result that rests on a default or missing number." under it and On or
+  Off at the row's end. A held step, open: "No result yet. Expected is still the tool’s default.", "No
+  result yet. Latest is missing.", "No result yet. 3 numbers are still the tool’s defaults.", "No result
+  yet. Waiting on Age-to-Age Factors and Development to Ultimate." Its row says "Waiting on Chain Ladder"
+  where it said what it uses. Still to do adds "Strict run is on, so a result that rests on one of
+  these isn’t shown."
+  → No third mark here either: a held step keeps Default or Missing, and the rest is a sentence.
+- 2026-12-28 · Concept page and reader, the Comprehension Check · *Not yet reviewed.* The name is
+  the maintainer's ("Comprehension Check", a "read checkmark"). The card: "Answer 3 short questions
+  on this page to mark it read.", **Start the check**. An answer: "Correct", or "Incorrect. The
+  answer is C.", then **Next** (**Finish** on the last). A missed question coming back: "Try this
+  one again". Done: **Read**, "You got all 3 questions on this page right.", **Take it again**.
+  → Pressing an option answers it; there is no Check button, since nothing here is graded for a level.
+- 2026-12-28 · A tool's page, Phase 4 of the Workflows redesign · *Seen by the maintainer in a demo:*
+  "Good - but I would round to 2 decimals by default (if not a whole number)." A tool alone says
+  "Every number here is still the tool’s default." under its answer ("Annual trend is still the tool’s
+  default.", "4 numbers are still the tool’s defaults."). *Use in* adds a step: "Added Chain Ladder
+  after Age-to-Age Factors". The page is then titled **Unsaved workflow** with **Save as a workflow**,
+  or "Age-to-Age Factors + 1 more" for an account without Workflows, whose popups say **On this page**
+  where a workflow's say "In this workflow". The row beside Learn the method is **Practice**, with
+  "8 questions". *Not in the demo:* **Use another source** beside "Add Trend Fit" on a tool alone.
+  → A figure on a step is printed to two decimals, and with none when it is whole. An account
+  without Workflows never reads the word.
+- 2026-12-28 · Workflows, task and judgment steps · *Not yet reviewed.* In Add a step: **Task**,
+  "Something for you, Claude or ChatGPT to do"; **Judgment**, "A choice you make and approve". A changed
+  answer: "The question or a step it uses has changed since this was answered.", with **Keep this answer**.
+  An approval: "Approved by A. Reviewer on December 28, 2026.", then "It has changed since, so approve it
+  again.", and **Take back the approval**. In Still to do they read What to do, Answer, Answer to check
+  again, Question, Options, Choice, Reason, Approval.
+  → No third mark: what a person still has to do is **Missing**, as an empty number is.
+- 2026-12-27 · Workflows, Phase 3 of the redesign · *Seen by the maintainer in a demo and approved as
+  drawn.* An empty workflow: "What do you want to work out?" (was "Build a workflow" and two
+  sentences), **Common places to start**. Add a step: **Can use what’s here**, "Fills 2 inputs",
+  **Other steps**. A new step: "Chain Ladder filled in 2 inputs", with **Change**, **Done** and
+  **Undo**; one added for an input, "Bornhuetter-Ferguson now takes Expected from it." Choosing:
+  "Where does CDF come from?", under **In this workflow**, **Add a step for it** and **Without a step**
+  ("Starts from the numbers there now", "The tool’s default numbers"). Deleting: "Chain Ladder and
+  Bornhuetter-Ferguson use its numbers.", **Delete and keep the numbers**, **Delete and go back to
+  defaults**.
+  → *Filled in* for what a step did by itself; *Type in* for what the reader does.
 - 2026-12-27 · Workflows, Phase 2 of the redesign · *Not yet reviewed.* The list: "Uses Age-to-Age
   Factors and Development to Ultimate", "21 figures to fill in", "2 steps need a value". An open
   step: "Origin and Latest from **Age-to-Age Factors**", **See the table**, "and 8 more rows",

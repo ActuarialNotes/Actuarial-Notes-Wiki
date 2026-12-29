@@ -4,7 +4,7 @@
   "publisher": "Office of the Superintendent of Financial Institutions (OSFI)",
   "page": "https://open.canada.ca/data/en/dataset/4c6c515f-7c44-4bb6-ab56-c5f79f75f705",
   "api": "https://open.canada.ca/data/en/api/3/action/datastore_search",
-  "package_last_modified": "2026-10-21T13:51:06.810918",
+  "package_last_modified": "2026-11-25T23:00:56.637286",
   "period": "2025Q4",
   "units": "$ thousands (ratios in %), as filed",
   "licence": {
@@ -16,20 +16,44 @@
     "PC1": {
       "resource_id": "d4c1d98d-c19e-4730-ab2d-6e64160351a7",
       "resource": "PC1 - P&C Core Financial Statement Return (Active)",
-      "resource_last_modified": "2026-10-09T19:26:50.484740",
-      "rows": 17667,
-      "pages": 18,
-      "read_at": "2026-11-09T04:34:03+00:00",
-      "content_sha256": "sha256:183b74ecf01a1e838684efa58f159dee7a0ab811a32ce05a87c890c1688893e0"
+      "resource_last_modified": "2026-11-23T22:37:16.126729",
+      "rows": 53544,
+      "pages": 54,
+      "read_at": "2026-12-28T21:37:21+00:00",
+      "content_sha256": "sha256:0271ed176ddb1d140c02887922f1787b444efb1b7a16ad2e0015f9d41903c404"
     },
     "PC4": {
       "resource_id": "2658af9f-0676-4d61-8e49-fc8fa612bc69",
       "resource": "PC4 - P&C Minimum Capital Test and Branch Adequacy of Assets Test (Active)",
-      "resource_last_modified": "2026-10-09T19:42:17.166135",
+      "resource_last_modified": "2026-11-23T23:01:13.254887",
       "rows": 8504,
       "pages": 9,
-      "read_at": "2026-11-09T04:34:10+00:00",
+      "read_at": "2026-12-28T21:37:51+00:00",
       "content_sha256": "sha256:3a229d087d4141ca46c6836395dc7ad37c9d0d54d8feaebd6566ae2341174c82"
+    },
+    "PC2": {
+      "resource_id": "1d3afc80-6482-4b27-93e9-91127825232f",
+      "resource": "PC2 - P&C Supervisory Quarterly Return (Active)",
+      "by_page": {
+        "67.40": {
+          "rows": 23161,
+          "content_sha256": "sha256:63434efe7cb5a936dc767ebec48143e38fcb9aa4c3af748161c9c66413eeccc4",
+          "read_at": "2026-12-29T01:51:27+00:00",
+          "resource_last_modified": "2026-11-23T22:48:55.012647"
+        },
+        "67.50": {
+          "rows": 24197,
+          "content_sha256": "sha256:e73eb131d9dac696e1cb80d3f1c265eecdbb971f8a423cfec2c23b7a9e7bb580",
+          "read_at": "2026-12-29T01:52:15+00:00",
+          "resource_last_modified": "2026-11-23T22:48:55.012647"
+        },
+        "93.30": {
+          "rows": 23348,
+          "content_sha256": "sha256:7697292edc3ee995c68597622cca4281e36c7e4619e299223a77802f878b8053",
+          "read_at": "2026-12-29T01:53:02+00:00",
+          "resource_last_modified": "2026-11-23T22:48:55.012647"
+        }
+      }
     }
   },
   "institutions": 137,

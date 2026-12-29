@@ -457,7 +457,7 @@ export function AnalyticsArt({ section, sections }: { section?: string | null; s
   return (
     <ArtFrame label="Analyze where you’re losing marks" className="flex flex-col gap-3">
       <div className="flex items-baseline gap-2">
-        <span className="text-[28px] font-bold leading-none tabular-nums">
+        <span className="text-display font-bold leading-none tabular-nums">
           {col ? (col.right + col.missed ? Math.round((col.right / (col.right + col.missed)) * 100) : 0) : accuracy(columns)}%
         </span>
         <span className="min-w-0 flex-1 truncate font-medium">{col ? col.label : 'accuracy'}</span>
@@ -538,7 +538,7 @@ export function HistoryArt({ concepts }: { concepts?: string[] }) {
           Quiz history
         </button>
         <div className="flex items-baseline gap-2">
-          <span className="text-[28px] font-bold leading-none tabular-nums">{score.label}</span>
+          <span className="text-display font-bold leading-none tabular-nums">{score.label}</span>
           <span className="min-w-0 truncate font-medium">{open.kind}, {open.day === 'Today' || open.day === 'Yesterday' ? open.day.toLowerCase() : open.day}</span>
         </div>
         <AnswerBar answers={open.answers} />
@@ -560,7 +560,7 @@ export function HistoryArt({ concepts }: { concepts?: string[] }) {
   return (
     <ArtFrame label="Look back at every quiz" className="flex flex-col gap-2.5">
       <div className="flex items-baseline gap-2">
-        <span className="text-[28px] font-bold leading-none tabular-nums">{historyAccuracy(shown)}%</span>
+        <span className="text-display font-bold leading-none tabular-nums">{historyAccuracy(shown)}%</span>
         <span className="min-w-0 flex-1 truncate font-medium">over {shown.length} {shown.length === 1 ? 'quiz' : 'quizzes'}</span>
       </div>
       <span role="radiogroup" aria-label="Kind" className="flex gap-1">

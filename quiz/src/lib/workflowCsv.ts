@@ -199,7 +199,8 @@ export function guessMapping(table: CsvTable, spec: ToolSpec): CsvMapping {
       out[field.key] = { kind: 'triangle' }
       continue
     }
-    if (field.kind !== 'table') continue
+    // A triangle's columns are ages, which are no table's columns, whatever their kind.
+    if (field.kind !== 'table' || triangleShaped(table)) continue
     const used = new Set<number>()
     const columns: Record<string, number> = {}
     let complete = true
@@ -220,6 +221,26 @@ export function guessMapping(table: CsvTable, spec: ToolSpec): CsvMapping {
   return out
 }
 
+/**
+ * Which columns fill which inputs, a sentence for each: "Period uses the
+ * Quarter column." A column the file no longer has fills nothing, and isn't said.
+ */
+export function mappingSentences(table: CsvTable, spec: ToolSpec, mapping: CsvMapping | undefined): string[] {
+  return mappableFields(spec).flatMap(field => {
+    const map = mapping?.[field.key]
+    if (!map) return []
+    if (map.kind === 'triangle') return [`${field.label} uses the whole table.`]
+    if (map.kind === 'cell') {
+      const column = table.columns[map.column]
+      return column === undefined ? [] : [`${field.label} uses the ${column} column, ${map.row < 0 ? 'last row' : `row ${map.row + 1}`}.`]
+    }
+    return field.kind !== 'table' ? [] : field.columns.flatMap(c => {
+      const column = table.columns[map.columns[c.key] ?? -1]
+      return column === undefined ? [] : [`${c.label} uses the ${column} column.`]
+    })
+  })
+}
+
 /** The fields a mapping fills — what the connection carries, for the link note. */
 export function mappedFields(spec: ToolSpec, table: CsvTable, mapping: CsvMapping | undefined): string[] {
   return Object.keys(csvInput(table, spec, mapping))
@@ -234,6 +255,16 @@ export function parseCsvTable(raw: unknown): CsvTable | null {
   if (!columns.length || columns.length > CSV_LIMITS.columns || raw.rows.length > CSV_LIMITS.rows) return null
   const rows = raw.rows.filter(Array.isArray).map(r => columns.map((_, j) => String((r as unknown[])[j] ?? '')))
   return { name: typeof raw.name === 'string' ? raw.name : 'data.csv', columns, rows }
+}
+
+/** A pasted block (tabs between cells) laid over a table from one cell on, with the rows it needs added. */
+export function pasteCells(table: CsvTable, row: number, column: number, text: string): CsvTable {
+  const rows = table.rows.map(r => [...r])
+  text.split('\n').slice(0, Math.max(0, CSV_LIMITS.rows - row)).forEach((line, i) => {
+    const at = (rows[row + i] ??= table.columns.map(() => ''))
+    line.split('\t').forEach((cell, j) => { if (column + j < table.columns.length) at[column + j] = cell.trim() })
+  })
+  return { ...table, rows }
 }
 
 /** A stored mapping, read back field by field: anything that isn't one is dropped. */

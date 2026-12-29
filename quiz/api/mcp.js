@@ -123,7 +123,7 @@ export default async function handler(req, res) {
 
   const server = createActuarialNotesServer({
     loadIndex: () => loadIndex(knowledgeBaseUrl(req.headers)),
-    loadFilings: () => loadFilings(filingsUrl(req.headers)),
+    loadFilings: page => loadFilings(filingsUrl(req.headers, process.env, page)),
     siteUrl: process.env.MCP_PUBLIC_SITE_URL || DEFAULT_SITE_URL,
   })
   const { body, bodyError } = readBody(req)

@@ -21,6 +21,7 @@ Checks
                 exam` callout, a `[!warning]` or `[!tip]` card
   example       an `[!example]` that is not folded or not tagged `{Example}`, a title
                 that is not a question, a title over 25 words, a body with no bullets
+  why           a why card that is folded, untitled, below the definition, or more than one
   idea          an idea card that is folded, not titled `The idea`, or more than one
   trap          a trap card that is folded or untitled, or more than one on a page
   no-example    a page with no worked example (credential pages are exempt)
@@ -70,7 +71,21 @@ def check(path: Path, figures: set[str]) -> list[str]:
         out.append("figure: Media/Figures has this page's figure, but the page does not open on it")
     if embed and embed.group(1) not in figures:
         out.append(f"figure: opens on {embed.group(1)}.svg, which does not exist")
-    opening = text[1 if embed else 0] if len(text) > (1 if embed else 0) else ""
+    at = 1 if embed else 0
+    whys = re.findall(r"^>\s*\[!why\](-?)\s*(.*)$", body, re.M)
+    if whys:
+        if any(f for f, _ in whys):
+            out.append("why: folded")
+        if any(not t.strip() for _, t in whys):
+            out.append("why: untitled")
+        if len(whys) > 1:
+            out.append("why: more than one")
+        if at < len(text) and re.match(r">\s*\[!why\]", text[at]):
+            while at < len(text) and text[at].startswith(">"):
+                at += 1
+        else:
+            out.append("why: not above the definition")
+    opening = text[at] if len(text) > at else ""
     if not OPENING.match(opening):
         out.append(f"opening: does not open on the bolded term: {opening[:80]!r}")
 

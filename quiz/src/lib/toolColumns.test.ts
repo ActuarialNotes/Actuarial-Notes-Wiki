@@ -91,6 +91,21 @@ describe('sources', () => {
     expect(source.take(result, more)[0]).toBe(cdfs[cdfs.length - 1])
   })
 
+  it('fills Expected Emergence\'s two percentages from Development to Ultimate, a period one age long', () => {
+    const [start] = COLUMN_SOURCES['reserving.expected_emergence:p_start']
+    const [end] = COLUMN_SOURCES['reserving.expected_emergence:p_end']
+    const result = runTool(toolById(start.tool)!, {})
+    const p = result.values.percent_developed as number[]
+    const rows = ['2021', '2022', '2023'].map(origin => ({ origin }))
+    // The latest origin goes from the first age to the second over the period.
+    expect(start.take(result, rows)).toEqual([p[2], p[1], p[0]])
+    expect(end.take(result, rows)).toEqual([p[3], p[2], p[1]])
+    // An origin past the last age stays at the last percentage.
+    const older = ['2017', '2018', '2019', '2020', ...rows.map(r => r.origin)].map(origin => ({ origin }))
+    expect(start.take(result, older).slice(0, 3)).toEqual([p[3], p[3], p[3]])
+    expect(end.take(result, older).slice(0, 4)).toEqual([p[3], p[3], p[3], p[3]])
+  })
+
   it('fills BF\'s expected claims from Expected Claims, by origin', () => {
     const [source] = COLUMN_SOURCES['reserving.bornhuetter_ferguson:expected']
     const rows = [{ origin: '2020' }, { origin: '2021' }, { origin: '2022' }, { origin: '2023' }]

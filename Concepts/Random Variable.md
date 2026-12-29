@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-19
+  last_checked: 2026-12-28
   last_checked_by: agent:validate-v1
-  content_hash: sha256:27c0853e984964a1ea1fcdec77fa2173df222ea52e1b25ada8bc5e64a3aff9dc
+  content_hash: sha256:fe089b17946e4de2072a6053df02b67007766010b55a5a31c3672674b1d1f902
   sources:
     - "Pishro-Nik, Introduction to Probability (probabilitycourse.com), 3.1.1 Random Variables, X: S -> R, a real-valued function assigning a number to each outcome, sha256:ca3736f28f35830a20c0db676f5abd3d68f310b0197a3f22665c800339a9d935 — https://www.probabilitycourse.com/chapter3/3_1_1_random_variables.php"
     - "Siegrist (randomservices.org), 3.1 Discrete Distributions, countable set of values, mode definition, sha256:5e0c93156553d2ef42ae0822655df7b395f7b555f4e9940c2519be1ad294fc04 — https://www.randomservices.org/random/dist/Discrete.html"
@@ -20,6 +20,9 @@ verification:
 ---
 
 ![[Media/Figures/Random_Variable.svg|340]]
+
+> [!why] What a random variable is for
+> A random variable is for turning results into numbers, so that the results can be added up and averaged. A house burns down this year or it doesn't, and neither of those is a number. Give a house 1 if it burns down and 0 if it doesn't. The total over 1,000 houses is then the number that burned down.
 
 A **Random Variable** is a function that assigns a real number to each outcome in a [[Sample Space|sample space]]. A random variable $X$ on the sample space $S$ is written
 

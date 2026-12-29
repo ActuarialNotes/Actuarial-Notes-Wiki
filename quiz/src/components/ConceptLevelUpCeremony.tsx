@@ -223,7 +223,7 @@ function CeremonyCard({
         aria-hidden="true"
         className={cn(
           'font-bold leading-tight',
-          size === 'lg' ? 'text-[22px]' : size === 'md' ? 'text-[15px]' : 'text-[13px]',
+          size === 'lg' ? 'text-title' : size === 'md' ? 'text-[15px]' : 'text-[13px]',
         )}
       >
         {name}

@@ -1,10 +1,13 @@
 import { useRef, useState } from 'react'
-import { ChevronRight, ChevronUp, FileText, Trash2, X } from 'lucide-react'
+import { ArrowDown, ArrowUp, ChevronRight, ChevronUp, FileText, Trash2, X } from 'lucide-react'
 import { LevelSquare } from '@/components/LevelSquare'
-import { StepCard, type StepInputFrom } from '@/components/tools/StepCard'
+import { StepCard, type CardMethod, type CardPage, type StepConnect, type StepInputFrom } from '@/components/tools/StepCard'
+import { useConceptQuestionCount } from '@/hooks/usePractice'
+import { questionCountLabel } from '@/lib/practiceLaunch'
+import { conceptTarget, usePracticeOverlay } from '@/stores/practiceOverlay'
 import type { ConceptLevels } from '@/hooks/useConceptLevels'
 import { toolConcept } from '@/lib/toolExam'
-import type { ToolInput } from '@/lib/tools'
+import type { ToolField, ToolInput } from '@/lib/tools'
 import {
   CSV_DATA,
   CUSTOM_DATA,
@@ -21,37 +24,59 @@ import {
   type WorkflowResolver,
   type WorkflowStep,
 } from '@/lib/workflow'
+import { canMove, connectKey, fillers, hasSources, inputChoices, type Filler } from '@/lib/workflowConnect'
 import type { SourceResource } from '@/lib/coworkSources'
 import { cn } from '@/lib/utils'
 import { CsvView, SourceView, SubWorkflowView, TableTargets, fieldLabel, secondaryButton, textArea, type OpenSource } from './WorkflowPanels'
+import { JudgmentView, TaskView } from './WorkflowAskView'
 import { StepNumber } from './WorkflowSteps'
 
-export type StepPatch = Partial<Pick<WorkflowStep, 'note' | 'input' | 'label' | 'data' | 'csv' | 'changed'>>
+/** What a step draws on a tool's page (`CardPage`): alone, it is the tool's own page. */
+export type StepPage = CardPage
+
+export type StepPatch = Partial<Pick<WorkflowStep, 'note' | 'input' | 'label' | 'data' | 'csv' | 'changed' | 'sees' | 'task' | 'judgment'>>
 
 /**
  * **A step, open** (docs/workflows-redesign.md §6): its calculation as a
- * `StepCard`, or what a data, document or sub-workflow step holds; then what it
- * rests on (the method's page, its concepts and documents), what it is for,
- * and the way to delete it. The one drawing on a phone, in the list, and on a
+ * `StepCard`, whose More holds the way to its method, or what a data, document
+ * or sub-workflow step holds; then the concepts and documents put on it, what
+ * it is for, and the way to delete it. The one drawing on a phone, in the list, and on a
  * wide screen, beside it.
+ *
+ * On a tool's page (`page`) Learn the method and Practice are rows, and a tool
+ * that is the page's one step has no number, note or way to delete it: the
+ * title strip names it, and there is nothing else to move it past.
  */
 export function WorkflowStepView({
-  workflow, step, number, run, levels, resolve, source, documentTitle,
-  onClose, onUpdate, onRemove, onTable, onSelectStep, onOpenWorkflow, onNotice, onRead, onDetach, onOpenDocument, onReadSource, onSourcePage,
+  workflow, step, number, run, runs, held, heldWhy, levels, resolve, source, documentTitle, page,
+  onClose, onUpdate, onRemove, onMove, onSource, onFill, onTable, onSelectStep, onOpenWorkflow, onNotice, onRead, onDetach, onOpenDocument, onReadSource, onSourcePage,
 }: {
   workflow: Workflow
   step: WorkflowStep
   number: number
   run: StepRun | undefined
+  /** Every step's run: what a task or judgment is shown of the steps it uses. */
+  runs: ReadonlyMap<string, StepRun>
+  /** On a strict run, the steps with no result to show (`heldIn`), and why this one has none. */
+  held: ReadonlyMap<string, string[]>
+  heldWhy: string | null
   levels: ConceptLevels
   resolve?: WorkflowResolver
   /** A document step's document; null when it is no longer in Data Sources. */
   source: OpenSource | null
   documentTitle: (ref: string) => string
+  /** Set on a tool's page. */
+  page?: StepPage
   /** Fold the step away; absent on a wide screen, where one is always open. */
   onClose?: () => void
   onUpdate: (patch: StepPatch) => void
   onRemove: () => void
+  /** Trade places with the step above or below. */
+  onMove: (by: -1 | 1) => void
+  /** Choose where an input comes from. */
+  onSource: (key: string) => void
+  /** Fill an input one of the ways offered under it. */
+  onFill: (key: string, how: Filler) => void
   /** Choose which of this step's columns fill a calculation's inputs. */
   onTable: (to: string) => void
   onSelectStep: (id: string) => void
@@ -72,9 +97,12 @@ export function WorkflowStepView({
       <h2 className="min-w-0 flex-1 text-[19px] font-bold leading-snug [overflow-wrap:anywhere]">{stepName(step)}</h2>
     </>
   )
+  const alone = !!page?.alone
+  // On a tool's page the method is a row of its own, beside Practice.
+  const methodRow = page ? method : null
   return (
     <div data-testid="workflow-step-panel" data-math-scope="">
-      {onClose ? (
+      {alone ? null : onClose ? (
         <button type="button" onClick={onClose} aria-expanded aria-label={`Close ${stepName(step)}`} className="flex min-h-14 w-full items-center gap-3 px-3.5 py-2.5 text-left" data-testid="workflow-step-close">
           {title}
           <ChevronUp className="h-5 w-5 shrink-0" aria-hidden />
@@ -82,8 +110,8 @@ export function WorkflowStepView({
       ) : (
         <div className="flex min-h-14 items-center gap-3 px-5 pt-3">{title}</div>
       )}
-      <div className={cn('space-y-5 pb-4', onClose ? 'px-3.5' : 'px-5 pt-3')}>
-        {spec && <CalculationView workflow={workflow} step={step} run={run} onUpdate={onUpdate} onSelectStep={onSelectStep} />}
+      <div className={cn('space-y-5 pb-4', alone ? '' : onClose ? 'px-3.5' : 'px-5 pt-3')}>
+        {spec && <CalculationView workflow={workflow} step={step} run={run} resolve={resolve} page={page} held={heldWhy ?? undefined} method={method && !page ? { level: levels.levelOf(method), onOpen: () => onRead(method) } : undefined} onUpdate={onUpdate} onSource={onSource} onFill={onFill} />}
         {isDocument(step) && (
           <SourceView table={step.csv} source={source} onRead={onReadSource} onSourcePage={onSourcePage} onTable={csv => onUpdate({ csv })} />
         )}
@@ -106,22 +134,25 @@ export function WorkflowStepView({
             </label>
           </div>
         )}
+        {step.task && <TaskView workflow={workflow} step={step} task={step.task} runs={runs} held={held} onUpdate={onUpdate} />}
+        {step.judgment && <JudgmentView workflow={workflow} step={step} judgment={step.judgment} runs={runs} held={held} onUpdate={onUpdate} />}
         {step.kind === 'workflow' && (
-          <SubWorkflowView node={step} run={run} workflow={workflow} resolve={resolve} onOpen={() => onOpenWorkflow(step)} onSelectStep={onSelectStep} />
+          <SubWorkflowView node={step} run={run} workflow={workflow} resolve={resolve} held={heldWhy ?? undefined} onOpen={() => onOpenWorkflow(step)} onSelectStep={onSelectStep} />
         )}
         {step.ref === CSV_DATA && step.csv && <CsvView table={step.csv} onReplace={csv => onUpdate({ csv })} onNotice={onNotice} />}
         {stepTable(step) && <TableTargets workflow={workflow} step={step} onTable={onTable} />}
 
-        {(method || others.length > 0 || !!step.documents?.length) && (
-          <ul className="divide-y divide-border border-y border-border">
-            {method && (
+        {(methodRow || others.length > 0 || !!step.documents?.length) && (
+          <ul className={cn('divide-y divide-border', page && 'border-y border-border')}>
+            {methodRow && (
               <RestRow
-                lead={<LevelSquare state={levels.levelOf(method)} size="sm" />}
+                lead={<LevelSquare state={levels.levelOf(methodRow)} size="sm" />}
                 label="Learn the method"
                 testId="workflow-learn-method"
-                onOpen={() => onRead(method)}
+                onOpen={() => onRead(methodRow)}
               />
             )}
+            {methodRow && <PracticeRow concept={methodRow} />}
             {others.map(name => (
               <RestRow key={name} lead={<LevelSquare state={levels.levelOf(name)} size="sm" />} label={name} testId="workflow-read-concept" onOpen={() => onRead(name)} onRemove={() => onDetach('concepts', name)} />
             ))}
@@ -131,7 +162,7 @@ export function WorkflowStepView({
           </ul>
         )}
 
-        <label className="block space-y-1.5">
+        {!alone && <label className="block space-y-1.5">
           <span className={fieldLabel}>Note</span>
           <textarea
             value={step.note ?? ''}
@@ -141,15 +172,53 @@ export function WorkflowStepView({
             className={textArea}
             data-testid="workflow-step-note"
           />
-        </label>
+        </label>}
 
-        <button type="button" onClick={onRemove} data-sound="discard" className={cn(secondaryButton, 'text-destructive hover:bg-destructive/10')} data-testid="workflow-remove-step">
-          <Trash2 className="h-4 w-4" aria-hidden />
-          Delete step
-        </button>
+        {!alone && <div className="flex flex-wrap gap-2">
+          {([[-1, 'Move up', ArrowUp], [1, 'Move down', ArrowDown]] as const).map(([by, label, Icon]) => (
+            <button key={by} type="button" onClick={() => onMove(by)} disabled={!canMove(workflow, step.id, by)} className={cn(secondaryButton, 'disabled:opacity-40')} data-testid={by < 0 ? 'workflow-move-up' : 'workflow-move-down'}>
+              <Icon className="h-4 w-4" aria-hidden />
+              {label}
+            </button>
+          ))}
+          <button type="button" onClick={onRemove} data-sound="discard" className={cn(secondaryButton, 'text-destructive hover:bg-destructive/10')} data-testid="workflow-remove-step">
+            <Trash2 className="h-4 w-4" aria-hidden />
+            Delete step
+          </button>
+        </div>}
       </div>
     </div>
   )
+}
+
+/**
+ * **Practice**, beside Learn the method on a tool's page: questions on the
+ * tool's concept, opened over the page. Not drawn for a concept no question is
+ * tagged with.
+ */
+function PracticeRow({ concept }: { concept: string }) {
+  const count = useConceptQuestionCount(concept)
+  const openPractice = usePracticeOverlay(s => s.openTarget)
+  if (!count) return null
+  return (
+    <li>
+      <button type="button" onClick={() => openPractice(conceptTarget(concept))} className="flex min-h-12 w-full items-center gap-3 text-left text-[16px] font-semibold hover:bg-foreground/5" data-testid="tool-practice">
+        <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 shrink-0 fill-current"><path d="M7 4l13 8-13 8z" /></svg>
+        <span className="min-w-0 flex-1">Practice</span>
+        <span className="shrink-0 font-normal tabular-nums">{questionCountLabel(count)}</span>
+        <ChevronRight className="h-4 w-4 shrink-0" aria-hidden />
+      </button>
+    </li>
+  )
+}
+
+function fillerLabel(how: Filler, kind: ToolField['kind'] | undefined, nameOf: (id: string) => string): string {
+  switch (how.kind) {
+    case 'use': return `Use ${nameOf(how.from.step)}`
+    case 'add': return `Add ${how.tool.name}`
+    case 'csv': return 'Upload a CSV'
+    case 'type': return kind === 'number' || kind === 'date' ? 'Type it in' : 'Type them in'
+  }
 }
 
 /** Something a step rests on: opened by its name, taken off by its cross. */
@@ -170,13 +239,18 @@ function RestRow({ lead, label, testId, onOpen, onRemove }: { lead: React.ReactN
   )
 }
 
-/** A calculation: its card, told what each input holds and which step supplies it. */
-function CalculationView({ workflow, step, run, onUpdate, onSelectStep }: {
+/** A calculation: its card, told what each input holds, which step supplies it, and what else could. */
+function CalculationView({ workflow, step, run, resolve, page, held, method, onUpdate, onSource, onFill }: {
   workflow: Workflow
+  page?: StepPage
+  held?: string
+  method?: CardMethod
   step: WorkflowStep
   run: StepRun | undefined
+  resolve?: WorkflowResolver
   onUpdate: (patch: StepPatch) => void
-  onSelectStep: (id: string) => void
+  onSource: (key: string) => void
+  onFill: (key: string, how: Filler) => void
 }) {
   const spec = stepTool(step)!
   // The card starts again when what other steps supply changes, so it shows the
@@ -192,7 +266,28 @@ function CalculationView({ workflow, step, run, onUpdate, onSelectStep }: {
     return s ? stepName(s) : ''
   }
   const from: Record<string, StepInputFrom> = {}
-  for (const p of run?.piped ?? []) for (const key of p.fields) from[key] = { id: p.from, name: nameOf(p.from), onOpen: () => onSelectStep(p.from) }
+  for (const p of run?.piped ?? []) {
+    for (const filled of p.fields) {
+      // A triangle's origins come with its latest values: that line says it for both.
+      if (!step.links?.[filled]) continue
+      const field = spec.fields.find(f => f.key === filled)
+      for (const key of field?.kind === 'table' ? field.columns.map(c => `${filled}.${c.key}`) : [filled]) {
+        if (key !== filled && step.links?.[key]) continue
+        const at = connectKey(step, key)
+        from[key] = { id: at, name: nameOf(p.from), onOpen: () => onSource(at) }
+      }
+    }
+  }
+  const connect: StepConnect = {
+    keyOf: key => connectKey(step, key),
+    hasSources: key => hasSources(spec, key),
+    choices: key => {
+      const { here, add } = inputChoices(workflow, step.id, key, resolve)
+      return here.length + add.length
+    },
+    fillers: key => fillers(workflow, step.id, key, resolve).map(how => ({ label: fillerLabel(how, spec.fields.find(f => f.key === key)?.kind, nameOf), onUse: () => onFill(key, how), typed: how.kind === 'type' })),
+    onOpen: onSource,
+  }
   const { changes, cells } = stepChanges(spec, step, run, nameOf)
 
   const onInput = (input: ToolInput) => {
@@ -216,10 +311,14 @@ function CalculationView({ workflow, step, run, onUpdate, onSelectStep }: {
       initialInput={cardInput(step, run)}
       status={stepStatus(step, run)}
       from={from}
+      connect={connect}
       changes={changes}
       changedCells={cells}
       onInput={onInput}
       onChangeBack={changeBack}
+      page={page}
+      held={held}
+      method={method}
     />
   )
 }

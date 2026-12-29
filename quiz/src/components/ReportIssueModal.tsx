@@ -166,7 +166,7 @@ export function ReportIssueModal({ open, onClose, contentPath, contentName, onSe
             ref={headingRef}
             id={headingId}
             tabIndex={-1}
-            className="mt-0.5 text-[22px] font-bold leading-tight outline-none"
+            className="mt-0.5 text-title font-bold leading-tight outline-none"
           >
             {title}
           </h2>

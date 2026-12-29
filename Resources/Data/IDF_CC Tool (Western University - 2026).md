@@ -5,13 +5,14 @@ Publisher: "Institute for Catastrophic Loss Reduction"
 Year: "2026"
 date: "2026"
 Type: "Dataset"
+Topics: "Climate change"
 Available from: "[idf-cc-uwo.ca](https://www.idf-cc-uwo.ca/)"
 verification:
   status: unverified
   confidence: null
   last_checked: null
   last_checked_by: null
-  content_hash: sha256:5484ef8380999331f42cd0d87a08c7f37af2cf2fddd7acfc6123e995dcb25cd7
+  content_hash: sha256:e73e76da75f5d72351a66a1cb13b34f7f7c4d99ed92ffeb13f7995e3d694f916
   sources: []
   open_findings: 0
   open_critical: 0

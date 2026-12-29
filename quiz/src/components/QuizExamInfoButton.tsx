@@ -161,7 +161,7 @@ function QuizExamInfoDialog({
       </header>
 
       <section className="rounded-[18px] border border-border px-4 py-3.5" aria-label="Where the questions come from">
-        <p className="text-[22px] font-bold leading-tight tabular-nums">{plural(info.total, 'question')}</p>
+        <p className="text-title font-bold leading-tight tabular-nums">{plural(info.total, 'question')}</p>
         {mix.length > 0 && (
           <>
             <div className="mt-3 flex h-2.5 gap-0.5" aria-hidden>

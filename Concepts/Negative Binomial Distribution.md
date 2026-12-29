@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-19
+  last_checked: 2026-12-28
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b5088d1b43d4259afca2d80ae86067450d13ffb0d4bbb43793587e6a76c55cb9
+  content_hash: sha256:1063cb84245c38e662bac4767374e74c7c286d5906ed3ade9adccebf969c5cec
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §5.1 negative binomial u(x,k,p)=C(x−1,k−1)p^k q^{x−k}, k=1 geometric; sum of k geometric outcomes (pp.186-187, PDF pp.194-195), read 2026-12-19, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Bernoulli Trials > The Negative Binomial Distribution: P(V_k=n)=C(n−1,k−1)p^k(1−p)^{n−k}; V_k a sum of k independent geometrics; E=k/p, var=k(1−p)/p²; W_k=V_k−k failures with pdf C(n+k−1,n)p^k(1−p)^n; problem of points A_{n,m}(p)=Σ_{k=n}^{n+m−1}C(n+m−1,k)p^k(1−p)^{n+m−1−k}, read 2026-12-19, sha256:090f2543374cd589ff963f4addb35f897d0bd1c0c8ff5c08cc7086f659858916 — https://www.randomservices.org/random/bernoulli/NegativeBinomial.html"
@@ -12,6 +12,7 @@ verification:
     - "SOA, Exam FAM syllabus (2027 February), Topic 2 outcomes e-g (a,b,0) class (p.3); Loss Models Ch. 6 (p.8), read 2026-12-19, sha256:da98474b74b0a9e9153b8ce198f30195dfbe394b3e300e785e58f12663b447e4 — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-2-fam-syllabus.pdf"
     - "SOA, Exam ASTAM syllabus (October 2026), Topic 2 a) (a,b,0) frequency (p.2); Loss Models readings (p.6), read 2026-12-19, sha256:6d462aea25c09b15cc457176ecf2d5d6143df8fb88df9f366557de17ec1ec9ba — https://www.soa.org/globalassets/assets/files/edu/2026/astam/2026-fall-exam-astam-syllabus.pdf"
     - "SOA, Probability Exam (Exam P) syllabus, November 2026, Topic 2 learning objective: negative binomial (PDF p.3), read 2026-12-19, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
+    - "SOA, Probability Exam syllabus, January 2027, all 7 pp.: outcomes pp.2-4, suggested texts pp.5-7, read 2026-12-28, sha256:252d07fc2b3be499bdee55caaf40f5bd610c2d9593bee2f0428b6614d4e14e2a — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-01-exam-p-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Negative Binomial Distribution.md
@@ -94,7 +95,9 @@ At least $r$ successes come before the $s$th failure exactly when the first $r +
 > - $P(4 \text{ approvals}) = (0.6)^4 = 0.1296$.
 > - The probability is $0.3456 + 0.1296 = 0.4752$.
 
-## The form used on later exams
+## On other exams
+
+### The form used on later exams
 
 FAM, MAS-I and ASTAM count failures and write the negative binomial with parameters $r$ and $\beta$, where $p = 1/(1+\beta)$. The probability of $k$ failures is
 

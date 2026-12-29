@@ -229,7 +229,7 @@ export function SyllabusSlide({ pct }: { pct?: number | null }) {
     <div className="space-y-4">
       {pct !== undefined && pct !== null && (
         <p className="flex items-baseline gap-2">
-          <span className="text-[34px] font-bold leading-none tabular-nums">{pct}%</span>
+          <span className="text-figure font-bold leading-none tabular-nums">{pct}%</span>
           <span className="text-[17px] font-medium">of your syllabus covered</span>
         </p>
       )}

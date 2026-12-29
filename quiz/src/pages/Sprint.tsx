@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Link, Navigate, useLocation } from 'react-router-dom'
+import { Link, Navigate, useSearchParams } from 'react-router-dom'
 import { Check, ChevronRight, Delete, X } from 'lucide-react'
 import { HeaderBack } from '@/components/nav/Places'
 import { AnswerRow } from '@/components/session/AnswerFeedback'
@@ -9,22 +9,20 @@ import { StreakCompleteOverlay } from '@/components/StreakCompleteOverlay'
 import { Button } from '@/components/ui/button'
 import { GROUND, OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import { StickyFoot } from '@/components/ui/StickyFoot'
-import { SPRINT_SKILLS, type SprintSkill } from '@/data/sprintSkills'
+import { sprintSet, type SprintSet, type SprintSkill } from '@/data/sprintSkills'
 import { useAuth } from '@/hooks/useAuth'
 import { useBack } from '@/hooks/useBack'
 import { openConceptOverlay } from '@/hooks/useConceptPopup'
-import { useConceptLevels } from '@/hooks/useConceptLevels'
 import { isTypingTarget } from '@/hooks/useKeyboard'
 import { useQuizExamScreen } from '@/hooks/useQuizExamScreen'
 import { track } from '@/lib/analytics'
 import { STREAK_ENABLED } from '@/lib/featureFlags'
-import { levelNumber } from '@/lib/mastery'
 import { quizExamFor } from '@/lib/quizBuilder'
 import { playSound, resetSoundCombo } from '@/lib/soundEngine'
 import {
-  answerSprint, bestLine, chosenSkills, clockText, formatAnswer, isAutomatic, nextCalculation, rightCount,
+  answerSprint, bestLine, clockText, formatAnswer, isAutomatic, nextCalculation, rightCount,
   skillSeconds, slowestFirst, SPRINT_SECONDS, startSprint, STREAK_RIGHT, typedAnswer, typeKey, UNTIMED_COUNT,
-  untimedDone, withAnswer, withSprint, type Sprint as SprintState,
+  untimedDone, withAnswer, withSprint, type Sprint as SprintState, type SprintAnswer,
 } from '@/lib/sprint'
 import { loadSprints, saveSprints, SPRINTS_PATH, type SprintRecord } from '@/lib/sprintStore'
 import { recordStreakActivity } from '@/lib/streakStore'
@@ -53,30 +51,20 @@ const ROW_FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible
 
 export default function Sprint() {
   const { topic, focusLoading } = useQuizExamScreen()
-  const { state } = useLocation()
-  const { levelOf } = useConceptLevels()
+  const [params] = useSearchParams()
   const exam = topic ? quizExamFor(topic) : undefined
-  const skills = exam ? SPRINT_SKILLS[exam.progressKey] : undefined
+  const set = exam ? sprintSet(exam.progressKey, params.get('set')) : undefined
 
   if (!topic && focusLoading) return null
-  if (!exam || !skills) return <Navigate to={SPRINTS_PATH} replace />
-
-  // The skills the Sprints screen started it on; opened by its address, the reader's own.
-  const asked = (state as { skills?: unknown } | null)?.skills
-  const pool = chosenSkills(
-    skills,
-    Array.isArray(asked) ? asked as string[] : loadSprints(exam.progressKey).skills,
-    concept => levelNumber(levelOf(concept)) >= 1,
-  )
-  return <Session key={exam.progressKey} exam={exam.progressKey} chosen={pool} />
+  if (!exam || !set) return <Navigate to={SPRINTS_PATH} replace />
+  return <Session key={`${exam.progressKey} ${set.id}`} exam={exam.progressKey} set={set} />
 }
 
 type Phase = 'answering' | 'right' | 'missed' | 'finished'
 
-function Session({ exam, chosen }: { exam: string; chosen: SprintSkill[] }) {
+function Session({ exam, set }: { exam: string; set: SprintSet }) {
   const { user } = useAuth()
-  // The pool as the sprint began: a level read later doesn't change it under the reader.
-  const [skills] = useState(chosen)
+  const { skills } = set
   const [record, setRecord] = useState(() => loadSprints(exam))
   /** The record as this sprint began, for what it was against. */
   const [before, setBefore] = useState(record)
@@ -117,7 +105,7 @@ function Session({ exam, chosen }: { exam: string; chosen: SprintSkill[] }) {
   }
 
   function finish(done: SprintState, kept: SprintRecord) {
-    keep(withSprint(kept, done, new Date().toISOString()))
+    keep(withSprint(kept, set.id, done, new Date().toISOString()))
     setSprint(done)
     setPhase('finished')
     window.scrollTo(0, 0)
@@ -125,6 +113,7 @@ function Session({ exam, chosen }: { exam: string; chosen: SprintSkill[] }) {
     const right = rightCount(done.log)
     track('sprint_finished', {
       exam,
+      sprint: set.id,
       clock: done.clock,
       right,
       answered: done.log.length,
@@ -221,6 +210,8 @@ function Session({ exam, chosen }: { exam: string; chosen: SprintSkill[] }) {
   if (phase === 'finished') {
     return (
       <Results
+        title={set.title}
+        best={before.bests[set.id] ?? null}
         sprint={sprint}
         before={before}
         record={record}
@@ -238,7 +229,7 @@ function Session({ exam, chosen }: { exam: string; chosen: SprintSkill[] }) {
   const answering = phase === 'answering'
   // Waiting on the reader. A right answer moves on by itself, so its clock only stands still.
   const paused = missed || (right && formulaOpen)
-  const spoken = `${calculation.givens.map(([l, v]) => `${plainLabel(l)} ${v}`).join(', ')}. ${plainLabel(calculation.ask)}?`
+  const spoken = `${calculation.givens.map(([l, v]) => `${plainLabel(l)} ${plainLabel(v)}`).join(', ')}. ${plainLabel(calculation.ask)}?`
 
   return (
     <div className={cn(GROUND, 'flex min-h-dvh flex-col')} data-testid="sprint">
@@ -275,11 +266,11 @@ function Session({ exam, chosen }: { exam: string; chosen: SprintSkill[] }) {
             {calculation.givens.map(([label, value]) => (
               <div key={label} className="flex items-baseline justify-between gap-4 border-b border-border py-2.5 text-lg">
                 <dt><MathLabel>{label}</MathLabel></dt>
-                <dd className="font-semibold tabular-nums">{value}</dd>
+                <dd className="font-semibold tabular-nums"><MathLabel>{value}</MathLabel></dd>
               </div>
             ))}
           </dl>
-          <div className="flex min-h-[48px] items-baseline justify-between gap-4 text-[22px] font-bold" data-testid="sprint-ask">
+          <div className="flex min-h-[48px] items-baseline justify-between gap-4 text-title font-bold" data-testid="sprint-ask">
             <span><MathLabel>{calculation.ask}</MathLabel></span>
             {!missed && (
               <span className="flex items-baseline text-[32px] leading-none tabular-nums" data-testid="sprint-typed">
@@ -295,7 +286,7 @@ function Session({ exam, chosen }: { exam: string; chosen: SprintSkill[] }) {
               <AnswerRow state="correct" solid>{formatAnswer(calculation)}</AnswerRow>
               <p className="pt-2 text-[17px] tabular-nums">{last!.worked}</p>
               <Formula calculation={calculation} className="pb-2" />
-              <ConceptRow concept={sprint.skill.concept} className={cn(OUTLINE_TILE, 'hover:border-foreground')} />
+              <ConceptRow skill={sprint.skill} className={cn(OUTLINE_TILE, 'hover:border-foreground')} />
             </div>
           )}
         </div>
@@ -320,7 +311,7 @@ function Session({ exam, chosen }: { exam: string; chosen: SprintSkill[] }) {
                     aria-label={KEY_NAME[k] ?? k}
                     data-sound="keypadKey"
                     onClick={() => setTyped(t => typeKey(t, k))}
-                    className={cn(ROW_FOCUS, 'flex h-[52px] touch-manipulation select-none items-center justify-center rounded-[14px] border border-border text-[22px] font-semibold tabular-nums hover:bg-foreground/5 active:bg-foreground/10')}
+                    className={cn(ROW_FOCUS, 'flex h-[52px] touch-manipulation select-none items-center justify-center rounded-[14px] border border-border text-title font-semibold tabular-nums hover:bg-foreground/5 active:bg-foreground/10')}
                   >
                     {k === '⌫' ? <Delete className="h-6 w-6" aria-hidden /> : k}
                   </button>
@@ -344,7 +335,7 @@ function Session({ exam, chosen }: { exam: string; chosen: SprintSkill[] }) {
                     <>
                       <p className="text-[17px] font-semibold tabular-nums">{last!.worked}</p>
                       <Formula calculation={calculation} />
-                      <ConceptRow concept={sprint.skill.concept} className="rounded-2xl border-[1.5px] border-ground" />
+                      <ConceptRow skill={sprint.skill} className="rounded-2xl border-[1.5px] border-ground" />
                     </>
                   ) : (
                     <p className="text-[44px] font-bold leading-none tabular-nums">{formatAnswer(calculation)}</p>
@@ -393,8 +384,9 @@ function Session({ exam, chosen }: { exam: string; chosen: SprintSkill[] }) {
   )
 }
 
-/** The skill's concept, named once the answer is in; a tap opens its page over the sprint. */
-function ConceptRow({ concept, className }: { concept: string; className: string }) {
+/** The skill's concept, named once the answer is in; a tap opens its page over the sprint. Arithmetic has no page. */
+function ConceptRow({ skill: { concept }, className }: { skill: SprintSkill; className: string }) {
+  if (!concept) return null
   return (
     <button
       type="button"
@@ -422,7 +414,30 @@ function Leave() {
   )
 }
 
-function Results({ sprint, before, record, streakDue, slowest, onAgain }: {
+/** A calculation to fix; a tap opens its concept's page, where it has one. */
+function MissedRow({ answer: { name, concept, worked }, concepts }: { answer: SprintAnswer; concepts: string[] }) {
+  const row = 'flex min-h-[60px] w-full items-center gap-3 border-b border-border py-2.5 text-left'
+  const body = (
+    <span className="min-w-0 flex-1">
+      <span className="block text-base font-medium leading-snug">{name}</span>
+      <span className="block text-[15px] tabular-nums">{worked}</span>
+    </span>
+  )
+  if (!concept) return <li className={row}>{body}</li>
+  return (
+    <li>
+      <button type="button" onClick={() => openConceptOverlay(concepts, concepts.indexOf(concept))} className={cn(ROW_FOCUS, row)}>
+        {body}
+        <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+      </button>
+    </li>
+  )
+}
+
+function Results({ title, best, sprint, before, record, streakDue, slowest, onAgain }: {
+  title: string
+  /** This sprint's best before it, or null at the first. */
+  best: number | null
   sprint: SprintState
   before: SprintRecord
   record: SprintRecord
@@ -441,9 +456,9 @@ function Results({ sprint, before, record, streakDue, slowest, onAgain }: {
   }, [streakDue])
 
   const right = rightCount(sprint.log)
-  const line = bestLine(sprint, before.best)
+  const line = bestLine(sprint, best)
   const missed = sprint.log.filter(a => !a.right)
-  const missedConcepts = [...new Set(missed.map(a => a.concept))]
+  const missedConcepts = [...new Set(missed.flatMap(a => a.concept ?? []))]
   const tried = new Set(sprint.log.map(a => a.skill))
   const rows = slowestFirst(sprint.pool, record.times).filter(s => tried.has(s.id))
 
@@ -452,11 +467,11 @@ function Results({ sprint, before, record, streakDue, slowest, onAgain }: {
       <div className="mx-auto w-full max-w-md flex-1 px-5 pb-8 pt-[max(0.75rem,env(safe-area-inset-top))]">
         <div className="flex h-11 items-center gap-1">
           <HeaderBack back={back} />
-          <span className="text-base font-semibold">Sprint finished</span>
+          <span className="min-w-0 truncate text-base font-semibold">{title}</span>
         </div>
         <h1 ref={headingRef} tabIndex={-1} className="mt-4 flex items-baseline gap-2.5 outline-none">
-          <span className="text-[64px] font-bold leading-none tracking-[-0.03em] tabular-nums">{right}</span>{' '}
-          <span className="text-[22px] font-medium">right</span>
+          <span className="text-hero font-bold leading-none tracking-[-0.03em] tabular-nums">{right}</span>{' '}
+          <span className="text-title font-medium">right</span>
         </h1>
         {line && <p className="mt-2 text-base" data-testid="sprint-best">{line}</p>}
         {sprint.log.length > 0 && <div className="mt-4"><MarksBar marks={sprint.log.map(a => a.right)} /></div>}
@@ -465,21 +480,7 @@ function Results({ sprint, before, record, streakDue, slowest, onAgain }: {
           <section className="mt-7">
             <h2 className="text-lg font-bold">To fix</h2>
             <ul>
-              {missed.map((a, i) => (
-                <li key={i}>
-                  <button
-                    type="button"
-                    onClick={() => openConceptOverlay(missedConcepts, missedConcepts.indexOf(a.concept))}
-                    className={cn(ROW_FOCUS, 'flex min-h-[60px] w-full items-center gap-3 border-b border-border py-2.5 text-left')}
-                  >
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-base font-medium leading-snug">{a.concept}</span>
-                      <span className="block text-[15px] tabular-nums">{a.worked}</span>
-                    </span>
-                    <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
-                  </button>
-                </li>
-              ))}
+              {missed.map((a, i) => <MissedRow key={i} answer={a} concepts={missedConcepts} />)}
             </ul>
           </section>
         )}
@@ -489,7 +490,7 @@ function Results({ sprint, before, record, streakDue, slowest, onAgain }: {
             <h2 className="text-lg font-bold">Your times</h2>
             <ul>
               {rows.map(s => (
-                <SkillRow key={s.id} name={s.concept} times={record.times[s.id]} before={skillSeconds(before.times[s.id])} />
+                <SkillRow key={s.id} name={s.name} times={record.times[s.id]} before={skillSeconds(before.times[s.id])} />
               ))}
             </ul>
           </section>

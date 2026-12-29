@@ -3,10 +3,12 @@ import { create } from 'zustand'
 import {
   EMPTY_TITLE,
   TEMPLATES,
+  addStep,
   fromTemplate,
   newWorkflow,
   parseWorkflow,
   resolverFor,
+  type NewStep,
   type Workflow,
   type WorkflowResolver,
   type WorkflowTemplate,
@@ -111,6 +113,8 @@ interface WorkflowsState extends Saved {
   rename: (id: string, title: string) => void
   /** Steps built on a tool's page, saved to the library as a workflow under `title`. Answers its id. */
   adopt: (steps: Workflow, title: string) => string
+  /** A new workflow that opens with one step, from the library's list of tools. Returns its id. */
+  startWith: (step: NewStep) => string
   /** A template, copied into the library as a workflow of the reader's own, without opening it. */
   saveTemplate: (template: WorkflowTemplate) => string
 }
@@ -171,6 +175,13 @@ export const useWorkflows = create<WorkflowsState>((set, get) => {
     adopt: (steps, title) => {
       const id = makeId()
       commit({ workflows: [{ ...steps, id, title: title.trim() || EMPTY_TITLE, updatedAt: Date.now() }, ...get().workflows], currentId: id })
+      return id
+    },
+    startWith: step => {
+      const id = makeId()
+      const now = Date.now()
+      const { workflow } = addStep(newWorkflow(id, now), step, now)
+      commit({ workflows: [workflow, ...get().workflows], currentId: id })
       return id
     },
     saveTemplate: template => {

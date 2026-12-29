@@ -56,13 +56,16 @@
   </head>
   <body>
     <div id="root"></div>
-    <!-- The first-load screen: a development triangle that fills one diagonal
-         per step of the boot that has really happened: the page arrived, its
-         styles, the app's code, the app starting, the session restored, the
-         app drawn and its first page ready. The steps after the code are
+    <!-- The first-load screen: the name over one of ten pictures, a different
+         one each visit: a development triangle, a Galton board, a present
+         value, a life table, a fitted line, a bond's duration, a simulation, a
+         Venn diagram, on-level premium and credibility. Each has seven parts and
+         fills one per step of the boot that has really happened: the page
+         arrived, its styles, the app's code, the app starting, the session
+         restored, the app drawn and its first page ready. The steps after the code are
          reported by the app (window.__boot, components/BootDone.tsx); the
-         files by a PerformanceObserver. The next diagonal blinks while its step
-         is under way. Then the ultimate column goes green and the screen lifts.
+         files by a PerformanceObserver. The next part pulses while its step
+         is under way. Then the picture's answer goes green and the screen lifts.
          It fades in after 250ms, so a cached load never flashes it, and sits
          outside #root because the SEO prerender rewrites that tag
          (lib/seoPrerender.ts). -->
@@ -71,47 +74,425 @@
         #boot { --bg: hsl(0 0% 95%); --fg: #000; --mute: hsl(0 0% 34%); --cell: hsl(0 0% 88%); --ok: hsl(142 64% 36%);
           position: fixed; inset: 0; z-index: 2147483000; display: grid; place-items: center; background: var(--bg); color: var(--fg);
           font: 500 10px/1 ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums;
-          opacity: 0; animation: boot-in .2s ease-out .25s forwards; transition: opacity .2s ease-out }
+          opacity: 0; animation: boot-in .2s ease-out .25s forwards; transition: opacity .26s ease-in-out }
         html.dark #boot { --bg: #000; --fg: #fff; --mute: hsl(0 0% 70%); --cell: hsl(0 0% 16%); --ok: hsl(142 60% 50%) }
         html:not(.js) #boot { display: none }
         #boot.out { opacity: 0; pointer-events: none }
         #boot .bt { display: grid; gap: 16px; justify-items: center }
         #boot .bw { font: 700 16px/1 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: -.01em }
-        #boot .bg { display: grid; grid-template-columns: auto repeat(8, 26px); gap: 4px; color: var(--mute) }
-        #boot .bl { display: grid; place-items: center end; padding-right: 4px }
-        #boot .bh { display: grid; place-items: end center; height: 14px }
-        #boot .bc { height: 20px; border-radius: 4px; background: var(--cell); transition: background-color .15s }
-        #boot .bc.v { background: none }
-        #boot .bc.on { background: var(--fg) }
-        #boot .bc.now { background: none; box-shadow: inset 0 0 0 1.5px var(--fg); animation: boot-blink .9s ease-in-out infinite }
-        #boot .bc.u { background: none; box-shadow: inset 0 0 0 1px var(--cell) }
-        #boot .bc.u.on { background: var(--ok); box-shadow: none }
+        #boot svg { display: block; overflow: visible; font: inherit }
+        #boot text { fill: var(--mute); text-anchor: middle }
+        #boot .e { text-anchor: end }
+        #boot .ax { fill: none; stroke: var(--cell); stroke-width: 1.5 }
+        /* A part is four copies of its shapes, one over the other: at rest, next,
+           done and answer. Only opacity and transform move, which the browser
+           can animate while the app's code is holding the page up. */
+        #boot g { fill: currentColor }
+        #boot .rest { color: var(--cell) }
+        #boot .next { color: var(--mute); opacity: 0 }
+        #boot .next.now { animation: boot-pulse 1.5s ease-in-out infinite }
+        #boot .done { color: var(--fg) }
+        #boot .answer { color: var(--ok) }
+        #boot .done > *, #boot .answer > * { opacity: 0;
+          transition: opacity .32s ease-out, transform .5s cubic-bezier(.22,1,.36,1), stroke-dashoffset .6s cubic-bezier(.4,0,.2,1);
+          transition-delay: calc(var(--from, 0ms) + var(--i) * var(--gap, 0ms)) }
+        #boot .on > * { opacity: var(--o, 1) }
+        #boot .s { fill: none; stroke: currentColor; stroke-width: var(--w, 1.25) }
+        #boot .done .dr, #boot .answer .dr { stroke-dasharray: 1 2; stroke-dashoffset: 1.01 }
+        #boot .on .dr { stroke-dashoffset: 0 }
+        #boot .land.done > * { transform: translateY(-18px) }
+        #boot .land.on > * { transform: none }
+        #boot .fit { fill: none; stroke: var(--fg); stroke-width: 2.75; transition: stroke .3s }
+        #boot .fit.on { stroke: var(--ok) }
+        #boot .foot { fill: var(--fg); transition: fill .3s }
+        #boot .foot.on { fill: var(--ok) }
         #boot .br { color: var(--mute); min-height: 1em }
         #boot .br b { color: var(--fg); font-weight: 500 }
         @keyframes boot-in { to { opacity: 1 } }
-        @keyframes boot-blink { 50% { opacity: .35 } }
-        @media (prefers-reduced-motion: reduce) { #boot { animation-duration: 0s } #boot .bc.now { animation: none } }
+        @keyframes boot-pulse { 50% { opacity: .5 } }
+        @media (prefers-reduced-motion: reduce) { #boot { animation-duration: 0s } #boot .next.now { animation: none; opacity: .5 } #boot svg * { transition: none !important } }
       </style>
       <div class="bt"><div class="bw">Actuarial Notes</div><div class="bg" aria-hidden="true"></div><div class="br" aria-hidden="true"></div></div>
     </div>
     <script>
       (function () {
         var boot = document.getElementById('boot'); if (!boot) return
-        var t0 = Date.now(), N = 7, grid = boot.querySelector('.bg'), read = boot.querySelector('.br')
-        var el = function (c, t) { var d = document.createElement('div'); d.className = c; if (t != null) d.textContent = t; grid.appendChild(d); return d }
-        var year = new Date().getFullYear(), diag = [], ult = [], r, c
-        el('bl')
-        for (c = 0; c < N; c++) el('bh', 12 * (c + 1))
-        el('bh', 'Ult')
-        for (r = 0; r < N; r++) {
-          el('bl', year - N + 1 + r)
-          for (c = 0; c < N; c++) { var x = el(c < N - r ? 'bc' : 'bc v'); if (c < N - r) (diag[r + c] = diag[r + c] || []).push(x) }
-          ult.push(el('bc u'))
+        var t0 = Date.now(), N = 7, finished = false, box = boot.querySelector('.bg'), read = boot.querySelector('.br')
+        var still = matchMedia('(prefers-reduced-motion: reduce)').matches
+        // A boot that throws must not leave the screen covering the page.
+        window.addEventListener('error', function () { if (!finished) { finished = true; boot.remove() } })
+
+        var svg, NS = 'http://www.w3.org/2000/svg'
+        function make(tag, attrs, into, text) {
+          var e = document.createElementNS(NS, tag)
+          for (var k in attrs) e.setAttribute(k, attrs[k])
+          if (text != null) e.textContent = text
+          return into.appendChild(e)
         }
-        // One step per diagonal, in the order they are named while pending.
+        function draw(tag, attrs, text) { return make(tag, attrs, svg, text) }
+        function later(f, ms) { if (still) f(); else setTimeout(f, ms) }
+        function ease(p) { return 1 - Math.pow(1 - p, 3) }
+        // Sample a movement into keyframes: `at` maps 0..1 to a transform.
+        function move(e, at, ms, delay) {
+          if (still || !e.animate) return
+          for (var f = [], i = 0; i <= 20; i++) f.push({ transform: at(i / 20) })
+          e.animate(f, { duration: ms, delay: delay || 0, fill: 'backwards' })
+        }
+        // One part: its shapes drawn by `build(add)`, then copied for each state.
+        function part(build, gap, into, cls) {
+          into = into || svg
+          var rest = make('g', {}, into), copy = {}
+          build(function (tag, attrs) { return make(tag, attrs, rest) })
+          for (var i = 0; i < rest.childNodes.length; i++) rest.childNodes[i].style.setProperty('--i', i)
+          ;['next', 'done', 'answer'].forEach(function (s) {
+            copy[s] = into.appendChild(rest.cloneNode(true))
+            copy[s].setAttribute('class', s + ' ' + (cls || ''))
+            copy[s].style.setProperty('--gap', (gap || 0) + 'ms')
+          })
+          rest.setAttribute('class', 'rest')
+          copy.rest = rest
+          copy.answered = function (from, gap) {
+            copy.answer.style.setProperty('--from', (from || 0) + 'ms')
+            if (gap != null) copy.answer.style.setProperty('--gap', gap + 'ms')
+            copy.answer.classList.add('on')
+          }
+          return copy
+        }
+        // The next part's pulse runs on under the finished copy, so nothing snaps.
+        function fill(parts, n) {
+          parts.forEach(function (p, i) { if (i === n) p.next.classList.add('now'); if (i < n) p.done.classList.add('on') })
+        }
+        function cell(x, y) { return { x: x, y: y, width: 26, height: 20, rx: 4 } }
+
+        // Each picture draws itself, 268 by 182, then returns how to show n parts
+        // done, how to finish (within HOLD ms) and the words it finishes on.
+        var HOLD = 640
+        var pictures = [
+          // Development triangle, valued at the last year end: a calendar year's
+          // diagonal a step, then the projected cells and the ultimates.
+          function () {
+            var last = new Date().getFullYear() - 1, parts = [], c, r, i
+            function x(c) { return 32 + 30 * c } function y(r) { return 18 + 24 * r }
+            for (c = 0; c <= N; c++) draw('text', { x: x(c) + 13, y: 12 }, c < N ? 12 * (c + 1) : 'Ult')
+            for (r = 0; r < N; r++) draw('text', { x: 24, y: y(r) + 13.5, class: 'e' }, last - N + 1 + r)
+            for (i = 0; i < N; i++) parts.push(part(function (add) { for (r = 0; r <= i; r++) add('rect', cell(x(i - r), y(r))) }, 28))
+            var projected = part(function (add) { for (c = 1; c < N; c++) for (r = N - c; r < N; r++) add('rect', cell(x(c), y(r))) }, 9)
+            projected.rest.remove(); projected.answer.style.setProperty('--o', .28)
+            var ult = part(function (add) { for (r = 0; r < N; r++) add('rect', { x: x(N) + .5, y: y(r) + .5, width: 25, height: 19, rx: 4 }) }, 35)
+            ult.rest.setAttribute('style', 'fill: none; stroke: var(--cell)')
+            return {
+              show: function (n) { fill(parts, n) },
+              finish: function () { projected.answered(0); ult.answered(130) },
+              words: 'Developed to ultimate'
+            }
+          },
+          // Galton board: 64 balls, each turning left or right at six pegs, land in
+          // the binomial's expected counts. Then the normal with its mean, 3, and
+          // variance, 1.5.
+          function () {
+            var counts = [1, 6, 15, 20, 15, 6, 1], order = [], balls = [], parts = [], used = [0, 0, 0, 0, 0, 0, 0], shown = 0, r, k, i
+            function px(r, right) { return 134 + (right - r / 2) * 24 }
+            for (r = 0; r < 6; r++) for (k = 0; k <= r; k++) draw('circle', { cx: px(r, k), cy: 10 + r * 11, r: 1.6, style: 'fill: var(--mute)' })
+            counts.forEach(function (c, bin) { for (i = 0; i < c; i++) order.push(bin) })
+            function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t } return a }
+            shuffle(order).forEach(function (bin, b) {
+              var h = used[bin]++, alone = h === counts[bin] - 1 && h % 2 === 0
+              balls.push({ x: px(6, bin) + (alone ? 0 : h % 2 ? 5 : -5), y: 176 - Math.floor(h / 2) * 10, bin: bin, step: Math.floor(b * N / 64) })
+            })
+            for (i = 0; i < N; i++) parts.push(part(function (add) { balls.forEach(function (b) { if (b.step === i) add('circle', { cx: b.x, cy: b.y, r: 4.2 }) }) }))
+            function drop(b, delay, ms) {
+              var e = draw('circle', { cx: b.x, cy: b.y, r: 4.2, style: 'fill: var(--fg)' })
+              if (still || !e.animate) return
+              var f = [], right = 0, fall = Math.sqrt((b.y - 65) / 11) * .8, all = 6 + fall
+              function at(t, x, y) { f.push({ offset: Math.min(1, t / all), opacity: Math.min(1, t * 3), transform: 'translate(' + (x - b.x).toFixed(2) + 'px,' + (y - b.y).toFixed(2) + 'px)' }) }
+              at(0, 134, -8); at(.5, 134, -5); at(1, 134, 4)
+              // Peg to peg on a small arc, then gravity to its place in the pile.
+              shuffle([0, 1, 2, 3, 4, 5].map(function (i) { return i < b.bin ? 1 : 0 })).forEach(function (t, r) {
+                var from = px(r, right), to = r < 5 ? px(r + 1, right += t) : px(6, right += t), s, p
+                for (s = 1; s <= 4; s++) {
+                  p = s / 4
+                  if (r < 5) at(1 + r + p, from + (to - from) * p, 4 + r * 11 + 11 * p - 10 * p * (1 - p))
+                  else at(6 + fall * p, from + (b.x - from) * Math.min(1, p * 1.34), 59 - 6 * p * (1 - p) + (b.y - 59) * p * p)
+                }
+              })
+              e.animate(f, { duration: ms * all / 9, delay: delay, fill: 'backwards' })
+            }
+            var bell = '', x
+            for (x = -.7; x <= 6.71; x += .1) bell += (bell ? 'L' : 'M') + (134 + (x - 3) * 24).toFixed(1) + ' ' + (181 - 104.2 * Math.exp(-(x - 3) * (x - 3) / 3)).toFixed(1)
+            return {
+              show: function (n) {
+                fill(parts, 0); parts.forEach(function (p, i) { if (i === n) p.next.classList.add('now') })
+                for (var j = 0; shown < 64 && balls[shown].step < n; j++) drop(balls[shown++], j * (n === N ? 14 : 42), n === N ? 460 : 950)
+              },
+              finish: function () {
+                var curve = part(function (add) { add('path', { d: bell, pathLength: 1, class: 's dr', style: '--w: 2.5' }) })
+                curve.rest.remove(); svg.getBoundingClientRect(); curve.answered(60)
+              },
+              words: 'Converged to normal'
+            }
+          },
+          // Present value: a payment of 1 a year for seven years at 8%. Each travels
+          // back to time 0, shrinking by v for every year it passes.
+          function () {
+            var parts = [], pieces = [], foot = 138, moved = 0, k
+            draw('path', { d: 'M16 141H266', class: 'ax' })
+            draw('text', { x: 262, y: 12, class: 'e' }, 'i = 8%')
+            for (k = 0; k <= N; k++) draw('text', { x: 30 + k * 32, y: 179 }, k)
+            for (k = 1; k <= N; k++) {
+              var h = 20 * Math.pow(1.08, -k), x = 30 + k * 32, mid = (foot -= h) + h / 2
+              pieces.push(part(function (add) { add('rect', { x: 19, y: foot, width: 22, height: h, rx: 3 }) }))
+              pieces[k - 1].x = x; pieces[k - 1].mid = mid
+              parts.push(part(function (add) { add('rect', { x: x - 11, y: 144, width: 22, height: 20, rx: 4 }) }))
+              var arc = part(function (add) { add('path', { d: 'M' + x + ' 138Q' + x + ' ' + mid + ' 45 ' + mid, pathLength: 1, class: 's dr', style: '--o: .45' }) })
+              arc.rest.remove(); pieces[k - 1].arc = arc.done
+              foot -= 2
+            }
+            return {
+              show: function (n) {
+                fill(parts, n)
+                for (; moved < n; moved++) (function (p, k) {
+                  p.arc.classList.add('on')
+                  p.done.style.setProperty('--o', 1); p.done.classList.add('on')
+                  move(p.done, function (t) {
+                    t = t < .5 ? 2 * t * t : 1 - 2 * (1 - t) * (1 - t)
+                    var u = 1 - t, x = u * u * p.x + 2 * u * t * p.x + t * t * 30, y = u * u * 138 + 2 * u * t * p.mid + t * t * p.mid
+                    // Its size at the time it has reached, over its size at time 0.
+                    var s = Math.pow(1.08, (x - 30) / 32)
+                    return 'translate(' + (x - 30) + 'px,' + (y - p.mid * s) + 'px) scale(1,' + s + ')'
+                  }, n === N ? 460 : 800)
+                })(pieces[moved], moved)
+              },
+              finish: function () { pieces.forEach(function (p, i) { p.answered(200 + i * 28) }) },
+              words: 'Discounted to present value'
+            }
+          },
+          // Life table: of the lives at 30, those alive at each age to 99, under the
+          // Standard Ultimate Life Table's Makeham law. Ten ages a step.
+          function () {
+            var parts = [], A = .00022, B = 2.7e-6, c = 1.124, i, t
+            for (i = 0; i < N; i++) parts.push(part(function (add) {
+              for (t = 10 * i; t < 10 * i + 10; t++) {
+                var l = 156 * Math.exp(-A * t - B * Math.pow(c, 30) * (Math.pow(c, t) - 1) / Math.log(c))
+                add('rect', { x: 9 + t * 3.6, y: 163 - l, width: 2.5, height: l, rx: 1.2 })
+              }
+            }, 26))
+            for (t = 0; t <= 70; t += 10) draw('text', { x: 9 + t * 3.6, y: 179 }, 30 + t)
+            return {
+              show: function (n) { fill(parts, n) },
+              finish: function () { parts.forEach(function (p, i) { p.answered(i * 45, 4.5) }) },
+              words: 'Followed to age 100'
+            }
+          },
+          // Fitted line: three points a step, and the least-squares line through all
+          // the points so far, with each point's residual.
+          function () {
+            var pts = [[40, 92], [96, 116], [150, 90], [24, 152], [120, 70], [206, 84], [60, 132], [180, 98], [232, 36], [78, 96], [138, 112],
+              [250, 58], [32, 124], [108, 106], [194, 50], [52, 112], [164, 64], [220, 68], [88, 130], [128, 88], [242, 28]]
+            var parts = [], gaps, line, was = null, to = null, began = 0, ms = 1, i
+            draw('path', { d: 'M10 6V170H262', class: 'ax' })
+            gaps = pts.map(function (p) { return draw('path', { d: 'M' + p[0] + ' 0v1', style: 'stroke: var(--mute); stroke-width: 1.25; transform: scale(1,0)' }) })
+            for (i = 0; i < N; i++) parts.push(part(function (add) { pts.slice(3 * i, 3 * i + 3).forEach(function (p) { add('circle', { cx: p[0], cy: p[1], r: 4 }) }) }, 50))
+            line = draw('path', { d: 'M18 0H258', class: 'fit' })
+            function fit(m) {
+              var sx = 0, sy = 0, xx = 0, xy = 0
+              pts.slice(0, m).forEach(function (p) { sx += p[0]; sy += p[1]; xx += p[0] * p[0]; xy += p[0] * p[1] })
+              var b = (m * xy - sx * sy) / (m * xx - sx * sx)
+              return [(sy - b * sx) / m, b]
+            }
+            function between(p) { return [was[0] + (to[0] - was[0]) * ease(p), was[1] + (to[1] - was[1]) * ease(p)] }
+            function tilt(f) { return 'matrix(1,' + f[1] + ',0,1,0,' + f[0] + ')' }
+            function gap(p, f, s) { return 'matrix(1,0,0,' + (f[0] + f[1] * p[0] - p[1]) * s + ',0,' + p[1] + ')' }
+            return {
+              show: function (n) {
+                fill(parts, n)
+                var next = fit(3 * n)
+                if (to && to[0] === next[0]) return
+                // From wherever the line has got to, not from where it was going.
+                was = to ? between(Math.min(1, (Date.now() - began) / ms)) : next
+                to = next; began = Date.now(); ms = n === N ? 420 : 700
+                line.style.transform = tilt(to)
+                move(line, function (p) { return tilt(between(p)) }, ms)
+                for (i = 0; i < 3 * n; i++) (function (p, g, fresh) {
+                  g.style.transform = gap(p, to, 1)
+                  move(g, function (t) { return gap(p, between(t), fresh ? t : 1) }, ms)
+                })(pts[i], gaps[i], i >= 3 * n - 3)
+              },
+              finish: function () { later(function () { line.classList.add('on') }, 260) },
+              words: 'Fitted by least squares'
+            }
+          },
+          // Duration: a seven-year bond's payments, a 10% coupon and the face amount,
+          // weighed at 8%. The pivot is at their average time so far.
+          function () {
+            var beam = draw('g', {}), parts = [], weight = 0, moment = 0, means = [], at = 1, k
+            var foot = draw('path', { d: 'M0 139l11 19h-22z', class: 'foot' })
+            function x(t) { return 22 + t * 32 }
+            for (k = 0; k <= N; k++) draw('text', { x: x(k), y: 179 }, k)
+            make('rect', { x: 4, y: 134, width: 260, height: 4, rx: 2, style: 'fill: var(--mute)' }, beam)
+            for (k = 1; k <= N; k++) {
+              var pv = (k < N ? 10 : 110) * Math.pow(1.08, -k)
+              weight += pv; moment += k * pv; means.push(moment / weight)
+              parts.push(part(function (add) { add('rect', { x: x(k) - 11, y: 133 - pv * 1.8, width: 22, height: pv * 1.8, rx: 3 }) }, 0, beam, 'land'))
+            }
+            foot.style.transform = 'translate(' + x(1) + 'px,0)'
+            return {
+              show: function (n) {
+                fill(parts, n)
+                var from = at, to = means[n - 1], ms = n === N ? 520 : 800
+                if (from === to) return
+                at = to
+                foot.style.transform = 'translate(' + x(to) + 'px,0)'
+                function pivot(p) { return x(from + (to - from) * ease(p)) }
+                move(foot, function (p) { return 'translate(' + pivot(p) + 'px,0)' }, ms)
+                // The new weight tips the beam until the pivot has caught up.
+                move(beam, function (p) {
+                  var a = Math.min(4, 5 * (to - from)) * Math.sin(Math.PI * Math.pow(p, .6)) * (1 - p)
+                  return 'translate(' + pivot(p) + 'px,136px) rotate(' + a + 'deg) translate(' + -pivot(p) + 'px,-136px)'
+                }, ms)
+              },
+              finish: function () { later(function () { foot.classList.add('on') }, 300) },
+              words: 'Balanced at its duration'
+            }
+          },
+          // Simulation: twenty random walks with normal steps, a year a step, inside
+          // the band that holds 90% of them at each time.
+          function () {
+            var parts = [], walks = [], S = 12.5, up = 'M10 84', down = 'M10 84', i, j, k, t
+            function x(t) { return 10 + t * 35.5 }
+            function edge(t) { return 1.645 * S * Math.sqrt(t) }
+            function normal() { return Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random()) }
+            for (i = 0; i < 20; i++) walks.push(84)
+            for (k = 0; k <= N; k++) draw('text', { x: x(k), y: 179 }, k)
+            for (k = 0; k < N; k++) {
+              // The band under this year's walks.
+              var top = '', low = ''
+              for (j = 0; j <= 8; j++) {
+                t = k + j / 8
+                top += (j ? 'L' : 'M') + x(t) + ' ' + (84 - edge(t)); low = 'L' + x(t) + ' ' + (84 + edge(t)) + low
+                up += 'L' + x(t) + ' ' + (84 - edge(t)); down += 'L' + x(t) + ' ' + (84 + edge(t))
+              }
+              var band = part(function (add) { add('path', { d: top + low + 'z' }) })
+              var paths = part(function (add) {
+                // Over the band's pulse, which stops showing once the year is drawn.
+                add('path', { d: top + low + 'z', style: 'fill: var(--cell)' })
+                walks.forEach(function (y, w) {
+                  var d = 'M' + x(k) + ' ' + y
+                  for (j = 1; j <= 5; j++) d += 'L' + x(k + j / 5) + ' ' + (y += normal() * S / Math.sqrt(5)).toFixed(1)
+                  walks[w] = y
+                  add('path', { d: d, pathLength: 1, class: 's dr', 'stroke-linejoin': 'round', style: '--o: .7; --w: 1.1' })
+                })
+              }, 6)
+              paths.rest.remove(); paths.next.remove()
+              parts.push({ next: band.next, done: paths.done })
+            }
+            var edges = part(function (add) { [up, down].forEach(function (d) { add('path', { d: d, pathLength: 1, class: 's dr', style: '--w: 2.5' }) }) })
+            edges.rest.remove()
+            return {
+              show: function (n) { fill(parts, n) },
+              finish: function () { edges.answered(0) },
+              words: 'Simulated to year 7'
+            }
+          },
+          // Three events: the seven regions of their Venn diagram, one each, two at a
+          // time, then all three.
+          function () {
+            var R = 55, D = 34, parts = []
+            // Clockwise from the top, so 1 is the way round each region's outside.
+            var c = [-90, 30, 150].map(function (a) { a *= Math.PI / 180; return [134 + D * Math.cos(a), 98 + D * Math.sin(a)] })
+            // Where circles i and i+1 cross: outside the third circle, or inside it.
+            function cross(i, inside) {
+              var a = c[i % 3], b = c[(i + 1) % 3], x = (a[0] + b[0]) / 2, y = (a[1] + b[1]) / 2, dx = x - 134, dy = y - 98, l = Math.sqrt(dx * dx + dy * dy)
+              var h = Math.sqrt(R * R - (Math.pow(a[0] - b[0], 2) + Math.pow(a[1] - b[1], 2)) / 4) * (inside ? -1 : 1)
+              return (x + dx / l * h).toFixed(2) + ' ' + (y + dy / l * h).toFixed(2)
+            }
+            function arc(to, sweep, large) { return 'A' + R + ' ' + R + ' 0 ' + (large || 0) + ' ' + sweep + ' ' + to }
+            function region(d) { parts.push(part(function (add) { add('path', { d: d + 'z', style: 'stroke: var(--bg); stroke-width: 3' }) })) }
+            for (var i = 0; i < 3; i++) region('M' + cross(i + 2) + arc(cross(i), 1, 1) + arc(cross(i + 1, 1), 0) + arc(cross(i + 2), 0))
+            for (i = 0; i < 3; i++) region('M' + cross(i) + arc(cross(i + 2, 1), 1) + arc(cross(i + 1, 1), 0) + arc(cross(i), 1))
+            region('M' + cross(2, 1) + arc(cross(0, 1), 1) + arc(cross(1, 1), 1) + arc(cross(2, 1), 1))
+            return {
+              show: function (n) { fill(parts, n) },
+              finish: function () { parts.forEach(function (p, i) { p.answered(i * 45) }) },
+              words: 'Every overlap counted once'
+            }
+          },
+          // On-level premium by the parallelogram method: annual policies, time across,
+          // the share of the term earned going up. Six rate changes make seven levels.
+          function () {
+            var last = new Date().getFullYear() - 1, parts = [], changes = [-1, -.45, .2, .75, 1.4, 2, 2.65, 4], i
+            function at(t, up) { return (10 + t * 62) + ' ' + (up ? 10 : 160) }
+            make('rect', { x: 10, y: 10, width: 248, height: 150, rx: 6 }, make('clipPath', { id: 'boot-years' }, svg))
+            var years = draw('g', { 'clip-path': 'url(#boot-years)' })
+            for (i = 0; i < N; i++) {
+              parts.push(part(function (add) {
+                add('path', { d: 'M' + at(changes[i]) + 'L' + at(changes[i] + 1, 1) + 'L' + at(changes[i + 1] + 1, 1) + 'L' + at(changes[i + 1]) + 'z', style: 'stroke: var(--bg); stroke-width: 2.5' })
+              }, 0, years))
+              parts[i].done.style.color = 'color-mix(in srgb, var(--fg) ' + (28 + 12 * i) + '%, var(--cell))'
+            }
+            for (i = 0; i < 4; i++) {
+              if (i) draw('path', { d: 'M' + at(i) + 'V10', style: 'stroke: var(--bg); stroke-width: 2.5; stroke-dasharray: 4 4' })
+              draw('text', { x: 41 + i * 62, y: 179 }, last - 3 + i)
+            }
+            return {
+              show: function (n) { fill(parts, n) },
+              finish: function () { parts.forEach(function (p, i) { p.answered((N - 1 - i) * 45) }) },
+              words: 'Brought to current rate level'
+            }
+          },
+          // Credibility: seven risks, each dot as big as its volume m. Z = m / (m + K)
+          // draws each one's experience towards the overall mean, a small one most of the way.
+          function () {
+            var risks = [[18, 5], [40, 26], [64, 3], [88, 14], [112, 34], [136, 8], [152, 2]], K = 5, z = 0, zy = 0, parts
+            risks.forEach(function (r) { var Z = r[1] / (r[1] + K); z += Z; zy += Z * r[0] })
+            var mean = zy / z, order = [4, 0, 5, 1, 6, 3, 2]
+            draw('text', { x: 50, y: 179 }, 'Experience'); draw('text', { x: 218, y: 179 }, 'Estimate')
+            var line = part(function (add) { add('path', { d: 'M26 ' + mean + 'H242', pathLength: 1, class: 's dr', style: '--w: 2.5' }) })
+            line.rest.remove()
+            parts = order.map(function (o) {
+              var y = risks[o][0], m = risks[o][1], to = mean + m / (m + K) * (y - mean), r = 2 + Math.sqrt(m) * 1.1
+              return part(function (add) {
+                add('circle', { cx: 50, cy: y, r: r })
+                add('path', { d: 'M50 ' + y + 'L218 ' + to, pathLength: 1, class: 's dr', style: '--w: 1.5' })
+                add('circle', { cx: 218, cy: to, r: r })
+              }, 150)
+            })
+            parts.forEach(function (p) { p.answer.childNodes[0].remove(); p.answer.childNodes[0].remove(); svg.appendChild(p.answer) })
+            return {
+              show: function (n) { if (n === N) parts.forEach(function (p) { p.done.style.setProperty('--gap', '60ms') }); fill(parts, n) },
+              finish: function () { line.answered(0); parts.forEach(function (p) { p.answered(260, 0) }) },
+              words: 'Weighted by credibility'
+            }
+          }
+        ]
+
+        // The triangle first, then the next picture each time one has been seen.
+        var KEY = 'actuarial-notes-boot-picture', which = 0
+        try { which = (parseInt(localStorage.getItem(KEY), 10) || 0) % pictures.length } catch (e) {}
+        svg = make('svg', { viewBox: '0 0 268 182', width: 268, height: 182 }, box)
+        var picture = pictures[which]()
+        setTimeout(function () { if (!finished) try { localStorage.setItem(KEY, (which + 1) % pictures.length) } catch (e) {} }, 250)
+
+        // Steps that end together are shown one after another, never before they
+        // have happened.
+        var GAP = still ? 0 : 60, seen = 0, real = 0, ticking = false
+        function advance() {
+          if (ticking || seen >= real) return
+          picture.show(++seen)
+          if (seen === N) return finish()
+          if (!GAP) return advance()
+          ticking = true
+          setTimeout(function () { ticking = false; advance() }, GAP)
+        }
+        function finish() {
+          read.innerHTML = '<b>' + picture.words + '</b>'
+          picture.finish()
+          later(function () { boot.className = 'out'; setTimeout(function () { boot.remove() }, 280) }, HOLD)
+        }
+
+        // One step per part, in the order they are named while pending.
         var steps = [['html', ''], ['css', 'Loading styles'], ['js', 'Loading the app'], ['start', 'Starting up'],
           ['session', 'Restoring your session'], ['drawn', 'Drawing the page'], ['page', 'Opening the page']]
-        var done = { html: 1 }, files = { css: {}, js: {} }, finished = false
+        var done = { html: 1 }, files = { css: {}, js: {} }
         var tags = document.querySelectorAll('link[rel=stylesheet][href], script[type=module][src]')
         for (var i = 0; i < tags.length; i++) files[tags[i].src ? 'js' : 'css'][tags[i].src || tags[i].href] = 1
         function empty(o) { for (var k in o) return false; return true }
@@ -119,9 +500,9 @@
         function paint() {
           var n = 0, label = ''
           for (var i = 0; i < steps.length; i++) { if (done[steps[i][0]]) n++; else if (!label) label = steps[i][1] }
-          for (var d = 0; d < N; d++) for (var j = 0; j < diag[d].length; j++) diag[d][j].className = d < n ? 'bc on' : d === n ? 'bc now' : 'bc'
           boot.setAttribute('aria-valuenow', String(Math.round(100 * n / N)))
-          if (!finished) read.textContent = label
+          if (label) read.textContent = label
+          real = n; advance()
           return n
         }
         try {
@@ -133,19 +514,13 @@
           }).observe({ type: 'resource', buffered: true })
         } catch (e) {}
         paint()
-        // A boot that throws must not leave the screen covering the page.
-        window.addEventListener('error', function () { if (!finished) { finished = true; boot.remove() } })
         // The app reports its own steps. Each implies the ones before it.
         window.__boot = function (step) {
           if (finished) return
           for (var i = 0; i < steps.length; i++) { done[steps[i][0]] = 1; if (steps[i][0] === step) break }
-          if (paint() < N) return
-          finished = true
-          if (Date.now() - t0 < 250) { boot.remove(); return }
-          read.innerHTML = '<b>Developed to ultimate</b>'
-          var still = matchMedia('(prefers-reduced-motion: reduce)').matches
-          ult.forEach(function (u, i) { setTimeout(function () { u.className = 'bc u on' }, still ? 0 : i * 40) })
-          setTimeout(function () { boot.className = 'out'; setTimeout(function () { boot.remove() }, 220) }, still ? 0 : N * 40 + 180)
+          // Quick enough that the screen was never seen: just go.
+          if (step === 'page' && Date.now() - t0 < 250) { finished = true; boot.remove(); return }
+          if (paint() === N) finished = true
         }
       })()
     </script>

@@ -563,6 +563,23 @@ describe('Expected Emergence', () => {
     expect(r.values.actual).toEqual([190, null])
   })
 
+  it('takes its percentages from Development to Ultimate, keeping the reader\'s own ultimates and claims', () => {
+    const spec = tool('reserving.development_to_ultimate')
+    const out = run('reserving.development_to_ultimate', { factors: [{ age: 12, factor: 2 }, { age: 24, factor: 1.25 }, { age: 36, factor: null }] })
+    // 40%, 80% and 100% developed at 12, 24 and 36.
+    const handoff = spec.next!.find(n => n.tool === 'reserving.expected_emergence')!
+    const own = { rows: [{ origin: '2022', ultimate: 1000, start: 780, p_start: 0.5, p_end: 0.5, end: 990 }, { origin: '2023', ultimate: 1000, start: 400, p_start: 0.5, p_end: 0.5, end: 800 }] }
+    const next = handoff.build(out.input, out, own)
+    expect(next.rows).toEqual([
+      { origin: '2022', ultimate: 1000, start: 780, p_start: 0.8, p_end: 1, end: 990 },
+      { origin: '2023', ultimate: 1000, start: 400, p_start: 0.4, p_end: 0.8, end: 800 },
+    ])
+    const r = run('reserving.expected_emergence', next)
+    // 2022: all 220 unreported. 2023: 600 unreported, 0.4 of the 0.6 still to come.
+    expect((r.values.expected as number[])[0]).toBeCloseTo(220, 9)
+    expect((r.values.expected as number[])[1]).toBeCloseTo(400, 9)
+  })
+
   it('refuses a percentage that is not a decimal', () => {
     expect(() => run('reserving.expected_emergence', { rows: [{ ...row, p_end: 80 }] })).toThrow(/decimal between 0 and 2/)
   })

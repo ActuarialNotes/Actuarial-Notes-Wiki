@@ -39,7 +39,7 @@ export const expectedEmergence: ToolSpec = {
     },
     {
       kind: 'table', key: 'rows', label: 'Origins', minRows: 1, maxRows: 100,
-      description: 'Each origin with the ultimate selected at the last review, its claims at the start of the period, the percentage reported (or paid) the pattern gives at its age at the start and at the end (1 / CDF, as a decimal), and optionally its actual claims at the end.',
+      description: 'Each origin with the ultimate selected at the last review, its claims at the start of the period, the percentage reported (or paid) the pattern gives at its age at the start and at the end (1 / CDF, as a decimal; Development to Ultimate gives both for a period one age long), and optionally its actual claims at the end.',
       columns: COLUMNS,
       default: [
         { origin: '2021', ultimate: 5000, start: 4800, p_start: 0.96, p_end: 0.99, end: 4930 },

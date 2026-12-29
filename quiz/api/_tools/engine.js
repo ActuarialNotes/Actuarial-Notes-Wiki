@@ -2035,6 +2035,138 @@ var capeCod = {
   }
 };
 
+// src/lib/tools/reserving/expectedEmergence.ts
+var BASES = [
+  { value: "reported", label: "Reported claims" },
+  { value: "paid", label: "Paid claims" }
+];
+var COLUMNS = [
+  ORIGIN_COLUMN,
+  { key: "ultimate", label: "Selected ultimate", kind: "number", unit: "money", judgment: true },
+  { key: "start", label: "Claims at start", kind: "number", unit: "money" },
+  { key: "p_start", label: "% at start", kind: "number", unit: "percent", judgment: true },
+  { key: "p_end", label: "% at end", kind: "number", unit: "percent", judgment: true },
+  { key: "end", label: "Claims at end", kind: "number", unit: "money", optional: true }
+];
+var expectedEmergence = {
+  id: "reserving.expected_emergence",
+  version: "1.0.0",
+  name: "Expected Emergence",
+  area: "reserving",
+  answers: "How much should have emerged since the last review?",
+  aka: ["actual vs expected", "A vs E", "AvE", "monitoring", "roll forward", "emergence"],
+  fields: [
+    {
+      kind: "choice",
+      key: "basis",
+      label: "Claims",
+      description: "Whether the claims and the percentages are reported or paid. The arithmetic is the same; the answer is named by it.",
+      options: BASES,
+      default: "reported"
+    },
+    {
+      kind: "table",
+      key: "rows",
+      label: "Origins",
+      minRows: 1,
+      maxRows: 100,
+      description: "Each origin with the ultimate selected at the last review, its claims at the start of the period, the percentage reported (or paid) the pattern gives at its age at the start and at the end (1 / CDF, as a decimal; Development to Ultimate gives both for a period one age long), and optionally its actual claims at the end.",
+      columns: COLUMNS,
+      default: [
+        { origin: "2021", ultimate: 5e3, start: 4800, p_start: 0.96, p_end: 0.99, end: 4930 },
+        { origin: "2022", ultimate: 5200, start: 4300, p_start: 0.85, p_end: 0.96, end: 4950 },
+        { origin: "2023", ultimate: 5500, start: 3e3, p_start: 0.55, p_end: 0.85, end: 4500 }
+      ]
+    }
+  ],
+  notation: () => "E = (U \u2212 C\u2080) / (1 \u2212 p\u2080) \xD7 (p\u2081 \u2212 p\u2080)",
+  view: "table",
+  grid: "rows",
+  compute: (input) => {
+    const basis = BASES.find((b) => b.value === input.basis) ?? BASES[0];
+    const noun = basis.value === "paid" ? "paid" : "reported";
+    const warnings = [];
+    const rows = input.rows.map((r, i) => {
+      const ultimate = Number(r.ultimate);
+      const start = Number(r.start);
+      const p0 = Number(r.p_start);
+      const p1 = Number(r.p_end);
+      for (const [key, p2] of [["p_start", p0], ["p_end", p1]]) {
+        if (p2 < 0 || p2 > 2) throw new ToolInputError("rows", `Row ${i + 1} of "rows": "${key}" must be a decimal between 0 and 2 (0.88 or "88%"); got ${p2}.`);
+      }
+      if (p1 < p0) warnings.push(`Origin ${r.origin}: the percentage ${noun} falls over the period, from ${formatValue(p0, "percent")} to ${formatValue(p1, "percent")}, so its expected emergence is negative.`);
+      const unemerged = ultimate - start;
+      let expected2;
+      if (p0 >= 1) {
+        expected2 = 0;
+        if (unemerged !== 0) warnings.push(`Origin ${r.origin} is ${formatValue(p0, "percent")} ${noun} at the start, so nothing more is expected, but its ultimate and its claims differ by ${formatValue(unemerged, "money")}.`);
+      } else {
+        expected2 = unemerged / (1 - p0) * (p1 - p0);
+      }
+      const actual2 = r.end == null ? null : Number(r.end) - start;
+      return Object.assign({}, r, { expected: expected2, actual: actual2, difference: actual2 === null ? null : actual2 - expected2, unemerged });
+    });
+    const sum = (xs) => xs.reduce((s, v) => s + v, 0);
+    const expected = rows.map((r) => r.expected);
+    const complete = rows.every((r) => r.actual !== null);
+    const actual = rows.map((r) => r.actual);
+    const totalExpected = sum(expected);
+    const totalActual = complete ? sum(actual) : null;
+    const blank = rows.filter((r) => r.actual === null).length;
+    if (blank && blank < rows.length) warnings.push(`${blank} ${blank === 1 ? "origin has" : "origins have"} no claims at the end, so the actual emergence and the difference are not totalled.`);
+    return {
+      tiles: [
+        { symbol: "E", label: `Expected ${noun} emergence`, value: totalExpected, unit: "money" },
+        ...totalActual === null ? [] : [
+          { symbol: "A", label: `Actual ${noun} emergence`, value: totalActual, unit: "money" },
+          { symbol: "\u0394", label: "Actual less expected", value: totalActual - totalExpected, unit: "money" }
+        ]
+      ],
+      table: {
+        columns: [
+          ...COLUMNS.map((c) => ({ ...c, optional: void 0 })),
+          { key: "expected", label: "Expected", kind: "number", unit: "money", computed: true, formula: "({ultimate} \u2212 {start}) \xF7 (1 \u2212 {p_start}) \xD7 ({p_end} \u2212 {p_start})" },
+          { key: "actual", label: "Actual", kind: "number", unit: "money", computed: true, formula: "{end} \u2212 {start}" },
+          { key: "difference", label: "Difference", kind: "number", unit: "money", computed: true, formula: "{actual} \u2212 {expected}" }
+        ],
+        rows,
+        footer: {
+          origin: "Total",
+          ultimate: sum(rows.map((r) => Number(r.ultimate))),
+          start: sum(rows.map((r) => Number(r.start))),
+          p_start: null,
+          p_end: null,
+          end: complete ? sum(rows.map((r) => Number(r.end))) : null,
+          expected: totalExpected,
+          actual: totalActual,
+          difference: totalActual === null ? null : totalActual - totalExpected
+        }
+      },
+      trace: rows.map((r) => ({
+        label: `Expected, ${r.origin}`,
+        formula: Number(r.p_start) >= 1 ? `${formatValue(Number(r.p_start), "percent")} at the start, so none` : `(${formatValue(Number(r.ultimate), "money")} \u2212 ${formatValue(Number(r.start), "money")}) \xF7 (1 \u2212 ${formatValue(Number(r.p_start), "percent")}) \xD7 (${formatValue(Number(r.p_end), "percent")} \u2212 ${formatValue(Number(r.p_start), "percent")})`,
+        result: r.expected,
+        unit: "money"
+      })),
+      warnings,
+      values: {
+        expected,
+        actual,
+        difference: rows.map((r) => r.difference),
+        total_expected: totalExpected,
+        total_actual: totalActual,
+        total_difference: totalActual === null ? null : totalActual - totalExpected,
+        basis: basis.value
+      },
+      summary: totalActual === null ? `Expected ${noun} emergence of ${formatValue(totalExpected, "money")} over ${rows.length} ${rows.length === 1 ? "origin" : "origins"}.` : `Expected ${noun} emergence of ${formatValue(totalExpected, "money")} against ${formatValue(totalActual, "money")} actual: ${formatValue(totalActual - totalExpected, "money")} more than expected.`
+    };
+  },
+  method: {
+    concepts: ["Actual vs Expected Analysis", "Roll Forward Analysis"],
+    readings: [{ resource: "Estimating Unpaid Claims Using Basic Techniques (Friedland - 2010)", locator: "Ch. 15" }]
+  }
+};
+
 // src/lib/tools/reserving/handoffs.ts
 function baseRows(spec, into) {
   const own = into?.rows;
@@ -2053,6 +2185,23 @@ function byOriginOnto(rows, key, origins, values2) {
     const v = values2[named ? index.get(String(r.origin)) : k];
     return v == null ? r : { ...r, [key]: v };
   });
+}
+function percentsAt(count, developed) {
+  const at2 = (k) => developed[Math.min(k, developed.length - 1)];
+  return Array.from({ length: count }, (_, i) => ({ start: at2(count - 1 - i), end: at2(count - i) }));
+}
+function emergenceHandoff(spec) {
+  return {
+    tool: spec.id,
+    label: spec.name,
+    build: (_input, output, into) => {
+      const rows = baseRows(spec, into);
+      const developed = output.values.percent_developed ?? [];
+      if (!developed.length) return { rows };
+      const percents = percentsAt(rows.length, developed);
+      return { rows: rows.map((r, i) => ({ ...r, p_start: percents[i].start, p_end: percents[i].end })) };
+    }
+  };
 }
 function cdfHandoff(spec) {
   return {
@@ -2075,7 +2224,7 @@ function expectedHandoff(spec) {
 // src/lib/tools/reserving/developmentToUltimate.ts
 var developmentToUltimate = {
   id: "reserving.development_to_ultimate",
-  version: "1.1.0",
+  version: "1.2.0",
   name: "Development to Ultimate",
   area: "reserving",
   answers: "What are the cumulative development factors to ultimate?",
@@ -2159,7 +2308,8 @@ var developmentToUltimate = {
     readings: [{ resource: "Estimating Unpaid Claims Using Basic Techniques (Friedland - 2010)", locator: "Ch. 7" }]
   },
   // The CDFs into each method that takes them, laid over its own origins by position.
-  next: [chainLadder, bornhuetterFerguson, benktander, capeCod].map(cdfHandoff)
+  // And the percentages developed into Expected Emergence, a period one age long.
+  next: [...[chainLadder, bornhuetterFerguson, benktander, capeCod].map(cdfHandoff), emergenceHandoff(expectedEmergence)]
 };
 
 // src/lib/tools/reserving/expectedClaims.ts
@@ -3377,7 +3527,7 @@ var purePremiumMethod = {
 };
 
 // src/lib/tools/credibility/fullCredibility.ts
-var BASES = [
+var BASES2 = [
   { value: "frequency", label: "Frequency" },
   { value: "severity", label: "Severity" },
   { value: "pure_premium", label: "Pure premium" }
@@ -3390,7 +3540,7 @@ var fullCredibilityStandard = {
   answers: "How many expected claims make full credibility?",
   aka: ["full credibility", "limited fluctuation", "how many claims for full credibility"],
   fields: [
-    { kind: "choice", key: "basis", label: "Estimating", description: "What is being estimated. Frequency assumes Poisson claim counts.", options: BASES, default: "frequency" },
+    { kind: "choice", key: "basis", label: "Estimating", description: "What is being estimated. Frequency assumes Poisson claim counts.", options: BASES2, default: "frequency" },
     { kind: "number", key: "p", label: "Probability", symbol: "p", unit: "percent", judgment: true, min: 0.5, max: 0.9999, step: 5e-3, default: 0.9, description: "The probability of being within k of the true value, as a decimal." },
     { kind: "number", key: "k", label: "Range", symbol: "k", unit: "percent", judgment: true, min: 1e-3, max: 0.5, sliderMax: 0.2, step: 25e-4, default: 0.05, description: "How close, as a share of the true value (0.05 for \xB15%)." },
     {
@@ -5749,138 +5899,6 @@ var claimTriangle = {
       build: (_input, output) => ({ triangle: output.values.triangle })
     }
   ]
-};
-
-// src/lib/tools/reserving/expectedEmergence.ts
-var BASES2 = [
-  { value: "reported", label: "Reported claims" },
-  { value: "paid", label: "Paid claims" }
-];
-var COLUMNS = [
-  ORIGIN_COLUMN,
-  { key: "ultimate", label: "Selected ultimate", kind: "number", unit: "money", judgment: true },
-  { key: "start", label: "Claims at start", kind: "number", unit: "money" },
-  { key: "p_start", label: "% at start", kind: "number", unit: "percent", judgment: true },
-  { key: "p_end", label: "% at end", kind: "number", unit: "percent", judgment: true },
-  { key: "end", label: "Claims at end", kind: "number", unit: "money", optional: true }
-];
-var expectedEmergence = {
-  id: "reserving.expected_emergence",
-  version: "1.0.0",
-  name: "Expected Emergence",
-  area: "reserving",
-  answers: "How much should have emerged since the last review?",
-  aka: ["actual vs expected", "A vs E", "AvE", "monitoring", "roll forward", "emergence"],
-  fields: [
-    {
-      kind: "choice",
-      key: "basis",
-      label: "Claims",
-      description: "Whether the claims and the percentages are reported or paid. The arithmetic is the same; the answer is named by it.",
-      options: BASES2,
-      default: "reported"
-    },
-    {
-      kind: "table",
-      key: "rows",
-      label: "Origins",
-      minRows: 1,
-      maxRows: 100,
-      description: "Each origin with the ultimate selected at the last review, its claims at the start of the period, the percentage reported (or paid) the pattern gives at its age at the start and at the end (1 / CDF, as a decimal), and optionally its actual claims at the end.",
-      columns: COLUMNS,
-      default: [
-        { origin: "2021", ultimate: 5e3, start: 4800, p_start: 0.96, p_end: 0.99, end: 4930 },
-        { origin: "2022", ultimate: 5200, start: 4300, p_start: 0.85, p_end: 0.96, end: 4950 },
-        { origin: "2023", ultimate: 5500, start: 3e3, p_start: 0.55, p_end: 0.85, end: 4500 }
-      ]
-    }
-  ],
-  notation: () => "E = (U \u2212 C\u2080) / (1 \u2212 p\u2080) \xD7 (p\u2081 \u2212 p\u2080)",
-  view: "table",
-  grid: "rows",
-  compute: (input) => {
-    const basis = BASES2.find((b) => b.value === input.basis) ?? BASES2[0];
-    const noun = basis.value === "paid" ? "paid" : "reported";
-    const warnings = [];
-    const rows = input.rows.map((r, i) => {
-      const ultimate = Number(r.ultimate);
-      const start = Number(r.start);
-      const p0 = Number(r.p_start);
-      const p1 = Number(r.p_end);
-      for (const [key, p2] of [["p_start", p0], ["p_end", p1]]) {
-        if (p2 < 0 || p2 > 2) throw new ToolInputError("rows", `Row ${i + 1} of "rows": "${key}" must be a decimal between 0 and 2 (0.88 or "88%"); got ${p2}.`);
-      }
-      if (p1 < p0) warnings.push(`Origin ${r.origin}: the percentage ${noun} falls over the period, from ${formatValue(p0, "percent")} to ${formatValue(p1, "percent")}, so its expected emergence is negative.`);
-      const unemerged = ultimate - start;
-      let expected2;
-      if (p0 >= 1) {
-        expected2 = 0;
-        if (unemerged !== 0) warnings.push(`Origin ${r.origin} is ${formatValue(p0, "percent")} ${noun} at the start, so nothing more is expected, but its ultimate and its claims differ by ${formatValue(unemerged, "money")}.`);
-      } else {
-        expected2 = unemerged / (1 - p0) * (p1 - p0);
-      }
-      const actual2 = r.end == null ? null : Number(r.end) - start;
-      return Object.assign({}, r, { expected: expected2, actual: actual2, difference: actual2 === null ? null : actual2 - expected2, unemerged });
-    });
-    const sum = (xs) => xs.reduce((s, v) => s + v, 0);
-    const expected = rows.map((r) => r.expected);
-    const complete = rows.every((r) => r.actual !== null);
-    const actual = rows.map((r) => r.actual);
-    const totalExpected = sum(expected);
-    const totalActual = complete ? sum(actual) : null;
-    const blank = rows.filter((r) => r.actual === null).length;
-    if (blank && blank < rows.length) warnings.push(`${blank} ${blank === 1 ? "origin has" : "origins have"} no claims at the end, so the actual emergence and the difference are not totalled.`);
-    return {
-      tiles: [
-        { symbol: "E", label: `Expected ${noun} emergence`, value: totalExpected, unit: "money" },
-        ...totalActual === null ? [] : [
-          { symbol: "A", label: `Actual ${noun} emergence`, value: totalActual, unit: "money" },
-          { symbol: "\u0394", label: "Actual less expected", value: totalActual - totalExpected, unit: "money" }
-        ]
-      ],
-      table: {
-        columns: [
-          ...COLUMNS.map((c) => ({ ...c, optional: void 0 })),
-          { key: "expected", label: "Expected", kind: "number", unit: "money", computed: true, formula: "({ultimate} \u2212 {start}) \xF7 (1 \u2212 {p_start}) \xD7 ({p_end} \u2212 {p_start})" },
-          { key: "actual", label: "Actual", kind: "number", unit: "money", computed: true, formula: "{end} \u2212 {start}" },
-          { key: "difference", label: "Difference", kind: "number", unit: "money", computed: true, formula: "{actual} \u2212 {expected}" }
-        ],
-        rows,
-        footer: {
-          origin: "Total",
-          ultimate: sum(rows.map((r) => Number(r.ultimate))),
-          start: sum(rows.map((r) => Number(r.start))),
-          p_start: null,
-          p_end: null,
-          end: complete ? sum(rows.map((r) => Number(r.end))) : null,
-          expected: totalExpected,
-          actual: totalActual,
-          difference: totalActual === null ? null : totalActual - totalExpected
-        }
-      },
-      trace: rows.map((r) => ({
-        label: `Expected, ${r.origin}`,
-        formula: Number(r.p_start) >= 1 ? `${formatValue(Number(r.p_start), "percent")} at the start, so none` : `(${formatValue(Number(r.ultimate), "money")} \u2212 ${formatValue(Number(r.start), "money")}) \xF7 (1 \u2212 ${formatValue(Number(r.p_start), "percent")}) \xD7 (${formatValue(Number(r.p_end), "percent")} \u2212 ${formatValue(Number(r.p_start), "percent")})`,
-        result: r.expected,
-        unit: "money"
-      })),
-      warnings,
-      values: {
-        expected,
-        actual,
-        difference: rows.map((r) => r.difference),
-        total_expected: totalExpected,
-        total_actual: totalActual,
-        total_difference: totalActual === null ? null : totalActual - totalExpected,
-        basis: basis.value
-      },
-      summary: totalActual === null ? `Expected ${noun} emergence of ${formatValue(totalExpected, "money")} over ${rows.length} ${rows.length === 1 ? "origin" : "origins"}.` : `Expected ${noun} emergence of ${formatValue(totalExpected, "money")} against ${formatValue(totalActual, "money")} actual: ${formatValue(totalActual - totalExpected, "money")} more than expected.`
-    };
-  },
-  method: {
-    concepts: ["Actual vs Expected Analysis", "Roll Forward Analysis"],
-    readings: [{ resource: "Estimating Unpaid Claims Using Basic Techniques (Friedland - 2010)", locator: "Ch. 15" }]
-  }
 };
 
 // src/lib/tools/reserving/frequencySeverity.ts
@@ -16369,6 +16387,7 @@ export {
   isBranch,
   normalizeInput,
   pageKeyOf,
+  percentsAt,
   periodLabel,
   printedFigure,
   readNumber,

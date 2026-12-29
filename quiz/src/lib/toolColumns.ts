@@ -9,7 +9,7 @@
  * second formula, and arrives as the reader's choice, not a default (R3).
  */
 
-import { formatValue, readNumber, runTool, toolById, type NumberUnit, type TableField, type TableRow, type ToolInput, type ToolResult, type ToolSpec, type Triangle } from '@/lib/tools'
+import { formatValue, percentsAt, readNumber, runTool, toolById, type NumberUnit, type TableField, type TableRow, type ToolInput, type ToolResult, type ToolSpec, type Triangle } from '@/lib/tools'
 
 type DraftRow = Record<string, unknown>
 
@@ -316,9 +316,27 @@ const FROM_ARITHMETIC: ColumnSource = {
   },
 }
 
+/**
+ * The percentage developed at the start or the end of a period one age long,
+ * matched by position as `percentsAt` lays them out.
+ */
+const fromDevelopmentAt = (edge: 'start' | 'end'): ColumnSource => ({
+  tool: 'reserving.development_to_ultimate',
+  how: edge === 'start'
+    ? 'Matched by position: the latest origin starts at the first age’s percentage, the next oldest at the second, and so on.'
+    : 'Matched by position, one age on: the latest origin ends at the second age’s percentage, the next oldest at the third, and so on.',
+  take: (result, rows) => {
+    const developed = (result.values.percent_developed as number[] | undefined) ?? []
+    if (!developed.length) return rows.map(() => null)
+    return percentsAt(rows.length, developed).map(p => p[edge])
+  },
+})
+
 /** Keyed `toolId:columnKey`. */
 export const COLUMN_SOURCES: Record<string, ColumnSource[]> = {
   'reserving.chain_ladder:cdf': [FROM_DEVELOPMENT],
+  'reserving.expected_emergence:p_start': [fromDevelopmentAt('start')],
+  'reserving.expected_emergence:p_end': [fromDevelopmentAt('end')],
   'reserving.chain_ladder:latest': [FROM_TRIANGLE_LATEST],
   'reserving.bornhuetter_ferguson:cdf': [FROM_DEVELOPMENT],
   'reserving.bornhuetter_ferguson:expected': [FROM_EXPECTED_CLAIMS],

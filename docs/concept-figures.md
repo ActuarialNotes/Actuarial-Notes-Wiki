@@ -87,13 +87,27 @@ the short version:
 
 ## Motion
 
-Since 2026-12-29 every figure **plays in**: it builds itself up in the order its builder drew
-it, one piece after another, and then holds on the finished picture. The order a figure is
-drawn in is the order its idea runs in (the curve, then the strips under it, then the value
-they add up to), so the build is the demonstration. It plays once and does not loop: a picture
-that keeps moving beside the words is a distraction (style guide §1, "motion confirms").
+Since 2026-12-29 every figure **plays in**, and the playing is the explanation. A figure runs
+through the steps of its idea, cause before effect, and then holds on the finished picture.
+Present Value sets the 1,000 at year 5, then carries it back to year 0, shrinking by the
+discount factor as it goes. Bagging draws each resample by sending numbers down from the data
+row, so a repeat is seen leaving the same cell twice. It plays once and does not loop: a
+picture that keeps moving beside the words is a distraction (style guide §1, "motion confirms").
 
-What each piece does is read off what it is (`figure_kit.infer_motion`):
+Each builder sets out its own steps, with a comment that tells the story. The tools are on
+`Fig` (`scripts/figures/BRIEF.md`, "Choreography", has the rules for using them):
+
+| Tool | What it does |
+|---|---|
+| `with f.phase(n):` | A step of the idea. A step starts once the one before has landed, after a short pause. |
+| `with f.together():` | The pieces inside start at the same moment (a setting: the axes, a frame). |
+| `with f.motion(kind, dur=, gap=, …):` | How the pieces inside play, and how fast. |
+| `f.motion("M", x=, y=, sx=, sy=)` | True movement: the piece rests where and at the size it came from, then travels to its place. `"H"` rests there longer. |
+| `with f.emph():` | The result pulses once as it lands. |
+| `f.beat()` | A pause inside a step. |
+| `with f.group():` | Everything inside is one piece (the pictograms are each one). |
+
+Where a builder says nothing, a piece's motion is read off what it is (`figure_kit.infer_motion`):
 
 | Piece | Motion |
 |---|---|
@@ -104,15 +118,12 @@ What each piece does is read off what it is (`figure_kit.infer_motion`):
 | an arrow | travels a short way along its own direction |
 | a label, a dashed line, a cut in the ground's colour | fades in |
 
-The delays run in drawing order and are fitted to the figure: the last piece starts between
-1.3 s and 2.8 s after the first, whether there are five pieces or eighty.
+The delays are fitted to the figure: a figure with steps has its last piece start within about
+5.5 s, and a simple one within 1.3 to 2.8 s.
 
-A builder changes this only where the reading is wrong for its picture:
-
-- `f.beat()` puts a pause before the next piece, between two steps of the idea.
-- `with f.motion("U"):` makes everything drawn inside play in as that kind (`mass_kit.payment`
-  does this, so a short, wide payment still rises from the time axis).
-- `with f.group():` makes everything drawn inside one piece (the pictograms are each one).
+**Choreography never changes the finished picture.** `python3 scripts/figures/mass_still.py
+--write DIR` saves every figure's still before a change, and `mass_still.py DIR` afterwards
+must report 0 changed.
 
 Three rules keep an animated figure safe everywhere it is shown, and `test_figure_kit.py`
 holds them:
@@ -128,7 +139,7 @@ holds them:
 
 In the app the figure plays when its image loads, and again when it is opened full screen.
 To look at a batch part-way through, `node scripts/figures/mass_film.js DIR OUT.png` lays out
-six frames of each figure; `mass_sheet.js` asks for reduced motion and shows the finished ones.
+eight frames of each figure, each frozen at its moment; `mass_sheet.js` asks for reduced motion and shows the finished ones.
 Checked in Chromium only. Safari has not been looked at.
 
 ## Modules

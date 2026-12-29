@@ -89,23 +89,33 @@ def _cell(f, x, y, w, h, kind):
                stroke_dasharray="4 3")
 
 
-def _grid(f, x0, y0, cw, ch, kind, ages=True, years=True, gap=4):
+def _grid(f, x0, y0, cw, ch, kind, ages=True, years=True, gap=4, step=None):
     """The running triangle as a 5×5 grid. `kind(i, j, reported)` names each
-    cell's look. Returns the cell centres, (i, j) → (cx, cy)."""
+    cell's look. Returns the cell centres, (i, j) → (cx, cy).
+
+    `step(i, j, reported)` says when a cell plays in: the step of the idea it
+    belongs to (0, the setting, when there is no `step`), or
+    `(step, motion kind, options)`. The cells of one step arrive at once unless
+    the options give a `gap`; the ages and years are always the setting."""
     at = {}
     for i in range(5):
         for j in range(5):
             x, y = x0 + cw * j, y0 + ch * i
             at[(i, j)] = (x + cw / 2, y + ch / 2)
-            _cell(f, x + gap / 2, y + gap / 2, cw - gap, ch - gap,
-                  kind(i, j, j < len(TRI[i])))
-    if ages:
-        for j, a in enumerate(AGES):
-            label(f, x0 + cw * (j + 0.5), y0 - 9, a, size=11, bold=False)
-    if years:
-        for i, ay in enumerate(AYS):
-            label(f, x0 - 7, y0 + ch * (i + 0.5) + 5, ay, anchor="end", size=11,
-                  bold=False)
+            rep = j < len(TRI[i])
+            st = step(i, j, rep) if step else 0
+            ph, how, opts = st if isinstance(st, tuple) else (st, None, {})
+            with f.phase(ph), f.motion(how, **{"gap": 0, **opts}):
+                _cell(f, x + gap / 2, y + gap / 2, cw - gap, ch - gap,
+                      kind(i, j, rep))
+    with f.together():
+        if ages:
+            for j, a in enumerate(AGES):
+                label(f, x0 + cw * (j + 0.5), y0 - 9, a, size=11, bold=False)
+        if years:
+            for i, ay in enumerate(AYS):
+                label(f, x0 - 7, y0 + ch * (i + 0.5) + 5, ay, anchor="end", size=11,
+                      bold=False)
     return at
 
 
@@ -135,24 +145,32 @@ def types_of_insurance():
 
     yb = 360
     rows = [("Auto PD", 128), ("CGL", 214), ("Med mal", 300)]
-    for name, cy in rows:
-        f.line(x0, cy, x1, cy, cls="", stroke=INK, stroke_width="2",
-               stroke_dasharray="2 5")
-        label(f, x0 - 12, cy + 5, name, anchor="end", size=12)
+    # the three lines on one clock; then each line's claims settle in the order
+    # time brings them: a burst of small ones inside the year, fewer and larger
+    # ones over three years, two large ones only at four and five years
+    with f.together():
+        for name, cy in rows:
+            f.line(x0, cy, x1, cy, cls="", stroke=INK, stroke_width="2",
+                   stroke_dasharray="2 5")
+            label(f, x0 - 12, cy + 5, name, anchor="end", size=12)
     # many small claims, all settled within the year
-    for r in range(2):
-        for k in range(4):
-            f.circle(px(0.14 + 0.24 * k), 128 + (r - 0.5) * 15, 5.5, fill=INK,
-                     stroke=SURF, stroke_width="2")
-    for t, rad in ((0.55, 10), (1.35, 13), (2.15, 11), (2.95, 14)):
-        f.circle(px(t), 214, rad, fill=INK)
-    for t, rad in ((3.4, 20), (4.5, 25)):
-        f.circle(px(t), 300, rad, fill=INK)
-    baseline(f, x0, x1, yb)
-    for t in range(6):
-        f.line(px(t), yb, px(t), yb + 6, cls="", stroke=INK, stroke_width="2")
-        label(f, px(t), yb + 22, str(t), size=11, bold=False)
-    label(f, x0 - 12, yb + 22, "years", anchor="end", size=11, bold=False)
+    with f.phase(1), f.motion("P", dur=0.3, gap=0.07):
+        for r in range(2):
+            for k in range(4):
+                f.circle(px(0.14 + 0.24 * k), 128 + (r - 0.5) * 15, 5.5, fill=INK,
+                         stroke=SURF, stroke_width="2")
+    with f.phase(2), f.motion("P", gap=0.3):
+        for t, rad in ((0.55, 10), (1.35, 13), (2.15, 11), (2.95, 14)):
+            f.circle(px(t), 214, rad, fill=INK)
+    with f.phase(3), f.motion("P", dur=0.5, gap=0.5):
+        for t, rad in ((3.4, 20), (4.5, 25)):
+            f.circle(px(t), 300, rad, fill=INK)
+    with f.together():
+        baseline(f, x0, x1, yb)
+        for t in range(6):
+            f.line(px(t), yb, px(t), yb + 6, cls="", stroke=INK, stroke_width="2")
+            label(f, px(t), yb + 22, str(t), size=11, bold=False)
+        label(f, x0 - 12, yb + 22, "years", anchor="end", size=11, bold=False)
     return f
 
 
@@ -164,20 +182,30 @@ def _emergence(f, pattern, first_label):
     step = (x1 - x0) / n
     w = step - 12
     cols = []
+    # the same ultimate stands at every age; the reported part rises age by
+    # age, as far as that age has got; what is left above it is still to come
     for k, p in enumerate(pattern):
         x = x0 + step * k + 6
         cols.append(x)
-        f.rect(x, yb - h, w, h, fill="none", stroke=INK, stroke_width="2")
+        with f.phase(1), f.motion("D", gap=0):
+            f.rect(x, yb - h, w, h, fill="none", stroke=INK, stroke_width="2")
         if p < 1:
-            f.rect(x, yb - h, w, h * (1 - p), fill=hatch(f), stroke=INK,
-                   stroke_width="2")
-        f.rect(x, yb - h * p, w, h * p, fill=INK)
-        label(f, x + w / 2, yb + 20, AGES[k], size=11, bold=False)
-    baseline(f, x0, x1, yb)
-    label(f, cols[0] + w / 2, yb - h * pattern[0] + 22, first_label, size=11,
-          on_ink=True)
-    label(f, x0 + 6, yb - h - 12, "ultimate", anchor="start", size=12)
-    label(f, x1, yb + 40, "age in months", anchor="end", size=11, bold=False)
+            with f.phase(3), f.motion("F", dur=0.5, gap=0):
+                f.rect(x, yb - h, w, h * (1 - p), fill=hatch(f), stroke=INK,
+                       stroke_width="2")
+        with f.phase(2), f.motion("U", dur=0.6, gap=0.32):
+            f.rect(x, yb - h * p, w, h * p, fill=INK)
+        with f.motion("F", gap=0):
+            label(f, x + w / 2, yb + 20, AGES[k], size=11, bold=False)
+    with f.motion("D", gap=0):
+        baseline(f, x0, x1, yb)
+    with f.phase(2):
+        label(f, cols[0] + w / 2, yb - h * pattern[0] + 22, first_label, size=11,
+              on_ink=True)
+    with f.phase(1):
+        label(f, x0 + 6, yb - h - 12, "ultimate", anchor="start", size=12)
+    with f.together():
+        label(f, x1, yb + 40, "age in months", anchor="end", size=11, bold=False)
     return cols, w, yb, h
 
 
@@ -189,8 +217,11 @@ def long_tail_lines():
     cols, w, yb, h = _emergence(f, LONG_P, "52.6%")
     # the unreported part named on a patch of ground cut into the hatch
     cx, cy = cols[0] + w / 2, yb - h + h * (1 - LONG_P[0]) / 2
-    f.rect(cx - 25, cy - 12, 50, 22, fill=SURF, stroke=INK, stroke_width="2")
-    label(f, cx, cy + 5, "IBNR", size=11)
+    with f.phase(3):
+        f.beat(0.3)
+        f.rect(cx - 25, cy - 12, 50, 22, fill=SURF, stroke=INK, stroke_width="2")
+        with f.emph(1.2):
+            label(f, cx, cy + 5, "IBNR", size=11)
     return f
 
 
@@ -212,11 +243,16 @@ GX, GY, GW, GH = 84, 112, 50, 50          # the grid's place when it stands alon
       "latest diagonal carrying its amounts, the cells still to come dashed")
 def development_triangle():
     f = vcard()
-    at = _grid(f, GX, GY, GW, GH, _rpt(lambda i, j: True))
-    for i in range(5):
-        j = 4 - i
-        cx, cy = at[(i, j)]
-        label(f, cx, cy + 5, _m(TRI[i][j]), size=10, on_ink=True)
+    # each year-end adds one diagonal: a first valuation for the new accident
+    # year and one more for every older one; the latest diagonal carries its
+    # amounts, and the cells below it are still to come
+    at = _grid(f, GX, GY, GW, GH, _rpt(lambda i, j: True),
+               step=lambda i, j, rep: (i + j + 1, None, {"dur": 0.4}) if rep else 6)
+    with f.phase(5), f.together():
+        for i in range(5):
+            j = 4 - i
+            cx, cy = at[(i, j)]
+            label(f, cx, cy + 5, _m(TRI[i][j]), size=10, on_ink=True)
     label(f, GX + GW * 2.5, GY - 30, "age in months", size=12)
     return f
 
@@ -227,20 +263,28 @@ def development_triangle():
 def claim_count_triangle():
     f = vcard()
     x0, y0, cw, ch = 64, 108, 44, 46
-    at = _grid(f, x0, y0, cw, ch, _rpt(lambda i, j: True))
-    for i, row in enumerate(CNT):
-        for j, v in enumerate(row):
-            cx, cy = at[(i, j)]
-            label(f, cx, cy + 5, str(v), size=10, on_ink=True)
+    # the counts fill the triangle a year at a time, oldest first; then AY
+    # 2024's 700 is carried by its factor past the grid to 1,000 ultimate claims
+    at = _grid(f, x0, y0, cw, ch, _rpt(lambda i, j: True),
+               step=lambda i, j, rep: (1, None, {"dur": 0.35, "gap": 0.05}) if rep else 0)
+    with f.phase(1), f.motion("F", gap=0.05):
+        for i, row in enumerate(CNT):
+            for j, v in enumerate(row):
+                cx, cy = at[(i, j)]
+                label(f, cx, cy + 5, str(v), size=10, on_ink=True)
     cdf = math.prod(CNT_LDF)
     ux = x0 + cw * 5 + 12
     uy = y0 + ch * 4
-    label(f, ux + cw / 2, y0 - 9, "ult", size=11, bold=False)
-    _cell(f, ux + 2, uy + 2, cw - 4, ch - 4, "solid")
-    label(f, ux + cw / 2, uy + ch / 2 + 5, "1,000", size=10, on_ink=True)
+    with f.phase(3):
+        label(f, ux + cw / 2, y0 - 9, "ult", size=11, bold=False)
+        with f.motion("M", x=at[(4, 0)][0] - (ux + cw / 2), dur=1.0, gap=0.9):
+            _cell(f, ux + 2, uy + 2, cw - 4, ch - 4, "solid")
+        with f.emph(1.25):
+            label(f, ux + cw / 2, uy + ch / 2 + 5, "1,000", size=10, on_ink=True)
     ay = y0 + ch * 5 + 14
-    f.arrow(at[(4, 0)][0], ay, ux + cw / 2, ay, colour=INK, width=2)
-    label(f, (at[(4, 0)][0] + ux + cw / 2) / 2, ay + 22, f"× {cdf:.3f}", size=12)
+    with f.phase(2):
+        f.arrow(at[(4, 0)][0], ay, ux + cw / 2, ay, colour=INK, width=2)
+        label(f, (at[(4, 0)][0] + ux + cw / 2) / 2, ay + 22, f"× {cdf:.3f}", size=12)
     return f
 
 
@@ -249,16 +293,30 @@ def claim_count_triangle():
       "column to the next, and AY 2024's 24-month cell dashed at the 2,250 it steps to")
 def age_to_age_factor():
     f = vcard()
-    at = _grid(f, GX, GY + 18, GW, GH, _rpt(lambda i, j: j < 2))
+    # every year at 12 months; the same years step across to 24 months; the
+    # step is × 1.500, which carries AY 2024's 1,500 into its empty cell
+    def step(i, j, rep):
+        if rep and j == 0:
+            return 1
+        if rep and j == 1:
+            return 2, "M", {"x": -GW, "dur": 0.8}
+        return 0
+
+    at = _grid(f, GX, GY + 18, GW, GH, _rpt(lambda i, j: j < 2), step=step)
     for i, row in enumerate(TRI):
         for j in range(min(2, len(row))):
             cx, cy = at[(i, j)]
-            label(f, cx, cy + 5, _m(row[j]), size=10, on_ink=True)
+            if (i, j) == (0, 1):
+                f.beat(0.75)             # the 24-month cells land, then their amounts
+            with f.phase(j + 1), f.motion("F", gap=0):
+                label(f, cx, cy + 5, _m(row[j]), size=10, on_ink=True)
     cx, cy = at[(4, 1)]
-    label(f, cx, cy + 5, "2,250", size=10)
+    with f.phase(4), f.emph(1.3):
+        label(f, cx, cy + 5, "2,250", size=10)
     ya = GY - 18
-    f.arrow(at[(0, 0)][0] - 6, ya, at[(0, 1)][0] + 6, ya, colour=INK, width=2)
-    label(f, (at[(0, 0)][0] + at[(0, 1)][0]) / 2, ya - 12, "× 1.500", size=13)
+    with f.phase(3):
+        f.arrow(at[(0, 0)][0] - 6, ya, at[(0, 1)][0] + 6, ya, colour=INK, width=2)
+        label(f, (at[(0, 0)][0] + at[(0, 1)][0]) / 2, ya - 12, "× 1.500", size=13)
     return f
 
 
@@ -268,26 +326,38 @@ def age_to_age_factor():
 def cumulative_development_factor():
     f = vcard()
     x0, y0, cw, ch = 64, 100, 44, 44
-    at = _grid(f, x0, y0, cw, ch, _rpt(lambda i, j: i == 4))
+    # AY 2024 has one cell, 1,500; the factors that step into each cell still
+    # to come are counted along its row, out to ultimate; one bracket multiplies
+    # them into the single factor
+    at = _grid(f, x0, y0, cw, ch, _rpt(lambda i, j: i == 4),
+               step=lambda i, j, rep: 1 if (i, j) == (4, 0) else 0)
     tx = x0 + cw * 5 + 10
-    label(f, tx + cw / 2, y0 - 9, "ult", size=11, bold=False)
-    for i in range(5):
-        _cell(f, tx + 2, y0 + ch * i + 2, cw - 4, ch - 4, "dash")
+    with f.together():
+        label(f, tx + cw / 2, y0 - 9, "ult", size=11, bold=False)
+        for i in range(5):
+            _cell(f, tx + 2, y0 + ch * i + 2, cw - 4, ch - 4, "dash")
     cy = at[(4, 0)][1]
-    label(f, at[(4, 0)][0], cy + 5, "1,500", size=11, on_ink=True)
+    with f.phase(1):
+        label(f, at[(4, 0)][0], cy + 5, "1,500", size=11, on_ink=True)
     # each factor in the cell it steps into, under a × so it reads as a
     # multiplier and not as an amount like the 1,500 beside it
     facs = LDF + [TAIL]
     for k, fac in enumerate(facs):
         x = at[(4, k + 1)][0] if k < 4 else tx + cw / 2
-        label(f, x, cy - 3, "×", size=12)
-        label(f, x, cy + 14, f"{fac:.3f}", size=11)
+        with f.phase(2), f.motion("F", gap=0.38), f.together():
+            label(f, x, cy - 3, "×", size=12)
+            label(f, x, cy + 14, f"{fac:.3f}", size=11)
     yb = y0 + ch * 5 + 10
     xl, xr = x0 + 2, tx + cw - 2
-    f.line(xl, yb, xr, yb, cls="", stroke=INK, stroke_width="2")
-    for x in (xl, xr):
-        f.line(x, yb - 8, x, yb, cls="", stroke=INK, stroke_width="2")
-    label(f, (xl + xr) / 2, yb + 24, "CDF × 1.900", size=13)
+    with f.phase(3):
+        with f.motion("D", dur=0.9, gap=0):
+            f.line(xl, yb, xr, yb, cls="", stroke=INK, stroke_width="2")
+        with f.together():
+            for x in (xl, xr):
+                f.line(x, yb - 8, x, yb, cls="", stroke=INK, stroke_width="2")
+        f.beat(0.8)
+        with f.emph(1.2):
+            label(f, (xl + xr) / 2, yb + 24, "CDF × 1.900", size=13)
     return f
 
 
@@ -297,17 +367,30 @@ def cumulative_development_factor():
 def tail_factor():
     f = vcard()
     x0, y0, cw, ch = 60, 128, 44, 46
-    at = _grid(f, x0, y0, cw, ch, _rpt(lambda i, j: i == 0 and j == 4))
+    # the triangle stops at 60 months, where the oldest year stands at 1,882;
+    # the tail factor steps it past that edge to its ultimate, 1,901, and every
+    # younger year will need the same last step
+    at = _grid(f, x0, y0, cw, ch, _rpt(lambda i, j: i == 0 and j == 4),
+               step=lambda i, j, rep: 1 if (i, j) == (0, 4) else 0)
     tx = x0 + cw * 5 + 16
-    label(f, tx + cw / 2, y0 - 9, "ult", size=11, bold=False)
-    for i in range(5):
-        _cell(f, tx + 2, y0 + ch * i + 2, cw - 4, ch - 4, "solid" if i == 0 else "dash")
     cx, cy = at[(0, 4)]
-    label(f, cx, cy + 5, "1,882", size=10, on_ink=True)
-    label(f, tx + cw / 2, cy + 5, "1,901", size=10, on_ink=True)
+    with f.phase(3):
+        label(f, tx + cw / 2, y0 - 9, "ult", size=11, bold=False)
+    for i in range(5):
+        if i == 0:
+            with f.phase(3), f.motion("M", x=cx - (tx + cw / 2), dur=1.0, gap=0.9):
+                _cell(f, tx + 2, y0 + ch * i + 2, cw - 4, ch - 4, "solid")
+        else:
+            with f.phase(4), f.motion("F", gap=0.18):
+                _cell(f, tx + 2, y0 + ch * i + 2, cw - 4, ch - 4, "dash")
+    with f.phase(1):
+        label(f, cx, cy + 5, "1,882", size=10, on_ink=True)
+    with f.phase(3), f.emph(1.25):
+        label(f, tx + cw / 2, cy + 5, "1,901", size=10, on_ink=True)
     ya = y0 - 34
-    f.arrow(cx, ya, tx + cw / 2, ya, colour=INK, width=2)
-    label(f, (cx + tx + cw / 2) / 2, ya - 10, "× 1.010", size=13)
+    with f.phase(2):
+        f.arrow(cx, ya, tx + cw / 2, ya, colour=INK, width=2)
+        label(f, (cx + tx + cw / 2) / 2, ya - 10, "× 1.010", size=13)
     return f
 
 
@@ -324,22 +407,37 @@ def paid_losses():
     f = vcard()
     y, h = 212, 64
     p, r = PAID[4][0], TRI[4][0]
-    f.rect(_px(0), y, _px(p) - _px(0), h, fill=INK)
-    f.rect(_px(p), y, _px(r) - _px(p), h, fill="none", stroke=INK, stroke_width="2")
-    f.rect(_px(r), y, _px(U_CL) - _px(r), h, fill="none", stroke=INK, stroke_width="2",
-           stroke_dasharray="5 4")
-    label(f, (_px(0) + _px(p)) / 2, y + h / 2 + 6, "paid", size=12, on_ink=True)
-    label(f, (_px(0) + _px(p)) / 2, y + h + 26, "600", size=13)
-    label(f, (_px(p) + _px(r)) / 2, y + h / 2 + 6, "case", size=12)
-    label(f, (_px(p) + _px(r)) / 2, y + h + 26, "900", size=13)
-    label(f, (_px(r) + _px(U_CL)) / 2, y + h / 2 + 6, "IBNR", size=12)
-    label(f, (_px(r) + _px(U_CL)) / 2, y + h + 26, "1,350", size=13)
+    # what has been paid is the solid start of the bar; the case reserves and
+    # then the IBNR extend it to the ultimate; one bracket gathers those two as
+    # everything still unpaid
+    with f.phase(1), f.motion("R", dur=0.7):
+        f.rect(_px(0), y, _px(p) - _px(0), h, fill=INK)
+    with f.phase(2), f.motion("R", dur=0.6, origin="0 50%"):
+        f.rect(_px(p), y, _px(r) - _px(p), h, fill="none", stroke=INK, stroke_width="2")
+    with f.phase(3), f.motion("R", dur=0.6, origin="0 50%"):
+        f.rect(_px(r), y, _px(U_CL) - _px(r), h, fill="none", stroke=INK,
+               stroke_width="2", stroke_dasharray="5 4")
+    with f.phase(1), f.together():
+        label(f, (_px(0) + _px(p)) / 2, y + h / 2 + 6, "paid", size=12, on_ink=True)
+        label(f, (_px(0) + _px(p)) / 2, y + h + 26, "600", size=13)
+    with f.phase(2), f.together():
+        label(f, (_px(p) + _px(r)) / 2, y + h / 2 + 6, "case", size=12)
+        label(f, (_px(p) + _px(r)) / 2, y + h + 26, "900", size=13)
+    with f.phase(3), f.together():
+        label(f, (_px(r) + _px(U_CL)) / 2, y + h / 2 + 6, "IBNR", size=12)
+        label(f, (_px(r) + _px(U_CL)) / 2, y + h + 26, "1,350", size=13)
     yb = y - 16
-    f.line(_px(p) + 2, yb, _px(U_CL), yb, cls="", stroke=INK, stroke_width="2")
-    for x in (_px(p) + 2, _px(U_CL)):
-        f.line(x, yb, x, yb + 8, cls="", stroke=INK, stroke_width="2")
-    label(f, (_px(p) + _px(U_CL)) / 2, yb - 12, "unpaid 2,250", size=13)
-    label(f, _px(U_CL), y + h + 62, "ultimate 2,850", anchor="end", size=12)
+    with f.phase(4):
+        with f.motion("D", dur=0.8, gap=0):
+            f.line(_px(p) + 2, yb, _px(U_CL), yb, cls="", stroke=INK, stroke_width="2")
+        with f.together():
+            for x in (_px(p) + 2, _px(U_CL)):
+                f.line(x, yb, x, yb + 8, cls="", stroke=INK, stroke_width="2")
+        f.beat(0.7)
+        with f.emph(1.15):
+            label(f, (_px(p) + _px(U_CL)) / 2, yb - 12, "unpaid 2,250", size=13)
+    with f.phase(3):
+        label(f, _px(U_CL), y + h + 62, "ultimate 2,850", anchor="end", size=12)
     return f
 
 
@@ -351,16 +449,26 @@ def incurred_losses():
     yb, s = 350, 230 / 2100
     xs = [70 + 56 * k for k in range(5)]
     w = 38
+    # each year's paid losses rise first; the case reserves still outstanding
+    # are stacked on top, a sliver on the oldest year and most of the newest;
+    # the two together are the reported (incurred) loss
     for k in range(5):
         p, r = PAID[k][-1], TRI[k][-1]
-        f.rect(xs[k] - w / 2, yb - r * s, w, (r - p) * s, fill="none", stroke=INK,
-               stroke_width="2")
-        f.rect(xs[k] - w / 2, yb - p * s, w, p * s, fill=INK)
-        label(f, xs[k], yb + 20, AYS[k], size=11, bold=False)
-    baseline(f, xs[0] - 30, xs[4] + 30, yb)
-    label(f, xs[4], yb - PAID[4][-1] * s / 2 + 5, "paid", size=11, on_ink=True)
-    label(f, xs[4], yb - (PAID[4][-1] + TRI[4][-1]) / 2 * s + 6, "case", size=12)
-    label(f, xs[0], yb - TRI[0][-1] * s - 12, "reported", size=12)
+        with f.phase(2), f.motion("U", dur=0.55, gap=0.26):
+            f.rect(xs[k] - w / 2, yb - r * s, w, (r - p) * s, fill="none", stroke=INK,
+                   stroke_width="2")
+        with f.phase(1), f.motion("U", dur=0.55, gap=0.2):
+            f.rect(xs[k] - w / 2, yb - p * s, w, p * s, fill=INK)
+        with f.together():
+            label(f, xs[k], yb + 20, AYS[k], size=11, bold=False)
+    with f.together():
+        baseline(f, xs[0] - 30, xs[4] + 30, yb)
+    with f.phase(1):
+        label(f, xs[4], yb - PAID[4][-1] * s / 2 + 5, "paid", size=11, on_ink=True)
+    with f.phase(2):
+        label(f, xs[4], yb - (PAID[4][-1] + TRI[4][-1]) / 2 * s + 6, "case", size=12)
+    with f.phase(3), f.emph(1.2):
+        label(f, xs[0], yb - TRI[0][-1] * s - 12, "reported", size=12)
     return f
 
 
@@ -373,17 +481,31 @@ def allocated_lae():
     ratios = [(12, 0.085), (36, 0.135), (60, 0.163), (84, 0.170)]
     xs = [76 + 70 * k for k in range(4)]
     w = 46
-    for x, (age, r) in zip(xs, ratios):
-        f.rect(x - w / 2, yb - hl, w, hl, fill=INK)
+    # the same block of loss at every age; the ALAE on top of it is named at
+    # 12 months, then laid on an age at a time, each taller than the last, from
+    # 8.5% to 17% of the loss
+    for k, (x, (age, r)) in enumerate(zip(xs, ratios)):
+        with f.phase(1), f.motion("U", gap=0):
+            f.rect(x - w / 2, yb - hl, w, hl, fill=INK)
         top = yb - hl - hl * r
-        f.rect(x - w / 2, top, w, hl * r, fill="none", stroke=INK, stroke_width="2")
-        label(f, x, top - 10, f"{r:.0%}" if r * 100 % 1 == 0 else f"{r:.1%}", size=12)
-        label(f, x, yb + 20, str(age), size=11, bold=False)
-    baseline(f, xs[0] - 34, xs[-1] + 34, yb)
-    label(f, xs[0], yb - hl / 2 + 6, "loss", size=12, on_ink=True)
-    label(f, xs[0] - w / 2 - 6, yb - hl - hl * 0.085 / 2 + 5, "ALAE", anchor="end",
-          size=11)
-    label(f, BCX, yb + 40, "age in months", size=11, bold=False)
+        with f.phase(2 if k == 0 else 3):
+            with f.motion("U", dur=0.6, gap=0.35):
+                f.rect(x - w / 2, top, w, hl * r, fill="none", stroke=INK,
+                       stroke_width="2")
+            with f.motion("F", gap=0.45), f.emph(1.25 if k == 3 else 0):
+                label(f, x, top - 10, f"{r:.0%}" if r * 100 % 1 == 0 else f"{r:.1%}",
+                      size=12)
+        with f.together():
+            label(f, x, yb + 20, str(age), size=11, bold=False)
+    with f.together():
+        baseline(f, xs[0] - 34, xs[-1] + 34, yb)
+    with f.phase(1):
+        label(f, xs[0], yb - hl / 2 + 6, "loss", size=12, on_ink=True)
+    with f.phase(2):
+        label(f, xs[0] - w / 2 - 6, yb - hl - hl * 0.085 / 2 + 5, "ALAE", anchor="end",
+              size=11)
+    with f.together():
+        label(f, BCX, yb + 40, "age in months", size=11, bold=False)
     return f
 
 
@@ -396,18 +518,26 @@ def severity_analysis():
     yb, s = 352, 250 / 2850
     xs = [74 + 54 * k for k in range(5)]
     w = 38
+    # each year's average severity rises in turn, a little taller every year;
+    # then one trend is run across their tops and named
     for k, v in enumerate(sev):
-        f.rect(xs[k] - w / 2, yb - v * s, w, v * s, fill=INK)
-        label(f, xs[k], yb + 20, AYS[k], size=11, bold=False)
+        with f.phase(1), f.motion("U", dur=0.55, gap=0.3):
+            f.rect(xs[k] - w / 2, yb - v * s, w, v * s, fill=INK)
+        with f.together():
+            label(f, xs[k], yb + 20, AYS[k], size=11, bold=False)
     pts = []
     for i in range(41):
         t = -0.4 + 4.8 * i / 40
         pts.append((xs[0] + 54 * t, yb - 2380 * 1.0455 ** t * s - 8))
-    f.poly(pts, fill="none", stroke=INK, stroke_width="2", stroke_dasharray="5 4")
-    label(f, xs[0], yb - sev[0] * s - 22, "2,380", size=11)
-    label(f, xs[4], yb - sev[4] * s - 22, "2,850", size=11)
-    label(f, xs[2], yb - sev[2] * s - 44, "+4.6% a year", size=12)
-    baseline(f, xs[0] - 30, xs[4] + 30, yb)
+    with f.phase(3), f.motion("W", dur=1.2, gap=1.0):
+        f.poly(pts, fill="none", stroke=INK, stroke_width="2", stroke_dasharray="5 4")
+    with f.phase(2), f.together():
+        label(f, xs[0], yb - sev[0] * s - 22, "2,380", size=11)
+        label(f, xs[4], yb - sev[4] * s - 22, "2,850", size=11)
+    with f.phase(3), f.emph(1.2):
+        label(f, xs[2], yb - sev[2] * s - 44, "+4.6% a year", size=12)
+    with f.together():
+        baseline(f, xs[0] - 30, xs[4] + 30, yb)
     return f
 
 
@@ -419,18 +549,31 @@ def severity_analysis():
 def chain_ladder_method():
     f = vcard()
     x0, y0, cw, ch = 64, 100, 42, 46
-    at = _grid(f, x0, y0, cw, ch, _rpt(lambda i, j: i + j == 4))
+    # the latest diagonal is what is known of each year; AY 2024's 1,500 is
+    # multiplied by its factor and lands in the ultimate column as 2,850; every
+    # older year is carried there from its own cell the same way
+    at = _grid(f, x0, y0, cw, ch, _rpt(lambda i, j: i + j == 4),
+               step=lambda i, j, rep: (1, None, {"gap": 0.16}) if i + j == 4 else 0)
     ux = x0 + cw * 5 + 12
-    label(f, ux + cw / 2, y0 - 9, "ult", size=11, bold=False)
+    with f.phase(3):
+        label(f, ux + cw / 2, y0 - 9, "ult", size=11, bold=False)
     for i in range(5):
-        _cell(f, ux + 2, y0 + ch * i + 2, cw - 4, ch - 4,
-              "solid" if i == 4 else "outline")
+        far = at[(i, 4 - i)][0] - (ux + cw / 2)
+        if i == 4:
+            with f.phase(3), f.motion("M", x=far, dur=1.1, gap=1.0):
+                _cell(f, ux + 2, y0 + ch * i + 2, cw - 4, ch - 4, "solid")
+        else:
+            with f.phase(4), f.motion("M", x=far, dur=0.7, gap=0.22):
+                _cell(f, ux + 2, y0 + ch * i + 2, cw - 4, ch - 4, "outline")
     cx, cy = at[(4, 0)]
-    label(f, cx, cy + 5, "1,500", size=10, on_ink=True)
-    label(f, ux + cw / 2, cy + 5, "2,850", size=10, on_ink=True)
+    with f.phase(1):
+        label(f, cx, cy + 5, "1,500", size=10, on_ink=True)
+    with f.phase(3), f.emph(1.25):
+        label(f, ux + cw / 2, cy + 5, "2,850", size=10, on_ink=True)
     ay = y0 + ch * 5 + 12
-    f.arrow(cx, ay, ux + cw / 2, ay, colour=INK, width=2)
-    label(f, (cx + ux + cw / 2) / 2, ay + 22, "× 1.900", size=13)
+    with f.phase(2):
+        f.arrow(cx, ay, ux + cw / 2, ay, colour=INK, width=2)
+        label(f, (cx + ux + cw / 2) / 2, ay + 22, "× 1.900", size=13)
     return f
 
 
@@ -441,20 +584,37 @@ def case_outstanding_development_method():
     f = vcard()
     top, bot, h = 124, 262, 48
     p, r = PAID[4][0], TRI[4][0]
-    f.rect(_px(0), top, _px(p) - _px(0), h, fill=INK)
-    f.rect(_px(p), top, _px(r) - _px(p), h, fill="none", stroke=INK, stroke_width="2")
-    label(f, (_px(0) + _px(p)) / 2, top - 12, "paid", size=12)
-    label(f, (_px(p) + _px(r)) / 2, top + h / 2 + 6, "case 900", size=11)
+    # paid and case are given; the case reserve fans out by its factor; the
+    # bar comes down along the fan, its paid end staying put and its far end
+    # running out to the ultimate, and splits into the 600 paid and the 2,250
+    # the case becomes
+    with f.phase(1):
+        with f.motion("R", dur=0.6):
+            f.rect(_px(0), top, _px(p) - _px(0), h, fill=INK)
+        with f.motion("R", dur=0.6, origin="0 50%"):
+            f.rect(_px(p), top, _px(r) - _px(p), h, fill="none", stroke=INK,
+                   stroke_width="2")
+        with f.together():
+            label(f, (_px(0) + _px(p)) / 2, top - 12, "paid", size=12)
+            label(f, (_px(p) + _px(r)) / 2, top + h / 2 + 6, "case 900", size=11)
     # the fan from the case reserve to the payments it becomes
-    for xa, xb in ((_px(p), _px(p)), (_px(r), _px(U_CL))):
-        f.line(xa, top + h, xb, bot, cls="", stroke=INK, stroke_width="2")
-    label(f, (_px(r) + _px(U_CL)) / 2 + 50, (top + h + bot) / 2 + 6, "× 2.500", size=13)
-    f.rect(_px(0), bot, _px(U_CL) - _px(0), h, fill=INK)
-    knockout_lines(f, xs=[_px(p)], box=(0, bot, 0, bot + h), width=3)
-    label(f, (_px(0) + _px(p)) / 2, bot + h / 2 + 6, "600", size=11, on_ink=True)
-    label(f, (_px(p) + _px(U_CL)) / 2, bot + h / 2 + 6, "future 2,250", size=12,
-          on_ink=True)
-    label(f, _px(U_CL), bot + h + 28, "ultimate 2,850", anchor="end", size=12)
+    with f.phase(2):
+        with f.motion("D", dur=0.7, gap=0):
+            for xa, xb in ((_px(p), _px(p)), (_px(r), _px(U_CL))):
+                f.line(xa, top + h, xb, bot, cls="", stroke=INK, stroke_width="2")
+        f.beat(0.3)
+        label(f, (_px(r) + _px(U_CL)) / 2 + 50, (top + h + bot) / 2 + 6, "× 2.500",
+              size=13)
+    with f.phase(3):
+        with f.motion("M", y=top - bot, sx=r / U_CL, origin="0 100%", dur=1.3, gap=1.2):
+            f.rect(_px(0), bot, _px(U_CL) - _px(0), h, fill=INK)
+        knockout_lines(f, xs=[_px(p)], box=(0, bot, 0, bot + h), width=3)
+        label(f, (_px(0) + _px(p)) / 2, bot + h / 2 + 6, "600", size=11, on_ink=True)
+        with f.emph(1.15):
+            label(f, (_px(p) + _px(U_CL)) / 2, bot + h / 2 + 6, "future 2,250", size=12,
+                  on_ink=True)
+    with f.phase(4):
+        label(f, _px(U_CL), bot + h + 28, "ultimate 2,850", anchor="end", size=12)
     return f
 
 
@@ -465,18 +625,30 @@ def expected_loss_method():
     f = vcard()
     yb, s = 356, 260 / 4000
     xa, xr, w = 130, 262, 84
-    f.rect(xa - w / 2, yb - EP[4] * s, w, EP[4] * s, fill="none", stroke=INK,
-           stroke_width="2")
-    f.rect(xa - w / 2, yb - U_EL * s, w, U_EL * s, fill=INK)
-    label(f, xa, yb - EP[4] * s - 12, "premium 4,000", size=12)
-    label(f, xa, yb - U_EL * s / 2 - 6, "2,600", size=14, on_ink=True)
-    label(f, xa, yb - U_EL * s / 2 + 16, "65%", size=11, on_ink=True)
-    f.rect(xr - w / 2, yb - TRI[4][0] * s, w, TRI[4][0] * s, fill="none", stroke=INK,
-           stroke_width="2", stroke_dasharray="5 4")
-    label(f, xr, yb - TRI[4][0] * s / 2 - 4, "reported", size=12)
-    label(f, xr, yb - TRI[4][0] * s / 2 + 16, "1,500", size=12)
-    label(f, xr, yb - TRI[4][0] * s - 12, "not used", size=12)
-    baseline(f, xa - w / 2 - 20, xr + w / 2 + 20, yb)
+    # the premium is given; the solid starts as all of it and comes down to
+    # 65% of it, the expected loss; the claims reported so far stand beside it,
+    # dashed, and take no part
+    with f.phase(1), f.motion("U", dur=0.7):
+        f.rect(xa - w / 2, yb - EP[4] * s, w, EP[4] * s, fill="none", stroke=INK,
+               stroke_width="2")
+    with f.phase(2), f.motion("M", sy=EP[4] / U_EL, dur=1.3, gap=1.2):
+        f.rect(xa - w / 2, yb - U_EL * s, w, U_EL * s, fill=INK)
+    with f.phase(1):
+        label(f, xa, yb - EP[4] * s - 12, "premium 4,000", size=12)
+    with f.phase(2):
+        with f.emph(1.2):
+            label(f, xa, yb - U_EL * s / 2 - 6, "2,600", size=14, on_ink=True)
+        label(f, xa, yb - U_EL * s / 2 + 16, "65%", size=11, on_ink=True)
+    with f.phase(3):
+        f.rect(xr - w / 2, yb - TRI[4][0] * s, w, TRI[4][0] * s, fill="none",
+               stroke=INK, stroke_width="2", stroke_dasharray="5 4")
+        with f.together():
+            label(f, xr, yb - TRI[4][0] * s / 2 - 4, "reported", size=12)
+            label(f, xr, yb - TRI[4][0] * s / 2 + 16, "1,500", size=12)
+        f.beat(0.5)
+        label(f, xr, yb - TRI[4][0] * s - 12, "not used", size=12)
+    with f.together():
+        baseline(f, xa - w / 2 - 20, xr + w / 2 + 20, yb)
     return f
 
 
@@ -492,17 +664,31 @@ def bornhuetter_ferguson_method():
     def px(v):
         return _px(v, top=U_BF)
 
-    f.rect(px(0), top, px(xs) - px(0), h, fill="none", stroke=INK, stroke_width="2",
-           stroke_dasharray="5 4")
-    f.rect(px(xs), top, px(U_EL) - px(xs), h, fill="none", stroke=INK, stroke_width="2")
-    label(f, px(0), top - 14, "expected 2,600", anchor="start", size=12)
-    label(f, (px(0) + px(xs)) / 2, top + h / 2 + 6, "52.6%", size=11)
-    label(f, (px(xs) + px(U_EL)) / 2, top + h / 2 + 6, "47.4%", size=12)
-    for xa, xb in ((px(xs), px(c)), (px(U_EL), px(U_BF))):
-        f.line(xa, top + h, xb, bot, cls="", stroke=INK, stroke_width="2")
-    f.rect(px(0), bot, px(c) - px(0), h, fill=INK)
-    f.rect(px(c), bot, px(U_BF) - px(c), h, fill="none", stroke=INK, stroke_width="2")
-    label(f, (px(0) + px(c)) / 2, bot + h / 2 + 6, "reported 1,500", size=11, on_ink=True)
-    label(f, (px(c) + px(U_BF)) / 2, bot + h / 2 + 6, "1,232", size=12)
-    label(f, px(U_BF), bot + h + 28, "BF 2,732", anchor="end", size=13)
+    # the a priori 2,600 is split at the share that should be reported by now;
+    # that 52.6% is set aside and the actual 1,500 reported stands in its place;
+    # the 47.4% still expected is carried down onto the end of it: 2,732
+    with f.phase(1):
+        with f.together():
+            f.rect(px(0), top, px(xs) - px(0), h, fill="none", stroke=INK,
+                   stroke_width="2", stroke_dasharray="5 4")
+            f.rect(px(xs), top, px(U_EL) - px(xs), h, fill="none", stroke=INK,
+                   stroke_width="2")
+            label(f, px(0), top - 14, "expected 2,600", anchor="start", size=12)
+    with f.phase(2), f.motion("F", gap=0.4):
+        label(f, (px(0) + px(xs)) / 2, top + h / 2 + 6, "52.6%", size=11)
+        label(f, (px(xs) + px(U_EL)) / 2, top + h / 2 + 6, "47.4%", size=12)
+    with f.phase(4), f.motion("D", dur=0.6, gap=0):
+        for xa, xb in ((px(xs), px(c)), (px(U_EL), px(U_BF))):
+            f.line(xa, top + h, xb, bot, cls="", stroke=INK, stroke_width="2")
+    with f.phase(3), f.motion("R", dur=0.7):
+        f.rect(px(0), bot, px(c) - px(0), h, fill=INK)
+    with f.phase(4), f.motion("M", x=px(xs) - px(c), y=top - bot, dur=1.2, gap=1.1):
+        f.rect(px(c), bot, px(U_BF) - px(c), h, fill="none", stroke=INK, stroke_width="2")
+    with f.phase(3):
+        label(f, (px(0) + px(c)) / 2, bot + h / 2 + 6, "reported 1,500", size=11,
+              on_ink=True)
+    with f.phase(4):
+        label(f, (px(c) + px(U_BF)) / 2, bot + h / 2 + 6, "1,232", size=12)
+    with f.phase(5), f.emph(1.2):
+        label(f, px(U_BF), bot + h + 28, "BF 2,732", anchor="end", size=13)
     return f

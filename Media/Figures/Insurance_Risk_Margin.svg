@@ -46,16 +46,23 @@ text {
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
 @media (prefers-reduced-motion: no-preference) {
-  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+  .aF, .aD, .aU, .aT, .aR, .aL, .aP, .aS, .aW, .aA, .aM, .aH {
     animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
     transform-box: fill-box;
   }
   .aD { animation-name: aD; animation-duration: 0.6s; }
   .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aT { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 0; }
   .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aL { animation-name: aR; animation-duration: 0.5s; transform-origin: 100% 50%; }
   .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aS { animation-name: aS; animation-duration: 0.6s; transform-origin: 50% 50%; }
   .aW { animation-name: aW; animation-duration: 0.7s; }
   .aA { animation-name: aA; animation-duration: 0.45s; }
+  .aM { animation-name: aM; animation-duration: 1.1s; transform-origin: 50% 100%; }
+  .aH { animation-name: aH; animation-duration: 1.5s; transform-origin: 50% 100%; }
+  .aE { animation: aE 0.7s ease-in-out var(--d, 0s); transform-box: fill-box;
+        transform-origin: 50% 50%; }
   @keyframes aF { from { opacity: 0; } }
   @keyframes aD {
     from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
@@ -65,11 +72,22 @@ text {
   @keyframes aU { from { transform: scaleY(0); } }
   @keyframes aR { from { transform: scaleX(0); } }
   @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aS { from { transform: scale(0); } }
   @keyframes aW {
-    from { clip-path: inset(-6px 100% -6px -6px); }
+    from { clip-path: inset(-6px 100% -6px -6px); opacity: 0; }
+    4% { opacity: 1; }
     to { clip-path: inset(-6px); }
   }
   @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+  @keyframes aM {
+    from { transform: translate(var(--x, 0), var(--y, 0)) scale(var(--sx, 1), var(--sy, 1)); opacity: 0; }
+    6%, 24% { transform: translate(var(--x, 0), var(--y, 0)) scale(var(--sx, 1), var(--sy, 1)); opacity: 1; }
+  }
+  @keyframes aH {
+    from { transform: translate(var(--x, 0), var(--y, 0)) scale(var(--sx, 1), var(--sy, 1)); opacity: 0; }
+    6%, 40% { transform: translate(var(--x, 0), var(--y, 0)) scale(var(--sx, 1), var(--sy, 1)); opacity: 1; }
+  }
+  @keyframes aE { 45% { transform: scale(var(--k, 1.12)); } }
 }</style>
   <g id="light"/><g id="dark"/>
   <defs>
@@ -77,25 +95,25 @@ text {
   </defs>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <g class="aD" style="--d:0.15s;--l:320.2"><rect x="128" y="159.6" width="84" height="75.6" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
-    <g class="aD" style="--d:0.27s;--l:227.8"><rect x="128" y="130.2" width="84" height="29.4" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
-    <g class="aD" style="--d:0.39s;--l:216.6"><rect x="128" y="106.4" width="84" height="23.8" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
-    <g class="aU" style="--d:0.51s"><rect x="128" y="235.2" width="84" height="128.8" fill="var(--s1)"/></g>
-    <g class="aF" style="--d:0.6s"><text x="170.00" y="328.40" text-anchor="middle" class="bold" style="font-size:13.2px;fill:var(--surf)">claims 58</text></g>
-    <g class="aF" style="--d:0.65s"><text x="170.00" y="272.40" text-anchor="middle" class="bold" style="font-size:13.2px;fill:var(--surf)">premium 22</text></g>
-    <g class="aF" style="--d:0.7s"><text x="170.00" y="248.60" text-anchor="middle" class="bold" style="font-size:12.0px;fill:var(--surf)">cat 12</text></g>
-    <g class="aF" style="--d:0.75s"><line x1="128" y1="282.8" x2="212" y2="282.8" stroke="var(--surf)" stroke-width="2.5"/></g>
-    <g class="aF" style="--d:0.8s"><line x1="128" y1="252" x2="212" y2="252" stroke="var(--surf)" stroke-width="2.5"/></g>
-    <g class="aU" style="--d:0.85s"><rect x="48" y="106.4" width="60" height="36.4" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/></g>
-    <g class="aF" style="--d:0.94s"><line x1="48" y1="142.8" x2="122" y2="142.8" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/></g>
-    <g class="aF" style="--d:0.99s"><text x="78.00" y="96.40" text-anchor="middle" class="bold" style="font-size:15.6px"><tspan font-size="15.6">−26</tspan></text></g>
-    <g class="aD" style="--d:1.04s"><path pathLength="1" d="M122.0,142.8 H114.0 V364.0 H122.0" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
-    <g class="aF" style="--d:1.16s"><text x="102.00" y="253.40" text-anchor="end" class="bold" style="font-size:18.0px">158</text></g>
-    <g class="aF" style="--d:1.21s"><text x="102.00" y="273.40" text-anchor="end" class="bold" style="font-size:13.2px">required</text></g>
-    <g class="aD" style="--d:1.26s;--l:293"><line x1="34" y1="364" x2="326" y2="364" stroke="var(--s1)" stroke-width="2"/></g>
-    <g class="aF" style="--d:1.38s"><text x="224.00" y="304.60" text-anchor="start" class="bold" style="font-size:14.4px">insurance 92</text></g>
-    <g class="aF" style="--d:1.43s"><text x="224.00" y="202.40" text-anchor="start" class="bold" style="font-size:14.4px">market 54</text></g>
-    <g class="aF" style="--d:1.48s"><text x="224.00" y="149.90" text-anchor="start" class="bold" style="font-size:14.4px">credit 21</text></g>
-    <g class="aF" style="--d:1.53s"><text x="224.00" y="123.30" text-anchor="start" class="bold" style="font-size:14.4px">operational 17</text></g>
+    <g class="aD" style="--d:2.62s;--l:320.2"><rect x="128" y="159.6" width="84" height="75.6" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:2.82s;--l:227.8"><rect x="128" y="130.2" width="84" height="29.4" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:3.02s;--l:216.6"><rect x="128" y="106.4" width="84" height="23.8" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aU" style="--d:1s;animation-duration:0.55s"><rect x="128" y="235.2" width="84" height="128.8" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:1.22s"><text x="170.00" y="328.40" text-anchor="middle" class="bold" style="font-size:13.2px;fill:var(--surf)">claims 58</text></g>
+    <g class="aF" style="--d:1.47s"><text x="170.00" y="272.40" text-anchor="middle" class="bold" style="font-size:13.2px;fill:var(--surf)">premium 22</text></g>
+    <g class="aF" style="--d:1.72s"><text x="170.00" y="248.60" text-anchor="middle" class="bold" style="font-size:12.0px;fill:var(--surf)">cat 12</text></g>
+    <g class="aF" style="--d:1.97s"><line x1="128" y1="282.8" x2="212" y2="282.8" stroke="var(--surf)" stroke-width="2.5"/></g>
+    <g class="aF" style="--d:1.97s"><line x1="128" y1="252" x2="212" y2="252" stroke="var(--surf)" stroke-width="2.5"/></g>
+    <g class="aM" style="--d:3.92s;--x:92px;--y:0px;--sx:1.4;--sy:1;animation-duration:1.1s"><rect x="48" y="106.4" width="60" height="36.4" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:5.27s"><line x1="48" y1="142.8" x2="122" y2="142.8" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/></g>
+    <g class="aF" style="--d:4.22s"><text x="78.00" y="96.40" text-anchor="middle" class="bold" style="font-size:15.6px"><tspan font-size="15.6">−26</tspan></text></g>
+    <g class="aD" style="--d:5.32s"><path pathLength="1" d="M122.0,142.8 H114.0 V364.0 H122.0" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:5.44s"><text x="102.00" y="253.40" text-anchor="end" class="bold" style="font-size:18.0px">158</text></g>
+    <g class="aF" style="--d:5.49s"><text x="102.00" y="273.40" text-anchor="end" class="bold" style="font-size:13.2px">required</text></g>
+    <g class="aD" style="--d:0.15s;--l:293"><line x1="34" y1="364" x2="326" y2="364" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aE" style="--d:2.57s;--k:1.15"><g class="aF" style="--d:2.02s"><text x="224.00" y="304.60" text-anchor="start" class="bold" style="font-size:14.4px">insurance 92</text></g></g>
+    <g class="aF" style="--d:3.22s"><text x="224.00" y="202.40" text-anchor="start" class="bold" style="font-size:14.4px">market 54</text></g>
+    <g class="aF" style="--d:3.27s"><text x="224.00" y="149.90" text-anchor="start" class="bold" style="font-size:14.4px">credit 21</text></g>
+    <g class="aF" style="--d:3.32s"><text x="224.00" y="123.30" text-anchor="start" class="bold" style="font-size:14.4px">operational 17</text></g>
   </g>
 </svg>

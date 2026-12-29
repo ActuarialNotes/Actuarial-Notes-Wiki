@@ -59,43 +59,60 @@ def _diagonals(f, colour, width=2):
                stroke_width=str(width))
 
 
-def _grid(f, cid, region=None, inside=None, outside=None, knock=True):
+def _grid(f, cid, region=None, inside=None, outside=None, knock=True,
+          policies=0, year=1, cut=None, sweep=0.9):
     """The square of time. `region` is the solid polygon the concept is about;
     `outside(colour)` draws marks in ink under it and `inside(colour)` the same
-    marks again in the ground's colour clipped to it, so they read on both."""
+    marks again in the ground's colour clipped to it, so they read on both.
+
+    How it plays: the frame and the year names are the setting. The policies'
+    lines are too when `policies` is 0, and otherwise are drawn one at a time,
+    each from its effective date to its expiry, in that step. The year sweeps
+    in from the left, the way calendar time runs, in step `year`, and the lines
+    that cut through it show in step `cut` (with the year if not given)."""
     f.defs.append(f'<clipPath id="{cid}g"><rect x="{GX0}" y="{GT}" '
                   f'width="{GX1 - GX0}" height="{HEIGHT}"/></clipPath>')
     f.raw(f'<g clip-path="url(#{cid}g)">')
-    _diagonals(f, INK)
+    if policies:
+        with f.phase(policies), f.motion("D", dur=0.5, gap=0.14):
+            _diagonals(f, INK)
+    else:
+        with f.together():
+            _diagonals(f, INK)
     f.raw('</g>')
     # the frame: bottom and top rules, a wall at each year end, open on the left
-    for y in (GB, GT):
-        baseline(f, GX0, GX1, y)
-    for t in (2024, 2025, 2026):
-        f.line(tx(t), GT, tx(t), GB, cls="", stroke=INK, stroke_width="2")
+    with f.together():
+        for y in (GB, GT):
+            baseline(f, GX0, GX1, y)
+        for t in (2024, 2025, 2026):
+            f.line(tx(t), GT, tx(t), GB, cls="", stroke=INK, stroke_width="2")
     if outside:
         outside(INK)
     if region:
-        f.polygon(region, fill=INK, stroke=INK, stroke_width="2",
-                  stroke_linejoin="round")
+        with f.phase(year), f.motion("W", dur=sweep):
+            f.polygon(region, fill=INK, stroke=INK, stroke_width="2",
+                      stroke_linejoin="round")
         pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in region)
         f.defs.append(f'<clipPath id="{cid}r"><polygon points="{pts}"/></clipPath>')
         f.raw(f'<g clip-path="url(#{cid}r)">')
         if knock:
-            _diagonals(f, SURF)
+            with f.phase(cut or year), f.together(), f.motion("F", dur=0.5):
+                _diagonals(f, SURF)
         if inside:
             inside(SURF)
         f.raw('</g>')
-    for t, name in ((2023.75, "2023"), (2024.5, "2024"), (2025.5, "2025")):
-        label(f, tx(t), GB + 24, name, size=12, bold=False)
+    with f.together():
+        for t, name in ((2023.75, "2023"), (2024.5, "2024"), (2025.5, "2025")):
+            label(f, tx(t), GB + 24, name, size=12, bold=False)
 
 
 def _tag(f, x, y, text, anchor="middle"):
     """A small label over the policy lines, on a plate of the ground."""
     w = 7.4 * len(text) + 8
     x0 = {"middle": x - w / 2, "start": x - 4, "end": x - w + 4}[anchor]
-    f.rect(x0, y - 14, w, 19, fill=SURF)
-    label(f, x, y, text, size=11, anchor=anchor)
+    with f.together():
+        f.rect(x0, y - 14, w, 19, fill=SURF)
+        label(f, x, y, text, size=11, anchor=anchor)
 
 
 def _year_square(year):
@@ -111,8 +128,11 @@ def _on_policy(a, t):
       "crossing it cut through, whatever year the policy was written")
 def calendar_year():
     f = vcard()
-    _grid(f, "e5cy", region=_year_square(2024))
-    label(f, tx(2024.5), GT - 16, "CY 2024")
+    # the policies run their terms, one after another; the calendar year is a
+    # fixed twelve months swept across them; every line it crosses is cut by it
+    _grid(f, "e5cy", region=_year_square(2024), policies=1, year=2, cut=3)
+    with f.phase(2):
+        label(f, tx(2024.5), GT - 16, "CY 2024")
     return f
 
 
@@ -121,8 +141,12 @@ def calendar_year():
 def policy_year():
     f = vcard()
     band = [(tx(2024), GB), (tx(2025), GB), (tx(2026), GT), (tx(2025), GT)]
-    _grid(f, "e5py", region=band)
-    label(f, tx(2025.5), GT - 16, "PY 2024")
+    # the policies run their terms, one after another; the policy year takes the
+    # ones written in 2024 and follows them, out past the year end to the end
+    # of 2025; those lines, and only those, lie in the band
+    _grid(f, "e5py", region=band, policies=1, year=2, cut=3, sweep=1.5)
+    with f.phase(2):
+        label(f, tx(2025.5), GT - 16, "PY 2024")
     return f
 
 
@@ -138,33 +162,53 @@ ACCIDENTS = [(2023.0, 2023.65), (2023.5, 2024.1), (2023.5, 2024.35),
 def accident_year():
     f = vcard()
 
+    # the accidents happen one by one, in date order, on whichever policy; the
+    # year sweeps across; the ones that happened in it are counted, four
     def dots(colour):
         for a, t in ACCIDENTS:
             x, y = _on_policy(a, t)
             if colour == INK:
-                f.circle(x, y, 6.5, fill=SURF, stroke=INK, stroke_width="2.5")
+                with f.phase(1), f.motion("P", gap=0.22):
+                    f.circle(x, y, 6.5, fill=SURF, stroke=INK, stroke_width="2.5")
             else:
-                f.circle(x, y, 6.5, fill=SURF)
-    _grid(f, "e5ay", region=_year_square(2024), inside=dots, outside=dots, knock=False)
-    label(f, tx(2024.5), GT - 16, "AY 2024")
+                with f.phase(3), f.motion("P", gap=0.3):
+                    f.circle(x, y, 6.5, fill=SURF)
+    _grid(f, "e5ay", region=_year_square(2024), inside=dots, outside=dots, knock=False,
+          year=2)
+    with f.phase(2):
+        label(f, tx(2024.5), GT - 16, "AY 2024")
     return f
 
 
 def _claims(f, cid, claims, end_mark, name):
     """Claims as an accident dot carried right to a later date; the 2024 square
     solid holds the ones whose end date falls in it."""
+    # how it plays: the accidents happen (1); each claim is carried right to
+    # its later date (2); the year sweeps across (3); the claims whose later
+    # date falls in it are counted, whatever year their accident was (4)
     def marks(colour):
         for a, acc, end in claims:
             x0, y = _on_policy(a, acc)
             x1 = tx(end)
-            f.line(x0 + 7, y, x1 - 7, y, cls="", stroke=colour, stroke_width="2.5")
             if colour == INK:
-                f.circle(x0, y, 5.5, fill=SURF, stroke=INK, stroke_width="2.5")
+                with f.phase(2), f.motion("D", dur=0.45, gap=0.32):
+                    f.line(x0 + 7, y, x1 - 7, y, cls="", stroke=colour, stroke_width="2.5")
+                with f.phase(1), f.motion("P", gap=0.2):
+                    f.circle(x0, y, 5.5, fill=SURF, stroke=INK, stroke_width="2.5")
+                with f.phase(2), f.motion("P", gap=0.15):
+                    end_mark(x1, y, colour)
             else:
-                f.circle(x0, y, 5.5, fill="none", stroke=SURF, stroke_width="2.5")
-            end_mark(x1, y, colour)
-    _grid(f, cid, region=_year_square(2024), inside=marks, outside=marks, knock=False)
-    label(f, tx(2024.5), GT - 16, name)
+                with f.phase(4):
+                    with f.motion("F", gap=0):
+                        f.line(x0 + 7, y, x1 - 7, y, cls="", stroke=colour,
+                               stroke_width="2.5")
+                        f.circle(x0, y, 5.5, fill="none", stroke=SURF, stroke_width="2.5")
+                    with f.motion("P", gap=0.3):
+                        end_mark(x1, y, colour)
+    _grid(f, cid, region=_year_square(2024), inside=marks, outside=marks, knock=False,
+          year=3)
+    with f.phase(3):
+        label(f, tx(2024.5), GT - 16, name)
 
 
 @mass("Report Year", "The square of time with each claim carried from its accident to "
@@ -179,8 +223,10 @@ def report_year():
               (2023.5, 2024.4, 2025.2), (2025.0, 2025.35, 2025.8),
               (2024.5, 2024.6, 2024.9)]
     _claims(f, "e5ry", claims, end, "RY 2024")
-    _tag(f, tx(2025.35), ty(0.35) - 14, "accident")
-    _tag(f, tx(2025.8) + 6, ty(0.35) + 28, "report", anchor="end")
+    with f.phase(1):
+        _tag(f, tx(2025.35), ty(0.35) - 14, "accident")
+    with f.phase(2):
+        _tag(f, tx(2025.8) + 6, ty(0.35) + 28, "report", anchor="end")
     return f
 
 
@@ -196,8 +242,10 @@ def close_year():
               (2024.0, 2024.75, 2025.45), (2024.0, 2024.15, 2024.85),
               (2025.0, 2025.3, 2025.85)]
     _claims(f, "e5cl", claims, end, "Close Year 2024")
-    _tag(f, tx(2025.3) + 2, ty(0.3) - 16, "accident")
-    _tag(f, tx(2025.85) + 6, ty(0.3) + 30, "closed", anchor="end")
+    with f.phase(1):
+        _tag(f, tx(2025.3) + 2, ty(0.3) - 16, "accident")
+    with f.phase(2):
+        _tag(f, tx(2025.85) + 6, ty(0.3) + 30, "closed", anchor="end")
     return f
 
 
@@ -208,22 +256,31 @@ def ratemaking_data_organization():
     f = vcard()
     band = [(tx(2024), GB), (tx(2025), GB), (tx(2026), GT), (tx(2025), GT)]
 
+    # the calendar or accident year is the square, swept across 2024; it closes
+    # at 31 December; the policy year starts on the same day but follows its
+    # policies' terms, so its band runs on through the year end to the end of 2025
     def py_band(colour):
         if colour == INK:
-            f.polygon(band, fill=hatch(f), stroke=INK, stroke_width="2.5",
-                      stroke_linejoin="round")
+            with f.phase(3), f.motion("W", dur=1.5, gap=0):
+                f.polygon(band, fill=hatch(f), stroke=INK, stroke_width="2.5",
+                          stroke_linejoin="round")
     def py_edge(colour):
-        f.line(tx(2024), GB, tx(2025), GT, cls="", stroke=colour, stroke_width="3")
-    _grid(f, "e5rdo", region=_year_square(2024), outside=py_band, inside=py_edge)
-    label(f, tx(2024.5), GT - 16, "CY · AY 2024")
-    label(f, tx(2025.62), GT - 16, "PY 2024")
-    label(f, tx(2025), GB + 50, "Dec 31, 2024", size=11)
-    f.line(tx(2025), GB + 4, tx(2025), GB + 34, cls="", stroke=INK, stroke_width="2",
-           stroke_dasharray="4 3")
+        with f.phase(3), f.motion("D", dur=0.75):
+            f.line(tx(2024), GB, tx(2025), GT, cls="", stroke=colour, stroke_width="3")
+    _grid(f, "e5rdo", region=_year_square(2024), outside=py_band, inside=py_edge,
+          year=1)
+    with f.phase(1):
+        label(f, tx(2024.5), GT - 16, "CY · AY 2024")
+    with f.phase(3):
+        label(f, tx(2025.62), GT - 16, "PY 2024")
+    with f.phase(2):
+        label(f, tx(2025), GB + 50, "Dec 31, 2024", size=11)
+        f.line(tx(2025), GB + 4, tx(2025), GB + 34, cls="", stroke=INK, stroke_width="2",
+               stroke_dasharray="4 3")
     return f
 
 
-@mass("In-Force", "The square of time cut by a valuation date: the four policies whose "
+@mass("In-Force", "The square of time cut by a valuation date: the policies whose "
       "lines cross it are in force, drawn solid and heavy, the rest dashed")
 def in_force():
     f = vcard()
@@ -231,27 +288,38 @@ def in_force():
     cid = "e5if"
     f.defs.append(f'<clipPath id="{cid}g"><rect x="{GX0}" y="{GT}" '
                   f'width="{GX1 - GX0}" height="{HEIGHT}"/></clipPath>')
+    # the valuation date is one instant, cut down through the square; the
+    # policies run their terms in order, dashed if they miss it and heavy if
+    # they cross it; the crossings are counted
     f.raw(f'<g clip-path="url(#{cid}g)">')
-    for a in POLICIES:
-        live = a <= t < a + 1
-        f.line(tx(a), ty(0), tx(a + 1), ty(1), cls="", stroke=INK,
-               stroke_width="6" if live else "2",
-               **({} if live else {"stroke_dasharray": "4 4"}))
+    with f.phase(2):
+        for a in POLICIES:
+            live = a <= t < a + 1
+            with f.motion("D" if live else "F", dur=0.6, gap=0.3 if live else 0.2):
+                f.line(tx(a), ty(0), tx(a + 1), ty(1), cls="", stroke=INK,
+                       stroke_width="6" if live else "2",
+                       **({} if live else {"stroke_dasharray": "4 4"}))
     f.raw('</g>')
-    for y in (GB, GT):
-        baseline(f, GX0, GX1, y)
-    for yr in (2024, 2025, 2026):
-        f.line(tx(yr), GT, tx(yr), GB, cls="", stroke=INK, stroke_width="2")
+    with f.together():
+        for y in (GB, GT):
+            baseline(f, GX0, GX1, y)
+        for yr in (2024, 2025, 2026):
+            f.line(tx(yr), GT, tx(yr), GB, cls="", stroke=INK, stroke_width="2")
     x = tx(t)
-    f.line(x, GT - 26, x, GB + 8, cls="", stroke=INK, stroke_width="3")
-    for a in POLICIES:
-        if a <= t < a + 1:
-            f.circle(x, ty(t - a), 6, fill=SURF, stroke=INK, stroke_width="3")
-    label(f, x, GT - 36, "valuation date")
-    for tt, name in ((2023.75, "2023"), (2024.5, "2024"), (2025.5, "2025")):
-        label(f, tx(tt), GB + 24, name, size=12, bold=False)
+    with f.phase(1), f.motion("D", dur=0.8):
+        f.line(x, GT - 26, x, GB + 8, cls="", stroke=INK, stroke_width="3")
+    with f.phase(3), f.motion("P", gap=0.35):
+        for a in POLICIES:
+            if a <= t < a + 1:
+                f.circle(x, ty(t - a), 6, fill=SURF, stroke=INK, stroke_width="3")
+    with f.phase(1):
+        label(f, x, GT - 36, "valuation date")
+    with f.together():
+        for tt, name in ((2023.75, "2023"), (2024.5, "2024"), (2025.5, "2025")):
+            label(f, tx(tt), GB + 24, name, size=12, bold=False)
     n = sum(1 for a in POLICIES if a <= t < a + 1)
-    label(f, x, GB + 46, f"{n} in force", size=12)
+    with f.phase(3), f.emph(1.2):
+        label(f, x, GB + 46, f"{n} in force", size=12)
     return f
 
 
@@ -274,46 +342,63 @@ MID_E, MID_U = (START + YE) / 2, (YE + END) / 2
 MID_Y = BAR_TOP + BAR_H / 2
 
 
-def _calendar(f, date_row=BAR_TOP - 16):
-    baseline(f, PX0, PX1, AXY)
-    for m in (0, 12, 24):
-        f.line(mx(m), AXY, mx(m), AXY + 7, cls="", stroke=INK, stroke_width="2")
-    label(f, mx(6), AXY + 24, "2024", size=12, bold=False)
-    label(f, mx(18), AXY + 24, "2025", size=12, bold=False)
+def _calendar(f, date_row=BAR_TOP - 16, written=1, year_end=1):
+    """The two years, as the setting; the day the policy was written and the
+    year end that cuts it arrive in the steps `written` and `year_end`."""
+    with f.together():
+        baseline(f, PX0, PX1, AXY)
+        for m in (0, 12, 24):
+            f.line(mx(m), AXY, mx(m), AXY + 7, cls="", stroke=INK, stroke_width="2")
+        label(f, mx(6), AXY + 24, "2024", size=12, bold=False)
+        label(f, mx(18), AXY + 24, "2025", size=12, bold=False)
     # the year end, through the policy, and the day it was written
-    f.line(YE, date_row + 6, YE, AXY, cls="", stroke=INK, stroke_width="2",
-           stroke_dasharray="5 4")
-    label(f, YE + 4, date_row, "Dec 31", size=11, anchor="start")
-    label(f, START, date_row, "May 1", size=11)
+    with f.phase(year_end):
+        f.line(YE, date_row + 6, YE, AXY, cls="", stroke=INK, stroke_width="2",
+               stroke_dasharray="5 4")
+        label(f, YE + 4, date_row, "Dec 31", size=11, anchor="start")
+    with f.phase(written):
+        label(f, START, date_row, "May 1", size=11)
 
 
-def _policy(f, earned="solid", unearned="out"):
+def _policy(f, earned="solid", unearned="out", play=((2, "R", {}), (3, None, {})),
+            cut=2):
+    """`play` is (step, motion, options) for the earned part and for the rest."""
     y, h = BAR_TOP, BAR_H
-    for x0, x1, kind in ((START, YE, earned), (YE, END, unearned)):
-        if kind == "solid":
-            f.rect(x0, y, x1 - x0, h, fill=INK)
-        elif kind == "hatch":
-            f.rect(x0, y, x1 - x0, h, fill=hatch(f), stroke=INK, stroke_width="2.5")
-        else:
-            f.rect(x0, y, x1 - x0, h, fill="none", stroke=INK, stroke_width="2.5")
+    for (x0, x1, kind), (step, how, opts) in zip(
+            ((START, YE, earned), (YE, END, unearned)), play):
+        with f.phase(step), f.motion(how, **opts):
+            if kind == "solid":
+                f.rect(x0, y, x1 - x0, h, fill=INK)
+            elif kind == "hatch":
+                f.rect(x0, y, x1 - x0, h, fill=hatch(f), stroke=INK, stroke_width="2.5")
+            else:
+                f.rect(x0, y, x1 - x0, h, fill="none", stroke=INK, stroke_width="2.5")
     if earned == "solid" and unearned == "solid":
-        knockout_lines(f, xs=[YE], box=(START, y, END, y + h), width=3)
+        with f.phase(cut):
+            knockout_lines(f, xs=[YE], box=(START, y, END, y + h), width=3)
 
 
 @mass("Written Premium", "A $600 annual policy written on 1 May 2024 as one solid bar: "
       "the whole $600 is written in 2024, though four months of its term fall in 2025")
 def written_premium():
     f = vcard()
-    _calendar(f)
-    _policy(f, earned="solid", unearned="solid")
-    label(f, MID_E, MID_Y + 6, "400", on_ink=True)
-    label(f, MID_U, MID_Y + 6, "200", on_ink=True)
+    # on 1 May the whole policy is there at once; the year end cuts its term
+    # into 400 and 200; the bracket still takes both: all 600 is written in 2024
+    _calendar(f, written=1, year_end=2)
+    _policy(f, earned="solid", unearned="solid",
+            play=((1, "U", dict(dur=0.7, gap=0)), (1, "U", dict(dur=0.7))), cut=2)
+    with f.phase(2):
+        label(f, MID_E, MID_Y + 6, "400", on_ink=True)
+        label(f, MID_U, MID_Y + 6, "200", on_ink=True)
     # the whole bar, written on its first day
     yb = BAR_TOP - 48
-    f.line(START, yb, END, yb, cls="", stroke=INK, stroke_width="2")
-    for x in (START, END):
-        f.line(x, yb, x, yb + 10, cls="", stroke=INK, stroke_width="2")
-    label(f, (START + END) / 2, yb - 12, "written 600", size=14)
+    with f.phase(3):
+        with f.together():
+            f.line(START, yb, END, yb, cls="", stroke=INK, stroke_width="2")
+            for x in (START, END):
+                f.line(x, yb, x, yb + 10, cls="", stroke=INK, stroke_width="2")
+        with f.emph(1.15):
+            label(f, (START + END) / 2, yb - 12, "written 600", size=14)
     return f
 
 
@@ -322,11 +407,17 @@ def written_premium():
       "still to come an outline")
 def earned_premium():
     f = vcard()
+    # the policy starts on 1 May and the year ends on 31 December; the solid
+    # runs from one to the other as the months go by, and that is the 400
+    # earned; the rest of the term is still an outline
     _calendar(f)
-    _policy(f)
-    label(f, MID_E, MID_Y, "400", on_ink=True, size=16)
-    label(f, MID_E, MID_Y + 22, "earned", on_ink=True, size=12)
-    label(f, MID_U, MID_Y + 6, "200", size=12)
+    _policy(f, play=((2, "R", dict(dur=1.4, gap=1.2)), (3, None, {})))
+    with f.phase(2):
+        with f.emph(1.2):
+            label(f, MID_E, MID_Y, "400", on_ink=True, size=16)
+        label(f, MID_E, MID_Y + 22, "earned", on_ink=True, size=12)
+    with f.phase(3):
+        label(f, MID_U, MID_Y + 6, "200", size=12)
     return f
 
 
@@ -335,11 +426,17 @@ def earned_premium():
       "still owed in 2025 hatched")
 def unearned_premium():
     f = vcard()
+    # the solid runs from 1 May to the year end as the months go by: 400
+    # earned; the four months of term left after the valuation date are then
+    # hatched, the 200 still owed
     _calendar(f)
-    _policy(f, unearned="hatch")
-    label(f, MID_E, MID_Y + 6, "400", on_ink=True)
-    label(f, END + 10, MID_Y, "200", anchor="start", size=16)
-    label(f, END + 10, MID_Y + 22, "unearned", anchor="start", size=12)
+    _policy(f, unearned="hatch", play=((2, "R", dict(dur=1.1, gap=0.9)), (3, "W", dict(dur=0.9, gap=0.7))))
+    with f.phase(2):
+        label(f, MID_E, MID_Y + 6, "400", on_ink=True)
+    with f.phase(3):
+        with f.emph(1.2):
+            label(f, END + 10, MID_Y, "200", anchor="start", size=16)
+        label(f, END + 10, MID_Y + 22, "unearned", anchor="start", size=12)
     return f
 
 
@@ -347,12 +444,19 @@ def unearned_premium():
       "0.67 of a car-year earned by the year end, solid, and 0.33 still to come")
 def earned_exposure():
     f = vcard()
+    # one car is insured from 1 May; the solid runs to the year end as the
+    # months go by, eight of the twelve: 0.67 of a car-year earned; the rest
+    # of the term is still an outline
     _calendar(f)
-    _policy(f)
-    label(f, MID_E, MID_Y, "0.67", on_ink=True, size=16)
-    label(f, MID_E, MID_Y + 22, "car-years", on_ink=True, size=11)
-    label(f, MID_U, MID_Y + 6, "0.33", size=11)
-    car(f, (START + END) / 2, BAR_TOP - 62, 70)
+    _policy(f, play=((2, "R", dict(dur=1.4, gap=1.2)), (3, None, {})))
+    with f.phase(2):
+        with f.emph(1.2):
+            label(f, MID_E, MID_Y, "0.67", on_ink=True, size=16)
+        label(f, MID_E, MID_Y + 22, "car-years", on_ink=True, size=11)
+    with f.phase(3):
+        label(f, MID_U, MID_Y + 6, "0.33", size=11)
+    with f.phase(1):
+        car(f, (START + END) / 2, BAR_TOP - 62, 70)
     return f
 
 
@@ -367,23 +471,33 @@ def ratemaking():
     base, top = 352, 96
     k = (base - top) / IND_RATE
     x1, w = 56, 80
-    f.rect(x1, top, w, base - top, fill=INK)
-    label(f, x1 + w / 2, (top + base) / 2 + 6, "558", on_ink=True, size=16)
-    label(f, x1 + w / 2, top - 12, "rate", size=13)
+    # what the rate must pay for is piled up, loss, then expenses, then profit;
+    # the rate is set equal to it: its bar rises until it stands level
+    with f.phase(3):
+        with f.motion("U", dur=1.1, gap=0.9):
+            f.rect(x1, top, w, base - top, fill=INK)
+        with f.emph(1.2):
+            label(f, x1 + w / 2, (top + base) / 2 + 6, "558", on_ink=True, size=16)
+        label(f, x1 + w / 2, top - 12, "rate", size=13)
     xe = 176
-    for dy in (-6, 6):
-        f.line(xe - 14, (top + base) / 2 + dy, xe + 2, (top + base) / 2 + dy,
-               cls="", stroke=INK, stroke_width="3")
+    with f.phase(2), f.together():
+        for dy in (-6, 6):
+            f.line(xe - 14, (top + base) / 2 + dy, xe + 2, (top + base) / 2 + dy,
+                   cls="", stroke=INK, stroke_width="3")
     x2 = 196
     y = base
     for value, name in ((PP, "loss & LAE"), (EXPENSES, "expenses"), (PROFIT, "profit")):
         h = value * k
-        f.rect(x2, y - h, w, h, fill="none", stroke=INK, stroke_width="2.5")
-        if h > 30:
-            label(f, x2 + w / 2, y - h / 2 + 6, f"{value:,.0f}", size=13)
-            label(f, x2 + w / 2, y - h / 2 + 24, name, size=10, bold=False)
-        else:
-            label(f, x2 + w / 2, y - h - 10, f"{name} {value:,.0f}", size=11)
+        with f.phase(1):
+            with f.motion("U", dur=0.55, gap=0.4):
+                f.rect(x2, y - h, w, h, fill="none", stroke=INK, stroke_width="2.5")
+            if h > 30:
+                with f.together():
+                    label(f, x2 + w / 2, y - h / 2 + 6, f"{value:,.0f}", size=13)
+                    label(f, x2 + w / 2, y - h / 2 + 24, name, size=10, bold=False)
+            else:
+                label(f, x2 + w / 2, y - h - 10, f"{name} {value:,.0f}", size=11)
+            f.beat(0.25)
         y -= h
     return f
 
@@ -395,16 +509,30 @@ def exposure_base():
     base = 330
     blk, w = 52, 44
     xs = [74, 144, 214, 284]
+    # one car for one year; it is one block of 360; each car-year more is the
+    # stack before it, moved along and grown by one more block of the same size
     baseline(f, 40, 316, base)
     for n, x in enumerate(xs, start=1):
-        f.rect(x - w / 2, base - n * blk, w, n * blk, fill=INK)
-        knockout_lines(f, ys=[base - j * blk for j in range(1, n)],
-                       box=(x - w / 2, 0, x + w / 2, 0), width=3)
-        label(f, x, base + 22, str(n), size=13, bold=False)
-        label(f, x, base - n * blk - 12, f"{360 * n:,}", size=12)
-    label(f, xs[0], base - blk / 2 + 6, "360", on_ink=True, size=11)
+        if n == 1:
+            with f.phase(2), f.motion("U", dur=0.6):
+                f.rect(x - w / 2, base - n * blk, w, n * blk, fill=INK)
+        else:
+            with f.phase(3), f.motion("M", x=xs[n - 2] - x, sy=(n - 1) / n,
+                                      dur=0.7, gap=0.55):
+                f.rect(x - w / 2, base - n * blk, w, n * blk, fill=INK)
+        with f.phase(3):
+            knockout_lines(f, ys=[base - j * blk for j in range(1, n)],
+                           box=(x - w / 2, 0, x + w / 2, 0), width=3)
+        with f.motion("F", gap=0):
+            label(f, x, base + 22, str(n), size=13, bold=False)
+        with f.phase(2 if n == 1 else 3):
+            label(f, x, base - n * blk - 12, f"{360 * n:,}", size=12)
+            f.beat(0.3)
+    with f.phase(2):
+        label(f, xs[0], base - blk / 2 + 6, "360", on_ink=True, size=11)
     label(f, 178, base + 46, "car-years", size=12)
-    car(f, 74, 136, 64)
+    with f.phase(1):
+        car(f, 74, 136, 64)
     return f
 
 
@@ -416,18 +544,27 @@ def line_of_business():
     rows = [("Personal auto", car, 52, 7.3), ("Homeowners", house, 40, 12.5),
             ("Workers comp", person, 40, -2.4), ("Liability", tower, 38, 4.1)]
     xz, scale = 160, 8.5
+    # one line of business at a time: the line is named, then its own rate
+    # change runs out from zero, to the right for an increase, to the left
+    # for the cut
     f.line(xz, 76, xz, 384, cls="", stroke=INK, stroke_width="2")
     for i, (name, icon, size, chg) in enumerate(rows):
         y = 104 + i * 78
-        icon(f, 62, y - 6, size)
-        label(f, 62, y + 34, name, size=10)
-        w = abs(chg) * scale
-        if chg > 0:
-            f.rect(xz, y - 14, w, 28, fill=INK)
-            label(f, xz + w + 8, y + 6, f"+{chg:.1f}%", anchor="start", size=12)
-        else:
-            f.rect(xz - w, y - 14, w, 28, fill=hatch(f), stroke=INK, stroke_width="2")
-            label(f, xz + 8, y + 6, f"−{-chg:.1f}%", anchor="start", size=12)
+        with f.phase(1):
+            if i:
+                f.beat(0.35)
+            icon(f, 62, y - 6, size)
+            label(f, 62, y + 34, name, size=10)
+            w = abs(chg) * scale
+            if chg > 0:
+                with f.motion("R", dur=0.6, gap=0.45):
+                    f.rect(xz, y - 14, w, 28, fill=INK)
+                label(f, xz + w + 8, y + 6, f"+{chg:.1f}%", anchor="start", size=12)
+            else:
+                with f.motion("L", dur=0.6, gap=0.45):
+                    f.rect(xz - w, y - 14, w, 28, fill=hatch(f), stroke=INK,
+                           stroke_width="2")
+                label(f, xz + 8, y + 6, f"−{-chg:.1f}%", anchor="start", size=12)
     return f
 
 
@@ -442,20 +579,29 @@ def homogeneity():
     homo = [345, 372, 352, 368, 355]
     mixed = [150, 560, 230, 520, 340]
     w, gap = 22, 8
+    # the homogeneous group's risks rise one by one, all to about the same
+    # height; one rate is drawn across at 360 and fits them; the mixed group's
+    # risks then rise against the same line, far over it and far under it
     for g, (vals, x0, solid) in enumerate(((homo, 34, True), (mixed, 196, False))):
         for j, v in enumerate(vals):
             x = x0 + j * (w + gap)
             h = v * k
             if solid:
-                f.rect(x, base - h, w, h, fill=INK)
+                with f.phase(1), f.motion("U", gap=0.16):
+                    f.rect(x, base - h, w, h, fill=INK)
             else:
-                f.rect(x, base - h, w, h, fill="none", stroke=INK, stroke_width="2.5")
+                with f.phase(3), f.motion("U", gap=0.22):
+                    f.rect(x, base - h, w, h, fill="none", stroke=INK, stroke_width="2.5")
     baseline(f, 26, 334, base)
-    f.line(26, rate_y, 334, rate_y, cls="", stroke=INK, stroke_width="2.5",
-           stroke_dasharray="7 4")
-    label(f, 30, rate_y - 22, "rate 360", anchor="start", size=12)
-    label(f, 34 + 2 * (w + gap) + w / 2, base + 24, "homogeneous", size=12)
-    label(f, 196 + 2 * (w + gap) + w / 2, base + 24, "mixed", size=12)
+    with f.phase(2):
+        with f.motion("W", dur=1.0):
+            f.line(26, rate_y, 334, rate_y, cls="", stroke=INK, stroke_width="2.5",
+                   stroke_dasharray="7 4")
+        label(f, 30, rate_y - 22, "rate 360", anchor="start", size=12)
+    with f.phase(1):
+        label(f, 34 + 2 * (w + gap) + w / 2, base + 24, "homogeneous", size=12)
+    with f.phase(3):
+        label(f, 196 + 2 * (w + gap) + w / 2, base + 24, "mixed", size=12)
     return f
 
 
@@ -466,20 +612,33 @@ def net_of_reinsurance():
     gross, ceded = 2850, 800
     x0, x1, y0, h = 34, 326, 150, 64
     xs = x0 + (x1 - x0) * (gross - ceded) / gross
-    f.rect(x0, y0, xs - x0, h, fill=INK)
-    f.rect(xs, y0, x1 - xs, h, fill=hatch(f), stroke=INK, stroke_width="2.5")
-    label(f, (x0 + xs) / 2, y0 + h / 2 + 7, "net 2,050", on_ink=True, size=14)
+    # the insurer and its reinsurer are given, and the gross loss is marked
+    # out; the solid starts as the whole 2,850 and draws back to the 2,050 kept
+    # as the ceded 800 is hatched; that part goes down to the reinsurer; what
+    # is left is net
+    with f.phase(2), f.motion("M", sx=gross / (gross - ceded), origin="0 50%",
+                              dur=1.6, gap=0):
+        f.rect(x0, y0, xs - x0, h, fill=INK)
+    with f.phase(2), f.motion("F", dur=1.6):
+        f.rect(xs, y0, x1 - xs, h, fill=hatch(f), stroke=INK, stroke_width="2.5")
+    with f.phase(4), f.emph(1.15):
+        label(f, (x0 + xs) / 2, y0 + h / 2 + 7, "net 2,050", on_ink=True, size=14)
     # gross: a bracket over the whole bar
     yb = y0 - 16
-    f.line(x0, yb, x1, yb, cls="", stroke=INK, stroke_width="2")
-    for x in (x0, x1):
-        f.line(x, yb, x, yb + 9, cls="", stroke=INK, stroke_width="2")
-    label(f, BCX, yb - 12, "gross 2,850", size=13)
+    with f.phase(1):
+        with f.together():
+            f.line(x0, yb, x1, yb, cls="", stroke=INK, stroke_width="2")
+            for x in (x0, x1):
+                f.line(x, yb, x, yb + 9, cls="", stroke=INK, stroke_width="2")
+        label(f, BCX, yb - 12, "gross 2,850", size=13)
     cx = (xs + x1) / 2
-    f.arrow(cx, y0 + h + 34, cx, 282, colour=INK, width=2)
-    tower(f, (x0 + xs) / 2, 320, 70)
-    tower(f, cx, 320, 70, solid=False)
-    label(f, (x0 + xs) / 2, 380, "insurer", size=12)
-    label(f, cx, 380, "reinsurer", size=12)
-    label(f, cx - 10, 252, "ceded 800", size=12, anchor="end")
+    with f.phase(3):
+        f.arrow(cx, y0 + h + 34, cx, 282, colour=INK, width=2)
+    with f.together():
+        tower(f, (x0 + xs) / 2, 320, 70)
+        tower(f, cx, 320, 70, solid=False)
+        label(f, (x0 + xs) / 2, 380, "insurer", size=12)
+        label(f, cx, 380, "reinsurer", size=12)
+    with f.phase(3):
+        label(f, cx - 10, 252, "ceded 800", size=12, anchor="end")
     return f

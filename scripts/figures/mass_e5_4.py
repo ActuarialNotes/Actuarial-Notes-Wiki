@@ -50,8 +50,9 @@ def _hrect(f, x, y, w, h):
     """A hatched rectangle with its ink outline: what is taken off."""
     if w <= 0 or h <= 0:
         return
-    f.rect(x, y, w, h, fill=hatch(f, gap=4.5))
-    f.rect(x, y, w, h, **OUT)
+    with f.together():
+        f.rect(x, y, w, h, fill=hatch(f, gap=4.5))
+        f.rect(x, y, w, h, **OUT)
 
 
 def _hole(f, cx, cy, w, h):
@@ -76,18 +77,25 @@ def territory_ratemaking():
     c = 60
     x0, y0 = BCX - 2.5 * c, BCY - 2.5 * c + 4
     full = c - 12
+    # the map is given; each territory's relativity swells in its cell, the
+    # city centre first and largest, then ring by ring out to the edge
     for i, row in enumerate(grid):
         for j, rel in enumerate(row):
             cx, cy = x0 + j * c + c / 2, y0 + i * c + c / 2
-            f.rect(x0 + j * c, y0 + i * c, c, c, **OUT)
+            ring = max(abs(i - 2), abs(j - 2))
+            with f.motion("D", gap=0):
+                f.rect(x0 + j * c, y0 + i * c, c, c, **OUT)
             s = full * rel / 1.45
             if rel == 0.72:
                 # the corner's square sits low, its value above it in the cell
                 cy += 8
-                label(f, cx, y0 + i * c + 14, "0.72", size=10)
-            f.rect(cx - s / 2, cy - s / 2, s, s, fill=INK)
+                with f.phase(4):
+                    label(f, cx, y0 + i * c + 14, "0.72", size=10)
+            with f.phase(1 + ring), f.motion("S", dur=0.7 if ring == 0 else 0.5, gap=0.05):
+                f.rect(cx - s / 2, cy - s / 2, s, s, fill=INK)
             if rel == 1.45:
-                label(f, cx, cy + 5, "1.45", size=12, on_ink=True)
+                with f.phase(1):
+                    label(f, cx, cy + 5, "1.45", size=12, on_ink=True)
     return f
 
 
@@ -105,19 +113,28 @@ def loss_elimination_ratio():
     x0, x1 = 34, 326
     px = lambda v: x0 + (x1 - x0) * v / top_v
     h, gap, y = 22, 9, BY0 + 46
+    # the losses run out one at a time, smallest first; the deductible is drawn
+    # down through them; the first 500 of each is struck out; then the share
     for v in losses:
         cut = min(v, d)
-        _hrect(f, px(0), y, px(cut) - px(0), h)
-        if v > d:
-            f.rect(px(d), y, px(v) - px(d), h, fill=INK)
+        with f.phase(3), f.motion("W", dur=0.5, gap=0.12):
+            f.rect(px(0), y, px(cut) - px(0), h, fill=hatch(f, gap=4.5))
+        with f.phase(1), f.together(), f.motion("R", dur=0.45, gap=0.2):
+            f.rect(px(0), y, px(cut) - px(0), h, **OUT)
+            if v > d:
+                f.rect(px(d), y, px(v) - px(d), h, fill=INK)
         y += h + gap
     bottom = y - gap
-    f.line(px(d), BY0 + 34, px(d), bottom + 6, **DASH)
-    label(f, px(d), BY0 + 27, "d", size=14)
-    label(f, px(d) + 18, BY0 + 27, "34% eliminated", anchor="start", size=13)
-    baseline(f, px(0), x1, bottom + 18)
-    for v in (0, 500, 2000, 3740):
-        _tick(f, px(v), bottom + 18, f"{v:,}")
+    with f.phase(2):
+        with f.motion("D", dur=0.7):
+            f.line(px(d), BY0 + 34, px(d), bottom + 6, **DASH)
+        label(f, px(d), BY0 + 27, "d", size=14)
+    with f.phase(4), f.emph(1.15):
+        label(f, px(d) + 18, BY0 + 27, "34% eliminated", anchor="start", size=13)
+    with f.together():
+        baseline(f, px(0), x1, bottom + 18)
+        for v in (0, 500, 2000, 3740):
+            _tick(f, px(v), bottom + 18, f"{v:,}")
     return f
 
 
@@ -130,15 +147,26 @@ def deductible_rating():
     px = lambda v: x0 + (x1 - x0) * v
     h = 78
     y1, y2 = 118, 248
-    f.rect(px(0), y1, px(1) - px(0), h, fill=INK)
-    label(f, px(0.5), y1 + h / 2 + 6, "1.000", size=15, on_ink=True)
-    label(f, px(0), y1 - 12, "full coverage", anchor="start", size=13)
+    # the full-coverage premium is given; the same bar comes down for the
+    # deductible policy, the losses the deductible eliminates are struck off its
+    # front, and what is left is the relativity
+    with f.phase(1):
+        with f.motion("R", dur=0.7):
+            f.rect(px(0), y1, px(1) - px(0), h, fill=INK)
+        label(f, px(0.5), y1 + h / 2 + 6, "1.000", size=15, on_ink=True)
+        label(f, px(0), y1 - 12, "full coverage", anchor="start", size=13)
     ler = 0.135
-    _hrect(f, px(0), y2, px(ler) - px(0), h)
-    f.rect(px(ler), y2, px(1) - px(ler), h, fill=INK)
-    label(f, (px(ler) + px(1)) / 2, y2 + h / 2 + 6, "0.865", size=15, on_ink=True)
-    label(f, px(0), y2 - 12, "250 deductible", anchor="start", size=13)
-    label(f, px(ler / 2), y2 + h + 28, "LER 0.135", anchor="start", size=13)
+    with f.phase(3), f.motion("W", dur=0.8):
+        f.rect(px(0), y2, px(ler) - px(0), h, fill=hatch(f, gap=4.5))
+    with f.phase(2), f.together(), f.motion("M", y=y1 - y2, dur=1.0):
+        f.rect(px(0), y2, px(ler) - px(0), h, **OUT)
+        f.rect(px(ler), y2, px(1) - px(ler), h, fill=INK)
+    with f.phase(4), f.emph(1.2):
+        label(f, (px(ler) + px(1)) / 2, y2 + h / 2 + 6, "0.865", size=15, on_ink=True)
+    with f.phase(2):
+        label(f, px(0), y2 - 12, "250 deductible", anchor="start", size=13)
+    with f.phase(3):
+        label(f, px(ler / 2), y2 + h + 28, "LER 0.135", anchor="start", size=13)
     return f
 
 
@@ -153,20 +181,34 @@ def increased_limits():
     w, step = 36, 52
     x0 = BCX - (5 * step) / 2
     prev = 1.0
+    # every limit holds the basic limit; then, limit by limit, the stack of
+    # layers comes across from the limit before and grows by one more layer,
+    # each new layer thinner than the last
     for i, (name, ilf) in enumerate(pts):
         cx = x0 + i * step
-        f.rect(cx - w / 2, base - k, w, k, fill=INK)
+        with f.phase(1), f.motion("U", dur=0.45, gap=0.04):
+            f.rect(cx - w / 2, base - k, w, k, fill=INK)
         if ilf > 1:
-            f.rect(cx - w / 2, base - k * ilf, w, k * (ilf - 1), **OUT)
+            with f.phase(2), f.motion("M", x=-step, sy=(prev - 1) / (ilf - 1), dur=0.7,
+                                      gap=0.45):
+                f.rect(cx - w / 2, base - k * ilf, w, k * (ilf - 1), **OUT)
             # the layers below this limit, cut where each lower limit stood
-            for _, lower in pts[1:i]:
-                f.line(cx - w / 2, base - k * lower, cx + w / 2, base - k * lower,
-                       cls="", stroke=INK, stroke_width="2")
-        label(f, cx, base - k * ilf - 10, f"{ilf:.2f}", size=12)
-        label(f, cx, base + 22, name, size=12, bold=False)
+            with f.phase(2), f.motion("F", gap=0):
+                for _, lower in pts[1:i]:
+                    f.line(cx - w / 2, base - k * lower, cx + w / 2, base - k * lower,
+                           cls="", stroke=INK, stroke_width="2")
+        with f.phase(2 if ilf > 1 else 1), f.motion("F", gap=0.3):
+            if i == len(pts) - 1:
+                with f.emph(1.2):
+                    label(f, cx, base - k * ilf - 10, f"{ilf:.2f}", size=12)
+            else:
+                label(f, cx, base - k * ilf - 10, f"{ilf:.2f}", size=12)
+        with f.phase(1), f.motion("F", gap=0.04):
+            label(f, cx, base + 22, name, size=12, bold=False)
         prev = ilf
     baseline(f, x0 - w / 2 - 6, x0 + 5 * step + w / 2 + 6, base)
-    label(f, x0, base - k / 2 + 6, "basic", size=11, on_ink=True)
+    with f.phase(1):
+        label(f, x0, base - k / 2 + 6, "basic", size=11, on_ink=True)
     return f
 
 
@@ -179,18 +221,30 @@ def coinsurance_rating():
     px = lambda v: x0 + (x1 - x0) * v
     h = 64
     yv = 120
-    f.rect(px(0), yv, px(1) - px(0), h, **OUT)
-    f.rect(px(0), yv, px(0.6) - px(0), h, fill=INK)
-    label(f, px(0.3), yv + h / 2 + 6, "carried 60%", size=13, on_ink=True)
-    f.line(px(0.8), yv - 18, px(0.8), yv + h + 8, **DASH)
-    label(f, px(0.8), yv - 26, "required 80%", size=13)
-    label(f, px(1), yv + h + 24, "home value", anchor="end", size=12, bold=False)
+    # the home's value and the 80% it must be insured to; the 60% carried falls
+    # short; measured against the requirement (60 stretched as 80 is to the
+    # whole) it becomes the 75% of a loss that is paid; the rest is the penalty
+    with f.phase(1):
+        f.rect(px(0), yv, px(1) - px(0), h, **OUT)
+    with f.phase(2), f.motion("R", dur=0.8):
+        f.rect(px(0), yv, px(0.6) - px(0), h, fill=INK)
+    with f.phase(2):
+        label(f, px(0.3), yv + h / 2 + 6, "carried 60%", size=13, on_ink=True)
+    with f.phase(1):
+        f.line(px(0.8), yv - 18, px(0.8), yv + h + 8, **DASH)
+        label(f, px(0.8), yv - 26, "required 80%", size=13)
+        label(f, px(1), yv + h + 24, "home value", anchor="end", size=12, bold=False)
     yl = 262
-    f.rect(px(0), yl, px(0.75) - px(0), h, fill=INK)
-    _hrect(f, px(0.75), yl, px(1) - px(0.75), h)
-    label(f, px(0.375), yl + h / 2 + 6, "pays 75%", size=13, on_ink=True)
-    label(f, px(0), yl - 12, "a loss", anchor="start", size=13)
-    label(f, px(0.875), yl + h + 24, "25%", size=13)
+    with f.phase(3), f.motion("M", y=yv - yl, sx=0.6 / 0.75, origin="0 100%", dur=1.2):
+        f.rect(px(0), yl, px(0.75) - px(0), h, fill=INK)
+    with f.phase(4), f.motion("W", dur=0.7):
+        _hrect(f, px(0.75), yl, px(1) - px(0.75), h)
+    with f.phase(3), f.emph(1.15):
+        label(f, px(0.375), yl + h / 2 + 6, "pays 75%", size=13, on_ink=True)
+    with f.phase(3):
+        label(f, px(0), yl - 12, "a loss", anchor="start", size=13)
+    with f.phase(4):
+        label(f, px(0.875), yl + h + 24, "25%", size=13)
     return f
 
 
@@ -211,23 +265,40 @@ def commercial_lines_rating():
     top = base - 100_000 * k
     xs = [70, 180, 290]
     values = [100_000, 88_000, 83_600]
-    _manual_line(f, top)
-    f.rect(xs[0] - w / 2, top, w, base - top, **OUT)
-    label(f, xs[0], top + 26, "100,000", size=12)
-    for x, v in zip(xs[1:], values[1:]):
+    # the manual premium stands; each modifier's arrow moves, then the premium
+    # steps across at its old height and shrinks by the factor, the credit
+    # opening above it; the second lands on the standard premium
+    with f.phase(1):
+        _manual_line(f, top)
+        f.rect(xs[0] - w / 2, top, w, base - top, **OUT)
+        label(f, xs[0], top + 26, "100,000", size=12)
+    for n, (x, v) in enumerate(zip(xs[1:], values[1:])):
         h = v * k
-        _hrect(f, x - w / 2, top, w, base - h - top)
-        f.rect(x - w / 2, base - h, w, h, fill=INK)
-        label(f, x, base - h + 24, f"{v:,}", size=12, on_ink=True)
+        before = values[n]
+        with f.phase(3 + 2 * n), f.together():
+            with f.motion("M", x=xs[n] - x, sy=(100_000 - before) / (100_000 - v),
+                          origin="50% 0", dur=1.1):
+                _hrect(f, x - w / 2, top, w, base - h - top)
+            with f.motion("M", x=xs[n] - x, sy=before / v, dur=1.1):
+                f.rect(x - w / 2, base - h, w, h, fill=INK)
+        with f.phase(3 + 2 * n):
+            if n == 1:
+                with f.emph(1.2):
+                    label(f, x, base - h + 24, f"{v:,}", size=12, on_ink=True)
+            else:
+                label(f, x, base - h + 24, f"{v:,}", size=12, on_ink=True)
     baseline(f, BX0 + 14, BX1 - 14, base)
-    label(f, xs[0], base + 22, "manual", size=12, bold=False)
-    label(f, xs[2], base + 22, "standard", size=12, bold=False)
-    for (xa, xb), mod, name in (((xs[0], xs[1]), "× 0.88", "experience"),
-                                ((xs[1], xs[2]), "× 0.95", "schedule")):
+    with f.phase(1):
+        label(f, xs[0], base + 22, "manual", size=12, bold=False)
+    with f.phase(5):
+        label(f, xs[2], base + 22, "standard", size=12, bold=False)
+    for n, ((xa, xb), mod, name) in enumerate((((xs[0], xs[1]), "× 0.88", "experience"),
+                                               ((xs[1], xs[2]), "× 0.95", "schedule"))):
         xm = (xa + xb) / 2
-        label(f, xm, BY0 + 26, name, size=12)
-        label(f, xm, BY0 + 50, mod, size=13)
-        f.arrow(xa + 6, BY0 + 62, xb - 6, BY0 + 62, colour=INK, width=2)
+        with f.phase(2 + 2 * n):
+            label(f, xm, BY0 + 26, name, size=12)
+            label(f, xm, BY0 + 50, mod, size=13)
+            f.arrow(xa + 6, BY0 + 62, xb - 6, BY0 + 62, colour=INK, width=2)
     return f
 
 
@@ -241,21 +312,36 @@ def experience_rating():
     xs = [72, 180, 288]
     own, z = 0.70, 0.40
     mod = z * own + (1 - z)
-    _manual_line(f, top)
-    f.rect(xs[0] - w / 2, top, w, k, **OUT)
-    f.rect(xs[1] - w / 2, base - k * own, w, k * own, **OUT)
-    _hrect(f, xs[2] - w / 2, top, w, k * (1 - mod))
-    f.rect(xs[2] - w / 2, base - k * mod, w, k * mod, fill=INK)
-    f.line(xs[1] + w / 2 + 4, base - k * own, xs[2] + w / 2, base - k * own,
-           cls="", stroke=SURF, stroke_width="2", stroke_dasharray="5 4")
-    f.line(xs[1] + w / 2 + 4, base - k * own, xs[2] - w / 2, base - k * own, **DASH)
-    label(f, xs[0], top + 28, "1.00", size=14)
-    label(f, xs[1], base - k * own + 28, "0.70", size=14)
-    label(f, xs[2], base - k * mod + 28, "0.88", size=14, on_ink=True)
-    label(f, xs[2], top - 14, "Z = 0.40", size=13)
+    # the manual premium, then the risk's own experience and the level it
+    # points to; the mod starts at the manual 1.00 and sinks toward that level,
+    # stopping Z = 40% of the way, the credit opening above it
+    with f.phase(1):
+        _manual_line(f, top)
+        f.rect(xs[0] - w / 2, top, w, k, **OUT)
+    with f.phase(2), f.motion("U", dur=0.7):
+        f.rect(xs[1] - w / 2, base - k * own, w, k * own, **OUT)
+    with f.phase(4), f.together():
+        with f.motion("M", sy=0, origin="50% 0", dur=1.4):
+            _hrect(f, xs[2] - w / 2, top, w, k * (1 - mod))
+        with f.motion("M", sy=1 / mod, dur=1.4):
+            f.rect(xs[2] - w / 2, base - k * mod, w, k * mod, fill=INK)
+    with f.phase(4), f.motion("F"):
+        f.line(xs[1] + w / 2 + 4, base - k * own, xs[2] + w / 2, base - k * own,
+               cls="", stroke=SURF, stroke_width="2", stroke_dasharray="5 4")
+    with f.phase(3), f.motion("D", dur=0.7):
+        f.line(xs[1] + w / 2 + 4, base - k * own, xs[2] - w / 2, base - k * own, **DASH)
+    with f.phase(1):
+        label(f, xs[0], top + 28, "1.00", size=14)
+    with f.phase(2):
+        label(f, xs[1], base - k * own + 28, "0.70", size=14)
+    with f.phase(4), f.emph(1.2):
+        label(f, xs[2], base - k * mod + 28, "0.88", size=14, on_ink=True)
+    with f.phase(3):
+        label(f, xs[2], top - 14, "Z = 0.40", size=13)
     baseline(f, BX0 + 14, BX1 - 14, base)
-    for x, s in zip(xs, ("manual", "own", "mod")):
-        label(f, x, base + 22, s, size=12, bold=False)
+    for n, (x, s) in enumerate(zip(xs, ("manual", "own", "mod"))):
+        with f.phase((1, 2, 4)[n]):
+            label(f, x, base + 22, s, size=12, bold=False)
     return f
 
 
@@ -269,25 +355,38 @@ def schedule_rating():
     px = lambda p: 128 + (p - 82) * 10.5
     row_h, step = 26, 44
     y0 = BY0 + 44
-    f.line(px(100), y0 - 18, px(100), y0 + 5 * step + row_h + 8, **DASH)
-    label(f, px(100), y0 - 26, "1.00", size=13)
+    # from the manual 1.00, each judgment steps the level in turn: a credit
+    # runs left, a debit runs right, each from where the last one stopped; then
+    # the net credit is taken off 1.00 and the modifier is what is left
+    with f.together():
+        f.line(px(100), y0 - 18, px(100), y0 + 5 * step + row_h + 8, **DASH)
+        label(f, px(100), y0 - 26, "1.00", size=13)
     level = 100
     for i, (name, pts) in enumerate(items):
         y = y0 + i * step
         lo, hi = sorted((level, level + pts))
-        if pts < 0:
-            _hrect(f, px(lo), y, px(hi) - px(lo), row_h)
-        else:
-            f.rect(px(lo), y, px(hi) - px(lo), row_h, fill=INK)
-        label(f, 116, y + row_h / 2 + 5, name, anchor="end", size=12, bold=False)
-        level += pts
-        f.line(px(level), y + row_h, px(level), y + step, cls="", stroke=INK,
-               stroke_width="2")
+        with f.phase(1):
+            f.beat(0.25)
+            if pts < 0:
+                with f.motion("L", dur=0.5, gap=0.1):
+                    _hrect(f, px(lo), y, px(hi) - px(lo), row_h)
+            else:
+                with f.motion("R", dur=0.5, gap=0.1):
+                    f.rect(px(lo), y, px(hi) - px(lo), row_h, fill=INK)
+            label(f, 116, y + row_h / 2 + 5, name, anchor="end", size=12, bold=False)
+            level += pts
+            with f.motion("D", dur=0.3):
+                f.line(px(level), y + row_h, px(level), y + step, cls="", stroke=INK,
+                       stroke_width="2")
     y = y0 + 5 * step
-    _hrect(f, px(level), y, px(100) - px(level), row_h)
-    f.rect(px(83), y, px(level) - px(83), row_h, fill=INK)
-    label(f, 116, y + row_h / 2 + 5, "modifier", anchor="end", size=12)
-    label(f, (px(83) + px(level)) / 2, y + row_h / 2 + 5, "0.95", size=13, on_ink=True)
+    with f.phase(2), f.motion("L", dur=0.7, gap=0.5):
+        _hrect(f, px(level), y, px(100) - px(level), row_h)
+    with f.phase(2), f.motion("R", dur=0.7):
+        f.rect(px(83), y, px(level) - px(83), row_h, fill=INK)
+    with f.phase(2):
+        label(f, 116, y + row_h / 2 + 5, "modifier", anchor="end", size=12)
+        with f.emph(1.2):
+            label(f, (px(83) + px(level)) / 2, y + row_h / 2 + 5, "0.95", size=13, on_ink=True)
     return f
 
 
@@ -299,22 +398,34 @@ def retrospective_rating():
     bp, lcf, tm, lo, hi = 100, 1.10, 1.03, 300, 800
     base, k, w = 340, 0.235, 58
     xs = [62, 146, 230]
+    # each insured's premium rises with its own losses, as the formula gives
+    # it; then the plan's minimum and maximum are drawn; the first is lifted to
+    # the minimum, the second stands as charged, the third is cut at the maximum
     for x, loss in zip(xs, (100, 350, 800)):
         r = (bp + loss * lcf) * tm
         charged = min(max(r, lo), hi)
-        f.rect(x - w / 2, base - k * min(r, hi), w, k * min(r, hi), fill=INK)
+        with f.phase(1), f.motion("U", dur=0.6, gap=0.3):
+            f.rect(x - w / 2, base - k * min(r, hi), w, k * min(r, hi), fill=INK)
         if r < lo:
-            f.rect(x - w / 2, base - k * lo, w, k * (lo - r), **OUT)
+            with f.phase(3), f.motion("U", dur=0.7, gap=0.4):
+                f.rect(x - w / 2, base - k * lo, w, k * (lo - r), **OUT)
         if r > hi:
-            _hrect(f, x - w / 2, base - k * r, w, k * (r - hi))
+            with f.phase(3), f.motion("W", dur=0.7, gap=0.4):
+                f.rect(x - w / 2, base - k * r, w, k * (r - hi), fill=hatch(f, gap=4.5))
+            with f.phase(1), f.motion("U", dur=0.25, gap=0.3):
+                f.rect(x - w / 2, base - k * r, w, k * (r - hi), **OUT)
         label(f, x, base + 22, f"{loss}", size=12, bold=False)
         if lo < r < hi:
-            label(f, x, base - k * charged + 24, f"{charged:,.0f}", size=12, on_ink=True)
+            with f.phase(3), f.motion("F", gap=0.4):
+                label(f, x, base - k * charged + 24, f"{charged:,.0f}", size=12, on_ink=True)
     for v, s in ((lo, "min 300"), (hi, "max 800")):
-        f.line(BX0 + 10, base - k * v, BX1 - 4, base - k * v, **DASH)
-        label(f, BX1 - 2, base - k * v - 9, s, anchor="end", size=12)
-    baseline(f, BX0 + 10, BX1 - 4, base)
-    label(f, BX0 + 10, base + 44, "own losses", anchor="start", size=12, bold=False)
+        with f.phase(2):
+            with f.motion("D", dur=0.6):
+                f.line(BX0 + 10, base - k * v, BX1 - 4, base - k * v, **DASH)
+            label(f, BX1 - 2, base - k * v - 9, s, anchor="end", size=12)
+    with f.together():
+        baseline(f, BX0 + 10, BX1 - 4, base)
+        label(f, BX0 + 10, base + 44, "own losses", anchor="start", size=12, bold=False)
     return f
 
 
@@ -331,21 +442,32 @@ def self_insured_retention():
     R = 250
     base, k = 344, 262 / 1150
     w, step, x0 = 20, 26, 38
+    # the retention is drawn first; the claims come one at a time, each solid
+    # up to the line and only then, if it is larger, outlined above it; then who
+    # pays each part: the entity below the line, the excess insurer above
     for i, v in enumerate(claims):
         cx = x0 + i * step
         lo = min(v, R)
-        f.rect(cx - w / 2, base - k * lo, w, k * lo, fill=INK)
-        if v > R:
-            f.rect(cx - w / 2, base - k * v, w, k * (v - R), **OUT)
+        with f.phase(2):
+            with f.motion("U", dur=0.4, gap=0.2):
+                f.rect(cx - w / 2, base - k * lo, w, k * lo, fill=INK)
+            if v > R:
+                with f.motion("U", dur=0.45, gap=0.2):
+                    f.rect(cx - w / 2, base - k * v, w, k * (v - R), **OUT)
     yr = base - k * R
-    f.line(BX0 + 6, yr, BX1 - 6, yr, **DASH)
+    with f.phase(1), f.motion("D", dur=0.7):
+        f.line(BX0 + 6, yr, BX1 - 6, yr, **DASH)
     baseline(f, BX0 + 6, BX1 - 6, base)
-    label(f, BX1 - 4, yr - 10, "SIR 250", anchor="end", size=12)
-    building(f, 290, (yr + base) / 2 + 2, 40, solid=True)
-    label(f, 290, base + 26, "entity keeps", size=12)
-    tower(f, 290, yr - 120, 48, solid=False)
-    label(f, 290, yr - 76, "excess", size=12)
-    label(f, 290, yr - 58, "insurer", size=12)
+    with f.phase(1):
+        label(f, BX1 - 4, yr - 10, "SIR 250", anchor="end", size=12)
+    with f.phase(3):
+        building(f, 290, (yr + base) / 2 + 2, 40, solid=True)
+        label(f, 290, base + 26, "entity keeps", size=12)
+    with f.phase(4):
+        tower(f, 290, yr - 120, 48, solid=False)
+        with f.together():
+            label(f, 290, yr - 76, "excess", size=12)
+            label(f, 290, yr - 58, "insurer", size=12)
     return f
 
 
@@ -359,25 +481,33 @@ def reinsurance():
     R, L = 500, 1500
     base, k = 344, 262 / 2600
     w, step, x0 = 22, 30, 36
+    # the treaty's two lines are drawn first; the claims come one at a time,
+    # each climbing through the layers: outlined up to the retention, solid
+    # through the reinsured layer, hatched past the limit; then who holds each
     for i, v in enumerate(claims):
         cx = x0 + i * step
         a = min(v, R)
-        f.rect(cx - w / 2, base - k * a, w, k * a, **OUT)
-        if v > R:
-            b = min(v, R + L)
-            f.rect(cx - w / 2, base - k * b, w, k * (b - R), fill=INK)
-        if v > R + L:
-            _hrect(f, cx - w / 2, base - k * v, w, k * (v - R - L))
-    for v in (R, R + L):
-        f.line(BX0 + 6, base - k * v, BX1 - 6, base - k * v, **DASH)
+        with f.phase(2), f.motion("U", dur=0.4, gap=0.2):
+            f.rect(cx - w / 2, base - k * a, w, k * a, **OUT)
+            if v > R:
+                b = min(v, R + L)
+                f.rect(cx - w / 2, base - k * b, w, k * (b - R), fill=INK)
+            if v > R + L:
+                _hrect(f, cx - w / 2, base - k * v, w, k * (v - R - L))
+    with f.phase(1), f.motion("D", dur=0.7, gap=0.3):
+        for v in (R, R + L):
+            f.line(BX0 + 6, base - k * v, BX1 - 6, base - k * v, **DASH)
     baseline(f, BX0 + 6, BX1 - 6, base)
-    label(f, BX1 - 4, base - k * R - 9, "retention 500", anchor="end", size=12)
-    label(f, BX1 - 4, base - k * (R + L) - 9, "limit 2,000", anchor="end", size=12)
-    tower(f, 292, base - k * R / 2 + 2, 40, solid=False)
-    label(f, 292, base + 26, "cedant", size=12)
+    with f.phase(1):
+        label(f, BX1 - 4, base - k * R - 9, "retention 500", anchor="end", size=12)
+        label(f, BX1 - 4, base - k * (R + L) - 9, "limit 2,000", anchor="end", size=12)
+    with f.phase(3):
+        tower(f, 292, base - k * R / 2 + 2, 40, solid=False)
+        label(f, 292, base + 26, "cedant", size=12)
     yt = base - k * (R + L / 2) - 12
-    tower(f, 292, yt, 52, solid=True)
-    label(f, 292, yt + 46, "reinsurer", size=12)
+    with f.phase(4):
+        tower(f, 292, yt, 52, solid=True)
+        label(f, 292, yt + 46, "reinsurer", size=12)
     return f
 
 
@@ -393,15 +523,23 @@ def lifetime_value():
     profit = [-34, 22, 30, 26, 21, 16]
     base, k = 300, 1.7
     w, step, x0 = 20, 30, 46
+    # year 1's loss drops below the line, then the five profits rise year by
+    # year; the profits are stacked into one column of 115; the first year's
+    # loss travels across and takes 34 off its top, leaving the lifetime value
     for i, v in enumerate(profit):
         cx = x0 + i * step
         if v < 0:
-            _hrect(f, cx - w / 2, base, w, -v * k)
+            with f.phase(1), f.motion("T", dur=0.6):
+                _hrect(f, cx - w / 2, base, w, -v * k)
         else:
-            f.rect(cx - w / 2, base - v * k, w, v * k, fill=INK)
-            label(f, cx, base + 20, str(i + 1), size=12, bold=False)
-    label(f, x0, base - 9, "1", size=12, bold=False)
-    label(f, x0, base - profit[0] * k + 20, "−34", size=12)
+            with f.phase(2):
+                with f.motion("U", dur=0.45, gap=0.05):
+                    f.rect(cx - w / 2, base - v * k, w, v * k, fill=INK)
+                with f.motion("F", gap=0.13):
+                    label(f, cx, base + 20, str(i + 1), size=12, bold=False)
+    with f.phase(1):
+        label(f, x0, base - 9, "1", size=12, bold=False)
+        label(f, x0, base - profit[0] * k + 20, "−34", size=12)
     label(f, (x0 + x0 + 5 * step) / 2, base + 44, "policy year", size=11, bold=False)
     # the lifetime column: the later profits stacked solid, and the first
     # year's loss cut off their top, hatched, leaving the lifetime value
@@ -409,20 +547,28 @@ def lifetime_value():
     pos = [v for v in profit if v > 0]
     total = sum(pos)
     life = total + profit[0]
-    f.rect(cx - cw / 2, base - life * k, cw, life * k, fill=INK)
-    _hrect(f, cx - cw / 2, base - total * k, cw, -profit[0] * k)
+    with f.phase(3), f.motion("U", dur=0.8, gap=0.55):
+        f.rect(cx - cw / 2, base - life * k, cw, life * k, fill=INK)
+    with f.phase(4), f.motion("M", x=x0 - cx, y=total * k, sx=w / cw, dur=1.3):
+        f.rect(cx - cw / 2, base - total * k, cw, -profit[0] * k, fill=hatch(f, gap=4.5))
+    with f.phase(3), f.motion("U", dur=0.4, gap=0.3):
+        f.rect(cx - cw / 2, base - total * k, cw, -profit[0] * k, **OUT)
     acc, cuts = 0, []
     for v in pos[:-1]:
         acc += v
         if acc < life:
             cuts.append(base - acc * k)
-    knockout_lines(f, ys=cuts, box=(cx - cw / 2, 0, cx + cw / 2, 0))
-    f.line(cx - cw / 2 - 8, base - life * k, cx + cw / 2 + 8, base - life * k, cls="",
-           stroke=INK, stroke_width="2.4", stroke_dasharray="5 4")
-    label(f, cx + cw / 2 + 6, base - total * k - profit[0] * k / 2 + 5, "−34",
-          anchor="start", size=12)
-    label(f, cx + cw / 2 + 6, base - life * k + 22, "81", anchor="start", size=15)
-    label(f, cx, base - total * k - 12, "lifetime", size=12)
+    with f.phase(3):
+        knockout_lines(f, ys=cuts, box=(cx - cw / 2, 0, cx + cw / 2, 0))
+    with f.phase(4):
+        f.line(cx - cw / 2 - 8, base - life * k, cx + cw / 2 + 8, base - life * k, cls="",
+               stroke=INK, stroke_width="2.4", stroke_dasharray="5 4")
+        label(f, cx + cw / 2 + 6, base - total * k - profit[0] * k / 2 + 5, "−34",
+              anchor="start", size=12)
+        with f.emph(1.25):
+            label(f, cx + cw / 2 + 6, base - life * k + 22, "81", anchor="start", size=15)
+    with f.phase(3):
+        label(f, cx, base - total * k - 12, "lifetime", size=12)
     baseline(f, BX0 + 8, BX1 - 8, base)
     return f
 
@@ -439,21 +585,28 @@ def _grid(f, x0, y0, c, labels=True, cell=None, future=True):
     """The running 5×5 triangle: reported cells solid, cells to come hatched.
     `cell(f, x, y, s, i, j)` draws a reported cell another way."""
     s = c - 4
+    # step 1: each accident year is reported across its ages as far as the
+    # valuation date, oldest year first; step 2: the ages still to come
     for i in range(5):
         for j in range(5):
             x, y = x0 + j * c + 2, y0 + i * c + 2
             if i + j <= 4:
-                if cell:
-                    cell(f, x, y, s, i, j)
-                else:
-                    f.rect(x, y, s, s, fill=INK)
+                with f.phase(1), f.motion("R", dur=0.3, gap=0.13):
+                    if j == 0:
+                        f.beat(0.2)
+                    if cell:
+                        cell(f, x, y, s, i, j)
+                    else:
+                        f.rect(x, y, s, s, fill=INK)
             elif future:
-                _hrect(f, x, y, s, s)
+                with f.phase(2), f.motion("W", dur=0.35, gap=0.1):
+                    _hrect(f, x, y, s, s)
     if labels:
-        for j, a in enumerate(AGES):
-            label(f, x0 + j * c + c / 2, y0 - 10, a, size=12, bold=False)
-        for i, a in enumerate(AYS):
-            label(f, x0 - 8, y0 + i * c + c / 2 + 5, a, anchor="end", size=12, bold=False)
+        with f.together():
+            for j, a in enumerate(AGES):
+                label(f, x0 + j * c + c / 2, y0 - 10, a, size=12, bold=False)
+            for i, a in enumerate(AYS):
+                label(f, x0 - 8, y0 + i * c + c / 2 + 5, a, anchor="end", size=12, bold=False)
 
 
 @mass("Loss Reserving", "The running 5×5 reported triangle: accident years down, ages "
@@ -463,8 +616,11 @@ def loss_reserving():
     f = vcard()
     c = 52
     x0, y0 = BCX - 2.5 * c + 22, BY0 + 34
+    # the years and ages; what each accident year has reported so far, year by
+    # year; then the development still to come, which is what reserving estimates
     _grid(f, x0, y0, c)
-    label(f, x0 + 5 * c, y0 + 5 * c + 22, "to estimate", anchor="end", size=13)
+    with f.phase(3), f.emph(1.15):
+        label(f, x0 + 5 * c, y0 + 5 * c + 22, "to estimate", anchor="end", size=13)
     return f
 
 
@@ -480,25 +636,39 @@ def unpaid_claims():
     y_case = y_paid - case * k
     y_top = y_case - ibnr * k
     cx = (x0 + x1) / 2
-    f.rect(x0, y_paid, x1 - x0, paid * k, **OUT)
-    f.rect(x0, y_case, x1 - x0, case * k, fill=INK)
-    _hrect(f, x0, y_top, x1 - x0, ibnr * k)
-    label(f, cx, (y_paid + base) / 2 + 5, "paid", size=12)
-    label(f, cx, (y_case + y_paid) / 2 + 5, "case", size=12, on_ink=True)
-    _hole(f, cx, (y_top + y_case) / 2, 58, 24)
-    label(f, cx, (y_top + y_case) / 2 + 5, "IBNR", size=12)
-    label(f, cx, y_top - 10, "2,850", size=13)
+    # the ultimate is built from the bottom: paid, then case, then IBNR; the
+    # first two are bracketed as reported, and then the last two as unpaid
+    with f.phase(1), f.motion("U", dur=0.6, gap=0.5):
+        f.rect(x0, y_paid, x1 - x0, paid * k, **OUT)
+    with f.phase(2), f.motion("U", dur=0.6, gap=0.5):
+        f.rect(x0, y_case, x1 - x0, case * k, fill=INK)
+    with f.phase(3), f.motion("U", dur=0.7, gap=0.6):
+        _hrect(f, x0, y_top, x1 - x0, ibnr * k)
+    with f.phase(1):
+        label(f, cx, (y_paid + base) / 2 + 5, "paid", size=12)
+    with f.phase(2):
+        label(f, cx, (y_case + y_paid) / 2 + 5, "case", size=12, on_ink=True)
+    with f.phase(3):
+        with f.together():
+            _hole(f, cx, (y_top + y_case) / 2, 58, 24)
+            label(f, cx, (y_top + y_case) / 2 + 5, "IBNR", size=12)
+        label(f, cx, y_top - 10, "2,850", size=13)
 
     def bracket(x, ya, yb, tick):
         f.path(f"M{x + tick:.1f},{ya:.1f} H{x:.1f} V{yb:.1f} H{x + tick:.1f}", cls="",
                fill="none", stroke=INK, stroke_width="2")
 
-    bracket(128, base, y_case, 7)
-    label(f, 120, (base + y_case) / 2 - 2, "reported", anchor="end", size=12)
-    label(f, 120, (base + y_case) / 2 + 16, "1,500", anchor="end", size=12, bold=False)
-    bracket(232, y_paid, y_top, -7)
-    label(f, 240, (y_paid + y_top) / 2 - 2, "unpaid", anchor="start", size=12)
-    label(f, 240, (y_paid + y_top) / 2 + 16, "2,250", anchor="start", size=12, bold=False)
+    with f.phase(4):
+        with f.motion("D", dur=0.7):
+            bracket(128, base, y_case, 7)
+        label(f, 120, (base + y_case) / 2 - 2, "reported", anchor="end", size=12)
+        label(f, 120, (base + y_case) / 2 + 16, "1,500", anchor="end", size=12, bold=False)
+    with f.phase(5):
+        with f.motion("D", dur=0.7):
+            bracket(232, y_paid, y_top, -7)
+        with f.emph(1.15):
+            label(f, 240, (y_paid + y_top) / 2 - 2, "unpaid", anchor="start", size=12)
+        label(f, 240, (y_paid + y_top) / 2 + 16, "2,250", anchor="start", size=12, bold=False)
     return f
 
 
@@ -531,27 +701,38 @@ def reserving_data_organization():
     c = 38
     x0, y0 = BCX - 2.5 * c + 14, BY0 + 22
     s = c - 4
+    # the combined triangle fills cell by cell, every cell a mix of the four
+    # coverages; then one coverage at a time is drawn off along its arrow into
+    # a triangle of its own, and named
     for i in range(5):
         for j in range(5):
             x, y = x0 + j * c + 2, y0 + i * c + 2
             if i + j <= 4:
-                _mixed(f, x, y, s)
+                with f.phase(1), f.together(), f.motion("P", dur=0.35, gap=0.09):
+                    _mixed(f, x, y, s)
             else:
-                f.rect(x + 1, y + 1, s - 2, s - 2, **OUT, stroke_dasharray="4 3")
-    for j, a in enumerate(AGES):
-        label(f, x0 + j * c + c / 2, y0 - 8, a, size=11, bold=False)
-    for i, a in enumerate(AYS):
-        label(f, x0 - 6, y0 + i * c + c / 2 + 5, a, anchor="end", size=11, bold=False)
+                with f.motion("F", gap=0):
+                    f.rect(x + 1, y + 1, s - 2, s - 2, **OUT, stroke_dasharray="4 3")
+    with f.together():
+        for j, a in enumerate(AGES):
+            label(f, x0 + j * c + c / 2, y0 - 8, a, size=11, bold=False)
+        for i, a in enumerate(AYS):
+            label(f, x0 - 6, y0 + i * c + c / 2 + 5, a, anchor="end", size=11, bold=False)
     sc = 20
     ys = 306
     for kk, name in enumerate(["BI", "PD", "Coll", "Comp"]):
         cx = 60 + 80 * kk
-        f.arrow(BCX + 14 + (kk - 1.5) * 30, y0 + 5 * c + 6, cx, ys - 10, colour=INK, width=2)
-        tx = cx - 1.5 * sc
-        for i in range(3):
-            for j in range(3 - i):
-                _cov(f, tx + j * sc + 2, ys + i * sc + 2, sc - 4, kk)
-        label(f, cx, ys + 3 * sc + 18, name, size=12)
+        with f.phase(2 + kk):
+            ax = BCX + 14 + (kk - 1.5) * 30
+            with f.motion("A", x=(ax - cx) * 0.5, y=(y0 + 5 * c + 6 - ys + 10) * 0.5,
+                          dur=0.5, gap=0.35):
+                f.arrow(ax, y0 + 5 * c + 6, cx, ys - 10, colour=INK, width=2)
+            tx = cx - 1.5 * sc
+            with f.together(), f.motion("P", dur=0.4, gap=0.2):
+                for i in range(3):
+                    for j in range(3 - i):
+                        _cov(f, tx + j * sc + 2, ys + i * sc + 2, sc - 4, kk)
+            label(f, cx, ys + 3 * sc + 18, name, size=12)
     return f
 
 
@@ -563,18 +744,31 @@ def underwriting_year():
     s = 136
     x0 = BCX - s
     yb, yt = 300, 300 - s
-    for k in range(2):
-        f.rect(x0 + k * s, yt, s, s, **OUT)
-    f.polygon([(x0, yb), (x0 + s, yb), (x0 + 2 * s, yt), (x0 + s, yt)], fill=INK)
+    # two calendar years; the treaty is bound at the start of the first; the
+    # policies attaching to it through that year sweep in, each running a year
+    # on from its start; the exposure they cover is measured: 24 months
+    with f.together():
+        for k in range(2):
+            f.rect(x0 + k * s, yt, s, s, **OUT)
+    with f.phase(2), f.motion("W", dur=1.5):
+        f.polygon([(x0, yb), (x0 + s, yb), (x0 + 2 * s, yt), (x0 + s, yt)], fill=INK)
     # policies attaching through the year: knocked out of the solid
-    for t in (0.2, 0.4, 0.6, 0.8):
-        f.line(x0 + t * s, yb, x0 + (t + 1) * s, yt, cls="", stroke=SURF, stroke_width="2")
-    for k, y in enumerate(("2024", "2025")):
-        label(f, x0 + (k + 0.5) * s, yb + 22, y, size=12, bold=False)
-    f.line(x0, yb + 40, x0 + 2 * s, yb + 40, cls="", stroke=INK, stroke_width="2")
-    for x in (x0, x0 + 2 * s):
-        f.line(x, yb + 32, x, yb + 48, cls="", stroke=INK, stroke_width="2")
-    label(f, BCX, yb + 66, "24 months", size=13)
-    label(f, x0, yt - 14, "treaty 1/1/2024", anchor="start", size=12)
-    f.line(x0, yt - 6, x0, yb, cls="", stroke=INK, stroke_width="3")
+    with f.phase(2), f.motion("F", gap=0.05):
+        for t in (0.2, 0.4, 0.6, 0.8):
+            f.line(x0 + t * s, yb, x0 + (t + 1) * s, yt, cls="", stroke=SURF, stroke_width="2")
+    with f.together():
+        for k, y in enumerate(("2024", "2025")):
+            label(f, x0 + (k + 0.5) * s, yb + 22, y, size=12, bold=False)
+    with f.phase(3):
+        with f.motion("D", dur=0.9):
+            f.line(x0, yb + 40, x0 + 2 * s, yb + 40, cls="", stroke=INK, stroke_width="2")
+        with f.together():
+            for x in (x0, x0 + 2 * s):
+                f.line(x, yb + 32, x, yb + 48, cls="", stroke=INK, stroke_width="2")
+        with f.emph(1.2):
+            label(f, BCX, yb + 66, "24 months", size=13)
+    with f.phase(1):
+        label(f, x0, yt - 14, "treaty 1/1/2024", anchor="start", size=12)
+        with f.motion("D", dur=0.6):
+            f.line(x0, yt - 6, x0, yb, cls="", stroke=INK, stroke_width="3")
     return f

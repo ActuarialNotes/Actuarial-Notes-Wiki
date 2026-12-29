@@ -176,6 +176,8 @@ STYLE = (_THEME_RULES + _RULES).strip()
 #     aA  travel   an arrow, moving a short way along its own direction
 #     aM  move     a piece that starts somewhere else, at another size, and
 #                  travels to its place: the value carried, the part pulled out
+#     aH  hold and move   the same, but it stands at its start for a moment
+#                  first, so where it came from is seen
 # and around any of them, aE: a pulse once the piece has landed, for the result.
 MOTION_EASE = "cubic-bezier(0.25, 0.6, 0.3, 1)"   # the app's travel curve (style guide §9)
 MOTION_START = 0.15       # s before the first piece
@@ -187,13 +189,13 @@ MOTION_BEAT = 0.4         # the pause `Fig.beat()` adds
 # kind → (seconds it takes, seconds before the next piece starts)
 MOTION = {"F": (0.35, 0.05), "D": (0.6, 0.12), "U": (0.5, 0.09), "T": (0.5, 0.09),
           "R": (0.5, 0.09), "L": (0.5, 0.09), "P": (0.4, 0.10), "S": (0.6, 0.12),
-          "W": (0.7, 0.15), "A": (0.45, 0.15), "M": (0.9, 0.3)}
+          "W": (0.7, 0.15), "A": (0.45, 0.15), "M": (1.1, 0.3), "H": (1.5, 0.4)}
 _ORIGIN = {"U": "50% 100%", "T": "50% 0", "R": "0 50%", "L": "100% 50%",
-           "P": "50% 50%", "S": "50% 50%", "M": "50% 100%"}
+           "P": "50% 50%", "S": "50% 50%", "M": "50% 100%", "H": "50% 100%"}
 
 MOTION_STYLE = f"""
 @media (prefers-reduced-motion: no-preference) {{
-  .aF, .aD, .aU, .aT, .aR, .aL, .aP, .aS, .aW, .aA, .aM {{
+  .aF, .aD, .aU, .aT, .aR, .aL, .aP, .aS, .aW, .aA, .aM, .aH {{
     animation: aF 0.35s {MOTION_EASE} var(--d, 0s) backwards;
     transform-box: fill-box;
   }}
@@ -206,7 +208,8 @@ MOTION_STYLE = f"""
   .aS {{ animation-name: aS; animation-duration: 0.6s; transform-origin: 50% 50%; }}
   .aW {{ animation-name: aW; animation-duration: 0.7s; }}
   .aA {{ animation-name: aA; animation-duration: 0.45s; }}
-  .aM {{ animation-name: aM; animation-duration: 0.9s; transform-origin: 50% 100%; }}
+  .aM {{ animation-name: aM; animation-duration: 1.1s; transform-origin: 50% 100%; }}
+  .aH {{ animation-name: aH; animation-duration: 1.5s; transform-origin: 50% 100%; }}
   .aE {{ animation: aE 0.7s ease-in-out var(--d, 0s); transform-box: fill-box;
         transform-origin: 50% 50%; }}
   @keyframes aF {{ from {{ opacity: 0; }} }}
@@ -220,13 +223,18 @@ MOTION_STYLE = f"""
   @keyframes aP {{ from {{ transform: scale(0.4); opacity: 0; }} }}
   @keyframes aS {{ from {{ transform: scale(0); }} }}
   @keyframes aW {{
-    from {{ clip-path: inset(-6px 100% -6px -6px); }}
+    from {{ clip-path: inset(-6px 100% -6px -6px); opacity: 0; }}
+    4% {{ opacity: 1; }}
     to {{ clip-path: inset(-6px); }}
   }}
   @keyframes aA {{ from {{ transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; }} }}
   @keyframes aM {{
     from {{ transform: translate(var(--x, 0), var(--y, 0)) scale(var(--sx, 1), var(--sy, 1)); opacity: 0; }}
-    8% {{ transform: translate(var(--x, 0), var(--y, 0)) scale(var(--sx, 1), var(--sy, 1)); opacity: 1; }}
+    6%, 24% {{ transform: translate(var(--x, 0), var(--y, 0)) scale(var(--sx, 1), var(--sy, 1)); opacity: 1; }}
+  }}
+  @keyframes aH {{
+    from {{ transform: translate(var(--x, 0), var(--y, 0)) scale(var(--sx, 1), var(--sy, 1)); opacity: 0; }}
+    6%, 40% {{ transform: translate(var(--x, 0), var(--y, 0)) scale(var(--sx, 1), var(--sy, 1)); opacity: 1; }}
   }}
   @keyframes aE {{ 45% {{ transform: scale(var(--k, 1.12)); }} }}
 }}"""
@@ -413,6 +421,16 @@ class Fig:
             self._kind, self._opts = before
 
     @contextmanager
+    def default_motion(self, kind: str, **opts):
+        """For a kit helper: its pieces play in as `kind` unless the builder
+        calling it has already said how (`motion` around the call wins)."""
+        if self._kind is not None:
+            yield
+        else:
+            with self.motion(kind, **opts):
+                yield
+
+    @contextmanager
     def emph(self, k: float = 1.12):
         """Everything drawn inside pulses once after it has landed: the result
         the figure is for. Use it once in a figure, twice at most."""
@@ -427,6 +445,9 @@ class Fig:
         """Everything drawn inside is one piece (a pictogram, a tile of small
         squares) and plays in together as `kind`."""
         start = len(self.parts)
+        # a builder's `motion` around the group wins: a pictogram that travels
+        if self._kind is not None:
+            kind, opts = self._kind, self._opts
         meta = self._meta(kind, opts)
         try:
             yield
@@ -460,7 +481,7 @@ class Fig:
         for ph, i, kind, opts, meta in pieces:
             dur = opts.get("dur", MOTION[kind][0])
             gap = opts.get("gap", MOTION[kind][1])
-            if meta["together"] and meta["together"] == group:
+            if meta["together"] and meta["together"] == group and ph == phase:
                 start[i] = start_of_group
                 step = max(step, gap)
             else:
@@ -486,9 +507,9 @@ class Fig:
             kind, opts, meta = kinds[i]
             at = MOTION_START + start[i] * squeeze
             style = f"--d:{_fmt(at)}s"
-            if kind in ("A", "M"):
+            if kind in ("A", "M", "H"):
                 style += f";--x:{_fmt(opts.get('x', 0))}px;--y:{_fmt(opts.get('y', 0))}px"
-            if kind == "M":
+            if kind in ("M", "H"):
                 style += f";--sx:{_fmt(opts.get('sx', 1))};--sy:{_fmt(opts.get('sy', 1))}"
             if "dur" in opts:
                 style += f";animation-duration:{_fmt(opts['dur'])}s"

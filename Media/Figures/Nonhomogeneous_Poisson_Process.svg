@@ -46,16 +46,23 @@ text {
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
 @media (prefers-reduced-motion: no-preference) {
-  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+  .aF, .aD, .aU, .aT, .aR, .aL, .aP, .aS, .aW, .aA, .aM, .aH {
     animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
     transform-box: fill-box;
   }
   .aD { animation-name: aD; animation-duration: 0.6s; }
   .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aT { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 0; }
   .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aL { animation-name: aR; animation-duration: 0.5s; transform-origin: 100% 50%; }
   .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aS { animation-name: aS; animation-duration: 0.6s; transform-origin: 50% 50%; }
   .aW { animation-name: aW; animation-duration: 0.7s; }
   .aA { animation-name: aA; animation-duration: 0.45s; }
+  .aM { animation-name: aM; animation-duration: 1.1s; transform-origin: 50% 100%; }
+  .aH { animation-name: aH; animation-duration: 1.5s; transform-origin: 50% 100%; }
+  .aE { animation: aE 0.7s ease-in-out var(--d, 0s); transform-box: fill-box;
+        transform-origin: 50% 50%; }
   @keyframes aF { from { opacity: 0; } }
   @keyframes aD {
     from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
@@ -65,30 +72,41 @@ text {
   @keyframes aU { from { transform: scaleY(0); } }
   @keyframes aR { from { transform: scaleX(0); } }
   @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aS { from { transform: scale(0); } }
   @keyframes aW {
-    from { clip-path: inset(-6px 100% -6px -6px); }
+    from { clip-path: inset(-6px 100% -6px -6px); opacity: 0; }
+    4% { opacity: 1; }
     to { clip-path: inset(-6px); }
   }
   @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+  @keyframes aM {
+    from { transform: translate(var(--x, 0), var(--y, 0)) scale(var(--sx, 1), var(--sy, 1)); opacity: 0; }
+    6%, 24% { transform: translate(var(--x, 0), var(--y, 0)) scale(var(--sx, 1), var(--sy, 1)); opacity: 1; }
+  }
+  @keyframes aH {
+    from { transform: translate(var(--x, 0), var(--y, 0)) scale(var(--sx, 1), var(--sy, 1)); opacity: 0; }
+    6%, 40% { transform: translate(var(--x, 0), var(--y, 0)) scale(var(--sx, 1), var(--sy, 1)); opacity: 1; }
+  }
+  @keyframes aE { 45% { transform: scale(var(--k, 1.12)); } }
 }</style>
   <g id="light"/><g id="dark"/>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <g class="aW" style="--d:0.15s"><polygon points="44,306 44,186 316,106 316,306" fill="var(--s1)"/></g>
-    <g class="aF" style="--d:0.31s"><line x1="180" y1="106" x2="180" y2="305" stroke="var(--surf)" stroke-width="3"/></g>
-    <g class="aF" style="--d:0.36s"><rect x="44" y="146" width="272" height="160" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="6 4"/></g>
-    <g class="aF" style="--d:0.42s"><text x="112.00" y="236.00" text-anchor="middle" class="bold" style="font-size:19.2px;fill:var(--surf)">1.75</text></g>
-    <g class="aF" style="--d:0.47s"><text x="248.00" y="236.00" text-anchor="middle" class="bold" style="font-size:19.2px;fill:var(--surf)">2.25</text></g>
-    <g class="aF" style="--d:0.53s"><text x="48.00" y="134.00" text-anchor="start" class="bold" style="font-size:16.8px"><tspan font-size="16.8">λ = 4</tspan></text></g>
-    <g class="aF" style="--d:0.58s"><text x="316.00" y="92.00" text-anchor="end" class="bold" style="font-size:16.8px"><tspan font-size="16.8">λ(t)</tspan></text></g>
-    <g class="aD" style="--d:0.63s;--l:289"><line x1="36" y1="326" x2="324" y2="326" stroke="var(--s1)" stroke-width="2"/></g>
-    <g class="aD" style="--d:0.76s;--l:8"><line x1="44" y1="326" x2="44" y2="333" stroke="var(--s1)" stroke-width="2"/></g>
-    <g class="aF" style="--d:0.89s"><text x="44.00" y="350.00" text-anchor="middle" style="font-size:14.4px">0</text></g>
-    <g class="aD" style="--d:0.95s;--l:8"><line x1="316" y1="326" x2="316" y2="333" stroke="var(--s1)" stroke-width="2"/></g>
-    <g class="aF" style="--d:1.07s"><text x="316.00" y="350.00" text-anchor="middle" style="font-size:14.4px">1 month</text></g>
-    <g class="aP" style="--d:1.13s"><circle cx="91.96" cy="326" r="8" fill="var(--s1)" stroke="var(--surf)" stroke-width="2.5"/></g>
-    <g class="aP" style="--d:1.24s"><circle cx="144.14" cy="326" r="8" fill="var(--s1)" stroke="var(--surf)" stroke-width="2.5"/></g>
-    <g class="aP" style="--d:1.34s"><circle cx="227.56" cy="326" r="8" fill="var(--s1)" stroke="var(--surf)" stroke-width="2.5"/></g>
-    <g class="aP" style="--d:1.45s"><circle cx="284.82" cy="326" r="8" fill="var(--s1)" stroke="var(--surf)" stroke-width="2.5"/></g>
+    <g class="aW" style="--d:1.65s;animation-duration:1.1s"><polygon points="44,306 44,186 316,106 316,306" fill="var(--s1)"/></g>
+    <g class="aF" style="--d:3s"><line x1="180" y1="106" x2="180" y2="305" stroke="var(--surf)" stroke-width="3"/></g>
+    <g class="aF" style="--d:1s"><rect x="44" y="146" width="272" height="160" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="6 4"/></g>
+    <g class="aF" style="--d:3.05s"><text x="112.00" y="236.00" text-anchor="middle" class="bold" style="font-size:19.2px;fill:var(--surf)">1.75</text></g>
+    <g class="aF" style="--d:3.35s"><text x="248.00" y="236.00" text-anchor="middle" class="bold" style="font-size:19.2px;fill:var(--surf)">2.25</text></g>
+    <g class="aF" style="--d:1.05s"><text x="48.00" y="134.00" text-anchor="start" class="bold" style="font-size:16.8px"><tspan font-size="16.8">λ = 4</tspan></text></g>
+    <g class="aF" style="--d:1.8s"><text x="316.00" y="92.00" text-anchor="end" class="bold" style="font-size:16.8px"><tspan font-size="16.8">λ(t)</tspan></text></g>
+    <g class="aD" style="--d:0.15s;--l:289"><line x1="36" y1="326" x2="324" y2="326" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aD" style="--d:0.15s;--l:8"><line x1="44" y1="326" x2="44" y2="333" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.15s"><text x="44.00" y="350.00" text-anchor="middle" style="font-size:14.4px">0</text></g>
+    <g class="aD" style="--d:0.15s;--l:8"><line x1="316" y1="326" x2="316" y2="333" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:0.15s"><text x="316.00" y="350.00" text-anchor="middle" style="font-size:14.4px">1 month</text></g>
+    <g class="aM" style="--d:4.05s;--x:-9.88px;--y:0px;--sx:1;--sy:1;animation-duration:1s"><circle cx="91.96" cy="326" r="8" fill="var(--s1)" stroke="var(--surf)" stroke-width="2.5"/></g>
+    <g class="aM" style="--d:4.35s;--x:-15.82px;--y:0px;--sx:1;--sy:1;animation-duration:1s"><circle cx="144.14" cy="326" r="8" fill="var(--s1)" stroke="var(--surf)" stroke-width="2.5"/></g>
+    <g class="aM" style="--d:4.65s;--x:-14.92px;--y:0px;--sx:1;--sy:1;animation-duration:1s"><circle cx="227.56" cy="326" r="8" fill="var(--s1)" stroke="var(--surf)" stroke-width="2.5"/></g>
+    <g class="aM" style="--d:4.95s;--x:-6.9px;--y:0px;--sx:1;--sy:1;animation-duration:1s"><circle cx="284.82" cy="326" r="8" fill="var(--s1)" stroke="var(--surf)" stroke-width="2.5"/></g>
   </g>
 </svg>

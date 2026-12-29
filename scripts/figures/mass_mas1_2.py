@@ -118,23 +118,33 @@ def _counts(n, sd_cols, half):
     return dict(zip(ks, c))
 
 
-def _pile(f, cx, y, counts, r=8, solid=True):
-    """Estimates as dots piled in columns on the line at y, centred on cx."""
+def _pile(f, cx, y, counts, r=8, solid=True, gap=0.07):
+    """Estimates as dots piled in columns on the line at y, centred on cx.
+    Each estimate drops onto the line, one sample after another."""
     pitch = 2 * r + 2
     for k, c in counts.items():
         for j in range(c):
             kw = {"fill": INK} if solid else dict(fill="none", stroke=INK, stroke_width="2")
-            f.circle(cx + k * pitch, y - r - 1 - j * pitch, r - (0 if solid else 1), **kw)
+            with f.motion("M", y=-34, dur=0.4, gap=gap):
+                f.circle(cx + k * pitch, y - r - 1 - j * pitch, r - (0 if solid else 1), **kw)
 
 
-def _row(f, cx, y, offs, r=7, solid=True):
+def _row(f, cx, y, offs, r=7, solid=True, frm=None, gap=0.1):
     """Estimates as one row of dots standing on the line (no stacking); dots
-    closer than a diameter overlap, so a tight row reads as one mass."""
-    for o in offs:
-        if solid:
-            f.circle(cx + o, y - r - 1, r, fill=INK)
+    closer than a diameter overlap, so a tight row reads as one mass.
+
+    `frm=(offs0, y0)`: each dot starts where the same estimate stood in another
+    row and travels to its place here; otherwise the dots land one at a time."""
+    for i, o in enumerate(offs):
+        if frm:
+            how = f.motion("M", x=frm[0][i] - o, y=frm[1] - y, dur=0.9, gap=0.04)
         else:
-            f.circle(cx + o, y - r - 1, r - 1, fill="none", stroke=INK, stroke_width="2")
+            how = f.motion("P", gap=gap)
+        with how:
+            if solid:
+                f.circle(cx + o, y - r - 1, r, fill=INK)
+            else:
+                f.circle(cx + o, y - r - 1, r - 1, fill="none", stroke=INK, stroke_width="2")
 
 
 # nine estimates in standard units, mean 0
@@ -152,24 +162,33 @@ def statistics():
     yb = 300
     px = lambda x: BCX + x * 42
     py = lambda v: yb - v * 470
-    density(f, _npdf, -3.4, 3.4, px, py, yb, fill="none", stroke=INK)
-    f.line(px(0), yb, px(0), py(_npdf(0)) - 6, **DASH)
-    label(f, px(0), py(_npdf(0)) - 16, "μ", size=15)
+    # the population and its unknown μ are given; eight values are drawn out of
+    # it, each falling from under the curve; the sample then balances at X̄
+    with f.phase(1):
+        density(f, _npdf, -3.4, 3.4, px, py, yb, fill="none", stroke=INK)
+        f.line(px(0), yb, px(0), py(_npdf(0)) - 6, **DASH)
+        label(f, px(0), py(_npdf(0)) - 16, "μ", size=15)
     pts = [-1.6, -0.9, -0.4, 0.1, 0.35, 0.8, 1.1, 1.9]
     xs = sorted(px(v) for v in pts)
     placed: list[tuple[float, int]] = []
     r = 8
-    for x in xs:
+    for x, v in zip(xs, sorted(pts)):
         lvl = 0
         while any(abs(x - x2) < 2 * r + 1 and l2 == lvl for x2, l2 in placed):
             lvl += 1
         placed.append((x, lvl))
-        f.circle(x, yb - r - 1 - lvl * (2 * r + 2), r, fill=INK)
+        cy = yb - r - 1 - lvl * (2 * r + 2)
+        with f.phase(2), f.motion("M", y=min(0, py(_npdf(v) * 0.6) - cy), dur=0.5, gap=0.22):
+            f.circle(x, cy, r, fill=INK)
     baseline(f, px(-3.5), px(3.5), yb)
     m = px(sum(pts) / len(pts))
-    f.polygon([(m, yb + 3), (m - TRI, yb + 28), (m + TRI, yb + 28)], fill=INK)
-    label(f, m, yb + 50, "X̄", size=15)
-    label(f, px(2.1), py(_npdf(2.1)) - 14, "population", size=12, anchor="start")
+    with f.phase(3):
+        with f.motion("M", y=22, dur=0.5):
+            f.polygon([(m, yb + 3), (m - TRI, yb + 28), (m + TRI, yb + 28)], fill=INK)
+        with f.emph(1.25):
+            label(f, m, yb + 50, "X̄", size=15)
+    with f.phase(1):
+        label(f, px(2.1), py(_npdf(2.1)) - 14, "population", size=12, anchor="start")
     return f
 
 
@@ -181,15 +200,22 @@ def sample_mean():
     px = lambda v: 40 + (v - 3) * 40
     f.line(px(3) - 4, yb, px(10) + 4, yb, cls="", stroke=INK, stroke_width="4",
            stroke_linecap="round")
+    # the five claims are set on the beam one at a time, each where its size
+    # puts it; the fulcrum then comes up under the one point where they balance
     r = 15
     for v, lvl in ((4, 0), (6, 0), (7, 0), (9, 0), (9, 1)):
-        f.circle(px(v), yb - 2 - r - lvl * (2 * r + 2), r, fill=INK)
-    for v in (4, 6, 7, 9):
-        top = yb - 2 - (2 if v == 9 else 1) * (2 * r + 2)
-        label(f, px(v), top - 8, str(v), size=13)
+        with f.phase(1), f.motion("M", y=-40, dur=0.45, gap=0.3):
+            f.circle(px(v), yb - 2 - r - lvl * (2 * r + 2), r, fill=INK)
+    with f.phase(1), f.together():
+        for v in (4, 6, 7, 9):
+            top = yb - 2 - (2 if v == 9 else 1) * (2 * r + 2)
+            label(f, px(v), top - 8, str(v), size=13)
     m = px(7)
-    f.polygon([(m, yb + 3), (m - 20, yb + 40), (m + 20, yb + 40)], fill=INK)
-    label(f, m, yb + 64, "x̄ = 7", size=15)
+    with f.phase(2):
+        with f.motion("M", y=30, dur=0.6):
+            f.polygon([(m, yb + 3), (m - 20, yb + 40), (m + 20, yb + 40)], fill=INK)
+        with f.emph(1.2):
+            label(f, m, yb + 64, "x̄ = 7", size=15)
     return f
 
 
@@ -203,20 +229,30 @@ def sample_variance():
     px = lambda v: 32 + (v - 3) * k
     m = px(10)
     data = [4, 6, 9, 11, 20]
+    # the claims, then their mean; each deviation is squared, the square growing
+    # out of the mean to its claim; the squares together, over n − 1, are s²
     for v in sorted(data, key=lambda v: -abs(v - 10)):
         side = abs(v - 10) * k
-        f.rect(min(px(v), m), yb - side, side, side, **OUT)
+        with f.phase(3), f.motion("S", origin="100% 100%" if v < 10 else "0 100%",
+                                  dur=0.7, gap=0.3):
+            f.rect(min(px(v), m), yb - side, side, side, **OUT)
     baseline(f, px(3), px(21), yb)
     for v in data:
-        f.circle(px(v), yb, 7, fill=INK)
-    label(f, (px(4) + m) / 2, yb - 6 * k + 22, "36", size=13)
-    label(f, (px(6) + m) / 2 + 10, yb - 4 * k + 22, "16", size=13)
-    label(f, (px(20) + m) / 2, yb - 10 * k / 2 + 6, "100", size=15)
-    f.polygon([(m, yb + 9), (m - TRI, yb + 32), (m + TRI, yb + 32)], fill=INK)
-    label(f, m, yb + 54, "x̄ = 10", size=13)
-    for v in (4, 20):
-        label(f, px(v), yb + 28, str(v), size=12, bold=False)
-    label(f, px(4), yb - 10 * k + 6, "s² = 38.5", size=15, anchor="start")
+        with f.phase(1), f.motion("P", gap=0.2):
+            f.circle(px(v), yb, 7, fill=INK)
+    with f.phase(3), f.together():
+        label(f, (px(4) + m) / 2, yb - 6 * k + 22, "36", size=13)
+        label(f, (px(6) + m) / 2 + 10, yb - 4 * k + 22, "16", size=13)
+        label(f, (px(20) + m) / 2, yb - 10 * k / 2 + 6, "100", size=15)
+    with f.phase(2):
+        with f.motion("M", y=20, dur=0.5):
+            f.polygon([(m, yb + 9), (m - TRI, yb + 32), (m + TRI, yb + 32)], fill=INK)
+        label(f, m, yb + 54, "x̄ = 10", size=13)
+    with f.phase(1), f.together():
+        for v in (4, 20):
+            label(f, px(v), yb + 28, str(v), size=12, bold=False)
+    with f.phase(4), f.emph(1.2):
+        label(f, px(4), yb - 10 * k + 6, "s² = 38.5", size=15, anchor="start")
     return f
 
 
@@ -228,26 +264,43 @@ def sampling_distribution():
     yb = 342
     r, pitch = 7, 16
     counts = {-5: 1, -4: 1, -3: 2, -2: 4, -1: 5, 0: 6, 1: 5, 2: 4, 3: 2, 4: 1, 5: 1}
+    # one sample is drawn and its mean marked; the means of many other samples
+    # pile up as a bell around μ; this sample's mean travels down as one more dot
+    y = 136
     for kk, c in counts.items():
         for j in range(c):
-            f.circle(BCX + kk * pitch, yb - r - 1 - j * pitch, r, fill=INK)
-    baseline(f, LX0, LX1, yb)
-    f.line(BCX, yb, BCX, yb + 6, cls="", stroke=INK, stroke_width="2")
-    label(f, BCX, yb + 26, "μ", size=15)
+            if kk == -2 and j == c - 1:      # the dot this sample adds
+                how = (f.phase(5), f.motion("M", y=(y + 22) - (yb - r - 1 - j * pitch),
+                                            dur=1.1))
+            else:
+                how = (f.phase(3), f.motion("P", gap=0.05))
+            with how[0], how[1]:
+                f.circle(BCX + kk * pitch, yb - r - 1 - j * pitch, r, fill=INK)
+    with f.together():
+        baseline(f, LX0, LX1, yb)
+        f.line(BCX, yb, BCX, yb + 6, cls="", stroke=INK, stroke_width="2")
+        label(f, BCX, yb + 26, "μ", size=15)
     # one sample, and where its mean lands
-    y = 136
     offs = [-140, -95, -70, -45, -20, 5, 35, 74]
     for o in offs:
-        f.circle(BCX + o, y, 7, fill="none", stroke=INK, stroke_width="2")
+        with f.phase(1), f.motion("P", gap=0.16):
+            f.circle(BCX + o, y, 7, fill="none", stroke=INK, stroke_width="2")
     baseline(f, LX0, LX1, y + 9)
     mx = BCX + sum(offs) / len(offs)
-    f.polygon([(mx, y + 12), (mx - 11, y + 32), (mx + 11, y + 32)], fill=INK)
-    label(f, mx - 16, y + 30, "x̄", size=14, anchor="end")
+    with f.phase(2):
+        with f.motion("M", y=18, dur=0.5):
+            f.polygon([(mx, y + 12), (mx - 11, y + 32), (mx + 11, y + 32)], fill=INK)
+        label(f, mx - 16, y + 30, "x̄", size=14, anchor="end")
     top = yb - r - 1 - (counts[-2] - 1) * pitch
-    f.circle(mx, top, r + 5, fill="none", stroke=INK, stroke_width="2")
-    f.arrow(mx, y + 38, mx, top - r - 9, colour=INK, width=2)
-    label(f, LX1, y - 18, "one sample", size=12, anchor="end")
-    label(f, LX1, yb - 74, "many x̄", size=12, anchor="end")
+    with f.phase(5), f.emph(1.3):
+        f.beat(0.8)
+        f.circle(mx, top, r + 5, fill="none", stroke=INK, stroke_width="2")
+    with f.phase(4):
+        f.arrow(mx, y + 38, mx, top - r - 9, colour=INK, width=2)
+    with f.phase(1):
+        label(f, LX1, y - 18, "one sample", size=12, anchor="end")
+    with f.phase(3):
+        label(f, LX1, yb - 74, "many x̄", size=12, anchor="end")
     return f
 
 
@@ -257,18 +310,37 @@ def _counts_row(f, x0, yb, counts, s, gap):
     pitch = s + gap
     for i, c in enumerate(counts):
         x = x0 + i * pitch
+        # a policy's claims stack up one at a time, then its count is read off
         for j in range(c):
-            f.rect(x, yb - (j + 1) * (s + 2) + 2, s, s, fill=INK)
+            with f.motion("U", dur=0.3, gap=0.14):
+                f.rect(x, yb - (j + 1) * (s + 2) + 2, s, s, fill=INK)
         label(f, x + s / 2, yb + 18, str(c), size=12, bold=False)
-    baseline(f, x0 - 6, x0 + len(counts) * pitch - gap + 6, yb)
+    with f.phase(0):
+        baseline(f, x0 - 6, x0 + len(counts) * pitch - gap + 6, yb)
 
 
-def _total_bar(f, cx, y, n, s):
-    """A total as one row of n unit squares."""
+def _units(x0, yb, counts, s, gap):
+    """Where each unit square of `_counts_row` stands: (x, y) of its top-left."""
+    return [(x0 + i * (s + gap), yb - (j + 1) * (s + 2) + 2)
+            for i, c in enumerate(counts) for j in range(c)]
+
+
+def _total_bar(f, cx, y, n, s, src=None, s_src=None):
+    """A total as one row of n unit squares. `src` gives where each square
+    comes from (top-left corners of squares of side `s_src`): it travels from
+    there into the row."""
     w = n * (s + 2) - 2
     x0 = cx - w / 2
     for j in range(n):
-        f.rect(x0 + j * (s + 2), y, s, s, fill=INK)
+        if src:
+            k = (s_src or s) / s
+            sx, sy = src[j]
+            how = f.motion("M", x=sx - (x0 + j * (s + 2)), y=sy - y, sx=k, sy=k,
+                           origin="0 0", dur=0.8, gap=0.22)
+        else:
+            how = f.motion("P", gap=0.14)
+        with how:
+            f.rect(x0 + j * (s + 2), y, s, s, fill=INK)
     return x0, w
 
 
@@ -282,10 +354,16 @@ def sufficient_statistic():
     w = len(counts) * (s + gap) - gap
     x0 = BCX - w / 2
     yb = 196
-    _counts_row(f, x0, yb, counts, s, gap)
-    f.arrow(BCX, yb + 34, BCX, yb + 82, colour=INK, width=2)
-    bx, bw = _total_bar(f, BCX, yb + 98, 7, s)
-    label(f, BCX, yb + 98 + s + 30, "T = 7", size=15)
+    # the six policies' claims, column by column; then every claim leaves its
+    # policy and joins one row: which policy it came from is gone, the 7 is kept
+    with f.phase(1):
+        _counts_row(f, x0, yb, counts, s, gap)
+    with f.phase(2):
+        f.arrow(BCX, yb + 34, BCX, yb + 82, colour=INK, width=2)
+    with f.phase(3):
+        bx, bw = _total_bar(f, BCX, yb + 98, 7, s, src=_units(x0, yb, counts, s, gap))
+    with f.phase(4), f.emph(1.25):
+        label(f, BCX, yb + 98 + s + 30, "T = 7", size=15)
     return f
 
 
@@ -300,18 +378,29 @@ def sufficiency():
     w = len(a) * (s + gap) - gap
     yb = 150
     xa, xb = BCX - 76 - w / 2, BCX + 76 - w / 2
-    _counts_row(f, xa, yb, a, s, gap)
-    _counts_row(f, xb, yb, b, s, gap)
-    label(f, xa + w / 2, yb - 3 * (s + 2) - 16, "sample A", size=12)
-    label(f, xb + w / 2, yb - 3 * (s + 2) - 16, "sample B", size=12)
+    # sample A, then a different sample B; both are sent to the total, and the
+    # same seven squares are counted out for both; so the estimate is the same
+    with f.phase(1):
+        _counts_row(f, xa, yb, a, s, gap)
+    with f.phase(2):
+        _counts_row(f, xb, yb, b, s, gap)
+    with f.phase(1):
+        label(f, xa + w / 2, yb - 3 * (s + 2) - 16, "sample A", size=12)
+    with f.phase(2):
+        label(f, xb + w / 2, yb - 3 * (s + 2) - 16, "sample B", size=12)
     ty = 238
     S = 18
-    bx, bw = _total_bar(f, BCX, ty, 7, S)
-    f.arrow(xa + w / 2, yb + 30, bx + 22, ty - 8, colour=INK, width=2)
-    f.arrow(xb + w / 2, yb + 30, bx + bw - 22, ty - 8, colour=INK, width=2)
-    label(f, bx - 12, ty + S / 2 + 6, "T = 7", size=13, anchor="end")
-    f.arrow(BCX, ty + S + 8, BCX, ty + S + 48, colour=INK, width=2)
-    hatted(f, BCX, ty + S + 80, "λ", after="= 7/6", size=16)
+    with f.phase(4):
+        bx, bw = _total_bar(f, BCX, ty, 7, S)
+    with f.phase(3), f.together():
+        f.arrow(xa + w / 2, yb + 30, bx + 22, ty - 8, colour=INK, width=2)
+        f.arrow(xb + w / 2, yb + 30, bx + bw - 22, ty - 8, colour=INK, width=2)
+    with f.phase(4):
+        label(f, bx - 12, ty + S / 2 + 6, "T = 7", size=13, anchor="end")
+    with f.phase(5):
+        f.arrow(BCX, ty + S + 8, BCX, ty + S + 48, colour=INK, width=2)
+        with f.emph(1.2):
+            hatted(f, BCX, ty + S + 80, "λ", after="= 7/6", size=16)
     return f
 
 
@@ -329,14 +418,26 @@ def maximum_likelihood_estimation():
     peak = 20 * math.log(0.25) - 80 * 0.25
     L = lambda lam: math.exp(20 * math.log(lam) - 80 * lam - peak)
     py = lambda v: yb - v * 200
-    density(f, L, lo, hi, px, py, yb)
-    f.line(px(0.25), yb, px(0.25), py(1) - 1, cls="", stroke=SURF, stroke_width="3")
-    f.circle(px(0.25), py(1) - 14, 6, fill=INK)
-    hatted(f, px(0.25), py(1) - 32, "λ", size=16)
-    baseline(f, px(lo) - 4, px(hi) + 4, yb)
+    # the likelihood of every rate is laid out; its highest point is found and
+    # named λ̂; the cut drops from the peak to the axis, where it reads 0.25
+    with f.phase(1):
+        density(f, L, lo, hi, px, py, yb)
+    with f.phase(3), f.motion("T", dur=0.8):
+        f.line(px(0.25), yb, px(0.25), py(1) - 1, cls="", stroke=SURF, stroke_width="3")
+    with f.phase(2):
+        f.circle(px(0.25), py(1) - 14, 6, fill=INK)
+        hatted(f, px(0.25), py(1) - 32, "λ", size=16)
+    with f.together():
+        baseline(f, px(lo) - 4, px(hi) + 4, yb)
     for t in (0.1, 0.25, 0.4):
-        _tick(f, px(t), yb, f"{t:g}")
-    label(f, px(0.43), yb - 62, "L(λ)", size=14, anchor="start")
+        if t == 0.25:
+            with f.phase(4), f.emph(1.3):
+                _tick(f, px(t), yb, f"{t:g}")
+        else:
+            with f.together():
+                _tick(f, px(t), yb, f"{t:g}")
+    with f.phase(1):
+        label(f, px(0.43), yb - 62, "L(λ)", size=14, anchor="start")
     return f
 
 
@@ -348,21 +449,34 @@ def method_of_moments():
     px = lambda x: 44 + x * 0.175
     ya, yb = 170, 326
     sample = [60, 150, 250, 380, 520, 800, 1340]
-    baseline(f, px(0) - 6, px(1600), ya)
+    # the seven claims balance at 500; that balance point is carried down to the
+    # model's line and its mean set there; the Pareto with that mean is the fit, θ̂
+    with f.together():
+        baseline(f, px(0) - 6, px(1600), ya)
     for v in sample:
-        f.circle(px(v), ya - 9, 8, fill=INK)
+        with f.phase(1), f.motion("P", gap=0.16):
+            f.circle(px(v), ya - 9, 8, fill=INK)
     m = px(500)
-    f.polygon([(m, ya + 3), (m - TRI, ya + 28), (m + TRI, ya + 28)], fill=INK)
-    label(f, m + 20, ya + 24, "x̄ = 500", size=13, anchor="start")
+    with f.phase(1):
+        with f.motion("M", y=20, dur=0.5):
+            f.polygon([(m, ya + 3), (m - TRI, ya + 28), (m + TRI, ya + 28)], fill=INK)
+        label(f, m + 20, ya + 24, "x̄ = 500", size=13, anchor="start")
     pdf = lambda x: 3 * 1000 ** 3 / (x + 1000) ** 4
     py = lambda v: yb - v / pdf(0) * 92
-    density(f, pdf, 0, 1600, px, py, yb)
-    baseline(f, px(0) - 6, px(1600), yb)
-    f.polygon([(m, yb + 3), (m - TRI, yb + 28), (m + TRI, yb + 28)], fill=INK)
-    label(f, m + 20, yb + 24, "E[X] = 500", size=13, anchor="start")
-    f.line(m, ya + 34, m, yb - 2, cls="", stroke=SURF, stroke_width="2")
-    f.line(m, ya + 34, m, py(pdf(500)) - 2, **DASH)
-    hatted(f, px(820), yb - 58, "θ", after="= 1,000", size=14, anchor="start")
+    with f.phase(3):
+        density(f, pdf, 0, 1600, px, py, yb)
+    with f.together():
+        baseline(f, px(0) - 6, px(1600), yb)
+    with f.phase(2):
+        with f.motion("M", y=ya - yb, dur=1.1):
+            f.polygon([(m, yb + 3), (m - TRI, yb + 28), (m + TRI, yb + 28)], fill=INK)
+        label(f, m + 20, yb + 24, "E[X] = 500", size=13, anchor="start")
+    with f.phase(3), f.motion("F"):
+        f.line(m, ya + 34, m, yb - 2, cls="", stroke=SURF, stroke_width="2")
+    with f.phase(2), f.motion("T", dur=1.0):
+        f.line(m, ya + 34, m, py(pdf(500)) - 2, **DASH)
+    with f.phase(4), f.emph(1.2):
+        hatted(f, px(820), yb - 58, "θ", after="= 1,000", size=14, anchor="start")
     return f
 
 
@@ -382,14 +496,27 @@ def fisher_information():
                                              - years * lam - pk)
     # scaled to equal area: half the width, twice the height
     wide, narrow = lik(5, 20, 0.5), lik(20, 80, 1.0)
-    density(f, wide, 0.001, hi, px, py, yb, fill="none", stroke=INK)
-    density(f, narrow, 0.05, 0.55, px, py, yb)
-    f.line(px(0.25), yb, px(0.25), py(1) - 1, cls="", stroke=SURF, stroke_width="3")
-    baseline(f, px(lo) - 4, px(hi) + 4, yb)
-    f.line(px(0.25), yb, px(0.25), yb + 6, cls="", stroke=INK, stroke_width="2")
-    hatted(f, px(0.25), yb + 26, "λ", after="= 0.25", size=13)
-    label(f, px(0.25) + 18, py(1) + 8, "80 years", size=12, anchor="start")
-    label(f, px(0.44), py(wide(0.44)) - 12, "20 years", size=12, anchor="start")
+    # 20 years of data give a low, wide likelihood; four times the data squeezes
+    # the same area to half the width and twice the height about the same peak
+    with f.phase(1):
+        density(f, wide, 0.001, hi, px, py, yb, fill="none", stroke=INK)
+    # the narrow one as `density` draws it, but starting as wide and low as the other
+    a, b, n = 0.05, 0.55, 120
+    pts = ([(px(a), yb)] + [(px(a + (b - a) * i / n), py(narrow(a + (b - a) * i / n)))
+                            for i in range(n + 1)] + [(px(b), yb)])
+    with f.phase(2):
+        with f.motion("M", sx=2, sy=0.5, origin=f"{(0.25 - a) / (b - a) * 100:g}% 100%",
+                      dur=1.5):
+            f.polygon(pts, fill=INK, stroke="none")
+        f.line(px(0.25), yb, px(0.25), py(1) - 1, cls="", stroke=SURF, stroke_width="3")
+    with f.together():
+        baseline(f, px(lo) - 4, px(hi) + 4, yb)
+        f.line(px(0.25), yb, px(0.25), yb + 6, cls="", stroke=INK, stroke_width="2")
+        hatted(f, px(0.25), yb + 26, "λ", after="= 0.25", size=13)
+    with f.phase(2), f.emph(1.2):
+        label(f, px(0.25) + 18, py(1) + 8, "80 years", size=12, anchor="start")
+    with f.phase(1):
+        label(f, px(0.44), py(wide(0.44)) - 12, "20 years", size=12, anchor="start")
     return f
 
 
@@ -398,11 +525,17 @@ def fisher_information():
 def unbiasedness():
     f = vcard()
     y = 276
+    # the target is fixed; estimates from sample after sample drop onto the
+    # line, some low, some high; their pile balances on the target itself
     _line(f, y)
-    _pile(f, TX, y, _counts(21, 1.8, 4), r=9)
-    _target(f, y, text=None)
-    hatted(f, TX, y + 54, "θ", before="E[", after="] = θ", size=15)
-    hatted(f, TX, y - 126, "θ", size=15)
+    with f.phase(2):
+        _pile(f, TX, y, _counts(21, 1.8, 4), r=9)
+    with f.phase(1), f.motion("P"):
+        _target(f, y, text=None)
+    with f.phase(3), f.emph(1.15):
+        hatted(f, TX, y + 54, "θ", before="E[", after="] = θ", size=15)
+    with f.phase(2):
+        hatted(f, TX, y - 126, "θ", size=15)
     return f
 
 
@@ -414,27 +547,46 @@ def bias():
     y = 262
     shift = 64
     cx = TX - shift
+    # the target is fixed; the estimates pile up to its left; their balance
+    # point is marked, and the bar from the target out to it is the bias
     _line(f, y)
-    _pile(f, cx, y, _counts(21, 1.8, 4), r=9)
-    _target(f, y)
-    _centre(f, cx, y, text=None)
-    hatted(f, cx, y + 50, "θ", before="E[", after="]", size=15)
-    f.rect(cx, y + 68, shift, 9, fill=INK)
-    f.line(cx, y + 62, cx, y + 83, cls="", stroke=INK, stroke_width="2")
-    f.line(TX, y + 62, TX, y + 83, cls="", stroke=INK, stroke_width="2")
-    label(f, cx + shift / 2, y + 106, "bias", size=14)
+    with f.phase(2):
+        _pile(f, cx, y, _counts(21, 1.8, 4), r=9)
+    with f.phase(1), f.motion("P"):
+        _target(f, y)
+    with f.phase(3):
+        with f.motion("M", y=20, dur=0.5):
+            _centre(f, cx, y, text=None)
+        hatted(f, cx, y + 50, "θ", before="E[", after="]", size=15)
+    with f.phase(4):
+        with f.motion("L", dur=0.9):
+            f.rect(cx, y + 68, shift, 9, fill=INK)
+        with f.together():
+            f.line(cx, y + 62, cx, y + 83, cls="", stroke=INK, stroke_width="2")
+            f.line(TX, y + 62, TX, y + 83, cls="", stroke=INK, stroke_width="2")
+        with f.emph(1.25):
+            label(f, cx + shift / 2, y + 106, "bias", size=14)
     return f
 
 
-def _rows(f, ys, specs, r=7):
+def _rows(f, ys, specs, r=7, order=None, carry=False, gap=0.1):
     """Estimators compared: one copy of the line per estimator, the target
     triangle under the lowest and carried up through the others as a dashed
-    line."""
+    line.
+
+    The lines and the target are the setting; row i's estimates are step
+    `order[i]` (1, 2, ... down the figure by default). With `carry`, each row's
+    dots start as the row above's and travel down to their own places."""
     f.line(TX, ys[-1], TX, ys[0] - 46, **DASH)
-    for y, (offs, solid) in zip(ys, specs):
-        _line(f, y)
-        _row(f, TX, y, offs, r=r, solid=solid)
-    _target(f, ys[-1])
+    order = order or range(1, len(ys) + 1)
+    for i, (y, (offs, solid)) in enumerate(zip(ys, specs)):
+        with f.motion("D", dur=0.4, gap=0.04):
+            _line(f, y)
+        with f.phase(order[i]):
+            _row(f, TX, y, offs, r=r, solid=solid, gap=gap,
+                 frm=(specs[i - 1][0], ys[i - 1]) if carry and i else None)
+    with f.motion("P"):
+        _target(f, ys[-1])
 
 
 @mass("Consistency", "The estimates for samples of 10, 100 and 1,000 as rows of solid "
@@ -444,9 +596,12 @@ def consistency():
     ys = [146, 222, 298]
     specs = [([z * 52 for z in Z9], True), ([z * 17 for z in Z9], True),
              ([z * 5 for z in Z9], True)]
-    _rows(f, ys, specs, r=8)
-    for y, t in zip(ys, ("n = 10", "n = 100", "n = 1,000")):
-        label(f, LX1, y - 26, t, size=12, anchor="end")
+    # nine estimates from samples of 10, spread wide; the same nine with ten
+    # times the data move in toward θ, and with ten times more close onto it
+    _rows(f, ys, specs, r=8, carry=True)
+    for i, (y, t) in enumerate(zip(ys, ("n = 10", "n = 100", "n = 1,000"))):
+        with f.phase(i + 1):
+            label(f, LX1, y - 26, t, size=12, anchor="end")
     return f
 
 
@@ -456,10 +611,15 @@ def efficiency():
     f = vcard()
     ys = [190, 290]
     specs = [([z * 24 for z in Z9], True), ([z * 52 for z in Z9], False)]
-    _rows(f, ys, specs, r=8)
-    hatted(f, LX0, ys[0] - 24, "θ", after="₁", size=14, anchor="start")
-    hatted(f, LX0, ys[1] - 24, "θ", after="₂", size=14, anchor="start")
-    label(f, LX1, ys[0] - 26, "efficient", size=12, anchor="end")
+    # one unbiased estimator's estimates land wide about θ; a second one's land
+    # in half the width about the same θ: that one is the efficient one
+    _rows(f, ys, specs, r=8, order=[2, 1], gap=0.14)
+    with f.phase(2):
+        hatted(f, LX0, ys[0] - 24, "θ", after="₁", size=14, anchor="start")
+    with f.phase(1):
+        hatted(f, LX0, ys[1] - 24, "θ", after="₂", size=14, anchor="start")
+    with f.phase(3), f.emph(1.25):
+        label(f, LX1, ys[0] - 26, "efficient", size=12, anchor="end")
     return f
 
 
@@ -491,10 +651,17 @@ def minimum_variance():
     ys = [128, 190, 252, 314]
     k = 58
     specs = [([z * k * math.sqrt(v) for z in Z9], name == "X̄") for name, v in ests]
-    _rows(f, ys, specs, r=6)
-    for y, (name, v) in zip(ys, ests):
-        label(f, LX0, y - 18, name, size=12, anchor="start")
-        label(f, LX1, y - 18, f"{v:.2f}", size=12, anchor="end", bold=(name == "X̄"))
+    # four unbiased estimators in turn, each named, its estimates laid out and
+    # its variance read off: 1, 0.29, 0.26, and last the narrowest, X̄ at 0.20
+    _rows(f, ys, specs, r=6, gap=0.07)
+    for i, (y, (name, v)) in enumerate(zip(ys, ests)):
+        with f.phase(i + 1):
+            label(f, LX0, y - 18, name, size=12, anchor="start")
+            if name == "X̄":
+                with f.emph(1.3):
+                    label(f, LX1, y - 18, f"{v:.2f}", size=12, anchor="end", bold=True)
+            else:
+                label(f, LX1, y - 18, f"{v:.2f}", size=12, anchor="end", bold=False)
     return f
 
 
@@ -508,21 +675,35 @@ def mean_square_error():
     b, var = 4, 50
     cx = TX - b * k
     sd = math.sqrt(var) * k
+    # the estimates pile up left of θ; the gap from their balance point to θ is
+    # carried up and squared, 16; the spread is squared beside it, 50; together 66
     _line(f, y)
-    _pile(f, cx, y, _counts(15, 1.9, 4), r=8)
-    _target(f, y, text=None)
-    _centre(f, cx, y, text=None)
+    with f.phase(1):
+        _pile(f, cx, y, _counts(15, 1.9, 4), r=8)
+    with f.motion("P"):
+        _target(f, y, text=None)
+    with f.phase(1), f.motion("M", y=20, dur=0.5):
+        _centre(f, cx, y, text=None)
     label(f, TX, y + 50, "θ", size=14)
     # bias² on the gap, Var beside it, on one shelf above the pile
     shelf = 196
-    f.rect(cx, shelf - b * k, b * k, b * k, fill=INK)
-    f.rect(TX, shelf - sd, sd, sd, fill=INK)
-    f.line(TX, shelf - b * k, TX, shelf, cls="", stroke=SURF, stroke_width="2")
-    label(f, cx + b * k / 2, shelf - b * k / 2 + 6, "16", size=12, on_ink=True)
-    label(f, TX + sd / 2, shelf - sd / 2 + 6, "50", size=14, on_ink=True)
-    label(f, cx + b * k / 2, shelf - b * k - 12, "bias²", size=12)
-    label(f, TX + sd / 2, shelf - sd - 12, "Var", size=13)
-    label(f, LX0 + 2, shelf - sd - 12, "MSE = 66", size=14, anchor="start")
-    f.line(cx, shelf + 10, cx, y - 30, **DASH)
-    f.line(TX, shelf + 10, TX, y + 2, **DASH)
+    with f.phase(3), f.motion("U", dur=0.7):
+        f.rect(cx, shelf - b * k, b * k, b * k, fill=INK)
+    with f.phase(4):
+        with f.motion("S", origin="0 100%", dur=0.8):
+            f.rect(TX, shelf - sd, sd, sd, fill=INK)
+        f.line(TX, shelf - b * k, TX, shelf, cls="", stroke=SURF, stroke_width="2")
+    with f.phase(3):
+        label(f, cx + b * k / 2, shelf - b * k / 2 + 6, "16", size=12, on_ink=True)
+    with f.phase(4):
+        label(f, TX + sd / 2, shelf - sd / 2 + 6, "50", size=14, on_ink=True)
+    with f.phase(3):
+        label(f, cx + b * k / 2, shelf - b * k - 12, "bias²", size=12)
+    with f.phase(4):
+        label(f, TX + sd / 2, shelf - sd - 12, "Var", size=13)
+    with f.phase(5), f.emph(1.2):
+        label(f, LX0 + 2, shelf - sd - 12, "MSE = 66", size=14, anchor="start")
+    with f.phase(2), f.motion("U", dur=0.6), f.together():
+        f.line(cx, shelf + 10, cx, y - 30, **DASH)
+        f.line(TX, shelf + 10, TX, y + 2, **DASH)
     return f

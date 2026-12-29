@@ -265,7 +265,7 @@ def density(f: Fig, fn, xa, xb, px, py, y_base, fill=INK, stroke=None, n=120,
     else:
         kw.update(stroke="none")
     # an area accumulates from the left, whatever its fill
-    with f.motion("W"):
+    with f.default_motion("W"):
         f.polygon(pts, **kw)
 
 
@@ -283,7 +283,7 @@ def square(f: Fig, x, y, side, fill=INK, **kw):
 def knockout_lines(f: Fig, xs=(), ys=(), box=None, width=2):
     """Cut a solid shape into pieces with lines in the ground's colour."""
     x0, y0, x1, y1 = box
-    with f.motion("F"):
+    with f.default_motion("F"):
         for x in xs:
             f.line(x, y0, x, y1, cls="", stroke=SURF, stroke_width=str(width))
         for y in ys:
@@ -314,7 +314,7 @@ def payment(f: Fig, x, y_base, height, width=18, solid=True, dashed=False):
     if dashed:
         kw.update(fill="none", stroke=INK, stroke_width="2", stroke_dasharray="4 3")
     # money always rises from the time axis, however short the bar
-    with f.motion("F" if dashed else "U"):
+    with f.default_motion("F" if dashed else "U"):
         f.rect(x - width / 2, y_base - height, width, height, **kw)
 
 

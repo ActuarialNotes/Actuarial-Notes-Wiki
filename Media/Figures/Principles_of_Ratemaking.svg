@@ -46,16 +46,23 @@ text {
 .dash  { stroke-dasharray: 4 3; }
 .dot   { stroke-dasharray: 1.5 3; stroke-linecap: round; }
 @media (prefers-reduced-motion: no-preference) {
-  .aF, .aD, .aU, .aR, .aP, .aW, .aA {
+  .aF, .aD, .aU, .aT, .aR, .aL, .aP, .aS, .aW, .aA, .aM, .aH {
     animation: aF 0.35s cubic-bezier(0.25, 0.6, 0.3, 1) var(--d, 0s) backwards;
     transform-box: fill-box;
   }
   .aD { animation-name: aD; animation-duration: 0.6s; }
   .aU { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 100%; }
+  .aT { animation-name: aU; animation-duration: 0.5s; transform-origin: 50% 0; }
   .aR { animation-name: aR; animation-duration: 0.5s; transform-origin: 0 50%; }
+  .aL { animation-name: aR; animation-duration: 0.5s; transform-origin: 100% 50%; }
   .aP { animation-name: aP; animation-duration: 0.4s; transform-origin: 50% 50%; }
+  .aS { animation-name: aS; animation-duration: 0.6s; transform-origin: 50% 50%; }
   .aW { animation-name: aW; animation-duration: 0.7s; }
   .aA { animation-name: aA; animation-duration: 0.45s; }
+  .aM { animation-name: aM; animation-duration: 1.1s; transform-origin: 50% 100%; }
+  .aH { animation-name: aH; animation-duration: 1.5s; transform-origin: 50% 100%; }
+  .aE { animation: aE 0.7s ease-in-out var(--d, 0s); transform-box: fill-box;
+        transform-origin: 50% 50%; }
   @keyframes aF { from { opacity: 0; } }
   @keyframes aD {
     from { stroke-dasharray: var(--l, 1); stroke-dashoffset: var(--l, 1); opacity: 0; }
@@ -65,11 +72,22 @@ text {
   @keyframes aU { from { transform: scaleY(0); } }
   @keyframes aR { from { transform: scaleX(0); } }
   @keyframes aP { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes aS { from { transform: scale(0); } }
   @keyframes aW {
-    from { clip-path: inset(-6px 100% -6px -6px); }
+    from { clip-path: inset(-6px 100% -6px -6px); opacity: 0; }
+    4% { opacity: 1; }
     to { clip-path: inset(-6px); }
   }
   @keyframes aA { from { transform: translate(var(--x, 0), var(--y, 0)); opacity: 0; } }
+  @keyframes aM {
+    from { transform: translate(var(--x, 0), var(--y, 0)) scale(var(--sx, 1), var(--sy, 1)); opacity: 0; }
+    6%, 24% { transform: translate(var(--x, 0), var(--y, 0)) scale(var(--sx, 1), var(--sy, 1)); opacity: 1; }
+  }
+  @keyframes aH {
+    from { transform: translate(var(--x, 0), var(--y, 0)) scale(var(--sx, 1), var(--sy, 1)); opacity: 0; }
+    6%, 40% { transform: translate(var(--x, 0), var(--y, 0)) scale(var(--sx, 1), var(--sy, 1)); opacity: 1; }
+  }
+  @keyframes aE { 45% { transform: scale(var(--k, 1.12)); } }
 }</style>
   <g id="light"/><g id="dark"/>
   <defs>
@@ -77,22 +95,22 @@ text {
   </defs>
   <g class="art">
     <rect class="card" x="0.6" y="46.6" width="358.8" height="364.8" rx="18"/>
-    <g class="aD" style="--d:0.15s;--l:419.4"><rect x="41" y="204.8" width="62" height="147.2" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
-    <g class="aF" style="--d:0.28s"><text x="72.00" y="283.40" text-anchor="middle" class="bold" style="font-size:14.4px">loss</text></g>
-    <g class="aD" style="--d:0.33s;--l:161.8"><rect x="41" y="186.4" width="62" height="18.4" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
-    <g class="aF" style="--d:0.46s"><text x="72.00" y="200.60" text-anchor="middle" class="bold" style="font-size:13.2px">LAE</text></g>
-    <g class="aD" style="--d:0.51s;--l:217"><rect x="41" y="140.4" width="62" height="46" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
-    <g class="aF" style="--d:0.64s"><text x="72.00" y="168.40" text-anchor="middle" class="bold" style="font-size:14.4px">expense</text></g>
-    <g class="aD" style="--d:0.69s;--l:161.8"><rect x="41" y="122" width="62" height="18.4" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
-    <g class="aF" style="--d:0.82s"><text x="72.00" y="136.20" text-anchor="middle" class="bold" style="font-size:13.2px">capital</text></g>
-    <g class="aF" style="--d:0.87s"><line x1="103" y1="122" x2="330" y2="122" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/></g>
-    <g class="aF" style="--d:0.92s"><rect x="134" y="163.4" width="44" height="188.6" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/></g>
-    <g class="aU" style="--d:0.97s"><rect x="200" y="122" width="44" height="230" fill="var(--s1)"/></g>
-    <g class="aD" style="--d:1.07s;--l:549"><rect x="266" y="122" width="44" height="230" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
-    <g class="aU" style="--d:1.2s"><rect x="266" y="71.4" width="44" height="50.6" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/></g>
-    <g class="aF" style="--d:1.29s"><text x="222.00" y="110.00" text-anchor="middle" class="bold" style="font-size:14.4px">sound</text></g>
-    <g class="aF" style="--d:1.34s"><text x="156.00" y="374.00" text-anchor="middle" style="font-size:13.2px">too low</text></g>
-    <g class="aF" style="--d:1.4s"><text x="288.00" y="59.40" text-anchor="middle" class="bold" style="font-size:13.2px">too high</text></g>
-    <g class="aD" style="--d:1.45s;--l:301"><line x1="30" y1="352" x2="330" y2="352" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aU" style="--d:0.9s;animation-duration:0.4s"><rect x="41" y="204.8" width="62" height="147.2" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:1.03s"><text x="72.00" y="283.40" text-anchor="middle" class="bold" style="font-size:14.4px">loss</text></g>
+    <g class="aU" style="--d:1.07s;animation-duration:0.4s"><rect x="41" y="186.4" width="62" height="18.4" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:1.21s"><text x="72.00" y="200.60" text-anchor="middle" class="bold" style="font-size:13.2px">LAE</text></g>
+    <g class="aU" style="--d:1.25s;animation-duration:0.4s"><rect x="41" y="140.4" width="62" height="46" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:1.38s"><text x="72.00" y="168.40" text-anchor="middle" class="bold" style="font-size:14.4px">expense</text></g>
+    <g class="aU" style="--d:1.43s;animation-duration:0.4s"><rect x="41" y="122" width="62" height="18.4" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aF" style="--d:1.56s"><text x="72.00" y="136.20" text-anchor="middle" class="bold" style="font-size:13.2px">capital</text></g>
+    <g class="aW" style="--d:2.09s;animation-duration:0.9s"><line x1="103" y1="122" x2="330" y2="122" stroke="var(--s1)" stroke-width="2" stroke-dasharray="4 3"/></g>
+    <g class="aU" style="--d:3.1s;animation-duration:0.6s"><rect x="134" y="163.4" width="44" height="188.6" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/></g>
+    <g class="aU" style="--d:5.12s;animation-duration:0.7s"><rect x="200" y="122" width="44" height="230" fill="var(--s1)"/></g>
+    <g class="aU" style="--d:3.85s;animation-duration:0.6s"><rect x="266" y="122" width="44" height="230" fill="none" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aU" style="--d:4.33s;animation-duration:0.4s"><rect x="266" y="71.4" width="44" height="50.6" fill="url(#hvars154512)" stroke="var(--s1)" stroke-width="2"/></g>
+    <g class="aE" style="--d:6.2s;--k:1.25"><g class="aF" style="--d:5.65s"><text x="222.00" y="110.00" text-anchor="middle" class="bold" style="font-size:14.4px">sound</text></g></g>
+    <g class="aF" style="--d:3.18s"><text x="156.00" y="374.00" text-anchor="middle" style="font-size:13.2px">too low</text></g>
+    <g class="aF" style="--d:4.59s"><text x="288.00" y="59.40" text-anchor="middle" class="bold" style="font-size:13.2px">too high</text></g>
+    <g class="aD" style="--d:0.15s;--l:301"><line x1="30" y1="352" x2="330" y2="352" stroke="var(--s1)" stroke-width="2"/></g>
   </g>
 </svg>

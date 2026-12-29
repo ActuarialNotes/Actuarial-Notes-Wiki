@@ -251,7 +251,7 @@ class AFigurePlaysIn(unittest.TestCase):
             delays = [float(d) for d in re.findall(r'--d:([\d.]+)s', spec.build().svg())]
             with self.subTest(figure=spec.concept):
                 self.assertTrue(delays)
-                self.assertLessEqual(max(delays), fk.MOTION_START + fk.MOTION_SPAN + 0.01)
+                self.assertLessEqual(max(delays), fk.MOTION_START + fk.MOTION_STORY_SPAN + 1.6)
 
     def test_what_a_piece_is_decides_how_it_plays_in(self):
         ink = fk.INK

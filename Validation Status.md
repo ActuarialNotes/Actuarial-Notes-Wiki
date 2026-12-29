@@ -162,8 +162,8 @@ A *served* question is one the quiz can draw; an off-syllabus one is kept for th
 
 | Severity | Open |
 |---|---:|
-| major | 18 |
-| minor | 235 |
+| major | 11 |
+| minor | 232 |
 | nit | 250 |
 
 ### Needs attention first
@@ -736,7 +736,7 @@ Verified once, then edited. The check no longer speaks for what is on the page.
 
 | Page | Checked | Sources |
 |---|---|---:|
-| `Concepts/AIC.md` | 2026-12-29 | 7 |
+| `Concepts/AIC.md` | 2026-12-29 | 8 |
 | `Concepts/ANOVA.md` | 2026-12-29 | 6 |
 | `Concepts/Added Variable Plot.md` | 2026-12-29 | 9 |
 | `Concepts/Aggregate Loss Model.md` | 2026-12-29 | 5 |

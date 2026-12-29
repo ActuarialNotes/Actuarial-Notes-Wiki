@@ -36,12 +36,12 @@
  * `lib/workflowOld.ts`.
  */
 
-import { defaultInput, formatValue, readNumber, runTool, toolById, ToolInputError, type FieldValue, type NumberUnit, type TableColumn, type TableField, type TableRow, type Tile, type ToolField, type ToolInput, type ToolResult, type ToolSpec } from './tools'
+import { defaultInput, formatValue, readNumber, runTool, toolById, ToolInputError, type FieldValue, type NumberUnit, type TableColumn, type TableField, type TableRow, type Tile, type ToolField, type ToolInput, type ToolResult, type ToolSpec, type Triangle } from './tools'
 import { assumptionRef } from './tools/bank'
 import { filedRef } from './tools/filings'
 import { TRIANGLE_METHODS, TRIANGLE_TOOL, formatCell, triangleRows } from './toolColumns'
-import { answerLine, columnMissing, columnSource, inputLabel, marksDefault, scalarSource, tilesInOrder, type InputStatus } from './toolTemplate'
-import { csvInput, guessMapping, parseCsvTable, parseMapping, type CsvMapping, type CsvTable, type FieldMap } from './workflowCsv'
+import { answerLine, columnMissing, columnSource, inputLabel, listed, marksDefault, scalarSource, tilesInOrder, type InputStatus } from './toolTemplate'
+import { csvInput, guessMapping, matchColumns, parseCsvTable, parseMapping, triangleShaped, type CsvMapping, type CsvTable, type FieldMap } from './workflowCsv'
 import { ASK_LABEL, JUDGMENT, TASK, answerNumber, askAnswer, askToDo, askUses, forgetStep, isAsk, newAsk, parseJudgment, parseTask, type AskToDo, type Judgment, type Task } from './workflowAsk'
 import { fromOldShape, type RawLookup } from './workflowOld'
 import { inputKey, sourceById, sourceId, sourcesFor } from './workflowSources'
@@ -638,9 +638,22 @@ function byStep(from: readonly { step: string; input: string }[], name: (input: 
 
 const blank = (v: unknown) => v == null || v === ''
 
+const isTriangle = (v: unknown): v is Triangle => v !== null && typeof v === 'object' && ['origins', 'ages', 'values'].every(k => Array.isArray((v as Record<string, unknown>)[k]))
+
+/**
+ * Two triangles, cell by cell. A file's cells are its own text ("1,050") and
+ * the card hands back numbers, so compared whole they always differed, and a
+ * triangle nobody touched stopped following its file.
+ */
+function sameTriangle(a: Triangle, b: Triangle): boolean {
+  const same = (x: readonly unknown[] = [], y: readonly unknown[] = []) => Array.from({ length: Math.max(x.length, y.length) }).every((_, i) => sameValue(x[i], y[i]))
+  return same(a.origins, b.origins) && same(a.ages, b.ages) && a.values.length === b.values.length && a.values.every((row, i) => same(row, b.values[i]))
+}
+
 /** Whether two cells hold the same thing: both blank, the same number however it was typed, or the same words. */
 function sameValue(a: unknown, b: unknown, unit?: NumberUnit): boolean {
   if (blank(a) || blank(b)) return blank(a) && blank(b)
+  if (isTriangle(a) && isTriangle(b)) return sameTriangle(a, b)
   if (typeof a === 'object' || typeof b === 'object') return JSON.stringify(a) === JSON.stringify(b)
   // A document's cell arrives as it was written, "5%", and the card hands back 0.05.
   const x = readNumber(a, unit === 'percent')
@@ -1046,11 +1059,65 @@ export function setStrict(wf: Workflow, on: boolean, now: number): Workflow {
   return on ? { ...rest, strict: true, updatedAt: now } : { ...rest, updatedAt: now }
 }
 
-const NOTHING_HELD: ReadonlyMap<string, string[]> = new Map()
+/** The files the reader has put in a workflow, in run order. */
+const filesIn = (wf: Workflow) => runOrder(wf).filter(s => s.ref === CSV_DATA && s.csv)
 
-/** What this workflow's run holds back: `heldBack` when it is strict, and nothing when it isn't. */
+/**
+ * With a file of the reader's in the workflow, the inputs that leave a
+ * calculation running on the tool's example: a whole table or triangle still
+ * the tool's own, or every number it has. Its answer would be the example's,
+ * beside the reader's data. A setting left as it was (a tail, how many years)
+ * isn't one. Published data tools have no example.
+ */
+export function onExample(wf: Workflow, todo: readonly ToDo[]): ToDo[] {
+  if (!filesIn(wf).length) return []
+  return runOrder(wf).flatMap(step => {
+    const spec = step.kind === 'tool' ? stepTool(step) : undefined
+    if (!spec) return []
+    const own = todo.filter(t => t.step === step.id && t.status === 'default')
+    const given = (key: string) => step.input?.[key] !== undefined
+    const grids = own.filter(t => {
+      const field = spec.fields.find(f => f.key === inputKey(t.input).field)
+      if (!field || given(field.key)) return false
+      return field.kind === 'triangle' || (field.kind === 'table' && field.columns.every(c => !marksDefault(field, c.key) || own.some(o => o.input === `${field.key}.${c.key}`)))
+    })
+    if (grids.length) return grids
+    const touched = Object.keys(step.links ?? {}).length > 0 || spec.fields.some(f => f.kind !== 'choice' && given(f.key))
+    return touched ? [] : own
+  })
+}
+
+/**
+ * What this workflow's run holds back: `heldBack` over everything still to do
+ * when it is strict, and otherwise only what runs on an example beside the
+ * reader's own file (`onExample`).
+ */
 export function heldIn(wf: Workflow, todo: readonly ToDo[]): ReadonlyMap<string, string[]> {
-  return wf.strict ? heldBack(wf, todo) : NOTHING_HELD
+  return heldBack(wf, wf.strict ? todo : onExample(wf, todo))
+}
+
+/**
+ * What a calculation that took nothing from the reader's file needs from one,
+ * in a sentence or two. Null when it did take something, or has no file above it.
+ */
+function tookNothing(wf: Workflow, todo: readonly ToDo[], id: string): string | null {
+  const step = stepById(wf, id)
+  const spec = step && stepTool(step)
+  const example = onExample(wf, todo).filter(t => t.step === id)
+  const order = runOrder(wf)
+  const file = filesIn(wf).filter(f => order.indexOf(f) < order.findIndex(s => s.id === id)).pop()
+  if (!step || !spec || !file?.csv || !example.length || uses(step).includes(file.id)) return null
+  const name = stepName(file)
+  const field = spec.fields.find(f => f.key === inputKey(example[0].input).field)
+  const start = `This step uses nothing from ${name} yet.`
+  if (field?.kind === 'triangle' && !triangleShaped(file.csv)) {
+    return `${start} It needs a triangle: a row for each year, and ages such as 12, 24 and 36 as the column headers.`
+  }
+  if (field?.kind === 'table') {
+    const needs = triangleShaped(file.csv) ? field.columns.filter(c => c.kind === 'number' && !c.optional) : matchColumns(file.csv, field).unmatched
+    if (needs.length) return `${start} It needs ${listed(needs.map(c => c.label))}, and no column there has ${needs.length === 1 ? 'that name' : 'those names'}.`
+  }
+  return start
 }
 
 /**
@@ -1060,7 +1127,10 @@ export function heldIn(wf: Workflow, todo: readonly ToDo[]): ReadonlyMap<string,
 export function heldReason(wf: Workflow, runs: ReadonlyMap<string, StepRun>, todo: readonly ToDo[], held: ReadonlyMap<string, string[]>, id: string): string | null {
   const on = held.get(id)
   if (!on) return null
-  const own = todo.filter(t => t.step === id)
+  const nothing = tookNothing(wf, todo, id)
+  if (nothing) return nothing
+  // Held by a step above, whatever settings of its own are still to do.
+  const own = on.includes(id) ? todo.filter(t => t.step === id) : []
   if (own.length === 1) return `${toDoLabel(wf, runs, own[0])} is ${own[0].status === 'missing' ? 'missing' : 'still the tool’s default'}.`
   if (own.length) {
     const missing = own.filter(t => t.status === 'missing').length

@@ -24,9 +24,11 @@ import {
 } from '@/lib/workflow'
 import {
   columnKind,
+  leftOutText,
   mappableFields,
   mappingSentences,
   pasteCells,
+  putBack,
   readCsvFile,
   triangleShaped,
   type CsvMapping,
@@ -384,6 +386,7 @@ const CSV_ROWS = 8
 export function CsvView({ table, onReplace, onNotice }: { table: CsvTable; onReplace: (t: CsvTable) => void; onNotice: (text: string) => void }) {
   const [all, setAll] = useState(false)
   const kinds = table.columns.map((_, j) => columnKind(table, j))
+  const leftOut = leftOutText(table)
   const shown = all ? table.rows : table.rows.slice(0, CSV_ROWS)
   const replace = async (file: DataFile) => {
     const read = await readCsvFile(file)
@@ -398,6 +401,14 @@ export function CsvView({ table, onReplace, onNotice }: { table: CsvTable; onRep
         {table.rows.length} {table.rows.length === 1 ? 'row' : 'rows'} · {table.columns.length} columns. Add a calculation, then choose which columns
         fill it.
       </p>
+      {leftOut && (
+        <p className="text-[15px]" data-testid="workflow-csv-left">
+          {leftOut}{' '}
+          <button type="button" onClick={() => onReplace(putBack(table))} className="min-h-8 font-semibold underline underline-offset-4" data-testid="workflow-csv-put-back">
+            {table.left!.length === 1 ? 'Put it back' : 'Put them back'}
+          </button>
+        </p>
+      )}
       <div className={cn('overflow-auto rounded-[14px] border border-border', all && 'max-h-[26rem]')} data-testid="workflow-csv-preview">
         <table className="w-full border-collapse text-[14px]">
           <thead>

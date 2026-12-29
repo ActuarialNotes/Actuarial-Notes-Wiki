@@ -602,6 +602,38 @@ describe('a CSV in a workflow', () => {
   })
 })
 
+describe('an example’s answer beside the reader’s file', () => {
+  const file = (text: string[][]) => ({ kind: 'data' as const, ref: CSV_DATA, csv: { name: 'mine.csv', columns: text[0], rows: text.slice(1) } })
+  const long = file([['Accident Year', 'Age', 'Paid'], ['2021', '12', '300'], ['2021', '24', '550'], ['2022', '12', '400']])
+  const triangle = file([['Year', '12', '24'], ['2021', '300', '550'], ['2022', '400', '']])
+  const built = (data: typeof long, ...refs: string[]) => refs.reduce((wf, ref, i) => addStep(wf, tool(ref), 1, `n${i + 1}`).workflow, addStep(empty(), data, 1).workflow)
+  const heldOf = (wf: Workflow) => {
+    const runs = evaluateWorkflow(wf)
+    const todo = stillToDo(wf, runs)
+    const held = heldIn(wf, todo)
+    return { ids: [...held.keys()], why: (id: string) => heldReason(wf, runs, todo, held, id) }
+  }
+  const A2A = 'reserving.age_to_age_factors'
+  const CL = 'reserving.chain_ladder'
+
+  it('isn’t shown, here or down the list, and the step says what it needs', () => {
+    const at = heldOf(built(long, A2A, 'reserving.development_to_ultimate'))
+    expect(at.ids).toEqual(['n2', 'n3'])
+    expect(at.why('n2')).toBe('This step uses nothing from mine.csv yet. It needs a triangle: a row for each year, and ages such as 12, 24 and 36 as the column headers.')
+    expect(at.why('n3')).toBe('Waiting on Age-to-Age Factors.')
+    expect(heldOf(built(long, CL)).why('n2')).toBe('This step uses nothing from mine.csv yet. It needs Latest and CDF, and no column there has those names.')
+    expect(heldOf(built(triangle, CL)).why('n2')).toMatch(/It needs Latest and CDF/)
+  })
+
+  it('is shown once the step uses the file, whatever setting is left, and where there is no file', () => {
+    expect(heldOf(built(triangle, A2A)).ids).toEqual([])
+    expect(heldOf(addStep(empty(), tool(CL), 1).workflow).ids).toEqual([])
+    // Numbers of the reader's own are not the example's.
+    const typed = updateStep(built(long, CL), 'n2', { input: { rows: [{ origin: 'A', latest: 500, cdf: 2 }] } }, 2)
+    expect(heldOf(typed).ids).toEqual([])
+  })
+})
+
 describe('a document in a workflow', () => {
   const fsra = COWORK_RESOURCES.find(r => r.id === 'fsra-ppa-loss-trend-benchmarks')!
   const withFsra = () => addStep(addStep(empty(), documentStep(fsra)!, 1).workflow, tool(FACTOR), 1, 'n1').workflow

@@ -643,6 +643,49 @@ test.describe('workflows', () => {
     await expect(page.getByText('Something went wrong')).toHaveCount(0)
   })
 
+  test('follows a file through to the answer, and follows the file that replaces it', async ({ page }) => {
+    const file = (name: string, text: string) => ({ name, mimeType: 'text/csv', buffer: Buffer.from(text) })
+    await openNew(page)
+    await page.getByTestId('workflow-start-csv-input').setInputFiles(file('q3.csv', 'Accident Year,12,24,36\n2021,300,550,"1,050"\n2022,400,950,\n2023,550,,\nTotal,1250,1500,1050\n'))
+    await expect(page.getByTestId('workflow-csv-left')).toContainText('Left out the Total row')
+    for (const [name, inputs] of [['Age-to-Age Factors', '1 input'], ['Development to Ultimate', '1 input'], ['Chain Ladder', '2 inputs']]) {
+      await page.getByTestId('workflow-add').click()
+      await page.getByTestId('workflow-add-search').fill(name)
+      await page.getByTestId('workflow-add-tool').filter({ hasText: name }).first().click()
+      await filledIn(page, `${name} filled in ${inputs}`)
+    }
+    // Opening the step hands its triangle back as numbers, which is not a change.
+    await step(page, 'Age-to-Age Factors').click()
+    await expect(page.getByTestId('workflow-step-panel').getByText('You changed')).toHaveCount(0)
+    await expect(step(page, 'Age-to-Age Factors').getByTestId('workflow-step-value')).toContainText('2.14 · 1.91')
+    await expect(step(page, 'Chain Ladder').getByTestId('workflow-step-value')).toContainText('5,113.64')
+
+    await step(page, 'q3.csv').click()
+    const chooser = page.waitForEvent('filechooser')
+    await page.getByRole('button', { name: 'Replace the file' }).click()
+    await (await chooser).setFiles(file('q4.csv', 'Accident Year,12,24,36\n2021,1000,1500,1800\n2022,1000,1500,\n2023,1000,,\n'))
+    await expect(step(page, 'Age-to-Age Factors').getByTestId('workflow-step-value')).toContainText('1.50 · 1.20')
+    await expect(step(page, 'Chain Ladder').getByTestId('workflow-step-value')).toContainText('5,400')
+  })
+
+  test('shows no answer a file didn’t give, says why, and refuses a spreadsheet file', async ({ page }) => {
+    await openNew(page)
+    const input = page.getByTestId('workflow-start-csv-input')
+    await input.setInputFiles({ name: 'book.xlsx', mimeType: 'application/octet-stream', buffer: Buffer.from('PK\u0003\u0004,a\n1,2\n') })
+    await expect(page.getByTestId('workflow-notice')).toContainText('book.xlsx is a spreadsheet file')
+    await expect(page.locator('[data-workflow-step]')).toHaveCount(0)
+
+    await input.setInputFiles({ name: 'long.csv', mimeType: 'text/csv', buffer: Buffer.from('Accident Year,Age,Paid\n2021,12,300\n2021,24,550\n2022,12,400\n') })
+    await page.getByTestId('workflow-add').click()
+    await page.getByTestId('workflow-add-search').fill('Chain Ladder')
+    await page.getByTestId('workflow-add-tool').filter({ hasText: 'Chain Ladder' }).first().click()
+    const panel = page.getByTestId('workflow-step-panel')
+    await expect(panel.getByTestId('step-held')).toContainText('It needs Latest and CDF, and no column there has those names.')
+    await expect(step(page, 'Chain Ladder').getByTestId('workflow-step-value')).toHaveCount(0)
+    await panel.getByRole('button', { name: 'Choose columns in long.csv' }).click()
+    await expect(page.getByTestId('workflow-map-rows-latest')).toBeVisible()
+  })
+
   test('takes back what a new step filled in, and leaves the step', async ({ page }) => {
     await openTemplate(page, 'reserve-review')
     await page.getByTestId('workflow-add').click()

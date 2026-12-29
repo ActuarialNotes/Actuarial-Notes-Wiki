@@ -10,11 +10,12 @@
  */
 
 import { TOOLS, defaultInput, toolById, type TableField, type TableRow, type ToolField, type ToolInput, type ToolSpec } from './tools'
-import { inputLabel } from './toolTemplate'
-import { guessMapping, type CsvTable, type FieldMap } from './workflowCsv'
+import { inputLabel, marksDefault } from './toolTemplate'
+import { guessMapping, triangleShaped, type CsvTable, type FieldMap } from './workflowCsv'
 import { givesNumber } from './workflowAsk'
 import { inputKey, sourcesFor, type WorkflowSource } from './workflowSources'
 import {
+  CSV_DATA,
   addStep,
   autoFill,
   kindOfTool,
@@ -137,12 +138,15 @@ export function inputChoices(wf: Workflow, id: string, key: string, resolve?: Wo
 /** One of the ways offered under an input that is still a default or missing. */
 export type Filler =
   | { kind: 'use'; from: FromStep }
+  /** The reader's file, none of whose columns is named for this input: which one it is has to be chosen. */
+  | { kind: 'columns'; from: FromStep }
   | { kind: 'add'; tool: ToolSpec; source: WorkflowSource }
   | { kind: 'csv' }
 
 /**
  * The way drawn under an input nothing fills yet: the nearest step above that
- * can, else a tool that could, else a CSV for a table. Typing is not offered:
+ * can, else a tool that could, else a CSV for a table. A file of the reader's
+ * that no column could be matched in is offered first, to choose from. Typing is not offered:
  * the box is there to type in. Every other way is behind the input's own popup.
  */
 export function fillers(wf: Workflow, id: string, key: string, resolve?: WorkflowResolver): Filler[] {
@@ -165,7 +169,14 @@ export function fillers(wf: Workflow, id: string, key: string, resolve?: Workflo
       : grid ? { kind: 'csv' } : null
   // A choice is already a row that opens its options, and left as it is it isn't still to do.
   if (field.kind === 'choice') return first?.kind === 'use' ? [first] : []
-  return first ? [first] : []
+  // Its columns are chosen together, so it is offered once, under the first number the table needs.
+  const { column } = inputKey(key)
+  const lead = field.kind === 'table' && (column === undefined || column === field.columns.find(c => marksDefault(field, c.key))?.key)
+  const file = lead && use === undefined ? near.find(h => {
+    const from = stepOf(wf, h.step)
+    return h.via === 'table' && from?.ref === CSV_DATA && !!from.csv && !triangleShaped(from.csv)
+  }) : undefined
+  return [...(file ? [{ kind: 'columns' as const, from: file }] : []), ...(first && !(file && first.kind === 'csv') ? [first] : [])]
 }
 
 /** Is there anything to choose between for an input, past typing it? */

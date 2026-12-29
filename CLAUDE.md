@@ -136,7 +136,7 @@ Rules are in `.claude/rules/`, docs in `docs/` (named without `.md`). Bold is th
 | Apply's home, Projects, team projects | `apply-projects` | **pcpa-project**, team-projects |
 | Jobs, Resume | `jobs` | **jobs** |
 | Tools, Assumptions Bank, OSFI data | `tools` | **actuarial-tools**, tool-template-v4, assumptions-bank, osfi-pc-data |
-| Workflows, Data Sources | `workflows-data-sources` | **workflows**, workflows-redesign, cowork |
+| Workflows, Data Sources | `workflows-data-sources` | **workflows**, workflows-redesign, workflows-data-first, cowork |
 | Community | `community` | **community**, community-makeover, community-content-policy |
 | Concept Craft / Quiz Battle | `craft` / `battle` | **concept-craft** / **quiz-battle** |
 | Classes | `classes` | **classes** |

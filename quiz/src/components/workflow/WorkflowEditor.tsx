@@ -198,7 +198,7 @@ export function WorkflowEditor({ workflow: stored, update, resolve, library = []
   const runs = useMemo(() => evaluateWorkflow(workflow, resolve), [workflow, resolve])
   const todo = useMemo(() => stillToDo(workflow, runs), [workflow, runs])
   const grey = useMemo(() => restsOnDefault(workflow, todo), [workflow, todo])
-  // A strict run shows no result where a plain one shows a grey one.
+  // No result where it would be the tool's example's, beside the reader's file; on a strict run, none a plain one would grey.
   const held = useMemo(() => heldIn(workflow, todo), [workflow, todo])
   const order = useMemo(() => runOrder(workflow), [workflow])
   // The step that is open. A wide screen has room for one beside the list, so
@@ -218,11 +218,11 @@ export function WorkflowEditor({ workflow: stored, update, resolve, library = []
 
   useEffect(() => {
     if (!notice) return
-    // A notice with Undo on it stays long enough to be read and reached.
+    // A notice with Undo on it stays long enough to be reached, and any long enough to be read.
     const t = window.setTimeout(() => {
       setNotice(null)
       setUndo(null)
-    }, canUndo ? 8000 : 2400)
+    }, canUndo ? 8000 : Math.max(2400, notice.length * 65))
     return () => window.clearTimeout(t)
   }, [notice, canUndo])
 
@@ -360,7 +360,7 @@ export function WorkflowEditor({ workflow: stored, update, resolve, library = []
     goTo(at.step, at.key)
   }
   const fill = (at: At, how: Filler) => {
-    if (how.kind === 'use') fillFromStep(at, how.from)
+    if (how.kind === 'use' || how.kind === 'columns') fillFromStep(at, how.from)
     else if (how.kind === 'add') addFor(at, { kind: kindOfTool(how.tool), ref: how.tool.id }, how.source)
     else {
       csvFor.current.at = at

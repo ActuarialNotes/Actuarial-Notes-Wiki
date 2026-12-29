@@ -60,7 +60,7 @@ export function WorkflowStepView({
   run: StepRun | undefined
   /** Every step's run: what a task or judgment is shown of the steps it uses. */
   runs: ReadonlyMap<string, StepRun>
-  /** On a strict run, the steps with no result to show (`heldIn`), and why this one has none. */
+  /** The steps with no result to show (`heldIn`), and why this one has none. */
   held: ReadonlyMap<string, string[]>
   heldWhy: string | null
   levels: ConceptLevels
@@ -221,6 +221,7 @@ function PracticeRow({ concept }: { concept: string }) {
 function fillerLabel(how: Filler, nameOf: (id: string) => string): string {
   switch (how.kind) {
     case 'use': return `Use ${nameOf(how.from.step)}`
+    case 'columns': return `Choose columns in ${nameOf(how.from.step)}`
     case 'add': return `Add ${how.tool.name}`
     case 'csv': return 'Upload a CSV'
   }

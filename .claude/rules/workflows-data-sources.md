@@ -33,7 +33,7 @@ registered as a *virtual* vault file so it opens in the same popup viewer as a r
   `stillToDo`) are derived from it. `lib/workflowSources.ts` is the one registry of where an input's
   value can come from. **Task and judgment steps** (`lib/workflowAsk.ts`, `WorkflowAskView.tsx`, 2026-12-28) are answered by a
   person or their assistant: an answer or approval keeps a fingerprint of what it rested on (`basis`) and is Missing again when
-  that changes, so anything new a step holds that a judgment could rest on goes in `holds`. **A strict run** (`wf.strict`, the title menu's switch, 2026-12-28) shows no result a plain run would grey: `heldIn` is the steps held and what each waits on, and every place that prints a step's result must leave a held one out. A step added after another **fills itself in** (`autoFill`), and a popup lists what it filled in, with Undo.
+  that changes, so anything new a step holds that a judgment could rest on goes in `holds`. **A strict run** (`wf.strict`, the title menu's switch, 2026-12-28) shows no result a plain run would grey: `heldIn` is the steps held and what each waits on (on a plain run too, for a calculation still on the tool's example beside the reader's file, `onExample`), and every place that prints a step's result must leave a held one out. A step added after another **fills itself in** (`autoFill`), and a popup lists what it filled in, with Undo.
   **An input is connected from the input**: `lib/workflowConnect.ts` is what it can come from (`inputChoices`, `fillers`) and each edit, `components/workflow/ConnectSheets.tsx` the popups. Workflows saved in the
   old nodes-and-edges shape are read by `lib/workflowOld.ts`, held to the same results by
   `workflowOld.test.ts`. The page is a **numbered list** in run order (`components/workflow/WorkflowSteps.tsx`,
@@ -49,7 +49,7 @@ registered as a *virtual* vault file so it opens in the same popup viewer as a r
   `evaluateWorkflow(wf, resolve)`, never nested in itself — `canNest`), and **Open** goes into it
   with a way back up. A **CSV** upload is a data step whose columns are mapped, from its own panel, onto a tool's
   table, triangle, date or number inputs (`lib/workflowCsv.ts`: `parseCsv`, `guessMapping`,
-  `csvInput` — cells moved, never computed on); a source whose document publishes a table
+  `csvInput` — cells moved, never computed on; a number column is matched by name, never because it holds numbers, `matchColumns`; total rows are left out and said); a source whose document publishes a table
   (`SourceResource.table` — FSRA's loss trend benchmarks) brings it as the step's data, figures
   blank until the reader reads them off the document, and maps the same way (`stepTable`). **The app calls no model and holds no key**:
   *Run in Claude* copies the workflow as a brief for the MCP connector (`lib/workflowBrief.ts`), which gives each step's input whole and names what is still the tool's own — an
@@ -67,7 +67,7 @@ registered as a *virtual* vault file so it opens in the same popup viewer as a r
   order, a value is connected from the input that needs it, a new step fills itself in, the
   only marks are Default and Missing, concepts and documents sit on a step, and a custom
   formula is a tool (`general.formula`). It holds the maintainer's decisions (W1 to W7), the
-  words to use, the new `Workflow` shape, the phases (Formula is held) and the three questions answered on 2026-12-28 (§2.1). `docs/workflows.md` is
+  words to use, the new `Workflow` shape, the phases (Formula is held) and the three questions answered on 2026-12-28 (§2.1). `docs/workflows-data-first.md` is the list of what to change next in creating a workflow and connecting data (A21). `docs/workflows.md` is
   what the code does. Read both before touching Workflows.
 
 - `docs/cowork.md` — **Workflows and Data Sources** (what was Cowork, the second mode): who sees

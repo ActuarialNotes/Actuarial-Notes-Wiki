@@ -33,7 +33,7 @@ interface AskProps {
   workflow: Workflow
   step: WorkflowStep
   runs: Runs
-  /** On a strict run, the steps with no result to show (`heldIn`). */
+  /** The steps with no result to show (`heldIn`). */
   held: ReadonlyMap<string, string[]>
   onUpdate: (patch: StepPatch) => void
 }

@@ -29,9 +29,12 @@ npm run book:box -- book-out/p book-out/fm         # the box's artwork, from the
 - **Key concepts**, on the notes bar: the other concepts that page names, with their page numbers.
 - **A code** on each concept opens its page in the app (`/wiki/concept/…?utm_source=book-p`). These addresses are
   printed, so **a concept page that is in a book must never lose its address**.
-- **The cover is black** with the exam's logo tile in its accent colour (the maintainer's choice, 2026-12-27); the pages inside carry the accent.
-- **The cover's picture** is one of the exam's own concept figures without its words (`COVER_ART` in the script); Exam P's
-  disc is drawn for it. `npm run book -- --exam "Exam FM-2 (SOA)" --covers` makes the covers alone.
+- **The cover is black, with the app's cover art** (style guide §14; the maintainer's request, 2026-12-29): the exam's own design and hue
+  from `examCover.ts`, fading to black where the words are, with the exam's logo tile in the corner and check marks for what is inside. The
+  box layers its books' art. A change to an exam's design in the app changes its book at the next build. The pages inside carry the accent.
+- **A topic opens on its study guide**: the guide's *Start with* path, then each Learning Outcome in the syllabus page's words with a box to
+  tick and the page of every concept it names (`BookPart.lines`). The concepts follow in the guide's own order.
+- `npm run book -- --exam "Exam FM-2 (SOA)" --covers` makes the covers alone.
 - **Probability distributions**, two facing pages at the back, discrete and continuous: for each distribution the exam's syllabus names, its
   page's opening sentence, probability function, mean and variance, and a plot drawn from the simulators' densities. Exam P has 11;
   Exam FM's syllabus has none, so its book has no such pages. A lognormal, Pareto or Weibull isn't drawn yet (`BOOK_DISTRIBUTIONS`), so check

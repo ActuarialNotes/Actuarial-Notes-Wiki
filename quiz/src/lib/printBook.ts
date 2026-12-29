@@ -7,7 +7,7 @@
 // relative: the script bundles this file on its own.
 
 import { keyCaps, parseKeystrokes, type KeyCap } from './calculator/keySequence'
-import { parseExamPage } from './examPage'
+import { parseExamPage, type ObjectiveLine } from './examPage'
 import { splitFormulaBoxes } from './formulaBoxes'
 import { conceptFormulas, pickSheet, type SheetObjective } from './formulaSheet'
 import { isSyllabusConcept } from './syllabusChapters'
@@ -19,9 +19,22 @@ export interface BookConcept {
   markdown: string
 }
 
+/** One line of the study guide on a topic's opening page. */
+export interface BookLine {
+  /** `start` is the guide's "Start with" line; `outcome` a numbered one; `item` a bullet. */
+  kind: 'start' | 'outcome' | 'item' | 'heading' | 'prose'
+  marker: string | null
+  depth: number
+  /** The line's words as the guide has them; empty for `start`, whose words are its concepts. */
+  text: string
+  /** The book's concepts the line names, in order: a page number beside each. */
+  concepts: string[]
+}
+
 export interface BookPart {
   name: string
   weight: string | null
+  lines: BookLine[]
   concepts: BookConcept[]
 }
 
@@ -92,6 +105,17 @@ function isChecked(markdown: string): boolean {
   return /^ {2}status: verified$/m.test(head) && /^ {2}open_findings: 0$/m.test(head)
 }
 
+function bookLine(line: ObjectiveLine): BookLine {
+  const start = /^\*Start with:\*/i.test(line.text)
+  return {
+    kind: start ? 'start' : line.kind === 'item' && line.marker ? 'outcome' : line.kind,
+    marker: line.marker,
+    depth: line.depth,
+    text: start ? '' : line.text,
+    concepts: line.names ?? line.pills.map(p => p.name),
+  }
+}
+
 /** An exam's book: its objectives in syllabus order, each concept once, under the first that names it. */
 export function buildBook(examMarkdown: string, read: (concept: string) => string | undefined, exam = ''): Book {
   const seen = new Set<string>()
@@ -108,7 +132,12 @@ export function buildBook(examMarkdown: string, read: (concept: string) => strin
       if (!isChecked(markdown)) book.unchecked.push(name)
       concepts.push({ name, markdown: printMarkdown(markdown, exam) })
     }
-    if (concepts.length) book.parts.push({ name: o.name, weight: o.weight, concepts })
+    if (concepts.length) book.parts.push({ name: o.name, weight: o.weight, lines: o.lines.map(bookLine), concepts })
+  }
+  // A line can name a concept another topic teaches, so the ones not in the book are known only now.
+  const printed = new Map(book.parts.flatMap(p => p.concepts.map(c => [c.name.toLowerCase(), c.name] as const)))
+  for (const line of book.parts.flatMap(p => p.lines)) {
+    line.concepts = line.concepts.flatMap(n => printed.get(n.toLowerCase()) ?? [])
   }
   return book
 }

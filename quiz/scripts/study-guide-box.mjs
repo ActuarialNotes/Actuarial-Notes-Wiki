@@ -55,7 +55,7 @@ p,h1,h2{margin:0}.panel{height:${H}in;display:flex;flex-direction:column;positio
 .brand{display:flex;align-items:center;gap:.14in;font-size:16pt;font-weight:600;white-space:nowrap}.brand svg{width:.5in}.brand path{fill:#fff}
 .front{width:${W}in;padding:.8in}.front h1{font-size:33pt;line-height:1.1;font-weight:400;max-width:5.2in}.front h1 b{display:block;font-size:74pt;line-height:.98;letter-spacing:-.03em;margin-top:.08in;white-space:nowrap}
 .tiles{display:flex;gap:.15in;margin-bottom:.45in}
-.arts{flex:1;display:flex;align-items:center;gap:.55in;min-height:0}.arts svg{flex:1;min-width:0;width:100%!important;height:3.5in!important;margin:0!important}
+.front{isolation:isolate}.arts{position:absolute;inset:-${B}in -${B}in -${B}in 0;overflow:hidden;z-index:-1}.arts>div{position:absolute;left:0;width:100%;height:100%}.arts svg{width:100%;height:100%;display:block}.shade{inset:0;background:linear-gradient(180deg,#000 0,rgb(0 0 0/.86) 26%,rgb(0 0 0/.1) 42%,rgb(0 0 0/.1) 58%,rgb(0 0 0/.9) 78%,#000 100%)}
 .edge{width:${D}in;align-items:center;padding:.5in 0;border:0}.edge .tile+.tile{margin-top:.14in}
 .edge p{writing-mode:vertical-rl;font-size:23pt;font-weight:700;margin:auto 0;white-space:nowrap}.edge svg{width:.6in}.edge path{fill:#fff}
 .back{width:${W}in;padding:.8in}.back h2{font-size:34pt;line-height:1.1;max-width:6.4in}
@@ -67,8 +67,8 @@ p,h1,h2{margin:0}.panel{height:${H}in;display:flex;flex-direction:column;positio
   <div style="margin-top:.6in;display:grid;gap:.14in;font-size:16pt"><p>Every concept on the syllabus, with its definition, formulas and worked examples.</p><p>Scan the code on any concept to practice it online.</p></div>
   <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:.4in"><div>${brand}<p style="font-size:10pt;margin-top:.2in;max-width:4in">Independent of the examining bodies, and not endorsed by them. Text and figures CC BY-SA 4.0.</p></div><div class="code"></div></div></section>
 <section class="panel edge">${books.map(b => tile(b, .85)).join('')}<p>${esc(NAME)}</p>${logo}</section>
-<section class="panel front"><div class="tiles">${books.map(b => tile(b, 1.05)).join('')}</div>
-  <h1>${esc(first)}<b>${esc(last)}</b></h1><div class="arts">${books.map(b => b.art).join('')}</div>
+<section class="panel front"><div class="arts">${[...books].reverse().map((b, i) => `<div style="top:${(i + 1 - books.length) * 1.1 + i * 1.5 + .4}in">${b.art}</div>`).join('')}<div class="shade"></div></div><div class="tiles">${books.map(b => tile(b, 1.05)).join('')}</div>
+  <h1>${esc(first)}<b>${esc(last)}</b></h1><div style="flex:1"></div>
   <p style="font-size:19pt;font-weight:600;margin-bottom:.4in">${esc(books.map(b => b.name).join(' and '))} workbooks<br><span style="font-weight:400">${esc(books[0].edition)} edition</span></p>${brand}</section>`
   .replace('Two exams', `${['Two', 'Three', 'Four', 'Five', 'Six'][books.length - 2] ?? books.length} exams`)
 

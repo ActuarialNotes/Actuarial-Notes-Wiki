@@ -50,6 +50,8 @@ async function appModules() {
         export { normalizeVaultMath } from './src/lib/vaultMath'
         export { remarkDisplayFormulaBoxes } from './src/lib/displayMath'
         export { examAccentVivid } from './src/lib/examColors'
+        export { coverArt } from './src/lib/coverArt'
+        export { examCoverHue, examCoverMotif } from './src/lib/examCover'
         export { examMonogram } from './src/lib/examLogo'
         export { wikiExamIdToProgressKey } from './src/lib/wikiParser'
         export { toSlug } from './src/lib/wikiRoutes'
@@ -61,17 +63,10 @@ async function appModules() {
   })
   return import(`data:text/javascript;base64,${Buffer.from(out.outputFiles[0].text).toString('base64')}`)
 }
-const { buildBook, workbookProblems, parseQuestion, normalizeVaultMath, bookFormulas, bookDistributions, standardNormalCdf, calculatorExamples, keyCaps, CALCULATOR_SETUP, remarkDisplayFormulaBoxes, toSlug, SITE_ORIGIN, CONCEPT_HREF, examAccentVivid, examMonogram, wikiExamIdToProgressKey } = await appModules()
+const { buildBook, workbookProblems, parseQuestion, normalizeVaultMath, bookFormulas, bookDistributions, standardNormalCdf, calculatorExamples, keyCaps, CALCULATOR_SETUP, remarkDisplayFormulaBoxes, toSlug, SITE_ORIGIN, CONCEPT_HREF, examAccentVivid, coverArt, examCoverHue, examCoverMotif, examMonogram, wikiExamIdToProgressKey } = await appModules()
 
 const EXAM_KEY = wikiExamIdToProgressKey(EXAM.match(/^(?:Exam )?(.+?) \(/)?.[1] ?? '')
 const ACCENT = examAccentVivid(EXAM_KEY) ?? '#000'
-/** The picture on each exam's cover: one of its own concepts' figures. Exam P has a disc drawn for it. */
-const COVER_ART = {
-  FM: 'Amortization', FAM: 'Survival_Model', SRM: 'Decision_Tree', PA: 'Clustering', ALTAM: 'Joint_Life', ASTAM: 'Aggregate_Loss_Model',
-  'MAS-I': 'Poisson_Process', 'MAS-II': 'Dendrogram', '5': 'Development_Triangle', '6C': 'Insurance_Regulation', '6U': 'Solvency',
-  '7': 'Berquist-Sherman_Method', '8': 'Experience_Rating', '9': 'Concentration_Risk', PCPA: 'Random_Forest',
-  'DISC-DA': 'Neural_Network', 'DISC-RM': 'Reinsurance', 'DISC-IA': 'Risk_Transfer',
-}
 const INK = flag('mono') ? '#000' : ACCENT
 const TINT = flag('mono') ? '#f1f1f1' : `color-mix(in srgb, ${ACCENT} 8%, #fff)`
 const RULE = flag('mono') ? '#aaa' : `color-mix(in srgb, ${ACCENT} 38%, #fff)`
@@ -291,6 +286,10 @@ table{border-collapse:collapse;width:100%;font-size:8.8pt}th,td{border-bottom:.6
 .toc i{width:7pt;height:7pt;border:.8pt solid ${INK};border-radius:2pt;flex:none}
 .opener h1{font-size:44pt;line-height:1;margin:0;max-width:6in}.opener .big{font-size:15pt;margin:.18in 0 .45in}
 .toc{flex:none}
+.opener .big{margin-bottom:.12in!important}.guide{font-size:calc(var(--g,1)*10pt);line-height:1.32}.guide h2{font-size:1.2em;padding:.75em 0 .3em}
+.guide .path{columns:2;column-gap:.4in;counter-reset:s;padding-bottom:.35em}.guide .path span{counter-increment:s;display:flex;gap:.6em;line-height:1.5}.guide .path span::before{content:counter(s);font-weight:700;color:${INK};width:1em}.guide .path b{margin-left:auto}
+.gl{display:flex;gap:.5em;padding:.28em 0}.gl>div{flex:1;min-width:0}.gl>i{width:.78em;height:.78em;border:.8pt solid ${INK};border-radius:2pt;flex:none;margin-top:.26em}.gl>em{font-style:normal;font-weight:700;color:${INK};width:1em}
+.gl.item{padding:.08em 0}.gl .refs{font-size:.9em;color:${INK};line-height:1.35}.gl .refs span{white-space:nowrap;margin-right:1em}.gl .refs b{color:#000}
 .calc h1{margin-bottom:.12in}.setup{padding:6pt 0 9pt;border-bottom:1.5pt solid ${INK}}
 .examples{columns:2;column-gap:.35in;margin-top:.12in;font-size:9.2pt;line-height:1.3}
 .ex{break-inside:avoid;padding-bottom:.17in}.ex h2{display:flex;padding-bottom:2pt}.ex h2 span{flex:1}.ex h2 i{font-style:normal;color:#000;font-size:9pt}
@@ -330,7 +329,20 @@ const colophon = `<div style="margin-top:auto;max-width:5.4in;display:grid;gap:9
   <p>Actuarial Notes is independent. This book is not published, endorsed or approved by the ${body === 'SOA' ? 'Society of Actuaries' : body === 'CAS' ? 'Casualty Actuarial Society' : 'Canadian Institute of Actuaries'}. Exam names are used only to say which exam the book is for.</p>
   <p>Syllabi change. Check the current one with the examining body before you sit.</p>
   <p>Corrections and practice questions: ${esc(SITE_ORIGIN.replace('https://', ''))}</p></div>`
-const opener = (p, i) => page('left plain opener', `<h1>${esc(p.name)}</h1><p class="big">${p.weight ? `${esc(p.weight)} of the exam. ` : ''}${p.concepts.length} concepts.</p><div class="toc">${tocLines(i)}</div>`)
+const pageOf = new Map(concepts.map((c, n) => [c.name, n]))
+/** The topic's study guide, as the app has it: where to start, then each outcome to tick off, with the pages that teach it. */
+const guide = p => p.lines.map((l, at) => {
+  const refs = l.concepts.map(c => `<span>${esc(c)} <b data-page="${pageOf.get(c)}"></b></span>`).join(' ')
+  if (l.kind === 'start') return `<h2>Start with</h2><div class="path">${refs}</div>`
+  if (l.kind === 'heading') return `<h2>${html(l.text).replace(/<\/?p>/g, '')}</h2>`
+  // A bullet that is only a concept's name needs its page and nothing else.
+  const own = l.kind === 'item' && l.concepts.length === 1 && l.text.length < 40
+  // A bullet after an outcome is part of it.
+  const under = l.kind === 'item' && p.lines.slice(0, at).findLast(o => o.kind !== 'item')?.kind === 'outcome'
+  const first = l.kind === 'outcome' && at === p.lines.findIndex(o => o.kind === 'outcome') && p.lines[at - 1]?.kind !== 'heading'
+  return `${first ? '<h2>Learning Outcomes</h2>' : ''}<div class="gl ${l.kind}" style="margin-left:${(under ? .36 : 0) + l.depth * .22}in">${l.kind === 'outcome' ? `<i></i><em>${esc(l.marker.replace(/[.)]$/, ''))}</em>` : ''}<div>${own ? `<p>${refs}</p>` : `${html(l.text)}${refs ? `<p class="refs">${refs}</p>` : ''}`}</div></div>`
+}).join('')
+const opener = (p, i) => page('left plain opener', `<h1>${esc(p.name)}</h1><p class="big">${p.weight ? `${esc(p.weight)} of the exam. ` : ''}${p.concepts.length} concepts.</p><div class="guide">${guide(p)}</div>`)
   + page('right', `<header><h1 style="font-size:14pt">${esc(p.name)}</h1></header>${notes}`)
 
 const index = [...concepts.keys()].sort((a, b) => concepts[a].name.replace(/^The /, '').localeCompare(concepts[b].name.replace(/^The /, '')))
@@ -566,6 +578,14 @@ function layout({ sources, maxHeight }) {
   measure.remove()
   // A long list of concepts is set smaller until its page holds it.
   const short = []
+  // A short topic's guide in larger type, a long one's smaller, down to 8pt.
+  for (const g of document.querySelectorAll('.guide')) {
+    const foot = g.closest('section').getBoundingClientRect().bottom - 58
+    let k = 1.14
+    g.style.setProperty('--g', k)
+    while (g.getBoundingClientRect().bottom > foot && k > .8) g.style.setProperty('--g', k = Math.round((k - .02) * 100) / 100)
+    if (g.getBoundingClientRect().bottom > foot) short.push(g.closest('section').querySelector('h1').textContent)
+  }
   for (const list of document.querySelectorAll('.toc, .examples')) {
     const foot = list.closest('.page').getBoundingClientRect().bottom - 48 // the foot margin
     const fits = () => list.getBoundingClientRect().bottom <= foot && list.scrollWidth <= list.clientWidth + 1
@@ -611,51 +631,27 @@ try {
   const result = flag('covers') ? null : await typeset()
 
   // ── The two covers, with 0.125in of bleed ──
-  const disc = Array.from({ length: 12 }, (_, i) => {
-    const at = a => `${(200 + 190 * Math.sin(a)).toFixed(2)} ${(200 - 190 * Math.cos(a)).toFixed(2)}`
-    const a = (i * Math.PI) / 6, b = ((i + 1) * Math.PI) / 6
-    return i < 5 ? `<path d="M200 200L${at(a)}A190 190 0 0 1 ${at(b)}Z" fill="#fff"/>` : ''
-  }).join('') + Array.from({ length: 12 }, (_, i) => {
-    const a = (i * Math.PI) / 6
-    return `<path d="M200 200L${(200 + 190 * Math.sin(a)).toFixed(2)} ${(200 - 190 * Math.cos(a)).toFixed(2)}" stroke="${i > 0 && i < 5 ? '#000' : '#fff'}" stroke-width="3"/>`
-  }).join('') + '<circle cx="200" cy="200" r="190" fill="none" stroke="#fff" stroke-width="3"/>'
+  // The app's own cover for the exam (style guide §14): the same bands, design and hue, fading to black where words sit.
+  const { size, bands, lines } = coverArt(EXAM_KEY, examCoverMotif(EXAM_KEY), examCoverHue(EXAM_KEY))
+  const art = `<svg class="art" viewBox="0 0 ${size} ${size}" preserveAspectRatio="xMidYMid slice">${bands.map(b => `<path fill="${b.fill}" d="${b.d}"/>`).join('')}<path d="${lines}" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.4"/></svg>`
   const cover = inner => `<!doctype html><meta charset="utf-8"><style>${fontCss}@page{size:8.75in 11.25in;margin:0}*{box-sizing:border-box}
     body{margin:0;width:8.75in;height:11.25in;background:#000;color:#fff;font:15pt/1.4 Book,sans-serif;padding:.85in .85in .8in 1.1in;display:flex;flex-direction:column;-webkit-print-color-adjust:exact;overflow:hidden}
     h1{font-size:92pt;line-height:.95;margin:0;letter-spacing:-.03em}p{margin:0}.name{display:flex;align-items:center;gap:.14in;font-size:16pt;font-weight:600}.name svg{width:.5in}.name path{fill:#fff}
+    .art,.shade{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.shade{background:linear-gradient(180deg,#000 0,rgb(0 0 0/.86) 24%,rgb(0 0 0/.12) 42%,rgb(0 0 0/.12) 58%,rgb(0 0 0/.9) 76%,#000 100%)}
     .ticks{display:grid;grid-template-columns:1fr 1fr;gap:.13in .3in;font-size:15pt;line-height:1.2;font-weight:600;margin-bottom:.42in}.ticks div{display:flex;gap:.12in;align-items:center}.ticks svg{width:.27in;flex:none}</style>${inner}`
   const ticks = included.map(t => `<div>${CHECK(ACCENT)}<span>${esc(t)}</span></div>`).join('')
   const name = `<div class="name">${logo}Actuarial Notes</div>`
   // The exam's logo tile, as the app draws it (components/ExamLogo.tsx).
   const mark = examMonogram(shortCode)
   const tile = `<div style="position:absolute;top:.75in;right:.75in;width:1.05in;height:1.05in;border-radius:.25in;background:${ACCENT};display:grid;place-content:center;text-align:center;font-size:${(1.05 * mark.fontScale * 1.1).toFixed(3)}in;font-weight:700;line-height:1">${mark.lines.map(l => `<span>${esc(l)}</span>`).join('')}</div>`
-  const drawn = COVER_ART[shortCode] && readFileSync(path.join(VAULT, 'Media/Figures', `${COVER_ART[shortCode]}.svg`), 'utf8')
-    .replace(/@media \(prefers-color-scheme: dark\) \{\s*:root \{([^}]*)\}\s*\}/, 'svg.art{$1}').replace('<svg ', '<svg class="art" ')
-  const art = drawn || (shortCode === 'P' ? `<svg viewBox="0 0 400 400" style="width:4.5in;margin:auto">${disc}</svg>` : '<div style="flex:1"></div>')
-  const front = cover(`${tile}<h1 style="max-width:5in;white-space:nowrap">${esc(bookName)}</h1><p style="font-size:30pt;line-height:1.15;margin-top:.12in;max-width:6.3in">${esc(subject)}<br><b>Workbook</b></p>
-    ${art}
+  const front = cover(`${art}<div class="shade"></div>${tile}<h1 style="max-width:5in;white-space:nowrap">${esc(bookName)}</h1><p style="font-size:30pt;line-height:1.15;margin-top:.12in;max-width:6.3in">${esc(subject)}<br><b>Workbook</b></p>
+    <div style="flex:1"></div>
     <div class="ticks">${ticks}</div>
     <div style="display:flex;align-items:center;justify-content:space-between">${name}<span>${esc(EDITION)} edition</span></div>`)
-  /** In the page: a long name in smaller type, and the figure without its words or frame. */
+  /** In the page: a long name in smaller type. */
   const fitCover = () => {
-    const h1 = document.querySelector('h1'), svg = document.querySelector('svg.art')
+    const h1 = document.querySelector('h1')
     if (h1) for (let pt = 92; h1.scrollWidth > h1.clientWidth && pt > 40; pt--) h1.style.fontSize = `${pt}pt`
-    if (!svg) return
-    svg.querySelectorAll('text, title').forEach(t => t.remove())
-    const whole = svg.viewBox.baseVal
-    for (const r of svg.querySelectorAll('rect')) if (r.getBBox().width > whole.width * .95) r.remove()
-    let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity]
-    const to = svg.getScreenCTM().inverse()
-    for (const g of svg.querySelectorAll('path,rect,circle,line,polyline,polygon,ellipse')) {
-      if (g.closest('defs')) continue
-      const b = g.getBoundingClientRect()
-      for (const [x, y] of [[b.left, b.top], [b.right, b.bottom]]) {
-        const q = new DOMPoint(x, y).matrixTransform(to)
-        x0 = Math.min(x0, q.x); y0 = Math.min(y0, q.y); x1 = Math.max(x1, q.x); y1 = Math.max(y1, q.y)
-      }
-    }
-    svg.setAttribute('viewBox', `${x0 - 2} ${y0 - 2} ${x1 - x0 + 4} ${y1 - y0 + 4}`)
-    svg.removeAttribute('width'); svg.removeAttribute('height')
-    svg.style.cssText = 'width:5.9in;height:4.7in;margin:auto 0'
   }
   const back = cover(`<p style="font-size:34pt;font-weight:700;line-height:1.1;max-width:6in">Every concept on the syllabus, with room to write.</p>
     <div style="margin-top:.5in;display:grid;gap:.2in;max-width:5.6in;font-size:16pt"><p>Concepts in syllabus order, each with its definition, formulas and worked examples.</p>

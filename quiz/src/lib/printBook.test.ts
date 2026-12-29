@@ -90,3 +90,27 @@ it('works out the normal table', () => {
   const cdf = (z: number) => standardNormalCdf(z).toFixed(4)
   expect([0, 1, 1.645, 1.96, 3.49].map(cdf)).toEqual(['0.5000', '0.8413', '0.9500', '0.9750', '0.9998'])
 })
+
+describe("a topic's opening page", () => {
+  const book = (exam: string, code: string) => buildBook(readFileSync(resolve(VAULT, `${exam}.md`), 'utf8'), read, code)
+
+  it("has the guide's Start with line first, and those concepts open the topic", () => {
+    for (const part of book('Exam P-1 (SOA)', 'P').parts) {
+      const [start] = part.lines
+      expect(start!.kind).toBe('start')
+      expect(start!.concepts.length).toBeGreaterThan(3)
+      expect(part.concepts.slice(0, start!.concepts.length).map(c => c.name)).toEqual(start!.concepts)
+    }
+  })
+
+  it.each([['Exam P-1 (SOA)', 'P'], ['Exam FM-2 (SOA)', 'FM']])('names every concept of %s, and none the book leaves out', (exam, code) => {
+    const { parts } = book(exam, code)
+    const printed = new Set(parts.flatMap(p => p.concepts.map(c => c.name)))
+    for (const part of parts) {
+      const named = part.lines.flatMap(l => l.concepts)
+      expect(part.lines.some(l => l.kind === 'outcome')).toBe(true)
+      expect(named.filter(n => !printed.has(n))).toEqual([])
+      expect(part.concepts.filter(c => !named.includes(c.name))).toEqual([])
+    }
+  })
+})

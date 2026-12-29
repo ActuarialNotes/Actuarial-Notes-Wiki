@@ -213,6 +213,17 @@ function presentValues(flows: { time: number; amount: number }[], i: number): nu
 
 type Builder = (result: ToolResult) => FigureSpec | null
 
+function ulaeFigure(r: ToolResult): FigureSpec {
+  const rows = rowsOf(r.input)
+  return {
+    kind: 'bars',
+    labels: rows.map(row => String(row.year)),
+    stacks: [{ name: 'ULAE ratio', values: (r.values.ratios as (number | null)[]).map(v => v ?? 0), role: 'base' }],
+    outline: { name: 'Ratio used', values: rows.map(() => num(r.values.ratio)) },
+    unit: 'percent',
+  }
+}
+
 const BUILDERS: Record<string, Builder> = {
   // ── Data Sources ─────────────────────────────────────────────────────────
   // Mortality over the whole table on a log scale (it rises roughly
@@ -400,6 +411,10 @@ const BUILDERS: Record<string, Builder> = {
     ],
     unit: 'money',
   }),
+
+  // Each calendar year's ULAE ratio, with the ratio the answer uses as the outline across them.
+  'reserving.ulae_classical': r => ulaeFigure(r),
+  'reserving.ulae_kittel': r => ulaeFigure(r),
 
   // What was expected to emerge, with what did as the outline around it.
   'reserving.expected_emergence': r => {

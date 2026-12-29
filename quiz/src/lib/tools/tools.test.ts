@@ -687,6 +687,45 @@ describe('Settlement Rate Adjustment', () => {
   })
 })
 
+describe('Classical and Kittel ULAE', () => {
+  const rows = [{ year: '2022', paid_ulae: 30, paid: 500, reported: 700 }, { year: '2023', paid_ulae: 50, paid: 500, reported: 900 }]
+
+  it('takes the all-year ratio of paid ULAE to paid claims, on half the case outstanding and all the IBNR', () => {
+    const r = run('reserving.ulae_classical', { rows, case: 1000, ibnr: 400 })
+    expect(r.values.ratios).toEqual([0.06, 0.1])
+    expect(r.values.all_year_ratio).toBe(0.08)
+    // 8% of (half of 1,000 plus 400).
+    expect(r.values.unpaid_ulae).toBeCloseTo(72, 9)
+    expect(r.tiles[1].label).toBe('ULAE ratio, all years')
+    expect(r.judgments.filter(j => j.default).map(j => j.field)).toEqual(['selected', 'opening'])
+  })
+
+  it('uses a selected ratio in place of the all-year one', () => {
+    const r = run('reserving.ulae_classical', { rows, case: 1000, ibnr: 400, selected: '5%' })
+    expect(r.values.unpaid_ulae).toBeCloseTo(45, 9)
+    expect(r.tiles[1].label).toBe('Selected ULAE ratio')
+  })
+
+  it('treats IBNR that is not pure as development on open claims', () => {
+    const r = run('reserving.ulae_classical', { rows, case: 1000, ibnr: 400, ibnr_basis: 'pure', pure: 100, selected: 0.1 })
+    // Half of 1,300 open, and all of the 100 not yet opened.
+    expect(r.values.unpaid_ulae).toBeCloseTo(75, 9)
+    expect(run('reserving.ulae_classical', { rows, case: 1000, ibnr: 400, ibnr_basis: 'pure', pure: 500 }).warnings).toEqual(['The pure IBNR is more than the whole IBNR.'])
+  })
+
+  it('divides by the average of paid and reported claims under Kittel', () => {
+    const r = run('reserving.ulae_kittel', { rows, case: 1000, ibnr: 400 })
+    expect(r.values.bases).toEqual([600, 700])
+    expect(r.values.ratios).toEqual([0.05, 50 / 700])
+    expect(r.values.all_year_ratio).toBeCloseTo(80 / 1300, 12)
+    expect(r.values.unpaid_ulae).toBeCloseTo((80 / 1300) * 900, 9)
+  })
+
+  it('moves the share spent at opening', () => {
+    expect(run('reserving.ulae_classical', { rows, case: 1000, ibnr: 400, opening: 0.6, selected: 0.1 }).values.unpaid_ulae).toBeCloseTo(80, 9)
+  })
+})
+
 describe('Reconcile', () => {
   it('takes what is explained off the difference, as the Data Reconciliation page works it', () => {
     const r = run('general.reconcile')

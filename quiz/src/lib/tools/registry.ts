@@ -46,6 +46,7 @@ import { frequencySeverity } from './reserving/frequencySeverity'
 import { caseOutstandingDevelopment } from './reserving/caseOutstandingDevelopment'
 import { caseAdequacyAdjustment } from './reserving/caseAdequacyAdjustment'
 import { settlementRateAdjustment } from './reserving/settlementRateAdjustment'
+import { ulaeClassical, ulaeKittel } from './reserving/ulae'
 import { reconcile } from './general/reconcile'
 import { columnArithmetic } from './general/columnArithmetic'
 
@@ -86,6 +87,8 @@ export const TOOLS: ToolSpec[] = [
   capeCod,
   frequencySeverity,
   caseOutstandingDevelopment,
+  ulaeClassical,
+  ulaeKittel,
   expectedEmergence,
   earnedPremium,
   onLevelFactors,

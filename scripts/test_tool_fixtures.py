@@ -248,6 +248,26 @@ class FriedlandChapter13(unittest.TestCase):
                          {'origin': '1976', 'age': 12, 'reported_counts': 6115, 'cdf': 1.221, 'ultimate_counts': 7466})
 
 
+class FriedlandChapter17(unittest.TestCase):
+    TEXT = '\n'.join(['Year', 'ULAE', 'Claims', 'Traditional', 'Kittel', '(1)', '(2)', '(3)', '(4)',
+                      '2007', '13,143', '86,074', '0.153', '2008', '15,286', '105,466', '0.145', 'Total', '28,429', '191,540', '0.148',
+                      '(8) Selected ULAE Ratio', '0.160', '0.115', '(9) Case Outstanding at 12/31/08', '292,130', '292,130',
+                      '(11) Estimated Unpaid ULAE at 12/31/08', '41,587', 'Using Total IBNR',
+                      'Column and Line Notes:', '(4) = [(2) / (3)].', '(8) Selected based on ULAE ratios in (4).', '414'])
+
+    def test_years_totals_and_numbered_lines(self):
+        exhibit = tf.friedland_ch17('Chapter 17, Exhibit IV, Sheet 2', '(4)', ['paid_ulae', 'paid', 'ratio'], '$000')(self.TEXT)
+        self.assertEqual(exhibit['rows'][0], {'year': '2007', 'paid_ulae': 13143, 'paid': 86074, 'ratio': 0.153})
+        self.assertEqual(exhibit['totals'], {'paid_ulae': 28429, 'paid': 191540, 'ratio': 0.148})
+        self.assertEqual(exhibit['lines']['8'], {'label': 'Selected ULAE Ratio', 'values': [0.16, 0.115]})
+        self.assertEqual(exhibit['lines']['11']['values'], [41587])
+        self.assertEqual(exhibit['printed_page'], 414)
+
+    def test_a_note_with_a_line_number_is_not_a_line(self):
+        lines = tf.labelled_values(tf.lines_of(self.TEXT))
+        self.assertEqual(sorted(lines, key=int), ['8', '9', '11'])
+
+
 class WernerExhibits(unittest.TestCase):
     def test_rate_changes_keep_the_first_group_without_a_date(self):
         text = '\n'.join(['Cumulative', 'Rate Level', 'Index', 'A', '1.0000', '1.0000', 'B', '04/01/2011', '-5.0%', '0.9500', '0.9500', '(3) = 1.0 + (2)', 'A - 9'])

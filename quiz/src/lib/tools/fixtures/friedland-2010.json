@@ -5513,6 +5513,286 @@
       },
       "pdf_page": 314
     },
+    "ch17_exhibit1": {
+      "locator": "Chapter 17, Exhibit I",
+      "printed_page": 409,
+      "units": "$",
+      "rows": [
+        {
+          "year": "2004",
+          "paid_ulae": 14352000,
+          "paid": 333000000,
+          "ratio": 0.043
+        },
+        {
+          "year": "2005",
+          "paid_ulae": 15321000,
+          "paid": 358000000,
+          "ratio": 0.043
+        },
+        {
+          "year": "2006",
+          "paid_ulae": 16870000,
+          "paid": 334000000,
+          "ratio": 0.051
+        },
+        {
+          "year": "2007",
+          "paid_ulae": 17112000,
+          "paid": 347000000,
+          "ratio": 0.049
+        },
+        {
+          "year": "2008",
+          "paid_ulae": 17331000,
+          "paid": 391000000,
+          "ratio": 0.044
+        }
+      ],
+      "totals": {
+        "paid_ulae": 80986000,
+        "paid": 1763000000,
+        "ratio": 0.046
+      },
+      "lines": {
+        "5": {
+          "label": "Selected ULAE Ratio",
+          "values": [
+            0.045
+          ]
+        },
+        "6": {
+          "label": "Case Outstanding at 12/31/08",
+          "values": [
+            603000000
+          ]
+        },
+        "7": {
+          "label": "Total IBNR at 12/31/08",
+          "values": [
+            316000000
+          ]
+        },
+        "8": {
+          "label": "Pure IBNR at 12/31/08",
+          "values": [
+            19000000
+          ]
+        },
+        "9": {
+          "label": "Estimated Unpaid ULAE at 12/31/08",
+          "values": [
+            27787500
+          ]
+        },
+        "10": {
+          "label": "Estimated Unpaid ULAE at 12/31/08",
+          "values": [
+            21105000
+          ]
+        }
+      },
+      "pdf_page": 415
+    },
+    "ch17_exhibit2": {
+      "locator": "Chapter 17, Exhibit II",
+      "printed_page": 410,
+      "units": "$",
+      "rows": [
+        {
+          "year": "2004",
+          "paid_ulae": 14352000,
+          "paid": 333000000,
+          "reported": 535213000,
+          "average": 434106500,
+          "paid_ratio": 0.043,
+          "ratio": 0.033
+        },
+        {
+          "year": "2005",
+          "paid_ulae": 15321000,
+          "paid": 358000000,
+          "reported": 492265000,
+          "average": 425132500,
+          "paid_ratio": 0.043,
+          "ratio": 0.036
+        },
+        {
+          "year": "2006",
+          "paid_ulae": 16870000,
+          "paid": 334000000,
+          "reported": 435985000,
+          "average": 384992500,
+          "paid_ratio": 0.051,
+          "ratio": 0.044
+        },
+        {
+          "year": "2007",
+          "paid_ulae": 17112000,
+          "paid": 347000000,
+          "reported": 432966000,
+          "average": 389983000,
+          "paid_ratio": 0.049,
+          "ratio": 0.044
+        },
+        {
+          "year": "2008",
+          "paid_ulae": 17331000,
+          "paid": 391000000,
+          "reported": 475300000,
+          "average": 433150000,
+          "paid_ratio": 0.044,
+          "ratio": 0.04
+        }
+      ],
+      "totals": {
+        "paid_ulae": 80986000,
+        "paid": 1763000000,
+        "reported": 2371729000,
+        "average": 2067364500,
+        "paid_ratio": 0.046,
+        "ratio": 0.039
+      },
+      "lines": {
+        "8": {
+          "label": "Selected ULAE Ratio",
+          "values": [
+            0.04
+          ]
+        },
+        "9": {
+          "label": "Case Outstanding at 12/31/08",
+          "values": [
+            603000000
+          ]
+        },
+        "10": {
+          "label": "Total IBNR at 12/31/08",
+          "values": [
+            316000000
+          ]
+        },
+        "11": {
+          "label": "Pure IBNR at 12/31/08",
+          "values": [
+            19000000
+          ]
+        },
+        "12": {
+          "label": "Estimated Unpaid ULAE at 12/31/08 Using Total IBNR",
+          "values": [
+            24700000
+          ]
+        },
+        "13": {
+          "label": "Estimated Unpaid ULAE at 12/31/08 Using Pure IBNR",
+          "values": [
+            18760000
+          ]
+        }
+      },
+      "pdf_page": 416
+    },
+    "ch17_exhibit4_sheet2": {
+      "locator": "Chapter 17, Exhibit IV, Sheet 2",
+      "printed_page": 414,
+      "units": "$000",
+      "rows": [
+        {
+          "year": "2003",
+          "paid_ulae": 1978,
+          "paid": 4590,
+          "reported": 19534,
+          "average": 12062,
+          "paid_ratio": 0.431,
+          "ratio": 0.164
+        },
+        {
+          "year": "2004",
+          "paid_ulae": 4820,
+          "paid": 14600,
+          "reported": 57125,
+          "average": 35863,
+          "paid_ratio": 0.33,
+          "ratio": 0.134
+        },
+        {
+          "year": "2005",
+          "paid_ulae": 8558,
+          "paid": 38390,
+          "reported": 85521,
+          "average": 61956,
+          "paid_ratio": 0.223,
+          "ratio": 0.138
+        },
+        {
+          "year": "2006",
+          "paid_ulae": 12039,
+          "paid": 58297,
+          "reported": 128672,
+          "average": 93485,
+          "paid_ratio": 0.207,
+          "ratio": 0.129
+        },
+        {
+          "year": "2007",
+          "paid_ulae": 13143,
+          "paid": 86074,
+          "reported": 145070,
+          "average": 115572,
+          "paid_ratio": 0.153,
+          "ratio": 0.114
+        },
+        {
+          "year": "2008",
+          "paid_ulae": 15286,
+          "paid": 105466,
+          "reported": 163626,
+          "average": 134546,
+          "paid_ratio": 0.145,
+          "ratio": 0.114
+        }
+      ],
+      "totals": {
+        "paid_ulae": 55824,
+        "paid": 307417,
+        "reported": 599548,
+        "average": 453484,
+        "paid_ratio": 0.182,
+        "ratio": 0.123
+      },
+      "lines": {
+        "8": {
+          "label": "Selected ULAE Ratio",
+          "values": [
+            0.16,
+            0.115
+          ]
+        },
+        "9": {
+          "label": "Case Outstanding at 12/31/08",
+          "values": [
+            292130,
+            292130
+          ]
+        },
+        "10": {
+          "label": "IBNR at 12/31/08",
+          "values": [
+            113853,
+            113853
+          ]
+        },
+        "11": {
+          "label": "Estimated Unpaid ULAE at 12/31/08",
+          "values": [
+            41587,
+            29891
+          ]
+        }
+      },
+      "pdf_page": 420
+    },
     "ch13_exhibit2_sheet8": {
       "locator": "Chapter 13, Exhibit II, Sheet 8",
       "printed_page": 311,

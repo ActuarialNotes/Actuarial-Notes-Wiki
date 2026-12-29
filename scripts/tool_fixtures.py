@@ -582,6 +582,41 @@ def friedland_ch13_ultimate_counts(text: str) -> dict:
     }
 
 
+def labelled_values(lines: list[str]) -> dict[str, dict]:
+    """Numbered lines with a label, '(8) Selected ULAE Ratio', and every number printed after it, keyed by number."""
+    rows: dict[str, dict] = {}
+    for i, line in enumerate(lines):
+        m = re.match(r'^\((\d+)\)\s+(.+)$', line)
+        if not m or m.group(1) in rows:
+            continue
+        values = []
+        j = i + 1
+        while j < len(lines) and parse_number(lines[j]) is not None:
+            values.append(parse_number(lines[j]))
+            j += 1
+        if values:
+            rows[m.group(1)] = {'label': m.group(2).strip(), 'values': values}
+    return rows
+
+
+def friedland_ch17(locator: str, last_column: str, keys: list[str], units: str):
+    """Chapter 17's ULAE exhibits: calendar years of paid ULAE and claims with their ratios, then the numbered lines."""
+    def parse(text: str) -> dict:
+        lines = lines_of(text)
+        start = lines.index(last_column) + 1
+        rows = year_rows(lines, start, 'Total', width=len(keys))
+        totals, _ = take_numbers(lines, lines.index('Total', start) + 1, len(keys))
+        return {
+            'locator': locator,
+            'printed_page': printed_page(lines),
+            'units': units,
+            'rows': [{'year': y, **dict(zip(keys, v))} for y, v in rows.items()],
+            'totals': dict(zip(keys, totals)),
+            'lines': labelled_values(lines),
+        }
+    return parse
+
+
 def werner_page(lines: list[str]) -> str:
     """A chapter page prints its number under the running head; an appendix exhibit ends with its own ('A - 7')."""
     if lines[0].startswith('Chapter'):
@@ -894,6 +929,9 @@ FRIEDLAND_EXHIBITS = {
     'ch13_exhibit2_sheet2': (311, friedland_triangles('Chapter 13, Exhibit II, Sheet 2', {'closed_counts': 'Closed Claim Counts as of (months)'}, 8, 'counts')),
     'ch13_exhibit2_sheet4': (313, friedland_ch13_ultimate_counts),
     'ch13_exhibit2_sheet5': (314, friedland_triangles('Chapter 13, Exhibit II, Sheet 5', {'adjusted_closed_counts': 'Adjusted Closed Claim Counts as of (months)'}, 8, 'counts')),
+    'ch17_exhibit1': (415, friedland_ch17('Chapter 17, Exhibit I', '(4)', ['paid_ulae', 'paid', 'ratio'], '$')),
+    'ch17_exhibit2': (416, friedland_ch17('Chapter 17, Exhibit II', '(7)', ['paid_ulae', 'paid', 'reported', 'average', 'paid_ratio', 'ratio'], '$')),
+    'ch17_exhibit4_sheet2': (420, friedland_ch17('Chapter 17, Exhibit IV, Sheet 2', '(7)', ['paid_ulae', 'paid', 'reported', 'average', 'paid_ratio', 'ratio'], '$000')),
     'ch13_exhibit2_sheet8': (317, friedland_triangles('Chapter 13, Exhibit II, Sheet 8', {'adjusted_paid': 'Adjusted Paid Claims as of (months)'}, 8, '$000')),
 }
 

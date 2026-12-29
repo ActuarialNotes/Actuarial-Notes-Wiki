@@ -570,6 +570,53 @@ CHECKS.push(
   },
 )
 
+// Friedland, Chapter 17: unpaid ULAE by the classical and Kittel techniques,
+// for XYZ Insurer (Exhibits I and II, each with all of the IBNR and with the
+// pure IBNR alone) and for PQR Insurer (Exhibit IV, Sheet 2, which prints both
+// techniques side by side, the classical in the first column of each line).
+type UlaeExhibit = {
+  rows: { year: string; paid_ulae: number; paid: number; reported?: number; average?: number; paid_ratio?: number; ratio: number }[]
+  totals: { paid_ratio?: number; ratio: number; average?: number }
+  lines: Record<string, { values: number[] }>
+}
+const ulaeLine = (exhibit: UlaeExhibit, n: number, column = 0) => exhibit.lines[String(n)].values[column]
+const ulaeRatios = (exhibit: UlaeExhibit, kittel: boolean) => [
+  ...exhibit.rows.map((r, k) => ({ what: `${r.year} ratio`, printed: kittel ? r.ratio : r.paid_ratio ?? r.ratio, tolerance: FACTOR, actual: (res: ToolResult) => values(res, 'ratios')[k] })),
+  { what: 'all-year ratio', printed: kittel ? exhibit.totals.ratio : exhibit.totals.paid_ratio ?? exhibit.totals.ratio, tolerance: FACTOR, actual: (res: ToolResult) => Number(res.values.all_year_ratio) },
+  ...(kittel ? exhibit.rows.map((r, k) => ({ what: `${r.year} average of paid and reported`, printed: r.average!, tolerance: DOLLAR, actual: (res: ToolResult) => values(res, 'bases')[k] })) : []),
+]
+const ulaeRows = (exhibit: UlaeExhibit, kittel: boolean) => exhibit.rows.map(r => (kittel ? { year: r.year, paid_ulae: r.paid_ulae, paid: r.paid, reported: r.reported } : { year: r.year, paid_ulae: r.paid_ulae, paid: r.paid }))
+const unpaidUlae = (what: string, printed: number) => [{ what, printed, tolerance: DOLLAR, actual: (res: ToolResult) => Number(res.values.unpaid_ulae) }]
+CHECKS.push(
+  ...[
+    { tool: 'reserving.ulae_classical', exhibit: F.ch17_exhibit1, kittel: false, selected: 5, held: 6, ibnr: 7, pure: 8, total: 9, onPure: 10 },
+    { tool: 'reserving.ulae_kittel', exhibit: F.ch17_exhibit2, kittel: true, selected: 8, held: 9, ibnr: 10, pure: 11, total: 12, onPure: 13 },
+  ].map(({ tool, exhibit, kittel, selected, held, ibnr, pure, total, onPure }) => {
+    const input = { rows: ulaeRows(exhibit, kittel), selected: ulaeLine(exhibit, selected), case: ulaeLine(exhibit, held), ibnr: ulaeLine(exhibit, ibnr) }
+    return {
+      tool,
+      source: friedlandRef(exhibit),
+      cases: [
+        { name: `The yearly ratios, and line (${total}), unpaid ULAE with all of the IBNR`, input, expect: [...ulaeRatios(exhibit, kittel), ...unpaidUlae('unpaid ULAE', ulaeLine(exhibit, total))] },
+        { name: `Line (${onPure}), unpaid ULAE with the pure IBNR alone`, input: { ...input, ibnr_basis: 'pure', pure: ulaeLine(exhibit, pure) }, expect: unpaidUlae('unpaid ULAE', ulaeLine(exhibit, onPure)) },
+      ],
+    }
+  }),
+  ...[false, true].map(kittel => {
+    const exhibit: UlaeExhibit = F.ch17_exhibit4_sheet2
+    const column = kittel ? 1 : 0
+    return {
+      tool: kittel ? 'reserving.ulae_kittel' : 'reserving.ulae_classical',
+      source: friedlandRef(F.ch17_exhibit4_sheet2),
+      cases: [{
+        name: `The yearly ratios, and line (11), unpaid ULAE by the ${kittel ? 'Kittel' : 'classical'} technique`,
+        input: { rows: ulaeRows(exhibit, kittel), selected: ulaeLine(exhibit, 8, column), case: ulaeLine(exhibit, 9, column), ibnr: ulaeLine(exhibit, 10, column) },
+        expect: [...ulaeRatios(exhibit, kittel), ...unpaidUlae('unpaid ULAE ($000)', ulaeLine(exhibit, 11, column))],
+      }],
+    }
+  }),
+)
+
 // Werner & Modlin: the loss ratio method's two worked indications, and the
 // classical credibility standard and square-root rule — the chapter's own
 // example and the three appendix exhibits that apply it.

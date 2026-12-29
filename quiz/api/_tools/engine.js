@@ -6417,6 +6417,174 @@ var settlementRateAdjustment = {
   ]
 };
 
+// src/lib/tools/reserving/ulae.ts
+var BASES3 = [
+  { value: "total", label: "All of the IBNR" },
+  { value: "pure", label: "Pure IBNR only" }
+];
+var YEAR = { key: "year", label: "Year", kind: "text" };
+var PAID_ULAE = { key: "paid_ulae", label: "Paid ULAE", kind: "number", unit: "money" };
+var PAID = { key: "paid", label: "Paid claims", kind: "number", unit: "money" };
+var REPORTED = { key: "reported", label: "Reported claims", kind: "number", unit: "money" };
+var SCALARS = [
+  {
+    kind: "number",
+    key: "selected",
+    label: "Selected ULAE ratio",
+    symbol: "W",
+    unit: "percent",
+    judgment: true,
+    min: 0,
+    max: 2,
+    sliderMax: 0.3,
+    step: 1e-3,
+    default: 0,
+    zeroLabel: "All years",
+    description: "The ratio of ULAE to claims that the unpaid ULAE is taken at, as a decimal (0.045). 0 uses the ratio of the table's totals."
+  },
+  {
+    kind: "number",
+    key: "opening",
+    label: "Share spent opening a claim",
+    symbol: "s",
+    unit: "percent",
+    judgment: true,
+    min: 0,
+    max: 1,
+    step: 0.05,
+    default: 0.5,
+    description: "The share of a claim's ULAE spent when it is opened; the rest is spent closing it. Claims already open take only the rest. The classical assumption is 50%."
+  },
+  {
+    kind: "choice",
+    key: "ibnr_basis",
+    label: "Not yet opened",
+    options: BASES3,
+    default: "total",
+    description: "Which IBNR stands for claims not yet opened, and so takes the whole ratio: all of it, or only the pure IBNR, with the rest of the IBNR treated as development on open claims."
+  },
+  { kind: "number", key: "case", label: "Case outstanding", unit: "money", min: 0, max: 1e15, sliderMax: 5e3, step: 1, default: 2e3, description: "Case outstanding at the valuation date." },
+  { kind: "number", key: "ibnr", label: "IBNR", unit: "money", min: -1e15, max: 1e15, sliderMin: 0, sliderMax: 5e3, step: 1, default: 1e3, description: "The whole IBNR at the valuation date, with development on known claims in it." },
+  {
+    kind: "number",
+    key: "pure",
+    label: "Pure IBNR",
+    unit: "money",
+    min: 0,
+    max: 1e15,
+    sliderMax: 5e3,
+    step: 1,
+    default: 200,
+    showWhen: { field: "ibnr_basis", in: ["pure"] },
+    description: "The part of the IBNR that is for claims not yet reported."
+  }
+];
+function ulaeTool(kittel) {
+  const columns = kittel ? [YEAR, PAID_ULAE, PAID, REPORTED] : [YEAR, PAID_ULAE, PAID];
+  const baseLabel = kittel ? "Average of paid and reported" : "Paid claims";
+  return {
+    id: kittel ? "reserving.ulae_kittel" : "reserving.ulae_classical",
+    version: "1.0.0",
+    name: kittel ? "Kittel ULAE" : "Classical ULAE",
+    area: "reserving",
+    answers: kittel ? "What's the unpaid ULAE, from paid ULAE over the average of paid and reported claims?" : "What's the unpaid ULAE, from the ratio of paid ULAE to paid claims?",
+    aka: kittel ? ["unallocated loss adjustment expense", "Kittel refinement", "unpaid ULAE", "adjusting and other"] : ["unallocated loss adjustment expense", "paid-to-paid", "traditional ULAE", "unpaid ULAE", "adjusting and other"],
+    fields: [
+      ...SCALARS,
+      {
+        kind: "table",
+        key: "rows",
+        label: "Calendar years",
+        minRows: 1,
+        maxRows: 50,
+        description: kittel ? "Each calendar year's paid ULAE, paid claims and reported claims (the claims the year added to ultimate: its payments plus the change in case outstanding and IBNR)." : "Each calendar year's paid ULAE and paid claims.",
+        columns,
+        default: kittel ? [
+          { year: "2021", paid_ulae: 40, paid: 800, reported: 1200 },
+          { year: "2022", paid_ulae: 46, paid: 900, reported: 1300 },
+          { year: "2023", paid_ulae: 52, paid: 1e3, reported: 1500 }
+        ] : [
+          { year: "2021", paid_ulae: 40, paid: 800 },
+          { year: "2022", paid_ulae: 46, paid: 900 },
+          { year: "2023", paid_ulae: 52, paid: 1e3 }
+        ]
+      }
+    ],
+    notation: () => kittel ? "W = ULAE / \xBD(paid + reported); unpaid = W \xB7 [(1 \u2212 s) \xB7 open + not opened]" : "W = ULAE / paid; unpaid = W \xB7 [(1 \u2212 s) \xB7 open + not opened]",
+    view: "table",
+    grid: "rows",
+    compute: (input) => {
+      const warnings = [];
+      const rows = input.rows.map((r) => {
+        const base = kittel ? (Number(r.paid) + Number(r.reported)) / 2 : Number(r.paid);
+        if (base <= 0) warnings.push(`${r.year} has no claims to divide its ULAE by, so its ratio is left blank.`);
+        return Object.assign({}, r, kittel ? { base } : {}, { ratio: base > 0 ? Number(r.paid_ulae) / base : null });
+      });
+      const sum = (key) => input.rows.reduce((s, r) => s + Number(r[key]), 0);
+      const totalBase = kittel ? (sum("paid") + sum("reported")) / 2 : sum("paid");
+      const allYears = totalBase > 0 ? sum("paid_ulae") / totalBase : NaN;
+      const selected = Number(input.selected);
+      const ratio = selected > 0 ? selected : allYears;
+      const opening = Number(input.opening);
+      const held2 = Number(input.case);
+      const ibnr = Number(input.ibnr);
+      const pureOnly = input.ibnr_basis === "pure";
+      const notOpened = pureOnly ? Number(input.pure) : ibnr;
+      const open = pureOnly ? held2 + ibnr - notOpened : held2;
+      if (pureOnly && notOpened > ibnr) warnings.push("The pure IBNR is more than the whole IBNR.");
+      const claims = (1 - opening) * open + notOpened;
+      const unpaid = ratio * claims;
+      return {
+        tiles: [
+          { symbol: "U", label: "Unpaid ULAE", value: unpaid, unit: "money" },
+          { symbol: "W", label: selected > 0 ? "Selected ULAE ratio" : "ULAE ratio, all years", value: ratio, unit: "percent" }
+        ],
+        table: {
+          columns: [
+            ...columns,
+            ...kittel ? [{ key: "base", label: baseLabel, kind: "number", unit: "money", computed: true, formula: "({paid} + {reported}) \xF7 2" }] : [],
+            { key: "ratio", label: "ULAE ratio", kind: "number", unit: "percent", computed: true, formula: kittel ? "{paid_ulae} \xF7 {base}" : "{paid_ulae} \xF7 {paid}" }
+          ],
+          rows,
+          footer: {
+            year: "Total",
+            paid_ulae: sum("paid_ulae"),
+            paid: sum("paid"),
+            ...kittel ? { reported: sum("reported"), base: totalBase } : {},
+            ratio: Number.isNaN(allYears) ? null : allYears
+          }
+        },
+        trace: [
+          { label: "ULAE ratio, all years", formula: `${formatValue(sum("paid_ulae"), "money")} \xF7 ${formatValue(totalBase, "money")}`, result: allYears, unit: "percent" },
+          {
+            label: "Claims the ratio applies to",
+            formula: `${formatValue(1 - opening, "percent")} \xD7 ${formatValue(open, "money")} + ${formatValue(notOpened, "money")}`,
+            result: claims,
+            unit: "money"
+          },
+          { label: "Unpaid ULAE", formula: `${formatValue(ratio, "percent")} \xD7 ${formatValue(claims, "money")}`, result: unpaid, unit: "money" }
+        ],
+        warnings,
+        values: {
+          unpaid_ulae: unpaid,
+          ratio,
+          all_year_ratio: allYears,
+          ratios: rows.map((r) => r.ratio),
+          ...kittel ? { bases: rows.map((r) => r.base ?? null), total_base: totalBase } : {},
+          claims
+        },
+        summary: `Unpaid ULAE of ${formatValue(unpaid, "money")}: a ${formatValue(ratio, "percent")} ratio of ULAE to ${kittel ? "the average of paid and reported claims" : "paid claims"}, on ${formatValue(1 - opening, "percent")} of ${formatValue(open, "money")} open and all of ${formatValue(notOpened, "money")} not yet opened.`
+      };
+    },
+    method: {
+      concepts: ["Unallocated Loss Adjustment Expenses ULAE"],
+      readings: [{ resource: "Estimating Unpaid Claims Using Basic Techniques (Friedland - 2010)", locator: "Ch. 17" }]
+    }
+  };
+}
+var ulaeClassical = ulaeTool(false);
+var ulaeKittel = ulaeTool(true);
+
 // src/lib/tools/general/reconcile.ts
 var COLUMNS4 = [
   { key: "item", label: "Item", kind: "text" },
@@ -6664,6 +6832,8 @@ var TOOLS = [
   capeCod,
   frequencySeverity,
   caseOutstandingDevelopment,
+  ulaeClassical,
+  ulaeKittel,
   expectedEmergence,
   earnedPremium,
   onLevelFactors,
@@ -12783,6 +12953,286 @@ var friedland_2010_default = {
       },
       pdf_page: 314
     },
+    ch17_exhibit1: {
+      locator: "Chapter 17, Exhibit I",
+      printed_page: 409,
+      units: "$",
+      rows: [
+        {
+          year: "2004",
+          paid_ulae: 14352e3,
+          paid: 333e6,
+          ratio: 0.043
+        },
+        {
+          year: "2005",
+          paid_ulae: 15321e3,
+          paid: 358e6,
+          ratio: 0.043
+        },
+        {
+          year: "2006",
+          paid_ulae: 1687e4,
+          paid: 334e6,
+          ratio: 0.051
+        },
+        {
+          year: "2007",
+          paid_ulae: 17112e3,
+          paid: 347e6,
+          ratio: 0.049
+        },
+        {
+          year: "2008",
+          paid_ulae: 17331e3,
+          paid: 391e6,
+          ratio: 0.044
+        }
+      ],
+      totals: {
+        paid_ulae: 80986e3,
+        paid: 1763e6,
+        ratio: 0.046
+      },
+      lines: {
+        "5": {
+          label: "Selected ULAE Ratio",
+          values: [
+            0.045
+          ]
+        },
+        "6": {
+          label: "Case Outstanding at 12/31/08",
+          values: [
+            603e6
+          ]
+        },
+        "7": {
+          label: "Total IBNR at 12/31/08",
+          values: [
+            316e6
+          ]
+        },
+        "8": {
+          label: "Pure IBNR at 12/31/08",
+          values: [
+            19e6
+          ]
+        },
+        "9": {
+          label: "Estimated Unpaid ULAE at 12/31/08",
+          values: [
+            27787500
+          ]
+        },
+        "10": {
+          label: "Estimated Unpaid ULAE at 12/31/08",
+          values: [
+            21105e3
+          ]
+        }
+      },
+      pdf_page: 415
+    },
+    ch17_exhibit2: {
+      locator: "Chapter 17, Exhibit II",
+      printed_page: 410,
+      units: "$",
+      rows: [
+        {
+          year: "2004",
+          paid_ulae: 14352e3,
+          paid: 333e6,
+          reported: 535213e3,
+          average: 434106500,
+          paid_ratio: 0.043,
+          ratio: 0.033
+        },
+        {
+          year: "2005",
+          paid_ulae: 15321e3,
+          paid: 358e6,
+          reported: 492265e3,
+          average: 425132500,
+          paid_ratio: 0.043,
+          ratio: 0.036
+        },
+        {
+          year: "2006",
+          paid_ulae: 1687e4,
+          paid: 334e6,
+          reported: 435985e3,
+          average: 384992500,
+          paid_ratio: 0.051,
+          ratio: 0.044
+        },
+        {
+          year: "2007",
+          paid_ulae: 17112e3,
+          paid: 347e6,
+          reported: 432966e3,
+          average: 389983e3,
+          paid_ratio: 0.049,
+          ratio: 0.044
+        },
+        {
+          year: "2008",
+          paid_ulae: 17331e3,
+          paid: 391e6,
+          reported: 4753e5,
+          average: 43315e4,
+          paid_ratio: 0.044,
+          ratio: 0.04
+        }
+      ],
+      totals: {
+        paid_ulae: 80986e3,
+        paid: 1763e6,
+        reported: 2371729e3,
+        average: 2067364500,
+        paid_ratio: 0.046,
+        ratio: 0.039
+      },
+      lines: {
+        "8": {
+          label: "Selected ULAE Ratio",
+          values: [
+            0.04
+          ]
+        },
+        "9": {
+          label: "Case Outstanding at 12/31/08",
+          values: [
+            603e6
+          ]
+        },
+        "10": {
+          label: "Total IBNR at 12/31/08",
+          values: [
+            316e6
+          ]
+        },
+        "11": {
+          label: "Pure IBNR at 12/31/08",
+          values: [
+            19e6
+          ]
+        },
+        "12": {
+          label: "Estimated Unpaid ULAE at 12/31/08 Using Total IBNR",
+          values: [
+            247e5
+          ]
+        },
+        "13": {
+          label: "Estimated Unpaid ULAE at 12/31/08 Using Pure IBNR",
+          values: [
+            1876e4
+          ]
+        }
+      },
+      pdf_page: 416
+    },
+    ch17_exhibit4_sheet2: {
+      locator: "Chapter 17, Exhibit IV, Sheet 2",
+      printed_page: 414,
+      units: "$000",
+      rows: [
+        {
+          year: "2003",
+          paid_ulae: 1978,
+          paid: 4590,
+          reported: 19534,
+          average: 12062,
+          paid_ratio: 0.431,
+          ratio: 0.164
+        },
+        {
+          year: "2004",
+          paid_ulae: 4820,
+          paid: 14600,
+          reported: 57125,
+          average: 35863,
+          paid_ratio: 0.33,
+          ratio: 0.134
+        },
+        {
+          year: "2005",
+          paid_ulae: 8558,
+          paid: 38390,
+          reported: 85521,
+          average: 61956,
+          paid_ratio: 0.223,
+          ratio: 0.138
+        },
+        {
+          year: "2006",
+          paid_ulae: 12039,
+          paid: 58297,
+          reported: 128672,
+          average: 93485,
+          paid_ratio: 0.207,
+          ratio: 0.129
+        },
+        {
+          year: "2007",
+          paid_ulae: 13143,
+          paid: 86074,
+          reported: 145070,
+          average: 115572,
+          paid_ratio: 0.153,
+          ratio: 0.114
+        },
+        {
+          year: "2008",
+          paid_ulae: 15286,
+          paid: 105466,
+          reported: 163626,
+          average: 134546,
+          paid_ratio: 0.145,
+          ratio: 0.114
+        }
+      ],
+      totals: {
+        paid_ulae: 55824,
+        paid: 307417,
+        reported: 599548,
+        average: 453484,
+        paid_ratio: 0.182,
+        ratio: 0.123
+      },
+      lines: {
+        "8": {
+          label: "Selected ULAE Ratio",
+          values: [
+            0.16,
+            0.115
+          ]
+        },
+        "9": {
+          label: "Case Outstanding at 12/31/08",
+          values: [
+            292130,
+            292130
+          ]
+        },
+        "10": {
+          label: "IBNR at 12/31/08",
+          values: [
+            113853,
+            113853
+          ]
+        },
+        "11": {
+          label: "Estimated Unpaid ULAE at 12/31/08",
+          values: [
+            41587,
+            29891
+          ]
+        }
+      },
+      pdf_page: 420
+    },
     ch13_exhibit2_sheet8: {
       locator: "Chapter 13, Exhibit II, Sheet 8",
       printed_page: 311,
@@ -15330,6 +15780,43 @@ CHECKS.push(
       expect: cells(F.ch13_exhibit2_sheet8.adjusted_paid, (i, j, value) => onDiagonal(i, j) ? 1e-9 : 0.5 + 1 + 0.5 * steepest[i] * value, triangleOf)
     }]
   }
+);
+var ulaeLine = (exhibit, n, column = 0) => exhibit.lines[String(n)].values[column];
+var ulaeRatios = (exhibit, kittel) => [
+  ...exhibit.rows.map((r, k) => ({ what: `${r.year} ratio`, printed: kittel ? r.ratio : r.paid_ratio ?? r.ratio, tolerance: FACTOR, actual: (res) => values(res, "ratios")[k] })),
+  { what: "all-year ratio", printed: kittel ? exhibit.totals.ratio : exhibit.totals.paid_ratio ?? exhibit.totals.ratio, tolerance: FACTOR, actual: (res) => Number(res.values.all_year_ratio) },
+  ...kittel ? exhibit.rows.map((r, k) => ({ what: `${r.year} average of paid and reported`, printed: r.average, tolerance: DOLLAR, actual: (res) => values(res, "bases")[k] })) : []
+];
+var ulaeRows = (exhibit, kittel) => exhibit.rows.map((r) => kittel ? { year: r.year, paid_ulae: r.paid_ulae, paid: r.paid, reported: r.reported } : { year: r.year, paid_ulae: r.paid_ulae, paid: r.paid });
+var unpaidUlae = (what, printed) => [{ what, printed, tolerance: DOLLAR, actual: (res) => Number(res.values.unpaid_ulae) }];
+CHECKS.push(
+  ...[
+    { tool: "reserving.ulae_classical", exhibit: F.ch17_exhibit1, kittel: false, selected: 5, held: 6, ibnr: 7, pure: 8, total: 9, onPure: 10 },
+    { tool: "reserving.ulae_kittel", exhibit: F.ch17_exhibit2, kittel: true, selected: 8, held: 9, ibnr: 10, pure: 11, total: 12, onPure: 13 }
+  ].map(({ tool, exhibit, kittel, selected, held: held2, ibnr, pure, total, onPure }) => {
+    const input = { rows: ulaeRows(exhibit, kittel), selected: ulaeLine(exhibit, selected), case: ulaeLine(exhibit, held2), ibnr: ulaeLine(exhibit, ibnr) };
+    return {
+      tool,
+      source: friedlandRef(exhibit),
+      cases: [
+        { name: `The yearly ratios, and line (${total}), unpaid ULAE with all of the IBNR`, input, expect: [...ulaeRatios(exhibit, kittel), ...unpaidUlae("unpaid ULAE", ulaeLine(exhibit, total))] },
+        { name: `Line (${onPure}), unpaid ULAE with the pure IBNR alone`, input: { ...input, ibnr_basis: "pure", pure: ulaeLine(exhibit, pure) }, expect: unpaidUlae("unpaid ULAE", ulaeLine(exhibit, onPure)) }
+      ]
+    };
+  }),
+  ...[false, true].map((kittel) => {
+    const exhibit = F.ch17_exhibit4_sheet2;
+    const column = kittel ? 1 : 0;
+    return {
+      tool: kittel ? "reserving.ulae_kittel" : "reserving.ulae_classical",
+      source: friedlandRef(F.ch17_exhibit4_sheet2),
+      cases: [{
+        name: `The yearly ratios, and line (11), unpaid ULAE by the ${kittel ? "Kittel" : "classical"} technique`,
+        input: { rows: ulaeRows(exhibit, kittel), selected: ulaeLine(exhibit, 8, column), case: ulaeLine(exhibit, 9, column), ibnr: ulaeLine(exhibit, 10, column) },
+        expect: [...ulaeRatios(exhibit, kittel), ...unpaidUlae("unpaid ULAE ($000)", ulaeLine(exhibit, 11, column))]
+      }]
+    };
+  })
 );
 CHECKS.push(
   ...[

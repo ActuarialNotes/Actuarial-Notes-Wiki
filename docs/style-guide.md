@@ -1575,22 +1575,40 @@ cell there is one of four things, and the box alone says which:
 
 ## 14. The cover look
 
-The maintainer's direction of 2026-12-29 (roadmap X20): the look of the Workflows starting page,
-taken to the screens where a reader is choosing. It reverses two of §13.1's rules on those
-screens, *no filled card surfaces* and *the exam's hue on its logo only*, and keeps the rest of
-§13. **Only the pieces are built.** No screen a reader sees uses them yet; `/design/base` shows
-them in both themes under the redesign's own pieces.
+The look of the Workflows starting page (roadmap X20, 2026-12-29). **It is being tried on Workflows
+first, and only there.** Workflows is open to approved accounts only (`lib/workflowsAccess.ts`), so
+no other reader sees the trial. Whether any of it goes further is the maintainer's decision after the
+trial (roadmap D64). `/design/base` shows the pieces in both themes under the redesign's own.
 
-How far a screen goes:
+**The trial is built** (`components/workflow/WorkflowLibrary.tsx`, 2026-12-29): the cover, cover
+art on a template's and a workflow's card, and a colour and a design for each practice area
+(`AREA_LOOK` in `lib/workflowLibrary.ts`). Its cards are still the redesign's outlined tiles on
+the one ground, and it draws its icons itself: `FilledCard` and `IconTile` are not on it yet.
 
-| How much | Screens | Why |
-|---|---|---|
-| All of it | Apply's home, Tools, Data Sources, Workflows, Practice's home, the Resources shelf, the Store, You | A reader is finding one thing among many, and colour and icons help |
-| The cover only | Today, an exam's page, a past paper's list | One thing matters on each. A cover names the place and the exam; the rest stays §13 |
-| None | A question, its feedback, results, Analytics, a concept's text, a tool's own page | Green, red and amber mean an answer there (§13.3). Another colour beside them weakens that |
+The look has two strengths, and a screen takes one or neither:
 
-A screen is in the cover look or it is not. Don't put a filled card on a §13 screen, or an
-outlined card under a cover's shelves.
+| Strength | What it is | Screens | Status |
+|---|---|---|---|
+| **Full** | A cover, the family colour, icon tiles, filled cards on a grey ground (§14.1 to §14.4). Reverses §13.1's *no filled card surfaces* and *the exam's hue on its logo only* | Workflows: its starting page | The trial. Built, on outlined tiles |
+| **Full, held** | The same | The rest of Apply: its home, Tools, Data Sources | Held until D64 |
+| **Light** | The family colour and icon tiles only (§14.2, §14.3), on the redesign's outlined cards and one ground. No cover, no filled card. Reverses only *the exam's hue on its logo only* | Practice's home, an exam's page, the Resources shelf, the Store, You | Held until D64 |
+| **None** | §13 as it is | Today; a question, its feedback and results; Analytics; a concept's text; a tool's own page | Stays |
+
+Why it stops where it does:
+
+- **Full is for a library.** Workflows' starting page lists the reader's workflows, the templates
+  and every calculation and table, and the rest of Apply is the same kind of page. Apply holds dozens of calculations, tables and templates, and a
+  colour and an icon for each practice area help a reader find one. Practice has three cards and
+  Today has one session: there is little to find, so the gain is small.
+- **A cover costs height.** It takes about a third of a phone's screen and says nothing. That is
+  fine on a page opened now and then, and a tax on one opened every day. Today takes none of the
+  look: Start stays on the first screen, and the plan's `--tint` already colours what is today's.
+- **Answers keep their colours to themselves.** Green, red and amber mean an answer (§13.3), and
+  some families sit on those hues (Exam 9 is red, CIA's P&C exams green). So the family colour
+  stays off every screen that shows answers, whatever its hue.
+
+A screen is one strength throughout. Don't put a filled card on a §13 screen, or an outlined card
+under a cover.
 
 ### 14.1 The cover
 
@@ -1602,7 +1620,7 @@ A cover is black in both themes, so what sits on it is white.
 | Art | `CoverArt`, from `lib/coverArt.ts` | 22 bands within 26° of the family's hue, with fine white lines on their edges. Drawn from a name: the same name, design and hue give the same picture on every device. It shows no data, and a screen reader skips it |
 | Shade | `.cover-shade` | A dark gradient over the art, heaviest at the foot, so white text clears any band |
 | Tall | `<Cover size="tall">` | Opens a place or an exam: at least 270px on a phone, 340px wider. Holds the title (46px and up, bold), one line, and the search |
-| Short | `<Cover size="short">` | Today's. As tall as what is on it, and it carries only what Today showed already (the exam, the days left, the week), so **Start stays on the first screen** (redesign spec §4.1) |
+| Short | `<Cover size="short">` | As tall as what is on it. No screen in the trial uses it: it was drawn for Today, which takes none of the look (§14) |
 | Strip | `CoverStrip` | 60px of art across the top of a card, with the card's icon tile sitting across its lower edge |
 | Glass | `COVER_GLASS` (`.cover-glass`) | The search row, a tag or a round button on a cover: white at 16%, blurred. A reader who asked for less transparency gets a solid grey |
 | The action | `COVER_ACTION` | A cover's filled button is white in both themes. It is still the screen's one filled button (§13.4) |
@@ -1665,9 +1683,19 @@ checks all 360.
 
 An answer choice is never a filled card. It stays outlined (§13.3) so its green or red edge reads.
 
-### 14.5 Still to build
+### 14.5 The trial, and what comes after
 
-The order is roadmap X20's: Apply (the Workflows starting page, Apply's home, Tools, Data
-Sources), then Practice's home and the exam page's header, then Today's cover, then You, the
-Store and the Resources shelf. Shelves under a sticky row of tabs with counts, and the sheet that
-opens a card before the reader goes to it, are built with the first screen that needs them.
+1. **Workflows' starting page is built** (roadmap X20, step 2): the cover, shelves under a
+   sticky row of tabs with counts, and the sheet that opens a card before the reader goes to it.
+   Moving its cards to `FilledCard` and its icons to `IconTile` is the maintainer's call during
+   the trial: as built it is the cover and the family colour on outlined tiles. Apply's home, Tools and Data Sources are not part of the trial.
+2. **The maintainer uses it for two weeks**, then answers D64. The questions to answer:
+   - Is a calculation found faster than in the outlined list it replaced?
+   - Does the cover still earn its height on the tenth visit, or is it scrolled past?
+   - Going from Workflows to the rest of Apply and to Practice, do the two looks read as one app?
+   - Does the first paint stay inside the budget (`npm run size`)?
+3. **Then one of three.** The rest of Apply takes the full look and the screens in the table
+   above the light look (the default); or they all take the full look, if the cover held up; or
+   the look stays on Workflows and nothing else changes. Today and the session are in none of the three.
+
+Until D64 is answered, don't use these pieces outside Workflows.

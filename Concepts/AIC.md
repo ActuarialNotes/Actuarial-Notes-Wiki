@@ -1,13 +1,19 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-29
   last_checked_by: agent:validate-v1
   content_hash: sha256:47d5641c6e63c5148f77f62b0f3a4a43a5800a317c496342a375901bf382f7bd
   sources:
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021, CAS-hosted copy), §6.1.3 eq (6.2) Cp with σ̂² from the full model, AIC display, footnote 4 (two least-squares formulas, log(RSS) form), pp.233-234 (PDF 241-242), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
-  open_findings: 0
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021, CAS-hosted copy), §6.1.3 eq (6.2), the AIC display and footnote 4, printed pp.233-234 (PDF pp.241-242), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision), §6.1.2-6.1.3 and §6.2.2 eq (18), printed pp.63-66 (PDF pp.73-76), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
+    - "R Core Team, R documentation 'AIC {stats}' (R-devel manual), Description and Details (AIC, BIC/SBC formulas; smaller is better; same data, response not transformed), sha256:49fd6ee491507d23fd514b1279e99b56f6ced9e75e240a6e85f7dcc2ea9b86d6 — https://stat.ethz.ch/R-manual/R-devel/library/stats/html/AIC.html"
+    - "Ding, Tarokh & Yang, 'Model Selection Techniques - An Overview', IEEE Signal Processing Magazine 2018 (arXiv:1810.09583v1), Kullback-Leibler motivation of AIC, PDF p.10, sha256:fd9744e006712c6d59f8da05f42769eeed90244d857e031cc70ec41d139446b6 — https://arxiv.org/pdf/1810.09583v1"
+    - "Gelman et al., Bayesian Data Analysis, 3rd ed. (author-hosted electronic edition), §7.2, PDF pp.182-184 (AIC from the maximum likelihood estimate; effective number of parameters; WAIC = -2 lppd + 2 p_WAIC), sha256:246f7d34daad4971d40fa247f1045bf3fce4f912dcea9b4267b161ee7a70b306 — http://www.stat.columbia.edu/~gelman/book/BDA3.pdf"
+    - "CAS Exam MAS-II Fall 2019, Q37 — official exam booklet (scan) and final answer key, booklet p.38 (PDF p.42), key PDF p.48 (A), sha256:dd761e69d355bb8dbcebacdbd2d889a2355b283f98efc97460d39c5d069f8f65 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exammasii_fmasii-19.pdf"
+    - "CAS Exam MAS-II Content Outline 2026 (MASII_CO_S_2026 v06), domains and tasks, PDF pp.2-3; readings p.4, sha256:be575fe72a0b8f623beead203d96a94590d50967914c184baf7a4e619e122095 — https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf"
+  open_findings: 3
   open_critical: 0
   log: .verify/Concepts/AIC.md
 ---

@@ -130,3 +130,59 @@ created: 2026-10-04
 - run_id: 2026-10-31T19:12Z/e10e
 - date: 2026-10-31
 - note: Likewise, 'F-001 (minor) fixed by deletion' in the C-003 pass note of this run means F-003.
+
+## [F-004] Deviance comparison omits the same-distribution condition
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-29T11:49Z/b065
+- date: 2026-12-29
+- severity: major
+- status: open
+- locus: AIC in terms of the deviance, first sentence
+- claim: For models fitted to the same data, -2l differs from the scaled deviance D* by the same constant, so models can be compared by D* + 2k.
+- evidence: The constant is the saturated model's log-likelihood, which depends on the assumed distribution as well as the data. Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision), §6.1.3, printed p.64 (PDF p.74), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf: 'For any comparisons of models that use deviance ... it is also necessary that the assumed distribution must be identical as well', because changing it 'would alter the value of the "perfect" log-likelihood'. For a Poisson and a negative binomial model of the same claim counts, the lowest D* + 2k need not be the lowest AIC. The formula is right for models that share a distribution.
+- source_rank: 3
+- proposed_action: Say that the models must be fitted to the same data and assume the same distribution (with the same dispersion parameter).
+- applied: false
+- fingerprint: da462bafcfe6
+
+## [F-005] Bayesian formula is the WAIC in the reference text
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-29T11:49Z/b065
+- date: 2026-12-29
+- severity: minor
+- status: open
+- locus: AIC for a Bayesian model, formula and definition of the penalty
+- claim: The AIC of a Bayesian model is -2 times the log pointwise predictive density plus twice the effective number of parameters.
+- evidence: Gelman et al., Bayesian Data Analysis, 3rd ed. (author-hosted electronic edition), §7.2, PDF pp.182-184 (AIC from the maximum likelihood estimate; effective number of parameters; WAIC = -2 lppd + 2 p_WAIC), sha256:246f7d34daad4971d40fa247f1045bf3fce4f912dcea9b4267b161ee7a70b306 — http://www.stat.columbia.edu/~gelman/book/BDA3.pdf: AIC is -2 log p(y | maximum likelihood estimate) + 2k, and conditions on a point estimate; -2 times the log pointwise predictive density plus twice the effective number of parameters is the WAIC. CAS Exam MAS-II Fall 2019 Q37 does call the measure AIC when it gives posterior likelihoods and effective parameters, and the page's method gives its key, A (model q -31.22, model r -29.79). The exam's wording and the text's differ in name only.
+- source_rank: 3
+- proposed_action: Keep the method and add that Bayesian texts call this measure the WAIC.
+- applied: false
+- fingerprint: 16129a098005
+
+## [F-006] Bayesian models are no longer in the MAS-II outline
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-29T11:49Z/b065
+- date: 2026-12-29
+- severity: minor
+- status: open
+- locus: AIC for a Bayesian model, first sentence
+- claim: In Exam MAS-II's Bayesian models, the deviance is -2 times the log pointwise predictive density.
+- evidence: CAS Exam MAS-II Content Outline 2026 (MASII_CO_S_2026 v06), domains and tasks, PDF pp.2-3; readings p.4, sha256:be575fe72a0b8f623beead203d96a94590d50967914c184baf7a4e619e122095 — https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf: the four domains are credibility, linear mixed models, statistical learning and time series. 'Bayesian' appears only for Bayesian credibility, and posterior predictive likelihoods and information criteria for Bayesian models are in no task or reading. The method comes from older papers such as Fall 2019 Q37.
+- source_rank: 1
+- proposed_action: Say that the section covers questions on past MAS-II papers, or move it off the page.
+- applied: false
+- fingerprint: cc74615175b1
+
+## [C-006] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-29T11:49Z/b065
+- date: 2026-12-29
+- status_set: verified
+- confidence: medium
+- checks_run: All examples recomputed before comparison: 248 and 252; k = 4 from AIC 250.4; 4.92 and 4.84; deviances 8.399 and 7.864, AICs 14.399 and 17.864. Definition, lowest preferred, non-nested and same-data conditions, intercept counted, Kullback-Leibler motivation, deviance form, least-squares form, Bayesian form (also run on Fall 2019 Q37: A). Links and figure resolve.
+- sources_checked: James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021, CAS-hosted copy), §6.1.3 eq (6.2), the AIC display and footnote 4, printed pp.233-234 (PDF pp.241-242), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf; Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision), §6.1.2-6.1.3 and §6.2.2 eq (18), printed pp.63-66 (PDF pp.73-76), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf; R Core Team, R documentation 'AIC {stats}' (R-devel manual), Description and Details (AIC, BIC/SBC formulas; smaller is better; same data, response not transformed), sha256:49fd6ee491507d23fd514b1279e99b56f6ced9e75e240a6e85f7dcc2ea9b86d6 — https://stat.ethz.ch/R-manual/R-devel/library/stats/html/AIC.html; Ding, Tarokh & Yang, 'Model Selection Techniques - An Overview', IEEE Signal Processing Magazine 2018 (arXiv:1810.09583v1), Kullback-Leibler motivation of AIC, PDF p.10, sha256:fd9744e006712c6d59f8da05f42769eeed90244d857e031cc70ec41d139446b6 — https://arxiv.org/pdf/1810.09583v1; Gelman et al., Bayesian Data Analysis, 3rd ed. (author-hosted electronic edition), §7.2, PDF pp.182-184 (AIC from the maximum likelihood estimate; effective number of parameters; WAIC = -2 lppd + 2 p_WAIC), sha256:246f7d34daad4971d40fa247f1045bf3fce4f912dcea9b4267b161ee7a70b306 — http://www.stat.columbia.edu/~gelman/book/BDA3.pdf; CAS Exam MAS-II Fall 2019, Q37 — official exam booklet (scan) and final answer key, booklet p.38 (PDF p.42), key PDF p.48 (A), sha256:dd761e69d355bb8dbcebacdbd2d889a2355b283f98efc97460d39c5d069f8f65 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exammasii_fmasii-19.pdf; CAS Exam MAS-II Content Outline 2026 (MASII_CO_S_2026 v06), domains and tasks, PDF pp.2-3; readings p.4, sha256:be575fe72a0b8f623beead203d96a94590d50967914c184baf7a4e619e122095 — https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf
+- note: Formulas and all four examples hold. Three issues open: the deviance comparison needs the same assumed distribution (major), and the Bayesian section uses the exam's name for what the text calls WAIC and describes material no longer in the MAS-II outline (minor).

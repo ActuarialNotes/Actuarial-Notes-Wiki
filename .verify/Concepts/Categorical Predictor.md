@@ -55,3 +55,29 @@ created: 2026-10-04
 - run_id: 2026-10-04T21:11Z/3707
 - date: 2026-10-05
 - note: This run's pass cites CAS Monograph 5 '§1.2 log-link relativities PDF p.21'. The section number is wrong: PDF p.21 is in §2.4.1 'Treatment of Continuous Variables' (log-link relativity as an exponent of the coefficient), and the base-level / indicator-column treatment of a categorical variable that the check relied on is §2.4.2 'Treatment of Categorical Variables', PDF pp.22-23 (re-read this session; sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf). The verdict is unchanged.
+
+## [F-002] Continuous row counts one coefficient for banded or transformed predictors too
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-29T11:49Z/b065
+- date: 2026-12-29
+- severity: nit
+- status: open
+- locus: table 'Categorical, ordinal and continuous predictors', Continuous row
+- claim: A continuous predictor enters as one term, or banded or transformed, with 1 coefficient.
+- evidence: Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision), §4.3, printed pp.38-39 (PDF pp.48-49), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf: each polynomial term adds a degree of freedom, and a categorical variable adds one for each non-base level, so a predictor split into bands has one coefficient for each band after the first. The page's own section on binning says the same.
+- source_rank: 3
+- proposed_action: Give 1 for a single term, and one for each added term or band after the first.
+- applied: false
+- fingerprint: bc48eb2bdd7c
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-29T11:49Z/b065
+- date: 2026-12-29
+- status_set: verified
+- confidence: medium
+- checks_run: k - 1 indicators, linear predictor, intercept at the base levels, relativities under a log link, joint test of the coefficients, base level reported as 0 with 0 degrees of freedom, nominal, ordinal and continuous treatment, four costs of binning. Example recomputed before comparison: 1.221, 0.905, 0.741. Links and figure resolve.
+- sources_checked: James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021, CAS-hosted copy), §3.3.1 eq (3.30) and Table 3.8, printed p.86 (PDF p.96); §4.2 numeric codes imply an ordering and equal differences (PDF p.141), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf; Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision), §2.4.2-2.4.3 base level, printed pp.12-16 (PDF pp.22-26); §5.4.2 binning, printed pp.49-51 (PDF pp.59-61), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf; Dobson & Barnett, An Introduction to Generalized Linear Models, 4th ed. (CRC 2018), publisher eBook preview, §1.2, printed p.2 (PDF p.19): nominal, ordinal, continuous; factor and levels, sha256:40ed0b2549113ee0bea29e41786886ce992ffa29251ad26fb1037385bb51611a — https://api.pageplace.de/preview/DT0400.9781351726221_A37406780/preview-9781351726221_A37406780.pdf; Anderson et al., A Practitioner's Guide to Generalized Linear Models (CAS Discussion Paper Program 2004), §1.129-1.130, printed p.32-33 (intercept is the policy at every base level; base chosen as the level with maximum exposure in some software, by order in other), sha256:8f5cbbe67c02bdb125b9a0ccf98b54bc3d389787cee2bb7d3c0cc0786c0c34db — https://www.casact.org/sites/default/files/database/dpp_dpp04_04dpp1.pdf; UCLA OARC, Poisson Regression, SAS Data Analysis Examples, parameter estimates table (reference level prog 3: DF 0, estimate 0.0000), sha256:7ee87397df65abd1349a1c55f2a22a48f841f3406d17fbfbc3479db2220531b7 — https://stats.oarc.ucla.edu/sas/dae/poisson-regression/; Williams, R., 'Ordinal Independent Variables', University of Notre Dame course notes (2024), pp.1-3 (one score assumes equally spaced categories; test it against the categorical version), sha256:8d9f4d494968f179bc466a41a6ee3e927da0fb0500e1c276a47bf53c8f1d5e90 — https://academicweb.nd.edu/~rwilliam/stats3/OrdinalIndependent.pdf; CAS Exam 8 Fall 2018, Q5 — examiner's report, sample answers, PDF pp.57-58 (driver-age partial residual plot: bin 16-25, 26-75, 76-96; downsides of binning), sha256:7993ff15f4c6aae538bde337a57fbbf775aab27f3a232b8a828458ac52a330c4 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam8_18-8.pdf; CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06, 2026-06-29), Domain C task 5, PDF p.5, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf
+- note: One nit open (the table's coefficient count). On the base level, CAS Monograph 5 advises a level with plenty of data; the Practitioner's Guide says some software picks the level with the most exposure and other software goes by order, so 'usually' describes practice, not every default.

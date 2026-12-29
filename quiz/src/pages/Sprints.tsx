@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { PracticeHeader } from '@/components/practice/PracticeHeader'
 import { SprintCard } from '@/components/sprint/SprintCard'
+import { SprintsInfoButton } from '@/components/sprint/SprintsInfoButton'
 import { SkillRow } from '@/components/sprint/SprintParts'
 import { Button } from '@/components/ui/button'
 import { GROUND } from '@/components/ui/OutlineCard'
@@ -10,7 +11,7 @@ import { MIXED_SET, skillFormulas, SPRINT_SETS, type SprintSet } from '@/data/sp
 import { usePageLabel } from '@/hooks/useBack'
 import { useQuizExamScreen } from '@/hooks/useQuizExamScreen'
 import { quizExamFor } from '@/lib/quizBuilder'
-import { AUTOMATIC_SECONDS, isAutomatic, slowestFirst } from '@/lib/sprint'
+import { isAutomatic, slowestFirst } from '@/lib/sprint'
 import { loadSprints, saveSprints, SPRINT_EXAMS, sprintUrl, type SprintRecord } from '@/lib/sprintStore'
 import { cn } from '@/lib/utils'
 
@@ -64,11 +65,9 @@ function Sets({ exam, topic }: { exam: string; topic: string }) {
   return (
     <div className={cn(GROUND, 'min-h-full')} data-testid="sprints">
       <div className="mx-auto w-full max-w-3xl px-5 pb-24 pt-3 lg:pt-8">
-        <PracticeHeader title="Sprints" />
-        <p className="mt-1.5 max-w-xl text-base">
-          One-step calculations, done in your head. A formula is automatic when your last five answers are right
-          and take you {AUTOMATIC_SECONDS} seconds or less.
-        </p>
+        <PracticeHeader title="Sprints">
+          <SprintsInfoButton />
+        </PracticeHeader>
         {all.map((group, i) => (
           <section key={group.heading} className="mt-8" aria-labelledby={`sprints-group-${i}`}>
             <h2 id={`sprints-group-${i}`} className="text-lg font-bold leading-snug">{group.heading}</h2>

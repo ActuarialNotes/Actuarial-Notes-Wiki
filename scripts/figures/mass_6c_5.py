@@ -432,8 +432,8 @@ def liability_for_remaining_coverage():
         with f.motion("U", dur=0.7):
             f.rect(lx, y(PAA_LRC), bw, base - y(PAA_LRC), fill="none", stroke=INK,
                    stroke_width="2")
-        # the top of the same bar: it rises with the rest of it
-        with f.motion("M", y=base - y(PAA_LRC), sy=0, dur=0.7):
+        # the top of the same bar: it rises with the rest of it, scaled about the bar's foot
+        with f.motion("U", dur=0.7, origin=f"50% {100 * PAA_UNEARNED / PAA_ACQ:.2f}%"):
             f.rect(lx, y(PAA_UNEARNED), bw, y(PAA_LRC) - y(PAA_UNEARNED), fill=hatch(f),
                    stroke=INK, stroke_width="2")
     with f.phase(1):
@@ -489,8 +489,9 @@ def liability_for_incurred_claims():
         with f.motion("U", dur=0.7):
             f.rect(lx, y(LIC_FCF), bw, base - y(LIC_FCF), fill="none", stroke=INK,
                    stroke_width="2")
-        # the top of the same bar: it rises with the rest of it
-        with f.motion("M", y=base - y(LIC_FCF), sy=0, dur=0.7):
+        # the top of the same bar: it rises with the rest of it, scaled about the bar's foot
+        with f.motion("U", dur=0.7,
+                      origin=f"50% {100 * (LIC_UNDISC - lo) / (LIC_UNDISC - LIC_FCF):.2f}%"):
             f.rect(lx, y(LIC_UNDISC), bw, y(LIC_FCF) - y(LIC_UNDISC), fill=hatch(f),
                    stroke=INK, stroke_width="2")
         with f.motion("F"):
@@ -651,8 +652,8 @@ def ifrs_17_discount_rates():
     with f.phase(2), f.together():
         with f.motion("U", dur=0.8):
             f.rect(rx, 176, w, base - 176, fill=INK)
-        # the top of the same bar: it rises with the rest of it
-        with f.motion("M", y=base - 176, sy=0, dur=0.8):
+        # the top of the same bar: it rises with the rest of it, scaled about the bar's foot
+        with f.motion("U", dur=0.8, origin=f"50% {100 * (base - 112) / 64:.2f}%"):
             f.rect(rx, 112, w, 64, fill=hatch(f), stroke=INK, stroke_width="2")
     with f.phase(2):
         f.beat(0.6)

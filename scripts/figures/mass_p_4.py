@@ -178,7 +178,8 @@ def marginal_probability_function():
     f = vcard()
     _lattice_axes(f)
     # the joint table is given; each column's total is gathered out of its
-    # column and carried up, one column at a time; then each row's, to the side
+    # column and carried up, one column at a time, and named once it is there;
+    # then each row's, to the side
     with f.phase(1), f.together():
         for i in range(3):
             for j in range(3):
@@ -190,14 +191,18 @@ def marginal_probability_function():
         py = sum(JOINT[i][k] for i in range(3))
         # each starts as the middle cell of its line and grows as it gathers the rest
         g = math.sqrt(JOINT[k][1] / px)
+        # the total is named only once the disc has landed: on the way it
+        # stands on one cell, whose probability is not the total
         up = dict(y=_cy(1) - top_y, sx=g, sy=g, origin="50% 50%", dur=1.0)
-        with f.phase(2), f.together(), f.motion("M", **up):
+        with f.phase(2), f.motion("M", **up):
             disc(f, _cx(k), top_y, _rad(px), fill=INK)
+        with f.phase(3), f.motion("F", gap=0.2):
             label(f, _cx(k), top_y + 5, _pval(px), on_ink=True, size=12)
         g = math.sqrt(JOINT[1][k] / py)
         out = dict(x=_cx(1) - right_x, sx=g, sy=g, origin="50% 50%", dur=1.0)
-        with f.phase(3), f.together(), f.motion("M", **out):
+        with f.phase(4), f.motion("M", **out):
             disc(f, right_x, _cy(k), _rad(py), fill=INK)
+        with f.phase(5), f.motion("F", gap=0.2):
             label(f, right_x, _cy(k) + 5, _pval(py), on_ink=True, size=12)
     return f
 
@@ -211,7 +216,7 @@ def conditional_probability_function():
     col = JOINT[1]
     tot = sum(col)
     # the joint table; X = 1 is given, so its column is all there is: its
-    # three discs grow from their joint size by 1 / 0.46 until they make 1
+    # three discs grow from their joint size by 1 / 0.40 until they make 1
     with f.phase(1), f.together():
         for i in range(3):
             for j in range(3):

@@ -113,7 +113,7 @@ def bonds():
 
 @mass("Bond Price", "The price of 1,081 at time 0 as an outline bar in two pieces: "
       "the redemption carried back, C vⁿ = 676, and the coupons carried back, "
-      "Fr aₙ = 405")
+      "Fr aₙ = 406")
 def bond_price():
     f = vcard()
     j = 0.04
@@ -130,7 +130,9 @@ def bond_price():
     with f.phase(2), f.motion("M", x=SPAN, sy=C / pv_c, dur=1.3):
         f.rect(x - VW / 2, AY - h(pv_c), VW, h(pv_c), fill="none", stroke=INK,
                stroke_width="2")
-    with f.phase(3), f.motion("M", x=SPAN / 2, y=h(pv_c), sy=N * FR / pv_r, dur=1.3):
+    # the ten coupons are paid at 1..10, so their 500 starts at their mean date, 5.5
+    with f.phase(3), f.motion("M", x=DX * (N + 1) / 2, y=h(pv_c), sy=N * FR / pv_r,
+                              dur=1.3):
         f.rect(x - VW / 2, AY - h(pv_c + pv_r), VW, h(pv_r), fill="none", stroke=INK,
                stroke_width="2")
     with f.phase(2):

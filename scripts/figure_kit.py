@@ -178,6 +178,9 @@ STYLE = (_THEME_RULES + _RULES).strip()
 #                  travels to its place: the value carried, the part pulled out
 #     aH  hold and move   the same, but it stands at its start for a moment
 #                  first, so where it came from is seen
+#     aV  stand and move  the same, but it is THERE from the first frame, standing
+#                  at its start until its turn: a member of a group that later leaves
+#     aG  grow     a move from no size at all (written for "M" with sx or sy of 0)
 # and around any of them, aE: a pulse once the piece has landed, for the result.
 MOTION_EASE = "cubic-bezier(0.25, 0.6, 0.3, 1)"   # the app's travel curve (style guide §9)
 MOTION_START = 0.15       # s before the first piece
@@ -189,13 +192,14 @@ MOTION_BEAT = 0.4         # the pause `Fig.beat()` adds
 # kind → (seconds it takes, seconds before the next piece starts)
 MOTION = {"F": (0.35, 0.05), "D": (0.6, 0.12), "U": (0.5, 0.09), "T": (0.5, 0.09),
           "R": (0.5, 0.09), "L": (0.5, 0.09), "P": (0.4, 0.10), "S": (0.6, 0.12),
-          "W": (0.7, 0.15), "A": (0.45, 0.15), "M": (1.1, 0.3), "H": (1.5, 0.4)}
+          "W": (0.7, 0.15), "A": (0.45, 0.15), "M": (1.1, 0.3), "H": (1.5, 0.4),
+          "G": (1.1, 0.3), "V": (1.2, 0.3)}
 _ORIGIN = {"U": "50% 100%", "T": "50% 0", "R": "0 50%", "L": "100% 50%",
-           "P": "50% 50%", "S": "50% 50%", "M": "50% 100%", "H": "50% 100%"}
+           "P": "50% 50%", "S": "50% 50%", "M": "50% 100%", "H": "50% 100%", "G": "50% 100%", "V": "50% 100%"}
 
 MOTION_STYLE = f"""
 @media (prefers-reduced-motion: no-preference) {{
-  .aF, .aD, .aU, .aT, .aR, .aL, .aP, .aS, .aW, .aA, .aM, .aH {{
+  .aF, .aD, .aU, .aT, .aR, .aL, .aP, .aS, .aW, .aA, .aM, .aH, .aG, .aV {{
     animation: aF 0.35s {MOTION_EASE} var(--d, 0s) backwards;
     transform-box: fill-box;
   }}
@@ -210,6 +214,8 @@ MOTION_STYLE = f"""
   .aA {{ animation-name: aA; animation-duration: 0.45s; }}
   .aM {{ animation-name: aM; animation-duration: 1.1s; transform-origin: 50% 100%; }}
   .aH {{ animation-name: aH; animation-duration: 1.5s; transform-origin: 50% 100%; }}
+  .aG {{ animation-name: aG; animation-duration: 1.1s; transform-origin: 50% 100%; }}
+  .aV {{ animation-name: aV; animation-duration: 1.2s; transform-origin: 50% 100%; }}
   .aE {{ animation: aE 0.7s ease-in-out var(--d, 0s); transform-box: fill-box;
         transform-origin: 50% 50%; }}
   @keyframes aF {{ from {{ opacity: 0; }} }}
@@ -235,6 +241,12 @@ MOTION_STYLE = f"""
   @keyframes aH {{
     from {{ transform: translate(var(--x, 0), var(--y, 0)) scale(var(--sx, 1), var(--sy, 1)); opacity: 0; }}
     6%, 40% {{ transform: translate(var(--x, 0), var(--y, 0)) scale(var(--sx, 1), var(--sy, 1)); opacity: 1; }}
+  }}
+  @keyframes aG {{
+    from {{ transform: translate(var(--x, 0), var(--y, 0)) scale(var(--sx, 1), var(--sy, 1)); }}
+  }}
+  @keyframes aV {{
+    from, 20% {{ transform: translate(var(--x, 0), var(--y, 0)) scale(var(--sx, 1), var(--sy, 1)); }}
   }}
   @keyframes aE {{ 45% {{ transform: scale(var(--k, 1.12)); }} }}
 }}"""
@@ -507,9 +519,11 @@ class Fig:
             kind, opts, meta = kinds[i]
             at = MOTION_START + start[i] * squeeze
             style = f"--d:{_fmt(at)}s"
-            if kind in ("A", "M", "H"):
+            if kind in ("M", "H") and 0 in (opts.get("sx", 1), opts.get("sy", 1)):
+                kind = "G"   # it grows from nothing: there is no start to rest at
+            if kind in ("A", "M", "H", "G", "V"):
                 style += f";--x:{_fmt(opts.get('x', 0))}px;--y:{_fmt(opts.get('y', 0))}px"
-            if kind in ("M", "H"):
+            if kind in ("M", "H", "G", "V"):
                 style += f";--sx:{_fmt(opts.get('sx', 1))};--sy:{_fmt(opts.get('sy', 1))}"
             if "dur" in opts:
                 style += f";animation-duration:{_fmt(opts['dur'])}s"

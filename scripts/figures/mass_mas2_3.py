@@ -235,7 +235,7 @@ def _yhat(f, cx, cy, r=22, text="ŷ"):
     label(f, cx, cy + 6, text, size=14, on_ink=True)
 
 
-@mass("Tree Ensemble", "Three small copies of the tree, each grown differently, their "
+@mass("Tree Ensemble", "Three small copies of the tree, their "
       "predictions flowing into one solid disc, the combined prediction")
 def tree_ensemble():
     f = vcard()
@@ -292,8 +292,9 @@ def bagging():
 
 def _predictor_row(f, cx, cy, eligible, chosen, ph):
     """A split node: nine predictors; the m eligible outlined, the one used
-    solid, the others dashed (not available at this split). The eligible are
-    drawn in step `ph`, and the one the split uses is filled in step `ph + 1`."""
+    solid, the others dots (not available at this split). All m play in
+    step `ph`, the one the split uses among them: it is one of the m drawn,
+    so it never arrives after them as if from outside the draw."""
     sq, gap = 12, 3
     w = 9 * sq + 8 * gap
     with f.motion("F", gap=0):
@@ -301,7 +302,7 @@ def _predictor_row(f, cx, cy, eligible, chosen, ph):
     for j in range(9):
         x = cx - w / 2 + j * (sq + gap)
         if j == chosen:
-            with f.phase(ph + 1), f.motion("P", dur=0.45):
+            with f.phase(ph), f.motion("P", dur=0.45, gap=0.25):
                 f.rect(x, cy - sq / 2, sq, sq, rx=1.5, fill=INK)
         elif j in eligible:
             with f.phase(ph), f.motion("P", gap=0.25):
@@ -320,14 +321,14 @@ def random_forest():
     f = vcard()
     nodes = [(BCX, 124, {1, 4, 7}, 4), (98, 228, {0, 5, 6}, 5), (262, 228, {2, 3, 8}, 2)]
     # the tree and its p = 9 predictors; then node by node, three are drawn
-    # at random and the split uses one of those three
+    # at random, the one the split uses (solid) among them
     with f.together(), f.motion("F", gap=0):
         for x, y, _, _ in nodes[1:]:
             f.line(BCX, 136, x, y - 12, cls="", stroke=INK, stroke_width="2")
             for dx in (-34, 34):
                 f.line(x, y + 12, x + dx, 308, cls="", stroke=INK, stroke_width="2")
                 f.rect(x + dx - 15, 308, 30, 22, rx=3, **OUT)
-    halves = [_predictor_row(f, x, y, e, c, 2 * i + 1)
+    halves = [_predictor_row(f, x, y, e, c, i + 1)
               for i, (x, y, e, c) in enumerate(nodes)]
     with f.phase(1):
         label(f, BCX - halves[0] - 6, 92, "m = 3", anchor="start", size=13)

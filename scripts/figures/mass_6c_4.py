@@ -540,7 +540,7 @@ def appointed_actuary():
 
 @mass("Insurance Companies Act", "The Act as a solid statute branching into the "
       "Appointed Actuary's footing: the board's appointment (s. 357), the valuation "
-      "(s. 365), immunity (s. 361) and adequate capital (s. 515)")
+      "(s. 365), immunity (s. 370) and adequate capital (s. 515)")
 def insurance_companies_act():
     f = vcard()
     # the Act; then its four provisions come out of it one at a time, each
@@ -549,7 +549,7 @@ def insurance_companies_act():
         document(f, BCX, 120, 74)
         label(f, BCX + 38, 128, "ICA", size=14, anchor="start")
     parts = ((58, "board", "s. 357"), (138, "valuation", "s. 365"),
-             (222, "immunity", "s. 361"), (302, "capital", "s. 515"))
+             (222, "immunity", "s. 370"), (302, "capital", "s. 515"))
     for n, (x, name, sec) in enumerate(parts, 1):
         with f.phase(2 * n - 1):
             f.arrow(BCX + (x - BCX) * 0.2, 162, x, 252, colour=INK, width=2)

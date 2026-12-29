@@ -279,7 +279,7 @@ def loss_development():
 
 # ── trend ────────────────────────────────────────────────────────────────────
 @mass("Loss Trend", "The $360 pure premium carried forward a year at a time at 5%, an "
-      "outline bar at each date with each year's growth solid on top, arriving at 411 "
+      "outline bar at each date with each year's growth solid on top, arriving at 412 "
       "after the 2.75-year trend period")
 def loss_trend():
     f = vcard()
@@ -294,7 +294,7 @@ def loss_trend():
     u, w = 0.56, 40
     # the 360 stands at time 0; the factor says where it is going; then it is
     # carried a date at a time, what it had gathered travelling with it and the
-    # new period's growth rising on top, and it lands as 411
+    # new period's growth rising on top, and it lands as 412
     with f.phase(1):
         payment(f, x(0), AY, PP * u, width=w)
         label(f, x(0), AY - PP * u / 2 + 6, "360", size=14, on_ink=True)
@@ -313,7 +313,7 @@ def loss_trend():
             with f.motion("U", dur=0.45, gap=0.4):
                 top = _stack(f, x(t), top, blocks[-1:], w)
     with f.phase(4), f.emph(1.2):
-        label(f, x(2.75), top - 12, "411", size=14)
+        label(f, x(2.75), top - 12, "412", size=14)
     with f.phase(2):
         carry(f, x(0) + 26, x(2.75) - 28, AY - PP * u - 50, "× 1.05^{2.75}")
     return f
@@ -527,9 +527,10 @@ def _period(f, a, b, at, vertical=False):
 def occurrence_coverage():
     f = vcard()
     px, py = _trigger_plane(f)
-    # the policy period is marked on the accident date; cover rises from the
-    # diagonal above it, however late the report
-    with f.phase(3), f.motion("U", dur=1.3, gap=1.0):
+    # the policy period is marked on the accident date; cover sweeps across the
+    # accidents in it, each from the diagonal up, however late the report (a
+    # sweep, not a rise: a column squashed flat would dip under the diagonal)
+    with f.phase(3), f.motion("W", dur=1.3, gap=1.0):
         f.polygon([(px(0.36), py(0.36)), (px(0.64), py(0.64)), (px(0.64), py(1.0)),
                    (px(0.36), py(1.0))], fill=INK)
     with f.phase(3), f.emph(1.2):

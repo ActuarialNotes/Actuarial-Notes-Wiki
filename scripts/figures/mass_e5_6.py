@@ -626,7 +626,7 @@ def deductible_recovery():
     # (the two pieces rise as one bar: the upper one rides on the lower)
     with f.phase(1), f.motion("M", y=base - yd, sy=0, dur=0.9, gap=0):
         f.rect(cx - w / 2, yt, w, yd - yt, fill=INK)
-    with f.phase(1), f.motion("U", dur=0.9, gap=0.6):
+    with f.phase(1), f.motion("M", sy=0, dur=0.9, gap=0.6):   # "M" as above, to keep step
         f.rect(cx - w / 2, yd, w, base - yd, fill=hatch(f), stroke=INK, stroke_width="2")
     with f.phase(3), f.emph(1.2):
         label(f, cx, (yt + yd) / 2 + 6, "net 450", size=13, on_ink=True)
@@ -656,7 +656,7 @@ def salvage_and_subrogation():
     # the claim is paid, 2,850; the wreck is sold and 90 flows back; the party
     # at fault pays 160 back; what the claim cost in the end is 2,600
     # (the three pieces rise as one bar: the upper ones ride on the solid)
-    with f.phase(1), f.motion("U", dur=0.9, gap=0):
+    with f.phase(1), f.motion("M", sy=0, dur=0.9, gap=0):     # "M" as below, to keep step
         f.rect(cx - w / 2, yn, w, base - yn, fill=INK)
     h = hatch(f, gap=4)
     with f.phase(1), f.motion("M", y=base - ys, sy=0, dur=0.9, gap=0):

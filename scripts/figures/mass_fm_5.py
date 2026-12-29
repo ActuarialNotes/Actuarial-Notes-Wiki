@@ -379,9 +379,9 @@ def forward_rate():
                 _span(f, px(prev) + 3, px(n), yc, h, flab, size=13, mo=run)
             label(f, px(0) - 12, yc + 6, f"s_{n}", anchor="end")
     with f.phase(2), f.emph(1.2):
-        label(f, (px(1) + px(2)) / 2, y_axis - 26 - 1 * (h + gap) - h - 10, "f₁,₂", size=13)
+        label(f, (px(1) + px(2)) / 2, y_axis - 26 - 1 * (h + gap) - h - 10, "f₁", size=13)
     with f.phase(3), f.emph(1.2):
-        label(f, (px(2) + px(3)) / 2, y_axis - 26 - h - 10, "f₂,₃", size=13)
+        label(f, (px(2) + px(3)) / 2, y_axis - 26 - h - 10, "f₂", size=13)
     return f
 
 

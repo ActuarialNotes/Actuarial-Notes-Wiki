@@ -185,7 +185,8 @@ def tort_litigation():
         label(f, x0 + slot + slot / 2, base - 1847 * s - 10, "−20%", size=12)
     with f.phase(3):
         label(f, x0 + 2 * slot + slot / 2, base - 1477 * s - 10, "−95k", size=12)
-    with f.phase(4), f.emph(1.2):
+    # named once the bar has landed in its column, so the pulse is on the result
+    with f.phase(5), f.emph(1.2):
         label(f, x0 + 3 * slot + slot / 2, base - 1382 * s / 2 + 6, "$1.38M",
               on_ink=True, size=11)
     baseline(f, 30, 330, base)
@@ -462,13 +463,15 @@ def employment_insurance():
             with f.phase(2):
                 label(f, x + w / 2, yb - 13, "benefit", on_ink=True, size=11)
             yb += 8
-        with f.phase(2):
+        # the amount is named once the bar has come down to it, not while it
+        # still stands at the insured earnings
+        with f.phase(3):
             label(f, x + w / 2, yb - 1, f"{b:.0f}", on_ink=True, size=12)
         if i == 2:
-            with f.phase(3), f.emph(1.2):
+            with f.phase(4), f.emph(1.2):
                 label(f, x + w / 2, yb + 15, rate, on_ink=True, size=11, bold=False)
         else:
-            with f.phase(3):
+            with f.phase(4):
                 label(f, x + w / 2, yb + 15, rate, on_ink=True, size=11, bold=False)
         with f.phase(1):
             label(f, x + w / 2, base + 24, f"${earn:,}", size=11, bold=False)

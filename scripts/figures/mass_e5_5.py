@@ -311,12 +311,15 @@ def age_to_age_factor():
             with f.phase(j + 1), f.motion("F", gap=0):
                 label(f, cx, cy + 5, _m(row[j]), size=10, on_ink=True)
     cx, cy = at[(4, 1)]
-    with f.phase(4), f.emph(1.3):
+    with f.phase(4):
         label(f, cx, cy + 5, "2,250", size=10)
     ya = GY - 18
+    # the factor is this concept's result, so it is what pulses; the 2,250 is
+    # only the factor put to use
     with f.phase(3):
         f.arrow(at[(0, 0)][0] - 6, ya, at[(0, 1)][0] + 6, ya, colour=INK, width=2)
-        label(f, (at[(0, 0)][0] + at[(0, 1)][0]) / 2, ya - 12, "× 1.500", size=13)
+        with f.emph(1.2):
+            label(f, (at[(0, 0)][0] + at[(0, 1)][0]) / 2, ya - 12, "× 1.500", size=13)
     return f
 
 

@@ -490,7 +490,7 @@ def corporate_governance():
     with f.phase(1):
         building(f, BCX, 112, 64)
         label(f, BCX + 44, 124, "board", anchor="start", size=13)
-    with f.phase(4):
+    with f.phase(3):
         person(f, 64, 196, 44, solid=False)
         label(f, 64, 236, "management", size=11)
     y = 318

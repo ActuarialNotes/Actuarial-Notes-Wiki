@@ -102,7 +102,7 @@ Each builder sets out its own steps, with a comment that tells the story. The to
 | `with f.phase(n):` | A step of the idea. A step starts once the one before has landed, after a short pause. |
 | `with f.together():` | The pieces inside start at the same moment (a setting: the axes, a frame). |
 | `with f.motion(kind, dur=, gap=, …):` | How the pieces inside play, and how fast. |
-| `f.motion("M", x=, y=, sx=, sy=)` | True movement: the piece rests where and at the size it came from, then travels to its place. `"H"` rests there longer. |
+| `f.motion("M", x=, y=, sx=, sy=)` | True movement: the piece rests where and at the size it came from, then travels to its place. `"H"` rests there longer. `"V"` is in the picture from the first frame, standing at its start until its turn: a member of a group that later leaves it. A move from no size (`sx` or `sy` of 0) grows without resting, so it keeps step with a piece that rises beside it. |
 | `with f.emph():` | The result pulses once as it lands. |
 | `f.beat()` | A pause inside a step. |
 | `with f.group():` | Everything inside is one piece (the pictograms are each one). |

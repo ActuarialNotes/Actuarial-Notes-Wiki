@@ -347,7 +347,7 @@ def _pays(prev, after, dur=0.6, gap=0.45):
     at its old height and is pushed down to what is left by the principal, which
     grows down from that height, while the interest is added above it."""
     play = {"prin": ("T", {"dur": dur, "gap": gap}), "int": ("U", {"dur": dur, "gap": gap})}
-    if after > 0:
+    if after > 1e-6:
         play["bal"] = ("M", {"sy": prev / after, "dur": dur, "gap": gap})
     return play
 

@@ -494,7 +494,7 @@ def hypergeometric_distribution():
     for i, x in zip(drawn, sx):
         with f.phase(2), f.motion(None, gap=0.1):
             f.arrow(xs[i], ys[i] + 24, x, 302, colour=INK, width=1.6)
-        with f.phase(3), f.motion("M", x=xs[i] - x, y=ys[i] - 334, origin="50% 50%",
+        with f.phase(3), f.motion("V", x=xs[i] - x, y=ys[i] - 334, origin="50% 50%",
                                   dur=1.0, gap=0.5):
             if i in errors:
                 f.circle(x, 334, 19, fill=INK)

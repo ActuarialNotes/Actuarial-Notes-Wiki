@@ -98,7 +98,7 @@ def _test_frame(f, regions=(), h1_dx=0, h1=True):
                 density(f, fn, lo, hi, _tpx, _tpy, T_YB, fill=hatch(f), stroke=INK,
                         sub=(lo, hi))
     solid_lo = min((lo for _, lo, _, k in regions if k == "solid"), default=None)
-    step = {0: 0, CRIT: T_C, MU1: 0}
+    step = {0: 0, CRIT: T_C, MU1: T_H1}
     for fn, ph in ((_h0, T_H0), (_h1, T_H1)) if h1 else ((_h0, T_H0),):
         with f.phase(ph), f.together(), f.motion("D", dur=0.8):
             _curve(f, fn, Z_LO, Z_HI, _tpx, _tpy, halo=solid_lo is not None)

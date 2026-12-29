@@ -107,7 +107,7 @@ def automobile_insurance_reform():
         x = x0 + k * step
         low = min(c, r)
         if k == 5:
-            how = f.motion("M", sy=cost[4] / low, dur=1.1, gap=0.4)
+            how = f.motion("M", sy=cost[4] / low, dur=1.1, gap=1.1)
         else:
             how = f.motion("U", gap=0.2)
         with f.phase(2 if k < 5 else 4):

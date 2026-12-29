@@ -647,7 +647,7 @@ def _stamp(f, cx, cy, ok):
 @mass("Statement of Actuarial Opinion", "A liability scale with the actuary's range of "
       "reasonable estimates outlined: a carried amount of 412 inside the range under a "
       "solid opinion stamped with a tick (unqualified), and 380 below it under one "
-      "stamped with a cross (adverse)")
+      "stamped with a cross (qualified)")
 def statement_of_actuarial_opinion():
     f = vcard()
     y_ax, lo, hi, x0, x1 = 318, 370, 460, 40, 322
@@ -667,7 +667,7 @@ def statement_of_actuarial_opinion():
             f.line(px(t), y_ax, px(t), y_ax + 6, cls="", stroke=INK, stroke_width="2")
             label(f, px(t), y_ax + 24, str(t), size=11, bold=False)
     for k, (v, name, ok) in enumerate(((412, "unqualified", True),
-                                       (380, "adverse", False))):
+                                       (380, "qualified", False))):
         x = px(v)
         with f.phase(k + 2):
             with f.motion("U", dur=0.8, gap=0):

@@ -1,16 +1,17 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-29
   last_checked_by: agent:validate-v1
   content_hash: sha256:e1fc23bd0158888575e06d2c07be231a4540a51da20e3d51b92c439fb6f724e3
   sources:
-    - "Hartman, Stat 344 Life Contingencies I, Chapter 5 (BYU), slide 6 (ä_x = (1 - A_x)/d, holding between the random variables), slide 7 (Var(Y) = (2A_x - A_x^2)/d^2; ä_x = 1 + v p_x ä_x+1), slide 17 (immediate Y* = Y - 1, same variance), slide 18 (a_x:n = ä_x:n + nE_x - 1), slide 27 (Y = (1 - v^(K(m)+1/m))/d(m), ä(m)_x = (1 - A(m)_x)/d(m)), sha256:3cceb4a4ae537548e470a22a01a01f62e1de16319c9669ddeeb17bed4c9509cf — https://hartman.byu.edu/docs/344Files/Stat344_Chapter5.pdf"
-    - "SOA Exam FAM-L Sample Solutions (2024-10, rev. Aug 2026), Q6.4 p.35 (Var(X) = (2A(12)_62 - (A(12)_62)^2)/(d(12))^2), Q6.36 p.52 (constant force: ā_x:20 = (1 - e^(-20(mu+delta)))/(mu+delta)), sha256:9e7f7b03e0252ccb8f69e4f453d443d8d7cb43ef3945d05c935fdf234cae72ab — https://www.soa.org/globalassets/assets/files/edu/2024/fall/solutions/2024-10-exam-fam-l-sample-solutions.pdf"
-    - "Struppeck, Life Contingencies Study Note for CAS Exam S (revised 9/19/2015), ch.3 pp.6-8 (ä_x recursion; 1 = d ä_x + A_x), sha256:8ea3f762df47e0c143b217219e7aa7033709e55f2a6378de25ed385673e3a849 — https://www.casact.org/sites/default/files/2021-03/MAS-I_Struppeck.pdf"
-    - "CAS Exam MAS-I Tables, Illustrative Life Table at i = 0.06, PDF p.4 (1000q40 = 2.78, ä41 = 14.6864, 1000A40 = 161.32, ä40 = 14.8166, ä65 = 9.8969, l40 = 9,313,166, l65 = 7,533,964), sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
-  open_findings: 0
+    - "Hartman, Stat 344 Life Contingencies I, Chapter 5 (BYU), slides 5-8 (ä_x = Σ v^k kpx = (1 - A_x)/d, also between the random variables; Var(Y) = (²A_x - A_x^2)/d^2; ä_x = 1 + v p_x ä_{x+1}; term annuity-due), slide 17 (a_x = ä_x - 1, same variance), slides 20 and 23 (ā_x = ∫ e^{-δt} tpx dt = (1 - Ā_x)/δ; δ = 0.08, μ = 0.04 gives 8.333), sha256:3cceb4a4ae537548e470a22a01a01f62e1de16319c9669ddeeb17bed4c9509cf — https://hartman.byu.edu/docs/344Files/Stat344_Chapter5.pdf"
+    - "Struppeck, Life Contingencies Study Note for CAS Exam S (revised 9/19/2015), ch.3 pp.6-8 (life-annuity-due and -immediate; recursion; 1 = d ä_x + A_x; annuity to death or n years, and guaranteed n years), ch.4 p.9 (certain-period and temporary annuities as replicating portfolios), sha256:8ea3f762df47e0c143b217219e7aa7033709e55f2a6378de25ed385673e3a849 — https://www.casact.org/sites/default/files/2021-03/MAS-I_Struppeck.pdf"
+    - "Slud, Actuarial Mathematics and Life-Table Statistics (Univ. of Maryland, (c)2001), §4.1 pp.99-100 and p.104 eqs (4.4), (4.6), (4.16) (annuities-due and -immediate; nEx = v^n npx), §4.2 pp.107-108 and p.111 eqs (4.26), (4.34) (continuous annuity; constant force), sha256:dccaca6b0e9f58a2f472390538e901660d0a45eb816e2869657718735c2b80bb — https://www.math.umd.edu/~slud/s470/BookChaps/01Book.pdf"
+    - "SOA Exam MLC Sample Solutions (MLC-09-16, 2016), Q2 p.2 (constant force: nEx = e^{-(μ+δ)n}) and Q14 p.10 (ā_x = 1/(μ+δ)), sha256:791e13b42b926bfe8abe54f489fa6767aa508c9c0419bfa2340a24e9a2ea37f7 — https://www.soa.org/globalassets/assets/files/edu/edu-2014-spring-mlc-sol.pdf"
+    - "CAS Exam MAS-I Tables, Illustrative Life Table at i = 0.06, PDF p.4 (read as an image), sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Life Annuity.md
 ---

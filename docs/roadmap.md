@@ -523,7 +523,7 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   the answer is checked. Free. Next: Exam P and the MAS exams (Phase 3). `calculator.md`; D56 to D60 taken.
 
 - **X20: the cover look, tried on Workflows (the maintainer's direction, 2026-12-29; the plan narrowed
-  the same day; step 1 built).** The look of the Workflows starting page: a dark **cover** of band
+  the same day; steps 1 and 2 built).** The look of the Workflows starting page: a dark **cover** of band
   art drawn from a name, **one colour for each family** (a practice area on Apply, an exam
   elsewhere), an **icon tile** for every thing, and **filled cards on a grey ground**
   (`style-guide.md` §14). It was first planned for every place. It is now **a trial on
@@ -533,8 +533,11 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   1. ✅ **The pieces** (`lib/coverArt.ts` with ten cover designs, `lib/familyColor.ts`,
      `components/ui/Cover.tsx`, `IconTile.tsx`, `FilledCard.tsx`), shown at `/design/base`. No
      screen a reader sees has changed.
-  2. ⬜ **Workflows' starting page in the full look.** Needs a hue for each practice area, checked against the exams' hues.
-  3. ⬜ **Two weeks of use, then D64.**
+  2. ✅ **Workflows' starting page** (`components/workflow/WorkflowLibrary.tsx`, 2026-12-29): the
+     cover, cover art on its cards and a colour and design for each practice area (`AREA_LOOK`),
+     on the redesign's outlined tiles. Not on it: `FilledCard` and `IconTile`. Open: the areas'
+     hues are the mock's and have not been checked against the exams' hues.
+  3. ⬜ **Two weeks of use, to 2027-01-12, then D64.**
   4. ⬜ **What D64 says.** By default the rest of Apply (its home, Tools, Data Sources) takes the
      full look, and Practice's home, an exam's page, the Resources shelf, the Store and You take
      the **light look**: the family colour and icon tiles on the redesign's outlined cards, with

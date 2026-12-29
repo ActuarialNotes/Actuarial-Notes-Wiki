@@ -1579,13 +1579,17 @@ The look of the Workflows starting page (roadmap X20, 2026-12-29). **It is being
 first, and only there.** Workflows is open to approved accounts only (`lib/workflowsAccess.ts`), so
 no other reader sees the trial. Whether any of it goes further is the maintainer's decision after the
 trial (roadmap D64). `/design/base` shows the pieces in both themes under the redesign's own.
-No screen a reader sees uses them yet.
+
+**The trial is built** (`components/workflow/WorkflowLibrary.tsx`, 2026-12-29): the cover, cover
+art on a template's and a workflow's card, and a colour and a design for each practice area
+(`AREA_LOOK` in `lib/workflowLibrary.ts`). Its cards are still the redesign's outlined tiles on
+the one ground, and it draws its icons itself: `FilledCard` and `IconTile` are not on it yet.
 
 The look has two strengths, and a screen takes one or neither:
 
 | Strength | What it is | Screens | Status |
 |---|---|---|---|
-| **Full** | A cover, the family colour, icon tiles, filled cards on a grey ground (§14.1 to §14.4). Reverses §13.1's *no filled card surfaces* and *the exam's hue on its logo only* | Workflows: its starting page | The trial. Next to build |
+| **Full** | A cover, the family colour, icon tiles, filled cards on a grey ground (§14.1 to §14.4). Reverses §13.1's *no filled card surfaces* and *the exam's hue on its logo only* | Workflows: its starting page | The trial. Built, on outlined tiles |
 | **Full, held** | The same | The rest of Apply: its home, Tools, Data Sources | Held until D64 |
 | **Light** | The family colour and icon tiles only (§14.2, §14.3), on the redesign's outlined cards and one ground. No cover, no filled card. Reverses only *the exam's hue on its logo only* | Practice's home, an exam's page, the Resources shelf, the Store, You | Held until D64 |
 | **None** | §13 as it is | Today; a question, its feedback and results; Analytics; a concept's text; a tool's own page | Stays |
@@ -1681,9 +1685,10 @@ An answer choice is never a filled card. It stays outlined (§13.3) so its green
 
 ### 14.5 The trial, and what comes after
 
-1. **Workflows' starting page is built in the full look** (roadmap X20, step 2): the cover,
-   shelves under a sticky row of tabs with counts, and the sheet that opens a card before the
-   reader goes to it. Apply's home, Tools and Data Sources are not part of the trial.
+1. **Workflows' starting page is built** (roadmap X20, step 2): the cover, shelves under a
+   sticky row of tabs with counts, and the sheet that opens a card before the reader goes to it.
+   Moving its cards to `FilledCard` and its icons to `IconTile` is the maintainer's call during
+   the trial: as built it is the cover and the family colour on outlined tiles. Apply's home, Tools and Data Sources are not part of the trial.
 2. **The maintainer uses it for two weeks**, then answers D64. The questions to answer:
    - Is a calculation found faster than in the outlined list it replaced?
    - Does the cover still earn its height on the tenth visit, or is it scrolled past?

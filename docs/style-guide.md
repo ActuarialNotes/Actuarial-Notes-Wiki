@@ -1566,7 +1566,8 @@ cell there is one of four things, and the box alone says which:
   (`WELL_MISSING`). **Default** and **Missing** stay the only marks (§13.13).
 - Pointing at a box outlines it in the text colour; focus is the ring. Nothing with no box does either.
 - The shaded box is the one fill on the ground besides an answer state. It is a field, never a card
-  or a row.
+  or a row. On a workflow's page the shade is a wash of the step's practice area (§14); on a tool's
+  page it is grey.
 - A row's name that can't be changed there is text; one that can (the table behind **See the
   table**, a table typed in on a data or task step) is a box like any other cell.
 - Numbers are set right and names left, in a box or out of one, so a column reads down.
@@ -1590,6 +1591,7 @@ The look has two strengths, and a screen takes one or neither:
 | Strength | What it is | Screens | Status |
 |---|---|---|---|
 | **Full** | A cover, the family colour, icon tiles, filled cards on a grey ground (§14.1 to §14.4). Reverses §13.1's *no filled card surfaces* and *the exam's hue on its logo only* | Workflows: its starting page | The trial. Built, on outlined tiles |
+| **Light, with a strip** | The family colour and icon tiles on outlined cards, and the workflow's own cover art as its 56px top bar | Workflows: a workflow's page | The trial. Built 2026-12-29 |
 | **Full, held** | The same | The rest of Apply: its home, Tools, Data Sources | Held until D64 |
 | **Light** | The family colour and icon tiles only (§14.2, §14.3), on the redesign's outlined cards and one ground. No cover, no filled card. Reverses only *the exam's hue on its logo only* | Practice's home, an exam's page, the Resources shelf, the Store, You | Held until D64 |
 | **None** | §13 as it is | Today; a question, its feedback and results; Analytics; a concept's text; a tool's own page | Stays |
@@ -1609,6 +1611,14 @@ Why it stops where it does:
 
 A screen is one strength throughout. Don't put a filled card on a §13 screen, or an outlined card
 under a cover.
+
+**A workflow's page** (`/workflows/:id`, 2026-12-29) is a working page, so it takes no tall cover.
+Its top bar is a strip of the art on its card in the library (`workflowArea`), with the back and
+Run buttons in glass. Each step wears its practice area's icon tile (`components/workflow/AreaTile.tsx`,
+`stepArea`, `stepIcon`): soft in the list, solid on the open step. Add a step's tools and areas wear
+theirs. The box a reader types in is shaded with the step's area in place of grey (`.family-wells`),
+and §13.17's meanings hold. Buttons, Default and Missing stay black and white. **None of this is
+drawn on a tool's own page**, which is the same editor given `page`: every piece is behind `colour`.
 
 ### 14.1 The cover
 

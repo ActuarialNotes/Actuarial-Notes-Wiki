@@ -348,6 +348,12 @@ calculations are in (`workflowArea`). The picture is the shared cover art (`comp
 style guide §14.1), drawn from the workflow's title, so each title has its own. Each tool's icon is
 in `components/workflow/toolIcons.ts`, which a test holds to the engine's list.
 
+**A workflow's page wears the same colours** (2026-12-29; style guide §14). Its top bar is a strip of
+the art on its card. Each step has an icon tile in its practice area's colour (`stepArea`,
+`stepIcon`, `components/workflow/AreaTile.tsx`), as do the tools and areas in Add a step, and the
+boxes a reader types in are shaded with the step's area. All of it is behind `colour`, which
+`WorkflowEditor` turns off on a tool's page.
+
 **There is no Save.** Every change is kept as it is made, so every workflow with a step is in
 the library and is what the + menu's *Workflow* page offers as a sub-workflow
 (`subWorkflowChoices`). A workflow started and left empty is let go the next time the library

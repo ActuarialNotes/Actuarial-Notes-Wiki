@@ -30,6 +30,9 @@ import { cn } from '@/lib/utils'
 import { CsvView, SourceView, SubWorkflowView, TableTargets, fieldLabel, secondaryButton, textArea, type OpenSource } from './WorkflowPanels'
 import { JudgmentView, TaskView } from './WorkflowAskView'
 import { StepNumber } from './WorkflowSteps'
+import { StepTile, areaStyle } from './AreaTile'
+import { FAMILY } from '@/lib/familyColor'
+import { stepArea } from '@/lib/workflowLibrary'
 
 /** What a step draws on a tool's page (`CardPage`): alone, it is the tool's own page. */
 export type StepPage = CardPage
@@ -48,7 +51,7 @@ export type StepPatch = Partial<Pick<WorkflowStep, 'note' | 'input' | 'label' | 
  * title strip names it, and there is nothing else to move it past.
  */
 export function WorkflowStepView({
-  workflow, step, number, run, runs, held, heldWhy, levels, resolve, source, documentTitle, page,
+  workflow, step, number, run, runs, held, heldWhy, levels, resolve, source, documentTitle, page, colour = false,
   onClose, onUpdate, onRemove, onMove, onSource, onFill, onTable, onSelectStep, onOpenWorkflow, onNotice, onRead, onDetach, onOpenDocument, onReadSource, onSourcePage,
 }: {
   workflow: Workflow
@@ -67,6 +70,8 @@ export function WorkflowStepView({
   documentTitle: (ref: string) => string
   /** Set on a tool's page. */
   page?: StepPage
+  /** The step wears its practice area's icon and colour, and its boxes are shaded with it. Off on a tool's page. */
+  colour?: boolean
   /** Fold the step away; absent on a wide screen, where one is always open. */
   onClose?: () => void
   onUpdate: (patch: StepPatch) => void
@@ -94,6 +99,7 @@ export function WorkflowStepView({
   const title = (
     <>
       <StepNumber n={number} />
+      {colour && <StepTile step={step} tone="solid" />}
       <h2 className="min-w-0 flex-1 text-[19px] font-bold leading-snug [overflow-wrap:anywhere]">{stepName(step)}</h2>
     </>
   )
@@ -101,7 +107,7 @@ export function WorkflowStepView({
   // On a tool's page the method is a row of its own, beside Practice.
   const methodRow = page ? method : null
   return (
-    <div data-testid="workflow-step-panel" data-math-scope="">
+    <div className={colour ? cn(FAMILY, 'family-wells') : undefined} style={colour ? areaStyle(stepArea(step)) : undefined} data-testid="workflow-step-panel" data-math-scope="">
       {alone ? null : onClose ? (
         <button type="button" onClick={onClose} aria-expanded aria-label={`Close ${stepName(step)}`} className="flex min-h-14 w-full items-center gap-3 px-3.5 py-2.5 text-left" data-testid="workflow-step-close">
           {title}

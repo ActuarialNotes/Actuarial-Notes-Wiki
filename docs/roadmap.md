@@ -536,7 +536,10 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   2. ✅ **Workflows' starting page** (`components/workflow/WorkflowLibrary.tsx`, 2026-12-29): the
      cover, cover art on its cards and a colour and design for each practice area (`AREA_LOOK`),
      on the redesign's outlined tiles. Not on it: `FilledCard` and `IconTile`. Open: the areas'
-     hues are the mock's and have not been checked against the exams' hues.
+     hues are the mock's and have not been checked against the exams' hues. **A workflow's page**
+     took the look the same day (the maintainer's request): its art as the top bar, an icon tile in
+     its area's colour on every step and in Add a step, and the boxes a reader types in shaded with
+     the step's area. A tool's own page is unchanged.
   3. ⬜ **Two weeks of use, to 2027-01-12, then D64.**
   4. ⬜ **What D64 says.** By default the rest of Apply (its home, Tools, Data Sources) takes the
      full look, and Practice's home, an exam's page, the Resources shelf, the Store and You take

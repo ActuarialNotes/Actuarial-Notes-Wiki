@@ -13,7 +13,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronDown, ChevronLeft, ClipboardCopy, Copy, Eraser, Octagon, Trash2 } from 'lucide-react'
 import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { WorkflowEditor } from '@/components/workflow/WorkflowEditor'
-import { WorkflowLogo } from '@/components/workflow/WorkflowLogo'
+import { COVER_GLASS, CoverArt } from '@/components/ui/Cover'
+import { AREA_ICON } from '@/components/workflow/toolIcons'
 import { GROUND } from '@/components/ui/OutlineCard'
 import { ConceptPopup } from '@/components/wiki/ConceptPopup'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
@@ -21,7 +22,7 @@ import { usePageHead } from '@/hooks/usePageHead'
 import { TEMPLATE_PARAM, useWorkflowResolver, useWorkflows } from '@/hooks/useWorkflows'
 import { backLabel, useBack, usePageLabel } from '@/hooks/useBack'
 import { WorkflowLibrary } from '@/components/workflow/WorkflowLibrary'
-import { subWorkflowChoices } from '@/lib/workflowLibrary'
+import { AREA_LOOK, subWorkflowChoices, workflowArea } from '@/lib/workflowLibrary'
 import { TEMPLATES, TEMPLATE_PREFIX, setStrict, type Workflow, type WorkflowStep } from '@/lib/workflow'
 import { cn } from '@/lib/utils'
 import { INK_MENU, INK_MENU_ICON, inkMenuDanger, inkMenuItem } from '@/components/ui/ink'
@@ -132,48 +133,60 @@ function Header({
   // Back to the page this workflow was opened from — the library, or the
   // workflow it is a step of — and up to the library for one who landed here.
   const back = useBack({ to: '/workflows', label: 'Workflows' })
+  // The bar is a strip of the workflow's own cover: the picture on its card in the library.
+  const area = useMemo(() => workflowArea(workflow), [workflow])
+  const AreaIcon = AREA_ICON[area]
+  const glass = cn(COVER_GLASS, 'inline-flex h-11 shrink-0 items-center justify-center rounded-full text-white transition-colors hover:bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white')
   return (
-    <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-1.5 border-b border-border bg-ground px-3">
-      <button
-        type="button"
-        onClick={back.go}
-        aria-label={backLabel(back)}
-        title={backLabel(back)}
-        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground transition-colors hover:bg-foreground/10"
-        data-testid="workflow-back"
-      >
-        <ChevronLeft className="h-5 w-5" aria-hidden />
-      </button>
-      <WorkflowLogo size="sm" className="hidden sm:flex" />
-      <div className="relative min-w-0 flex-1">
+    <header className="sticky top-0 z-30 shrink-0 bg-black text-white" data-testid="workflow-header">
+      <div className="absolute inset-0 overflow-hidden" aria-hidden>
+        <CoverArt seed={workflow.title} motif={AREA_LOOK[area].motif} hue={AREA_LOOK[area].hue} />
+        <div className="absolute inset-0 bg-black/45" />
+      </div>
+      <div className="relative flex h-14 items-center gap-2 px-3">
         <button
           type="button"
-          onClick={() => setMenuOpen(v => !v)}
-          aria-haspopup="dialog"
-          aria-expanded={menuOpen}
-          className="flex max-w-full items-center gap-1 rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          data-testid="workflow-title"
+          onClick={back.go}
+          aria-label={backLabel(back)}
+          title={backLabel(back)}
+          className={cn(glass, 'w-11')}
+          data-testid="workflow-back"
         >
-          <span className="min-w-0">
-            <span className="block truncate text-[15px] font-semibold leading-tight sm:text-[17px]">{workflow.title}</span>
-            <span className="block truncate text-[13px] tabular-nums text-foreground" data-testid="workflow-tally">
-              {workflow.steps.length} {workflow.steps.length === 1 ? 'step' : 'steps'}
-            </span>
-          </span>
-          <ChevronDown className="h-4 w-4 shrink-0 text-foreground" aria-hidden />
+          <ChevronLeft className="h-5 w-5" aria-hidden />
         </button>
-        {menuOpen && <WorkflowMenu workflow={workflow} onDuplicated={onDuplicated} onClear={onClear} onClose={() => setMenuOpen(false)} />}
+        <span className={cn(COVER_GLASS, 'hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl sm:flex')} aria-hidden>
+          <AreaIcon className="h-5 w-5" />
+        </span>
+        <div className="relative min-w-0 flex-1">
+          <button
+            type="button"
+            onClick={() => setMenuOpen(v => !v)}
+            aria-haspopup="dialog"
+            aria-expanded={menuOpen}
+            className="flex max-w-full items-center gap-1 rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            data-testid="workflow-title"
+          >
+            <span className="min-w-0">
+              <span className="block truncate text-[17px] font-bold leading-tight tracking-tight">{workflow.title}</span>
+              <span className="block truncate text-[13px] tabular-nums text-white/90" data-testid="workflow-tally">
+                {workflow.steps.length} {workflow.steps.length === 1 ? 'step' : 'steps'}
+              </span>
+            </span>
+            <ChevronDown className="h-4 w-4 shrink-0" aria-hidden />
+          </button>
+          {menuOpen && <WorkflowMenu workflow={workflow} onDuplicated={onDuplicated} onClear={onClear} onClose={() => setMenuOpen(false)} />}
+        </div>
+        <button
+          type="button"
+          onClick={onClaude}
+          className={cn(glass, 'min-w-11 gap-2 px-3 text-[15px] font-semibold sm:px-4')}
+          data-testid="workflow-open-claude"
+          aria-label="Run in Claude or ChatGPT"
+        >
+          <ClipboardCopy className="h-4 w-4" aria-hidden />
+          <span className="hidden sm:inline">Run in Claude or ChatGPT</span>
+        </button>
       </div>
-      <button
-        type="button"
-        onClick={onClaude}
-        className="flex h-11 shrink-0 items-center gap-2 rounded-full border-[1.5px] border-foreground px-4 text-[15px] font-semibold transition-colors hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        data-testid="workflow-open-claude"
-        aria-label="Run in Claude or ChatGPT"
-      >
-        <ClipboardCopy className="h-4 w-4" aria-hidden />
-        <span className="hidden sm:inline">Run in Claude or ChatGPT</span>
-      </button>
     </header>
   )
 }

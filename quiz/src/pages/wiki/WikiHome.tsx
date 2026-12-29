@@ -8,9 +8,13 @@
 
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import type { Back } from '@/hooks/useBack'
-import { Link, useSearchParams } from 'react-router-dom'
-import { ChevronLeft } from 'lucide-react'
+import { useSearchParams } from 'react-router-dom'
 import { Compass, Microscope } from 'lucide-react'
+import { HeaderBack } from '@/components/nav/Places'
+import { useBack } from '@/hooks/useBack'
+import { cn } from '@/lib/utils'
+import { PlaceCover, useExamFamily } from '@/components/nav/PlaceCover'
+import { IconTile } from '@/components/ui/IconTile'
 import { RESEARCH_TAB_ENABLED } from '@/lib/featureFlags'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
 import { buildWikiIndex, bundledWikiIndex, type WikiIndexItem } from '@/lib/wikiIndex'
@@ -111,21 +115,16 @@ export default function WikiHome() {
   }, [exams, selectedTrack])
   const shownCredentials = allCredentials ? [...credentials.shown, ...credentials.hidden] : credentials.shown
 
+  const family = useExamFamily()
+  const allBack = useBack({ to: '/wiki', label: 'Study Guides' })
   return (
     // One column at one width, so every group lines up on both edges.
-    <div className="mx-auto w-full max-w-xl space-y-8">
-      <header className="flex items-center gap-1">
-        {scope === 'all' && (
-          <Link
-            to="/wiki"
-            aria-label="Back to Study Guides"
-            className="-ml-3 flex max-lg:hidden h-11 w-11 shrink-0 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <ChevronLeft className="h-6 w-6" strokeWidth={2.5} aria-hidden="true" />
-          </Link>
-        )}
-        <h1 className="truncate text-2xl font-bold tracking-tight">{scope === 'all' ? 'All exams' : 'Study Guides'}</h1>
-      </header>
+    <div className={cn(family.className, 'mx-auto w-full max-w-xl space-y-8')} style={family.style}>
+      <PlaceCover
+        title={scope === 'all' ? 'All exams' : 'Study Guides'}
+        className="max-lg:-mt-8"
+        back={scope === 'all' ? <HeaderBack back={allBack} /> : undefined}
+      />
 
       {/* The exam in focus, and the way to the others; or every exam. */}
       {scope === 'all' ? (
@@ -183,7 +182,7 @@ export default function WikiHome() {
               key={guide.ref.path ?? guide.title}
               onClick={() => openAt([guide.ref], 0, '/wiki')}
               icon
-              leading={<Compass className="h-[22px] w-[22px] shrink-0" aria-hidden />}
+              leading={<IconTile icon={Compass} tone="soft" size="sm" />}
               title={guide.title}
             />
           ))}
@@ -195,7 +194,7 @@ export default function WikiHome() {
             <ListRow
               to="/research"
               icon
-              leading={<Microscope className="h-[22px] w-[22px] shrink-0" aria-hidden />}
+              leading={<IconTile icon={Microscope} tone="soft" size="sm" />}
               title="Research"
             />
           )}

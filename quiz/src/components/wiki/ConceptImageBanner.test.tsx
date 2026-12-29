@@ -84,10 +84,10 @@ describe('ConceptImageBanner', () => {
     expect(html).not.toContain('then sample')
   })
 
-  it('draws the simulator card as an outlined row', () => {
+  it('draws the simulator card as a card on the surface', () => {
     const html = render([img('Media/Normal_distribution_pdf.svg')])
     expect(html).not.toContain('simulator-foil-ring')
-    expect(html).toContain('border-border')
+    expect(html).toContain('surface-card')
   })
 
   it('keeps the link in the same place shown or hidden', () => {

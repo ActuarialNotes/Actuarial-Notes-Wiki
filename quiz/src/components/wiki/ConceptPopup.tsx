@@ -453,7 +453,7 @@ export function ConceptPopup({ fallback = false, noPractice = false }: {
   return (
     <aside
       ref={paneRef}
-      className={`concept-popup-aside fixed left-0 right-0 bottom-0 flex flex-col ${raised ? 'z-[56]' : 'z-40'} ${PANE_SHELL}`}
+      className={`concept-popup-aside on-paper fixed left-0 right-0 bottom-0 flex flex-col ${raised ? 'z-[56]' : 'z-40'} ${PANE_SHELL}`}
       data-focus={focusMode}
       style={{ height: focusMode ? undefined : `min(${height}px, 100vh)` }}
       role="complementary"

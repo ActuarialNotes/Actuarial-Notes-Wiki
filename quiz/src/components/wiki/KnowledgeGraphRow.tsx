@@ -2,6 +2,7 @@
 // Resources on Study Guides' home. Ten level squares for the exam in focus's
 // mix, Level 3 first, and how many concepts the reader has learned in all.
 
+import { IconTile } from '@/components/ui/IconTile'
 import { useMemo } from 'react'
 import { Waypoints } from 'lucide-react'
 import { ListRow } from '@/components/ui/ListPanel'
@@ -24,7 +25,7 @@ export function KnowledgeGraphListRow({ records, exam }: { records: readonly Con
       to={KNOWLEDGE_GRAPH_PATH}
       data-testid="study-guides-link-graph"
       icon
-      leading={<Waypoints className="h-[22px] w-[22px] shrink-0" aria-hidden />}
+      leading={<IconTile icon={Waypoints} tone="soft" size="sm" />}
       title="Knowledge graph"
       subtitle={strip.length > 0 ? (
         <span className="mt-1 flex gap-[3px]" aria-hidden>

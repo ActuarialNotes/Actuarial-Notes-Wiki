@@ -70,9 +70,10 @@ describe('the base tokens', () => {
   for (const selector of [':root', '.dark'] as const) {
     const t = tokens(selector)
 
-    it(`${selector}: the ground is the far end from the text`, () => {
-      expect(t.ground[2]).toBe(selector === ':root' ? 100 : 0)
-      expect(contrast(t.ground, t.foreground)).toBeCloseTo(21, 0)
+    // A step off white in light, so a filled card stands off it (style guide §13.1); paper is white (`.on-paper`).
+    it(`${selector}: the ground is a step off white in light, black in dark, and the text is at full contrast on it`, () => {
+      expect(t.ground[2]).toBe(selector === ':root' ? 95 : 0)
+      expect(contrast(t.ground, t.foreground)).toBeGreaterThanOrEqual(18)
     })
 
     it(`${selector}: every answer colour carries the ground colour as text`, () => {

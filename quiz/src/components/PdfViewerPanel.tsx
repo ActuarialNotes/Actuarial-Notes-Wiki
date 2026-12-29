@@ -910,7 +910,7 @@ export function PdfViewerPanel({ url, fileName, title, subtitle, initialPage, on
       // button, an exam page's syllabus button, the quiz's Question info panel,
       // the Fact Check sheet — so it layers above every host that can open it,
       // in focus mode included. See index.css.
-      className={`concept-popup-aside pdf-viewer-aside fixed left-0 right-0 bottom-0 z-[135] flex flex-col ${PANE_SHELL}`}
+      className={`concept-popup-aside on-paper pdf-viewer-aside fixed left-0 right-0 bottom-0 z-[135] flex flex-col ${PANE_SHELL}`}
       data-focus={focusMode}
       style={{ height: focusMode ? undefined : `min(${height}px, 100vh)` }}
       // Non-modal, like the concept popup: the shelf behind stays live, so this

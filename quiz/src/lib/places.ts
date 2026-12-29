@@ -108,6 +108,8 @@ export function drawsOwnTopRow(pathname: string): boolean {
   if (isSessionRoute(pathname)) return true
   // Practice's home and Today: the exam switcher and the profile button.
   if (pathname === '/' || pathname === '/dashboard') return true
+  // Apply's home: the same row, on its cover.
+  if (pathname === '/apply') return true
   // Practice's own screens: a back arrow to Practice and a title.
   if (pathname === '/flashcards' || pathname === '/papers' || pathname === '/search') return true
   if (isUnder(pathname, '/practice')) return true

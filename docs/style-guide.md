@@ -1099,19 +1099,37 @@ production build) shows every piece in both themes. Today (`pages/Dashboard.tsx`
 `components/today/`) and its Syllabus and Analytics overlays are the first screens built from
 them; the session (the quiz's question screen and its results, §13.6) is the second.
 
-### 13.1 One ground, outlined cards
+### 13.1 A grey ground, filled cards, and paper
+
+Since 2026-12-29 (roadmap X20, D64) every screen is drawn the way Today and Workflows are: a
+grey ground with filled cards on it. A screen that is read is **paper**: white, with outlined
+cards. Text is black on both (white in the dark theme), at full contrast.
 
 | Role | Token / class | Rule |
 |---|---|---|
-| Ground | `--ground`, `bg-ground` (`GROUND`) | The one background: white in light, black in dark. No filled card surfaces on it |
+| Ground | `--ground`, `bg-ground` (`GROUND`) | A step off white in light (95%), black in dark |
 | Text and icons | `text-foreground` | One text colour. Hierarchy is size and weight, never `text-muted-foreground` |
 | Line | `border-border` | The one neutral: hairlines, empty tracks, the outline of anything not selected |
-| Card | `OutlineCard` / `OUTLINE_CARD` | A 1px outline in the line colour, 22px corners. Rows inside are parted by hairlines (`OUTLINE_ROW_RULE`) |
-| Tile | `OutlineTile` / `OUTLINE_TILE` | The same at 18px corners. One that is a link or button adds `OUTLINE_TILE_PRESSABLE` |
+| Card | `OutlineCard` / `OUTLINE_CARD` | `.surface-card`: filled with `--surface` (`--card`) and lifted by `--shadow-card`, no outline, 22px corners. Rows inside are parted by hairlines (`OUTLINE_ROW_RULE`). The name is from when it was an outline, and on paper it still is one |
+| Tile | `OutlineTile` / `OUTLINE_TILE` | The same at 18px corners. One that is a link or button adds `OUTLINE_TILE_PRESSABLE` (`.surface-press`): more lift under the pointer |
+| Grouped list | `ListPanel` | The same surface |
+| Paper | `.on-paper` on the screen's root | White in light, black in dark. Every card inside is a 1px outline again with no fill and no shadow, so an answer's green or red edge reads. A question and its feedback (`/quiz`, a sprint), a concept, a resource, a question's page and a formula sheet (`WikiLayout`), the concept popup and the PDF reader |
 | Locked Pro feature | `PRO_LOCKED_EDGE` | A Pro feature drawn for a reader without Pro (Pace my plan, the Analytics tile and panel, Use spreadsheet, the estimated grade's row, a Pro cosmetic's Upgrade to buy) dashes its outline, beside the lock and the Pro tag. A row in a menu or a filled button has no outline to dash and keeps the Pro tag alone |
 
-All in `components/ui/OutlineCard.tsx`. The exam's hue appears on its `ExamLogo` and nowhere
-else on a redesigned screen. Two cards are filled. The Quiz screen's setup card (`QuizCard`) wears a
+- **A card's surface is three variables** (`--surface`, `--surface-edge`, `--surface-shadow`,
+  `index.css`), which `.on-paper` changes. So a component never asks which kind of screen it is
+  on: it uses `OUTLINE_CARD` and gets the right one. `.surface-card` is in the components layer,
+  so a caller's own `bg-*`, `border-*` or `shadow-*` class still wins. A picked tile adds
+  `border-foreground` as before.
+- **`bg-ground` inside a card is a well.** It is grey on the white card: right for a box inside
+  a card, wrong for something that should match the card (leave the background off there).
+- **The colours that must be seen on the ground are checked against the grey**
+  (`answerState.test.ts`): the answer colours at 4.5:1 and Level 1's shade at 3:1.
+- **A new screen is filled unless it is read.** Reading is a concept's text or a question. A
+  list, a form, results and Analytics are filled.
+
+All in `components/ui/OutlineCard.tsx`. The exam's hue appears on its `ExamLogo`, on a place's
+cover and on icon tiles (§14.7). Two cards are tinted. The Quiz screen's setup card (`QuizCard`) wears a
 pale wash of the exam's colour (`--exam-accent-vivid` mixed into the ground, 10% in light and 30% in
 dark; the maintainer's request, 2026-12-29); its controls stay black and white. A Sprints card wears a pale wash of its learning
 objective's colour (`--sprint-0` to `--sprint-5`, `docs/sprints.md`; the maintainer's request, 2026-12-28).
@@ -1585,10 +1603,10 @@ cell there is one of four things, and the box alone says which:
 
 ## 14. The cover look
 
-The look of the Workflows starting page (roadmap X20, 2026-12-29). **It is being tried on Workflows
-first, and only there.** Workflows is open to approved accounts only (`lib/workflowsAccess.ts`), so
-no other reader sees the trial. Whether any of it goes further is the maintainer's decision after the
-trial (roadmap D64). `/design/base` shows the pieces in both themes under the redesign's own.
+The look of the Workflows starting page (roadmap X20, 2026-12-29). It was tried on Workflows and
+Today, and **the maintainer took it app-wide the same day** (D64): §14.7 says what every screen
+takes. The table below is the trial as it was planned, kept for the reasons in it.
+`/design/base` shows the pieces in both themes.
 
 **The trial is built** (`components/workflow/WorkflowLibrary.tsx`, 2026-12-29): the cover, cover
 art on a template's and a workflow's card, and a colour and a design for each practice area
@@ -1719,7 +1737,7 @@ An answer choice is never a filled card. It stays outlined (§13.3) so its green
    the look stays on Workflows and nothing else changes. Today's cover is decided by itself
    (§14.6), and the session is in none of the three.
 
-Until D64 is answered, don't use these pieces outside Workflows.
+D64 was answered on 2026-12-29, before the two weeks were up: §14.7.
 
 ### 14.6 Today's cover
 
@@ -1752,3 +1770,27 @@ takes its classes from `components/today/todayLook.ts`, so the screen is one loo
 - **A wide screen** has no cover (the rail carries the exam and the reader): it takes the grey
   ground, the filled cards, the icon tiles and the week's card. Its right-hand column is still
   drawn straight on the ground. The scroll-up bar (§13.14) is unchanged.
+
+### 14.7 The look, app-wide
+
+The maintainer's answer to D64 (2026-12-29): *the look through the entire app; reading text stays
+black and at full contrast; filled cards are fine everywhere.*
+
+| What | Where | Piece |
+|---|---|---|
+| Grey ground, filled cards | Every screen that is not paper (§13.1) | `OUTLINE_CARD`, `OUTLINE_TILE`, `ListPanel` |
+| Paper: white, outlined cards | A question and its feedback, a concept, a resource, the concept popup, the PDF reader | `.on-paper` |
+| A place's cover, on a phone | Practice, Learn's home and Apply, as Today has | `components/nav/PlaceCover.tsx` |
+| Icon tiles in the colour of the exam in focus | The cards of Practice's and Apply's homes (`PlaceCard`, solid), the rows of Learn's Explore list and of You (soft) | `IconTile`, `useExamFamily()` on the screen's root |
+| You's rows as grouped cards | `/you` | `RowGroup`, with `Row`'s `icon` |
+
+- **A place's cover stands where its top row and title stood**, so it adds no height: the top
+  row in glass (`.place-cover` in `index.css`, which Today's cover uses too) and the title at
+  34px. Its picture and colour are the exam in focus's (`lib/examCover.ts`). On a wide screen
+  there is no cover: the rail has the exam and the reader, and the title is text on the ground.
+- **Still black and white:** every button, the pick, a level square, and all text.
+- **Still never in the family colour:** anything on a screen that shows answers. A question is
+  paper and has no icon tile on it.
+- **Not done yet:** Tools', Data Sources' and the Store's own covers; Settings' rows have no
+  icons; a workflow's cards are still `OUTLINE_TILE` by name. `FilledCard` and `todayLook.ts`
+  now draw the same surface as `OUTLINE_CARD` and can be folded into it.

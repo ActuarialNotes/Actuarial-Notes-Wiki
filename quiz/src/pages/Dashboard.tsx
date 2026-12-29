@@ -734,7 +734,7 @@ export default function Dashboard() {
               hue={examCoverHue(activeKey)}
               size="short"
               data-testid="today-cover"
-              className={cn('today-cover dark -mt-3 mb-3.5 gap-[18px] px-5 pb-[18px] pt-3 max-lg:mx-[calc(50%_-_50vw)]', dim)}
+              className={cn('place-cover dark -mt-3 mb-3.5 gap-[18px] px-5 pb-[18px] pt-3 max-lg:mx-[calc(50%_-_50vw)]', dim)}
             >
               <PlaceTopRow
                 examKey={hasExams && activeSyllabus ? activeKey : null}

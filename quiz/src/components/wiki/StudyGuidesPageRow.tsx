@@ -5,6 +5,7 @@
 // (`ui/ListPanel.tsx`). Study Guides' home draws it inside its group of guide
 // rows (`StudyGuidesPageListRow`).
 
+import { IconTile } from '@/components/ui/IconTile'
 import { GraduationCap, LibraryBig } from 'lucide-react'
 import { ListRow } from '@/components/ui/ListPanel'
 import { RESOURCES_ROUTE, type StudyGuidesSection } from '@/lib/wikiRoutes'
@@ -22,7 +23,7 @@ export function StudyGuidesPageListRow({ page, count }: { page: StudyGuidesSecti
       to={to}
       data-testid={`study-guides-link-${page}`}
       icon
-      leading={<Icon className="h-[22px] w-[22px] shrink-0" aria-hidden />}
+      leading={<IconTile icon={Icon} tone="soft" size="sm" />}
       title={title}
       trailing={count ? <span className="text-[15px] tabular-nums">{count}</span> : undefined}
     />

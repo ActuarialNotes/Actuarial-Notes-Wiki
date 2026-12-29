@@ -9,7 +9,7 @@
 
 import { useContext, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ChevronDown, Flame, Gem, Pencil } from 'lucide-react'
+import { Bell, ChevronDown, HelpCircle, Flag, Flame, Gem, History, Inbox, Info, Newspaper, Pencil, Route, Settings as SettingsIcon, ShoppingBag, Sticker as StickerIcon, Trophy, Users } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
 import { useSettings } from '@/hooks/useSettings'
 import { useXp } from '@/hooks/useXp'
@@ -45,7 +45,7 @@ import { OUTLINE_TILE, OUTLINE_TILE_PRESSABLE } from '@/components/ui/OutlineCar
 import { GoalSheet, HelpSheet } from '@/components/you/YouSheets'
 import { Sticker } from '@/components/stickers/Sticker'
 import { TextFieldSheet } from '@/components/you/SettingsSheets'
-import { Meter, Row, YouScreen } from '@/components/you/rows'
+import { Meter, Row, RowGroup, YouScreen } from '@/components/you/rows'
 import { useNotifications } from '@/hooks/useNotifications'
 import { cn } from '@/lib/utils'
 
@@ -191,11 +191,11 @@ export default function You() {
         )}
 
         {/* Onwards. */}
-        <div className="flex flex-col divide-y divide-border">
+        <RowGroup label="Your study">
           {/* Stickers, earned across the app (docs/stickers.md). */}
           {STICKERS_ENABLED && (
             <Row
-              label="Stickers"
+              label="Stickers" icon={StickerIcon}
               leading={latestSticker ? <Sticker sticker={latestSticker} unlocked size={32} /> : undefined}
               value={`${unlockedCount(stickers)} of ${openStickers.length}`}
               to={STICKERS_PATH}
@@ -205,11 +205,11 @@ export default function You() {
           )}
           {/* Coming soon to everyone until leagues open (roadmap X14). */}
           {LEAGUES_ENABLED && !LEAGUES_OPEN && (
-            <Row label="League" tag={<ComingSoonTag />} to={leaguePath()} testId="you-league" />
+            <Row label="League" icon={Trophy} tag={<ComingSoonTag />} to={leaguePath()} testId="you-league" />
           )}
           {LEAGUES_ENABLED && LEAGUES_OPEN && user && (
             <Row
-              label="League"
+              label="League" icon={Trophy}
               to={leaguePath(exam.activeKey)}
               value={league.loading || !exam.activeKey
                 ? null
@@ -220,32 +220,36 @@ export default function You() {
           {/* Every quiz finished, and its results again (Pro, docs/quiz-history.md). */}
           <QuizHistoryEntry
             render={({ to, onOpen, tag }) => (
-              <Row label="Quiz history" tag={tag} to={to} onClick={onOpen} testId="you-quiz-history" />
+              <Row label="Quiz history" icon={History} tag={tag} to={to} onClick={onOpen} testId="you-quiz-history" />
             )}
           />
           {/* What the app has told the reader (docs/notifications.md). */}
           <Row
-            label="Notifications"
+            label="Notifications" icon={Bell}
             value={notifications.unread > 0 ? `${notifications.unread} new` : null}
             to={NOTIFICATIONS_PATH}
             testId="you-notifications"
           />
           {/* Your path: the credential, what is done and what is left (roadmap L36). */}
-          <Row label="Your path" value={pathRow} onClick={() => showPath()} testId="you-path" />
+          <Row label="Your path" icon={Route} value={pathRow} onClick={() => showPath()} testId="you-path" />
+        </RowGroup>
+        <RowGroup label="The app">
           {/* Reports sent from a page's Fact Check, and the replies to them. */}
           {user && (myReports.reports.length > 0 || reportAdmin) && (
-            <Row label="Your reports" value={reportsRowValue(myReports.reports)} to={REPORTS_PATH} testId="you-reports" />
+            <Row label="Your reports" icon={Flag} value={reportsRowValue(myReports.reports)} to={REPORTS_PATH} testId="you-reports" />
           )}
           {/* Every reader's report, to reply to: admins only (report_admins). */}
-          {reportAdmin && <Row label="Reader reports" to={REPORT_INBOX_PATH} testId="you-report-inbox" />}
-          <Row label="Settings" to={SETTINGS_PATH} testId="you-settings" />
-          <Row label="Store" to="/store" testId="you-store" />
+          {reportAdmin && <Row label="Reader reports" icon={Inbox} to={REPORT_INBOX_PATH} testId="you-report-inbox" />}
+          <Row label="Settings" icon={SettingsIcon} to={SETTINGS_PATH} testId="you-settings" />
+          <Row label="Store" icon={ShoppingBag} to="/store" testId="you-store" />
           {/* Preview, approved accounts (docs/community.md). */}
-          {showCommunity && <Row label="Community" to="/community" testId="you-community" />}
-          <Row label="Help" onClick={() => setSheet('help')} testId="you-help" />
-          {updatesLive && <Row label="Updates" to={UPDATES_PATH} testId="you-updates" />}
-          <Row label="About" to={ABOUT_PATH} testId="you-about" />
-        </div>
+          {showCommunity && <Row label="Community" icon={Users} to="/community" testId="you-community" />}
+        </RowGroup>
+        <RowGroup label="About the app">
+          <Row label="Help" icon={HelpCircle} onClick={() => setSheet('help')} testId="you-help" />
+          {updatesLive && <Row label="Updates" icon={Newspaper} to={UPDATES_PATH} testId="you-updates" />}
+          <Row label="About" icon={Info} to={ABOUT_PATH} testId="you-about" />
+        </RowGroup>
       </div>
 
       {sheet === 'goal' && <GoalSheet onClose={() => setSheet(null)} />}

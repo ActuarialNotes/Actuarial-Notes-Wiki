@@ -573,14 +573,19 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
      own. Built 2026-12-29 behind `TODAY_COVER_ENABLED`, which is **on**. Start stays on the
      first screen (`e2e/today-cover.spec.ts`). Open: how a red exam's tiles read beside the
      Analytics chart, and a wide screen's right-hand column.
-  4. ⬜ **Two weeks of use, to 2027-01-12, then D64.**
-  5. ⬜ **What D64 says.** Whether Today's cover stays on, and by default the rest of Apply (its home, Tools, Data Sources) takes the
-     full look, and Practice's home, an exam's page, the Resources shelf, the Store and You take
-     the **light look**: the family colour and icon tiles on the redesign's outlined cards, with
-     no cover and no filled card.
-  **A question, its feedback, results, Analytics, a concept's text and a tool's own page take
-  none of it** under any answer to D64. Until D64, the pieces are used on Workflows and behind
-  Today's flag only.
+  4. ✅ **D64, answered early (2026-12-29).** The maintainer liked Today and Workflows and asked
+     for the look through the whole app, with reading text kept black and filled cards allowed
+     everywhere.
+  5. ✅ **The look, app-wide** (`style-guide.md` §13.1, §14.7; 2026-12-29). Every screen is a grey
+     ground with filled cards, by changing what `OUTLINE_CARD`, `OUTLINE_TILE` and `ListPanel`
+     draw. A screen that is read (a question and its feedback, a concept, a resource, the concept
+     popup) is **paper**: white with outlined cards (`.on-paper`). Practice, Learn's home and Apply
+     open on a short cover in the exam's colour on a phone (`PlaceCover`), their cards and You's
+     rows wear icon tiles, and You's rows are grouped cards. Three tokens were darkened to keep
+     their contrast on the grey. Open: covers for Tools, Data Sources and the Store; icons on
+     Settings' rows; folding `FilledCard` and `todayLook.ts` into the one surface; a look at every
+     popup and the less-visited screens (Community, Classes, Team projects) in the app.
+  **The family colour stays off every screen that shows answers**, and no button wears it.
 - **X19: Apple's feel, our look (proposed 2026-12-28; four of five steps built the same day).**
   Changes to how the app behaves, none adding a colour or a filled card. Built: **material bars**
   (the place bar, `StickyFoot` and `PopupFoot` blur what scrolls under them; style guide §13.14);
@@ -1742,7 +1747,7 @@ Where a default is given, sessions build with it until the decision is made.
 | D61 | Convert the CAS's Exams S, ST, LC and 3L into MAS-I's bank | `question-sources.md` §4 | C22 | ✅ settled 2026-12-26 by the maintainer: **yes**, Spring 2017 Exam S as the pilot |
 | D62 | Convert Exam PA's written tasks | `question-sources.md` §4 | C22 | ✅ settled 2026-12-26 by the maintainer: **yes**, after D61's pilot |
 | D63 | Convert the retired SOA Exam C and STAM sample sets | `question-sources.md` §4 | C22 | ✅ settled 2026-12-26 by the maintainer: **no**, skipped |
-| D64 | After Workflows' starting page has been in the **cover look** for two weeks: whether Today's cover stays on, whether the rest of Apply takes the look too, and whether the other places take the light look (family colour and icon tiles on outlined cards), the full look, or nothing | `style-guide.md` §14.5 | X20 steps 3–5 | Today's cover is built and its flag is on (step 3). The full look for the rest of Apply, the light look elsewhere. Nothing a reader outside Workflows sees changes until this is answered |
+| D64 | Whether the **cover look** goes further than Workflows and Today | `style-guide.md` §14.7 | X20 steps 4–5 | ✅ settled 2026-12-29 by the maintainer, before the two weeks were up: **the look through the whole app**, reading text kept black on paper, filled cards allowed everywhere |
 | D65 | Add a fourth examining body, and when: after the three bodies' exams are ready, or pages in development sooner? | §3.4 C25 | C25 | Not started. The three bodies' exams come first |
 | D31 | Re-run `check-answerable --ids` after a page edit closes an item? | content plan §6 | C20 | ✅ settled 2026-10-30 by the maintainer: **no**; `resolve` proves the item closed in code. A question is re-run only when its own text changes |
 
@@ -1935,6 +1940,9 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 
 ## Appendix B: Revision history
 
+- **2026-12-29, the cover look taken app-wide (X20 steps 4 and 5, D64).** The maintainer's
+  answer, the day Today's cover was built: grey ground and filled cards on every screen, paper
+  for what is read, a cover on Practice, Learn and Apply, icon tiles. Style guide §13.1, §14.7.
 - **2026-12-29, Today's cover built (X20, step 3).** As the maintainer's mock: the cover, glass
   controls, filled cards, icon tiles and the week's own card, with `TODAY_COVER_ENABLED` on.
   Style guide §14.6.

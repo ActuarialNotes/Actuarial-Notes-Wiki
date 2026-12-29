@@ -19,6 +19,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { Briefcase, Calculator, FlaskConical, GraduationCap, Users, Workflow as WorkflowIcon } from 'lucide-react'
 import { ApplyRow, CARD_LINK_FOCUS as FOCUS, PlaceCard } from '@/components/apply/ApplyParts'
 import { StepBar } from '@/components/apply/StepBar'
+import { PlaceCover, useExamFamily } from '@/components/nav/PlaceCover'
 import { ComingSoonTag, ProjectPreview } from '@/components/practice/ProjectPreview'
 import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { LevelSquare } from '@/components/LevelSquare'
@@ -300,10 +301,11 @@ export default function Apply() {
   const workflows = useWorkflowsAccess()
   const projects = useProjectsAccess()
   const tools = useToolsAccess()
+  const family = useExamFamily()
   return (
-    <div className={cn(GROUND, 'min-h-dvh')}>
-      <div className="mx-auto flex max-w-xl flex-col gap-2.5 px-3 pb-24 pt-6 sm:px-6 lg:pt-10" data-arrive="cascade">
-        <h1 className="px-2 pb-3 text-display font-bold tracking-tight">Apply</h1>
+    <div className={cn(GROUND, family.className, 'min-h-dvh')} style={family.style}>
+      <div className="mx-auto flex max-w-xl flex-col gap-2.5 px-3 pb-24 sm:px-6 lg:pt-10" data-arrive="cascade">
+        <PlaceCover title="Apply" className="mb-2.5 lg:px-2" />
         {/* Projects is open to approved accounts alone (lib/projectsAccess.ts); everyone else keeps the Coming soon card.
             A cohort's team project is a project too, so it is a row inside the card. */}
         {TEAM_PROJECTS_ENABLED && projects

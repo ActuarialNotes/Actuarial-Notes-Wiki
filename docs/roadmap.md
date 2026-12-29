@@ -471,6 +471,29 @@ order below stands.
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
 
+- **C25: a fourth examining body (proposed 2026-12-29).** Every requirement of the SOA, the CAS and
+  the CIA has a page (84: 2 ready, 57 beta, 25 in development, `scripts/exam_catalog.json`), and no
+  plan covers another body. The one search made was for question papers (`question-sources.md`,
+  Appendix C, November 2026): the UK's IFoA put its papers behind a member login on 15 October
+  2025, the Actuaries Institute (Australia) keeps its own for members, and the Institute of
+  Actuaries of India posts SP7, SP8 and SA3 papers and solutions openly. D35 kept India's papers
+  out of Exam 6I's bank because they follow another syllabus; as India's own exams they would follow
+  their own. Nobody has checked what the Joint Board publishes for the EA exams. Proposed, in order:
+  - **The three bodies' exams reach ready first** (Phase R, then Phase 2). A fourth body adds pages
+    under the *In Development* tag while 82 of 84 are short of ready.
+  - **A body is tested before any work starts** on four things, each read on its own site: a
+    syllabus document anyone can open, questions anyone can open or a way to borrow them (D54),
+    English (D35's reason for Taipei), and terms that allow the use.
+  - **Pages first.** A reader for the body's syllabus in `syllabus_extract.py` and its credential
+    tracks in `data/tracks.ts` put every requirement online as a study guide in development, as
+    C19 did for the CIA.
+  - **The body that can borrow the most questions goes first**, since B3 asks three questions on
+    every concept.
+  - **The app takes a fourth name**: `GuideBody` in `lib/bodyFilter.ts` is a fixed list of three,
+    and a body needs its colours, logo and progress keys (`.claude/rules/exam-catalogue.md`).
+
+  Not done: no body's syllabus or terms have been read, so none is chosen. Open decision: D64.
+
 - **A19: what can be typed in, and bringing data in (the maintainer's request, proposed and built
   2026-12-28).** "It's difficult to distinguish what can be edited vs what is displayed / calculated."
   In Tools and Workflows **a box means it can be typed in** (`style-guide.md` §13.17,
@@ -1673,6 +1696,7 @@ Where a default is given, sessions build with it until the decision is made.
 | D61 | Convert the CAS's Exams S, ST, LC and 3L into MAS-I's bank | `question-sources.md` §4 | C22 | ✅ settled 2026-12-26 by the maintainer: **yes**, Spring 2017 Exam S as the pilot |
 | D62 | Convert Exam PA's written tasks | `question-sources.md` §4 | C22 | ✅ settled 2026-12-26 by the maintainer: **yes**, after D61's pilot |
 | D63 | Convert the retired SOA Exam C and STAM sample sets | `question-sources.md` §4 | C22 | ✅ settled 2026-12-26 by the maintainer: **no**, skipped |
+| D64 | Add a fourth examining body, and when: after the three bodies' exams are ready, or pages in development sooner? | §3.4 C25 | C25 | Not started. The three bodies' exams come first |
 | D31 | Re-run `check-answerable --ids` after a page edit closes an item? | content plan §6 | C20 | ✅ settled 2026-10-30 by the maintainer: **no**; `resolve` proves the item closed in code. A question is re-run only when its own text changes |
 
 ### 6.2 Settled: don't re-open without a new reason

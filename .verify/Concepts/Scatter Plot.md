@@ -65,3 +65,44 @@ created: 2026-10-04
 - confidence: medium
 - checks_run: Diff check: git diff against HEAD (last verified bytes) confined to the body, frontmatter untouched; question files read, no numbers, scenario or answer on the page; page keeps the concept-definitions shape. G8: MAS-I. Added bullets checked: parallel bands against ISLR (3.34)/Fig.3.7 (two parallel lines, different intercepts, common slope); shapeless cloud against NIST §1.3.3.26.1. Medium confidence: reading two parallel bands seen before modelling as a missing categorical variable is the inverse of ISLR's statement (what a two-level predictor draws), not stated in that direction by either source.
 - sources_checked: James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), §3.3.3 'Collinearity' (correlation matrix detects pairwise collinearity; multicollinearity among three or more variables with no high pairwise correlation; VIF = 1/(1 - R^2_{Xj|X-j})), printed p.102 (PDF p.112), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf; NIST/SEMATECH e-Handbook of Statistical Methods, §1.3.3.26.11 'Scatterplot Matrix' (purpose: check pairwise relationships between variables), fetched 2026-10-05 (per-request Cloudflare token makes the hash fetch-specific), sha256:471a44f7e196205e2a95fb6e3a52bbf4c450be12163411f0a9791101bd9de043 — https://www.itl.nist.gov/div898/handbook/eda/section3/scatterb.htm; NIST/SEMATECH e-Handbook of Statistical Methods, §1.3.3.26 'Scatter Plot', fetched 2026-10-05, sha256:0828907b442403df9720ca82f9ed00c3b60431f45af818a4ee9d70970eee5de3 — https://www.itl.nist.gov/div898/handbook/eda/section3/scatterp.htm; ISLR 2nd ed., §3.3.1 dummy variables printed pp.83-84 and §3.3.2 eq.(3.34) and Figure 3.7 printed p.90 (a two-level qualitative predictor amounts to two parallel lines with different intercepts and the same slope), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf; NIST/SEMATECH e-Handbook of Statistical Methods, §1.3.3.26.1 'Scatter Plot: No Relationship' (Y ranges all over the place for a given X, at every X; conclusion: no relationship), fetched 2026-10-30 — https://www.itl.nist.gov/div898/handbook/eda/section3/scatter1.htm
+
+## [F-002] A log link does not fit a mean that is linear in the predictor
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-29T11:49Z/b065
+- date: 2026-12-29
+- severity: minor
+- status: open
+- locus: example 'What does the plot show about a linear regression?', first and last bullets
+- claim: The centre of the wedge is linear, and a gamma GLM with a log link fits this pattern.
+- evidence: With a log link and insured value entered as it is, the fitted mean is e^(b0 + b1 x), an exponential curve in insured value, not a straight line: CAS Monograph 5, 2nd ed., §2.4.1 (PDF p.20) says the prediction then changes 'by some constant percentage for each unit increase in the predictor'. The same section (PDF p.21) logs the predictor, which gives a power curve e^b0 x^b1, and says this can follow a direct linear relationship. The gamma variance, proportional to the square of the mean, does match the widening spread.
+- source_rank: 3
+- proposed_action: Say that insured value enters as its logarithm (or that the link is the identity), or drop the statement that the centre is linear.
+- applied: false
+- fingerprint: 827805f2cd5c
+
+## [F-003] Figure's line rises, while the example beside it gives a correlation of -0.04
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-29T11:49Z/b065
+- date: 2026-12-29
+- severity: nit
+- status: open
+- locus: figure Scatter_Plot.svg and the example 'Should driver age be dropped from the model?'
+- claim: The figure of pure premium against driver age shows the near-zero linear trend the example describes.
+- evidence: The 24 points drawn have a sample correlation of 0.32 (computed from their coordinates), and the line labelled 'linear fit' visibly rises. The example describes the same U-shaped plot with r = -0.04. The page does not say that the figure is the example's data, so nothing is wrong in the text.
+- source_rank: 5
+- proposed_action: Redraw the figure's points so that their correlation is near zero.
+- applied: false
+- fingerprint: 5d617336caba
+
+## [C-005] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-29T11:49Z/b065
+- date: 2026-12-29
+- status_set: verified
+- confidence: medium
+- checks_run: full pass: definition, list, pattern table, leverage, scatter plot matrix and overplotting each compared with a source; the three examples worked before reading their answers; figure looked at and its correlation computed; links and headings resolve
+- sources_checked: James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning with Applications in R, 2nd ed. (Springer 2021), §3.1.3 correlation measures linear association, printed p.70 (PDF p.80); §3.3.3 non-constant variance and transforming the response, outliers, high leverage, collinearity and VIF, printed pp.95-102 (PDF pp.105-112), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf; James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning with Applications in R, 2nd ed. (Springer 2021), §3.3.2 and Fig. 3.7, two parallel lines for a two-level predictor, printed p.90 (PDF p.100), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf; NIST/SEMATECH e-Handbook of Statistical Methods, Scatter Plot, §1.3.3.26 definition, questions a scatter plot answers, sha256:79bb72ae1b764ef17d97ded9ebde29385ab45132eda9e37ed7399d01d631d60d — https://www.itl.nist.gov/div898/handbook/eda/section3/scatterp.htm; NIST/SEMATECH e-Handbook, Scatter Plot: No Relationship, §1.3.3.26.1 no relationship, sha256:f6e0d65601e2b64251e0da50883be3ed8f28229e5229efbcbe2f0a7a2572320c — https://www.itl.nist.gov/div898/handbook/eda/section3/scatter1.htm; NIST/SEMATECH e-Handbook, Scatter Plot: Heteroscedastic, §1.3.3.26.9 linear with spread growing in X; weighting or transforming Y, sha256:ee5ee6b1ad24e7ce6dc42cb5a5fc1044421def1b3b230b2a3342ccb604f90fff — https://www.itl.nist.gov/div898/handbook/eda/section3/scatter9.htm; NIST/SEMATECH e-Handbook, Scatterplot Matrix, §1.3.3.26.11 all pairwise plots, sha256:35035b86e92904e8dc74167b9098e7e038469436bf2f899a321922f63e288b27 — https://www.itl.nist.gov/div898/handbook/eda/section3/scatterb.htm; Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, 2nd ed. (CAS Monograph 5), Table 1 gamma variance (PDF p.17); §2.4.1 continuous predictors under a log link, logging a predictor (PDF pp.20-21), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf; Wickham & Grolemund, R for Data Science (1st ed.), §7.5.3 overplotting: transparency, its limit on very large data sets, binning one variable, sha256:020eb0dd0379ac27b4815cf6cd777a7d3791fdaada9d4d87140252d3de3582b9 — https://r4ds.had.co.nz/exploratory-data-analysis.html; Wickham & Grolemund, R for Data Science (1st ed.), ch. 24, log scale for carat and price, sha256:d34d43da392fa5d7bc71fbf989ae18b826787b2cb62ddd013b1f7e02645e7eec — https://r4ds.had.co.nz/model-building.html
+- note: One minor issue and one nit are open. Overplotting, unsourced in October, now agrees with R for Data Science. Medium: the table's step from two parallel bands to a missing categorical predictor is an inference from James et al., and several statements rest on NIST.

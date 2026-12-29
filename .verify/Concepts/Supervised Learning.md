@@ -144,3 +144,38 @@ created: 2026-10-05
 - checks_run: re-pass after run-3707 resolutions of F-001/F-002: whole log read; F-001 edit (eqs. 2.1-2.2) re-read against PDF p.28 and the block split into two stacked blocks (F-003 nit); F-002 methods list re-read against both outlines' James scopes and ISLR's sections - QDA and naive Bayes (§4.4.3-4.4.4, on MAS-I) were missing and are added (F-004 minor); unchanged bullets re-read - 'trees' dropped from the non-parametric examples, no source read supports it (F-005 nit); training/test error, CV, regression/classification scoring, example classifications re-checked; 27+2 wiki links and the figure embed resolve
 - sources_checked: James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning with Applications in R, 2nd ed. (Springer 2021, CAS-hosted copy), §2.1 eq. 2.1 and §2.1.1 eq. 2.2 (PDF p.28), §2.1.2 non-parametric data needs (PDF p.34), §2.1.4-2.1.5 supervised/unsupervised, regression/classification (PDF pp.37-40), §2.2.1 training vs test MSE and overfitting (PDF p.43), §2.2.3 K=1 training error 0 (PDF p.52), §3.5 KNN non-parametric (PDF p.115), §4.4.2 confusion matrix and ROC (PDF pp.158, 160), §4.4.3-4.4.4 QDA and naive Bayes (PDF pp.162-163), Ch 5 cross-validation (PDF pp.206-215), §8.2 bagging/random forests/boosting (bookmarks), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf; CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), Domain C task 2 (PDF p.5) and James reading list Ch 1-7 with §4.4 LDA portion not tested (PDF p.6), sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf; CAS Exam MAS-II Content Outline 2026 (MASII_CO_S_2026 v06), Domain C tasks 1-4, 9-10 (PDF p.3), James reading list (PDF p.4), sha256:babf0548b7d674e02d2cffdaee11e5063f8e8c03b3461b8ba2bdfdbc0f90ea1b — https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf
 - note: All three run-3707 additions (F-003..F-005) were found re-reading the earlier resolutions and are applied and resolved.
+
+## [F-006] Answer box repeats the question's list above a second answer box
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-29T11:49Z/b065
+- date: 2026-12-29
+- severity: nit
+- status: open
+- locus: example 'Which of these are supervised learning?'
+- claim: The answer box holds the three tasks again, and the answer sits in another box inside it.
+- evidence: The three lines of the question were printed a second time inside the answer box, and the three answer lines were one level further in. The house layout (.claude/skills/actuarial-concept-definitions/SKILL.md) is one answer box under the setup. No answer line's words were changed.
+- source_rank: 4
+- proposed_action: Remove the repeated list and the extra box.
+- applied: true
+- fingerprint: ea8c4ed17425
+
+## [F-006/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2026-12-29T11:49Z/b065
+- date: 2026-12-29
+- resolves: F-006
+- status: resolved
+- note: Removed the repeated list and the inner box; the three answer lines are unchanged.
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-29T11:49Z/b065
+- date: 2026-12-29
+- status_set: verified
+- confidence: high
+- checks_run: every statement compared with James et al. Chapter 2 and §12.2; the example classified before reading its answer; figure looked at, two labelled classes and a fitted boundary; links and headings resolve
+- sources_checked: James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning with Applications in R, 2nd ed. (Springer 2021), §2.1 eq. (2.1), error independent of X with mean 0 (PDF p.27); eq. (2.2) (PDF p.28); training data §2.1.2 (PDF p.32); §2.1.4-2.1.5 supervised and unsupervised, clustering, regression and classification (PDF pp.37-40); §2.2.1 MSE (PDF pp.40, 43); §2.2.3 error rate on test observations (PDF p.48), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf; James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning with Applications in R, 2nd ed. (Springer 2021), Chapter 12 on unsupervised learning, principal components as directions (PDF pp.505-507), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf; CAS Exam MAS-I Content Outline 2026, James et al. reading list, Chapters 1-7 (p.6), sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf
+- note: No open issues. The layout of the example was corrected. The list of MAS-II methods is no longer on the page, so that outline is no longer cited.

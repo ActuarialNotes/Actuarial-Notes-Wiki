@@ -674,6 +674,29 @@ CHECKS.push(
   })),
 )
 
+// Werner & Modlin's three indications, each blended with its complement at the
+// credibility the exhibit prints: Appendix A's indicated change with the
+// trended present rates indication, Appendix B's pure premium with the
+// regional one, and Appendix C's change with the countrywide indication.
+CHECKS.push(
+  ...[
+    { exhibit: W.a7_lr_indication, amounts: false, indication: 16, z: 17, complement: 18, weighted: 19 },
+    { exhibit: W.b5_pp_indication, amounts: true, indication: 8, z: 11, complement: 12, weighted: 13 },
+    { exhibit: W.c7_lr_indication, amounts: false, indication: 12, z: 15, complement: 16, weighted: 17 },
+  ].map(({ exhibit, amounts, indication, z, complement, weighted }) => ({
+    tool: 'ratemaking.credibility_weighting',
+    source: wernerRef(exhibit),
+    cases: [{
+      name: `Row (${weighted}), the credibility-weighted ${amounts ? 'pure premium' : 'indicated rate change'}`,
+      input: amounts
+        ? { kind: 'amount', z: row(exhibit, z), indication_amount: row(exhibit, indication), complement_amount: row(exhibit, complement) }
+        : { kind: 'change', z: row(exhibit, z), indication: row(exhibit, indication), complement: row(exhibit, complement) },
+      // A pure premium is printed to the cent, a rate change to a tenth of a percent.
+      expect: [{ what: 'credibility-weighted estimate', printed: row(exhibit, weighted), tolerance: amounts ? 0.005 + 1e-9 : PERCENT, actual: (r: ToolResult) => Number(r.values.weighted) }],
+    }],
+  })),
+)
+
 // Werner & Modlin's ratemaking exhibits: Appendix A's (semi-annual auto) rate
 // level, trend and expense exhibits, Appendix B's (annual homeowners) pure
 // premium indication and loss trend, and Chapter 4's example policies. Each

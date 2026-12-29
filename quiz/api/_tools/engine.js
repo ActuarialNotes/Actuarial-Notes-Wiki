@@ -3449,7 +3449,7 @@ var fullCredibilityStandard = {
 // src/lib/tools/credibility/partialCredibility.ts
 var partialCredibility = {
   id: "credibility.partial_credibility",
-  version: "1.0.0",
+  version: "1.1.0",
   name: "Partial Credibility",
   area: "credibility",
   answers: "How much credibility does this experience get?",
@@ -3478,7 +3478,14 @@ var partialCredibility = {
   method: {
     concepts: ["Partial Credibility", "Limited Fluctuation Credibility"],
     readings: [{ resource: "Basic Ratemaking (Werner - 2016)", locator: "Ch. 12" }]
-  }
+  },
+  next: [
+    {
+      tool: "ratemaking.credibility_weighting",
+      label: "Credibility Weighting",
+      build: (_input, output) => ({ z: output.values.z })
+    }
+  ]
 };
 
 // src/lib/tools/credibility/buhlmann.ts
@@ -6585,6 +6592,113 @@ function ulaeTool(kittel) {
 var ulaeClassical = ulaeTool(false);
 var ulaeKittel = ulaeTool(true);
 
+// src/lib/tools/ratemaking/credibilityWeighting.ts
+var KINDS = [
+  { value: "change", label: "Rate changes" },
+  { value: "amount", label: "Amounts" }
+];
+var credibilityWeighting = {
+  id: "ratemaking.credibility_weighting",
+  version: "1.0.0",
+  name: "Credibility Weighting",
+  area: "ratemaking",
+  answers: "What's the credibility-weighted indication?",
+  aka: ["complement of credibility", "Z", "credibility-weighted", "blend", "trended present rates"],
+  fields: [
+    {
+      kind: "choice",
+      key: "kind",
+      label: "Estimates",
+      options: KINDS,
+      default: "change",
+      description: 'What is being blended: indicated rate changes, as decimals (\u22120.062 or "\u22126.2%"), or amounts such as pure premiums.'
+    },
+    { kind: "number", key: "z", label: "Credibility", symbol: "Z", unit: "percent", judgment: true, min: 0, max: 1, step: 5e-3, default: 0.5, description: "The weight on the indication, between 0 and 1. The complement takes the rest." },
+    {
+      kind: "number",
+      key: "indication",
+      label: "Indicated change",
+      unit: "percent",
+      min: -1,
+      max: 10,
+      sliderMin: -0.3,
+      sliderMax: 0.6,
+      step: 1e-3,
+      default: 0.1,
+      showWhen: { field: "kind", in: ["change"] },
+      description: "The indicated rate change from the experience being reviewed."
+    },
+    {
+      kind: "number",
+      key: "complement",
+      label: "Complement",
+      unit: "percent",
+      judgment: true,
+      min: -1,
+      max: 10,
+      sliderMin: -0.3,
+      sliderMax: 0.6,
+      step: 1e-3,
+      default: 0.04,
+      showWhen: { field: "kind", in: ["change"] },
+      description: "The rate change the related experience indicates: the trended present rates indication, or a countrywide or competitor indication."
+    },
+    {
+      kind: "number",
+      key: "indication_amount",
+      label: "Indicated amount",
+      unit: "money",
+      min: -1e15,
+      max: 1e15,
+      sliderMin: 0,
+      sliderMax: 1e3,
+      step: 0.01,
+      default: 470,
+      showWhen: { field: "kind", in: ["amount"] },
+      description: "The amount the experience being reviewed indicates, such as its projected pure premium."
+    },
+    {
+      kind: "number",
+      key: "complement_amount",
+      label: "Complement",
+      unit: "money",
+      judgment: true,
+      min: -1e15,
+      max: 1e15,
+      sliderMin: 0,
+      sliderMax: 1e3,
+      step: 0.01,
+      default: 585,
+      showWhen: { field: "kind", in: ["amount"] },
+      description: "The same amount from the related experience, such as a regional pure premium."
+    }
+  ],
+  notation: () => "Estimate = Z \xB7 indication + (1 \u2212 Z) \xB7 complement",
+  view: "none",
+  compute: (input) => {
+    const amounts = input.kind === "amount";
+    const unit = amounts ? "money" : "percent";
+    const z = Number(input.z);
+    const indication = Number(amounts ? input.indication_amount : input.indication);
+    const complement = Number(amounts ? input.complement_amount : input.complement);
+    const weighted = z * indication + (1 - z) * complement;
+    return {
+      tiles: [{ symbol: "\u0108", label: amounts ? "Credibility-weighted amount" : "Credibility-weighted change", value: weighted, unit }],
+      trace: [
+        { label: "From the indication", formula: `${formatValue(z, "percent")} \xD7 ${formatValue(indication, unit)}`, result: z * indication, unit },
+        { label: "From the complement", formula: `${formatValue(1 - z, "percent")} \xD7 ${formatValue(complement, unit)}`, result: (1 - z) * complement, unit }
+      ],
+      warnings: [],
+      values: { weighted, indication, complement, z, unit },
+      summary: `Credibility-weighted ${amounts ? "amount" : "change"} of ${formatValue(weighted, unit)}: ${formatValue(z, "percent")} on ${formatValue(indication, unit)} and the rest on ${formatValue(complement, unit)}.`
+    };
+  },
+  method: {
+    concepts: ["Complement of Credibility", "Credibility"],
+    readings: [{ resource: "Basic Ratemaking (Werner - 2016)", locator: "Ch. 12" }]
+  }
+};
+
 // src/lib/tools/general/reconcile.ts
 var COLUMNS4 = [
   { key: "item", label: "Item", kind: "text" },
@@ -6845,6 +6959,7 @@ var TOOLS = [
   permissibleLossRatio,
   lossRatioMethod,
   purePremiumMethod,
+  credibilityWeighting,
   distribution,
   limitedExpectedValue,
   expectedPayment,
@@ -15868,6 +15983,22 @@ CHECKS.push(
       name: `Row (${z}), the credibility of ${row(exhibit, claims)} claims`,
       input: { claims: row(exhibit, claims), standard: row(exhibit, standard) },
       expect: [{ what: "Z", printed: row(exhibit, z), tolerance: PERCENT, actual: (r) => Number(r.values.z) }]
+    }]
+  }))
+);
+CHECKS.push(
+  ...[
+    { exhibit: W.a7_lr_indication, amounts: false, indication: 16, z: 17, complement: 18, weighted: 19 },
+    { exhibit: W.b5_pp_indication, amounts: true, indication: 8, z: 11, complement: 12, weighted: 13 },
+    { exhibit: W.c7_lr_indication, amounts: false, indication: 12, z: 15, complement: 16, weighted: 17 }
+  ].map(({ exhibit, amounts, indication, z, complement, weighted }) => ({
+    tool: "ratemaking.credibility_weighting",
+    source: wernerRef(exhibit),
+    cases: [{
+      name: `Row (${weighted}), the credibility-weighted ${amounts ? "pure premium" : "indicated rate change"}`,
+      input: amounts ? { kind: "amount", z: row(exhibit, z), indication_amount: row(exhibit, indication), complement_amount: row(exhibit, complement) } : { kind: "change", z: row(exhibit, z), indication: row(exhibit, indication), complement: row(exhibit, complement) },
+      // A pure premium is printed to the cent, a rate change to a tenth of a percent.
+      expect: [{ what: "credibility-weighted estimate", printed: row(exhibit, weighted), tolerance: amounts ? 5e-3 + 1e-9 : PERCENT, actual: (r) => Number(r.values.weighted) }]
     }]
   }))
 );

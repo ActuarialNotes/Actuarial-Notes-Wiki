@@ -726,6 +726,33 @@ describe('Classical and Kittel ULAE', () => {
   })
 })
 
+describe('Credibility Weighting', () => {
+  it('gives Z to the indication and the rest to the complement', () => {
+    const r = run('ratemaking.credibility_weighting', { z: 0.6, indication: '10%', complement: '5%' })
+    expect(r.values.weighted).toBeCloseTo(0.08, 12)
+    expect(r.tiles[0]).toMatchObject({ label: 'Credibility-weighted change', unit: 'percent' })
+    expect(r.judgments.find(j => j.field === 'complement')?.default).toBe(false)
+  })
+
+  it('blends amounts from their own two fields', () => {
+    const r = run('ratemaking.credibility_weighting', { kind: 'amount', z: 0.25, indication_amount: 400, complement_amount: 600 })
+    expect(r.values.weighted).toBe(550)
+    expect(r.tiles[0]).toMatchObject({ label: 'Credibility-weighted amount', unit: 'money' })
+  })
+
+  it('is the indication at full credibility and the complement at none', () => {
+    expect(run('ratemaking.credibility_weighting', { z: 1, indication: -0.062, complement: 0.062 }).values.weighted).toBe(-0.062)
+    expect(run('ratemaking.credibility_weighting', { z: 0, indication: -0.062, complement: 0.062 }).values.weighted).toBe(0.062)
+    expect(() => run('ratemaking.credibility_weighting', { z: 1.2 })).toThrow()
+  })
+
+  it('takes Z from Partial Credibility', () => {
+    const out = run('credibility.partial_credibility', { claims: 683, standard: 1082 })
+    const next = tool('credibility.partial_credibility').next![0].build(out.input, out)
+    expect(run('ratemaking.credibility_weighting', next).input.z).toBeCloseTo(Math.sqrt(683 / 1082), 12)
+  })
+})
+
 describe('Reconcile', () => {
   it('takes what is explained off the difference, as the Data Reconciliation page works it', () => {
     const r = run('general.reconcile')

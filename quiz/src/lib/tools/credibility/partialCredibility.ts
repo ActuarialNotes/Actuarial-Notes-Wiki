@@ -2,7 +2,7 @@ import type { ToolSpec } from '../types'
 
 export const partialCredibility: ToolSpec = {
   id: 'credibility.partial_credibility',
-  version: '1.0.0',
+  version: '1.1.0',
   name: 'Partial Credibility',
   area: 'credibility',
   answers: 'How much credibility does this experience get?',
@@ -32,4 +32,11 @@ export const partialCredibility: ToolSpec = {
     concepts: ['Partial Credibility', 'Limited Fluctuation Credibility'],
     readings: [{ resource: 'Basic Ratemaking (Werner - 2016)', locator: 'Ch. 12' }],
   },
+  next: [
+    {
+      tool: 'ratemaking.credibility_weighting',
+      label: 'Credibility Weighting',
+      build: (_input, output) => ({ z: output.values.z as number }),
+    },
+  ],
 }

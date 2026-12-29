@@ -47,6 +47,7 @@ import { caseOutstandingDevelopment } from './reserving/caseOutstandingDevelopme
 import { caseAdequacyAdjustment } from './reserving/caseAdequacyAdjustment'
 import { settlementRateAdjustment } from './reserving/settlementRateAdjustment'
 import { ulaeClassical, ulaeKittel } from './reserving/ulae'
+import { credibilityWeighting } from './ratemaking/credibilityWeighting'
 import { reconcile } from './general/reconcile'
 import { columnArithmetic } from './general/columnArithmetic'
 
@@ -100,6 +101,7 @@ export const TOOLS: ToolSpec[] = [
   permissibleLossRatio,
   lossRatioMethod,
   purePremiumMethod,
+  credibilityWeighting,
   distribution,
   limitedExpectedValue,
   expectedPayment,

@@ -654,6 +654,17 @@ const BUILDERS: Record<string, Builder> = {
     }
   },
 
+  // The indication and its complement on one line, with the blend between them.
+  'ratemaking.credibility_weighting': r => ({
+    kind: 'axis',
+    ticks: [
+      { name: 'Indication', value: num(r.values.indication), role: 'base' },
+      { name: 'Complement', value: num(r.values.complement), role: 'muted' },
+      { name: 'Weighted', value: num(r.values.weighted), role: 'result' },
+    ],
+    unit: r.values.unit === 'money' ? 'money' : 'percent',
+  }),
+
   'credibility.partial_credibility': r => {
     const standard = num(r.input.standard)
     const claims = num(r.input.claims)

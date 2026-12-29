@@ -1,20 +1,21 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-05
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-29
   last_checked_by: agent:validate-v1
   content_hash: sha256:b0e46e164d85dc21179b02ff38f1e37a6278551af8f08218ef9cc7f06599d6b5
   sources:
-    - "NIST/SEMATECH e-Handbook §1.3.3.24 'Quantile-Quantile Plot' (quantiles of one data set against those of another; 45-degree reference line for the two-sample plot), sha256:48fc9a7ae492519938004302aff61ba8a909b70601999f3cf244690bcb6db9dc — https://www.itl.nist.gov/div898/handbook/eda/section3/qqplot.htm"
-    - "NIST/SEMATECH e-Handbook §1.3.3.21 'Normal Probability Plot' (vertical axis: ordered response values; horizontal: normal order statistic medians; fitted reference line; used on model residuals), sha256:bdb6715e4dad4cf3d99e06540b85c460d925bb54af4d94d07e35e04dac6e0749 — https://www.itl.nist.gov/div898/handbook/eda/section3/normprpl.htm"
-    - "NIST/SEMATECH e-Handbook §1.3.3.21.2 'Data Have Short Tails' (S-like middle 'common for both short and long tails'; short tails: first few points above the fitted line, last few below), sha256:df3abf0f0812352a3a7b0465546ea8088d8a0cd4044b5b9c077bacbcdf64e071 — https://www.itl.nist.gov/div898/handbook/eda/section3/normprp2.htm"
-    - "NIST/SEMATECH e-Handbook §1.3.3.21.3 'Data Have Long Tails' (long tails: first few points below the fitted line, last few above), sha256:a8dfa8ebbc240f11fb2be349c17064264dc43d552673424c47180db6e1f4760d — https://www.itl.nist.gov/div898/handbook/eda/section3/normprp3.htm"
-    - "NIST/SEMATECH e-Handbook §8.2.2.1 'Probability plotting' (plotting positions: texts recommend (i - 0.5)/n or i/(n+1)), sha256:b3be0ff496cfff8d74b9f0cddf03fa6b18ed1de6bc1e769ef367050c2e482444 — https://www.itl.nist.gov/div898/handbook/apr/section2/apr221.htm"
-    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, 2nd ed. (CAS Monograph 5; rank 3 for MAS-I), §6.3.1 pp.68-69 (PDF 78-79: q-q plot of deviance residuals, theoretical quantiles on x, sample on y, reference line through the 25th and 75th theoretical quantiles; right-most points above the line = more skewed than assumed), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
-    - "Larsen, 'Generalized Linear Models' (CAS Study Note, rev. 6/29/2016; MAS-I reading), 'QQ and Box Plots to test distribution assumptions' pp.1-2 (Dobson's normal probability plot of the residuals is a QQ plot built from order statistics) and 'Tweedie Distributions' p.2 (Var[Y] = a E(Y)^p, gamma p = 2), sha256:5c4ed4e8eacf72624f38c5313eb6903f57d627b6ac81ce52e0a5a69404af90bd — https://www.casact.org/sites/default/files/2021-03/MAS-I_Larsen.pdf"
-    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06, 2026-06-29), Domain C tasks 4 and 8 (p.5), 'Parameter and Diagnostic Tables' (PDF p.7: tables/plots 'of the type shown in the texts'; a language 'such as R'; 'candidates will not be asked to write or interpret R code'), sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
-  open_findings: 0
+    - "NIST/SEMATECH e-Handbook §1.3.3.24 'Quantile-Quantile Plot' (definition; a probability plot replaces one sample's quantiles with a theoretical distribution's), sha256:9ad03fa7396edf29985c6d6e7bfdadf1e46b4f2ea604e119c0db2eb816871aec — https://www.itl.nist.gov/div898/handbook/eda/section3/qqplot.htm"
+    - "NIST/SEMATECH e-Handbook §1.3.3.21 'Normal Probability Plot' (ordered values on the vertical axis, inverse normal cdf on the horizontal; fitted reference line; used on model residuals), sha256:edb2aa181422de9a84fe2716f6ddab9eac8afbf67d42cb85554602a49669e692 — https://www.itl.nist.gov/div898/handbook/eda/section3/normprpl.htm"
+    - "NIST/SEMATECH e-Handbook §1.3.3.21.2 'Data Have Short Tails' (first points above the line, last below), sha256:5dbf531c3f2592ac30ef4cebcc763021e0c9465c10c3e8042f2e2e9ea6442699 — https://www.itl.nist.gov/div898/handbook/eda/section3/normprp2.htm"
+    - "NIST/SEMATECH e-Handbook §1.3.3.21.3 'Data Have Long Tails' (first points below the line, last above), sha256:e6adf929b40e2c7becafc628144680ec7a8e597d24348a1aea7e568b6518bfa1 — https://www.itl.nist.gov/div898/handbook/eda/section3/normprp3.htm"
+    - "NIST/SEMATECH e-Handbook §1.3.3.21.4 'Data are Skewed Right' (signature of right and left skew; use a right-skewed distribution), sha256:547f87c9ab7b2f1a003ac70c26e61d65dbb4668502b2407eddafa7aaefd2ca21 — https://www.itl.nist.gov/div898/handbook/eda/section3/normprp4.htm"
+    - "NIST/SEMATECH e-Handbook §8.2.2.1 'Probability plotting' (plotting positions (i - 0.5)/n or i/(n+1)), sha256:386c4c2b8b318b062d1b9ec04d900addda242e768a8df04a9fd88cd409ed5ee6 — https://www.itl.nist.gov/div898/handbook/apr/section2/apr221.htm"
+    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision; rank 3 for MAS-I), sec.6.3.1 Deviance Residuals (q-q plot axes, reference line, high end above the line means more skewed than assumed, discrete-distribution caveat; printed pp.67-69, PDF pp.77-79), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
+    - "Larsen, 'Generalized Linear Models', CAS Study Note (rev. 6/29/2016; MAS-I reading), 'QQ and Box Plots to test distribution assumptions' (pp.1-2), sha256:5c4ed4e8eacf72624f38c5313eb6903f57d627b6ac81ce52e0a5a69404af90bd — https://www.casact.org/sites/default/files/2021-03/MAS-I_Larsen.pdf"
+    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), Domain C task 8, diagnostic plots including QQ (PDF p.5), sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
+  open_findings: 2
   open_critical: 0
   log: .verify/Concepts/QQ Plot.md
 ---

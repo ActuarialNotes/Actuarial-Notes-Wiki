@@ -1,13 +1,16 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-05
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-29
   last_checked_by: agent:validate-v1
   content_hash: sha256:11eb2c7f262c6dd7550bbf39d57d0fed859c571cfefc11f0e1ae7b65ebec19aa
   sources:
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021; MAS-I reading), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf, sec.6.4 Considerations in High Dimensions, 6.4.1-6.4.4 (definition p>n and 'p slightly smaller than n'; perfect fit when p >= n; Fig.6.22 n=2 line; Fig.6.23 R2->1, training MSE->0, test MSE up; Cp/AIC/BIC unusable because sigma-hat^2 = 0, adjusted R2 of 1; forward stepwise, ridge, lasso, PCR; tuning crucial; curse of dimensionality; extreme multicollinearity, one of many models, report test-set or CV error) (printed pp.261-267, PDF pp.269-275)"
-  open_findings: 0
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021; MAS-I reading), §6.4.1-6.4.4, printed pp.261-267 (PDF pp.269-275): definition and p slightly smaller than n, perfect fit, Figs 6.22-6.24, Cp/AIC/BIC and adjusted R², forward stepwise/ridge/lasso/PCR, curse of dimensionality, multicollinearity, one of many models, report test or cross-validation error; §3.2.2 RSS falls and R² rises with each added variable, RSE = sqrt(RSS/(n-p-1)), printed p.80 (PDF p.90); §6.1.3 Cp and the error variance, PDF p.241, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "Shalizi, 36-401 Modern Regression (Carnegie Mellon, 2015), Lecture 26, §5 'Inference after Selection, Again', PDF p.7: p-values are valid only if the model is chosen independently of the data used to compute them, sha256:15494dc7d5de656062a62ae798ca35b1c5357a8d3c021128bd7fe30d73b54eb3 — https://www.stat.cmu.edu/~cshalizi/mreg/15/lectures/26/lecture-26.pdf"
+    - "Shalizi, 36-401 Modern Regression (Carnegie Mellon, 2015), Lecture 21, PDF p.6 (adjusted R² penalizes too little for selection) and PDF pp.13-14 (selection on pure noise gives a significant F test), sha256:dc9377f24df0529e9fdbefd262d70054b8f5a5d74deb9df51581c011b7b612ae — https://www.stat.cmu.edu/~cshalizi/mreg/15/lectures/21/lecture-21.pdf"
+    - "Rodríguez, Lecture Notes on Generalized Linear Models (Princeton), Ch.2 Linear Models for Continuous Data, §2.2.3 estimate of sigma² with the bias corrected, PDF p.8, sha256:b9fae913696a54bb97a9a0f60cdddd8a5c72c9e9cf0451e503a0043d888edf1f — https://grodri.github.io/glms/notes/c2.pdf"
+  open_findings: 2
   open_critical: 0
   log: .verify/Concepts/High-Dimensional Data.md
 ---

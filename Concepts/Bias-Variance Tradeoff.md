@@ -1,14 +1,13 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-04
+  status: verified
+  confidence: high
+  last_checked: 2026-12-29
   last_checked_by: agent:validate-v1
-  content_hash: sha256:151e06f45f9aeb026a46a43cdddf2a8fc8e462d41948282bccae81c3f6629dc5
+  content_hash: sha256:99e5ae4e45eb26d84854b7dd7bd5c85659c944f9ec6cd08c43c95071b97835cd
   sources:
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning with Applications in R, 2nd ed. (Springer 2021), §2.2.1-2.2.2 (printed pp.29-36, PDF pp.40-47), eq (2.7) on printed p.34; §6 intro (printed p.226, PDF p.234); §6.2.1 ridge bias-variance, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
-    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision), §4.3 overfitting PDF p.49, sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
-    - "Dean, 'Topics in Credibility Theory', SOA STAM study note STAM-23-18, §1.1 (pp.10-11: X-bar unbiased for mu(theta); Z*X-bar + (1-Z)*mu minimizes expected squared error at Z = N/(N+K)), sha256:a45571885a311426c0d5a16e4d24b9d70d7ff5ff024c2b18f888d5bdaa16f352 — https://www.soa.org/globalassets/assets/Files/Edu/2018/2018-stam-23-18.pdf"
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021, CAS-hosted copy), §2.1.3 flexibility, printed p.24 (PDF p.35); §2.2.1-2.2.2 eq (2.7), printed pp.30-35 (PDF pp.41-46); QDA parameters and naive Bayes, printed pp.153-160 (PDF pp.163-170); variable selection and shrinkage, printed p.226 (PDF p.234); ridge, printed p.239 (PDF p.247); trees with fewer splits, PDF p.339, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision), §4.3, printed pp.38-39 (PDF pp.48-49): degrees of freedom, training and test error, overfitting, sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Bias-Variance Tradeoff.md
@@ -52,7 +51,7 @@ The flexibility of a model is the range of shapes it can fit, and it grows with 
 
 The expected test MSE curve lies above the sum of the variance and the squared bias by the constant $\text{Var}(\varepsilon)$. A model to the left of the minimum underfits: it is too inflexible to capture the true relationship, for example because important predictors are left out, and its error is high on both the training and the test data. A model to the right of the minimum overfits: it fits the noise in the training data, so its training error is low and its test error is high. The minimum of the test MSE, estimated by [[Cross-Validation|cross-validation]], marks the best flexibility.
 
-Several methods trade bias for variance in the same way. Removing irrelevant predictors ([[Variable Selection|variable selection]]) or increasing the penalty of ridge regression ([[Regularization|regularization]]) reduces variance at the cost of bias, and the test error falls when the reduction in variance is larger than the added squared bias. A [[Decision Tree|decision tree]] with more splits has lower bias and higher variance. With few observations per class, [[Quadratic Discriminant Analysis|quadratic discriminant analysis]] has many parameters to estimate, so the less flexible [[Naive Bayes|naive Bayes]] classifier can have the lower test error.
+Several methods trade bias for variance in the same way. Removing irrelevant predictors ([[Variable Selection|variable selection]]) or increasing the penalty of ridge regression ([[Regularization|regularization]]) reduces variance at the cost of bias, and the test error falls when the reduction in variance is larger than the added squared bias. A [[Decision Tree|decision tree]] with more splits has lower bias and higher variance. With few observations per class, [[Quadratic Discriminant Analysis|quadratic discriminant analysis]] has many parameters to estimate, so the [[Naive Bayes|naive Bayes]] classifier can have the lower test error.
 
 > [!example]- Which model is overfitting? {Example}
 > A frequency model with territory in 8 groups has training deviance 2,400 and holdout deviance 2,510. With each of 220 postal codes as its own level, the training deviance is 1,950 and the holdout deviance is 2,890.

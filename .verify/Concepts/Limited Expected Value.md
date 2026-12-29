@@ -141,3 +141,29 @@ created: 2026-09-28
 - checks_run: Delta re-check after the writer's insertion (2026-10-31: the 'A shortfall below a threshold' bullet and the example 'A Bonus for Losses Under a Target'); other lines unchanged since C-003 earlier today. LDA §3.4.2 defines X ^ u = X for X <= u and u for X > u; case by case (d - X)_+ = d - (X ^ d), hence E[(d-X)_+] = d - E[X ^ d], and LDA's X = (X-u)_+ + (X ^ u) is the mirror identity the bullet cites. FAM-S Q14 solution (p.7) uses the same identity, E(B) = c*400 - c*E(X ^ 400) (method only; the page uses none of its figures). Example recomputed before reading the page's figures: 500(1 - e^-1.6) = 399.05, 0.25(800 - 399.05) = 100.24 - agree. Re-check for MAS-I and Exam 5 (ready; P, 7, 8 quote it too): their passages (table, LAS(H)/ILF, Lee-diagram area) are unchanged.
 - sources_checked: Frees & Johnson (eds.), Loss Data Analytics (open textbook), Ch.3 §3.4.2 Policy Limits (X ^ u definition; X = (X-u)+ + X ^ u; Y^L = (X^u) - (X^d)), §3.4.3 Y^L = alpha[(X^u) - (X^d)], piecewise in X, sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html; SOA Exam FAM-S sample solutions (Oct 2024), Q14 p.7, sha256:7b3f61d8c385f486f3dbc586cdaab035fe9c45a055710e8327d213c4d3e71b48 — https://www.soa.org/globalassets/assets/files/edu/2024/fall/solutions/2024-10-exam-fam-s-sample-solutions.pdf
 - note: Checked by a different agent from the writer.
+
+## [F-005] Conditions for the increased limits factor formula are missing
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2026-12-29T11:49Z/b065
+- date: 2026-12-29
+- severity: minor
+- status: open
+- locus: Increased limits factors, "Without a risk load, it is"
+- claim: Without a risk load, the increased limits factor is E[X ∧ H]/E[X ∧ B].
+- evidence: Werner & Modlin, ch.11 p.193 (PDF p.205), reach LAS(H)/LAS(B) only after assuming that all underwriting expenses are variable, that expense and profit provisions do not vary by limit, that frequency and severity are independent, and that frequency is the same whichever limit is chosen. Leaving out a risk load covers only the profit provision. Bahnemann §6.2 eq. 6.12 (PDF p.178) shows a case with no risk load where the ratio fails: with an average loss adjustment expense ε paid outside the limit, the factor is (E[X; l] + ε)/(E[X; b] + ε).
+- source_rank: 2
+- proposed_action: State the conditions: the same claim frequency at both limits, and expense and profit provisions that do not vary by limit.
+- applied: false
+- fingerprint: c78d463a27a7
+
+## [C-005] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2026-12-29T11:49Z/b065
+- date: 2026-12-29
+- status_set: verified
+- confidence: medium
+- checks_run: Full pass on the rewritten page. Every formula read against the sources cited; the integer sum follows from the survival integral, since S is constant between integers. Examples recomputed first: 420; 864.66; 555.56; 393.47 and 471.19; 632.12 and 1.3679. Figure: 100, 300, 500, 600, 600 average to 420. Links checked.
+- sources_checked: Frees et al. (eds.), Loss Data Analytics (open textbook), Ch.3 §3.4.2 (X ∧ u; E(X ∧ u) as the integral of x f(x) plus u S(u), and as the integral of S; X = (X - u)+ + X ∧ u; Y^L = (X ∧ u) - (X ∧ d)), sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html; CAS Exam MAS-I Tables, A.2.4.1 Pareto limited expected value, α ≠ 1, PDF p.10; A.3.3.1 exponential, PDF p.12, sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf; SOA Exam C sample solutions (C-09-15), Q101, mean excess loss = (E[X] - E[X ∧ 100])/(1 - F(100)), PDF p.37, sha256:de58b71716cce5fbbe82cd3b31d1533db67686a86cabe407844ae403534a9a4a — https://www.soa.org/globalassets/assets/files/edu/edu-exam-c-sample-sol.pdf; SOA Exam FAM-S sample solutions (Oct 2024), Q14, a bonus below a target from E[X ∧ 400], PDF p.7, sha256:7b3f61d8c385f486f3dbc586cdaab035fe9c45a055710e8327d213c4d3e71b48 — https://www.soa.org/globalassets/assets/files/edu/2024/fall/solutions/2024-10-exam-fam-s-sample-solutions.pdf; Werner & Modlin, Basic Ratemaking (CAS, 5th ed.), ch.11 p.193 (LAS(H), ILF(H) = LAS(H)/LAS(B) and its assumptions), PDF p.205, sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Bahnemann, Distributions for Actuaries (CAS Monograph 2), §6.2 eqs. 6.8-6.14 (increased limit factors), PDF pp.177-178, sha256:d4d172f9646852ab018ae3f0df95e5fbdbfabda4db55d6d4596977ed2eaa3ef8 — https://www.casact.org/sites/default/files/2021-03/8_Bahnemann.pdf; CAS Exam MAS-I Content Outline 2026, Domain A task 3, Calculate limited expected value, PDF p.3, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf
+- note: One minor issue open: the conditions for the increased limits factor. The limited expected value formulas agree with the CAS tables. Medium: the general definitions rest on an open textbook.

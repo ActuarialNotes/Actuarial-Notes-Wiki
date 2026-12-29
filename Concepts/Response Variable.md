@@ -1,16 +1,17 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-04
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-29
   last_checked_by: agent:validate-v1
-  content_hash: sha256:db69b5f8bd673c7fa35fe37be44ad7355ec6eeb38c2b8729ffbcc00bf8ddb31f
+  content_hash: sha256:27a01ec4c3809a0b2ddf91c1eace9056f55fcdf5c29726c94237cef504f4df32
   sources:
-    - "Dobson & Barnett, An Introduction to Generalized Linear Models, 4th ed. (CRC 2018), publisher eBook preview, §1.2 Scope (printed pp.2-3, PDF pp.19-20), sha256:40ed0b2549113ee0bea29e41786886ce992ffa29251ad26fb1037385bb51611a — https://api.pageplace.de/preview/DT0400.9781351726221_A37406780/preview-9781351726221_A37406780.pdf"
-    - "Larsen, 'Generalized Linear Models', CAS Study Note (rev. June 2016), PDF p.2 (Tweedie variance powers p = 0, 1, (1,2), 2, 3), sha256:5c4ed4e8eacf72624f38c5313eb6903f57d627b6ac81ce52e0a5a69404af90bd — https://www.casact.org/sites/default/files/2021-03/MAS-I_Larsen.pdf"
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning with Applications in R, 2nd ed. (Springer 2021), §2.1 (printed p.15, PDF p.26); §4.2 (printed p.132, PDF p.142); §4.3 logistic; §4.6.3 GLMs (printed p.170, PDF p.180), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
-    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision), §2.5 weights and Var[y] = phi*V(mu) PDF pp.26-27; §2.6 offsets; §2.7 gamma, inverse Gaussian, ODP/negative binomial, Tweedie PDF pp.29-33, sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
-    - "Penn State STAT 504, Lesson 9 'Poisson Regression', SAS output for the horseshoe-crab width model (Full Log Likelihood -461.5881, AIC 927.1762, AICC 927.2468, BIC 933.4828; n = 173, 2 parameters), sha256:f8021fab7a1c8cfeb2de7ebfe3b5d1977a32671dd3acefc9ade531369c5da506 — https://online.stat.psu.edu/stat504/Lesson09"
+    - "Dobson & Barnett, An Introduction to Generalized Linear Models, 4th ed. (CRC 2018), publisher eBook preview, §1.2, response, outcome or dependent variable; responses are random variables, printed p.2 (PDF p.19), sha256:40ed0b2549113ee0bea29e41786886ce992ffa29251ad26fb1037385bb51611a — https://api.pageplace.de/preview/DT0400.9781351726221_A37406780/preview-9781351726221_A37406780.pdf"
+    - "Larsen, Generalized Linear Models, CAS Study Note (rev. June 2016), PDF p.2, Tweedie variance powers 0, 1, (1,2), 2, 3 and zeros with positive amounts, sha256:5c4ed4e8eacf72624f38c5313eb6903f57d627b6ac81ce52e0a5a69404af90bd — https://www.casact.org/sites/default/files/2021-03/MAS-I_Larsen.pdf"
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning with Applications in R, 2nd ed. (Springer 2021), §2.1 names for the response, printed p.15 (PDF p.26); §4.2 linear fits outside [0,1], printed p.132 (PDF p.142); §4.3.1 a coefficient multiplies the odds by e^beta, not the probability (PDF p.145); eqs (4.6)-(4.7) (PDF p.147); §4.6.3 GLMs and link functions, eqs (4.39)-(4.42), printed p.170 (PDF p.180), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, 2nd ed. (CAS Monograph 5), Table 1 variance functions (PDF p.17); §2.5 weights, Var = phi V(mu)/w, number of claims as the weight for average severity (PDF pp.26-27); §2.7 gamma, inverse Gaussian, Poisson, Tweedie (PDF pp.29-33), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
+    - "StatLect, Jensen's inequality, strict inequality for a strictly concave function of a non-constant variable; the natural logarithm example, sha256:e5e1618a23b3bed66f8d6b874626c2e0e546d8f70610f2eccf11c0c89d9d6dfc — https://www.statlect.com/fundamentals-of-probability/Jensen-inequality"
+    - "Siegrist, Random, ch. 4, The Lognormal Distribution, quantile function exp(mu + sigma z), so the median is e^mu; mean exp(mu + sigma^2/2), sha256:cec8c0b516a0fcc03bb953f82c186e3faa8ec2eee2479caf48df2850bfe2c51c — https://www.randomservices.org/random/special/LogNormal.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Response Variable.md
@@ -36,15 +37,10 @@ A normal response is continuous and symmetric over all real numbers, so it suits
 > - The loss cost per car-year, most of which are zero.
 >
 > > [!answer]-
-> > - The number of claims per policy.
-> > - The average severity per claim.
-> > - The loss cost per car-year, most of which are zero.
-> >
-> > > [!answer]-
-> > > - The number of claims is a non-negative whole number, so it has a Poisson distribution with a log link.
-> > > - The average severity is positive and right-skewed, so it has a gamma distribution with a log link.
-> > > - The loss cost has a mass at zero and a continuous positive part, so it has a Tweedie distribution with $1 < p < 2$ and a log link.
-> > > - The log link keeps each fitted mean positive and makes the effects of the predictors multiplicative.
+> > - The number of claims is a non-negative whole number, so it has a Poisson distribution with a log link.
+> > - The average severity is positive and right-skewed, so it has a gamma distribution with a log link.
+> > - The loss cost has a mass at zero and a continuous positive part, so it has a Tweedie distribution with $1 < p < 2$ and a log link.
+> > - The log link keeps each fitted mean positive and makes the effects of the predictors multiplicative.
 
 ## A binary response
 

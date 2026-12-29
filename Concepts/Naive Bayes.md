@@ -1,13 +1,14 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-05
+  status: verified
+  confidence: high
+  last_checked: 2026-12-29
   last_checked_by: agent:validate-v1
   content_hash: sha256:c479d8f299c6d8c214d277b9d86e607bba41cd606417359aa35b4d506f4c85db
   sources:
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021; MAS-I reading), §4.4.4 Naive Bayes — eq (4.29) within-class independence, eq (4.30) posterior, options for f_kj (normal / histogram / kernel density / class proportions), 'n not large enough relative to p', QDA with a diagonal class-specific covariance matrix, printed pp.154-156 (PDF pp.164-166); §4.4 priors as training proportions (PDF p.151); §4.4.2 threshold trade-off (printed p.150, PDF p.160), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
-    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), reading list (James et al. Chapter 4, §§4.1-4.4, assigned to Section C), sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning with Applications in R, 2nd ed. (Springer 2021; MAS-I reading), §4.4 modelling the predictors within each class and Bayes' theorem, printed p.141 (PDF p.151); threshold, printed p.150 (PDF p.160); §4.4.4 class proportions as priors, QDA covariance matrices, eqs (4.29)-(4.30), normal, histogram, kernel and proportion estimates, diagonal covariance, bias and variance, printed pp.154-158 (PDF pp.164-168), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "Ng & Ma, CS229 Lecture Notes (Stanford), Ch. 4 'Generative learning algorithms', discriminative (logistic regression) and generative algorithms defined, PDF p.36, sha256:87176d102dbeb431dc61f99f8e13a39b02209a01298eeafccf7ed69f7d69e1f8 — https://cs229.stanford.edu/main_notes.pdf"
+    - "CAS Exam MAS-I Content Outline 2026, reading list, James et al. Ch. 4 §§4.1-4.4, PDF p.6, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Naive Bayes.md

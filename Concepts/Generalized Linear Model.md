@@ -1,16 +1,16 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: high
+  last_checked: 2026-12-29
   last_checked_by: agent:validate-v1
   content_hash: sha256:7b5bdeac210df89664cbfdf0378938b053620809a2e8d08834288fcd5bb4cb1e
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.10 printed pp.173-185 (PDF 185-197); Ch.9 p.158 (PDF 170); Ch.12 p.236 (PDF 248); App. F pp.F-1 to F-7 (PDF 415-421), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
-    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed., §2.5 pp.16-17 (PDF 26-27); §2.9 pp.27-28 (PDF 37-38); §4.1-4.2 pp.37-38 (PDF 47-48); §5.4.2-5.4.5 pp.50-55 (PDF 60-65); §5.6.2 Tables 10-12 pp.58-60 (PDF 68-70); §6.4 pp.73-74 (PDF 83-84); §9.1 incl. fn.19 pp.89-90 (PDF 99-100) ; §2.3.2 p.9 (PDF 19); §2.10 pp.28-29 (PDF 38-39); §7.2 pp.76-79 (PDF 86-89), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
-    - "Holmes & Casotto, Penalized Regression and Lasso Credibility, CAS Monograph 13 (2025 revision), App. C.2 p.106 (PDF 116, penalized regression and near aliasing), sha256:f6978accbd2bcd43284ec939dd90966430a3e36fc126aab4584241a13d7a28cd — https://www.casact.org/sites/default/files/2025-08/CAS_Monograph_13_2025_revision.pdf"
-    - "Rodriguez, Lecture Notes on GLMs (Princeton WWS 509), ch.2 §2.2.1 pp.6-7 (OLS = maximum likelihood estimator in the normal linear model), sha256:b9fae913696a54bb97a9a0f60cdddd8a5c72c9e9cf0451e503a0043d888edf1f — https://grodri.github.io/glms/notes/c2.pdf"
-    - "Rodriguez, Lecture Notes on GLMs, App. B §B.1-B.2 pp.3-5 (normal errors with identity link; GLMs fitted by iteratively re-weighted least squares), sha256:92bc67a6a2fc52a0ffa2babfd7a13e175b2babb52dd28f778d5e307cc65aa286 — https://grodri.github.io/glms/notes/a2.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), ch.10 printed pp.170, 174-182 (PDF pp.182, 186-194), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision; rank 3 for MAS-I), secs.2.1-2.2 (PDF pp.13-18), sec.2.4.2-2.4.3 (PDF pp.24-26), sec.2.7 (PDF pp.29-34), sec.2.8 (PDF p.35), sec.2.9 (PDF p.37), sec.2.10 (PDF pp.38-39), sec.5.4.2 (PDF p.61), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
+    - "Rodriguez, GLM lecture notes (Princeton), App. B, secs.B.1-B.2 (PDF pp.1-5), sha256:92bc67a6a2fc52a0ffa2babfd7a13e175b2babb52dd28f778d5e307cc65aa286 — https://grodri.github.io/glms/notes/a2.pdf"
+    - "Frees, Regression Modeling with Actuarial and Financial Applications, author's online version, ch.13, sec.13.2.2 (links map the range of the mean to the real line), sha256:34235ab6af2844f55febb0657faf8d1648f6d9bf86245b6b4299439e0996fa97 — https://users.ssc.wisc.edu/~ewfrees/ActuarialRegression2009/C13GLM.html"
+    - "James et al., An Introduction to Statistical Learning, 2nd ed. (2021; MAS-I reading), sec.4.3.4, Tables 4.2-4.3, printed pp.137-139 (PDF pp.147-149), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Generalized Linear Model.md

@@ -1,16 +1,20 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-05
+  status: verified
+  confidence: medium
+  last_checked: 2026-12-29
   last_checked_by: agent:validate-v1
   content_hash: sha256:1554cfce16a0dbeec6804c7c3dbe02a6a087774ab9752e79bb17352f5bced3e9
   sources:
-    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), Domain C description and tasks 1-9, PDF p.5; reading list PDF p.6, sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
-    - "Dobson & Barnett, An Introduction to Generalized Linear Models, 4th ed. (CRC 2018) — publisher eBook preview, §1.2 Scope, printed p.2 (PDF p.19), sha256:40ed0b2549113ee0bea29e41786886ce992ffa29251ad26fb1037385bb51611a — https://api.pageplace.de/preview/DT0400.9781351726221_A37406780/preview-9781351726221_A37406780.pdf"
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning with Applications in R, 2nd ed. (Springer 2021), §3.3.1 Qualitative Predictors, printed p.86 (PDF p.96); §3.3.2 printed pp.88-90 (PDF pp.98-100), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
-    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision), §1.2 log-link relativities PDF p.21; §5.4.2 Binning Continuous Predictors PDF pp.59-60, sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
-  open_findings: 0
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021, CAS-hosted copy), §3.3.1 eq (3.30) and Table 3.8, printed p.86 (PDF p.96); §4.2 numeric codes imply an ordering and equal differences (PDF p.141), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision), §2.4.2-2.4.3 base level, printed pp.12-16 (PDF pp.22-26); §5.4.2 binning, printed pp.49-51 (PDF pp.59-61), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
+    - "Dobson & Barnett, An Introduction to Generalized Linear Models, 4th ed. (CRC 2018), publisher eBook preview, §1.2, printed p.2 (PDF p.19): nominal, ordinal, continuous; factor and levels, sha256:40ed0b2549113ee0bea29e41786886ce992ffa29251ad26fb1037385bb51611a — https://api.pageplace.de/preview/DT0400.9781351726221_A37406780/preview-9781351726221_A37406780.pdf"
+    - "Anderson et al., A Practitioner's Guide to Generalized Linear Models (CAS Discussion Paper Program 2004), §1.129-1.130, printed p.32-33 (intercept is the policy at every base level; base chosen as the level with maximum exposure in some software, by order in other), sha256:8f5cbbe67c02bdb125b9a0ccf98b54bc3d389787cee2bb7d3c0cc0786c0c34db — https://www.casact.org/sites/default/files/database/dpp_dpp04_04dpp1.pdf"
+    - "UCLA OARC, Poisson Regression, SAS Data Analysis Examples, parameter estimates table (reference level prog 3: DF 0, estimate 0.0000), sha256:7ee87397df65abd1349a1c55f2a22a48f841f3406d17fbfbc3479db2220531b7 — https://stats.oarc.ucla.edu/sas/dae/poisson-regression/"
+    - "Williams, R., 'Ordinal Independent Variables', University of Notre Dame course notes (2024), pp.1-3 (one score assumes equally spaced categories; test it against the categorical version), sha256:8d9f4d494968f179bc466a41a6ee3e927da0fb0500e1c276a47bf53c8f1d5e90 — https://academicweb.nd.edu/~rwilliam/stats3/OrdinalIndependent.pdf"
+    - "CAS Exam 8 Fall 2018, Q5 — examiner's report, sample answers, PDF pp.57-58 (driver-age partial residual plot: bin 16-25, 26-75, 76-96; downsides of binning), sha256:7993ff15f4c6aae538bde337a57fbbf775aab27f3a232b8a828458ac52a330c4 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam8_18-8.pdf"
+    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06, 2026-06-29), Domain C task 5, PDF p.5, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Categorical Predictor.md
 ---

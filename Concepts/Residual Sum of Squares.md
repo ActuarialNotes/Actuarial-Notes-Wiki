@@ -1,15 +1,15 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-05
+  status: verified
+  confidence: high
+  last_checked: 2026-12-29
   last_checked_by: agent:validate-v1
   content_hash: sha256:95b19d184f5253a9a722cf6f130e9573b78cfacb2ae16b13143c07330526d459
   sources:
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning (2nd ed., Springer 2021), §3.1.1 RSS (3.3) and least squares minimizes RSS, printed p.62 (PDF p.72); §3.2.2 TSS and RSS in the F-statistic (3.23) printed p.76 (PDF p.86), RSE with n-p-1 (3.25) printed p.80 (PDF p.90); §8.1.1 regression-tree RSS (8.1), recursive binary splitting (8.2)-(8.3), printed pp.330-331 (PDF pp.338-339), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
-    - "Penn State STAT 501 Regression Methods (online course notes), Lesson 2 §2.6 ANOVA table: SSR, SSE, SSTO, df add up, MSR, MSE, F* = MSR/MSE, sha256:1e70ff328d0ed946e167ac2949a287f8b23c3ae7f407af884fe4c6e447a6be32 — https://online.stat.psu.edu/stat501/Lesson02.html"
-    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), Domain C task 4 ('Interpret the extended linear model output from statistical software, such as parameter estimate tables and ANOVA tables') and task 7, p.5, sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
-  open_findings: 0
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning with Applications in R, 2nd ed. (Springer 2021), §3.1.1 RSS and least squares, printed p.62 (PDF p.72); §3.1.3 eqs (3.15)-(3.17) RSE, TSS, R^2, TSS - RSS as the variability explained, printed pp.69-70 (PDF pp.79-80); §3.2.2 eq. (3.23) and E{RSS/(n-p-1)} = sigma^2, printed p.76 (PDF p.86); RSS falls when a variable is added, eq. (3.25), printed p.80 (PDF p.90); §8.1.1 eqs (8.1)-(8.3), printed pp.330-331 (PDF pp.338-339), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "Siegrist, Random, §5.7 Sample Correlation and Regression, 'Sums of Squares': SST = SSR + SSE, r^2 = SSR/SST, degrees of freedom, sha256:1009a5a6a129ee5592aed6c2b914973ae82bb7e7685c477c4c205dbe47fd7072 — https://www.randomservices.org/random/sample/Covariance.html"
+    - "CAS Exam MAS-I Content Outline 2026, Domain C task 4, ANOVA tables (p.5), sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Residual Sum of Squares.md
 ---

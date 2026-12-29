@@ -533,7 +533,7 @@ Show answers after each question, Tap concepts to read them); and its own filled
 - **Add cards** is one search drawn like the deck: the same tiles (+ to add, a tick to take
   out), the same switch. Before anything is typed, the exam in focus offers *In today's
   session*, *Levelled up, not in your deck* and its learning objectives, each folding open to
-  its concepts with *Add all*. Typed, each result names the reader's exams it is on, the exam in
+  its concepts under a filled *Add all N*. Typed, each result names the reader's exams it is on, the exam in
   focus first, then *Not on your exams*.
 
 ### 7a.4 Search

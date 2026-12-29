@@ -44,11 +44,7 @@ export const COVER_ACTION =
   'inline-flex h-[50px] items-center justify-center gap-2 rounded-2xl bg-white px-[18px] text-[17px] font-semibold text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black'
 
 export interface CoverProps extends CoverArtProps, Omit<React.HTMLAttributes<HTMLDivElement>, 'className'> {
-  /**
-   * `tall` opens a place or an exam and holds its title. `short` is Today's:
-   * it must leave Start on the first screen, so it carries only what was
-   * there already.
-   */
+  /** `tall` opens a place and holds its title. `short` is as tall as what is on it. */
   size?: 'tall' | 'short'
 }
 

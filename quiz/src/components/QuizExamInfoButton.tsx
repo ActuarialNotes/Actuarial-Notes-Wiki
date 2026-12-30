@@ -18,11 +18,11 @@ import {
   splitSourceLabel,
   type BankMixPart,
 } from '@/lib/quizBankInfo'
-import { inkToolTile } from '@/components/ui/ink'
+import { LABELLED_HEADER_BUTTON } from '@/components/wiki/ExamSyllabusButton'
 
 /**
- * **About this bank** — the quiz builder's info button, in the sticky header
- * where the study guide keeps its sitting info button.
+ * **Question bank**: the Quiz screen's labelled button, on its cover where the
+ * study guide keeps Official syllabus and Dates and fees.
  *
  * The study guide's panel is about a *sitting* (registration, the window,
  * results); this one is about what a quiz on the exam is drawn from and timed
@@ -67,10 +67,10 @@ export function QuizExamInfoButton({
         aria-haspopup="dialog"
         aria-expanded={open}
         title={label}
-        className={inkToolTile(open)}
+        className={LABELLED_HEADER_BUTTON}
       >
-        <Info className="h-[18px] w-[18px]" aria-hidden />
-        <span aria-hidden>Info</span>
+        <Info aria-hidden />
+        <span aria-hidden>Question bank</span>
       </button>
       {open && (
         <QuizExamInfoDialog

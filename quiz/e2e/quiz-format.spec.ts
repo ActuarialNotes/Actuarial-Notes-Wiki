@@ -64,7 +64,7 @@ test.describe('practice home', () => {
 
   test('Start launches the quiz the card describes', async ({ page }) => {
     await page.goto('/?topic=Exam%205')
-    await page.getByRole('region', { name: 'Your quiz' }).getByRole('button', { name: 'Start' }).click()
+    await page.getByTestId('quiz-foot').getByRole('button', { name: 'Start' }).click()
     await expect(page).toHaveURL(/\/quiz\?exam=Exam\+5&mode=quiz/)
     await expect(page).toHaveURL(/count=3/)
   })
@@ -182,7 +182,7 @@ test.describe('practice home', () => {
     await expect(overlay).toHaveCount(0)
     await expect(page).toHaveURL(/\/practice\/quiz\?topic=Exam(%20|\+)5$/)
     await expect(page.getByTestId('practice')).toBeVisible()
-    // The Search tool beside Info opens the same search.
+    // The Search tool in the top row opens the same search.
     await page.getByTestId('header-search-tile').click()
     await expect(page.getByTestId('search-overlay')).toBeVisible()
     await expect(page).toHaveURL(/\/search\?tab=questions&exam=Exam(\+|%20)5/)

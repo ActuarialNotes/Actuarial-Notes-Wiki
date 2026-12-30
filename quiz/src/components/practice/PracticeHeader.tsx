@@ -50,7 +50,6 @@ export function PracticeHeader({
   children,
   className,
   topRow,
-  banner,
 }: {
   title: string
   /** Drawn before the title: the exam's logo. */
@@ -60,13 +59,10 @@ export function PracticeHeader({
   className?: string
   /** A screen's own top row, in place of `PracticeTopRow`. It must carry the way back. */
   topRow?: ReactNode
-  /** Drawn between the top row and the title: the exam's status line (`ExamStatusBanner`). */
-  banner?: ReactNode
 }) {
   return (
     <>
       {topRow ?? <PracticeTopRow />}
-      {banner}
       <div className={cn('mt-5 flex items-center gap-3', className)}>
         {lead}
         <h1 className="min-w-0 flex-1 truncate text-title font-bold leading-tight">{title}</h1>

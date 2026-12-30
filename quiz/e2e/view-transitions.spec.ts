@@ -159,6 +159,15 @@ test.describe('tab-switch view transitions', () => {
     await page.getByRole('link', { name: 'Back to Study Guides' }).click()
     await expect(page.getByTestId('study-guides-exam')).toBeVisible()
     await expect.poll(async () => (await covers()).slice(1)).toEqual([{ move: 'shut', grows: -1, coverMoves: true, sideways: false }])
+    // Practice and its Quiz screen are the same pair.
+    await page.goto('/')
+    await page.getByTestId('practice-quiz-open').click()
+    await expect(page.getByTestId('quiz-cover')).toBeVisible()
+    await expect.poll(covers).toEqual([{ move: 'open', grows: 1, coverMoves: true, sideways: false }])
+    await expect.poll(() => page.evaluate(() => document.documentElement.dataset.paper)).toBeUndefined()
+    await page.getByTestId('practice-back').click()
+    await expect(page.getByTestId('practice-quiz')).toBeVisible()
+    await expect.poll(async () => (await covers()).slice(1)).toEqual([{ move: 'shut', grows: -1, coverMoves: true, sideways: false }])
   })
 
   test('a popup is drawn leaving, and is gone', async ({ page }) => {

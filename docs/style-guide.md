@@ -916,7 +916,7 @@ state is a sheet moving, and *which way* it moves says what kind of change it wa
 | `next` / `prev` | a tab switch | the desk slides: the tab to the right (or left) comes in beside the one going, both sheets moving together over a strip of desk |
 | `push` | a link deeper into a tab (Study Guides → an exam, the quiz builder → a quiz → its review), or a screen deeper on one page (the Quiz tab's exam list → one exam's builder, Quiz Battle's way in → its lobby or a setup → a battle) | a new sheet is laid over from the right, with a shadowed edge; the one it covers slips a little left and shades |
 | `pop` | Back, or a link *up* the tab (the review's "back to the builder"), or a page's own back arrow out of a deeper screen | the top sheet is swiped off to the right, uncovering the one it lay on |
-| `open` / `shut` | on a phone, Study Guides → an exam's page, and back | nothing moves sideways: the cover the two share grows down to its new height with the page at its foot, or folds back up |
+| `open` / `shut` | on a phone, Study Guides → an exam's page, or Practice → its Quiz screen, and back | nothing moves sideways: the cover the two share grows down to its new height with the page at its foot, or folds back up |
 | `turn` / `return` | a quiz's Next / Back | the answered question slides off the pile, tipping a little as a pushed page does, and the next rises into place; Back slides it back on |
 | *(dialog)* | a modal opening | the room dims and the sheet settles into place from a little below — the arrival only, never a held exit |
 
@@ -1130,9 +1130,10 @@ cards. Text is black on both (white in the dark theme), at full contrast.
   list, a form, results and Analytics are filled.
 
 All in `components/ui/OutlineCard.tsx`. The exam's hue appears on its `ExamLogo`, on a place's
-cover and on icon tiles (§14.7). Two cards are tinted. The Quiz screen's setup card (`QuizCard`) wears a
-pale wash of the exam's colour (`--exam-accent-vivid` mixed into the ground, 10% in light and 30% in
-dark; the maintainer's request, 2026-12-29); its controls stay black and white. A Sprints card wears a pale wash of its learning
+cover and on icon tiles (§14.7). Two cards are tinted. The Quiz screen's setup card (`QuizCard`) wears, on a
+wide screen, a pale wash of the exam's colour (`--exam-accent-vivid` mixed into the ground, 10% in light and 30% in
+dark; the maintainer's request, 2026-12-29); its controls stay black and white. On a phone the cover above it
+has the colour and the card is filled like every other (§14.7). A Sprints card wears a pale wash of its learning
 objective's colour (`--sprint-0` to `--sprint-5`, `docs/sprints.md`; the maintainer's request, 2026-12-28).
 
 ### 13.2 Concept levels: the level square
@@ -1390,11 +1391,11 @@ The profile, the league and Settings (`docs/redesign-spec.md` §7b) share `compo
 
 Built with Phase G (`docs/redesign-spec.md` §7a), in `components/practice/` unless said:
 
-- **The quiz card** (`QuizCard.tsx`): the exam's wash (§13.1) and no outlines, so Start is the one
-  shape that stands out (simplified 2026-12-29). The count is a 56px figure with "questions"
+- **The quiz card** (`QuizCard.tsx`): no outlines, on a wide screen the exam's wash
+  (§13.1); Start is at the screen's foot (2026-12-29). The count is a 56px figure with "questions"
   beside it at 18px, between two 52px round buttons; the time it should take is under it at 15px,
   joined by the draw's marks after a shuffle, in a row that keeps its height. Pressing the figure
-  turns it into a field. The round buttons (minus, plus, and Shuffle at 58px beside Start) are a
+  turns it into a field. The round buttons (minus, plus, and Shuffle at 44px after the two settings) are a
   soft disc, the text colour at 10%.
 - **The card's two settings**: plain labels, 44px, a 17px icon and the words, a wash under the
   pointer. Topics says its *current value* (R16); never an icon alone.
@@ -1473,7 +1474,8 @@ Cancel). Nothing else but a line of 13–15px text that belongs to the button
 (the Analytics "…first" line).
 
 Where it is used: the concept page, a tool's page and the exam page (**Practice**: on the exam
-page the open objective's questions, else the whole exam's on the Quiz screen); a resource page
+page the open objective's questions, else the whole exam's on the Quiz screen); the Quiz screen
+(**Start**, the maintainer's request, 2026-12-29); a resource page
 (*Read PDF* / *Get a copy*); the results (**Fix these N**, or the way back when there is nothing to fix); the league
 (**Join the league**); Search's *Practice these N*, Flashcards' walk, a brief, Projects and
 Upgrade; and the popups that end in Done, Send, Use these, Upgrade or a Practice over a list
@@ -1481,7 +1483,7 @@ Upgrade; and the popups that end in Done, Send, Use these, Upgrade or a Practice
 sheet, the project preview, Analytics' views).
 
 Where it is not: a screen whose filled button is already in view on arrival and owns its card
-(Today's **Start**, the Quiz screen's **Start**), a destructive choice (Leave the league, Delete
+(Today's **Start**), a destructive choice (Leave the league, Delete
 account, which stay at the end), a short popup that never scrolls, and a sheet whose actions are
 followed by their own provenance (a Data Sources row).
 
@@ -1807,6 +1809,12 @@ black and at full contrast; filled cards are fine everywhere.*
   Dates and fees buttons (glass, `.cover-actions`) are all over the picture, in that exam's own
   colour and design. It is the same cover grown taller, so coming from another place it stays
   put and shows more of the picture, and from Study Guides it grows down into it (`open`, §9.1).
+- **The Quiz screen opens the same way** (`components/practice/QuizCover.tsx`, 2026-12-29, the
+  maintainer's request): the Beta line, then the cover with the top row, *Quiz*, the number of
+  questions and a glass **Question bank** button, which was the Info tool in the top row and cut
+  the exam's name short. It grows down out of Practice's cover and folds back up. The bank's
+  size is counted at build time, so the cover has its full height on its first frame. **Start** is
+  held at the foot (§13.12), as the exam page's Practice is, and Shuffle is on the card.
 - **The top row is one look on every page of a phone.** The exam switcher is a pill and the
   search and the profile button are rounds, the same sizes everywhere: glass on a cover, a wash
   of the text colour off one (`index.css`, by `.paper-chrome-lead`).

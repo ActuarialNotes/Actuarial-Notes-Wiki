@@ -432,3 +432,15 @@ test('a reader who asked for less motion goes straight to Today', async ({ page 
   await expect(page.getByTestId('today-exam')).toHaveAccessibleName('Switch exam, Exam P', { timeout: 30_000 })
   expect(await page.evaluate(() => (window as unknown as { sawCover?: boolean }).sawCover)).toBeUndefined()
 })
+
+test('the Capstone has one name, and each practice area is a group of its own', async ({ page }) => {
+  await studying(page, [{ exam_id: 'CIA-ACIA-CAPSTONE' }])
+  await page.goto('/dashboard')
+  await expect(page.getByTestId('today-exam')).toHaveAccessibleName('Switch exam, ACIA Capstone Exam', { timeout: 30_000 })
+  await page.getByTestId('today-exam').click()
+  await page.getByRole('dialog', { name: 'Your exams' }).getByRole('button', { name: 'Add an exam' }).click()
+  const add = page.getByTestId('add-exam')
+  await add.getByRole('button', { name: 'CIA', exact: true }).click()
+  await expect(add.getByText('ACIA Capstone Exam')).toHaveCount(1)
+  await expect(add.getByRole('region', { name: 'Property and Casualty' }).getByRole('button', { name: /^Exam F\dPC/ })).toHaveCount(3)
+})

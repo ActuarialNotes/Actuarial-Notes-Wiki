@@ -1,3 +1,5 @@
+import { requirementDisplayName } from './wikiRoutes'
+
 export const BREADCRUMB_RE = /^\[\[[^\]|]*(?:\|[^\]]+)?\]\][^\n]* \/ [^\n]*\n?/
 
 /**
@@ -133,7 +135,9 @@ export function parseExamMetadata(
   if (!match) return null
   const examId = match[1].trim()        // e.g. "P-1"
   const examTopic = match[2].trim()     // e.g. "Probability"
-  const examLabel = 'Exam ' + examId.replace(/-\d+$/, '')  // "Exam P"
+  // The name a reader sees: "Exam P", "DISC-DA", "ACIA Capstone Exam". Its
+  // questions are filed under the bank label instead (`bankLabelFor`).
+  const examLabel = requirementDisplayName('Exam ' + examId.replace(/-\d+$/, ''))
   return { examId, examTopic, examLabel }
 }
 

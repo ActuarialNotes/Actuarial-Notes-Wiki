@@ -12,6 +12,36 @@ function matchesSelectedVariant(progressKey, examId, variant) {
   return !expectedExamId || examId === expectedExamId;
 }
 
+// src/lib/resourceFolders.ts
+var RESOURCE_TYPE_FOLDER = {
+  Textbook: "Books",
+  Casebook: "Books",
+  Monograph: "Books",
+  Course: "Books",
+  Syllabus: "Books",
+  Guide: "Books",
+  Glossary: "Books",
+  "Reference Sheet": "Books",
+  Paper: "Papers",
+  "Study Note": "Papers",
+  Report: "Reports",
+  "Standard of Practice": "Standards",
+  "Accounting Standard": "Standards",
+  "Statement of Principles": "Standards",
+  "Educational Note": "Standards",
+  "Code of Conduct": "Standards",
+  Guideline: "Regulation",
+  Instructions: "Regulation",
+  "Regulatory Return": "Regulation",
+  Legislation: "Regulation",
+  "Case Law": "Regulation",
+  Dataset: "Data",
+  Benchmark: "Benchmarks"
+};
+var RESOURCE_FOLDERS = [
+  .../* @__PURE__ */ new Set(["Books", ...Object.values(RESOURCE_TYPE_FOLDER)])
+];
+
 // src/lib/wikiParser.ts
 function wikiExamIdToProgressKey(examId) {
   if (examId.startsWith("MAS-")) return examId;
@@ -134,36 +164,6 @@ function restoreLevels(records, completions, now) {
 
 // src/lib/planData.ts
 var PLAN_CACHE_VERSION = 10;
-
-// src/lib/resourceFolders.ts
-var RESOURCE_TYPE_FOLDER = {
-  Textbook: "Books",
-  Casebook: "Books",
-  Monograph: "Books",
-  Course: "Books",
-  Syllabus: "Books",
-  Guide: "Books",
-  Glossary: "Books",
-  "Reference Sheet": "Books",
-  Paper: "Papers",
-  "Study Note": "Papers",
-  Report: "Reports",
-  "Standard of Practice": "Standards",
-  "Accounting Standard": "Standards",
-  "Statement of Principles": "Standards",
-  "Educational Note": "Standards",
-  "Code of Conduct": "Standards",
-  Guideline: "Regulation",
-  Instructions: "Regulation",
-  "Regulatory Return": "Regulation",
-  Legislation: "Regulation",
-  "Case Law": "Regulation",
-  Dataset: "Data",
-  Benchmark: "Benchmarks"
-};
-var RESOURCE_FOLDERS = [
-  .../* @__PURE__ */ new Set(["Books", ...Object.values(RESOURCE_TYPE_FOLDER)])
-];
 
 // src/lib/sourceMaterial.ts
 var CODE_RUN = String.raw`[A-Z]\d+(?:\s*[-–]\s*[A-Z]?\d+)?(?![\w.])`;

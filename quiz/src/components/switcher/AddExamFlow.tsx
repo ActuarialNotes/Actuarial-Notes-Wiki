@@ -3,10 +3,9 @@
 // a reader with no exams opens it from the Add an exam row (ExamScope.tsx).
 // What each lists is lib/examFocus.ts.
 
-import { BetaMark } from '@/components/BetaMark'
 import { Fragment, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { BookOpen, Calendar, ChevronDown, ChevronLeft, ChevronRight, Route, Sparkles, X } from 'lucide-react'
+import { BookOpen, Calendar, ChevronLeft, ChevronRight, Route, Sparkles, X } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { ExamLogo } from '@/components/ExamLogo'
 import { Button } from '@/components/ui/button'
@@ -18,13 +17,14 @@ import { useLearningPath } from '@/hooks/useLearningPath'
 import { useSubscription } from '@/hooks/useSubscription'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
 import { PlanForming } from '@/components/switcher/PlanForming'
-import { SeriesList } from '@/components/switcher/SeriesList'
+import { EXAM_ROW, EXAM_ROW_INSET, ExamCards, ExamRowText } from '@/components/switcher/SeriesList'
+import { ROW_CARD } from '@/components/ui/OutlineCard'
 import { StrategyPicture } from '@/components/switcher/StrategyPicture'
 import { VacationSheet } from '@/components/today/VacationSheet'
 import { loadGuideBody, saveBody, type GuideBody } from '@/lib/bodyFilter'
 import {
   addExamBody, addExamSections, daysAwayLabel, groupRegionalExams, isUsableExamDate, offeredSittings, regionLabel,
-  variantForPage, type AddExamListSection, type AddExamRow, type ExamPage, type RegionalExamGroup,
+  variantForPage, type AddExamRow, type ExamPage, type RegionalExamGroup,
 } from '@/lib/examFocus'
 import { readTodayLevelUps } from '@/lib/dailyProgressStore'
 import { defaultReadyPreset, inWindow, isUsableReadyDate, readyOptions, windowWeeks, type ReadyPreset } from '@/lib/planSetup'
@@ -628,20 +628,10 @@ function PlanFormingStep({
 // ── Add an exam ──────────────────────────────────────────────────────────────
 
 function ExamListRow({ row, onPick }: { row: AddExamRow; onPick: (row: AddExamRow) => void }) {
-  const text = (
-    <span className="flex min-w-0 flex-1 flex-col">
-      <span className="flex items-center gap-2 text-[17px] font-semibold">
-        <span className="truncate">{row.name}</span>
-        {row.status === 'beta' && (
-          <BetaMark />
-        )}
-      </span>
-      <span className="truncate text-sm">{row.passed ? `Passed · ${row.topic}` : row.topic}</span>
-    </span>
-  )
+  const text = <ExamRowText name={row.name} beta={row.status === 'beta'} detail={row.passed ? `Passed · ${row.topic}` : row.topic} />
   if (row.added) {
     return (
-      <li className="flex min-h-[64px] items-center gap-3.5 border-b border-border py-2">
+      <li className={cn(EXAM_ROW, EXAM_ROW_INSET)}>
         <ExamLogo examKey={row.key} size="md" />
         {text}
         <CheckMark className="h-7 w-7 text-foreground" label="Added" />
@@ -649,12 +639,8 @@ function ExamListRow({ row, onPick }: { row: AddExamRow; onPick: (row: AddExamRo
     )
   }
   return (
-    <li className="border-b border-border">
-      <button
-        type="button"
-        onClick={() => onPick(row)}
-        className={cn('flex min-h-[64px] w-full items-center gap-3.5 py-2 text-left', FOCUS_RING)}
-      >
+    <li className={EXAM_ROW_INSET}>
+      <button type="button" onClick={() => onPick(row)} className={cn(EXAM_ROW, FOCUS_RING)}>
         <ExamLogo examKey={row.key} size="md" />
         {text}
         <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
@@ -663,46 +649,16 @@ function ExamListRow({ row, onPick }: { row: AddExamRow; onPick: (row: AddExamRo
   )
 }
 
-/** A credential's in-development exams, folded under one row; each opens its study guide. */
-function DevelopmentFold({ section, alone, onLeave }: { section: AddExamListSection; alone: boolean; onLeave?: () => void }) {
-  const [open, setOpen] = useState(false)
-  const listId = useId()
+/** An exam in development can't be added yet: its row opens its study guide. */
+function DevelopmentRow({ row, onLeave }: { row: AddExamRow; onLeave?: () => void }) {
   return (
-    <>
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-controls={listId}
-        onClick={() => setOpen(v => !v)}
-        className={cn('flex min-h-[56px] w-full items-center gap-3.5 text-left text-base', alone && 'border-t border-border', FOCUS_RING)}
-      >
-        {alone
-          ? <><span className="flex-1 text-[15px] font-semibold">{section.track}</span><span>In development</span></>
-          : <span className="flex-1">In development</span>}
-        <span className="font-bold tabular-nums">{section.development.length}</span>
-        <ChevronDown className={cn('h-4 w-4 shrink-0 transition-transform', open && 'rotate-180')} strokeWidth={2.5} aria-hidden="true" />
-      </button>
-      {open && (
-        <SeriesList id={listId} items={section.development} seriesOf={row => row.series}>
-          {row => (
-            <li key={row.examId} className="border-b border-border">
-              <Link
-                to={wikiRoute({ kind: 'exam', name: row.fileName })}
-                onClick={onLeave}
-                className={cn('flex min-h-[56px] items-center gap-3.5 py-2', FOCUS_RING)}
-              >
-                <ExamLogo examKey={row.key} size="md" muted />
-                <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="truncate text-base font-semibold">{row.name}</span>
-                  <span className="truncate text-sm">{row.topic}</span>
-                </span>
-                <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
-              </Link>
-            </li>
-          )}
-        </SeriesList>
-      )}
-    </>
+    <li className={EXAM_ROW_INSET}>
+      <Link to={wikiRoute({ kind: 'exam', name: row.fileName })} onClick={onLeave} className={cn(EXAM_ROW, FOCUS_RING)}>
+        <ExamLogo examKey={row.key} size="md" muted />
+        <ExamRowText name={row.name} detail={row.topic} />
+        <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+      </Link>
+    </li>
   )
 }
 
@@ -712,27 +668,21 @@ function RegionalExamRow({ group, onOpen }: { group: RegionalExamGroup; onOpen: 
   const heldRegion = held ? regionLabel(group.key, held.examId) : null
   const status = group.regions.some(r => r.status === 'ready') ? 'ready' : 'beta'
   return (
-    <li className="border-b border-border">
+    <li className={EXAM_ROW_INSET}>
       <button
         type="button"
         onClick={onOpen}
         data-testid={`add-exam-regional-${group.key}`}
-        className={cn('flex min-h-[64px] w-full items-center gap-3.5 py-2 text-left', FOCUS_RING)}
+        className={cn(EXAM_ROW, FOCUS_RING)}
       >
         <ExamLogo examKey={group.key} size="md" />
-        <span className="flex min-w-0 flex-1 flex-col">
-          <span className="flex items-center gap-2 text-[17px] font-semibold">
-            <span className="truncate">{group.name}</span>
-            {status === 'beta' && (
-              <BetaMark />
-            )}
-          </span>
-          <span className="truncate text-sm">
-            {held
-              ? `${held.passed ? 'Passed · ' : ''}${held.name}${heldRegion ? ` · ${heldRegion}` : ''}`
-              : 'Choose your region'}
-          </span>
-        </span>
+        <ExamRowText
+          name={group.name}
+          beta={status === 'beta'}
+          detail={held
+            ? `${held.passed ? 'Passed · ' : ''}${held.name}${heldRegion ? ` · ${heldRegion}` : ''}`
+            : 'Choose your region'}
+        />
         {held?.added && <CheckMark className="h-7 w-7 text-foreground" label="Added" />}
         <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
       </button>
@@ -770,25 +720,19 @@ function RegionStep({
         {group.name} has a syllabus for each region, and you sit one of them.
         {held && ` Choosing another replaces ${held.name}.`}
       </p>
-      <ul className="flex flex-col">
+      <ul className={ROW_CARD}>
         {group.regions.map(row => {
           const region = regionLabel(row.key, row.examId) ?? row.topic
           const label = (
-            <span className="flex min-w-0 flex-1 flex-col">
-              <span className="flex items-center gap-2 text-[17px] font-semibold">
-                <span className="truncate">{region}</span>
-                {row.status === 'beta' && (
-                  <BetaMark />
-                )}
-              </span>
-              <span className="truncate text-sm">
-                {row.passed ? `Passed · ${row.name}` : row.status === 'development' ? `${row.name} · In development` : row.name}
-              </span>
-            </span>
+            <ExamRowText
+              name={region}
+              beta={row.status === 'beta'}
+              detail={row.passed ? `Passed · ${row.name}` : row.status === 'development' ? `${row.name} · In development` : row.name}
+            />
           )
           if (row.added) {
             return (
-              <li key={row.examId} className="flex min-h-[64px] items-center gap-3.5 border-b border-border py-2">
+              <li key={row.examId} className={cn(EXAM_ROW, EXAM_ROW_INSET)}>
                 <ExamLogo examKey={row.key} size="md" />
                 {label}
                 <CheckMark className="h-7 w-7 text-foreground" label="Added" />
@@ -798,11 +742,11 @@ function RegionStep({
           // An in-development region can't be added yet: it opens its study guide, as the fold does.
           if (row.status === 'development') {
             return (
-              <li key={row.examId} className="border-b border-border">
+              <li key={row.examId} className={EXAM_ROW_INSET}>
                 <Link
                   to={wikiRoute({ kind: 'exam', name: row.fileName })}
                   onClick={onLeave}
-                  className={cn('flex min-h-[64px] items-center gap-3.5 py-2', FOCUS_RING)}
+                  className={cn(EXAM_ROW, FOCUS_RING)}
                 >
                   <ExamLogo examKey={row.key} size="md" muted />
                   {label}
@@ -812,12 +756,12 @@ function RegionStep({
             )
           }
           return (
-            <li key={row.examId} className="border-b border-border">
+            <li key={row.examId} className={EXAM_ROW_INSET}>
               <button
                 type="button"
                 onClick={() => onPick(row)}
                 data-testid={`add-exam-region-${row.examId}`}
-                className={cn('flex min-h-[64px] w-full items-center gap-3.5 py-2 text-left', FOCUS_RING)}
+                className={cn(EXAM_ROW, FOCUS_RING)}
               >
                 <ExamLogo examKey={row.key} size="md" />
                 {label}
@@ -904,29 +848,30 @@ export function AddExamList({
         ))}
       </div>
 
-      <div className="flex flex-col">
-        {sections.map(section => {
-          const alone = section.items.length === 0
-          return (
-            <section key={section.track} aria-label={section.track} className="flex flex-col">
-              {!alone && <h3 className="mb-1 mt-2 text-[15px] font-semibold first:mt-0">{section.track}</h3>}
-              {!alone && (
-                <SeriesList items={section.items} seriesOf={item => item.kind === 'exam' ? item.row.series : null}>
-                  {item => item.kind === 'regional' ? (
-                    <RegionalExamRow key={item.group.key} group={item.group} onOpen={() => setRegionKey(item.group.key)} />
-                  ) : (
-                    <ExamListRow
-                      key={item.row.examId}
-                      row={item.row}
-                      onPick={r => onPick({ examId: r.examId, key: r.key, name: r.name })}
-                    />
-                  )}
-                </SeriesList>
+      <div className="flex flex-col gap-6">
+        {sections.map(section => (
+          <section key={section.track} aria-label={section.track} className="flex flex-col gap-2">
+            {section.items.length > 0 && <h3 className="text-xl font-bold leading-tight tracking-tight">{section.track}</h3>}
+            <ExamCards
+              track={section.track}
+              items={section.items}
+              seriesOf={item => item.kind === 'exam' ? item.row.series : null}
+              development={section.development}
+              developmentSeriesOf={row => row.series}
+              developmentRow={row => <DevelopmentRow key={row.examId} row={row} onLeave={onLeave} />}
+            >
+              {item => item.kind === 'regional' ? (
+                <RegionalExamRow key={item.group.key} group={item.group} onOpen={() => setRegionKey(item.group.key)} />
+              ) : (
+                <ExamListRow
+                  key={item.row.examId}
+                  row={item.row}
+                  onPick={r => onPick({ examId: r.examId, key: r.key, name: r.name })}
+                />
               )}
-              {section.development.length > 0 && <DevelopmentFold section={section} alone={alone} onLeave={onLeave} />}
-            </section>
-          )
-        })}
+            </ExamCards>
+          </section>
+        ))}
       </div>
 
       {/* Credit for a requirement takes it off the list of things to study (roadmap L36). */}

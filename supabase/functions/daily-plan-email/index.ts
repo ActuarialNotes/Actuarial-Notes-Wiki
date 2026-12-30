@@ -56,6 +56,7 @@ const EXAM_LABEL_EXCEPTIONS: Record<string, string> = {
   'CAS-RM': 'Exam DISC-RM',
   'CAS-IA': 'Exam DISC-IA',
   'CAS-APC': 'Course on Professionalism',
+  'CIA-ACIA-CAPSTONE': 'ACIA Capstone Exam',
 }
 
 function examLabel(key: string): string {

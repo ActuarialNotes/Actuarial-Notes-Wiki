@@ -148,7 +148,12 @@ Every screen was held to style guide §13.1 and §14.7 after the cover look went
   and its foot fits a phone), Jobs (the sheet's edge and the globe's controls), a project's
   brief (a white memo on the one ground), Community's *Where are you?* card, the Store's kit
   cost (it was solid black).
-- **Rows with no card:** About, the Quiz screen, Search, Tools, an exam's page.
+- **Rows with no card:** About, the Quiz screen, Search, Tools, an exam's page; Add an exam, its
+  region step, Browse all exams, Past papers, a sprint's rows, and the Help, Sound and Daily email
+  popups.
+- **Switches between choices** have the line colour's outline (Theme's was the text colour's).
+- **An exam has one name:** the Capstone is ACIA Capstone Exam and a DISC is DISC-DA wherever a
+  syllabus names it (`parseExamMetadata`), never its bank label.
 - **Menus** take a sheet's 1px edge in the line colour (`INK_MENU`).
 - **The exam switcher's** Add an exam and Browse all exams are solid outlines: a dashed edge
   means a locked Pro feature.

@@ -14,6 +14,7 @@ import { useEmailPrefs } from '@/hooks/useEmailPrefs'
 import { detectTimezone } from '@/lib/dailyEmail'
 import { hourValue } from '@/lib/you'
 import { Button } from '@/components/ui/button'
+import { ROW_CARD } from '@/components/ui/OutlineCard'
 import { buttonVariants } from '@/components/ui/buttonVariants'
 import { Popup, PopupFoot, PopupTitle } from '@/components/ui/Popup'
 import { SwitchRow } from '@/components/you/rows'
@@ -54,7 +55,7 @@ export function DailyEmailSheet({
         </>
       ) : (
         <>
-          <div className="flex flex-col divide-y divide-border">
+          <div className={ROW_CARD}>
             <SwitchRow
               label="Send it every day"
               on={prefs.dailyPlanEmail}

@@ -19,6 +19,7 @@ import { CheckMark } from '@/components/CheckMark'
 import { ContactDialog } from '@/components/ContactDialog'
 import { useFeedback } from '@/stores/feedback'
 import { Button } from '@/components/ui/button'
+import { ROW_CARD } from '@/components/ui/OutlineCard'
 import { Popup, PopupFoot, PopupTitle } from '@/components/ui/Popup'
 import { Row } from '@/components/you/rows'
 import { cn } from '@/lib/utils'
@@ -138,7 +139,7 @@ export function HelpSheet({ onClose }: { onClose: () => void }) {
   return (
     <Popup onClose={onClose} labelledBy={titleId}>
       <PopupTitle id={titleId}>Help</PopupTitle>
-      <div className="flex flex-col divide-y divide-border">
+      <div className={ROW_CARD}>
         {user && <Row label="How Today works" onClick={() => setGuide(true)} />}
         {TOUR_ENABLED && <Row label="Take the tour" onClick={() => { onClose(); restartTour() }} />}
         <Row label="Send feedback" onClick={() => { onClose(); showFeedback() }} testId="help-feedback" />

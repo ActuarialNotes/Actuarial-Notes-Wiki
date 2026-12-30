@@ -24,7 +24,7 @@ already made, and need the maintainer's yes.**
 | 5 | Show what the file was read as | 41, 42, 43 | Proposed |
 | 6 | Read triangles as people keep them | 30, 31, 32 | Proposed |
 | 7 | Choose a goal and get every step | 14 | Proposed |
-| 8 | Offer your file first, and keep data in one place | 51, 55 | Proposed |
+| 8 | Offer your file first, and keep data in one place | 51, 55 | Item 51 built 2026-12-30, 55 proposed |
 | 9 | Swap the popup for a line that says what changed | 53, 77 | Proposed |
 | 10 | Put the answer at the top | 87 | Proposed |
 
@@ -104,7 +104,7 @@ already made, and need the maintainer's yes.**
 
 | # | Change | Today | Proposed | Kind | Status |
 |---|---|---|---|---|---|
-| 51 | Offer your own file first | With a file above it, a Default triangle offers one button: “Add Triangle from Claim Listing”. | “Use clean.csv” first. Adding a step comes second. | Foundational, small | Proposed |
+| 51 | Offer your own file first | With a file above it, a Default triangle offers one button: “Add Triangle from Claim Listing”. | “Use clean.csv” first. Adding a step comes second. | Foundational, small | Built |
 | 52 | List every file, including ones that don’t fit | A file that wasn’t recognised isn’t offered or mentioned. | Show it with the reason and a fix: “notes.csv wasn’t read as a triangle. Check it.” | Foundational, medium | Proposed |
 | 53 | Replace the popup with a line † | Each step that links itself opens a “filled in” popup you have to close. | Say it in the step: “Uses clean.csv”, with Undo, and carry on. | Foundational, medium | Proposed |
 | 54 | Show each input as one row | An input’s value, source and buttons sit in different places, under the table. | One row each: its name, where it comes from, and a tap to change it. | Foundational, medium | Proposed |

@@ -244,8 +244,10 @@ can be filled from and what each choice does; the card (`StepConnect` in `StepCa
   `SourceSheet`: steps already here (`inputChoices().here`, leaving out any that rest on this one),
   tools that could be added for it, a CSV, typing it in, or the tool's own default. Typing in
   (`typeInput`) starts from the numbers there now.
-- **Under an input that is Default or Missing**, one way (`fillers`): *Use* the nearest step
-  that can fill it, else *Add* a tool that could, else a CSV for a table. A file of the reader's that no
+- **Under an input that is Default or Missing**, one way (`fillers`), with **Use another source** beside
+  it when there is a second. A whole table or triangle is offered the reader's own data first: *Use* a file here that
+  fits it, else *Upload a CSV*, with a tool that could make it behind **Use another source** (since 2026-12-30). Any other input is
+  offered *Use* the nearest step that can fill it, else *Add* a tool that could. A file of the reader's that no
   column could be matched in comes first, under the first number the table needs, as *Choose columns in long.csv*. Typing is not offered
   as a button (removed 2026-12-29, the maintainer's request): the box is there to type in. The
   published figures an input takes stand beside it.

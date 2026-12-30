@@ -908,8 +908,11 @@ export function AddExamFlow({
   const location = useLocation()
   const addExam = useAddExam()
   const showAdded = useExamAdded(s => s.play)
-  // Its picture is fetched while the reader chooses, so it is here when the exam is added.
-  useEffect(() => { import('@/components/switcher/ExamAddedCover').catch(() => {}) }, [])
+  // Its picture and its theme are fetched while the reader chooses, so they are here when the exam is added.
+  useEffect(() => {
+    import('@/components/switcher/ExamAddedCover').catch(() => {})
+    import('@/lib/examThemePlayer').catch(() => {})
+  }, [])
   // The study plan's questions are Pro's: a free reader's session has no plan to pace.
   const { isPro } = useSubscription()
   const [picked, setPicked] = useState<ExamChoice | null>(initial)
@@ -937,6 +940,8 @@ export function AddExamFlow({
       setError(`${exam.name} wasn't added. Check your connection and try again.`)
       return
     }
+    // Heard with or without the cover: a reader who asked for less motion still gets the theme.
+    import('@/lib/examThemePlayer').then(m => m.playExamTheme(exam.key)).catch(() => {})
     // The exam's cover fills the screen; what comes next is put in place under it.
     await showAdded(exam, choice || asks ? 'popup' : 'page')
     if (choice) {

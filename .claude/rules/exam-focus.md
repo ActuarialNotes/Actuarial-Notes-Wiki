@@ -67,7 +67,8 @@ paths:
   resolves. The store owns the timing, so the flow goes on even if the picture never draws. The
   fold lands on `.place-cover`, using the numbers of `CoverArt anchor="top"` (130% wide, 34% up):
   change both together. The e2e suite runs with motion on, so it plays in every spec that adds an
-  exam: wait on what comes after it.
+  exam: wait on what comes after it. The exam's theme starts beside it (`lib/examThemePlayer.ts`,
+  `docs/sound-design.md`), and plays without it for a reader who asked for less motion.
 
 - `bodyFilter.ts` — the **SOA / CAS / CIA picker**: which body's exams a list shows, one stored
   choice with one fallback (the reader's track's body). Until Phase E it rode the title row of

@@ -115,7 +115,8 @@ Arcade) and then two variations on Desk (Crisp, Heavy).
 | `quiz/src/lib/overlaySound.ts` · `quiz/src/components/OverlaySound.tsx` | Every dialog, sheet, menu and the reader heard arriving and leaving: the pure decision (`overlayCue`), and the one observer that asks it. See "Windows, menus and folds". |
 | `quiz/src/hooks/useSoundEffects.ts` | `useSoundEffects()` (settings + `play`), plus `useSoundOnMount` / `useSoundOnToggle` for surfaces whose sound belongs to the surface (a celebration, never a popup's open or close). |
 | `quiz/src/lib/soundtrack.ts` · `soundtrackPlayer.ts` · `soundtrackSwitch.ts` · `components/Soundtrack.tsx` | The soundtrack: the score as pure data, the player, its switch (off by default), and the one component that tells the player the page's mood. See "The soundtrack". |
-| `quiz/src/lib/musicVoices.ts` | The instruments both scores play on (pad, bass, struck bar, pulse, shaker). |
+| `quiz/src/lib/examThemes.ts` · `examThemePlayer.ts` | The tune an added exam plays with its cover. See "The exam themes". |
+| `quiz/src/lib/musicVoices.ts` | The instruments the scores and the exam themes play on (pad, bass, struck bar, pulse, shaker). |
 | `SoundSheet` in `quiz/src/components/you/SettingsSheets.tsx` | Settings → Sound: the popup with the on/off switch, the volume and the Soundtrack switch. The row shows the volume, or Off. The sidebar's own sound button went with the redesign's You (`docs/redesign-spec.md` §7b); a quiz's More menu still mutes. |
 
 ## Why it doesn't sound synthesized
@@ -814,6 +815,42 @@ line is recorded, or where the bucket can't be reached, the browser's own voice
 says it, preferring a natural English one (`pickVoice` in `lib/guideVoice.ts`).
 `soundtrackGuide.test.ts` holds the rules: every moment has a line, every line
 is a bridge, short and without an exclamation mark.
+
+## The exam themes
+
+Adding an exam plays its theme: a tune of three seconds or so, one for each of the 55 exams that
+can be added, starting with the cover that fills the screen (`style-guide.md` §14.6). The
+maintainer's request, 2026-12-30.
+
+| File | Role |
+| --- | --- |
+| `lib/examThemes.ts` | The score, as data: a line of notes per instrument, a word a step. Pure and tested |
+| `lib/examThemePlayer.ts` | Plays it once on `soundGraph()`, so the volume, the mute and the room are the cues' own. Fetched with the cover |
+
+**Each is a small picture of the exam.** An exam on the ladder has a tune of its own, and the
+comment above each says what it draws: Exam P's coin settles between its two sides, Exam FM's steps
+come sooner each time, Exam 5's rows get shorter down the triangle. The exams off the ladder share a
+tune the way they share a colour (`EXAM_SERIES`): the series' **opening**, then an **answer** of each
+exam's own.
+
+The rules, held by `examThemes.test.ts`:
+
+- **Every exam with a colour has a theme**, so an exam promoted to beta needs one: an answer in its
+  series, or a tune in `LADDER`.
+- **The key is C major's pentatonic**, so the plan forming (`planStroke`, `planForm`) can play over a
+  theme still ringing.
+- **No melody ends on C.** Adding an exam starts something, so the theme stays open, as `begin` does.
+- **It lands as the cover gives way**, 0.9 to 1.75 s in, and has rung out 1.6 s later.
+- **The melody sits between C4 and A5**, where a phone's speaker plays it.
+
+**Its loudness is under the bell.** Rendered through the engine in Chromium and A-weighted over a
+tenth of a second, every theme peaks 2 to 9 dB under `complete`. The bowed themes are the lowest of
+them, being even where a mallet is all peak.
+
+**When it plays.** With the cover, and without it for a reader who asked for less motion. A tap or
+key that ends the cover fades the theme. It is silent under a voice (`audioClaimed`), and the date
+card on a question page and on Today (`ExamDateAsk`) plays neither cover nor theme. The sheet closing and the page
+moving under the cover make no sound of their own (`holdFollowUps`).
 
 ## Concept Craft
 

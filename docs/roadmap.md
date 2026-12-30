@@ -1967,6 +1967,8 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 
 ## Appendix B: Revision history
 
+- **2026-12-30, a theme for each exam (X20).** The maintainer's request: an added exam plays a short
+  tune of its own with its cover, 55 in all. `sound-design.md`, "The exam themes".
 - **2026-12-29, the credential path takes the cover look (X20).** The maintainer's request: a
   designation's page is the grey ground, with a filled card for each stage. Style guide §13.7.
 - **2026-12-29, an added exam opens with its cover (X20).** The maintainer's request: the exam's

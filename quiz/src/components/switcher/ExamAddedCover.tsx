@@ -5,13 +5,14 @@
 // just met is the one they keep. Anywhere else it fades.
 //
 // When it plays and for how long is `stores/examAdded.ts`. A tap, Escape,
-// Enter or Space ends it.
+// Enter or Space ends it, and the exam's theme with it (`lib/examThemes.ts`).
 
-import { useEffect, useLayoutEffect, useRef } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
 import { ExamLogo } from '@/components/ExamLogo'
 import { CoverArt } from '@/components/ui/Cover'
 import { OverlayPortal } from '@/components/ui/OverlayPortal'
 import { examCoverHue, examCoverMotif } from '@/lib/examCover'
+import { stopExamTheme } from '@/lib/examThemePlayer'
 import { useExamAdded } from '@/stores/examAdded'
 
 const FOLD_MS = 640
@@ -33,12 +34,13 @@ export default function ExamAddedCover() {
   const exam = useExamAdded(s => s.exam)
   const leaving = useExamAdded(s => s.leaving)
   const onto = useExamAdded(s => s.onto)
-  const skip = useExamAdded(s => s.skip)
+  const leaveNow = useExamAdded(s => s.skip)
   const done = useExamAdded(s => s.done)
   const rootRef = useRef<HTMLDivElement>(null)
   const holdRef = useRef<HTMLDivElement>(null)
   const artRef = useRef<HTMLDivElement>(null)
   const labelRef = useRef<HTMLDivElement>(null)
+  const skip = useCallback(() => { stopExamTheme(); leaveNow() }, [leaveNow])
 
   // Ahead of the popup's own keys, which would close it under the art.
   useEffect(() => {

@@ -1,6 +1,6 @@
 ---
 paths:
-  - "quiz/src/lib/{sound,overlaySound,loadingSound,musicVoices,audioFocus,guide}*"
+  - "quiz/src/lib/{sound,overlaySound,loadingSound,examTheme,musicVoices,audioFocus,guide}*"
   - "quiz/src/components/{Sound,OverlaySound,LoadingSound,GuideVoice}*"
 ---
 
@@ -49,3 +49,7 @@ paths:
   "none"`, `Popup`'s `sound` prop): don't add `useSoundOnMount('open')` to a new popup. Nothing
   plays for a wrong answer — that's deliberate and pinned by a test. See
   `docs/sound-design.md`.
+
+- **An added exam plays its theme** (`lib/examThemes.ts`, played by `lib/examThemePlayer.ts`; the doc's
+  "The exam themes"). Every exam with a colour has one, so an exam promoted to beta needs an answer
+  in its series or a tune of its own: the test fails without it.

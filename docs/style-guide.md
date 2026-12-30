@@ -1787,7 +1787,7 @@ takes its classes from `components/today/todayLook.ts`, so the screen is one loo
   art that fills the screen (the maintainer, 2026-12-29). On a wide screen, or with a popup still open (the study plan
   forming, *Go to Today*), it fades. A tap, Escape, Enter or Space ends it, and a reader who
   asked for less motion doesn't see it. It is longer than §9's 700ms because it plays once an
-  exam. The date card on a question page and on Today (`ExamDateAsk`) doesn't play it: the reader
+  exam. The exam's theme plays with it (`sound-design.md`, "The exam themes"). The date card on a question page and on Today (`ExamDateAsk`) doesn't play it: the reader
   is in the middle of something.
 - **Red and green exams.** On Exam 9 the step tiles and the days studied are red, on the same
   screen as the Analytics chart's red. Not looked at in the app yet: if a red Fix mistakes tile

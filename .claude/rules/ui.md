@@ -59,7 +59,8 @@ paths:
 - **The cover look is the app's look** (roadmap X20, D64 answered 2026-12-29; style guide §13.1
   and §14.7). **Every screen is a grey ground with filled cards**, and a screen that is read is
   **paper**: white, outlined cards, put on with `.on-paper` on its root (a question and its
-  feedback, a concept, a resource, the concept popup, the PDF reader). `OUTLINE_CARD`,
+  feedback, a concept, a resource, the concept popup, the PDF reader; a concept page holding a
+  credential path goes back to the ground, `[data-pathway]`). `OUTLINE_CARD`,
   `OUTLINE_TILE` and `ListPanel` draw `.surface-card`, which is filled on the ground and an
   outline on paper, so use them and never ask which screen you are on; the names are from when
   they were outlines. `bg-ground` inside a card is a grey well. Text is black (white in dark)

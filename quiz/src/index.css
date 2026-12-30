@@ -2061,8 +2061,8 @@ summary .katex-display,
      next / prev    a tab switch: the desk slides, both sheets together
      push           deeper into a tab: a sheet is laid over from the right
      pop            back up: the top sheet is swiped off to the right
-     open / shut    between Study Guides and an exam's page on a phone: the
-                    cover they share grows down, or back up
+     open / shut    between Study Guides and an exam's page on a phone, and
+                    Practice and its Quiz screen: the cover they share grows down, or back up
      turn / return  a sheet within a page flicked off the pile, or slid back
 
    Three rules keep it one motion rather than several:
@@ -2298,7 +2298,7 @@ summary .katex-display,
 }
 
 /* ── The cover opens ──
-   Study Guides and an exam's page open on one cover, short on the first and
+   Study Guides and an exam's page (and Practice and its Quiz screen) open on one cover, short on the first and
    tall on the second, so between them on a phone nothing moves sideways: the
    cover grows down to its new height and the page moves down with its foot
    (`--paper-cover-travel`, measured in lib/viewTransition.ts). Back closes it

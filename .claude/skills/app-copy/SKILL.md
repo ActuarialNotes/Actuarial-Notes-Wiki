@@ -221,6 +221,8 @@ By screen: **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12
 **Learn** 2026-11-23 · **Sprints** 2026-12-29 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2026-12-29 · The Quiz screen's cover · *Not yet reviewed.* The top row's **Info** is now a labelled
+  button on the cover, **Question bank**, the title of the popup it opens; under *Quiz*, "289 questions".
 - 2026-12-29 · Workflows, the library · *Seen by the maintainer in a mock ("Build"); the lines are not
   yet reviewed.* Under the title: "Chain calculations together and run them on your own numbers." The
   search: "Search workflows, calculations, data". The tabs: **All**, **Yours**, **Templates**,

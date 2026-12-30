@@ -2,7 +2,7 @@ import { lazy, Suspense, useState, useEffect, useMemo, useRef, useCallback, type
 import { usePageLabel } from '@/hooks/useBack'
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { ChevronRight, Loader2 } from 'lucide-react'
-import { ExamStatusBanner } from '@/components/FloatingSearchBar'
+import questionCounts from 'virtual:question-counts'
 import { useExamProgress } from '@/contexts/examProgress'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { wikiRoute } from '@/lib/wikiRoutes'
@@ -49,6 +49,7 @@ import {
 } from '@/lib/quizBuilder'
 import {
   papersCountDetail,
+  quizCardCount,
   QUIZ_SCREEN,
   rowDuration,
   settingPills,
@@ -65,14 +66,15 @@ import { useBuilderPool } from '@/hooks/useBuilderPool'
 import { useTodaysPlanQuiz } from '@/hooks/useTodaysPlanQuiz'
 import { QuizGamesPanel } from '@/components/landing/QuizGamesPanel'
 import { GAMES_ENABLED } from '@/lib/featureFlags'
-import { PlaceTopRow, TOP_ROW_EDGES } from '@/components/nav/Places'
 import { SearchTile } from '@/components/nav/HeaderSearch'
-import { PracticeBack, PracticeHeader } from '@/components/practice/PracticeHeader'
+import { PracticeHeader } from '@/components/practice/PracticeHeader'
+import { QuizCover } from '@/components/practice/QuizCover'
 import { QuizHistoryEntry } from '@/components/practice/QuizHistoryEntry'
 import { QuizExamInfoButton } from '@/components/QuizExamInfoButton'
 import { GROUND } from '@/components/ui/OutlineCard'
+import { StickyFoot } from '@/components/ui/StickyFoot'
 import { questionPreview } from '@/lib/questionPreview'
-import { QuizCard, TriedChoices } from '@/components/practice/QuizCard'
+import { QuizCard, QuizStart, TriedChoices } from '@/components/practice/QuizCard'
 import { PaperPopup } from '@/components/practice/PaperPopup'
 import {
   DifficultyButtons,
@@ -124,11 +126,6 @@ function RowBody({ title, detail, tag }: { title: string; detail?: string; tag?:
   )
 }
 
-/**
- * The search and the profile button at the right of the Quiz screen's top
- * row, in the same order and spacing as every other page's top row, so the
- * search doesn't move between pages. A wide screen has both on the rail.
- */
 export default function Landing() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
@@ -539,6 +536,7 @@ export default function Landing() {
   )
   // Every question in the bank was published without a solution: nothing to draw a quiz from.
   const noneAnswered = examBank.length > 0 && examBank.every(q => q.no_solution)
+  const bankCount = questionCounts[topic.toLowerCase()] ?? 0
   const status = examStatus(currentExam?.progressKey, currentExam?.examId)
 
   if (hasTopic && initialMode === 'mock-exam' && !searchParams.get('autostart') && pastExamRows.length > 0) {
@@ -583,19 +581,10 @@ export default function Landing() {
   if (!hasTopic) {
     return (
       <div className={cn(GROUND, 'min-h-full')} data-testid="practice-empty">
-        <div className="mx-auto flex w-full max-w-xl flex-col px-5 pb-10 pt-3 lg:pt-8">
-          <PracticeHeader
-            title="Quiz"
-            topRow={
-              <PlaceTopRow
-                back={<PracticeBack />}
-                className={TOP_ROW_EDGES}
-                examKey={focusWithoutBank ? wikiExamIdToProgressKey(focusWithoutBank.examId) : null}
-                label={focusWithoutBank?.examLabel}
-                testId="practice-exam"
-                desk={!!focusWithoutBank}
-              />
-            }
+        <div className="mx-auto flex w-full max-w-xl flex-col px-5 pb-10 lg:pt-8">
+          <QuizCover
+            examKey={focusWithoutBank ? wikiExamIdToProgressKey(focusWithoutBank.examId) : null}
+            label={focusWithoutBank?.examLabel}
           />
           {focusWithoutBank ? (
             <div className="mt-6 flex flex-col items-start gap-4" data-testid="quiz-no-bank">
@@ -626,23 +615,20 @@ export default function Landing() {
 
   return (
     <>
-      <div className={cn(GROUND, 'min-h-full')} data-testid="practice">
-        <div className="mx-auto flex w-full max-w-xl flex-col px-5 pb-10 pt-3 lg:pt-8">
-          {/* The exam showing, where it stands on Practice's home and Today,
-              with the bank's info; then the way back to Practice and the
-              screen's name. The exam stays on a wide screen too: on a visit it
-              isn't the exam the rail names. */}
-          <PracticeHeader title="Quiz" topRow={<PlaceTopRow
-            back={<PracticeBack />}
+      <div className={cn(GROUND, 'flex min-h-full flex-col')} data-testid="practice">
+        <div className="mx-auto flex w-full max-w-xl flex-col px-5 pb-10 lg:pt-8">
+          {/* The exam showing, the way back and the bank, in the study guide's
+              shape. The exam stays on a wide screen too: on a visit it isn't
+              the exam the rail names. The count is the build's, so the cover
+              has its full height before the bank has loaded. */}
+          <QuizCover
             examKey={currentExam?.progressKey ?? ''}
             label={examLabel}
             visiting={visitingPageId}
-            testId="practice-exam"
-            className={TOP_ROW_EDGES}
-            desk
-          >
-            <SearchTile />
-            {currentExam && (
+            status={status}
+            line={bankCount > 0 ? quizCardCount(bankCount) : undefined}
+            tools={<SearchTile />}
+            actions={currentExam && (
               <QuizExamInfoButton
                 exam={currentExam.value}
                 examLabel={currentExam.label}
@@ -651,14 +637,7 @@ export default function Landing() {
                 questions={examBank}
               />
             )}
-          </PlaceTopRow>} banner={status !== 'ready' && (
-            // The study guide's line, as it stands there: full width under the
-            // top row, held at the top of the screen as the page scrolls, and
-            // Beta opening what it means over the page.
-            <div data-testid="exam-status-line" className={cn('sticky top-0 z-40 mt-2 bg-ground', TOP_ROW_EDGES, 'max-lg:px-0')}>
-              <ExamStatusBanner status={status} />
-            </div>
-          )} />
+          />
 
           {currentExam?.progressKey && (
             <Suspense fallback={null}>
@@ -707,6 +686,9 @@ export default function Landing() {
           </div>
           {GAMES_ENABLED && <div className="-mx-2 mt-6"><QuizGamesPanel /></div>}
         </div>
+        <StickyFoot className="paper-chrome-foot" testId="quiz-foot">
+          <QuizStart onStart={startQuiz} disabled={quizCount === 0} />
+        </StickyFoot>
       </div>
 
       {sheet === 'topics' && (

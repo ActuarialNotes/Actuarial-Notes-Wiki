@@ -354,6 +354,12 @@ describe('coverMove', () => {
     expect(coverMove('/wiki', '/wiki/exam/Exam+P-1+(SOA)', 'push')).toBe('open')
     expect(coverMove('/wiki/exam/Exam+P-1+(SOA)', '/wiki', 'pop')).toBe('shut')
   })
+  it('does the same between Practice and the Quiz screen', () => {
+    expect(coverMove('/', '/practice/quiz', 'push')).toBe('open')
+    expect(coverMove('/practice/quiz', '/', 'pop')).toBe('shut')
+    expect(coverMove('/', '/flashcards', 'push')).toBeNull()
+    expect(coverMove('/practice/quiz', '/papers', 'push')).toBeNull()
+  })
   it('leaves every other move as it was', () => {
     expect(coverMove('/wiki', '/wiki/resources', 'push')).toBeNull()
     expect(coverMove('/wiki/exam/A', '/wiki/exam/B', 'push')).toBeNull()

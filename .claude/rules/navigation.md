@@ -48,7 +48,7 @@ paths:
   slides the desk (`next`/`prev`); a link deeper into a tab lays a sheet over the current
   one (`push`); Back — or a link *up* the tab — swipes the top sheet off (`pop`); and within a
   page a quiz's Next/Back flicks the question off the pile or slides it back
-  (`turn`/`return`). Between Study Guides and an exam's page on a phone the shared cover grows
+  (`turn`/`return`). Between Study Guides and an exam's page, and Practice and its Quiz screen, on a phone the shared cover grows
   down or folds up instead (`open`/`shut`, `coverMove`), which needs both pages to draw their
   cover on their first frame. `paperMove` decides the move from two paths and the history action
   (`deskPlace` is the tab/depth table — add a new route there); `startViewTransition` writes

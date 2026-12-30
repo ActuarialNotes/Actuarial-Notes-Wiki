@@ -198,6 +198,23 @@ test.describe('wiki', () => {
     await expect(page).toHaveURL(/\/wiki$/)
   })
 
+  // Learn reopens Resources from Today, which leaves Today behind it: the arrow
+  // still leads to Study Guides, and the page opens on Study Guides' cover.
+  test('Resources goes back to Study Guides after a visit to Today', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await studying(page)
+    await page.goto('/wiki/resources')
+    await expect(page.getByTestId('place-cover').getByRole('heading', { name: 'Resources', level: 1 })).toBeVisible()
+    const places = page.getByTestId('place-bar')
+    await places.getByRole('link', { name: 'Today' }).click()
+    await expect(page).toHaveURL(/\/dashboard$/)
+    await places.getByRole('link', { name: 'Learn' }).click()
+    await expect(page).toHaveURL(/\/wiki\/resources$/)
+    await page.getByTestId('resources-back').click()
+    await expect(page).toHaveURL(/\/wiki$/)
+    await expect(page.getByRole('heading', { name: 'Study Guides', level: 1 })).toBeVisible()
+  })
+
   // The header's search filters the shelf in place rather than opening the
   // one search over it (stores/pageSearch.ts).
   test('the header search filters the Resources shelf in place', async ({ page }) => {

@@ -1,10 +1,14 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
-import { ChevronLeft, Search as SearchIcon, X } from 'lucide-react'
+import { useSearchParams } from 'react-router-dom'
+import { Search as SearchIcon, X } from 'lucide-react'
 import { useOwnPageSearch } from '@/stores/pageSearch'
 import { MultiSelectDropdown } from '@/components/MultiSelectDropdown'
 import { useWikiPage } from '@/hooks/useWikiPage'
-import { backLabel, useBack } from '@/hooks/useBack'
+import { useBack } from '@/hooks/useBack'
+import { useIsMobile } from '@/hooks/useIsMobile'
+import { HeaderBack } from '@/components/nav/Places'
+import { PlaceCover } from '@/components/nav/PlaceCover'
+import { LEARN_HOME_ONLY } from '@/lib/navTrail'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useExamProgress } from '@/contexts/examProgress'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
@@ -102,26 +106,20 @@ function ResourceShelfCard({
 }
 
 /**
- * The way back to Learn's home, Study Guides (`/wiki`), whose row opened this
- * page: the browser's Back when the reader came from there, else up to it.
+ * The page's top, as Study Guides': on a phone the cover, with the way back, the
+ * exam and the title on it; on a wide screen the title, with the way back beside
+ * it. The way back always leads to Study Guides, Learn's home.
  */
-function ResourcesBack() {
-  const back = useBack({ to: '/wiki', label: 'Study Guides' })
-  const label = back.fromTrail ? backLabel(back) : 'Back to Study Guides'
-  // On a phone it stands in the top row; on a wide screen, beside the title.
-  const { setHeaderBack } = useWikiPage()
-  useEffect(() => { setHeaderBack(back) }, [back, setHeaderBack])
+function ResourcesHeader() {
+  const phone = useIsMobile(1023)
+  const back = useBack({ to: '/wiki', label: 'Study Guides' }, LEARN_HOME_ONLY)
+  const arrow = <HeaderBack back={back} restoreScroll testId="resources-back" />
+  if (phone) return <PlaceCover title="Resources" className="-mt-8" back={arrow} />
   return (
-    <Link
-      to={back.to}
-      onClick={back.onLinkClick}
-      aria-label={label}
-      title={label}
-      data-testid="resources-back"
-      className="-ml-3 flex max-lg:hidden h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-    >
-      <ChevronLeft className="h-6 w-6" strokeWidth={2.5} aria-hidden="true" />
-    </Link>
+    <header className="flex items-center gap-1">
+      {arrow}
+      <h1 className="truncate text-display font-bold tracking-tight">Resources</h1>
+    </header>
   )
 }
 
@@ -353,10 +351,7 @@ export default function WikiResources() {
 
   return (
     <div className="space-y-6">
-      <header className="flex items-center gap-1">
-        <ResourcesBack />
-        <h1 className="truncate text-2xl font-bold tracking-tight">Resources</h1>
-      </header>
+      <ResourcesHeader />
 
       {searching && (
         <div

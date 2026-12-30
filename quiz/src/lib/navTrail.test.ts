@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  LEARN_HOME_ONLY,
   backTarget,
   emptyTrail,
   entryLabel,
@@ -109,17 +110,16 @@ describe('backTarget', () => {
   })
 
   it('leads only where the page allows, else nowhere', () => {
-    const onlyWiki = { only: (path: string) => path.split(/[?#]/)[0] === '/wiki' }
     const fromDashboard = walk([
       [0, 'a', '/dashboard', 'POP'],
       [1, 'b', '/wiki/exam/exam-p-1', 'PUSH'],
     ])
-    expect(backTarget(fromDashboard, onlyWiki)).toBeNull()
+    expect(backTarget(fromDashboard, LEARN_HOME_ONLY)).toBeNull()
     const fromList = walk([
       [0, 'a', '/wiki?body=cas', 'POP'],
       [1, 'b', '/wiki/exam/exam-p-1', 'PUSH'],
     ])
-    expect(backTarget(fromList, onlyWiki)).toEqual({
+    expect(backTarget(fromList, LEARN_HOME_ONLY)).toEqual({
       delta: -1,
       entry: { key: 'a', path: '/wiki?body=cas' },
     })

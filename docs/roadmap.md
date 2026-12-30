@@ -495,9 +495,10 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   answer is shown that the file doesn't support (columns are matched by name, and an example's
   answer isn't shown beside the reader's file); and the app says what happened to a file (Total rows
   left out, spreadsheet files refused, a step that took nothing says what it needs).
+  Built 2026-12-30: an empty table or triangle offers the reader's own file first (item 51).
   **Proposed, in order:** ask for the data first; show what the file was read as; read
   triangles with "12 mo" headers, title rows or as a list; choose a goal and get every step;
-  offer the reader's own file first and keep data in one place; swap the "filled in" popup for a
+  keep data in one place; swap the "filled in" popup for a
   line that says what changed, with Undo; put the answer at the top. Four of the 100 change a
   decision and need the maintainer's yes (its items 20, 35, 71 and 94).
 

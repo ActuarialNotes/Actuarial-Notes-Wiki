@@ -441,8 +441,8 @@ function Fillers({ at, connect, plain = false, children }: { at: string; connect
   return (
     <div className="flex flex-wrap items-center gap-2 pb-1.5" data-testid="step-fillers" data-for={at}>
       {drawn.map(w => <button key={w.label} type="button" onClick={w.onUse} className={plain ? LINK : PILL}>{w.label}</button>)}
-      {/* A tool by itself names one step that could fill the input, and the rest are a tap away. */}
-      {plain && connect && drawn.length > 0 && (connect.choices?.(at) ?? 0) > 1 && <UseAnother at={at} connect={connect} />}
+      {/* One way is named, and the rest are a tap away. */}
+      {connect && drawn.length > 0 && (ways.length > 1 || (plain && (connect.choices?.(at) ?? 0) > 1)) && <UseAnother at={at} connect={connect} />}
       {children}
     </div>
   )

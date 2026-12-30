@@ -144,10 +144,13 @@ export type Filler =
   | { kind: 'csv' }
 
 /**
- * The way drawn under an input nothing fills yet: the nearest step above that
- * can, else a tool that could, else a CSV for a table. A file of the reader's
- * that no column could be matched in is offered first, to choose from. Typing is not offered:
- * the box is there to type in. Every other way is behind the input's own popup.
+ * The ways to fill an input nothing fills yet, the one to draw first. For a
+ * whole table or triangle that is the reader's own data: a file here that fits,
+ * else uploading one, with a tool that could make it after. For any other
+ * input it is the nearest step above that can fill it, else a tool that could.
+ * A file of the reader's that no column could be matched in is offered first,
+ * to choose from. Typing is not offered: the box is there to type in. Every
+ * other way is behind the input's own popup.
  */
 export function fillers(wf: Workflow, id: string, key: string, resolve?: WorkflowResolver): Filler[] {
   const step = stepOf(wf, id)
@@ -163,12 +166,17 @@ export function fillers(wf: Workflow, id: string, key: string, resolve?: Workflo
   }
   const near = [...here].sort((a, b) => far(a) - far(b))
   const grid = field.kind === 'table' || field.kind === 'triangle'
-  const use = near.find(h => h.via !== 'table') ?? (grid ? near.find(h => h.via === 'table' && h.guessed) : undefined)
-  const first: Filler | null = use ? { kind: 'use', from: use }
-    : add.length ? { kind: 'add', tool: add[0].tool, source: add[0].source }
-      : grid ? { kind: 'csv' } : null
+  const fits = grid ? near.find(h => h.via === 'table' && h.guessed) : undefined
+  const made = near.find(h => h.via !== 'table')
+  // A column is one step's to fill; a whole table or triangle is data, and the reader's comes before any tool's.
+  const whole = grid && inputKey(key).column === undefined
+  const use = whole ? fits ?? made : made ?? fits
+  const tool: Filler[] = add.length ? [{ kind: 'add', tool: add[0].tool, source: add[0].source }] : []
+  const ways: Filler[] = use ? [{ kind: 'use', from: use }]
+    : whole ? [{ kind: 'csv' }, ...tool]
+      : tool.length ? tool : grid ? [{ kind: 'csv' }] : []
   // A choice is already a row that opens its options, and left as it is it isn't still to do.
-  if (field.kind === 'choice') return first?.kind === 'use' ? [first] : []
+  if (field.kind === 'choice') return use ? ways : []
   // Its columns are chosen together, so it is offered once, under the first number the table needs.
   const { column } = inputKey(key)
   const lead = field.kind === 'table' && (column === undefined || column === field.columns.find(c => marksDefault(field, c.key))?.key)
@@ -176,7 +184,7 @@ export function fillers(wf: Workflow, id: string, key: string, resolve?: Workflo
     const from = stepOf(wf, h.step)
     return h.via === 'table' && from?.ref === CSV_DATA && !!from.csv && !triangleShaped(from.csv)
   }) : undefined
-  return [...(file ? [{ kind: 'columns' as const, from: file }] : []), ...(first && !(file && first.kind === 'csv') ? [first] : [])]
+  return file ? [{ kind: 'columns', from: file }, ...ways.filter(w => w.kind !== 'csv')] : ways
 }
 
 /** Is there anything to choose between for an input, past typing it? */

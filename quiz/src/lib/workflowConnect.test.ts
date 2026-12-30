@@ -105,8 +105,8 @@ describe('where an input can come from', () => {
   it('offers two ways at most under an input nothing fills', () => {
     const wf = review()
     expect(fillers(wf, 'n4', 'rows.expected')).toMatchObject([{ kind: 'add', tool: { id: EC } }])
-    // A tool that builds a triangle comes before a CSV, which stays in the input's popup.
-    expect(fillers(wf, 'n1', 'triangle')).toMatchObject([{ kind: 'add', tool: { id: 'reserving.claim_triangle' } }])
+    // The reader's own triangle comes before a tool that builds one.
+    expect(fillers(wf, 'n1', 'triangle')).toMatchObject([{ kind: 'csv' }, { kind: 'add', tool: { id: 'reserving.claim_triangle' } }])
     const withCsv = addStep(wf, csv, 1).workflow
     expect(fillers(withCsv, 'n1', 'triangle')[0]).toMatchObject({ kind: 'use', from: { step: 'n5' } })
     expect(fillers(unlink(wf, 'n4', ['rows.cdf'], 1), 'n4', 'rows.cdf')[0]).toMatchObject({ kind: 'use', from: { step: 'n2' } })

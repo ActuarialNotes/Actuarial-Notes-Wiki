@@ -767,6 +767,25 @@ test.describe('workflows', () => {
     await expect(step(page, 'Age-to-Age Factors')).toContainText('Uses claims.csv')
   })
 
+  test('offers the reader’s own triangle before a tool that builds one', async ({ page }) => {
+    await openTemplate(page, 'reserve-review')
+    await step(page, 'Age-to-Age Factors').click()
+    const panel = page.getByTestId('workflow-step-panel')
+    await expect(panel.getByRole('button', { name: 'Upload a CSV' })).toBeVisible()
+    // The tool that builds one is a tap away.
+    await panel.getByTestId('step-use-another').click()
+    await expect(page.getByTestId('workflow-source-add')).toContainText(['Triangle from Claim Listing'])
+    await page.keyboard.press('Escape')
+
+    await page.getByTestId('workflow-add').click()
+    await page.getByTestId('workflow-add-data').click()
+    await page.getByTestId('workflow-csv-input').setInputFiles(TRIANGLE)
+    await step(page, 'Age-to-Age Factors').click()
+    await panel.getByRole('button', { name: 'Use claims.csv' }).click()
+    await page.keyboard.press('Escape')
+    await expect(step(page, 'Age-to-Age Factors')).toContainText('Uses claims.csv')
+  })
+
   test('says which steps use one before deleting it, and can keep their numbers', async ({ page }) => {
     await openTemplate(page, 'reserve-review')
     const answer = step(page, 'Chain Ladder').getByTestId('workflow-step-value')

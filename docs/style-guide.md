@@ -603,9 +603,11 @@ is **the** exam row, shared by both. The exam's colour is on its logo and nowher
 row; its Beta and In Development tags are outlined words, as the exam switcher draws them.
 
 **A series is joined.** On Add an exam and Browse all exams, a fellowship's practice area (GH 101,
-201, 301) has its name over it and a 2px line in the text colour from each logo to the next
-(`components/switcher/SeriesList.tsx`); the hairlines between its rows start under the text, clear
-of the line. The line says the exams belong together, not that one must be passed before the next.
+201, 301) is a card with its name over it and a 2px line in the text colour from each logo to the
+next (`ExamCards` in `components/switcher/SeriesList.tsx`); the hairlines between its rows start
+under the text, clear of the line. A credential's name is 20px bold over its cards, a series' 15px
+bold, as a group's in Settings. In development is the last row of the card it follows, or a card of
+its own after a series. The line says the exams belong together, not that one must be passed before the next.
 
 ### 7.2b Note cards — the Examiner's report shape
 
@@ -1183,6 +1185,8 @@ the `--answer-*` tokens.
 - **The main action** is `Button` at `size="main"`: 58px, fully rounded, the inverted solid.
   **One per screen.**
 - **Anything else pressable** is `variant="edge"`: a 1.5px outline in the text colour.
+- **A switch between choices** (Light and Dark, SOA, CAS and CIA) has a 1px outline in the line colour
+  round it and the chosen one filled.
 - A selected option in a list (a session length) takes a 2px outline in the text colour and
   the `CheckMark` in `text-foreground`; the others are outlined in the line colour.
 - Touch targets are 44px or more. Nothing is set under 13px. A big figure (34–64px, bold) has
@@ -1571,6 +1575,9 @@ Both are drawn by classes in `index.css` (2026-12-28, roadmap X19).
 - **Row hairlines.** The line between two rows is one device pixel, so half a CSS pixel on a sharp
   screen: `hair-b` on a row's bottom border (`OUTLINE_ROW_RULE`), `hair-before` on the line a
   `ListRow` draws above itself. A card's outline keeps its full pixel.
+- **A card of rows** is `ROW_CARD` (`components/ui/OutlineCard.tsx`): Settings' and You's groups, the
+  exam lists, Past papers. It draws the line over every row but the first (`.row-lines`), from where
+  the row's words start: a row that opens on a tile sets `--row-inset`, and `Row` does it for you.
 - **Inset.** A `ListRow`'s line starts where its words start. A row parted by `OUTLINE_ROW_RULE`
   still runs the card's full width: its rows don't share one text edge, so each list has to be
   inset by hand.
@@ -1830,8 +1837,8 @@ black and at full contrast; filled cards are fine everywhere.*
   screen keeps their search bar.
 - **A tool's page is one filled card** on the ground, so a box to type in is grey on white
   (§13.17). Its search bar and breadcrumb are unchanged.
-- **Rows that go somewhere are in a card**: About, the Quiz screen's Sample questions and
-  Quiz history, Search's Browse and Recent, Tools' Data Sources and Clips, an exam page's
+- **Rows that go somewhere are in a card**: About, Add an exam and Browse all exams, Past papers,
+  the Quiz screen's Sample questions and Quiz history, Search's Browse and Recent, Tools' Data Sources and Clips, an exam page's
   folding rows. Settings' rows have icon tiles, as You's do.
 - **Not done yet:** Data Sources' cover (its top bar opens results of its own); a workflow's
   cards are still `OUTLINE_TILE` by name. `FilledCard` and `todayLook.ts` draw the same surface

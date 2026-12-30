@@ -5,7 +5,7 @@ import { AnswerDot } from '@/components/AnswerDot'
 import { ExamLogo } from '@/components/ExamLogo'
 import { PaperPopup, PaperResultBar } from '@/components/practice/PaperPopup'
 import { PracticeHeader } from '@/components/practice/PracticeHeader'
-import { GROUND } from '@/components/ui/OutlineCard'
+import { GROUND, ROW_CARD } from '@/components/ui/OutlineCard'
 import { usePageLabel } from '@/hooks/useBack'
 import { useExamQuestions } from '@/hooks/useAllQuestions'
 import { useExamPassRates } from '@/hooks/useExamPassRates'
@@ -34,7 +34,7 @@ import { usePracticeOverlay } from '@/stores/practiceOverlay'
 // no Start.
 
 const ROW =
-  'flex min-h-[60px] w-full items-center gap-3.5 border-b border-border text-left ' +
+  'flex min-h-[60px] w-full items-center gap-3.5 text-left ' +
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring'
 
 export default function PastPapers() {
@@ -137,7 +137,7 @@ export default function PastPapers() {
           lead={exam && <ExamLogo examKey={exam.progressKey} size="md" />}
         />
 
-        <ul className="mt-5 flex flex-col" aria-label={`${examLabel} ${title.toLowerCase()}`}>
+        <ul className={cn(ROW_CARD, 'mt-5')} aria-label={`${examLabel} ${title.toLowerCase()}`}>
           {fold.recent.map(paperRow)}
           {fold.older.length > 0 && (
             <li>
@@ -155,7 +155,7 @@ export default function PastPapers() {
                   aria-hidden="true"
                 />
               </button>
-              {olderOpen && <ul className="flex flex-col">{fold.older.map(paperRow)}</ul>}
+              {olderOpen && <ul className="row-lines-all flex flex-col">{fold.older.map(paperRow)}</ul>}
             </li>
           )}
         </ul>

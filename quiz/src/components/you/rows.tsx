@@ -9,7 +9,7 @@ import { useExamFamily } from '@/components/nav/PlaceCover'
 import { IconTile } from '@/components/ui/IconTile'
 import { useBack } from '@/hooks/useBack'
 import { RESTORE_SCROLL } from '@/lib/routeScrollMemory'
-import { GROUND, OUTLINE_TILE } from '@/components/ui/OutlineCard'
+import { GROUND, ROW_CARD } from '@/components/ui/OutlineCard'
 import { cn } from '@/lib/utils'
 import { holdFollowUps } from '@/lib/soundEngine'
 import type { SoundEvent } from '@/lib/soundConfig'
@@ -63,7 +63,7 @@ export function RowGroup({ title, label, children }: { title?: string; label?: s
   return (
     <section className="flex flex-col" aria-label={title ?? label}>
       {title && <h2 className="mb-1 text-[15px] font-bold">{title}</h2>}
-      <div className={cn(OUTLINE_TILE, 'flex flex-col divide-y divide-border px-4')}>{children}</div>
+      <div className={ROW_CARD}>{children}</div>
     </section>
   )
 }
@@ -72,6 +72,8 @@ export function RowGroup({ title, label, children }: { title?: string; label?: s
 const ROW_SOUND_COVERS_MS = 600
 
 const ROW = 'flex min-h-[56px] w-full items-center gap-3.5 text-left'
+/** A row that opens on a 32px tile: the line over it starts under its label. */
+const TILE_INSET = '[--row-inset:46px]'
 
 /** A row that goes somewhere or opens something: its label, its value, a chevron. */
 export function Row({
@@ -93,6 +95,7 @@ export function Row({
    */
   sound?: SoundEvent
 }) {
+  const row = cn(ROW, (leading || icon) && TILE_INSET)
   const inner = (
     <>
       {leading ?? (icon && <IconTile icon={icon} tone="soft" size="sm" />)}
@@ -108,7 +111,7 @@ export function Row({
     return (
       <Link
         to={to}
-        className={cn(ROW, FOCUS)}
+        className={cn(row, FOCUS)}
         data-testid={testId}
         data-sound={sound}
         onClick={sound ? () => holdFollowUps(ROW_SOUND_COVERS_MS) : undefined}
@@ -119,12 +122,12 @@ export function Row({
   }
   if (onClick) {
     return (
-      <button type="button" onClick={onClick} aria-haspopup="dialog" className={cn(ROW, FOCUS)} data-testid={testId}>
+      <button type="button" onClick={onClick} aria-haspopup="dialog" className={cn(row, FOCUS)} data-testid={testId}>
         {inner}
       </button>
     )
   }
-  return <div className={ROW} data-testid={testId}>{inner}</div>
+  return <div className={row} data-testid={testId}>{inner}</div>
 }
 
 /** The switch as drawn: on is filled in the text colour, off is its outline. */
@@ -163,7 +166,7 @@ export function SwitchRow({
       data-sound={sound}
       data-testid={testId}
       onClick={() => onChange(!on)}
-      className={cn(ROW, FOCUS)}
+      className={cn(ROW, icon && TILE_INSET, FOCUS)}
     >
       {icon && <IconTile icon={icon} tone="soft" size="sm" />}
       <span className="min-w-0 flex-1 truncate text-[17px] font-medium">{label}</span>
@@ -186,10 +189,10 @@ export function ChoiceRow<T extends string>({
   sound?: SoundEvent
 }) {
   return (
-    <div className={ROW}>
+    <div className={cn(ROW, icon && TILE_INSET)}>
       {icon && <IconTile icon={icon} tone="soft" size="sm" />}
       <span className="min-w-0 flex-1 truncate text-[17px] font-medium">{label}</span>
-      <span role="group" aria-label={label} className="flex shrink-0 gap-1 rounded-full border-[1.5px] border-foreground p-[3px]">
+      <span role="group" aria-label={label} className="flex shrink-0 gap-1 rounded-full border border-border p-[3px]">
         {options.map(option => {
           const on = option.value === value
           return (

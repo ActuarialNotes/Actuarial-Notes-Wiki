@@ -6,6 +6,7 @@ import { useTodayAnsweredQuestions } from '@/hooks/useTodayAnsweredQuestions'
 import type { ConceptMasteryRecord } from '@/lib/mastery'
 import type { Question } from '@/lib/parser'
 import { planConceptsToday, planDoneConceptSlugs } from '@/lib/planCompletion'
+import { syllabusForBank } from '@/lib/practiceExam'
 import { questionsOnConcepts, todayConceptChips, todaysPlanSelection } from '@/lib/quizBuilder'
 import { minQuestionsToCoverConcepts, todayISO } from '@/lib/studyPlan'
 import type { WikiExamSyllabus } from '@/lib/wikiParser'
@@ -37,7 +38,7 @@ export function useTodaysPlanQuiz({
   inLevels: (q: Question) => boolean
 }) {
   const syllabusForTopic = useMemo(
-    () => syllabi.find(s => s.examTopic === topic || s.examLabel === topic) ?? null,
+    () => syllabusForBank(syllabi, topic),
     [syllabi, topic],
   )
 

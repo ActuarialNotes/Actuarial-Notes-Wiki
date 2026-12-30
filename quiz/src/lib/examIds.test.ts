@@ -11,6 +11,7 @@ import { readdirSync, readFileSync } from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import { EXAM_ID_TO_LABEL, EXAM_LABEL_TO_ID, RESETTABLE_EXAMS, bankLabelFor, labelsForExamId, questionExamLabel } from './examIds'
+import { syllabusForBank } from './practiceExam'
 import { parseExamMetadata, wikiExamIdToProgressKey } from './wikiParser'
 import { isSyllabusPage } from './wikiParser'
 
@@ -132,5 +133,21 @@ describe('questionExamLabel', () => {
   it('falls back to the syllabus topic for an exam with no question bank', () => {
     expect(questionExamLabel({ examId: '6T', examTopic: 'Regulation and Financial Reporting (International)' }))
       .toBe('Regulation and Financial Reporting (International)')
+  })
+})
+
+describe('an exam’s name and its bank', () => {
+  // The syllabus carries the name a reader sees, which for these isn't the bank's label.
+  const syllabi = ['ACIA-CAPSTONE|ACIA Capstone Exam', 'DISC-DA|Data and Analytics', 'P-1|Probability']
+    .map(current => ({ ...parseExamMetadata(`<div data-current="${current}">`)!, topics: [], resources: [] }))
+
+  it('names the Capstone and a DISC as their pages do', () => {
+    expect(syllabi.map(s => s.examLabel)).toEqual(['ACIA Capstone Exam', 'DISC-DA', 'Exam P'])
+  })
+
+  it('still finds each syllabus by its bank label', () => {
+    expect(syllabusForBank(syllabi, 'Exam ACIA-CAPSTONE')?.examId).toBe('ACIA-CAPSTONE')
+    expect(syllabusForBank(syllabi, 'Exam DISC-DA')?.examId).toBe('DISC-DA')
+    expect(syllabusForBank(syllabi, 'Probability')?.examId).toBe('P-1')
   })
 })

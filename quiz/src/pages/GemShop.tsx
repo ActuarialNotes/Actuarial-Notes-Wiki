@@ -472,7 +472,7 @@ export default function GemShop() {
         {/* The shelf. */}
         <div className="flex flex-col gap-4">
           <div className="flex flex-wrap items-center gap-2">
-          <div role="group" aria-label="Shelf" className="flex gap-1 self-start rounded-full border-[1.5px] border-foreground p-[3px]">
+          <div role="group" aria-label="Shelf" className="flex gap-1 self-start rounded-full border border-border p-[3px]">
             {STORE_TABS.map(tab => {
               const on = shownTab === tab.value
               return (

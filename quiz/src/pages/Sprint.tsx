@@ -7,7 +7,7 @@ import { MarksBar } from '@/components/sprint/MarksBar'
 import { Formula, MathLabel, plainLabel, SkillRow } from '@/components/sprint/SprintParts'
 import { StreakCompleteOverlay } from '@/components/StreakCompleteOverlay'
 import { Button } from '@/components/ui/button'
-import { GROUND, OUTLINE_TILE } from '@/components/ui/OutlineCard'
+import { GROUND, OUTLINE_TILE, ROW_CARD } from '@/components/ui/OutlineCard'
 import { StickyFoot } from '@/components/ui/StickyFoot'
 import { sprintSet, type SprintSet, type SprintSkill } from '@/data/sprintSkills'
 import { useAuth } from '@/hooks/useAuth'
@@ -416,7 +416,7 @@ function Leave() {
 
 /** A calculation to fix; a tap opens its concept's page, where it has one. */
 function MissedRow({ answer: { name, concept, worked }, concepts }: { answer: SprintAnswer; concepts: string[] }) {
-  const row = 'flex min-h-[60px] w-full items-center gap-3 border-b border-border py-2.5 text-left'
+  const row = 'flex min-h-[60px] w-full items-center gap-3 py-2.5 text-left'
   const body = (
     <span className="min-w-0 flex-1">
       <span className="block text-base font-medium leading-snug">{name}</span>
@@ -479,7 +479,7 @@ function Results({ title, best, sprint, before, record, streakDue, slowest, onAg
         {missed.length > 0 && (
           <section className="mt-7">
             <h2 className="text-lg font-bold">To fix</h2>
-            <ul>
+            <ul className={cn(ROW_CARD, 'mt-2')}>
               {missed.map((a, i) => <MissedRow key={i} answer={a} concepts={missedConcepts} />)}
             </ul>
           </section>
@@ -488,7 +488,7 @@ function Results({ title, best, sprint, before, record, streakDue, slowest, onAg
         {rows.length > 0 && (
           <section className="mt-7">
             <h2 className="text-lg font-bold">Your times</h2>
-            <ul>
+            <ul className={cn(ROW_CARD, 'mt-2')}>
               {rows.map(s => (
                 <SkillRow key={s.id} name={s.name} times={record.times[s.id]} before={skillSeconds(before.times[s.id])} />
               ))}

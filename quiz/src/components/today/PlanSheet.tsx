@@ -10,7 +10,7 @@ import { CalendarDays, Flag, ListOrdered, Palmtree, RefreshCw } from 'lucide-rea
 import { Button } from '@/components/ui/button'
 import { Popup, PopupFoot, PopupTitle } from '@/components/ui/Popup'
 import { Row } from '@/components/you/rows'
-import { OUTLINE_TILE } from '@/components/ui/OutlineCard'
+import { ROW_CARD } from '@/components/ui/OutlineCard'
 import { RowTile } from '@/components/ui/infoRows'
 import { PlanForming } from '@/components/switcher/PlanForming'
 import { ExamDateStep, ReadyDateStep, StrategyStep, type ExamChoice } from '@/components/switcher/AddExamFlow'
@@ -18,7 +18,6 @@ import { RestAdvice } from '@/components/today/RestAdvice'
 import type { StudyPlan, StudyPlanConfig, TargetStrengthLevel } from '@/lib/studyPlan'
 import { STRATEGY_LABEL } from '@/lib/studyPlanOrder'
 import { nextVacationDay, vacationSummary, vacationTester } from '@/lib/studyVacation'
-import { cn } from '@/lib/utils'
 
 /** How long a run of study days goes before the sheet suggests a day off. */
 export const REST_NUDGE_DAYS = 14
@@ -81,7 +80,7 @@ export function PlanSheet({
         <p className="text-[15px]">{examLabel}</p>
       </div>
 
-      <div className={cn(OUTLINE_TILE, 'flex flex-col divide-y divide-border px-4')}>
+      <div className={ROW_CARD}>
         <Row leading={<RowTile><CalendarDays strokeWidth={2.25} /></RowTile>} label="Exam date" value={examDate ? shortDate(examDate) : 'Not set'} onClick={onExamDate} testId="plan-exam-date" />
         <Row
           leading={<RowTile><Flag strokeWidth={2.25} /></RowTile>}

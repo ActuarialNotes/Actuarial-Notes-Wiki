@@ -17,6 +17,13 @@ export const OUTLINE_CARD = 'surface-card corner-card rounded-[22px] text-foregr
 export const OUTLINE_TILE = 'surface-card corner-tile rounded-[18px] text-foreground'
 
 /**
+ * A card of rows (Settings' groups, the exam lists): a hairline over every row
+ * but the first (`.row-lines`, index.css). A row that opens on a tile sets
+ * `--row-inset`, so its line starts where its words do.
+ */
+export const ROW_CARD = `${OUTLINE_TILE} row-lines flex flex-col px-4`
+
+/**
  * What a tile that is a link or a button adds: more lift under the pointer or
  * a press (on paper, the outline steps up to the text colour), and the focus
  * ring is the app's.

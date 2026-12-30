@@ -1,5 +1,5 @@
 // A place's cover (style guide §14.6): on a phone, the top of Practice, Learn
-// and Apply is a short cover in the colour of the exam in focus, holding the
+// (Study Guides and Resources) and Apply is a short cover in the colour of the exam in focus, holding the
 // place's own top row in glass and its title. It stands where the row and the
 // title stood, so it costs the screen no height. On a wide screen the rail
 // carries the exam and the reader, and the title is plain text on the ground.

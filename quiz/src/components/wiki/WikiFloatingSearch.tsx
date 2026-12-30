@@ -11,7 +11,7 @@ import { HeaderBack, PlaceHeader } from '@/components/nav/Places'
 import type { Back } from '@/hooks/useBack'
 import { useIsMobile } from '@/hooks/useIsMobile'
 import { ExamStatusBanner, FloatingSearchBar, FloatingSearchStrip } from '@/components/FloatingSearchBar'
-import type { WikiEntryRef } from '@/lib/wikiRoutes'
+import { RESOURCES_ROUTE, type WikiEntryRef } from '@/lib/wikiRoutes'
 import { ScrollUpBar } from '@/components/wiki/ScrollUpBar'
 
 interface WikiFloatingSearchProps {
@@ -35,9 +35,9 @@ interface WikiFloatingSearchProps {
 
 export function WikiFloatingSearch({ pageTitle, pageIcon, pageTitleBadge, backLink, headerBack, isInDevelopment, isBeta }: WikiFloatingSearchProps) {
   const phone = useIsMobile(1023)
-  // Study Guides' home and an exam's page draw the row themselves, on their cover (components/nav/PlaceCover.tsx, pages/wiki/WikiExam.tsx).
+  // Study Guides' home, Resources and an exam's page draw the row themselves, on their cover (components/nav/PlaceCover.tsx, pages/wiki/WikiExam.tsx).
   const { pathname } = useLocation()
-  const cover = pathname === '/wiki' || pathname.startsWith('/wiki/exam/')
+  const cover = pathname === '/wiki' || pathname === RESOURCES_ROUTE || pathname.startsWith('/wiki/exam/')
   const banner = pageTitle
     ? <ExamStatusBanner status={isInDevelopment ? 'development' : isBeta ? 'beta' : 'ready'} />
     : null

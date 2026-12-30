@@ -1790,7 +1790,7 @@ black and at full contrast; filled cards are fine everywhere.*
 |---|---|---|
 | Grey ground, filled cards | Every screen that is not paper (§13.1) | `OUTLINE_CARD`, `OUTLINE_TILE`, `ListPanel` |
 | Paper: white, outlined cards | A question and its feedback, a concept, a resource, the concept popup, the PDF reader | `.on-paper` |
-| A place's cover, on a phone | Practice, Learn's home and Apply, as Today has | `components/nav/PlaceCover.tsx` |
+| A place's cover, on a phone | Practice, Learn's home, Resources and Apply, as Today has | `components/nav/PlaceCover.tsx` |
 | Icon tiles in the colour of the exam in focus | The cards of Practice's and Apply's homes (`PlaceCard`, solid), the rows of Learn's Explore list and of You (soft) | `IconTile`, `useExamFamily()` on the screen's root |
 | You's rows as grouped cards | `/you` | `RowGroup`, with `Row`'s `icon` |
 
@@ -1821,6 +1821,9 @@ black and at full contrast; filled cards are fine everywhere.*
 - **The Store and Tools open on a cover on a phone** (2026-12-29): `PlaceCover` with a back
   arrow and the search in glass under the title (`components/nav/CoverSearch.tsx`). A wide
   screen keeps their search bar.
+- **Resources opens on Study Guides' cover on a phone** (2026-12-29): `PlaceCover` with a back
+  arrow, the filters on the ground under it. Its arrow, like an exam page's, always leads to
+  Study Guides (`LEARN_HOME_ONLY` in `lib/navTrail.ts`), never to the place the reader came from.
 - **A tool's page is one filled card** on the ground, so a box to type in is grey on white
   (§13.17). Its search bar and breadcrumb are unchanged.
 - **Rows that go somewhere are in a card**: About, the Quiz screen's Sample questions and

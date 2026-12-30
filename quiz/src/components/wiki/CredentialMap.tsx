@@ -17,7 +17,8 @@ import { loadGuideBody, type GuideBody } from '@/lib/bodyFilter'
 import type { WikiEntryRef } from '@/lib/wikiRoutes'
 import { cn } from '@/lib/utils'
 import { CREDENTIAL_PATHS } from '@/data/credentialPaths'
-import { ItemRow, PageLink } from '@/components/wiki/CredentialPath'
+import { InExamFamily, ItemRow, PageLink } from '@/components/wiki/CredentialPath'
+import { OUTLINE_CARD } from '@/components/ui/OutlineCard'
 
 type OpenRef = (ref: WikiEntryRef, e: MouseEvent<HTMLAnchorElement>) => void
 
@@ -115,77 +116,83 @@ export function CredentialMap({ onOpen }: { onOpen: OpenRef }) {
     <section
       data-credential-map=""
       aria-label="Actuarial credentials, by society"
-      className="not-prose my-6 first:mt-0 rounded-[22px] border border-border p-4 sm:p-5"
+      className="not-prose space-y-4"
     >
-      <div className="relative mx-auto w-full max-w-md" style={{ aspectRatio: `${W} / ${H}` }}>
-        <svg
-          viewBox={`0 0 ${W} ${H}`}
-          preserveAspectRatio="none"
-          className="absolute inset-0 h-full w-full overflow-visible"
-          aria-hidden="true"
-        >
-          {EDGES.map(e => {
-            const on = !e.credit && lit.has(e.from) && lit.has(e.to)
+      <div className={cn(OUTLINE_CARD, 'p-4 sm:p-5')}>
+        <div className="relative mx-auto w-full max-w-md" style={{ aspectRatio: `${W} / ${H}` }}>
+          <svg
+            viewBox={`0 0 ${W} ${H}`}
+            preserveAspectRatio="none"
+            className="absolute inset-0 h-full w-full overflow-visible"
+            aria-hidden="true"
+          >
+            {EDGES.map(e => {
+              const on = !e.credit && lit.has(e.from) && lit.has(e.to)
+              return (
+                <path
+                  key={`${e.from}-${e.to}`}
+                  d={edgePath(e)}
+                  fill="none"
+                  vectorEffect="non-scaling-stroke"
+                  strokeWidth={on ? 2.5 : 1.5}
+                  strokeDasharray={e.credit ? '4 4' : undefined}
+                  className={on ? 'stroke-foreground' : 'stroke-border'}
+                />
+              )
+            })}
+          </svg>
+          {ROW_LABELS.map(r => (
+            <span
+              key={r.body}
+              className="absolute right-0 -translate-y-1/2 text-[13px] font-bold text-foreground"
+              style={{ top: `${(r.y / H) * 100}%` }}
+            >
+              {r.body}
+            </span>
+          ))}
+          {NODES.map(n => {
+            const on = lit.has(n.id)
+            const sel = isSelected(n)
             return (
-              <path
-                key={`${e.from}-${e.to}`}
-                d={edgePath(e)}
-                fill="none"
-                vectorEffect="non-scaling-stroke"
-                strokeWidth={on ? 2.5 : 1.5}
-                strokeDasharray={e.credit ? '4 4' : undefined}
-                className={on ? 'stroke-foreground' : 'stroke-border'}
-              />
+              <button
+                key={n.id}
+                type="button"
+                onClick={() => choose(n)}
+                aria-pressed={sel}
+                aria-label={n.stage === 0 ? `${n.label}: ${CREDENTIAL_PATHS[n.body].stages[0].title}` : n.label}
+                className={cn(
+                  'absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border-[1.5px] px-2.5 py-1 text-[13px] font-semibold transition-colors',
+                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-[hsl(var(--surface))]',
+                  on ? 'border-foreground bg-foreground text-background' : 'border-border bg-[hsl(var(--surface))] text-foreground hover:border-foreground',
+                  sel && 'ring-2 ring-foreground ring-offset-2 ring-offset-[hsl(var(--surface))]',
+                )}
+                style={{ left: `${(n.x / W) * 100}%`, top: `${(n.y / H) * 100}%` }}
+              >
+                {n.label}
+              </button>
             )
           })}
-        </svg>
-        {ROW_LABELS.map(r => (
-          <span
-            key={r.body}
-            className="absolute right-0 -translate-y-1/2 text-[13px] font-bold text-foreground"
-            style={{ top: `${(r.y / H) * 100}%` }}
-          >
-            {r.body}
-          </span>
-        ))}
-        {NODES.map(n => {
-          const on = lit.has(n.id)
-          const sel = isSelected(n)
-          return (
-            <button
-              key={n.id}
-              type="button"
-              onClick={() => choose(n)}
-              aria-pressed={sel}
-              aria-label={n.stage === 0 ? `${n.label}: ${CREDENTIAL_PATHS[n.body].stages[0].title}` : n.label}
-              className={cn(
-                'absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border-[1.5px] px-2.5 py-1 text-[13px] font-semibold transition-colors',
-                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background',
-                on ? 'border-foreground bg-foreground text-ground' : 'border-border bg-ground text-foreground hover:border-foreground',
-                sel && 'ring-2 ring-foreground ring-offset-2 ring-offset-background',
-              )}
-              style={{ left: `${(n.x / W) * 100}%`, top: `${(n.y / H) * 100}%` }}
-            >
-              {n.label}
-            </button>
-          )
-        })}
+        </div>
+        <p className="mt-3 text-[13px] text-foreground">
+          Dashed lines: a CAS credential that counts toward the CIA's.
+        </p>
       </div>
-      <p className="mt-3 text-[13px] text-foreground">
-        Dashed lines: a CAS credential that counts toward the CIA's.
-      </p>
 
-      <div className="mt-4 border-t border-border pt-4" aria-live="polite">
-        <p className="text-[13px] font-semibold text-foreground">{path.name}</p>
-        <h3 className="mt-1 text-[17px] font-bold text-foreground">
-          {stage.ref ? <PageLink refTo={stage.ref} onOpen={onOpen}>{stage.title}</PageLink> : stage.title}
-        </h3>
-        <p className="mt-1 text-[15px] leading-relaxed text-foreground">{stage.blurb}</p>
-        <ul className="mt-2">
-          {stage.items.map(item => (
-            <ItemRow key={item.name} item={item} progress={null} onOpen={onOpen} />
-          ))}
-        </ul>
+      <div className={cn(OUTLINE_CARD, 'overflow-hidden')} aria-live="polite">
+        <div className="p-4">
+          <p className="text-[13px] font-semibold text-foreground">{path.name}</p>
+          <h3 className="mt-1 text-[17px] font-bold text-foreground">
+            {stage.ref ? <PageLink refTo={stage.ref} onOpen={onOpen}>{stage.title}</PageLink> : stage.title}
+          </h3>
+          <p className="mt-1 text-[15px] leading-snug text-foreground">{stage.blurb}</p>
+        </div>
+        <InExamFamily>
+          <ul className="border-t border-border">
+            {stage.items.map(item => (
+              <ItemRow key={item.name} item={item} progress={null} onOpen={onOpen} />
+            ))}
+          </ul>
+        </InExamFamily>
       </div>
     </section>
   )

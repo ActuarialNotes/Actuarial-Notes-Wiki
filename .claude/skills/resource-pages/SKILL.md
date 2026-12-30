@@ -72,7 +72,7 @@ Details that matter:
   `Available from` is only for an official copy a reader can open; a book for sale
   carries its `ISBN` instead, and the card builds a *Get a copy* menu from it.
 - `Topics` (optional, after `ISBN`) files the page under an emerging risk for the Resources
-  shelf's Topic filter: `"Climate change"`, `"Artificial intelligence"`, or both. Only when the
+  shelf's Topic filter: `"Climate change"`, `"Cyber risk"`, more than one with `, ` between. Only when the
   document is about the topic; the list is `TOPICS` in `scripts/resource_lint.py`.
 - **Every content file needs a `verification:` block** as the last key of its
   frontmatter (`docs/verification.md`) — but **do not write it by hand.** Author the

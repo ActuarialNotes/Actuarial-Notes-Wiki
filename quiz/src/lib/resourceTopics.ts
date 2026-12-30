@@ -12,6 +12,16 @@
 export const RESOURCE_TOPICS: readonly string[] = [
   'Climate change',
   'Artificial intelligence',
+  'Cyber risk',
+  'Geopolitical risk',
+  'Financial stability and private markets',
+  'Demographic change',
+  'Mortality and longevity',
+  'Pandemics and public health',
+  'Emerging liabilities and litigation',
+  'Catastrophe and the protection gap',
+  'Nature and biodiversity',
+  'Horizon scanning and methods',
 ]
 
 /** The topics a page's `Topics` value names, in the list's order; an unknown one is dropped. */

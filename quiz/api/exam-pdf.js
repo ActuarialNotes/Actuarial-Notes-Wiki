@@ -68,6 +68,23 @@ const DEFAULT_HOSTS = [
   'www.iclr.org',
   // The USDA Natural Resources Conservation Service's National Engineering Handbook.
   'directives.nrcs.usda.gov',
+  // The International Actuarial Association's papers.
+  'actuaries.org',
+  // OSFI's reports, and the Office of the Chief Actuary's.
+  'www.osfi-bsif.gc.ca',
+  // The Geneva Association's reports.
+  'www.genevaassociation.org',
+  // The International Association of Insurance Supervisors' papers.
+  'iais.org',
+  'www.iais.org',
+  // The Financial Stability Board's reports.
+  'www.fsb.org',
+  // The Council of Canadian Academies' assessments.
+  'www.cca-reports.ca',
+  // The Taskforce on Nature-related Financial Disclosures.
+  'tnfd.global',
+  // Matteo Iacoviello's copy of the paper behind the Geopolitical Risk index.
+  'www.matteoiacoviello.com',
 ];
 
 // A publisher that serves its PDFs through a download script rather than at a

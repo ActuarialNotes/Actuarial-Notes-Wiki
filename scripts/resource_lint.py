@@ -93,6 +93,16 @@ REQUIRED = ("Title", "Authors", "Publisher", "Type")
 TOPICS = (
     "Climate change",
     "Artificial intelligence",
+    "Cyber risk",
+    "Geopolitical risk",
+    "Financial stability and private markets",
+    "Demographic change",
+    "Mortality and longevity",
+    "Pandemics and public health",
+    "Emerging liabilities and litigation",
+    "Catastrophe and the protection gap",
+    "Nature and biodiversity",
+    "Horizon scanning and methods",
 )
 DEPRECATED = {
     "Author": "use `Authors` (one key, however many authors)",

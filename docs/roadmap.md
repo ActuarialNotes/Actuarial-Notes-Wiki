@@ -540,11 +540,14 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   intelligence to start, with 25 existing pages filed and 10 added (OSFI, OSFI and FCAC, the AMF,
   Statistics Canada, EIOPA, the CIA). The new pages are AI-written from the extracted documents
   and await the maintainer's review. Open: a way in of its own (a Library page listing the
-  topics, each a link into the filtered shelf), more topics (cyber is the next candidate), and
+  topics, each a link into the filtered shelf), and
   whether a topic's sources should be Fact Checked first. A search on 2026-12-28 found 534
   candidate documents under 19 further topics (`docs/emerging-risk-library-sources.md`, and the
-  same list as data beside it); 371 links were opened and checked, and no page has been written
-  from it yet.
+  same list as data beside it); 371 links were opened and checked. **First batch built 2026-12-30:** ten
+  more topics in the filter and 20 pages, two under each, AI-written from the extracted documents
+  and awaiting the maintainer's review. Next: file existing pages under the new topics, write the
+  rest of the "add first" documents, then the second-wave topics (vehicles, energy, critical
+  infrastructure, social cohesion).
 
 - **Comprehension Check (the maintainer's request, 2026-12-28; built for Exam FM the same day).**
   Three short, easy questions at the end of each concept's page that check the reader understood

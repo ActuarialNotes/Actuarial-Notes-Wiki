@@ -38,7 +38,7 @@ paths:
   `Publisher`, `Year`, `date`, `Edition`, `Type`, `Code`, `ISBN`, `Topics`, `Available from` — in that
   order, every value double-quoted — then the body's fixed shape ending in `## Sources`.
   `python3 scripts/resource_lint.py` checks it (CI: `content-validation.yml`). `Topics` files a
-  page under an emerging risk (`"Climate change"`, `"Artificial intelligence"`; the list is `TOPICS`
+  page under an emerging risk (`"Climate change"`, `"Cyber risk"`; the list is `TOPICS`
   in the lint and `RESOURCE_TOPICS` in `quiz/src/lib/resourceTopics.ts`, held equal by
   `test_resource_pages.py`): only when the document is about the topic.
 

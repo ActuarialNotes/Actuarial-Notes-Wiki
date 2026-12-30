@@ -11,6 +11,7 @@ import { useNavigate } from 'react-router-dom'
 import { playSound } from '@/lib/soundEngine'
 import { DeleteStepPopup, FilledInSheet, SourceSheet } from '@/components/workflow/ConnectSheets'
 import type { DataFile } from '@/components/workflow/DataDrop'
+import { DataCheck, DataStart } from '@/components/workflow/DataRead'
 import { StartSheet } from '@/components/workflow/StartSheet'
 import { WorkflowAddMenu, type ConceptShelf } from '@/components/workflow/WorkflowAddMenu'
 import { WorkflowClaudePanel } from '@/components/workflow/WorkflowClaudePanel'
@@ -18,7 +19,9 @@ import { DocumentPopup, TablePopup, type OpenSource } from '@/components/workflo
 import { StillToDo, WorkflowSteps } from '@/components/workflow/WorkflowSteps'
 import { WorkflowStepView, type StepPage } from '@/components/workflow/WorkflowStepView'
 import type { PinnedAnswer } from '@/components/tools/StepCard'
-import { guessMapping, readCsvFile } from '@/lib/workflowCsv'
+import { guessMapping, triangleShaped, type CsvTable } from '@/lib/workflowCsv'
+import { addGoal } from '@/lib/workflowGoals'
+import { carryAnswers, readDataFile, unanswered } from '@/lib/workflowRead'
 import { addStepFor, canUseHere, defaultInputOf, filledBy, guessFor, linkInput, moveStep, typeInput, type Filler, type FromStep } from '@/lib/workflowConnect'
 import type { WorkflowSource } from '@/lib/workflowSources'
 import { useConceptLevels } from '@/hooks/useConceptLevels'
@@ -67,7 +70,7 @@ import {
 import { inputKey } from '@/lib/workflowSources'
 import { isAlone, toolsToUseIn } from '@/lib/toolSteps'
 import type { Neighbour } from '@/lib/toolTemplate'
-import type { ToolInput } from '@/lib/tools'
+import type { ToolInput, ToolSpec } from '@/lib/tools'
 import { Button } from '@/components/ui/button'
 import { isSyllabusPage } from '@/lib/wikiParser'
 
@@ -119,7 +122,7 @@ function useNotes(wanted: boolean): Notes | null {
 interface At { step: string; key: string }
 
 /**
- * The popup over the steps: a table's columns into a calculation, what a new
+ * The popup over the steps: a file to check, a table's columns into a calculation, what a new
  * step filled in, where an input comes from, deleting a step others use, a
  * document a step rests on, or the brief.
  */
@@ -130,6 +133,8 @@ type Panel =
   | { kind: 'delete'; step: string }
   | { kind: 'document'; ref: string }
   | { kind: 'claude' }
+  /** A file read and not yet used: to add, to put in a step's place, or to fill an input. */
+  | { kind: 'check'; table: CsvTable; replace?: string; at?: At }
   | null
 
 const documentTitle = (ref: string) => COWORK_RESOURCES.find(r => r.id === ref)?.title ?? 'A document no longer in Data Sources'
@@ -181,6 +186,8 @@ export function WorkflowEditor({ workflow: stored, update, resolve, library = []
   const workflow = useMemo(() => withResolvedLabels(stored, resolve), [stored, resolve])
 
   const [panel, setPanel] = useState<Panel>(null)
+  // The file an empty workflow is starting from, until a goal is chosen for it.
+  const [starting, setStarting] = useState<CsvTable | null>(null)
   const [chosen, setChosen] = useState<string | null>(null)
   const [addOpen, setAddOpen] = useState(false)
   // An open step's card keeps what it is typed; an input filled or emptied from
@@ -293,19 +300,52 @@ export function WorkflowEditor({ workflow: stored, update, resolve, library = []
     if (filled.length) setPanel({ kind: 'filled', step: added, keys: filled })
   }
 
-  const readCsv = async (file: DataFile): Promise<NewStep | null> => {
-    const read = await readCsvFile(file)
+  const readData = async (file: DataFile): Promise<CsvTable | null> => {
+    const read = await readDataFile(file)
     if (!read.ok) {
       say(read.error)
       return null
     }
     playSound('fileIn')
-    return { kind: 'data', ref: CSV_DATA, csv: read.table }
+    return read.table
   }
+  const csvStep = (csv: CsvTable): NewStep => ({ kind: 'data', ref: CSV_DATA, csv })
+  /** A file for a new step: shown as it was read before anything is added. */
   const uploadCsv = async (file: DataFile) => {
     setAddOpen(false)
-    const step = await readCsv(file)
-    if (step) add(step)
+    const table = await readData(file)
+    if (!table) return
+    if (workflow.steps.length) setPanel({ kind: 'check', table })
+    else setStarting(table)
+  }
+  /** Start a workflow from a checked file: with a goal's calculations, or the file by itself. */
+  const startWith = (table: CsvTable, tools: ToolSpec[]) => {
+    setStarting(null)
+    if (!tools.length) return add(csvStep(table))
+    let ids: string[] = []
+    update((wf, now) => {
+      const next = addGoal(wf, table, tools, now, resolve)
+      ids = next.ids
+      return next.workflow
+    })
+    play('collect')
+    say(`Added ${table.name} and ${tools.length === 1 ? tools[0].name : `${tools.length} steps`}`)
+    setChosen(null)
+    window.scrollTo({ top: 0 })
+    bring(`[data-step-row="${ids[0]}"]`, 'nearest', true)
+  }
+  const putTable = (id: string, csv: CsvTable) => {
+    update((wf, now) => updateStep(wf, id, { csv }, now))
+    setRedrawn(n => n + 1)
+  }
+  /** Another file in a step's place, with the answers given for the last. Shown first only when it asks something new, or is a different kind of table. */
+  const replaceFile = async (id: string, file: DataFile) => {
+    const was = workflow.steps.find(s => s.id === id)?.csv
+    const read = await readData(file)
+    if (!read) return
+    const table = was ? carryAnswers(was, read) : read
+    if (unanswered(table).length || (was && triangleShaped(was) !== triangleShaped(table))) setPanel({ kind: 'check', table, replace: id })
+    else putTable(id, table)
   }
 
   // ── Connecting an input ──────────────────────────────────────────────────
@@ -327,9 +367,18 @@ export function WorkflowEditor({ workflow: stored, update, resolve, library = []
     if (source) setPanel({ kind: 'filled', step: added.id, keys: added.linked, into: at })
     else fillFromTable(added.id, at, step.csv)
   }
+  /** A file for one input. What changes its figures is asked first; paid or reported can be said in the popup that follows. */
   const csvInto = async (at: At, file: File) => {
-    const step = await readCsv(file)
-    if (step) addFor(at, step, null)
+    const table = await readData(file)
+    if (!table) return
+    if (unanswered(table).some(q => q !== 'claims')) setPanel({ kind: 'check', table, at })
+    else addFor(at, csvStep(table), null)
+  }
+  const finishCheck = ({ replace, at }: { replace?: string; at?: At }, table: CsvTable) => {
+    setPanel(null)
+    if (replace) putTable(replace, table)
+    else if (at) addFor(at, csvStep(table), null)
+    else add(csvStep(table))
   }
   /** Fill an input from a table's columns: guessed, then shown to be checked. */
   const fillFromTable = (from: string, at: At, table = stepTable(workflow.steps.find(s => s.id === from)!)) => {
@@ -532,6 +581,7 @@ export function WorkflowEditor({ workflow: stored, update, resolve, library = []
       onTable={to => chooseColumns(openStep.id, to)}
       onSelectStep={goTo}
       onOpenWorkflow={step => onOpenWorkflow?.(step, say)}
+      onFile={file => void replaceFile(openStep.id, file)}
       onNotice={say}
       onRead={read}
       onDetach={(key, ref) => {
@@ -571,8 +621,9 @@ export function WorkflowEditor({ workflow: stored, update, resolve, library = []
         </div>
       ) : empty ? (
         <div className="mx-auto flex w-full max-w-lg flex-col items-start gap-4 px-4 pb-28 pt-6" data-testid="workflow-empty">
-          <StartSheet onAdd={add} onUploadCsv={uploadCsv} onNotice={say} colour={!page} />
-          {addButton}
+          {starting
+            ? <DataStart key={starting.name} table={starting} colour={!page} onBack={() => setStarting(null)} onDone={startWith} />
+            : <StartSheet onAdd={add} onFile={uploadCsv} onNotice={say} colour={!page}>{addButton}</StartSheet>}
         </div>
       ) : (
         <div className="mx-auto w-full max-w-6xl gap-10 px-4 pb-28 pt-4 lg:grid lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:px-6">
@@ -663,7 +714,10 @@ export function WorkflowEditor({ workflow: stored, update, resolve, library = []
       )}
       {panel?.kind === 'delete' && <DeleteStepPopup workflow={workflow} step={panel.step} onDelete={keep => deleteStep(panel.step, keep)} onClose={() => setPanel(null)} />}
       {tableFrom && tableTo && (
-        <TablePopup from={tableFrom} to={tableTo} onClose={() => setPanel(null)} onUpdateMap={map => update((wf, now) => linkTable(wf, tableTo.id, tableFrom.id, map, now))} />
+        <TablePopup from={tableFrom} to={tableTo} onClose={() => setPanel(null)} onTable={csv => update((wf, now) => updateStep(wf, tableFrom.id, { csv }, now))} onUpdateMap={map => update((wf, now) => linkTable(wf, tableTo.id, tableFrom.id, map, now))} />
+      )}
+      {panel?.kind === 'check' && (
+        <DataCheck table={panel.table} action={panel.replace ? 'Replace the file' : panel.at ? 'Use this file' : 'Add this file'} onDone={table => finishCheck(panel, table)} onClose={() => setPanel(null)} />
       )}
       {panel?.kind === 'document' && (
         <DocumentPopup name={documentTitle(panel.ref)} source={sourceOf(panel.ref)} onClose={() => setPanel(null)} onRead={readSource} onSourcePage={id => navigate(`/data-sources/${id}`)} />

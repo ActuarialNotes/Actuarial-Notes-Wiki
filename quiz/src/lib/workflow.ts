@@ -623,6 +623,24 @@ function bring(
   return { linked, from }
 }
 
+/** The choice of paid or reported claims a tool has, if it has one. */
+const claimsChoice = (spec: ToolSpec) => spec.fields.find(f => f.kind === 'choice' && f.options.length === 2 && ['paid', 'reported'].every(v => f.options.some(o => o.value === v)))
+
+/**
+ * Paid or reported, as the triangles a step rests on were said to be
+ * (`CsvTable.claims`): one answer, given once beside the file, for every step
+ * with the choice. It isn't a link, since no input of the file's holds it. Two
+ * files that differ give nothing, and what the reader chose on the step stands.
+ */
+function claimsOf(wf: Workflow, step: WorkflowStep, spec: ToolSpec, linked: Partial<ToolInput>): { step: string; input: string; value: string } | null {
+  const field = claimsChoice(spec)
+  if (!field || step.input?.[field.key] !== undefined || field.key in linked) return null
+  const above = upstream(wf, step.id)
+  const files = filesIn(wf).filter(f => above.has(f.id) && triangleShaped(f.csv!) && (f.csv!.claims === 'paid' || f.csv!.claims === 'reported'))
+  if (!files.length || new Set(files.map(f => f.csv!.claims)).size > 1) return null
+  return { step: files[files.length - 1].id, input: field.key, value: files[0].csv!.claims! }
+}
+
 /** The inputs a step's links filled, gathered by the step they came from. */
 function byStep(from: readonly { step: string; input: string }[], name: (input: string) => string = i => i): StepRun['piped'] {
   const out: StepRun['piped'] = []
@@ -873,6 +891,11 @@ export function evaluateWorkflow(
     const spec = stepTool(step)
     if (!spec) continue
     const { linked, from } = bring(wf, runs, spec, links, step.input ?? {}, overrides?.get(step.id))
+    const claims = claimsOf(wf, step, spec, linked)
+    if (claims) {
+      linked[claims.input] = claims.value
+      from.push({ step: claims.step, input: claims.input })
+    }
     const piped = byStep(from)
     const input = { ...(step.input ?? {}), ...withChanged(spec, linked, step.changed) } as ToolInput
     try {

@@ -10,6 +10,8 @@ const ACCEPT = '.csv,.tsv,.txt,text/csv,text/plain'
 /** What pasted cells are called where a file would give its name. */
 export const PASTED_NAME = 'Pasted table'
 
+const LEAD_BUTTON = 'inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-foreground px-6 text-[17px] font-bold text-ground hover:bg-foreground/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground'
+
 const pasted = (text: string): DataFile => ({ name: PASTED_NAME, text: async () => text })
 
 /**
@@ -21,12 +23,14 @@ const pasted = (text: string): DataFile => ({ name: PASTED_NAME, text: async () 
  * With `children` it is drawn round a table already there (a CSV step), which
  * a dropped file replaces, with the two buttons under it.
  */
-export function DataDrop({ onFile, onNotice, choose = 'Choose a file', inputTestId, className, children }: {
+export function DataDrop({ onFile, onNotice, choose = 'Choose a file', inputTestId, lead = false, className, children }: {
   onFile: (file: DataFile) => void
   onNotice: (text: string) => void
   /** The file button's words: "Replace the file" round a table that is there. */
   choose?: string
   inputTestId?: string
+  /** The first thing on its page: larger, with the file as the one filled button. */
+  lead?: boolean
   className?: string
   children?: ReactNode
 }) {
@@ -60,12 +64,12 @@ export function DataDrop({ onFile, onNotice, choose = 'Choose a file', inputTest
     }
   }
   const buttons = (
-    <div className={cn('flex flex-wrap gap-2', !children && 'justify-center')}>
-      <button type="button" onClick={() => fileRef.current?.click()} className={secondaryButton} data-testid="data-drop-choose">
-        <FileUp className="h-4 w-4" aria-hidden />
+    <div className={cn('flex flex-wrap gap-2', !children && 'justify-center', lead && 'w-full max-w-xs flex-col')}>
+      <button type="button" onClick={() => fileRef.current?.click()} className={lead ? LEAD_BUTTON : secondaryButton} data-testid="data-drop-choose">
+        <FileUp className={lead ? 'h-5 w-5' : 'h-4 w-4'} aria-hidden />
         {choose}
       </button>
-      <button type="button" onClick={() => void readClipboard()} className={secondaryButton} data-testid="data-drop-paste">
+      <button type="button" onClick={() => void readClipboard()} className={cn(secondaryButton, lead && 'min-h-[52px] justify-center text-[17px]')} data-testid="data-drop-paste">
         <ClipboardPaste className="h-4 w-4" aria-hidden />
         Paste
       </button>
@@ -85,6 +89,7 @@ export function DataDrop({ onFile, onNotice, choose = 'Choose a file', inputTest
       className={cn(
         'rounded-[18px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
         children ? 'space-y-3' : 'flex flex-col items-center gap-3 border-[1.5px] border-dashed border-foreground/60 px-4 py-6 text-center',
+        lead && 'py-9',
         over && (children ? 'ring-2 ring-foreground ring-offset-4 ring-offset-ground' : 'border-solid border-foreground bg-muted/60'),
         className,
       )}
@@ -94,8 +99,10 @@ export function DataDrop({ onFile, onNotice, choose = 'Choose a file', inputTest
       {children ?? (
         <>
           <Upload className="h-7 w-7" aria-hidden />
-          <p className="text-[17px] font-semibold">Drop a CSV here</p>
-          <p className="text-[15px]">Or paste cells copied from a spreadsheet.</p>
+          {/* Nothing can be dropped with a finger. */}
+          <p className="hidden text-[17px] font-semibold [@media(pointer:fine)]:block">Drop a CSV here</p>
+          <p className="hidden text-[15px] [@media(pointer:fine)]:block">Or paste cells copied from a spreadsheet.</p>
+          <p className="max-w-[16rem] text-[17px] font-semibold [@media(pointer:fine)]:hidden">Choose a CSV, or paste cells copied from a spreadsheet.</p>
         </>
       )}
       {buttons}

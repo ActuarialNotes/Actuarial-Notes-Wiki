@@ -20,10 +20,10 @@ already made, and need the maintainer's yes.**
 | 1 | Keep uploaded triangles connected | 1, 2 | Built 2026-12-29 |
 | 2 | Never give a number the data doesn’t support | 3, 4 | Built 2026-12-29 |
 | 3 | Say what happened to the file | 5, 7, 8 | Built 2026-12-29 |
-| 4 | Ask for the data first | 13, 18 | Proposed |
-| 5 | Show what the file was read as | 41, 42, 43 | Proposed |
-| 6 | Read triangles as people keep them | 30, 31, 32 | Proposed |
-| 7 | Choose a goal and get every step | 14 | Proposed |
+| 4 | Ask for the data first | 13, 18 | Built 2026-12-30 |
+| 5 | Show what the file was read as | 41, 42, 43 | Built 2026-12-30, with 44 |
+| 6 | Read triangles as people keep them | 30, 31, 32 | Built 2026-12-30 |
+| 7 | Choose a goal and get every step | 14 | Built 2026-12-30 |
 | 8 | Offer your file first, and keep data in one place | 51, 55 | Item 51 built 2026-12-30, 55 proposed |
 | 9 | Swap the popup for a line that says what changed | 53, 77 | Proposed |
 | 10 | Put the answer at the top | 87 | Proposed |
@@ -51,12 +51,12 @@ already made, and need the maintainer's yes.**
 
 | # | Change | Today | Proposed | Kind | Status |
 |---|---|---|---|---|---|
-| 13 | Start with your data, then ask the question | The first screen asks “What do you want to work out?” and lists calculations. Your own file is the last thing on it. | Ask for the data first. Then offer what that data can answer. | Foundational, large | Proposed |
-| 14 | Choose a goal and get every step it needs | An ultimate from a triangle takes three trips through Add a step, each closed by a popup. | “Ultimate claims” adds all three steps, linked to each other. | Foundational, large | Proposed |
+| 13 | Start with your data, then ask the question | The first screen asks “What do you want to work out?” and lists calculations. Your own file is the last thing on it. | Ask for the data first. Then offer what that data can answer. | Foundational, large | Built |
+| 14 | Choose a goal and get every step it needs | An ultimate from a triangle takes three trips through Add a step, each closed by a popup. | “Ultimate claims” adds all three steps, linked to each other. | Foundational, large | Built |
 | 15 | Offer only what the data can answer | Every calculation is offered, whatever is in the workflow. | Lead with the goals that are ready. Under them, the goals that need one more thing, and what it is. | Foundational, medium | Proposed |
 | 16 | Name a start by its answer | “Start from a claims triangle” gives you Age-to-Age Factors. | “Ultimate claims”, “Annual trend”, “Bond price”. | Foundational, medium | Proposed |
 | 17 | Ask for the triangle when a start says triangle | “Start from a claims triangle” never asks for one. It adds a step on sample numbers. | Open the file, paste and type choices straight away. | Foundational, small | Proposed |
-| 18 | Put your data on the first screen of a phone | The box for your file sits under the search and three starts, partly past the fold. | Make it the first and largest thing on the page. | Foundational, small | Proposed |
+| 18 | Put your data on the first screen of a phone | The box for your file sits under the search and three starts, partly past the fold. | Make it the first and largest thing on the page. | Foundational, small | Built |
 | 19 | Remove the second Add a step † | An empty workflow has Add a step at the foot and the same search at the top. | Leave it out until there is a step. | Minor, small | Proposed |
 | 20 | Make sample numbers a choice ‡ | Every tool arrives full of its own sample numbers, and you find out from small Default pills. | Offer “Try it with an example”. Mark the whole workflow once, with a “Use my data” button beside the mark. | Foundational, medium | Proposed |
 | 21 | Name the workflow from its file and goal † | It stays “Untitled workflow” until you find the title menu. | “Ultimate claims, clean.csv”. | Minor, small | Proposed |
@@ -72,10 +72,10 @@ already made, and need the maintainer's yes.**
 |---|---|---|---|---|---|
 | 27 | Read Excel files † | Only .csv, .tsv and .txt are read. The app can write Excel but has no reader. | Read .xlsx, and ask which sheet when there is more than one. | Foundational, medium | Proposed |
 | 28 | Give Paste a box to paste into | Paste asks to read the clipboard. When the browser refuses, it says to use your keyboard, which a phone doesn’t have. | Open a text box. Pasting into it always works. | Foundational, small | Proposed |
-| 29 | Say “Choose a file” on a phone | The box says “Drop a CSV here” on a screen where nothing can be dropped. | Show the drop wording only with a mouse. | Foundational, small | Proposed |
-| 30 | Read ages written as “12 mo” or “Dev 1” | A triangle is recognised only when each header is a bare number. | Read the number out of the header. Ask for the months when the headers count periods. | Foundational, small | Proposed |
-| 31 | Read a triangle stored as a list | Accident Year, Age and Paid in three columns isn’t seen as a triangle. | Turn it into one, and show the result before it is used. | Foundational, medium | Proposed |
-| 32 | Skip title rows | A title above the headers is taken as the headers, and nothing connects. | Find the first row that looks like headers. | Foundational, small | Proposed |
+| 29 | Say “Choose a file” on a phone | The box says “Drop a CSV here” on a screen where nothing can be dropped. | Show the drop wording only with a mouse. | Foundational, small | Built |
+| 30 | Read ages written as “12 mo” or “Dev 1” | A triangle is recognised only when each header is a bare number. | Read the number out of the header. Ask for the months when the headers count periods. | Foundational, small | Built |
+| 31 | Read a triangle stored as a list | Accident Year, Age and Paid in three columns isn’t seen as a triangle. | Turn it into one, and show the result before it is used. | Foundational, medium | Built |
+| 32 | Skip title rows | A title above the headers is taken as the headers, and nothing connects. | Find the first row that looks like headers. | Foundational, small | Built |
 | 33 | Offer to build the triangle from a claim listing | A listing’s columns map correctly, but you have to know that Triangle from Claim Listing exists. | “This is a claim listing. Build a triangle from it.” | Foundational, medium | Proposed |
 | 34 | Take several files at once | Files are chosen one at a time. | Let the chooser take several, and add each as its own table. | Minor, small | Proposed |
 | 35 | Give typing a proper grid ‡ | Typing your own triangle starts in the sample’s cells, at the sample’s size. | Ask how many years and ages, then show a blank grid that takes a pasted block. | Minor, medium | Proposed |
@@ -89,10 +89,10 @@ already made, and need the maintainer's yes.**
 
 | # | Change | Today | Proposed | Kind | Status |
 |---|---|---|---|---|---|
-| 41 | Say what the file was read as | A file’s row says “3 rows · 4 columns”. | “A claims triangle. 3 accident years, ages 12 to 36”, with a picture of it, before any step is added. | Foundational, medium | Proposed |
-| 42 | Say what was left out | No rows are skipped today, so nothing is reported. | “Left out the title and the Total row”, with a way to put them back. | Foundational, small | Proposed |
-| 43 | Ask whether claims are paid or reported | Nobody asks. Chain Ladder starts on Reported. | Ask once, beside the triangle. Carry the answer to every step that has the choice. | Foundational, small | Proposed |
-| 44 | Check that the triangle is cumulative | A triangle of yearly amounts has the same headers and is read as cumulative. | When amounts fall along a row, ask, and offer to add them up. | Foundational, small | Proposed |
+| 41 | Say what the file was read as | A file’s row says “3 rows · 4 columns”. | “A claims triangle. 3 accident years, ages 12 to 36”, with a picture of it, before any step is added. | Foundational, medium | Built |
+| 42 | Say what was left out | No rows are skipped today, so nothing is reported. | “Left out the title and the Total row”, with a way to put them back. | Foundational, small | Built |
+| 43 | Ask whether claims are paid or reported | Nobody asks. Chain Ladder starts on Reported. | Ask once, beside the triangle. Carry the answer to every step that has the choice. | Foundational, small | Built |
+| 44 | Check that the triangle is cumulative | A triangle of yearly amounts has the same headers and is read as cumulative. | When amounts fall along a row, ask, and offer to add them up. | Foundational, small | Built |
 | 45 | Show values beside each column choice | Matching a column means picking a name from a menu, with no sight of what is in it. | Put the first three values under each choice. | Foundational, small | Proposed |
 | 46 | Let the reader correct the reading | When the app doesn’t see a triangle, its Triangle box is switched off and there is no way on. | “Not right? Tell us what this is”: triangle, claim listing, list of amounts, something else. | Foundational, small | Proposed |
 | 47 | Mark cells that couldn’t be read | A blank and “n/a” look the same in a step. | Outline the cell in the preview and say how it was read. | Minor, small | Proposed |

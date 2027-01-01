@@ -126,7 +126,7 @@ test until `figure_kit.py` moves with it and the figures are regenerated.
 
 | Figure variable | App token | |
 |---|---|---|
-| `--surf` | `--ground` | the ground the figure sits on; also the colour of a knock-out |
+| `--surf` | `--ground` of `.on-paper` | the ground of a concept's page, which the figure sits on; also the colour of a knock-out |
 | `--edge` | `--border` | its hairline |
 | `--ink` | `--foreground` | labels |
 | `--dim` | `--muted-foreground` | tick values and secondary labels |

@@ -82,13 +82,20 @@ def token_hexes() -> dict[str, tuple[str, str]]:
         return out
 
     light, dark = hexes(block(":root {")), hexes(block(".dark {"))
-    return {name: (light[name], dark[name]) for name in light if name in dark}
+    tokens = {name: (light[name], dark[name]) for name in light if name in dark}
+    # A concept's page is paper, whose ground is its own (`.on-paper`), not the
+    # grey ground of the screens around it. A figure is drawn on the paper.
+    tokens["paper --ground"] = (
+        hexes(block("\n.on-paper {"))["--ground"],
+        hexes(block("\n.dark .on-paper,"))["--ground"],
+    )
+    return tokens
 
 
 # Which app token each figure variable is a transcription of. This map *is* the
 # contract in `figure_kit`'s palette comment, written where a test can hold it.
 MIRRORS = {
-    "--surf": "--ground",
+    "--surf": "paper --ground",
     "--edge": "--border",
     "--ink": "--foreground",
     "--dim": "--muted-foreground",

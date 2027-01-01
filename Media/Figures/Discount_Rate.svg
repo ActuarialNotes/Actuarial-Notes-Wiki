@@ -3,7 +3,7 @@
   <style>:root {
   --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
-  --s1: #000000; --s2: #575757; --s3: #949494;
+  --s1: #000000; --s2: #575757; --s3: #8a8a8a;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -17,7 +17,7 @@
    it inherits from. See the module docstring. */
 #light:target ~ * { --surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
-  --s1: #000000; --s2: #575757; --s3: #949494; }
+  --s1: #000000; --s2: #575757; --s3: #8a8a8a; }
 #dark:target ~ * { --surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
   --grid: #333333; --soft: #242424; --axis: #6b6b6b;
   --s1: #ffffff; --s2: #a8a8a8; --s3: #5c5c5c; }

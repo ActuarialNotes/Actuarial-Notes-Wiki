@@ -77,17 +77,18 @@ SERIES = [BLUE, AMBER, GREEN, VIOLET, ROSE, TEAL]   # six long, as builders inde
 # tokens, read out of `quiz/src/index.css` as hex. Those tokens are achromatic
 # (`0 0% L%`), so this is an exact transcription rather than a match by eye.
 # Keep the two in step: move a token in index.css and you move it here, then
-# regenerate. `--surf` is the ground, not a card: the redesign draws no filled
-# surfaces, so a figure sits on the page and its `--edge` hairline is its frame.
+# regenerate. `--surf` is the ground of a concept's page, which is `.on-paper`
+# (white in light, black in dark), not the grey ground of the screens around it:
+# a figure sits on the page and its `--edge` hairline is its frame.
 #
-#     --surf  ← --ground            --grid  ← --accent
+#     --surf  ← .on-paper --ground  --grid  ← --accent
 #     --edge  ← --border            --soft  ← --muted
 #     --ink   ← --foreground        --axis  ← --input
 #     --dim   ← --muted-foreground  --s1    ← --foreground
 #     --s2    ← --level-2           --s3    ← --level-1
 LIGHT = """--surf: #ffffff; --edge: #c7c7c7; --ink: #000000; --dim: #424242;
   --grid: #dedede; --soft: #e8e8e8; --axis: #8c8c8c;
-  --s1: #000000; --s2: #575757; --s3: #949494;"""
+  --s1: #000000; --s2: #575757; --s3: #8a8a8a;"""
 
 DARK = """--surf: #000000; --edge: #424242; --ink: #ffffff; --dim: #c7c7c7;
   --grid: #333333; --soft: #242424; --axis: #6b6b6b;

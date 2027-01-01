@@ -2971,7 +2971,8 @@ summary .katex-display,
 }
 .cover-shade { background: var(--cover-shade); }
 /* An exam added (components/switcher/ExamAddedCover.tsx): its art draws in band
-   by band over the whole screen, each one's delay set on it, then the logo and
+   by band over the whole screen, each one's delay set on it, in the way its
+   design is shaped (below), then the logo and
    the name settle in, and last its two buttons. Until they arrive they are
    hidden and can't be pressed: they land where "Add Exam P" was. The way out is the component's, since it is measured. */
 .exam-added { animation: exam-added-fade 120ms ease-out backwards; }
@@ -2995,6 +2996,28 @@ summary .katex-display,
 @keyframes exam-added-rise { from { opacity: 0; transform: translateY(18px) scale(0.9); } }
 @keyframes cover-draw-settle { from { transform: scale(1.14); } }
 @keyframes cover-draw-band { from { opacity: 0; transform: translateY(110px); } }
+/* How each design arrives (`COVER_MOVES`, lib/coverArt.ts; style guide §14.1).
+   A mound rises, which is the move above. A sheet sweeps in from the left, the
+   curtain drops, and what has a point grows from it, turns in about it or
+   opens from it: `--cover-origin` is that point on the art's square and
+   `--cover-turn` the way it turns. The fine lines, the last path, only fade.
+   Inside the query, so a reader who asked for less motion gets none of them. */
+@media (prefers-reduced-motion: no-preference) {
+  .cover-draw:is([data-draw="grow"], [data-draw="spin"], [data-draw="open"]) > path:not(:last-child) {
+    transform-origin: var(--cover-origin, 700px 680px);
+    animation-duration: 520ms;
+  }
+  .cover-draw[data-draw="sweep"] > path:not(:last-child) { animation-name: cover-draw-sweep; }
+  .cover-draw[data-draw="drop"] > path:not(:last-child) { animation-name: cover-draw-drop; }
+  .cover-draw[data-draw="grow"] > path:not(:last-child) { animation-name: cover-draw-grow; }
+  .cover-draw[data-draw="spin"] > path:not(:last-child) { animation-name: cover-draw-spin; }
+  .cover-draw[data-draw="open"] > path:not(:last-child) { animation-name: cover-draw-open; }
+}
+@keyframes cover-draw-sweep { from { opacity: 0; transform: translateX(-150px); } }
+@keyframes cover-draw-drop { from { opacity: 0; transform: translateY(-130px); } }
+@keyframes cover-draw-grow { from { opacity: 0; transform: scale(0.6); } }
+@keyframes cover-draw-spin { from { opacity: 0; transform: rotate(calc(var(--cover-turn, 1) * -42deg)) scale(0.72); } }
+@keyframes cover-draw-open { from { opacity: 0; transform: rotate(calc(var(--cover-turn, 1) * 26deg)); } }
 /* A reader who asked for less motion gets the same screen, still. */
 @media (prefers-reduced-motion: reduce) {
   .exam-added, .exam-added *, .cover-draw, .cover-draw > path { animation: none; }

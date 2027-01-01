@@ -1970,6 +1970,10 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 
 ## Appendix B: Revision history
 
+- **2027-01-01, an arrival for each cover design (X20).** The maintainer asked whether the designs
+  had animations to match. They had one between them, the bands rising. Now each arrives in the
+  way it is shaped, in six moves: rise, sweep, grow, spin, open and drop. It plays where the one
+  move did, on an added exam's screen. Style guide §14.1.
 - **2027-01-01, twenty cover designs, and one for every exam (X20).** The maintainer's request: a
   review of the exams' covers and ten more designs. The review found 38 pairs of exams of a near colour
   wearing the same design (Exam P and Exam FM among them), a dot of ground at the centre of three

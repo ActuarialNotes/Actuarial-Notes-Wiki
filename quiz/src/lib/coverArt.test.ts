@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { COVER_ART_SIZE, COVER_MOTIFS, coverArt, coverMotifFor, isCoverMotif } from './coverArt'
+import { COVER_ART_SIZE, COVER_MOTIFS, COVER_MOVES, coverArt, coverMotifFor, isCoverMotif } from './coverArt'
 
 const numbers = (d: string) => d.match(/-?\d+(\.\d+)?/g)!.map(Number)
 
@@ -94,6 +94,50 @@ describe('cover art', () => {
         expect(0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2] + 0.05).toBeGreaterThan(4.5 * 0.05)
       }
     }
+  })
+
+  it('gives every design a way of arriving, and uses all six', () => {
+    expect(Object.keys(COVER_MOVES).sort()).toEqual([...COVER_MOTIFS].sort())
+    expect([...new Set(Object.values(COVER_MOVES))].sort()).toEqual(['drop', 'grow', 'open', 'rise', 'spin', 'sweep'])
+    for (const motif of COVER_MOTIFS) {
+      const art = coverArt('Exam P', motif, 221)
+      expect(art.move).toBe(COVER_MOVES[motif])
+      expect([1, -1]).toContain(art.turn)
+    }
+  })
+
+  it('grows, turns and opens a design about a point of its own picture', () => {
+    for (const motif of COVER_MOTIFS) {
+      for (const seed of ['Exam P', 'Exam FM', 'Workflows', 'CAS-9', '']) {
+        const art = coverArt(seed, motif, 221)
+        if (art.move === 'grow' || art.move === 'spin') {
+          const [x, y] = art.origin
+          expect(x).toBeGreaterThan(0)
+          expect(x).toBeLessThan(COVER_ART_SIZE)
+          expect(y).toBeGreaterThan(0)
+          expect(y).toBeLessThan(COVER_ART_SIZE)
+        }
+        // What grows from a point starts at it: the first edge is that point.
+        if (['rings', 'petals', 'orbit', 'tumble', 'nest'].includes(motif)) {
+          const [x, y] = numbers(art.lines.split('M')[1])
+          expect(Math.abs(x - art.origin[0])).toBeLessThanOrEqual(1)
+          expect(Math.abs(y - art.origin[1])).toBeLessThanOrEqual(1)
+        }
+      }
+    }
+  })
+
+  it('opens the fan from the corner it is drawn from, turning the way that corner needs', () => {
+    const sides = new Set<number>()
+    for (let i = 0; i < 40; i++) {
+      const art = coverArt(`name ${i}`, 'fan', 221)
+      // Its first ray leaves the corner: the band starts within 80 of the origin.
+      const [x, y] = numbers(art.bands[0].d)
+      expect(Math.hypot(x - art.origin[0], y - art.origin[1])).toBeLessThan(80)
+      expect(art.turn).toBe(art.origin[0] < COVER_ART_SIZE / 2 ? 1 : -1)
+      sides.add(art.turn)
+    }
+    expect(sides.size).toBe(2)
   })
 
   it('picks a motif for a name, the same one each time, and uses them all', () => {

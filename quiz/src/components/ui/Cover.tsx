@@ -18,7 +18,7 @@ export interface CoverArtProps {
   motif?: CoverMotif
   /** `top` pins the picture to the cover's top edge, so covers of different heights show the same picture, and a taller one more of it. */
   anchor?: 'centre' | 'top'
-  /** The bands arrive one after another, once, as the art is first drawn (`.cover-draw`, index.css). */
+  /** The bands arrive one after another, once, as the art is first drawn, each design in its own way (`.cover-draw`, index.css; `COVER_MOVES`). */
   drawIn?: boolean
   className?: string
 }
@@ -40,6 +40,8 @@ export const CoverArt = React.memo(function CoverArt({ seed, hue, motif, anchor 
         drawIn && 'cover-draw',
         className,
       )}
+      data-draw={drawIn ? art.move : undefined}
+      style={drawIn ? ({ '--cover-origin': `${art.origin[0]}px ${art.origin[1]}px`, '--cover-turn': art.turn } as React.CSSProperties) : undefined}
     >
       {art.bands.map((band, i) => (
         <path key={i} fill={band.fill} d={band.d} style={drawIn ? { animationDelay: `${i * 18}ms` } : undefined} />

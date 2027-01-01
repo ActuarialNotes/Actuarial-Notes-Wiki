@@ -1699,6 +1699,24 @@ development triangle, `survival` for a survival model, `drift` for a time series
 family share a hue and are told apart by their design, so colour goes on meaning the family: two
 things of a near hue never take the same design (§14.6 holds the exams to it).
 
+**Each design arrives in the way it is shaped** (`COVER_MOVES`, 2027-01-01; one move before, the
+bands rising). It plays once, where a cover is first drawn with `drawIn`: an added exam's screen
+(§14.6). The bands come one after another, 18ms apart, and the fine lines fade in last.
+
+| Move | What the bands do | Designs |
+|---|---|---|
+| `rise` | Come up from below | `horizon`, `bell`, `drift`, `crest`, `dunes` |
+| `sweep` | Come in from the left | `squeeze`, `weave`, `cascade`, `stream`, `chevron`, `survival` |
+| `grow` | Grow from the design's point | `rings`, `petals`, `nest`, `saddle` |
+| `spin` | Turn in about the design's point, the way the design turns | `storm`, `orbit`, `tumble` |
+| `open` | Swing out from the fan's corner | `fan` |
+| `drop` | Fall from the top | `curtain` |
+
+The point is the design's own for that name (`origin` on the artwork, with `turn` for the way it
+turns), handed to the stylesheet as `--cover-origin` and `--cover-turn`. A reader who asked for
+less motion gets none of it. A new design names its move in `COVER_MOVES`, and returns an
+`origin` if the move needs one.
+
 A new design is one function in `MOTIFS` that maps a band's edge and a distance along it to a
 point. `coverArt.test.ts` holds each one to 22 closed bands that land on the square. Three rules
 came out of the review of the first ten (2027-01-01):
@@ -1815,7 +1833,8 @@ takes its classes from `components/today/todayLook.ts`, so the screen is one loo
   a design no exam near its hue has (`examCover.test.ts` names the clash); until it is listed it
   gets `coverMotifFor(examKey)`.
 - **An exam added opens with its cover** (`components/switcher/ExamAddedCover.tsx`, timed by
-  `stores/examAdded.ts`). The art draws in band by band over the whole screen, with the exam's
+  `stores/examAdded.ts`). The art draws in band by band over the whole screen, in the way its
+  design is shaped (§14.1: Exam P's horizon rises, Exam FM's sheet sweeps in), with the exam's
   logo, its name and *is added*, and **holds** (the maintainer, 2027-01-01) until the reader picks
   one of two buttons at its foot: **Generate study plan**, filled, which goes on to the plan's own
   questions and is drawn with the Pro tag but can't be pressed without Pro; or **Stay here**,

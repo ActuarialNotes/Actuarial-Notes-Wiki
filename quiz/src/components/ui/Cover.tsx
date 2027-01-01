@@ -55,6 +55,14 @@ export const COVER_GLASS = 'cover-glass'
 export const COVER_ACTION =
   'inline-flex h-[50px] items-center justify-center gap-2 rounded-2xl bg-white px-[18px] text-[17px] font-semibold text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black'
 
+/**
+ * How a place's short cover sits on its page: on a phone it runs to the screen's
+ * edges and stands in for the top row; on a wide screen it is a card the width
+ * of the column, tall enough to show the picture, with what is on it at its foot.
+ */
+export const PLACE_COVER =
+  'place-cover dark px-5 max-lg:mx-[calc(50%_-_50vw)] lg:min-h-[184px] lg:border lg:border-border lg:justify-end lg:rounded-[22px] lg:px-6 lg:pb-6 lg:pt-5 corner-cover'
+
 export interface CoverProps extends Omit<CoverArtProps, 'anchor' | 'drawIn'>, Omit<React.HTMLAttributes<HTMLDivElement>, 'className'> {
   /** `tall` opens a place and holds its title. `short` is as tall as what is on it. */
   size?: 'tall' | 'short'

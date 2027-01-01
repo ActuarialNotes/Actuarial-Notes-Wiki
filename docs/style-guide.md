@@ -1793,9 +1793,10 @@ takes its classes from `components/today/todayLook.ts`, so the screen is one loo
   screen as the Analytics chart's red. Not looked at in the app yet: if a red Fix mistakes tile
   reads as *incorrect*, the tiles go back to plain icons for every exam and the cover carries
   the colour alone.
-- **A wide screen** has no cover (the rail carries the exam and the reader): it takes the grey
-  ground, the filled cards, the icon tiles and the week's card. Its right-hand column is still
-  drawn straight on the ground. The scroll-up bar (§13.14) is unchanged.
+- **A wide screen** has the cover too (the maintainer's request, 2026-12-30): a card over both
+  columns, with the days left, the date and Edit plan (its words shown) at its foot. The exam and
+  the reader stay on the rail. Start is on the first screen of a 1280 × 800 window
+  (`e2e/wide-cover.spec.ts`). The right-hand column is still drawn straight on the ground. The scroll-up bar (§13.14) is unchanged.
 
 ### 14.7 The look, app-wide
 
@@ -1806,20 +1807,25 @@ black and at full contrast; filled cards are fine everywhere.*
 |---|---|---|
 | Grey ground, filled cards | Every screen that is not paper (§13.1) | `OUTLINE_CARD`, `OUTLINE_TILE`, `ListPanel` |
 | Paper: white, outlined cards | A question and its feedback, a concept, a resource, the concept popup, the PDF reader | `.on-paper` |
-| A place's cover, on a phone | Practice, Learn's home, Resources and Apply, as Today has | `components/nav/PlaceCover.tsx` |
+| A place's cover | Practice, Learn's home, Resources and Apply, as Today has | `components/nav/PlaceCover.tsx` |
 | Icon tiles in the colour of the exam in focus | The cards of Practice's and Apply's homes (`PlaceCard`, solid), the rows of Learn's Explore list and of You (soft) | `IconTile`, `useExamFamily()` on the screen's root |
 | You's rows as grouped cards | `/you` | `RowGroup`, with `Row`'s `icon` |
 
 - **A place's cover stands where its top row and title stood**, so it adds no height: the top
   row in glass (`.place-cover` in `index.css`, which Today's cover uses too) and the title at
-  34px. Its picture and colour are the exam in focus's (`lib/examCover.ts`). On a wide screen
-  there is no cover: the rail has the exam and the reader, and the title is text on the ground.
+  34px. Its picture and colour are the exam in focus's (`lib/examCover.ts`).
+- **On a wide screen the cover is a card** (the maintainer's request, 2026-12-30; it had none
+  before): the width of the page's column, rounded as a card with the line colour's edge (its black end would melt into the dark ground), at least 184px tall so the picture
+  shows, the title at 44px at its foot. The rail has the exam and the reader, so the top row's
+  controls are left off, except the exam on Practice and Quiz. `PLACE_COVER` in
+  `components/ui/Cover.tsx` is both shapes. It moves with its page there: only a phone's cover
+  holds still between places or grows into the next.
 - **The cover is chrome.** Moving between places, it stays where it is and the pages slide
   under it; only its title cross-fades (`paper-chrome-cover` on a short `Cover`, `paper-cover`
   in `index.css`, beside the top row's own three pieces in §9.1). A short cover's art is a square
   pinned to its top edge, so a taller cover shows the same picture and more of it.
-- **An exam's page opens on its cover too** (`pages/wiki/WikiExam.tsx`, on a phone): the top
-  row, the title, the subject and size lines, the syllabus bar and the Official syllabus and
+- **An exam's page opens on its cover too** (`pages/wiki/WikiExam.tsx`): the top
+  row (on a phone), the title, the subject and size lines, the syllabus bar and the Official syllabus and
   Dates and fees buttons (glass, `.cover-actions`) are all over the picture, in that exam's own
   colour and design. It is the same cover grown taller, so coming from another place it stays
   put and shows more of the picture, and from Study Guides it grows down into it (`open`, §9.1).
@@ -1840,10 +1846,10 @@ black and at full contrast; filled cards are fine everywhere.*
   paper and has no icon tile on it.
 - **A menu's edge is the line colour too** (`INK_MENU`, 2026-12-29): every dropdown and More
   menu has the sheet's 1px `--border` edge and the card's shadow.
-- **The Store and Tools open on a cover on a phone** (2026-12-29): `PlaceCover` with a back
-  arrow and the search in glass under the title (`components/nav/CoverSearch.tsx`). A wide
-  screen keeps their search bar.
-- **Resources opens on Study Guides' cover on a phone** (2026-12-29): `PlaceCover` with a back
+- **The Store and Tools open on a cover** (2026-12-29): `PlaceCover` with a back
+  arrow and, on a phone, the search in glass under the title (`components/nav/CoverSearch.tsx`). A
+  wide screen keeps their search bar, above the cover.
+- **Resources opens on Study Guides' cover** (2026-12-29): `PlaceCover` with a back
   arrow, the filters on the ground under it. Its arrow, like an exam page's, always leads to
   Study Guides (`LEARN_HOME_ONLY` in `lib/navTrail.ts`), never to the place the reader came from.
 - **A tool's page is one filled card** on the ground, so a box to type in is grey on white

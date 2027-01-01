@@ -64,6 +64,38 @@ test.describe('search', () => {
     await expect(page.getByRole('tab', { name: /^Concepts/ })).toHaveAttribute('aria-selected', 'true')
   })
 
+  test('grows out of the magnifier on a phone, and goes back into it', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/practice/quiz')
+    // Once with the search's chunk already here, as it is for most presses.
+    await page.getByTestId('header-search').click()
+    await expect(page.getByTestId('search-overlay').getByRole('tablist')).toBeVisible()
+    await page.goBack()
+    await expect(page.locator('.search-over')).toHaveCount(0)
+    const button = page.getByTestId('header-search')
+    const from = (await button.boundingBox())!
+    // Holds the move on its first frame, to measure where the field starts.
+    const hold = await page.addStyleTag({ content: '.search-over, .search-over * { animation-play-state: paused !important; animation-delay: 0s !important; }' })
+    await button.click()
+    const overlay = page.getByTestId('search-overlay')
+    await expect(overlay).toHaveAttribute('data-grow', '')
+    const start = (await overlay.locator('.search-field').boundingBox())!
+    for (const side of ['x', 'y', 'width', 'height'] as const) expect(Math.abs(start[side] - from[side])).toBeLessThan(1)
+    // The results wait below the screen.
+    expect((await overlay.getByRole('tablist').boundingBox())!.y).toBeGreaterThan(844)
+
+    await hold.evaluate(style => (style as unknown as HTMLElement).remove())
+    await expect(overlay).not.toHaveAttribute('data-grow', '')
+    const end = (await overlay.locator('.search-field').boundingBox())!
+    expect(end.width).toBeGreaterThan(280)
+    expect((await overlay.getByRole('tablist').boundingBox())!.y).toBeLessThan(100)
+
+    await page.goBack()
+    await expect(page.locator('.search-over')).toHaveCount(0)
+    await expect(button).toBeVisible()
+  })
+
   test('a result is not where Learn opens, and a concept opens in the reader over the search', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 })
     await page.goto('/search?q=p-004&tab=questions')

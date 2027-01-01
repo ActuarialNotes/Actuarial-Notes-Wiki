@@ -28,7 +28,8 @@ import { parseBanner, DESIGNATION_BANNERS } from '@/lib/banners'
 import { awardById } from '@/lib/awards'
 import { LEARN_SUBPLACES, PLACES, isSessionRoute, learnSubplace, learnTarget, showsPlaceBar, type PlaceId } from '@/lib/places'
 import { RESTORE_SCROLL } from '@/lib/routeScrollMemory'
-import { placeShown } from '@/lib/searchContext'
+import { placeShown, searchUnder } from '@/lib/searchContext'
+import { upgradeUnder } from '@/lib/upgradeOver'
 import { wikiRoute } from '@/lib/wikiRoutes'
 import { YOU_PATH } from '@/lib/you'
 import { cn } from '@/lib/utils'
@@ -216,9 +217,13 @@ function usePlaceBarFlag(shown: boolean) {
 
 /** The four places as a bar at the bottom of a phone. */
 export function PlaceBar() {
-  const { pathname } = usePageLocation()
+  const location = usePageLocation()
   const links = usePlaceLinks()
-  const shown = showsPlaceBar(pathname)
+  // The search laid over a page covers its bar and doesn't take it away: the
+  // page is seen while the search's sheet rises and drops.
+  const searched = searchUnder(location)
+  const under = searched && (upgradeUnder(searched) ?? searched)
+  const shown = showsPlaceBar((under ?? location).pathname)
   usePlaceBarFlag(shown)
   if (!shown) return null
   return (

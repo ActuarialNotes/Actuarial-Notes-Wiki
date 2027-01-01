@@ -37,6 +37,7 @@ async function addExamP(page: Page) {
   await page.getByTestId('today-add-exam').click({ timeout: 30_000 })
   await page.getByTestId('add-exam').getByRole('button', { name: /^Exam P\b/ }).click()
   await page.getByTestId('exam-date').getByRole('button', { name: 'Add Exam P' }).click()
+  await page.getByTestId('exam-added-cover').getByRole('button', { name: 'Stay here' }).click({ timeout: 30_000 })
   await expect(page.getByTestId('today-exam')).toHaveAccessibleName('Switch exam, Exam P', { timeout: 30_000 })
 }
 

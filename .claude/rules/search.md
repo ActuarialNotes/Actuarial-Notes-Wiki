@@ -3,7 +3,7 @@ paths:
   - "quiz/src/pages/Search.tsx"
   - "quiz/src/components/{search/**,FloatingSearchBar.tsx,SearchHighlight.tsx,nav/HeaderSearch.tsx}"
   - "quiz/src/components/practice/PracticeSearchPanel.tsx"
-  - "quiz/src/lib/{oneSearch,appSearch,appPages,searchContext,recentSearches}*"
+  - "quiz/src/lib/{oneSearch,appSearch,appPages,searchContext,searchGrow,recentSearches}*"
   - "quiz/e2e/question-search.spec.ts"
 ---
 
@@ -31,6 +31,8 @@ paths:
   place the rail keeps lit (`placeShown`). **It is the only search field** (2026-12-02): Learn's
   "Search concepts" field and Practice's "Search questions" field are gone, and **the header opens
   it as an overlay over the page** (`SearchOverlay` in `App.tsx`): the address is still `/search?…`,
+  on a phone it **grows out of the magnifier** and closes back into it (`lib/searchGrow.ts`; the
+  pieces are the `search-*` classes in `pages/Search.tsx`, drawn in `index.css`),
   and the entry's state carries the page under it (`searchOverState` / `searchUnder` in
   `lib/searchContext.ts`), which `ShownRoutes` keeps drawing beneath; Back lifts it off, and
   `PaperRouter` neither slides nor scrolls for that move (`isSearchOverlayMove`). A `/search` link

@@ -19,10 +19,27 @@
  * engine reads them as it reads anything typed (`normalizeInput`: "1,200",
  * "5%", "2023-07-01"), so a cell it can't read is named by the tool's own
  * error rather than guessed at here. Nothing is computed from the file — no
- * sums, no averages: a mapping only moves cells. Pure and tested.
+ * sums, no averages: a mapping only moves cells. What a file was read *as*, and
+ * the questions it leaves, are `workflowRead.ts`. Pure and tested.
  */
 
 import type { TableColumn, TableField, ToolInput, ToolSpec } from './tools'
+import { readAges } from './triangleAges'
+
+/** What a triangle's claims are; `other` for counts and anything else that is neither. */
+export type ClaimsBasis = 'paid' | 'reported' | 'other'
+
+/** A list a triangle is made from: its rows, and the columns read as year, age and amount. */
+export interface CsvList {
+  columns: string[]
+  rows: string[][]
+  origin: number
+  age: number
+  /** The columns the amount could be. */
+  amounts: number[]
+  /** The one it is. Unset until the reader says, when there is more than one. */
+  amount?: number
+}
 
 export interface CsvTable {
   /** The file's name, as uploaded. */
@@ -30,8 +47,18 @@ export interface CsvTable {
   columns: string[]
   /** Every row as the file's own text, one cell per column. */
   rows: string[][]
-  /** Rows the file adds up to a total in, left out of `rows` so none is read as one more origin (`isTotal`). */
+  /** Rows the file adds up to a total in, left out of `rows` (or of the `list`) so none is read as one more origin (`isTotal`). */
   left?: string[][]
+  /** The title rows over the header, left out. */
+  above?: string[][]
+  /** Months in one period, for headers that only count them ("Dev 1"). The reader's answer. */
+  period?: number
+  /** Whether a triangle's claims are paid or reported: as the file says, or the reader's answer. */
+  claims?: ClaimsBasis
+  /** The list the table was made from, or will be once its amount is chosen. */
+  list?: CsvList
+  /** How the amounts run along a row, once the reader has said; `each` keeps them here as the file has them, and `rows` holds them added up. */
+  amounts?: 'running' | { each: string[][] }
 }
 
 /** One field's mapping. Columns are indexes into `CsvTable.columns`. */
@@ -48,12 +75,37 @@ export const CSV_LIMITS = { rows: 2000, columns: 60, bytes: 300_000 } as const
 
 export type CsvParse = { ok: true; table: CsvTable } | { ok: false; error: string }
 
-/** The delimiter a file uses: whichever of comma, semicolon or tab splits its header most. */
+/**
+ * The delimiter a file uses: the one found in the most of its first lines, then
+ * the one that splits them most. A title's comma isn't one the rows share.
+ */
 function delimiterOf(text: string): string {
-  const head = text.slice(0, text.search(/\r?\n|$/))
-  const counts = [',', ';', '\t'].map(d => [d, head.split(d).length] as const)
-  counts.sort((a, b) => b[1] - a[1])
-  return counts[0][1] > 1 ? counts[0][0] : ','
+  const lines = text.slice(0, 20_000).split(/\r?\n|\r/).filter(l => l.trim()).slice(0, 12)
+  const score = [',', ';', '\t'].map(d => {
+    const cuts = lines.map(l => l.split(d).length - 1)
+    return { d, lines: cuts.filter(n => n > 0).length, cuts: cuts.reduce((a, n) => a + n, 0) }
+  })
+  score.sort((a, b) => b.lines - a.lines || b.cuts - a.cuts)
+  return score[0].lines ? score[0].d : ','
+}
+
+const filled = (row: readonly string[]) => row.filter(c => c !== '').length
+
+/**
+ * Where the headers are, in rows with no blank ones. The first row, unless
+ * those over it can only be a title: rows of one filled cell over a wider
+ * table, or rows with less in them than one that reads as ages.
+ */
+function headerRow(rows: readonly string[][]): number {
+  const most = rows.length - 2
+  for (let i = 1; i <= Math.min(most, 9); i++) {
+    const cells = rows[i].slice(0, rows[i].reduce((last, c, j) => (c !== '' ? j + 1 : last), 0))
+    if (cells.length < 3 || /^[-\d.,$]+$/.test(cells[0]) || !readAges(cells.slice(1))) continue
+    if (rows.slice(0, i).every(r => filled(r) < filled(cells))) return i
+  }
+  let i = 0
+  while (i < most && filled(rows[i]) === 1) i++
+  return i > 0 && filled(rows[i]) > 1 ? i : 0
 }
 
 /**
@@ -66,24 +118,20 @@ function isTotal(row: readonly string[], triangle: boolean): boolean {
   return /^((grand|sub)[\s-]*)?totals?$|^sum$/.test(label) || (triangle && /^all( years)?$/.test(label))
 }
 
-/** What was left out of a file, in a sentence; null when nothing was. */
-export function leftOutText(table: CsvTable): string | null {
-  const n = table.left?.length ?? 0
-  if (!n) return null
-  return n === 1 ? `Left out the ${table.left![0].find(c => c !== '')} row, so it isn’t counted with the others.` : `Left out ${n} total rows, so they aren’t counted with the others.`
-}
-
 /** The table with the rows that were left out back at its foot. */
 export function putBack(table: CsvTable): CsvTable {
   const { left = [], ...rest } = table
   return { ...rest, rows: [...table.rows, ...left] }
 }
 
+/** A header for every column: its own, or its place. */
+const named = (header: readonly string[], width: number) => Array.from({ length: width }, (_, j) => header[j] || `Column ${j + 1}`)
+
 /**
  * Read a CSV: quoted cells (with `""` for a quote and line breaks inside),
  * CRLF or LF, a comma, semicolon or tab between cells, a byte-order mark
- * dropped. The first row is the header. Blank rows are skipped, short rows
- * padded, a total row is left out (`left`), and a file too large says so rather than being cut.
+ * dropped. The first row is the header, under any title rows (`above`). Blank
+ * rows and columns are skipped, short rows padded, a total row is left out (`left`), and a file too large says so rather than being cut.
  */
 export function parseCsv(text: string, name = 'data.csv'): CsvParse {
   if (text.length > CSV_LIMITS.bytes) return { ok: false, error: `That file is ${Math.round(text.length / 1000)} KB; a workflow takes CSVs up to ${CSV_LIMITS.bytes / 1000} KB.` }
@@ -123,17 +171,29 @@ export function parseCsv(text: string, name = 'data.csv'): CsvParse {
   }
   const rows = records.map(r => r.map(c => c.trim())).filter(r => r.some(c => c !== ''))
   if (rows.length < 2) return { ok: false, error: 'A CSV needs a header row and at least one row of data.' }
-  const [header, ...body] = rows
-  if (header.length > CSV_LIMITS.columns) return { ok: false, error: `That file has ${header.length} columns; a workflow takes up to ${CSV_LIMITS.columns}.` }
-  if (body.length > CSV_LIMITS.rows) return { ok: false, error: `That file has ${body.length} rows; a workflow takes up to ${CSV_LIMITS.rows}.` }
-  const width = Math.max(header.length, ...body.map(r => r.length))
-  const columns = Array.from({ length: width }, (_, j) => header[j] || `Column ${j + 1}`)
-  const every = body.map(r => Array.from({ length: width }, (_, j) => r[j] ?? ''))
+  const at = headerRow(rows)
+  const wide = Math.max(...rows.slice(at).map(r => r.length))
+  // A column with nothing in it is a spreadsheet's margin.
+  const used = Array.from({ length: wide }, (_, j) => j).filter(j => rows.slice(at).some(r => (r[j] ?? '') !== ''))
+  if (used.length > CSV_LIMITS.columns) return { ok: false, error: `That file has ${used.length} columns; a workflow takes up to ${CSV_LIMITS.columns}.` }
+  const [header, ...every] = rows.slice(at).map(r => used.map(j => r[j] ?? ''))
+  if (every.length > CSV_LIMITS.rows) return { ok: false, error: `That file has ${every.length} rows; a workflow takes up to ${CSV_LIMITS.rows}.` }
+  const columns = named(header, used.length)
+  const above = at ? { above: rows.slice(0, at) } : {}
   const triangle = triangleShaped({ name, columns, rows: every })
   const kept = every.filter(r => !isTotal(r, triangle))
   // A file of nothing but totals is one whose totals are its data.
-  if (!kept.length || kept.length === every.length) return { ok: true, table: { name, columns, rows: every } }
-  return { ok: true, table: { name, columns, rows: kept, left: every.filter(r => isTotal(r, triangle)) } }
+  if (!kept.length || kept.length === every.length) return { ok: true, table: { name, columns, rows: every, ...above } }
+  return { ok: true, table: { name, columns, rows: kept, left: every.filter(r => isTotal(r, triangle)), ...above } }
+}
+
+/** The file with its first row as the headers after all: the title rows put back. */
+export function putTitleBack(table: CsvTable): CsvTable {
+  if (!table.above) return table
+  const rows = [...table.above, table.columns, ...table.rows, ...(table.left ?? [])]
+  const width = Math.max(...rows.map(r => r.length))
+  const [header, ...body] = rows.map(r => Array.from({ length: width }, (_, j) => r[j] ?? ''))
+  return { name: table.name, columns: named(header, width), rows: body }
 }
 
 /** Why a file isn't text a CSV could be, or null: a spreadsheet file is a zip, and text has no control characters. */
@@ -183,10 +243,21 @@ export function mappableFields(spec: ToolSpec) {
   return spec.fields.filter(f => f.kind === 'table' || f.kind === 'triangle' || f.kind === 'number' || f.kind === 'date')
 }
 
-/** Can a CSV be read as a triangle: origins down its first column, ages across its header? */
-export function triangleShaped(table: CsvTable): boolean {
-  return table.columns.length >= 3 && table.rows.length >= 2 && table.columns.slice(1).every(c => /^\d+(\.\d+)?$/.test(c.trim()))
+/** Do the rows get shorter going down, as a triangle's do? */
+export function staircase(rows: readonly (readonly string[])[]): boolean {
+  const ends = rows.map(r => r.reduce((last, c, j) => (c !== '' ? j : last), 0))
+  return ends.every((e, i) => i === 0 || e <= ends[i - 1]) && ends[ends.length - 1] < ends[0]
 }
+
+/** The ages across a table's header, when it is a triangle's: `readAges`, held to a triangle's cells where the words alone don't settle it. */
+export function agesOf(table: CsvTable) {
+  if (table.columns.length < 3 || table.rows.length < 2 || (table.list && table.list.amount === undefined)) return null
+  const ages = readAges(table.columns.slice(1), table.period)
+  return !ages?.loose || staircase(table.rows) ? ages : null
+}
+
+/** Can a CSV be read as a triangle: origins down its first column, ages across its header? */
+export const triangleShaped = (table: CsvTable): boolean => agesOf(table) !== null
 
 const cellAt = (table: CsvTable, column: number, row: number) => {
   const r = row < 0 ? table.rows.length + row : row
@@ -211,7 +282,7 @@ export function csvInput(table: CsvTable, spec: ToolSpec, mapping: CsvMapping | 
     } else if (field.kind === 'triangle' && map.kind === 'triangle' && triangleShaped(table)) {
       out[field.key] = {
         origins: table.rows.map(r => r[0]),
-        ages: table.columns.slice(1).map(Number),
+        ages: agesOf(table)!.ages,
         values: table.rows.map(r => r.slice(1).map(c => (c === '' ? null : c))),
       } as never
     } else if ((field.kind === 'number' || field.kind === 'date') && map.kind === 'cell') {
@@ -325,7 +396,30 @@ export function parseCsvTable(raw: unknown): CsvTable | null {
   if (!columns.length || columns.length > CSV_LIMITS.columns || raw.rows.length > CSV_LIMITS.rows) return null
   const rows = raw.rows.filter(Array.isArray).map(r => columns.map((_, j) => String((r as unknown[])[j] ?? '')))
   const left = (Array.isArray(raw.left) ? raw.left : []).filter(Array.isArray).map(r => columns.map((_, j) => String((r as unknown[])[j] ?? '')))
-  return { name: typeof raw.name === 'string' ? raw.name : 'data.csv', columns, rows, ...(left.length ? { left } : {}) }
+  const above = grid(raw.above)
+  const list = parseList(raw.list)
+  const each = isObject(raw.amounts) ? grid(raw.amounts.each) : []
+  return {
+    name: typeof raw.name === 'string' ? raw.name : 'data.csv', columns, rows,
+    ...(left.length ? { left } : {}),
+    ...(above.length ? { above } : {}),
+    ...(typeof raw.period === 'number' && raw.period > 0 && raw.period <= 12 ? { period: raw.period } : {}),
+    ...(raw.claims === 'paid' || raw.claims === 'reported' || raw.claims === 'other' ? { claims: raw.claims } : {}),
+    ...(list ? { list } : {}),
+    ...(raw.amounts === 'running' ? { amounts: 'running' as const } : each.length === rows.length ? { amounts: { each } } : {}),
+  }
+}
+
+const grid = (raw: unknown): string[][] => (Array.isArray(raw) ? raw.slice(0, CSV_LIMITS.rows).filter(Array.isArray).map(r => r.slice(0, CSV_LIMITS.columns).map(c => String(c ?? ''))) : [])
+
+function parseList(raw: unknown): CsvList | null {
+  if (!isObject(raw) || !Array.isArray(raw.columns)) return null
+  const columns = raw.columns.map(c => String(c ?? ''))
+  const { origin, age, amount } = raw
+  const isColumn = (j: unknown): j is number => Number.isInteger(j) && (j as number) >= 0 && (j as number) < columns.length
+  const amounts = (Array.isArray(raw.amounts) ? raw.amounts : []).filter(isColumn)
+  if (!isColumn(origin) || !isColumn(age) || !amounts.length) return null
+  return { columns, rows: grid(raw.rows).map(r => columns.map((_, j) => r[j] ?? '')), origin, age, amounts, ...(isColumn(amount) ? { amount } : {}) }
 }
 
 /** A pasted block (tabs between cells) laid over a table from one cell on, with the rows it needs added. */

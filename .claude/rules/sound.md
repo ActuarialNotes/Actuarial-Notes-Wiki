@@ -51,5 +51,5 @@ paths:
   `docs/sound-design.md`.
 
 - **An added exam plays its theme** (`lib/examThemes.ts`, played by `lib/examThemePlayer.ts`; the doc's
-  "The exam themes"). Every exam with a colour has one, so an exam promoted to beta needs an answer
-  in its series or a tune of its own: the test fails without it.
+  "The exam themes"). Keep them simple: two to six strikes on one wooden bar, nothing under them. An
+  exam promoted to beta needs a tune in `LADDER`, or its series' first exam one in `SERIES_TUNES`.

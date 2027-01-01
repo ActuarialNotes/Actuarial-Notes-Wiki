@@ -1,22 +1,25 @@
 // Plays an exam's theme (`examThemes.ts`) once, on the app's own audio graph,
-// so the volume, the mute and the room are the cues' own. Fetched with the
-// cover it plays under (`components/switcher/AddExamFlow.tsx`).
+// so the volume, the mute and the room are the cues' own. Fetched while the
+// reader chooses, and started with the cover (`components/switcher/AddExamFlow.tsx`).
 
 import { audioClaimed } from './audioFocus'
 import { EXAM_THEMES, THEME_RING, themeLanding, themeNotes } from './examThemes'
 import { playNote } from './musicVoices'
-import { getSoundSettings, holdFollowUps, soundGraph, subscribeSound } from './soundEngine'
+import { getSoundSettings, soundGraph, subscribeSound } from './soundEngine'
 
-/** The theme's bus: a ceremony, under the bell that ends a session. */
-const THEME_LEVEL = 0.26
-const THEME_SPACE = 0.3
+/** The theme's bus: under the bell that ends a session. */
+const THEME_LEVEL = 0.15
+const THEME_SPACE = 0.35
 const FADE_SECONDS = 0.25
-/** The cover giving way moves the page and closes the sheet: one moment, so neither is heard. */
-const COVERS_MS = 2000
 
 let stopPlaying: (() => void) | null = null
 
-/** Fade out a theme that is playing: its cover was tapped away, or the sound was turned off. */
+/** Build the room ahead of time, so the first theme isn't late on a slow phone. */
+export function prepareExamTheme() {
+  soundGraph()
+}
+
+/** Fade out a theme that is playing: the reader has moved on, or turned the sound off. */
 export function stopExamTheme() {
   stopPlaying?.()
 }
@@ -27,7 +30,8 @@ export function playExamTheme(examKey: string) {
   const theme = EXAM_THEMES[examKey]
   if (!theme || audioClaimed()) return
   const graph = soundGraph()
-  if (!graph) return
+  // Notes given to audio the browser is holding back would sound later, over something else.
+  if (!graph || graph.audio.state !== 'running') return
   const { audio, noise, out, room } = graph
   try {
     const bus = audio.createGain()
@@ -39,9 +43,8 @@ export function playExamTheme(examKey: string) {
       bus.connect(send)
       send.connect(room)
     }
-    const start = audio.currentTime + 0.05
+    const start = audio.currentTime + 0.03
     for (const note of themeNotes(theme)) playNote({ audio, noise, bus }, note, start + note.at, 1)
-    holdFollowUps(COVERS_MS)
 
     const unsubscribe = subscribeSound(() => { if (!getSoundSettings().enabled) stopExamTheme() })
     const finish = () => {

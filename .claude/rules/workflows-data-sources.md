@@ -42,14 +42,14 @@ registered as a *virtual* vault file so it opens in the same popup viewer as a r
   from `lg`. A calculation is a `StepCard` (`components/tools/StepCard.tsx`), which knows nothing about
   workflows: each number a field, "from **Trend Fit**" under one a link fills, its tables fitted to the
   card's width. **A box means it can be typed in** (`components/ui/well.ts`, style guide §13.17, 2026-12-28): shaded for the reader's own value, outlined for one a step or a file filled, none for what is read or worked out, so never style a cell's border by hand. Data comes in through one box, `components/workflow/DataDrop.tsx` (drop, choose or paste). **Two marks only**: Default (still the tool's own number) and Missing; a result that rests
-  on either is grey (`restsOnDefault`), and **Still to do** lists them all. **Add a step** is a popup of pages (a search over every tool and what can use the steps here, then kind → area or exam → item); an empty workflow opens on the same search (`StartSheet.tsx`). A tool step stores only
+  on either is grey (`restsOnDefault`), and **Still to do** lists them all. **Add a step** is a popup of pages (a search over every tool and what can use the steps here, then kind → area or exam → item); an empty workflow asks for a file first (`StartSheet.tsx`, with that search behind **Start without a file**), shows what it was read as, then offers goals (`lib/workflowGoals.ts`). A tool step stores only
   the fields moved off their defaults (`stepOwnInput`). A library
   workflow or a template goes in another as one **sub-workflow** step, taking values into the steps
   inside it and handing on its last ones' results (`lastSteps`, `headline`,
   `evaluateWorkflow(wf, resolve)`, never nested in itself — `canNest`), and **Open** goes into it
   with a way back up. A **CSV** upload is a data step whose columns are mapped, from its own panel, onto a tool's
   table, triangle, date or number inputs (`lib/workflowCsv.ts`: `parseCsv`, `guessMapping`,
-  `csvInput` — cells moved, never computed on; a number column is matched by name, never because it holds numbers, `matchColumns`; total rows are left out and said); a source whose document publishes a table
+  `csvInput` — cells moved, never computed on; a number column is matched by name, never because it holds numbers, `matchColumns`; title and total rows are left out and said). **What a file was read as** is `lib/workflowRead.ts`, drawn by `DataRead.tsx`: anything that could be read two ways is a question whose answer is kept on the table, never a guess; a source whose document publishes a table
   (`SourceResource.table` — FSRA's loss trend benchmarks) brings it as the step's data, figures
   blank until the reader reads them off the document, and maps the same way (`stepTable`). **The app calls no model and holds no key**:
   *Run in Claude* copies the workflow as a brief for the MCP connector (`lib/workflowBrief.ts`), which gives each step's input whole and names what is still the tool's own — an

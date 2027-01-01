@@ -43,7 +43,8 @@ Since Phase 4 a tool's own page is the same list, opening as one step (see *A to
 | A step, open | `quiz/src/components/workflow/WorkflowStepView.tsx` |
 | A calculation's card: its answer, tables and inputs, and where each value comes from | `quiz/src/components/tools/StepCard.tsx` |
 | **Add a step** | `quiz/src/components/workflow/WorkflowAddMenu.tsx` |
-| An empty workflow: what do you want to work out? | `quiz/src/components/workflow/StartSheet.tsx` |
+| An empty workflow: the box for a file, and the search behind it | `quiz/src/components/workflow/StartSheet.tsx` |
+| What a file was read as, its questions, and the goals it can start | `quiz/src/components/workflow/DataRead.tsx`, over `quiz/src/lib/{workflowRead,triangleAges,workflowGoals}.ts` |
 | A task or a judgment, open | `quiz/src/components/workflow/WorkflowAskView.tsx` |
 | The popups an input is connected through: what a step filled in, where an input comes from, deleting a step others use | `quiz/src/components/workflow/ConnectSheets.tsx` |
 | What a data, document or sub-workflow step holds, and the popup that maps a table's columns | `quiz/src/components/workflow/WorkflowPanels.tsx` |
@@ -222,8 +223,7 @@ Under it: the concepts and documents put on the step, if any, a note, and **Dele
 2026-12-29 the table, the working, the method and each concept were four rows here, each drawn its
 own way.
 
-**An empty workflow** asks *What do you want to work out?* (`StartSheet`): a search over every tool,
-a few common places to start, and a CSV.
+**An empty workflow** asks for the reader's data first (`StartSheet`; "Starting a workflow", below).
 
 **Add a step** opens a popup of pages. The first is the same search, then **Can use what’s here**
 (`canUseHere`: the tools not in the workflow that a step in it can fill something of, most inputs
@@ -231,6 +231,28 @@ first), then the kinds of step: Data, Calculation (a practice area →
 its tools), Task, Judgment, Concept (an exam → its sections' concepts, or search), Source or Workflow. The step
 goes after the open one, else at the end. A concept, or a document with no table, goes on that
 same step.
+
+## Starting a workflow
+
+An empty workflow asks for the reader's data first (`StartSheet.tsx`, 2026-12-30): the box for a file
+is the first and largest thing on the page, with Paste, and on a screen with no mouse it says nothing
+of dropping. **Start without a file** is one tap to the search over every calculation, three common
+places to start and **Add a step**, for work such as pricing a bond.
+
+A file is checked (above), then **What do you want to work out?** lists the goals it can start
+(`lib/workflowGoals.ts`):
+
+| Goal | From | Adds |
+|---|---|---|
+| Ultimate claims | a triangle | Age-to-Age Factors, Development to Ultimate, Chain Ladder |
+| Ultimate claims | a table with origins, latest claims and CDFs | Chain Ladder |
+| Development factors | a triangle | Age-to-Age Factors |
+| Annual trend | a table of periods and values | Trend Fit |
+
+A goal is offered only when its first calculation takes the file by `guessMapping`. `addGoal` adds the
+file and then each calculation after the last, filled in by `autoFill` as one added by hand is, with no
+popup to close. **Choose the steps yourself** adds only the file. Without a triangle the screen says
+that Ultimate claims needs one, and its shape.
 
 ## Connecting an input
 
@@ -441,12 +463,42 @@ empty workflow, on the + menu's *Data* page and round a CSV's own step: a file *
 file **chosen**, or cells copied from a spreadsheet and **pasted** (the Paste button, or the keyboard
 while the box has focus). Pasted cells are read exactly as a file is and become a step named *Pasted
 table*. `parseCsv` reads the header row, quoted cells, and comma, semicolon or tab, up to 2,000 rows,
-60 columns and 300 KB; more than that says so and nothing is cut. A row named Total, Grand total or
-Sum (or All, in a triangle) is **left out**, so it isn't read as one more year; the step says so, with
-**Put it back** (`CsvTable.left`, `leftOutText`). A spreadsheet file, or anything else that isn't text,
+60 columns and 300 KB; more than that says so and nothing is cut. **Title rows** over the headers are left
+out (`headerRow`, `CsvTable.above`), as are columns with nothing in them. A row named Total, Grand total or
+Sum (or All, in a triangle) is **left out**, so it isn't read as one more year (`CsvTable.left`). A spreadsheet file, or anything else that isn't text,
 is refused with what to do instead (`readCsvFile`). The step keeps the file as text,
 cell for cell, and shows its columns, what each holds (`columnKind`: dates and periods, values, or
 text) and its first eight rows, numbers set right, with **Show all N rows** and **Replace the file**.
+
+### What a file was read as
+
+`lib/workflowRead.ts` (`readDataFile`, 2026-12-30) says what the table is and keeps what the reader
+answers about it on the table itself, so every step that uses the file follows a changed answer:
+
+- **Ages** (`lib/triangleAges.ts`): "12", "12 mo", "Age 12", "1 yr". Headers that only count periods
+  ("Dev 1", "1, 2, 3") don't say how long one is, so the reader is asked (`CsvTable.period`, in
+  months). Calendar years aren't ages. "Year 1" and "Q1" could head any table, so they are ages only
+  over rows that get shorter going down.
+- **A list** with a row for each year and age becomes a triangle (`CsvTable.list` keeps the rows), or
+  stays a list with **Keep it as a list**. With several amounts the reader picks one. Two rows for one
+  year and age leave no one amount to use, so it stays a list and says why; so does a list that is full
+  to its last corner, which is a table by age and no triangle.
+- **Running totals or not**: when an amount is below the one before it on its row, the reader says
+  whether the row is running totals or each period's own amount, which is then added up
+  (`CsvTable.amounts`). This is the one sum done on a file, and only when the reader asks for it.
+- **Paid or reported** (`CsvTable.claims`): filled in when the amount's column, the title, the first
+  header or the file's name says one and not the other ("The file says paid."), and asked otherwise.
+  Every step that rests on the file and has the choice takes it (`claimsOf` in `lib/workflow.ts`),
+  "from **q3.csv**" under it. It isn't a link: a choice made on the step wins, and two files that
+  differ give nothing.
+
+**The file is shown before anything is added** (`components/workflow/DataRead.tsx`): "A claims
+triangle", "3 accident years, ages 12 to 36 months", a picture of it, what was left out with **Put it
+back**, and the questions. The button that goes on waits for the answers. On an empty workflow it is a
+screen of its own (`DataStart`), from Add a step a popup (`DataCheck`). A file uploaded for one input
+goes straight in unless its ages or amounts are in question; paid or reported is then asked in the
+popup that shows its columns. **Replace the file** keeps the answers given for the last one
+(`carryAnswers`) and shows the new file only when it asks something new or is a different kind of table.
 
 **A file's table is read, not typed in**, so none of its cells is a box (`style-guide.md` §13.17).
 A figure is changed in the calculation it fills, where the change is said and can be put back, or by
@@ -474,7 +526,7 @@ The mapped values travel as the file's own text and the engine reads them as it 
 typed, so a cell it can't read is named by the tool's own error. A linked
 triangle is compared with the card's cell by cell, as numbers (`sameTriangle`), so it counts as
 changed only when the reader changes it. Nothing is computed from the
-file — a mapping only moves cells. Under the table the step says "Period and
+file by a mapping: it only moves cells. Under the table the step says "Period and
 Value from **cpi.csv**", and the file's own step says which column fills what, under each
 calculation ("Period uses the Quarter column.").
 

@@ -70,6 +70,7 @@ One thing, one name. Use these exactly.
 | The day's work on Today | the **session** ("today's session", "your daily session"); free for every account | Today's Study Plan (that is Pro's plan, which paces the session to the exam date) |
 | The one exam every place opens on | the **exam in focus** in docs and code; on screen it is never named: the control shows the exam ("Exam P") and the sheet is **Your exams** | active exam, current exam, selected exam |
 | Taking an exam on | **Add an exam** (the screen and the row), **Add Exam P** (the button for one exam); an exam on the list is **Added** | Track, Follow, Enrol, Start studying |
+| An exam just added, over its cover | **Exam P is added**, with **Generate study plan** (Pro's; shown with the Pro tag and disabled without it) and **Stay here** | Continue, Go to Today, Create plan, Not now |
 | The date question | **When is your exam?**, with **Another date** and **Not sure yet** | Target date, Sitting, Exam window (as the question) |
 | Every exam, on Resources and the Store | **All exams**, beside the exam's own name on one switch | Everything, Any exam, All |
 | The sheet's Edit actions | **Change date**, **Mark as passed**, **Remove** | Delete, Complete, Archive |
@@ -98,6 +99,8 @@ One thing, one name. Use these exactly.
 | Starting a project without Pro | **Upgrade to start** (on a brief's page); with Pro, **Start this project** | Unlock, Go Pro, Subscribe |
 | A workflow's parts | **step**, "**Uses** Trend Fit" on a closed one, "**from** Trend Fit" under an input it fills, **Add a step**, **Move up**, **Move down**, **Delete step** | Board, card, node, connection, linked to; a step's number in a sentence |
 | Filling a workflow's input | a new step **filled in** 2 inputs; **Use** Trend Fit (a step here), **Add** Expected Claims (one that isn't), **Upload a CSV**, **Type it in** / **Type them in**, **Use another source**; numbers typed in are **your numbers** | Connect, link, wire, map, auto-fill |
+| Starting a workflow | **Start with your data**, **Start without a file**; a file **was read as** "A claims triangle"; **What do you want to work out?** lists the answers (**Ultimate claims**, **Development factors**, **Annual trend**) and **Choose the steps yourself** | Import, wizard, setup, template, preset, goal (on screen) |
+| Whether a triangle's claims are paid | **Paid**, **Reported**, **Neither** | Incurred (as the button), Other, basis |
 | A workflow's marks | **Default** (still the tool's own number), **Missing** (needed and empty); the list of both is **Still to do**, under **Missing** and **Default numbers** | Example, Unset, Incomplete, Error, To do |
 | A workflow that refuses default numbers | **Strict run**, **On** or **Off** ("Shows no result that rests on a default or missing number."); a step it holds says **No result yet.** and why, or "**Waiting on** Chain Ladder" | Strict mode, Blocked, Stopped, Locked, Error |
 | A workflow's steps that a person answers | **Task** (**What to do**, **Can use**, **Answer as**: **Words** / **A number** / **A table**) and **Judgment** (**Question**, **Options**, **Reason**, **Approved by**, **Approve**) | Prompt, agent, AI step, decision, sign-off |
@@ -221,6 +224,21 @@ By screen: **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12
 **Learn** 2026-11-23 · **Sprints** 2026-12-29 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2027-01-01 · An added exam's cover · *The maintainer asked for a "generate plan" primary button, "if
+  not [Pro] still show but can't click", and "stay here" as the secondary.* **Generate study plan**,
+  **Stay here**, under "Exam P is added". The plan's last question ends on **Generate study plan**
+  too (was "Add Exam P"). → An exception to leaving out what a reader can't act on: this one
+  locked button is shown on purpose.
+- 2026-12-30 · Workflows, starting from a file · *Not yet reviewed.* An empty workflow: "Start with your
+  data" (was "What do you want to work out?"), "Choose a CSV, or paste cells copied from a spreadsheet.",
+  **Start without a file**, "Search every calculation". The file: "A claims triangle", "3 accident years,
+  ages 12 to 36 months", "Left out the title, “Auto liability”.", "Turned 6 rows of Accident Year, Age and
+  Paid into a triangle." with **Keep it as a list**. The questions: "Are these claims paid or reported?"
+  ("The file says paid."), "How long is each development period?", "Does each amount include the ones
+  before it?" (**Yes, they’re running totals**, **No, add them up**), "Which column holds the claims?".
+  The button: **Next**, with "Answer the 2 questions to go on." over it. A goal: "Adds Age-to-Age Factors,
+  Development to Ultimate and Chain Ladder". After: "Added q3.csv and 3 steps".
+  → Ask in the reader's words what the file doesn't say, and say so when the file does.
 - 2026-12-29 · The Quiz screen's cover · *Not yet reviewed.* The top row's **Info** is now a labelled
   button on the cover, **Question bank**, the title of the popup it opens; under *Quiz*, "289 questions".
 - 2026-12-29 · Workflows, the library · *Seen by the maintainer in a mock ("Build"); the lines are not

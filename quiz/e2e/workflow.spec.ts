@@ -34,6 +34,19 @@ async function openNew(page: Page) {
   await expect(page.locator('html[data-paper]')).toHaveCount(0)
 }
 
+/** Past the box for a file, to the search and Add a step: work that starts without one. */
+const withoutFile = (page: Page) => page.getByTestId('workflow-start-without').click()
+
+const csv = (name: string, text: string) => ({ name, mimeType: 'text/csv', buffer: Buffer.from(text) })
+
+/** A file on an empty workflow, checked, and the goal chosen for it ("own": the file by itself). */
+async function startFrom(page: Page, file: { name: string; mimeType: string; buffer: Buffer }, goal: string, answers: string[] = []) {
+  await page.getByTestId('workflow-start-csv-input').setInputFiles(file)
+  for (const value of answers) await page.locator(`[data-testid="data-answer"][data-value="${value}"]`).click()
+  await page.getByTestId('data-go-on').click()
+  await page.locator(`[data-testid="data-goal"][data-goal="${goal}"]`).click()
+}
+
 /** The popup that says what a new step filled in, read and put away. */
 async function filledIn(page: Page, title: string) {
   const popup = page.getByRole('dialog', { name: title })
@@ -57,6 +70,7 @@ test.describe('workflows', () => {
 
     await page.goto('/workflows')
     await page.getByTestId('workflow-new').click()
+    await withoutFile(page)
     await page.getByTestId('workflow-add').click()
     await page.getByTestId('workflow-add-data').click()
     await page.locator('[data-testid="workflow-add-tool"][data-ref="data.yield_curve"]').click()
@@ -79,6 +93,9 @@ test.describe('workflows', () => {
     await expect(page).toHaveURL(/\/workflows\/wf-/)
     await expect(page.getByTestId('workflow-empty')).toBeVisible()
 
+    // The file comes first; the rest is a tap behind it.
+    await expect(page.getByTestId('data-drop')).toBeVisible()
+    await withoutFile(page)
     const add = page.getByTestId('workflow-add')
     // Data → a published table.
     await add.click()
@@ -159,6 +176,7 @@ test.describe('workflows', () => {
 
   test('a task takes its answer as a table, whose rows can be pasted in', async ({ page }) => {
     await openNew(page)
+    await withoutFile(page)
     await page.getByTestId('workflow-add').click()
     await page.getByTestId('workflow-add-task').click()
     const panel = page.getByTestId('workflow-step-panel')
@@ -439,6 +457,7 @@ test.describe('workflows', () => {
   test('adds a template as one step, opens it to edit, and comes back up', async ({ page }) => {
     await openNew(page)
     const host = page.url()
+    await withoutFile(page)
     await page.getByTestId('workflow-add').click()
     await page.getByTestId('workflow-add-workflows').click()
     await page.locator('[data-testid="workflow-add-template"][data-ref="rate-indication"]').click()
@@ -469,6 +488,7 @@ test.describe('workflows', () => {
 
   test('uploads a CSV and links its columns into a calculation', async ({ page }) => {
     await openNew(page)
+    await withoutFile(page)
     await page.getByTestId('workflow-add').click()
     await page.getByTestId('workflow-add-data').click()
     await page.getByTestId('workflow-csv-input').setInputFiles({
@@ -476,6 +496,9 @@ test.describe('workflows', () => {
       mimeType: 'text/csv',
       buffer: Buffer.from('Quarter,Index\n2022Q1,100\n2022Q2,101.5\n2022Q3,103\n2022Q4,104.2\n'),
     })
+    await page.getByTestId('data-go-on').click()
+    await expect(page.locator('[data-goal="trend"]')).toBeVisible()
+    await page.locator('[data-goal="own"]').click()
     const csv = step(page, 'cpi.csv')
     await expect(csv).toContainText('4 rows · 2 columns')
 
@@ -505,6 +528,7 @@ test.describe('workflows', () => {
 
   test('brings in FSRA\'s loss trend benchmarks from Data Sources and links a trend into a calculation', async ({ page }) => {
     await openNew(page)
+    await withoutFile(page)
     await page.getByTestId('workflow-add').click()
     await page.getByTestId('workflow-add-sources').click()
     await page.getByTestId('workflow-add-search').fill('loss trend')
@@ -615,6 +639,9 @@ test.describe('workflows', () => {
       data.setData('text/plain', 'Type\tExpenses\tPremium\nGeneral\t10\t100\nCommission\t30\t240')
       el.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }))
     })
+    await expect(page.getByTestId('data-reading')).toContainText('2 rows, 3 columns')
+    await page.getByTestId('data-go-on').click()
+    await page.locator('[data-goal="own"]').click()
     const pasted = step(page, 'Pasted table')
     await expect(pasted).toContainText('2 rows · 3 columns')
     // A file's table is read, not typed in.
@@ -630,7 +657,7 @@ test.describe('workflows', () => {
 
   test('builds the Reserve review from an empty workflow and a triangle, with no connection drawn', async ({ page }) => {
     await openNew(page)
-    await page.getByTestId('workflow-start-csv-input').setInputFiles(TRIANGLE)
+    await startFrom(page, TRIANGLE, 'own', ['reported'])
     await expect(step(page, 'claims.csv')).toBeVisible()
     for (const [name, inputs] of [['Age-to-Age Factors', '1 input'], ['Development to Ultimate', '1 input'], ['Chain Ladder', '2 inputs'], ['Bornhuetter-Ferguson', '2 inputs']]) {
       await page.getByTestId('workflow-add').click()
@@ -644,9 +671,8 @@ test.describe('workflows', () => {
   })
 
   test('follows a file through to the answer, and follows the file that replaces it', async ({ page }) => {
-    const file = (name: string, text: string) => ({ name, mimeType: 'text/csv', buffer: Buffer.from(text) })
     await openNew(page)
-    await page.getByTestId('workflow-start-csv-input').setInputFiles(file('q3.csv', 'Accident Year,12,24,36\n2021,300,550,"1,050"\n2022,400,950,\n2023,550,,\nTotal,1250,1500,1050\n'))
+    await startFrom(page, csv('q3.csv', 'Accident Year,12,24,36\n2021,300,550,"1,050"\n2022,400,950,\n2023,550,,\nTotal,1250,1500,1050\n'), 'own', ['reported'])
     await expect(page.getByTestId('workflow-csv-left')).toContainText('Left out the Total row')
     for (const [name, inputs] of [['Age-to-Age Factors', '1 input'], ['Development to Ultimate', '1 input'], ['Chain Ladder', '2 inputs']]) {
       await page.getByTestId('workflow-add').click()
@@ -663,7 +689,7 @@ test.describe('workflows', () => {
     await step(page, 'q3.csv').click()
     const chooser = page.waitForEvent('filechooser')
     await page.getByRole('button', { name: 'Replace the file' }).click()
-    await (await chooser).setFiles(file('q4.csv', 'Accident Year,12,24,36\n2021,1000,1500,1800\n2022,1000,1500,\n2023,1000,,\n'))
+    await (await chooser).setFiles(csv('q4.csv', 'Accident Year,12,24,36\n2021,1000,1500,1800\n2022,1000,1500,\n2023,1000,,\n'))
     await expect(step(page, 'Age-to-Age Factors').getByTestId('workflow-step-value')).toContainText('1.50 · 1.20')
     await expect(step(page, 'Chain Ladder').getByTestId('workflow-step-value')).toContainText('5,400')
   })
@@ -675,7 +701,7 @@ test.describe('workflows', () => {
     await expect(page.getByTestId('workflow-notice')).toContainText('book.xlsx is a spreadsheet file')
     await expect(page.locator('[data-workflow-step]')).toHaveCount(0)
 
-    await input.setInputFiles({ name: 'long.csv', mimeType: 'text/csv', buffer: Buffer.from('Accident Year,Age,Paid\n2021,12,300\n2021,24,550\n2022,12,400\n') })
+    await startFrom(page, csv('long.csv', 'Accident Year,Line,Paid\n2021,Auto,300\n2021,Home,550\n2022,Auto,400\n'), 'own')
     await page.getByTestId('workflow-add').click()
     await page.getByTestId('workflow-add-search').fill('Chain Ladder')
     await page.getByTestId('workflow-add-tool').filter({ hasText: 'Chain Ladder' }).first().click()
@@ -706,6 +732,7 @@ test.describe('workflows', () => {
 
   test('starts from what the reader wants to work out, in plain words', async ({ page }) => {
     await openNew(page)
+    await withoutFile(page)
     const search = page.getByTestId('workflow-start-search')
     for (const [words, ref] of [
       ['reserve', 'reserving.chain_ladder'],
@@ -780,6 +807,11 @@ test.describe('workflows', () => {
     await page.getByTestId('workflow-add').click()
     await page.getByTestId('workflow-add-data').click()
     await page.getByTestId('workflow-csv-input').setInputFiles(TRIANGLE)
+    // Shown as it was read before it is added, and not until its question is answered.
+    await expect(page.getByTestId('data-reading')).toContainText('4 years, ages 12 to 48 months')
+    await expect(page.getByTestId('data-go-on')).toBeDisabled()
+    await page.locator('[data-testid="data-answer"][data-value="paid"]').click()
+    await page.getByTestId('data-go-on').click()
     await step(page, 'Age-to-Age Factors').click()
     await panel.getByRole('button', { name: 'Use claims.csv' }).click()
     await page.keyboard.press('Escape')
@@ -847,10 +879,111 @@ test.describe('workflows', () => {
   }
 })
 
+test.describe('a workflow started from a file, on a phone', () => {
+  test.use({ viewport: { width: 390, height: 844 } })
+
+  const HEAD = 'Accident Year,12,24,36'
+  const ROWS = '2021,300,550,1050\n2022,400,950,\n2023,550,,'
+  const value = (page: Page, name: string) => step(page, name).getByTestId('workflow-step-value')
+
+  /** The numbers the clean triangle gives, whichever way it was written down. */
+  async function rightAnswers(page: Page, name: string) {
+    expect(await names(page)).toEqual([name, 'Age-to-Age Factors', 'Development to Ultimate', 'Chain Ladder'])
+    await expect(value(page, 'Age-to-Age Factors')).toContainText('2.14 · 1.91')
+    await expect(value(page, 'Chain Ladder')).toContainText('5,113.64')
+    await expect(step(page, 'Age-to-Age Factors')).toContainText(`Uses ${name}`)
+    await expect(step(page, 'Chain Ladder')).toContainText('Uses Age-to-Age Factors and Development to Ultimate')
+    // Nothing to close, nothing wider than the phone.
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+  }
+
+  for (const { is, file, answers, reading, left } of [
+    { is: 'clean', file: csv('clean.csv', `${HEAD}\n${ROWS}`), answers: ['paid'], reading: '3 accident years, ages 12 to 36 months', left: [] },
+    { is: 'with a title and a Total row', file: csv('titled.csv', `Auto liability,,,\n,,,\n${HEAD}\n${ROWS}\nTotal,1250,1500,1050`), answers: ['paid'], reading: '3 accident years, ages 12 to 36 months', left: ['Left out the title, “Auto liability”.', 'Left out the Total row, so it isn’t counted with the others.'] },
+    { is: 'with “12 mo” headers', file: csv('months.csv', `Accident Year,12 mo,24 mo,36 mo\n${ROWS}`), answers: ['paid'], reading: '3 accident years, ages 12 to 36 months', left: [] },
+    { is: 'with “Dev 1” headers', file: csv('dev.csv', `Accident Year,Dev 1,Dev 2,Dev 3\n${ROWS}`), answers: ['12', 'paid'], reading: '3 accident years, ages 12 to 36 months', left: [] },
+    { is: 'as a three-column list', file: csv('list.csv', 'Accident Year,Age,Paid\n2021,12,300\n2021,24,550\n2021,36,1050\n2022,12,400\n2022,24,950\n2023,12,550'), answers: [], reading: '3 accident years, ages 12 to 36 months', left: ['Turned 6 rows of Accident Year, Age and Paid into a triangle.'] },
+  ]) {
+    test(`reads a triangle ${is}, and gives its ultimate`, async ({ page }) => {
+      await openNew(page)
+      await page.getByTestId('workflow-start-csv-input').setInputFiles(file)
+      const go = page.getByTestId('data-go-on')
+      for (const answer of answers) {
+        await expect(go).toBeDisabled()
+        await page.locator(`[data-testid="data-answer"][data-value="${answer}"]`).click()
+      }
+      await expect(page.getByTestId('data-reading')).toContainText(reading)
+      await expect(page.getByTestId('workflow-csv-left')).toHaveCount(left.length)
+      for (const text of left) await expect(page.getByTestId('data-check')).toContainText(text)
+      await expect(page.locator('[data-question="claims"] [aria-pressed="true"]')).toHaveText('Paid')
+      // Nothing is added until a goal is chosen.
+      await go.click()
+      await expect(page.locator('[data-workflow-step]')).toHaveCount(0)
+      await page.locator('[data-goal="ultimate"]').click()
+      await rightAnswers(page, file.name)
+
+      // The one answer about the file is on the step that has the choice, and says where it is from.
+      await step(page, 'Chain Ladder').click()
+      const panel = page.getByTestId('workflow-step-panel')
+      await expect(panel.getByTestId('step-from').filter({ hasText: file.name })).toHaveCount(1)
+      await expect(panel.getByText('Paid', { exact: true }).first()).toBeVisible()
+    })
+  }
+
+  test('puts the reader’s file first, and the search one tap behind it', async ({ page }) => {
+    await openNew(page)
+    await expect(page.getByRole('heading', { name: 'Start with your data' })).toBeVisible()
+    const box = (await page.getByTestId('data-drop').boundingBox())!
+    expect(box.y + box.height).toBeLessThan(700)
+    await withoutFile(page)
+    await page.getByTestId('workflow-start-search').fill('bond')
+    await page.locator('[data-testid="workflow-start-tool"][data-ref="finance.bond_price"]').click()
+    await expect(page.getByTestId('workflow-tally')).toHaveText('1 step')
+  })
+
+  test('asks when amounts could be read two ways, and can go back to another file', async ({ page }) => {
+    await openNew(page)
+    await page.getByTestId('workflow-start-csv-input').setInputFiles(csv('paid.csv', `${HEAD}\n2021,300,250,500\n2022,400,550,\n2023,550,,`))
+    await expect(page.locator('[data-question="running"]')).toContainText('2021 goes down from 300 to 250.')
+    await expect(page.getByTestId('data-go-on')).toBeDisabled()
+    await page.locator('[data-value="each"]').click()
+    await expect(page.getByTestId('data-picture')).toContainText('1050')
+    await page.getByTestId('data-go-on').click()
+    await page.getByTestId('data-back').click()
+    await expect(page.getByTestId('data-picture')).toContainText('1050')
+    await page.getByTestId('data-go-on').click()
+    await page.locator('[data-goal="ultimate"]').click()
+    await rightAnswers(page, 'paid.csv')
+  })
+
+  test('replaces the file without asking again, and shows one that is something else', async ({ page }) => {
+    await openNew(page)
+    await startFrom(page, csv('q3.csv', `Accident Year,Dev 1,Dev 2,Dev 3\n${ROWS}`), 'ultimate', ['12', 'paid'])
+    await rightAnswers(page, 'q3.csv')
+    const replace = async (file: ReturnType<typeof csv>) => {
+      const chooser = page.waitForEvent('filechooser')
+      await page.getByRole('button', { name: 'Replace the file' }).click()
+      await (await chooser).setFiles(file)
+    }
+    await step(page, 'q3.csv').click()
+    await replace(csv('q4.csv', 'Accident Year,Dev 1,Dev 2,Dev 3\n2021,1000,1500,1800\n2022,1000,1500,\n2023,1000,,'))
+    await expect(value(page, 'Age-to-Age Factors')).toContainText('1.50 · 1.20')
+    await expect(value(page, 'Chain Ladder')).toContainText('5,400')
+    await expect(page.locator('[data-question="claims"] [aria-pressed="true"]')).toHaveText('Paid')
+
+    await replace(csv('notes.csv', 'Name,Note\na,b\nc,d'))
+    await expect(page.getByTestId('data-check')).toContainText('A table')
+    await page.getByTestId('data-check').getByRole('button', { name: 'Close' }).click()
+    await expect(value(page, 'Chain Ladder')).toContainText('5,400')
+  })
+})
+
 test.describe('a number is dragged to change it', () => {
   /** A workflow of one Annuity, open, with its own numbers. */
   async function openAnnuity(page: Page) {
     await openNew(page)
+    await withoutFile(page)
     await page.getByTestId('workflow-add').click()
     await page.getByTestId('workflow-add-calc').click()
     await page.getByTestId('workflow-add-area').filter({ hasText: 'Financial mathematics' }).click()
@@ -896,6 +1029,7 @@ test.describe('a number is dragged to change it', () => {
 
   test('a table cell is dragged the same way', async ({ page }) => {
     await openNew(page)
+    await withoutFile(page)
     await page.getByTestId('workflow-add').click()
     await page.getByTestId('workflow-add-calc').click()
     await page.getByTestId('workflow-add-area').filter({ hasText: 'Reserving' }).click()

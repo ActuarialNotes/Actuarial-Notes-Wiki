@@ -8,6 +8,7 @@ import { formatPublished, resourceKindLabel, type SourceEntity, type SourceResou
 import { type ToolSpec } from '@/lib/tools'
 import { listed } from '@/lib/toolTemplate'
 import {
+  CSV_DATA,
   TEMPLATE_PREFIX,
   answerOf,
   runOrder,
@@ -24,12 +25,9 @@ import {
 } from '@/lib/workflow'
 import {
   columnKind,
-  leftOutText,
   mappableFields,
   mappingSentences,
   pasteCells,
-  putBack,
-  readCsvFile,
   triangleShaped,
   type CsvMapping,
   type CsvTable,
@@ -38,7 +36,9 @@ import {
 import { wellFor } from '@/components/ui/well'
 import { cn } from '@/lib/utils'
 import { playSound } from '@/lib/soundEngine'
+import { readingOf } from '@/lib/workflowRead'
 import { DataDrop, type DataFile } from './DataDrop'
+import { DataNotes, DataQuestions } from './DataRead'
 
 /** A document in Data Sources, with who published it. */
 export interface OpenSource {
@@ -383,32 +383,25 @@ const CSV_ROWS = 8
  * figure is changed in the calculation it fills, where the change is said.
  * Another file dropped on it, chosen or pasted replaces it.
  */
-export function CsvView({ table, onReplace, onNotice }: { table: CsvTable; onReplace: (t: CsvTable) => void; onNotice: (text: string) => void }) {
+export function CsvView({ table, onChange, onFile, onNotice }: {
+  table: CsvTable
+  /** The same file, with a question answered or something put back. */
+  onChange: (t: CsvTable) => void
+  /** Another file, to take its place. */
+  onFile: (file: DataFile) => void
+  onNotice: (text: string) => void
+}) {
   const [all, setAll] = useState(false)
   const kinds = table.columns.map((_, j) => columnKind(table, j))
-  const leftOut = leftOutText(table)
   const shown = all ? table.rows : table.rows.slice(0, CSV_ROWS)
-  const replace = async (file: DataFile) => {
-    const read = await readCsvFile(file)
-    if (read.ok) {
-      playSound('fileIn')
-      onReplace(read.table)
-    } else onNotice(read.error)
-  }
+  const triangle = triangleShaped(table)
+  const reading = readingOf(table)
   return (
-    <DataDrop onFile={file => void replace(file)} onNotice={onNotice} choose="Replace the file">
-      <p className="text-[15px] text-foreground">
-        {table.rows.length} {table.rows.length === 1 ? 'row' : 'rows'} · {table.columns.length} columns. Add a calculation, then choose which columns
-        fill it.
+    <DataDrop onFile={onFile} onNotice={onNotice} choose="Replace the file">
+      <p className="text-[15px] text-foreground" data-testid="workflow-csv-reading">
+        {triangle ? `${reading.title}. ${reading.detail}.` : `${table.rows.length} ${table.rows.length === 1 ? 'row' : 'rows'} · ${table.columns.length} columns. Add a calculation, then choose which columns fill it.`}
       </p>
-      {leftOut && (
-        <p className="text-[15px]" data-testid="workflow-csv-left">
-          {leftOut}{' '}
-          <button type="button" onClick={() => onReplace(putBack(table))} className="min-h-8 font-semibold underline underline-offset-4" data-testid="workflow-csv-put-back">
-            {table.left!.length === 1 ? 'Put it back' : 'Put them back'}
-          </button>
-        </p>
-      )}
+      <DataNotes table={table} onChange={onChange} />
       <div className={cn('overflow-auto rounded-[14px] border border-border', all && 'max-h-[26rem]')} data-testid="workflow-csv-preview">
         <table className="w-full border-collapse text-[14px]">
           <thead>
@@ -416,7 +409,7 @@ export function CsvView({ table, onReplace, onNotice }: { table: CsvTable; onRep
               {table.columns.map((c, j) => (
                 <th key={j} scope="col" className={cn('sticky top-0 whitespace-nowrap border-b border-border bg-ground px-2 py-1.5 text-[13px] font-semibold', kinds[j] === 'number' ? 'text-right' : 'text-left')}>
                   {c}
-                  <span className="block font-normal text-foreground">{KIND_HINT[kinds[j]]}</span>
+                  {!triangle && <span className="block font-normal text-foreground">{KIND_HINT[kinds[j]]}</span>}
                 </th>
               ))}
             </tr>
@@ -435,6 +428,7 @@ export function CsvView({ table, onReplace, onNotice }: { table: CsvTable; onRep
           {all ? 'Show fewer rows' : `Show all ${table.rows.length} rows`}
         </button>
       )}
+      <DataQuestions table={table} onChange={onChange} />
     </DataDrop>
   )
 }
@@ -514,7 +508,7 @@ function CsvMapEditor({ table, spec, map, onChange }: { table: CsvTable; spec: T
               <span>
                 <span className="font-medium">{field.label}</span>
                 <span className="block text-[13px] text-foreground">
-                  {shaped ? 'The whole file: origins down the first column, ages across the header.' : 'Needs origins down the first column and ages (numbers) across the header.'}
+                  {shaped ? 'The whole file: origins down the first column, ages across the header.' : 'Needs origins down the first column and ages across the header.'}
                 </span>
               </span>
             </label>
@@ -558,10 +552,12 @@ function CsvMapEditor({ table, spec, map, onChange }: { table: CsvTable; spec: T
 }
 
 /** Which of a table step's columns fill a calculation's inputs. */
-export function TablePopup({ from, to, onClose, onUpdateMap }: {
+export function TablePopup({ from, to, onClose, onTable, onUpdateMap }: {
   from: WorkflowStep
   to: WorkflowStep
   onClose: () => void
+  /** The reader's file with a question answered; what is left open in it is asked here too. */
+  onTable: (table: CsvTable) => void
   onUpdateMap: (map: CsvMapping) => void
 }) {
   const spec = stepTool(to)
@@ -573,6 +569,7 @@ export function TablePopup({ from, to, onClose, onUpdateMap }: {
       <div className="space-y-4" data-testid="workflow-table-panel">
         <PopupHead title={title} onClose={onClose} />
         <CsvMapEditor table={table} spec={spec} map={tableMap(to, from.id)} onChange={onUpdateMap} />
+        {from.ref === CSV_DATA && <DataQuestions table={table} onChange={onTable} />}
       </div>
     </Popup>
   )

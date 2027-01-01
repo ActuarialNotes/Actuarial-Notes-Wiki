@@ -547,7 +547,8 @@ export default function Search() {
 
   return (
     <div
-      className={cn(GROUND, 'min-h-screen')}
+      // `search-*` are the pieces the search grows from its button by (index.css).
+      className={cn(GROUND, 'search-ground min-h-screen')}
       onKeyDown={e => handleResultKeys(e, inputRef.current, { enterOpens: tab !== 'questions', onEnter: remember })}
     >
       <div
@@ -556,10 +557,10 @@ export default function Search() {
         style={readerOpen ? { paddingBottom: 'calc(var(--concept-split-height, 50vh) + 1.5rem)' } : undefined}
       >
         {/* The field and the tabs stay in reach however far the results run. */}
-        <div className="sticky top-0 z-30 -mx-5 bg-ground px-5 pb-2 pt-3">
-          <div className="flex items-center gap-2">
+        <div className="search-ground sticky top-0 z-30 -mx-5 bg-ground px-5 pb-2">
+          <div className="search-bar -mx-5 flex h-[60px] items-center gap-2 bg-ground px-5 pt-3">
             <PracticeBack to={context.from ?? undefined} label={context.from ? placeLabel(context.from) : undefined} />
-            <label className="flex h-12 min-w-0 flex-1 items-center gap-2.5 rounded-full border-[1.5px] border-foreground pl-4 pr-1.5 focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 focus-within:ring-offset-ground">
+            <label className="search-field flex h-12 min-w-0 flex-1 items-center gap-2.5 rounded-full border-[1.5px] border-foreground bg-ground pl-4 pr-1.5 focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 focus-within:ring-offset-ground">
               <SearchIcon className="h-[18px] w-[18px] shrink-0" strokeWidth={2.2} aria-hidden="true" />
               <input
                 ref={inputRef}
@@ -587,7 +588,7 @@ export default function Search() {
             </label>
           </div>
 
-          <div role="tablist" aria-label="Show" className="-mx-5 mt-3.5 flex gap-1 overflow-x-auto px-5 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div role="tablist" aria-label="Show" className="search-rise -mx-5 mt-3.5 flex gap-1 overflow-x-auto px-5 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {SEARCH_TABS.filter(t => t.value !== 'tools' || SEARCH_TOOLS.length > 0).map(t => {
               const on = t.value === tab
               // A count says what the tab holds; with no query All has none.
@@ -622,7 +623,7 @@ export default function Search() {
           id="search-results"
           role="tabpanel"
           aria-labelledby={`search-tab-${tab}`}
-          className={cn('pt-2.5', openKey && 'search-reading')}
+          className={cn('search-rise pt-2.5', openKey && 'search-reading')}
           // A search that led somewhere is one to offer again.
           onClickCapture={e => { if ((e.target as HTMLElement).closest?.('[data-result]')) remember() }}
         >
@@ -773,7 +774,7 @@ export default function Search() {
       {showPractice && (
         <div
           ref={practiceBarRef}
-          className="fixed bottom-0 left-0 right-0 z-40 bg-ground px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3 lg:left-[var(--sidebar-width)]"
+          className="search-rise fixed bottom-0 left-0 right-0 z-40 bg-ground px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3 lg:left-[var(--sidebar-width)]"
         >
           <div className="mx-auto flex w-full max-w-xl items-center gap-2.5" data-testid="search-practice">
             {pickedList.length > 0 ? (

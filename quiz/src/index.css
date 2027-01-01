@@ -2479,6 +2479,74 @@ summary .katex-display,
   to { transform: translateY(100%); }
 }
 
+/* ── The search grows out of its button ──
+   On a phone the search opens from the magnifier in the top row
+   (lib/searchGrow.ts, SearchOverlay in App.tsx): the button widens into the
+   field, the row it stands in clears around it, and the results come up from
+   the foot of the screen on a sheet of their own. Closing runs it backwards.
+   While it moves (`data-grow`, or drawn leaving by OverlayExit) the search's
+   own ground is clear, so the page shows until the sheet covers it. The
+   overlay's own animation is the longest: its end is the end of the move.
+
+   .search-over    the overlay     .search-field   the field, from the button
+   .search-ground  what is clear   .search-sheet   the paper the results are on
+   .search-bar     the top row     .search-rise    what rides on it */
+.search-sheet { display: none; }
+.search-over:is([data-grow], [data-paper-leaving]) { overflow: hidden; }
+.search-over:is([data-grow], [data-paper-leaving]) .search-sheet {
+  display: block;
+  position: fixed;
+  inset: 60px 0 0; /* under the field: its 12px above and its 48px */
+  z-index: -1;
+  border-radius: 22px 22px 0 0;
+  background-color: hsl(var(--ground));
+  box-shadow: 0 -8px 30px rgb(0 0 0 / 0.14);
+}
+.search-over:is([data-grow], [data-paper-leaving]) .search-field { overflow: hidden; }
+
+.search-over[data-grow],
+.search-over[data-grow] .search-ground { animation: search-clear 420ms linear backwards; }
+.search-over[data-grow] .search-bar { animation: search-bar-in 160ms ease-out backwards; }
+.search-over[data-grow] .search-bar > :not(.search-field) { animation: paper-scrim-in 160ms ease-out 80ms backwards; }
+.search-over[data-grow] .search-field { animation: search-field-in 280ms var(--paper-ease) backwards; }
+.search-over[data-grow] .search-field > :not(svg) { animation: paper-scrim-in 140ms ease-out 100ms backwards; }
+.search-over[data-grow] :is(.search-sheet, .search-rise) { animation: search-rise-in 300ms var(--paper-ease) 120ms backwards; }
+
+.search-over[data-paper-leaving],
+.search-over[data-paper-leaving] .search-ground { background-color: transparent; }
+.search-over[data-paper-leaving] { animation: search-clear 260ms linear both; }
+.search-over[data-paper-leaving] .search-ground { animation: none; }
+.search-over[data-paper-leaving] .search-bar { animation: search-bar-out 140ms ease-in 120ms both; }
+.search-over[data-paper-leaving] .search-bar > :not(.search-field) { animation: paper-scrim-out 120ms ease-in both; }
+.search-over[data-paper-leaving] .search-field { animation: search-field-out 260ms var(--paper-ease) both; }
+.search-over[data-paper-leaving] .search-field > :not(svg) { animation: paper-scrim-out 100ms ease-in both; }
+.search-over[data-paper-leaving] :is(.search-sheet, .search-rise) { animation: search-rise-out 220ms var(--paper-ease) both; }
+
+@keyframes search-clear { from, 99% { background-color: transparent; } }
+@keyframes search-bar-in { from { background-color: transparent; } }
+@keyframes search-bar-out { to { background-color: transparent; } }
+@keyframes search-rise-in { from { translate: 0 100dvh; } }
+@keyframes search-rise-out { to { translate: 0 100dvh; } }
+/* 11.5px, inside the 1.5px border, puts the 18px glyph in the middle of the 44px button. */
+@keyframes search-field-in {
+  from {
+    margin-inline: var(--grow-left) var(--grow-right);
+    height: var(--grow-height);
+    padding-inline: 11.5px 0;
+    translate: 0 var(--grow-y);
+    border-color: hsl(var(--foreground) / 0.08);
+  }
+}
+@keyframes search-field-out {
+  to {
+    margin-inline: var(--grow-left) var(--grow-right);
+    height: var(--grow-height);
+    padding-inline: 11.5px 0;
+    translate: 0 var(--grow-y);
+    border-color: hsl(var(--foreground) / 0.08);
+  }
+}
+
 
 /* ── PCPA workspace ──────────────────────────────────────────────────────────
    docs/pcpa-project.md. Syntax colours for the code editor

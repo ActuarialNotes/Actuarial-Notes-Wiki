@@ -11,6 +11,7 @@
 
 import type { MusicNote } from './battleMusic'
 import { EXAM_SERIES } from './examColors'
+import { roomImpulse, type RoomShape } from './soundEngine'
 
 export interface ExamTheme {
   /** Seconds a step. */
@@ -124,23 +125,85 @@ export function themeLanding(theme: ExamTheme): number {
   return (theme.tune.split(' ').length - 1) * theme.step
 }
 
+/** A note of a theme, and where it stands: the stage is `examThemePlayer.ts`'s. */
+export interface ThemeNote extends MusicNote {
+  /** Left to right, -1 to 1: low notes sit a little left and high ones a little right, as on the instrument. */
+  pan: number
+  /** How much of it is sent to the hall, 0 to 1. */
+  wet: number
+  /** The note the theme lands on. */
+  last: boolean
+}
+
+/** How far to either side the bar reaches. Narrow: a phone held upright has one speaker. */
+const WIDTH = 0.35
+/** The least of a note the hall hears, and how much more for each second of quiet after it. */
+const WET_FLOOR = 0.16
+const WET_PER_SECOND = 0.9
+const WET_CEILING = 0.6
+
 /**
  * The theme as notes, with times and lengths in seconds. The last note is
  * struck hardest, with its own octave under it for warmth: the one thing in a
  * theme that isn't the tune.
+ *
+ * **The hall follows the tune.** A note with another close behind it stays dry,
+ * so a run is heard as clearly as it is played; a note left alone is given to
+ * the hall, which fills the quiet after it; and the last note gets all of it.
  */
-export function themeNotes(theme: ExamTheme): MusicNote[] {
+export function themeNotes(theme: ExamTheme): ThemeNote[] {
   const words = theme.tune.split(' ')
-  return words.flatMap((word, i): MusicNote[] => {
+  return words.flatMap((word, i): ThemeNote[] => {
     if (word === '.') return []
     const last = i === words.length - 1
     const at = i * theme.step
     const dur = last ? THEME_RING : NOTE_RING
-    const freqs = word.split('+').map(note => 440 * 2 ** (SEMITONES_FROM_A4[degree(note)] / 12))
-    const gain = (last ? 1 : 0.72) / Math.sqrt(freqs.length)
+    let quiet = 1
+    while (words[i + quiet] === '.') quiet++
+    const wet = last ? 1 : Math.min(WET_CEILING, WET_FLOOR + WET_PER_SECOND * (quiet - 1) * theme.step)
+    const degrees = word.split('+').map(degree)
+    const gain = (last ? 1 : 0.72) / Math.sqrt(degrees.length)
+    const pan = (d: number) => (d / (SCALE.length - 1) - 0.5) * 2 * WIDTH
+    const freq = (d: number) => 440 * 2 ** (SEMITONES_FROM_A4[d] / 12)
     return [
-      ...freqs.map((freq): MusicNote => ({ voice: 'marimba', at, dur, freq, gain })),
-      ...(last ? [{ voice: 'bass', at, dur, freq: freqs[0] / 2, gain: 0.3 } as const] : []),
+      ...degrees.map((d): ThemeNote => ({ voice: 'marimba', at, dur, freq: freq(d), gain, pan: pan(d), wet, last })),
+      ...(last ? [{ voice: 'bass', at, dur, freq: freq(degrees[0]) / 2, gain: 0.3, pan: 0, wet: 0.4, last } as const] : []),
     ]
   })
+}
+
+// ── The hall ────────────────────────────────────────────────────────────────
+
+/**
+ * The hall a theme rings in: larger than the cues' study (`ROOM`,
+ * soundEngine.ts), because a theme is heard once an exam and a cue forty times
+ * an hour. The walls are further off (a longer pre-delay), it rings for most
+ * of two seconds, and it starts brighter.
+ */
+export const HALL: RoomShape = { preDelay: 0.024, onset: 0.012, rt60: 1.8, brightHz: 5200, darkHz: 700 }
+export const HALL_SECONDS = 2.4
+
+/** The first things a hall gives back: the near walls, one side and then the other. Seconds, level, side. */
+const EARLY: readonly (readonly [number, number, 0 | 1])[] = [
+  [0.007, 1, 0], [0.011, 0.9, 1], [0.017, 0.62, 0], [0.023, 0.55, 1], [0.031, 0.36, 0], [0.038, 0.3, 1],
+]
+
+/**
+ * The hall's impulse response: the long tail `roomImpulse` draws, and ahead of
+ * it six single reflections that alternate sides. The tail says how big the
+ * place is; the reflections are what put the listener inside it.
+ */
+export function hallImpulse(sampleRate: number, random: () => number = Math.random): [Float32Array, Float32Array] {
+  const channels = roomImpulse(sampleRate, HALL_SECONDS, random, HALL)
+  // The reflections are set against the tail at its loudest, its first tenth of a second.
+  const from = Math.floor(sampleRate * HALL.preDelay)
+  const to = Math.min(channels[0].length, from + Math.floor(sampleRate * 0.1))
+  let power = 0
+  for (let i = from; i < to; i++) power += channels[0][i] ** 2
+  const level = 3 * Math.sqrt(power / Math.max(1, to - from))
+  for (const [seconds, gain, side] of EARLY) {
+    const at = Math.floor(sampleRate * seconds)
+    if (at < channels[side].length) channels[side][at] += level * gain
+  }
+  return channels
 }

@@ -825,10 +825,10 @@ simple on 2027-01-01: the first version had up to four instruments and two dozen
 | File | Role |
 | --- | --- |
 | `lib/examThemes.ts` | The score, as data: one line of notes each, a word a step. Pure and tested |
-| `lib/examThemePlayer.ts` | Plays it once on `soundGraph()`, so the volume, the mute and the room are the cues' own. Fetched, and the room built, while the reader chooses |
+| `lib/examThemePlayer.ts` | Plays it once on `soundGraph()`, so the volume and the mute are the cues' own, in a hall of its own. Fetched, and the hall built, while the reader chooses |
 
 **A theme is one idea on one instrument.** Two to six strikes on the wooden bar, and the last one's
-octave under it. Nothing accompanies it. If a new tune needs a second line to make sense, it is the
+octave under it. Nothing accompanies it but the hall. If a new tune needs a second line to make sense, it is the
 wrong tune.
 
 - **On the ladder, each exam has a tune that draws what it is about.** Exam P is a coin: high, low,
@@ -841,8 +841,29 @@ wrong tune.
 from C4 to A5, where a phone plays them; no two tunes have the same shape; a theme lands 0.55 to
 0.95 s in, as the name settles on the cover, and is over 1.5 s later.
 
-**Its loudness is under the bell.** Rendered through the engine in Chromium and A-weighted over a
-tenth of a second, every theme peaks 3 to 9 dB under `complete`, around the level of `correct`.
+**The place it is played in** (the maintainer's request, 2027-01-01: better sound, a reverb that moves,
+immersive). The tune stayed as simple as it was; what changed is the room around it, all of it in
+`examThemePlayer.ts` and pinned as data in `examThemes.ts`:
+
+- **A hall of its own** (`HALL`, `hallImpulse`): 1.8 s where the cues' study is 0.6 s, its walls
+  further off, and six single reflections ahead of the tail, alternating sides. A theme may have it
+  because it is heard once an exam; a cue heard forty times an hour may not (rule 6's room stays small).
+- **The hall follows the tune.** A note with another close behind it is sent almost dry, so a run is
+  heard as it is played; a note left alone is given to the hall, which fills the quiet after it; the
+  last note gets all of it (`wet` on each note of `themeNotes`). The hall's return also steps back by
+  half as each note is struck and comes up behind it, and its top end opens from 2.2 to 6.5 kHz once
+  the tune has landed.
+- **The last note echoes once**, from the far side, darker, into the hall.
+- **Each note stands where its bar would**, low to the left and high to the right, no further than a
+  third of the way out (`pan`), so a phone's one speaker loses nothing that matters.
+- **The bar resonates**: under each strike, a second tone five cents off that swells in after it, the
+  tube under a marimba bar. And no two plays are alike: each strike is up to 4 ms early or late and
+  4% harder or softer.
+
+**Measured, not heard.** Rendered through the engine in Chromium: every theme peaks 3 to 10 dB under
+`complete` (A-weighted, loudest tenth of a second), around the level of `correct`. The hall carries
+2 to 5 dB less energy than the notes, nearly all of it after the tune has landed, and the theme is
+audible for about 3 s where the notes alone last 2. Folded to one speaker a theme loses at most 2 dB.
 
 **When it plays.** Once, as the exam is added, motion or not. It fades when the reader picks a button
 on the cover. It is silent with the sound off, under a voice (`audioClaimed`), and while the browser

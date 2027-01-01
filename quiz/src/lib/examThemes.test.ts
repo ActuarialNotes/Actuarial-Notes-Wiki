@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { EXAM_HUES, EXAM_SERIES } from './examColors'
-import { EXAM_THEMES, THEME_RING, themeLanding, themeNotes } from './examThemes'
+import { EXAM_THEMES, HALL, HALL_SECONDS, THEME_RING, hallImpulse, themeLanding, themeNotes } from './examThemes'
+import { ROOM } from './soundEngine'
 
 const themes = Object.entries(EXAM_THEMES)
 const words = (key: string) => EXAM_THEMES[key].tune.split(' ')
@@ -48,5 +49,49 @@ describe('the exam themes', () => {
       const end = Math.max(...themeNotes(theme).map(n => n.at + n.dur))
       expect(end, key).toBeCloseTo(themeLanding(theme) + THEME_RING, 5)
     }
+  })
+
+  it('gives the hall the notes left alone, and all of the last one', () => {
+    for (const [key, theme] of themes) {
+      const bars = themeNotes(theme).filter(n => n.voice === 'marimba')
+      const last = bars.filter(n => n.last)
+      expect(last.length, key).toBeGreaterThan(0)
+      for (const note of last) expect(note.wet, key).toBe(1)
+      for (const note of bars.filter(n => !n.last)) {
+        expect(note.wet, key).toBeGreaterThan(0.1)
+        expect(note.wet, key).toBeLessThanOrEqual(0.6)
+      }
+    }
+    // Exam 5's three run together and stay dry; the note before each gap is wetter.
+    const [e, d, c] = themeNotes(EXAM_THEMES['CAS-5'])
+    expect(e.wet).toBe(d.wet)
+    expect(c.wet).toBeGreaterThan(d.wet)
+  })
+
+  it('stands low notes to the left and high ones to the right, never far out', () => {
+    for (const [key, theme] of themes) {
+      const bars = themeNotes(theme).filter(n => n.voice === 'marimba')
+      for (const note of bars) expect(Math.abs(note.pan), key).toBeLessThanOrEqual(0.35)
+      for (const a of bars) for (const b of bars) if (a.freq < b.freq) expect(a.pan, key).toBeLessThan(b.pan)
+    }
+  })
+
+  it('rings in a hall larger than the desk\'s room, with the near walls heard first', () => {
+    expect(HALL.rt60).toBeGreaterThan(ROOM.rt60 * 2)
+    expect(HALL.preDelay).toBeGreaterThan(ROOM.preDelay)
+    let seed = 1
+    const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+    const [left, right] = hallImpulse(8000, random)
+    expect(left.length).toBe(8000 * HALL_SECONDS)
+    const power = (x: Float32Array, from: number, to: number) => x.slice(from * 8000, to * 8000).reduce((sum, v) => sum + v * v, 0)
+    // Reflections before the tail, on both sides; then a tail that dies away and ends in silence.
+    expect(power(left, 0, 0.02)).toBeGreaterThan(0)
+    expect(power(right, 0, 0.02)).toBeGreaterThan(0)
+    expect(power(left, 0.1, 0.5)).toBeGreaterThan(power(left, 1, 1.4) * 10)
+    expect(left.at(-1)).toBe(0)
+    // The two sides are different rooms' worth of noise: that is the width.
+    let dot = 0
+    for (let i = 400; i < left.length; i++) dot += left[i] * right[i]
+    expect(Math.abs(dot) / Math.sqrt(power(left, 0.05, 2.4) * power(right, 0.05, 2.4))).toBeLessThan(0.2)
   })
 })

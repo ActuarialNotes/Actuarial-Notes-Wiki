@@ -51,5 +51,6 @@ paths:
   `docs/sound-design.md`.
 
 - **An added exam plays its theme** (`lib/examThemes.ts`, played by `lib/examThemePlayer.ts`; the doc's
-  "The exam themes"). Keep them simple: two to six strikes on one wooden bar, nothing under them. An
+  "The exam themes"). Keep them simple: two to six strikes on one wooden bar, nothing under them. The richness is the
+  hall they ring in (`HALL`), which follows the tune; it is the themes' alone, and the cues' room stays small. An
   exam promoted to beta needs a tune in `LADDER`, or its series' first exam one in `SERIES_TUNES`.

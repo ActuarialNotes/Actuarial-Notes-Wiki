@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { BadgeCheck, FilePlus2, Flag, GraduationCap, type LucideIcon } from 'lucide-react'
 import { BetaMark } from '@/components/BetaMark'
-import { InfoSheet, InfoBanner, BannerTile } from '@/components/ui/InfoSheet'
+import { InfoSheet, InfoBanner } from '@/components/ui/InfoSheet'
 import { Group, GroupRow } from '@/components/ui/GroupedList'
 import { EXAM_STATUS_POINTS } from '@/lib/examStatus'
 
@@ -31,7 +31,7 @@ export default function BetaExamInfo({ onClose }: { onClose: () => void }) {
   return (
     <InfoSheet onClose={onClose} labelledBy="beta-exam-info-title">
       <InfoBanner
-        tile={<BannerTile><BetaMark /></BannerTile>}
+        tile={<BetaMark />}
         title="This exam is in Beta"
         titleId="beta-exam-info-title"
         onClose={onClose}

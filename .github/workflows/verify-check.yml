@@ -26,6 +26,11 @@ on:
       - '* (CIA).md'
       - '.verify/**'
       - 'scripts/**'
+      # The suite reads these too: the figures' palette is a copy of the app's,
+      # and every edge function has to be on the deploy list.
+      - 'quiz/src/index.css'
+      - 'supabase/functions/**'
+      - '.github/workflows/deploy-functions.yml'
       - 'CLAUDE.md'
       - '.claude/rules/**'
       - '.github/workflows/verify-check.yml'
@@ -41,6 +46,11 @@ on:
       - '* (CIA).md'
       - '.verify/**'
       - 'scripts/**'
+      # The suite reads these too: the figures' palette is a copy of the app's,
+      # and every edge function has to be on the deploy list.
+      - 'quiz/src/index.css'
+      - 'supabase/functions/**'
+      - '.github/workflows/deploy-functions.yml'
       - 'CLAUDE.md'
       - '.claude/rules/**'
       - '.github/workflows/verify-check.yml'

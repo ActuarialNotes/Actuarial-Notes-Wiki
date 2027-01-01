@@ -26,6 +26,7 @@
 // exam this module knows no formats for draws every format. A past paper
 // picked on the shelf is none of this's business — it is sat whole, as set.
 
+import { bankLabelFor } from './examIds'
 import { objectiveKey, type Question, type QuestionType } from './parser'
 import { practiceExamQuestions } from './pastExams'
 import { shuffle } from './quizDifficulty'
@@ -157,7 +158,7 @@ export function syllabusForBank(
   syllabi: readonly WikiExamSyllabus[],
   exam: string,
 ): WikiExamSyllabus | null {
-  return syllabi.find(s => s.examTopic === exam || s.examLabel === exam) ?? null
+  return syllabi.find(s => bankLabelFor(s) === exam || s.examTopic === exam || s.examLabel === exam) ?? null
 }
 
 function conceptName(link: string): string {

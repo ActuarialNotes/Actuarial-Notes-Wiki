@@ -74,7 +74,7 @@ export function SkillRow({ name, formulas = [], times, before = null }: {
   const seconds = skillSeconds(times)
   const moved = seconds !== null && before !== null && secondsText(before) !== secondsText(seconds)
   return (
-    <li className="border-b border-border py-3" data-testid="sprint-skill">
+    <li className="py-3" data-testid="sprint-skill">
       <div className="flex min-h-[24px] items-center gap-2.5 text-base">
         <span className="min-w-0 flex-1 font-medium leading-snug">{name}</span>
         {isAutomatic(times) && <CheckMark className="h-5 w-5 shrink-0" label="Automatic" />}

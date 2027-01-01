@@ -74,7 +74,8 @@ export default defineConfig({
     command: `npm run build && npm run preview -- --port ${PORT} --host ${HOST} --strictPort`,
     url: baseURL,
     reuseExistingServer: !process.env.CI,
-    timeout: 180_000,
+    // The build alone takes longer than three minutes on the CI runner.
+    timeout: 600_000,
     env: buildEnv,
   },
 })

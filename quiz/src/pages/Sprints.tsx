@@ -5,7 +5,7 @@ import { SprintCard } from '@/components/sprint/SprintCard'
 import { SprintsInfoButton } from '@/components/sprint/SprintsInfoButton'
 import { SkillRow } from '@/components/sprint/SprintParts'
 import { Button } from '@/components/ui/button'
-import { GROUND } from '@/components/ui/OutlineCard'
+import { GROUND, ROW_CARD } from '@/components/ui/OutlineCard'
 import { Popup, PopupFoot, PopupTitle } from '@/components/ui/Popup'
 import { MIXED_SET, skillFormulas, SPRINT_SETS, type SprintSet } from '@/data/sprintSkills'
 import { usePageLabel } from '@/hooks/useBack'
@@ -107,7 +107,7 @@ function SetPopup({ set, record, topic, onClock, onClose }: {
           {automatic} of {set.skills.length} automatic{best !== undefined && ` · Best ${best} right`}
         </p>
       </div>
-      <ul className="-my-3">
+      <ul className={ROW_CARD}>
         {slowestFirst(set.skills, record.times).map(s => (
           <SkillRow key={s.id} name={s.name} formulas={skillFormulas(s)} times={record.times[s.id]} />
         ))}

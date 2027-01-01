@@ -211,7 +211,7 @@ export function FollowButton({ following, onToggle, what, filled = false }: { fo
  */
 export function RsvpChoice({ reply, onReply, what }: { reply: Rsvp | null; onReply: (r: Rsvp) => void; what: string }) {
   return (
-    <div role="radiogroup" aria-label={`Your reply to ${what}`} className="grid grid-cols-3 gap-1 rounded-3xl border-[1.5px] border-foreground p-1" data-testid="community-rsvp">
+    <div role="radiogroup" aria-label={`Your reply to ${what}`} className="grid grid-cols-3 gap-1 rounded-3xl border border-border p-1" data-testid="community-rsvp">
       {RSVPS.map(r => {
         const on = r.value === reply
         return (

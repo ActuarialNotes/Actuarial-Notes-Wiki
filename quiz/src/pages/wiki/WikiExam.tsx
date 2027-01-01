@@ -72,11 +72,9 @@ import { examCoverHue, examCoverMotif } from '@/lib/examCover'
 import { addressFocus } from '@/lib/examFocus'
 import { useWikiPageHead } from '@/hooks/useWikiPageHead'
 import { useBack, usePageLabel } from '@/hooks/useBack'
-import type { BackOptions } from '@/lib/navTrail'
+import { LEARN_HOME_ONLY } from '@/lib/navTrail'
 import { stripFrontmatter } from '@/lib/wikiMarkdown'
 import { cn } from '@/lib/utils'
-
-const EXAM_LIST_ONLY: BackOptions = { only: path => path.split(/[?#]/)[0] === '/wiki' }
 
 /** Which objective was open on an exam's page, so Back from a concept returns to it. */
 const OPEN_OBJECTIVE_KEY = 'wiki:exam-objective:'
@@ -559,7 +557,7 @@ function WikiExamPage() {
   )
   // Always back to the exam list: the browser's Back when the reader came
   // from it (its filters and scroll intact), and up to it from anywhere else.
-  const back = useBack({ to: '/wiki', label: 'Study Guides' }, EXAM_LIST_ONLY)
+  const back = useBack({ to: '/wiki', label: 'Study Guides' }, LEARN_HOME_ONLY)
   const backLink = useMemo(() => <FloatingSearchBack back={back} />, [back])
   const phone = useIsMobile(1023)
   // How far along this exam's material is. The page's own id, since 6C and 6U

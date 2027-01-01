@@ -174,6 +174,13 @@ export function isLeftQuiz(path: string, resumable: string | null): boolean {
   return (search === '?' ? '' : search) !== resumable
 }
 
+/**
+ * For a page one step under Learn's home (an exam's page, Resources): its back
+ * arrow leads to Study Guides, whatever the reader was on before. Learn reopens
+ * the page last read there, so the page behind it can be Today or a quiz.
+ */
+export const LEARN_HOME_ONLY: BackOptions = { only: path => pathnameOf(path) === '/wiki' }
+
 /** The sign-in screens: never a place to go back to. */
 function isAuthPath(pathname: string): boolean {
   return pathname === '/auth' || pathname.startsWith('/auth/')

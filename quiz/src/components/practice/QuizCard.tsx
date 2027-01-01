@@ -13,14 +13,14 @@ import { drawSchedule } from '@/lib/drawRun'
 import { playSound } from '@/lib/soundEngine'
 import { cn } from '@/lib/utils'
 
-/** The exam's hue mixed into the ground: pale in light, deep in dark, so the text and outlines on it keep their contrast. */
+/** The exam's hue mixed into the ground: pale in light, deep in dark, so the text and outlines on it keep their contrast. A wide screen's only: on a phone the cover above has the colour (`QuizCover`), and the card is filled as every other is. */
 const EXAM_WASH =
-  'border-transparent bg-[color-mix(in_srgb,var(--exam-accent-vivid)_10%,hsl(var(--ground)))] dark:bg-[color-mix(in_srgb,var(--exam-accent-vivid)_30%,hsl(var(--ground)))]'
+  'lg:border-transparent lg:bg-[color-mix(in_srgb,var(--exam-accent-vivid)_10%,hsl(var(--ground)))] lg:dark:bg-[color-mix(in_srgb,var(--exam-accent-vivid)_30%,hsl(var(--ground)))]'
 
 const FOCUS_RING =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground'
 
-/** The card's round buttons: a soft disc of the text colour, no outline, so Start is the one shape that stands out. */
+/** The card's round buttons: a soft disc of the text colour, no outline. */
 const SOFT_ROUND = cn(
   'flex shrink-0 items-center justify-center rounded-full bg-foreground/10 transition-colors enabled:hover:bg-foreground/20 enabled:active:bg-foreground/20 disabled:opacity-40',
   FOCUS_RING,
@@ -28,12 +28,12 @@ const SOFT_ROUND = cn(
 
 /**
  * Practice's quiz card (docs/redesign-spec.md §7a.1, canvas `Practice`): the
- * reader's own quiz, on a pale wash of the exam's colour. The count between a minus and a plus, the
+ * reader's own quiz, on a wide screen on a pale wash of the exam's colour. The count between a minus and a plus, the
  * time it should take under it, two plain labels — **Topics**, saying the topics
- * picked, and **Settings** — then Shuffle as a round icon beside Start, the
- * page's one filled button. Nothing on it is outlined. Each label opens its own
- * popup; the count itself can be typed. Shuffle draws the questions now, shown
- * as marks beside the time, and Start then sits that draw.
+ * picked, and **Settings** — and Shuffle as a round icon after them. Nothing on
+ * it is outlined. Each label opens its own popup; the count itself can be
+ * typed. Shuffle draws the questions now, shown as marks beside the time, and
+ * Start (`QuizStart`, at the page's foot) then sits that draw.
  */
 export function QuizCard({
   examKey,
@@ -94,26 +94,25 @@ export function QuizCard({
         </div>
       </div>
 
-      <div role="group" aria-label="Settings" className="flex items-center justify-center gap-2">
-        {pills.map(pill => (
-          <button
-            key={pill.id}
-            type="button"
-            data-testid={pill.id === 'topics' ? 'quiz-pill' : `quiz-pill-${pill.id}`}
-            aria-label={`${pill.name}. Change`}
-            aria-haspopup="dialog"
-            onClick={() => onOpen(pill.section)}
-            className={cn('flex h-11 min-w-0 items-center justify-center gap-[7px] rounded-full px-4 text-[15px] font-semibold transition-colors hover:bg-foreground/10 active:bg-foreground/10', FOCUS_RING)}
-          >
-            {pill.id === 'topics'
-              ? <List className="h-[17px] w-[17px] shrink-0" aria-hidden="true" />
-              : <SlidersHorizontal className="h-[17px] w-[17px] shrink-0" aria-hidden="true" />}
-            <span className="truncate">{pill.value}</span>
-          </button>
-        ))}
-      </div>
-
-      <div className="flex gap-2">
+      <div className="flex items-center justify-center gap-2">
+        <div role="group" aria-label="Settings" className="flex min-w-0 items-center gap-2">
+          {pills.map(pill => (
+            <button
+              key={pill.id}
+              type="button"
+              data-testid={pill.id === 'topics' ? 'quiz-pill' : `quiz-pill-${pill.id}`}
+              aria-label={`${pill.name}. Change`}
+              aria-haspopup="dialog"
+              onClick={() => onOpen(pill.section)}
+              className={cn('flex h-11 min-w-0 items-center justify-center gap-[7px] rounded-full px-4 text-[15px] font-semibold transition-colors hover:bg-foreground/10 active:bg-foreground/10', FOCUS_RING)}
+            >
+              {pill.id === 'topics'
+                ? <List className="h-[17px] w-[17px] shrink-0" aria-hidden="true" />
+                : <SlidersHorizontal className="h-[17px] w-[17px] shrink-0" aria-hidden="true" />}
+              <span className="truncate">{pill.value}</span>
+            </button>
+          ))}
+        </div>
         <button
           type="button"
           data-testid="quiz-shuffle"
@@ -122,26 +121,32 @@ export function QuizCard({
           title={hasDraw ? 'Shuffle again' : 'Shuffle'}
           onClick={onShuffle}
           disabled={empty}
-          className={cn(SOFT_ROUND, 'h-[58px] w-[58px]')}
+          className={cn(SOFT_ROUND, 'h-11 w-11')}
         >
-          <Shuffle className="h-5 w-5" aria-hidden="true" />
+          <Shuffle className="h-[18px] w-[18px]" aria-hidden="true" />
         </button>
-        <Button
-          size="main"
-          data-tour="start-quiz"
-          // The launch cue, not a button's press: this is what the page is for.
-          data-sound="begin"
-          onClick={onStart}
-          disabled={empty}
-          className="min-w-0 flex-1 rounded-full"
-        >
-          <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[18px] w-[18px] shrink-0 fill-current">
-            <path d="M7 4l13 8-13 8z" />
-          </svg>
-          Start
-        </Button>
       </div>
     </section>
+  )
+}
+
+/** The page's one filled button, held at its foot (`StickyFoot`) as a study guide's Practice is. */
+export function QuizStart({ onStart, disabled }: { onStart: () => void; disabled: boolean }) {
+  return (
+    <Button
+      size="main"
+      data-tour="start-quiz"
+      // The launch cue, not a button's press: this is what the page is for.
+      data-sound="begin"
+      onClick={onStart}
+      disabled={disabled}
+      className="w-full rounded-full"
+    >
+      <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[18px] w-[18px] shrink-0 fill-current">
+        <path d="M7 4l13 8-13 8z" />
+      </svg>
+      Start
+    </Button>
   )
 }
 

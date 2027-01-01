@@ -50,13 +50,13 @@ paths:
   joins it to what it draws: `components/practice/` (and the Games row, `components/landing/`).
   **The Quiz screen** (`docs/redesign-spec.md` §7a, built as Phase G; its own screen since X12) opens on the exam in focus
   (`useQuizExamScreen`, `practiceTopic` in `lib/practiceHome.ts`: `?topic=`, else the exam in
-  focus; the exam at the top is the exam switcher, and the old exam list is gone; the top row's magnifier opens the search on the exam's questions): `QuizCard`, the reader's quiz on
+  focus; the exam at the top is the exam switcher, and the old exam list is gone; the top row's magnifier opens the search on the exam's questions), under `components/practice/QuizCover.tsx`, the study guide's header (on a phone the exam's cover, which must be there on the first frame for Practice's to grow into): `QuizCard`, the reader's quiz, on a wide screen on
   a pale wash of the exam's colour (the count between a minus and a plus, typed when pressed, the time it should take, two
   plain labels — **Topics**, saying the topics picked, and **Settings**, with no count on it
-  (`settingPills`) — **Shuffle**, a round icon beside Start, which draws the questions now at random
+  (`settingPills`) — **Shuffle**, a round icon after them, which draws the questions now at random
   (`drawIdsAtRandom`), shows them as marks beside the time (a press lists them) and is what Start then sits (a stored-ids launch; any change to the card
-  clears the draw), and Start, the page's one filled
-  button); then a row for **Past papers** (`/papers`, `pages/PastPapers.tsx`; or
+  clears the draw)); **Start**, the page's one filled
+  button, is held at the foot (`StickyFoot`); then a row for **Past papers** (`/papers`, `pages/PastPapers.tsx`; or
   **Sample questions**, a popup, for an exam with no released sittings) and one for Quiz history. Each
   opens its own `StartPopup` (`SetupSheet.tsx`, a black popup): **Topics** the learning objectives as
   checkboxes with their question counts (`topicQuestionCounts`, `toggleTopic`; a chevron unfolds a
@@ -77,8 +77,8 @@ paths:
   `orderByDifficulty`, a 0–1 target) that Quiz Battle draws with, and that an old
   `level=0–100` link still applies. Pure and tested.
 
-- `quizBankInfo.ts` — what the quiz builder's **info button** (`components/QuizExamInfoButton.tsx`,
-  in the exam's strip — the study guide's strip, less the version menu and syllabus) says about
+- `quizBankInfo.ts` — what the Quiz screen's **Question bank** button (`components/QuizExamInfoButton.tsx`,
+  on its cover) says about
   one exam's bank: how many questions a quiz can draw, where they came from (the exam's own past
   papers with their sittings and span, the body's published samples, questions moved here from
   another exam's paper, the vault's own), how many are kept off-syllabus, and the real paper's

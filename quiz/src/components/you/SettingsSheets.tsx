@@ -10,6 +10,7 @@ import { fetchExportResponses, responsesToCsv, buildExportFilename, downloadCsv,
 import { buildProgressReport, generateProgressReportPdf, buildPdfFilename } from '@/lib/exportPdf'
 import { CheckMark } from '@/components/CheckMark'
 import { Button } from '@/components/ui/button'
+import { ROW_CARD } from '@/components/ui/OutlineCard'
 import { buttonVariants } from '@/components/ui/buttonVariants'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { ChoiceRow, SwitchRow } from '@/components/you/rows'
@@ -117,7 +118,7 @@ export function SoundSheet({ onClose }: { onClose: () => void }) {
   return (
     <Popup onClose={onClose} labelledBy={titleId}>
       <PopupTitle id={titleId}>Sound</PopupTitle>
-      <div className="flex flex-col divide-y divide-border">
+      <div className={ROW_CARD}>
         <SwitchRow
           label="Sound effects"
           on={enabled}

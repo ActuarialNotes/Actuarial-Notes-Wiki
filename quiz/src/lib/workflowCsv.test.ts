@@ -6,12 +6,12 @@ import {
   csvInput,
   csvText,
   guessMapping,
-  leftOutText,
   mappedFields,
   parseCsv,
   parseCsvTable,
   parseMapping,
   putBack,
+  putTitleBack,
   readCsvFile,
   triangleShaped,
   type CsvTable,
@@ -59,9 +59,8 @@ describe('a total row in a file', () => {
   it('is left out, said, and can be put back', () => {
     const t = table(`${clean}\nTotal,1250,1500,1050`)
     expect(t.rows.map(r => r[0])).toEqual(['2021', '2022', '2023'])
-    expect(leftOutText(t)).toBe('Left out the Total row, so it isn’t counted with the others.')
+    expect(t.left).toEqual([['Total', '1250', '1500', '1050']])
     expect(putBack(t)).toEqual({ name: 'data.csv', columns: t.columns, rows: [...t.rows, ['Total', '1250', '1500', '1050']] })
-    expect(leftOutText(putBack(t))).toBeNull()
     expect(parseCsvTable(JSON.parse(JSON.stringify(t)))).toEqual(t)
   })
 
@@ -69,7 +68,41 @@ describe('a total row in a file', () => {
     expect(table('Peril,Paid\nTotal loss,5\nAll,6\nGrand total,11').rows.map(r => r[0])).toEqual(['Total loss', 'All'])
     expect(table(`${clean}\nAll,1250,1500,1050`).rows).toHaveLength(3)
     expect(table('Item,Paid\nTotal,11').rows).toEqual([['Total', '11']])
-    expect(leftOutText(table(clean))).toBeNull()
+    expect(table(clean).left).toBeUndefined()
+  })
+})
+
+describe('a file with a title over it', () => {
+  const body = 'Accident Year,12,24,36\n2021,300,550,1050\n2022,400,950,\n2023,550,,'
+
+  it('finds the headers under a title, a blank line and a spreadsheet’s empty margin', () => {
+    const t = table(`Auto liability,,,,\n"Paid claims, in dollars",,,,\n,,,,\n${body.replace(/$/gm, ',')}`)
+    expect(t.columns).toEqual(['Accident Year', '12', '24', '36'])
+    expect(t.above?.map(r => r[0])).toEqual(['Auto liability', 'Paid claims, in dollars'])
+    expect(t.rows).toHaveLength(3)
+    expect(parseCsvTable(JSON.parse(JSON.stringify(t)))).toEqual(t)
+  })
+
+  it('takes rows with a label and a value for a title too, when ages are under them', () => {
+    const t = table(`Line of business,Auto\nValued,2023-12-31\n${body}`)
+    expect(t.columns[1]).toBe('12')
+    expect(t.above).toHaveLength(2)
+  })
+
+  it('isn’t split by a comma in a title over tabs', () => {
+    expect(table('Paid claims, by year\nYear\tAmount\n2021\t5\n2022\t6').columns).toEqual(['Year', 'Amount'])
+  })
+
+  it('never takes a table’s own headers for a title', () => {
+    expect(table('Line,Small,Large\nAuto,12,24\nHome,30,40').above).toBeUndefined()
+    expect(table('Year,A,B\n2021,12,24\n2022,13,25').columns).toEqual(['Year', 'A', 'B'])
+    expect(table('Amount\n5\n6').columns).toEqual(['Amount'])
+  })
+
+  it('can have its title put back as the headers', () => {
+    const t = putTitleBack(table(`Paid claims\n${body}`))
+    expect(t.columns).toEqual(['Paid claims', 'Column 2', 'Column 3', 'Column 4'])
+    expect(t.rows[0]).toEqual(['Accident Year', '12', '24', '36'])
   })
 })
 
@@ -154,6 +187,18 @@ describe('connecting a CSV to a tool', () => {
       values: [['100', '150', '160'], ['110', '170', null], ['120', null, null]],
     })
     expect(triangleShaped(points)).toBe(false)
+  })
+
+  it('reads ages with their unit, and carries them as months', () => {
+    const ata = toolById('reserving.age_to_age_factors')!
+    const ages = (header: string, more: Partial<CsvTable> = {}) => (csvInput({ ...table(`AY,${header}\n2021,1,2,3\n2022,1,2,\n2023,1,,`), ...more }, ata, { triangle: { kind: 'triangle' } }).triangle as { ages: number[] } | undefined)?.ages
+    expect(ages('12 mo,24 mo,36 mo')).toEqual([12, 24, 36])
+    expect(ages('Dev 1,Dev 2,Dev 3', { period: 12 })).toEqual([12, 24, 36])
+    expect(ages('Line A,Line B,Line C')).toBeUndefined()
+  })
+
+  it('doesn’t take calendar years for ages', () => {
+    expect(triangleShaped(table('Line,2021,2022,2023\nAuto,1,2,3\nHome,4,5,6'))).toBe(false)
   })
 
   it('skips a mapping to a column the file no longer has', () => {

@@ -603,9 +603,11 @@ is **the** exam row, shared by both. The exam's colour is on its logo and nowher
 row; its Beta and In Development tags are outlined words, as the exam switcher draws them.
 
 **A series is joined.** On Add an exam and Browse all exams, a fellowship's practice area (GH 101,
-201, 301) has its name over it and a 2px line in the text colour from each logo to the next
-(`components/switcher/SeriesList.tsx`); the hairlines between its rows start under the text, clear
-of the line. The line says the exams belong together, not that one must be passed before the next.
+201, 301) is a card with its name over it and a 2px line in the text colour from each logo to the
+next (`ExamCards` in `components/switcher/SeriesList.tsx`); the hairlines between its rows start
+under the text, clear of the line. A credential's name is 20px bold over its cards, a series' 15px
+bold, as a group's in Settings. In development is the last row of the card it follows, or a card of
+its own after a series. The line says the exams belong together, not that one must be passed before the next.
 
 ### 7.2b Note cards — the Examiner's report shape
 
@@ -916,7 +918,7 @@ state is a sheet moving, and *which way* it moves says what kind of change it wa
 | `next` / `prev` | a tab switch | the desk slides: the tab to the right (or left) comes in beside the one going, both sheets moving together over a strip of desk |
 | `push` | a link deeper into a tab (Study Guides → an exam, the quiz builder → a quiz → its review), or a screen deeper on one page (the Quiz tab's exam list → one exam's builder, Quiz Battle's way in → its lobby or a setup → a battle) | a new sheet is laid over from the right, with a shadowed edge; the one it covers slips a little left and shades |
 | `pop` | Back, or a link *up* the tab (the review's "back to the builder"), or a page's own back arrow out of a deeper screen | the top sheet is swiped off to the right, uncovering the one it lay on |
-| `open` / `shut` | on a phone, Study Guides → an exam's page, and back | nothing moves sideways: the cover the two share grows down to its new height with the page at its foot, or folds back up |
+| `open` / `shut` | on a phone, Study Guides → an exam's page, or Practice → its Quiz screen, and back | nothing moves sideways: the cover the two share grows down to its new height with the page at its foot, or folds back up |
 | `turn` / `return` | a quiz's Next / Back | the answered question slides off the pile, tipping a little as a pushed page does, and the next rises into place; Back slides it back on |
 | *(dialog)* | a modal opening | the room dims and the sheet settles into place from a little below — the arrival only, never a held exit |
 
@@ -1131,9 +1133,10 @@ cards. Text is black on both (white in the dark theme), at full contrast.
   list, a form, results and Analytics are filled.
 
 All in `components/ui/OutlineCard.tsx`. The exam's hue appears on its `ExamLogo`, on a place's
-cover and on icon tiles (§14.7). Two cards are tinted. The Quiz screen's setup card (`QuizCard`) wears a
-pale wash of the exam's colour (`--exam-accent-vivid` mixed into the ground, 10% in light and 30% in
-dark; the maintainer's request, 2026-12-29); its controls stay black and white. A Sprints card wears a pale wash of its learning
+cover and on icon tiles (§14.7). Two cards are tinted. The Quiz screen's setup card (`QuizCard`) wears, on a
+wide screen, a pale wash of the exam's colour (`--exam-accent-vivid` mixed into the ground, 10% in light and 30% in
+dark; the maintainer's request, 2026-12-29); its controls stay black and white. On a phone the cover above it
+has the colour and the card is filled like every other (§14.7). A Sprints card wears a pale wash of its learning
 objective's colour (`--sprint-0` to `--sprint-5`, `docs/sprints.md`; the maintainer's request, 2026-12-28).
 
 ### 13.2 Concept levels: the level square
@@ -1184,6 +1187,8 @@ the `--answer-*` tokens.
 - **The main action** is `Button` at `size="main"`: 58px, fully rounded, the inverted solid.
   **One per screen.**
 - **Anything else pressable** is `variant="edge"`: a 1.5px outline in the text colour.
+- **A switch between choices** (Light and Dark, SOA, CAS and CIA) has a 1px outline in the line colour
+  round it and the chosen one filled.
 - A selected option in a list (a session length) takes a 2px outline in the text colour and
   the `CheckMark` in `text-foreground`; the others are outlined in the line colour.
 - Touch targets are 44px or more. Nothing is set under 13px. A big figure (34–64px, bold) has
@@ -1398,11 +1403,11 @@ The profile, the league and Settings (`docs/redesign-spec.md` §7b) share `compo
 
 Built with Phase G (`docs/redesign-spec.md` §7a), in `components/practice/` unless said:
 
-- **The quiz card** (`QuizCard.tsx`): the exam's wash (§13.1) and no outlines, so Start is the one
-  shape that stands out (simplified 2026-12-29). The count is a 56px figure with "questions"
+- **The quiz card** (`QuizCard.tsx`): no outlines, on a wide screen the exam's wash
+  (§13.1); Start is at the screen's foot (2026-12-29). The count is a 56px figure with "questions"
   beside it at 18px, between two 52px round buttons; the time it should take is under it at 15px,
   joined by the draw's marks after a shuffle, in a row that keeps its height. Pressing the figure
-  turns it into a field. The round buttons (minus, plus, and Shuffle at 58px beside Start) are a
+  turns it into a field. The round buttons (minus, plus, and Shuffle at 44px after the two settings) are a
   soft disc, the text colour at 10%.
 - **The card's two settings**: plain labels, 44px, a 17px icon and the words, a wash under the
   pointer. Topics says its *current value* (R16); never an icon alone.
@@ -1481,7 +1486,8 @@ Cancel). Nothing else but a line of 13–15px text that belongs to the button
 (the Analytics "…first" line).
 
 Where it is used: the concept page, a tool's page and the exam page (**Practice**: on the exam
-page the open objective's questions, else the whole exam's on the Quiz screen); a resource page
+page the open objective's questions, else the whole exam's on the Quiz screen); the Quiz screen
+(**Start**, the maintainer's request, 2026-12-29); a resource page
 (*Read PDF* / *Get a copy*); the results (**Fix these N**, or the way back when there is nothing to fix); the league
 (**Join the league**); Search's *Practice these N*, Flashcards' walk, a brief, Projects and
 Upgrade; and the popups that end in Done, Send, Use these, Upgrade or a Practice over a list
@@ -1489,7 +1495,7 @@ Upgrade; and the popups that end in Done, Send, Use these, Upgrade or a Practice
 sheet, the project preview, Analytics' views).
 
 Where it is not: a screen whose filled button is already in view on arrival and owns its card
-(Today's **Start**, the Quiz screen's **Start**), a destructive choice (Leave the league, Delete
+(Today's **Start**), a destructive choice (Leave the league, Delete
 account, which stay at the end), a short popup that never scrolls, and a sheet whose actions are
 followed by their own provenance (a Data Sources row).
 
@@ -1572,6 +1578,9 @@ Both are drawn by classes in `index.css` (2026-12-28, roadmap X19).
 - **Row hairlines.** The line between two rows is one device pixel, so half a CSS pixel on a sharp
   screen: `hair-b` on a row's bottom border (`OUTLINE_ROW_RULE`), `hair-before` on the line a
   `ListRow` draws above itself. A card's outline keeps its full pixel.
+- **A card of rows** is `ROW_CARD` (`components/ui/OutlineCard.tsx`): Settings' and You's groups, the
+  exam lists, Past papers. It draws the line over every row but the first (`.row-lines`), from where
+  the row's words start: a row that opens on a tile sets `--row-inset`, and `Row` does it for you.
 - **Inset.** A `ListRow`'s line starts where its words start. A row parted by `OUTLINE_ROW_RULE`
   still runs the card's full width: its rows don't share one text edge, so each list has to be
   inset by hand.
@@ -1798,7 +1807,7 @@ black and at full contrast; filled cards are fine everywhere.*
 |---|---|---|
 | Grey ground, filled cards | Every screen that is not paper (§13.1) | `OUTLINE_CARD`, `OUTLINE_TILE`, `ListPanel` |
 | Paper: white, outlined cards | A question and its feedback, a concept, a resource, the concept popup, the PDF reader | `.on-paper` |
-| A place's cover, on a phone | Practice, Learn's home and Apply, as Today has | `components/nav/PlaceCover.tsx` |
+| A place's cover, on a phone | Practice, Learn's home, Resources and Apply, as Today has | `components/nav/PlaceCover.tsx` |
 | Icon tiles in the colour of the exam in focus | The cards of Practice's and Apply's homes (`PlaceCard`, solid), the rows of Learn's Explore list and of You (soft) | `IconTile`, `useExamFamily()` on the screen's root |
 | You's rows as grouped cards | `/you` | `RowGroup`, with `Row`'s `icon` |
 
@@ -1815,6 +1824,12 @@ black and at full contrast; filled cards are fine everywhere.*
   Dates and fees buttons (glass, `.cover-actions`) are all over the picture, in that exam's own
   colour and design. It is the same cover grown taller, so coming from another place it stays
   put and shows more of the picture, and from Study Guides it grows down into it (`open`, §9.1).
+- **The Quiz screen opens the same way** (`components/practice/QuizCover.tsx`, 2026-12-29, the
+  maintainer's request): the Beta line, then the cover with the top row, *Quiz*, the number of
+  questions and a glass **Question bank** button, which was the Info tool in the top row and cut
+  the exam's name short. It grows down out of Practice's cover and folds back up. The bank's
+  size is counted at build time, so the cover has its full height on its first frame. **Start** is
+  held at the foot (§13.12), as the exam page's Practice is, and Shuffle is on the card.
 - **The top row is one look on every page of a phone.** The exam switcher is a pill and the
   search and the profile button are rounds, the same sizes everywhere: glass on a cover, a wash
   of the text colour off one (`index.css`, by `.paper-chrome-lead`).
@@ -1829,10 +1844,13 @@ black and at full contrast; filled cards are fine everywhere.*
 - **The Store and Tools open on a cover on a phone** (2026-12-29): `PlaceCover` with a back
   arrow and the search in glass under the title (`components/nav/CoverSearch.tsx`). A wide
   screen keeps their search bar.
+- **Resources opens on Study Guides' cover on a phone** (2026-12-29): `PlaceCover` with a back
+  arrow, the filters on the ground under it. Its arrow, like an exam page's, always leads to
+  Study Guides (`LEARN_HOME_ONLY` in `lib/navTrail.ts`), never to the place the reader came from.
 - **A tool's page is one filled card** on the ground, so a box to type in is grey on white
   (§13.17). Its search bar and breadcrumb are unchanged.
-- **Rows that go somewhere are in a card**: About, the Quiz screen's Sample questions and
-  Quiz history, Search's Browse and Recent, Tools' Data Sources and Clips, an exam page's
+- **Rows that go somewhere are in a card**: About, Add an exam and Browse all exams, Past papers,
+  the Quiz screen's Sample questions and Quiz history, Search's Browse and Recent, Tools' Data Sources and Clips, an exam page's
   folding rows. Settings' rows have icon tiles, as You's do.
 - **Not done yet:** Data Sources' cover (its top bar opens results of its own); a workflow's
   cards are still `OUTLINE_TILE` by name. `FilledCard` and `todayLook.ts` draw the same surface

@@ -148,7 +148,7 @@ Keys in this order, **every value double-quoted**, then the `verification:` bloc
 | `Type` | yes | one of the vocabulary in §2.2 | what the document is |
 | `Code` | no | the document's own identifier: `ASOP No. 43`, `Guideline A-4`, `PC3`, `O. Reg. 664` | the document |
 | `ISBN` | no | the ISBN-13 of that edition, check digit valid | the copyright page or the publisher |
-| `Topics` | no | the emerging risks the document is about, from a short fixed list (`TOPICS` in `scripts/resource_lint.py`, `RESOURCE_TOPICS` in `quiz/src/lib/resourceTopics.ts`): `"Climate change"`, `"Artificial intelligence"`, or both with `, ` between. It is the Resources shelf's **Topic** filter. File a page under a topic when the document is about it, not when it mentions it | what the document is about |
+| `Topics` | no | the emerging risks the document is about, from a short fixed list (`TOPICS` in `scripts/resource_lint.py`, `RESOURCE_TOPICS` in `quiz/src/lib/resourceTopics.ts`): such as `"Climate change"` or `"Cyber risk"`, more than one with `, ` between. It is the Resources shelf's **Topic** filter. File a page under a topic when the document is about it, not when it mentions it | what the document is about |
 | `Available from` | no | `"[host](url)"` — the most stable official URL where the document **itself** can be read: a publisher's PDF, a free open edition, the standards body's page, the CAS or SOA copy. A PDF is read in the app, so its host must be on the PDF proxy's allowlist (`EXAM_PDF_HOSTS`; `examPdf.test.ts` fails otherwise — see `docs/mock-exam-browser.md`) | the publisher |
 | `description` | no | an SEO description, only when the lead can't serve as one | — |
 

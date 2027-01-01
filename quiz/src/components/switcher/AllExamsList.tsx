@@ -4,13 +4,12 @@
 // bank. The in-development exams are folded under one row per credential, as
 // on Add an exam.
 
-import { BetaMark } from '@/components/BetaMark'
-import { useId, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ChevronDown, ChevronRight } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 import { ExamLogo } from '@/components/ExamLogo'
 import { examRowName } from '@/components/switcher/AddExamFlow'
-import { SeriesList } from '@/components/switcher/SeriesList'
+import { EXAM_ROW, EXAM_ROW_INSET, ExamCards, ExamRowText } from '@/components/switcher/SeriesList'
 import { useExamProgress } from '@/contexts/examProgress'
 import { TRACKS } from '@/data/tracks'
 import { useFlipList } from '@/hooks/useFlipList'
@@ -35,18 +34,10 @@ export function allExamsLink(row: AddExamRow, target: 'guide' | 'practice'): str
 
 function ExamLink({ row, to, muted = false, flip }: { row: AddExamRow; to: string; muted?: boolean; flip?: string }) {
   return (
-    <li className="border-b border-border" data-flip={flip}>
-      <Link to={to} className={cn('flex min-h-[64px] items-center gap-3.5 py-2', FOCUS_RING)}>
+    <li className={EXAM_ROW_INSET} data-flip={flip}>
+      <Link to={to} className={cn(EXAM_ROW, FOCUS_RING)}>
         <ExamLogo examKey={row.key} size="md" muted={muted} />
-        <span className="flex min-w-0 flex-1 flex-col">
-          <span className="flex items-center gap-2 text-[17px] font-semibold">
-            <span className="truncate">{row.name}</span>
-            {row.status === 'beta' && (
-              <BetaMark />
-            )}
-          </span>
-          <span className="truncate text-sm">{row.topic}</span>
-        </span>
+        <ExamRowText name={row.name} beta={row.status === 'beta'} detail={row.topic} />
         <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
       </Link>
     </li>
@@ -54,33 +45,6 @@ function ExamLink({ row, to, muted = false, flip }: { row: AddExamRow; to: strin
 }
 
 interface LinkedRow { row: AddExamRow; to: string }
-
-function DevelopmentFold({ track, rows, alone }: { track: string; rows: LinkedRow[]; alone: boolean }) {
-  const [open, setOpen] = useState(false)
-  const listId = useId()
-  return (
-    <>
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-controls={listId}
-        onClick={() => setOpen(v => !v)}
-        className={cn('flex min-h-[56px] w-full items-center gap-3.5 text-left text-base', alone && 'border-t border-border', FOCUS_RING)}
-      >
-        {alone
-          ? <><span className="flex-1 text-[15px] font-semibold">{track}</span><span>In development</span></>
-          : <span className="flex-1">In development</span>}
-        <span className="font-bold tabular-nums">{rows.length}</span>
-        <ChevronDown className={cn('h-4 w-4 shrink-0 transition-transform', open && 'rotate-180')} strokeWidth={2.5} aria-hidden="true" />
-      </button>
-      {open && (
-        <SeriesList id={listId} items={rows} seriesOf={({ row }) => row.series}>
-          {({ row, to }) => <ExamLink key={row.examId} row={row} to={to} muted />}
-        </SeriesList>
-      )}
-    </>
-  )
-}
 
 export default function AllExamsList({ target }: { target: 'guide' | 'practice' }) {
   const { syllabi } = useWikiSyllabus()
@@ -121,22 +85,25 @@ export default function AllExamsList({ target }: { target: 'guide' | 'practice' 
         ))}
       </div>
 
-      <div ref={listRef} className="flex flex-col">
+      <div ref={listRef} className="flex flex-col gap-6">
         {sections.length === 0 && <p className="text-[15px]">No {body} exam has practice questions yet.</p>}
-        {sections.map(section => {
-          const alone = section.rows.length === 0
-          return (
-            <section key={section.track} aria-label={section.track} className="flex flex-col">
-              {!alone && <h3 data-flip={`track:${section.track}`} className="mb-1 mt-2 text-[15px] font-semibold first:mt-0">{section.track}</h3>}
-              {!alone && (
-                <SeriesList items={section.rows} seriesOf={({ row }) => row.series}>
-                  {({ row, to }) => <ExamLink key={row.examId} row={row} to={to} flip={flipKey(section.track, row.examId)} />}
-                </SeriesList>
-              )}
-              {section.development.length > 0 && <DevelopmentFold track={section.track} rows={section.development} alone={alone} />}
-            </section>
-          )
-        })}
+        {sections.map(section => (
+          <section key={section.track} aria-label={section.track} className="flex flex-col gap-2">
+            {section.rows.length > 0 && (
+              <h3 data-flip={`track:${section.track}`} className="text-xl font-bold leading-tight tracking-tight">{section.track}</h3>
+            )}
+            <ExamCards
+              track={section.track}
+              items={section.rows}
+              seriesOf={({ row }) => row.series}
+              development={section.development}
+              developmentSeriesOf={({ row }) => row.series}
+              developmentRow={({ row, to }) => <ExamLink key={row.examId} row={row} to={to} muted />}
+            >
+              {({ row, to }) => <ExamLink key={row.examId} row={row} to={to} flip={flipKey(section.track, row.examId)} />}
+            </ExamCards>
+          </section>
+        ))}
       </div>
     </div>
   )

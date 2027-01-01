@@ -2061,8 +2061,8 @@ summary .katex-display,
      next / prev    a tab switch: the desk slides, both sheets together
      push           deeper into a tab: a sheet is laid over from the right
      pop            back up: the top sheet is swiped off to the right
-     open / shut    between Study Guides and an exam's page on a phone: the
-                    cover they share grows down, or back up
+     open / shut    between Study Guides and an exam's page on a phone, and
+                    Practice and its Quiz screen: the cover they share grows down, or back up
      turn / return  a sheet within a page flicked off the pile, or slid back
 
    Three rules keep it one motion rather than several:
@@ -2298,7 +2298,7 @@ summary .katex-display,
 }
 
 /* ── The cover opens ──
-   Study Guides and an exam's page open on one cover, short on the first and
+   Study Guides and an exam's page (and Practice and its Quiz screen) open on one cover, short on the first and
    tall on the second, so between them on a phone nothing moves sideways: the
    cover grows down to its new height and the page moves down with its foot
    (`--paper-cover-travel`, measured in lib/viewTransition.ts). Back closes it
@@ -3112,6 +3112,23 @@ summary .katex-display,
   .corner-tile { corner-shape: superellipse(1.5); border-radius: 23px; }
 }
 
+/* The lines of a card of rows (`ROW_CARD`): over every row but the first, from
+   where the row's words start (`--row-inset`, set by a row that opens on a tile).
+   `.row-lines-all` draws one over the first too, for rows under others in a card. */
+.row-lines > *,
+.row-lines-all > * { position: relative; }
+.row-lines > * + *::after,
+.row-lines-all > *::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: var(--row-inset, 0px);
+  height: 1px;
+  background-color: hsl(var(--border));
+  pointer-events: none;
+}
+
 /* A hairline between rows is one device pixel: half a CSS pixel on a sharp
    screen. `.hair-b` thins a row's bottom border (OUTLINE_ROW_RULE), and
    `.hair-before` the line a grouped list's row draws above itself. Outlines
@@ -3121,6 +3138,8 @@ summary .katex-display,
   .hair-b:last-child { border-bottom-width: 0; }
   /* Doubled: Tailwind writes its `before:` classes after this file's own rules. */
   .hair-before.hair-before::before { height: 0.5px; }
+  .row-lines > * + *::after,
+  .row-lines-all > *::after { height: 0.5px; }
 }
 
 /* A press answers at once: the control gives a little under the finger, before

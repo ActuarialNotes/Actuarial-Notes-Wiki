@@ -577,14 +577,14 @@ test.describe('tools', () => {
 
   test('takes Development to Ultimate\'s CDFs into Chain Ladder below it', async ({ page }) => {
     await page.goto('/tools/development-to-ultimate')
-    // Four tools take its CDFs: a row each.
-    await expect(page.getByTestId('tool-gives-to').getByRole('button')).toHaveCount(4)
+    // Five tools take its CDFs: a row each.
+    await expect(page.getByTestId('tool-gives-to').getByRole('button')).toHaveCount(5)
     await page.getByTestId('tool-gives-to').getByRole('button', { name: 'Use in Chain Ladder' }).click()
     await page.getByTestId('workflow-filled-done').click()
     await expect(page.getByTestId('workflow-step-panel').getByLabel('CDF, row 4')).toHaveValue(shown(1.5 * 1.1 * 1.03))
-    // The step just added offers the three it isn't.
+    // With one of them on the page, its row is gone.
     await stepRow(page, 'Development to Ultimate').click()
-    await expect(page.getByTestId('workflow-step-panel').getByTestId('tool-gives-to').getByRole('button')).toHaveCount(3)
+    await expect(page.getByTestId('workflow-step-panel').getByTestId('tool-gives-to').getByRole('button')).toHaveCount(4)
   })
 
   test('opens an old hand-off link as the tool alone, on the numbers it carries', async ({ page }) => {

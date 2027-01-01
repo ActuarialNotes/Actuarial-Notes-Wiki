@@ -505,6 +505,9 @@ Today's Study Plan is not on this page; the day's session is on Today. Games sta
 > (the maintainer's request; style guide §13.1). Everything on it stays black and white.
 > It was simplified the same day: the settings are plain labels, Shuffle is a round icon beside
 > Start, and nothing on the card is outlined (style guide §13.10).
+> Later that day the screen took the study guide's header: on a phone a cover that grows out of
+> Practice's, with a **Question bank** button, the card below it filled (style guide §14.7), and
+> **Start** held at the foot, with Shuffle beside the card's settings.
 
 ### 7a.2 The setup sheet
 

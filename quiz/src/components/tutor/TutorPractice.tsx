@@ -156,7 +156,7 @@ export function TutorPractice({ item, concept, reason, conceptItems, onGraded, o
       {!revealed && (
         <div className="space-y-2">
           <p className="text-[15px] font-semibold">How sure are you?</p>
-          <div role="radiogroup" aria-label="How sure are you?" className="grid grid-cols-3 gap-1 rounded-full border-[1.5px] border-foreground p-1">
+          <div role="radiogroup" aria-label="How sure are you?" className="grid grid-cols-3 gap-1 rounded-full border border-border p-1">
             {CONFIDENCE.map(c => (
               <button
                 key={c.value}

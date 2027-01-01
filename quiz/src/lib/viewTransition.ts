@@ -24,7 +24,8 @@
 // one out: an object flying one way across two sheets moving the other reads
 // as two motions fighting, not as one desk.
 //
-// One pair of pages is not two sheets: Study Guides and an exam's study guide
+// Two pairs of pages are not two sheets: Practice and its Quiz screen, and
+// Study Guides and an exam's study guide
 // open on the same cover, short on the one and tall on the other, so on a phone
 // the cover opens downwards between them (`open`) and closes on the way back
 // (`shut`), and nothing moves sideways (`coverMove`).
@@ -251,15 +252,17 @@ export function paperMove(
 }
 
 /**
- * The move a `push` or `pop` between Study Guides and an exam's study guide is
- * drawn as where both open on a cover, or null for any other pair of pages.
+ * The move a `push` or `pop` between Study Guides and an exam's study guide, or
+ * Practice and its Quiz screen, is drawn as where both open on a cover, or null for any other pair of pages.
  * Whether the covers are there (a phone) is for `startViewTransition` to see.
  */
 export function coverMove(from: string, to: string, move: PaperMove): 'open' | 'shut' | null {
   const a = normalizePath(from)
   const b = normalizePath(to)
-  if (move === 'push' && a === '/wiki' && b.startsWith('/wiki/exam/')) return 'open'
-  if (move === 'pop' && b === '/wiki' && a.startsWith('/wiki/exam/')) return 'shut'
+  const under = (home: string, page: string) =>
+    (home === '/wiki' && page.startsWith('/wiki/exam/')) || (home === '/' && page === '/practice/quiz')
+  if (move === 'push' && under(a, b)) return 'open'
+  if (move === 'pop' && under(b, a)) return 'shut'
   return null
 }
 

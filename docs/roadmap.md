@@ -495,11 +495,15 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   answer is shown that the file doesn't support (columns are matched by name, and an example's
   answer isn't shown beside the reader's file); and the app says what happened to a file (Total rows
   left out, spreadsheet files refused, a step that took nothing says what it needs).
-  **Proposed, in order:** ask for the data first; show what the file was read as; read
-  triangles with "12 mo" headers, title rows or as a list; choose a goal and get every step;
-  offer the reader's own file first and keep data in one place; swap the "filled in" popup for a
-  line that says what changed, with Undo; put the answer at the top. Four of the 100 change a
-  decision and need the maintainer's yes (its items 20, 35, 71 and 94).
+  **Built 2026-12-30:** an empty table or triangle offers the reader's own file first (item 51); and
+  the new start: an empty workflow asks for the data first, triangles are read with "12 mo" or
+  "Dev 1" headers, title rows or as a list, the reader checks what a file was read as and answers
+  what it doesn't say (paid or reported, how long a period is, whether amounts are running totals),
+  then chooses a goal such as Ultimate claims and gets every step (items 13, 14, 18, 29 to 32 and 41
+  to 44).
+  **Proposed, in order:** keep data in one place; swap the "filled in" popup for a line that says
+  what changed, with Undo; put the answer at the top. Four of the 100 change a decision and need the
+  maintainer's yes (its items 20, 35, 71 and 94).
 
 
 - **C25: a fourth examining body (proposed 2026-12-29).** Every requirement of the SOA, the CAS and
@@ -540,11 +544,14 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   intelligence to start, with 25 existing pages filed and 10 added (OSFI, OSFI and FCAC, the AMF,
   Statistics Canada, EIOPA, the CIA). The new pages are AI-written from the extracted documents
   and await the maintainer's review. Open: a way in of its own (a Library page listing the
-  topics, each a link into the filtered shelf), more topics (cyber is the next candidate), and
+  topics, each a link into the filtered shelf), and
   whether a topic's sources should be Fact Checked first. A search on 2026-12-28 found 534
   candidate documents under 19 further topics (`docs/emerging-risk-library-sources.md`, and the
-  same list as data beside it); 371 links were opened and checked, and no page has been written
-  from it yet.
+  same list as data beside it); 371 links were opened and checked. **First batch built 2026-12-30:** ten
+  more topics in the filter and 20 pages, two under each, AI-written from the extracted documents
+  and awaiting the maintainer's review. Next: file existing pages under the new topics, write the
+  rest of the "add first" documents, then the second-wave topics (vehicles, energy, critical
+  infrastructure, social cohesion).
 
 - **Comprehension Check (the maintainer's request, 2026-12-28; built for Exam FM the same day).**
   Three short, easy questions at the end of each concept's page that check the reader understood
@@ -602,7 +609,8 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
      their contrast on the grey. **A first pass over the less-visited screens, 2026-12-29:**
      Notifications, Resume, Jobs, a project's brief, About, Community's city card and the exam
      switcher draw the filled surface; menus take the sheet's edge; the Store and Tools open on a
-     cover on a phone; a tool's page is one filled card; Settings' rows have icons. Open: Data
+     cover on a phone; a tool's page is one filled card; Settings' rows have icons; the Quiz screen
+     has the study guide's cover, growing out of Practice's, and Start at its foot. Open: Data
      Sources' cover; folding `FilledCard` and `todayLook.ts` into the one surface; one layout
      for back and title and one for a picked tab (`redesign-consistency-review.md` §4.3, §4.4);
      the feedback and results screens, Classes and Team projects have not been looked at.
@@ -1830,7 +1838,7 @@ Every planning document in the repo, what it is for, and how healthy it is. A do
 |---|---|---|---|---|
 | `docs/roadmap.md` | **This file**: governance, priorities, status | Everything | Active | 2026-11-01 |
 | `docs/workflows-redesign.md` | Build plan: Workflows as a list of steps, links made from the input, the Formula tool | A13, A14 | Built, every phase. Formula and picking a number held | 2026-12-28 |
-| `docs/workflows-data-first.md` | Review: creating a workflow and connecting data, 100 changes and the ten to do first | A21 | First three groups built, the rest proposed | 2026-12-29 |
+| `docs/workflows-data-first.md` | Review: creating a workflow and connecting data, 100 changes and the ten to do first | A21 | Seven of the ten to do first built, and item 51 of an eighth; the rest proposed | 2026-12-30 |
 | `docs/design-review.md` | Review: the whole app against the Laws of UX, and a redesign proposal (mock-ups in `design-review-mockups.html`) | X11 (§3.4) | Active. Phase 0 built | 2026-11-15 |
 | `docs/redesign-spec.md` | Build spec for the redesign: visual rules, decisions, each designed screen mapped to its code, phases A–I (screens on a linked design canvas) | X11 (§3.4) | Active. Every place designed on a phone; every phase, A to I, built (F, the navigation, last, 2026-11-24); see the spec | 2026-11-23 |
 | `docs/redesign-consistency-review.md` | Backlog: where the app still disagrees with the redesign's rules, screen by screen | X11 (§3.4) | Active. §1 (the info popups) done | 2026-11-24 |

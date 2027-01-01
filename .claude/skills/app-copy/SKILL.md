@@ -98,6 +98,8 @@ One thing, one name. Use these exactly.
 | Starting a project without Pro | **Upgrade to start** (on a brief's page); with Pro, **Start this project** | Unlock, Go Pro, Subscribe |
 | A workflow's parts | **step**, "**Uses** Trend Fit" on a closed one, "**from** Trend Fit" under an input it fills, **Add a step**, **Move up**, **Move down**, **Delete step** | Board, card, node, connection, linked to; a step's number in a sentence |
 | Filling a workflow's input | a new step **filled in** 2 inputs; **Use** Trend Fit (a step here), **Add** Expected Claims (one that isn't), **Upload a CSV**, **Type it in** / **Type them in**, **Use another source**; numbers typed in are **your numbers** | Connect, link, wire, map, auto-fill |
+| Starting a workflow | **Start with your data**, **Start without a file**; a file **was read as** "A claims triangle"; **What do you want to work out?** lists the answers (**Ultimate claims**, **Development factors**, **Annual trend**) and **Choose the steps yourself** | Import, wizard, setup, template, preset, goal (on screen) |
+| Whether a triangle's claims are paid | **Paid**, **Reported**, **Neither** | Incurred (as the button), Other, basis |
 | A workflow's marks | **Default** (still the tool's own number), **Missing** (needed and empty); the list of both is **Still to do**, under **Missing** and **Default numbers** | Example, Unset, Incomplete, Error, To do |
 | A workflow that refuses default numbers | **Strict run**, **On** or **Off** ("Shows no result that rests on a default or missing number."); a step it holds says **No result yet.** and why, or "**Waiting on** Chain Ladder" | Strict mode, Blocked, Stopped, Locked, Error |
 | A workflow's steps that a person answers | **Task** (**What to do**, **Can use**, **Answer as**: **Words** / **A number** / **A table**) and **Judgment** (**Question**, **Options**, **Reason**, **Approved by**, **Approve**) | Prompt, agent, AI step, decision, sign-off |
@@ -221,6 +223,18 @@ By screen: **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12
 **Learn** 2026-11-23 · **Sprints** 2026-12-29 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2026-12-30 · Workflows, starting from a file · *Not yet reviewed.* An empty workflow: "Start with your
+  data" (was "What do you want to work out?"), "Choose a CSV, or paste cells copied from a spreadsheet.",
+  **Start without a file**, "Search every calculation". The file: "A claims triangle", "3 accident years,
+  ages 12 to 36 months", "Left out the title, “Auto liability”.", "Turned 6 rows of Accident Year, Age and
+  Paid into a triangle." with **Keep it as a list**. The questions: "Are these claims paid or reported?"
+  ("The file says paid."), "How long is each development period?", "Does each amount include the ones
+  before it?" (**Yes, they’re running totals**, **No, add them up**), "Which column holds the claims?".
+  The button: **Next**, with "Answer the 2 questions to go on." over it. A goal: "Adds Age-to-Age Factors,
+  Development to Ultimate and Chain Ladder". After: "Added q3.csv and 3 steps".
+  → Ask in the reader's words what the file doesn't say, and say so when the file does.
+- 2026-12-29 · The Quiz screen's cover · *Not yet reviewed.* The top row's **Info** is now a labelled
+  button on the cover, **Question bank**, the title of the popup it opens; under *Quiz*, "289 questions".
 - 2026-12-29 · Workflows, the library · *Seen by the maintainer in a mock ("Build"); the lines are not
   yet reviewed.* Under the title: "Chain calculations together and run them on your own numbers." The
   search: "Search workflows, calculations, data". The tabs: **All**, **Yours**, **Templates**,

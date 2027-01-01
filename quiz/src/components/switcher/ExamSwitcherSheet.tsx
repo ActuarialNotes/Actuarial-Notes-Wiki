@@ -75,17 +75,22 @@ export default function ExamSwitcherSheet() {
   const navigate = useNavigate()
   const location = useLocation()
 
-  // A page whose address names an exam moves with the choice (lib/examFocus.ts).
+  // A page whose address names an exam moves with the exam chosen or added (lib/examFocus.ts).
+  // An exam added takes the old one's place in the history: Back must not put that one back in focus.
+  function movePage(examId: string, replace = false) {
+    const page = syllabi.find(e => e.examId === examId)
+    const examPath = page?.fileName ? wikiRoute({ kind: 'exam', name: page.fileName }) : null
+    const dest = switchDestination(location, examPath)
+    if (dest) navigate(dest.to, { replace: replace || dest.replace })
+  }
+
   // The row's own cue is the whole of it, a different folder opened on the
   // desk (`page`): the sheet closing and the page moving stay quiet.
   function choose(examId: string) {
     holdFollowUps(SWITCH_COVERS_MS)
     select(examId)
     close()
-    const page = exams.find(e => e.examId === examId)
-    const examPath = page?.fileName ? wikiRoute({ kind: 'exam', name: page.fileName }) : null
-    const dest = switchDestination(location, examPath)
-    if (dest) navigate(dest.to, { replace: dest.replace })
+    movePage(examId)
   }
 
   /** What the sheet shows: the list, Add an exam, or a date being set. */
@@ -152,6 +157,7 @@ export default function ExamSwitcherSheet() {
           // Added from Practice, the reader stays on Practice, on the new exam.
           to={location.pathname === '/' || location.pathname === QUIZ_SCREEN ? QUIZ_SCREEN : '/dashboard'}
           onLeave={close}
+          onFocus={examId => movePage(examId, true)}
         />
       </Popup>
     )

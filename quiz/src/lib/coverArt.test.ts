@@ -4,8 +4,11 @@ import { COVER_ART_SIZE, COVER_MOTIFS, coverArt, coverMotifFor, isCoverMotif } f
 const numbers = (d: string) => d.match(/-?\d+(\.\d+)?/g)!.map(Number)
 
 describe('cover art', () => {
-  it('has ten motifs', () => {
-    expect(COVER_MOTIFS).toEqual(['squeeze', 'storm', 'weave', 'rings', 'dunes', 'fan', 'petals', 'horizon', 'cascade', 'bell'])
+  it('has twenty motifs', () => {
+    expect(COVER_MOTIFS).toEqual([
+      'squeeze', 'storm', 'weave', 'rings', 'dunes', 'fan', 'petals', 'horizon', 'cascade', 'bell',
+      'drift', 'orbit', 'nest', 'tumble', 'stream', 'chevron', 'curtain', 'crest', 'survival', 'saddle',
+    ])
     expect(isCoverMotif('bell')).toBe(true)
     expect(isCoverMotif('chart')).toBe(false)
   })
@@ -51,6 +54,19 @@ describe('cover art', () => {
         expect(inside).toBeGreaterThan(200)
       }
     }
+  })
+
+  it('leaves no hole in the middle of a design that grows from a point', () => {
+    // The ground showed through as a dot at the centre of the cover (a white one in the light theme).
+    for (const motif of ['rings', 'petals', 'orbit', 'tumble', 'nest'] as const) {
+      const first = numbers(coverArt('Exam P', motif, 221).lines.split('M')[1])
+      const xs = first.filter((_, i) => i % 2 === 0)
+      const ys = first.filter((_, i) => i % 2 === 1)
+      expect(Math.max(...xs) - Math.min(...xs)).toBeLessThan(1)
+      expect(Math.max(...ys) - Math.min(...ys)).toBeLessThan(1)
+    }
+    const starts = new Set(coverArt('Exam P', 'storm', 221).bands.map(band => band.d.match(/^M(-?[\d.]+ -?[\d.]+)/)![1]))
+    expect(starts.size).toBe(1)
   })
 
   it('keeps every band within 26 degrees of the hue, round the wheel', () => {

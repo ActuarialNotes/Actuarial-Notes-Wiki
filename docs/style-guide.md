@@ -1684,14 +1684,36 @@ bands at 60% on white with black text; in dark, full-strength bands on black wit
 | Glass | `COVER_GLASS` (`.cover-glass`) | The search row, a tag or a round button on a cover: blurred, white at 55% with a faint dark edge in light and white at 16% in dark (`--cover-glass`). A reader who asked for less transparency gets it solid |
 | The action | `COVER_ACTION` | A cover's filled button is the app's: black, white in dark. It is still the screen's one filled button (§13.4) |
 
-**Ten designs** (`COVER_MOTIFS`): `squeeze`, `storm`, `weave`, `rings`, `dunes`, `fan`, `petals`,
-`horizon`, `cascade` and `bell`. Give a thing the design that suits it when there is one (`bell`
-for distributions, `cascade` for a development triangle). Otherwise leave `motif` out and
-`coverMotifFor` picks one from the name, the same one each time. Things in one family share a hue
-and are told apart by their design, so colour goes on meaning the family.
+**Twenty designs** (`COVER_MOTIFS`; ten at first, ten added 2027-01-01):
+
+| Kind | Designs |
+|---|---|
+| Grown from a point | `storm` (a spiral), `rings`, `petals`, `orbit` (ovals that turn), `tumble` (rounded squares that turn), `nest` (circles crowded to one side) |
+| A sheet across the cover | `squeeze`, `weave`, `dunes`, `cascade` (steps), `stream` (lines parting round a stone), `chevron` (folds), `survival` (one long fall) |
+| A mound | `horizon`, `bell`, `drift` (a hump that crosses the page), `crest` (a wave about to break) |
+| Its own shape | `fan` (rays from a corner), `curtain` (the one design that runs down the cover), `saddle` (a column that flares along a floor) |
+
+Give a thing the design that suits it when there is one (`bell` for distributions, `cascade` for a
+development triangle, `survival` for a survival model, `drift` for a time series). Otherwise leave
+`motif` out and `coverMotifFor` picks one from the name, the same one each time. Things in one
+family share a hue and are told apart by their design, so colour goes on meaning the family: two
+things of a near hue never take the same design (§14.6 holds the exams to it).
 
 A new design is one function in `MOTIFS` that maps a band's edge and a distance along it to a
-point. `coverArt.test.ts` holds each one to 22 closed bands that land on the square.
+point. `coverArt.test.ts` holds each one to 22 closed bands that land on the square. Three rules
+came out of the review of the first ten (2027-01-01):
+
+- **Draw for the slice a short cover shows.** The art is a 1400 square, but a place's cover shows
+  only about rows 476 to 830 of it and columns 161 to 1239, on a phone (122px of a 390px screen)
+  and on a wide screen's card alike; an exam's page shows down to row 1200. A design whose
+  subject is above or below that is a plain gradient on the screens opened most. `bell`, `fan`
+  and `dunes` were redrawn for it: the bell's peaks were above the slice, and only its flanks
+  showed.
+- **No hole in the middle.** A design that grows from a point starts at radius 0. The first ones
+  started at 26 to 36, and the ground showed through as a dot (a white one in the light theme).
+- **Edges don't cross.** A band is the area between two edges. Where one edge overtakes the next
+  the band folds over itself, so a design that turns or leans does it slowly enough that each
+  edge stays outside the last.
 
 ### 14.2 The family colour
 
@@ -1781,9 +1803,17 @@ takes its classes from `components/today/todayLook.ts`, so the screen is one loo
 - **The test is the one Today has:** Start is on the first screen of a 390 × 844 phone
   (`e2e/today-cover.spec.ts`, for Exam P and Exam 5). A notification above the session still
   pushes it down, as it does with the flag off.
-- **A cover design for each exam** (`lib/examCover.ts`), chosen once and kept, so an exam is known
-  by its picture as well as its colour: Exam P horizon, MAS-I bell, Exam 5 cascade, Exam 9 dunes.
-  An exam not chosen yet gets `coverMotifFor(examKey)`.
+- **A cover design for each exam** (`EXAM_COVER_MOTIFS` in `lib/examCover.ts`), chosen once and
+  kept, so an exam is known by its picture as well as its colour. Every exam with a colour has
+  one (2027-01-01; four did before, and the other 51 took the one their key picked). **No two
+  exams within 52° of each other on the colour wheel share a design**: a cover's bands run 26° to
+  either side of its hue, so two covers closer than that share colours, and the same design would
+  make them one picture. That was so of 38 pairs, among them Exam P and Exam FM (both `horizon`),
+  FAM and MAS-II, Exam 5 and Exam 6, and four pairs inside a series, whose exams share one hue
+  exactly. Each design is worn by two or three exams. Chosen for the subject: Exam P `horizon`,
+  MAS-I `bell`, Exam 5 `cascade`, Exam 9 `dunes`, ALTAM `survival`, SRM `drift`. A new exam takes
+  a design no exam near its hue has (`examCover.test.ts` names the clash); until it is listed it
+  gets `coverMotifFor(examKey)`.
 - **An exam added opens with its cover** (`components/switcher/ExamAddedCover.tsx`, timed by
   `stores/examAdded.ts`). The art draws in band by band over the whole screen, with the exam's
   logo, its name and *is added*, and **holds** (the maintainer, 2027-01-01) until the reader picks

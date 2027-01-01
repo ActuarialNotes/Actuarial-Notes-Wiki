@@ -48,13 +48,13 @@ const MOTIFS = {
       return [across(s), centre + (silk - 0.5) * width + 9 * Math.sin(TAU * (3 * s + t * 2 + c))]
     }
   },
-  /** A spiral opening from an eye. */
+  /** A spiral opening from a point. */
   storm(r) {
     const [a, b] = [r(), r()]
     const cx = 760 + 120 * (a - 0.5)
     const cy = 640 + 120 * (b - 0.5)
     return (t, s) => {
-      const radius = 26 + 1250 * s ** 1.25
+      const radius = 1276 * s ** 1.25
       const angle = TAU * (t + a) + 2.6 * Math.log(1 + 7 * s)
       return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)]
     }
@@ -75,7 +75,7 @@ const MOTIFS = {
     const cy = 700 + 100 * (b - 0.5)
     return (t, s) => {
       const angle = TAU * s
-      const radius = (30 + 1000 * t ** 1.15)
+      const radius = 1030 * t ** 1.15
         * (1 + 0.07 * t * Math.sin(3 * angle + TAU * (c + t)) + 0.03 * Math.sin(5 * angle + TAU * a))
       return [cx + radius * Math.cos(angle), cy + 0.82 * radius * Math.sin(angle)]
     }
@@ -84,11 +84,11 @@ const MOTIFS = {
   dunes(r) {
     const [a, b] = [r(), r()]
     return (t, s) => {
-      const height = 40 + 150 * t
+      const height = 60 + 190 * t
       const ridge = 330 + 820 * t ** 1.2
       return [
         across(s),
-        ridge + height * Math.sin(TAU * (0.9 * s + a + 0.45 * t)) + 0.4 * height * Math.sin(TAU * (2.1 * s + b - 0.3 * t)),
+        ridge + height * Math.sin(TAU * (1.1 * s + a + 0.45 * t)) + 0.4 * height * Math.sin(TAU * (2.1 * s + b - 0.3 * t)),
       ]
     }
   },
@@ -97,10 +97,10 @@ const MOTIFS = {
     const [a, b, c] = [r(), r(), r()]
     const left = c < 0.5
     const ox = -160 + 120 * a
-    const oy = SIZE - 150
+    const oy = 1010
     return (t, s) => {
       const radius = 60 + 2100 * s
-      const angle = TAU * (0.005 + 0.2 * t) + 0.3 * s * Math.sin(TAU * (0.55 * s + b))
+      const angle = TAU * (-0.045 + 0.27 * t) + 0.3 * s * Math.sin(TAU * (0.55 * s + b))
       const x = ox + radius * Math.cos(angle)
       return [left ? x : SIZE - x, oy - radius * Math.sin(angle)]
     }
@@ -113,7 +113,7 @@ const MOTIFS = {
     const count = 3 + Math.floor(c * 3)
     return (t, s) => {
       const angle = TAU * s
-      const radius = (36 + 900 * t ** 1.1) * (1 + 0.3 * t * Math.cos(count * angle + TAU * (a + 0.5 * t)))
+      const radius = 936 * t ** 1.1 * (1 + 0.3 * t * Math.cos(count * angle + TAU * (a + 0.5 * t)))
       return [cx + radius * Math.cos(angle), cy + 0.85 * radius * Math.sin(angle)]
     }
   },
@@ -146,7 +146,129 @@ const MOTIFS = {
     return (t, s) => {
       const spread = 0.1 + 0.11 * t + 0.03 * b
       const z = (s - mean - 0.05 * (t - 0.5)) / spread
-      return [across(s), 1170 + 60 * t - (90 + 930 * t ** 1.15) * Math.exp(-0.5 * z * z)]
+      return [across(s), 1040 + 60 * t - (180 + 430 * t ** 1.1) * Math.exp(-0.5 * z * z)]
+    }
+  },
+  /** A hump that crosses the page as the lines come forward: a distribution moving through time. */
+  drift(r) {
+    const [a, b, c] = [r(), r(), r()]
+    const way = c < 0.5 ? 1 : -1
+    return (t, s) => {
+      const mean = 0.5 + way * (0.27 - 0.54 * t) + 0.08 * (a - 0.5)
+      const z = (s - mean) / (0.12 + 0.03 * b)
+      return [across(s), 430 + 800 * t - (250 - 50 * t) * Math.exp(-0.5 * z * z)]
+    }
+  },
+  /** Ovals that turn as they grow. */
+  orbit(r) {
+    const [a, b, c] = [r(), r(), r()]
+    const cx = 700 + 220 * (a - 0.5)
+    const cy = 680 + 90 * (b - 0.5)
+    const way = c < 0.5 ? 1 : -1
+    return (t, s) => {
+      const radius = 1150 * (34 ** t - 1) / 33
+      const turn = TAU * (c + way * 0.55 * t)
+      const x = radius * Math.cos(TAU * s)
+      const y = 0.58 * radius * Math.sin(TAU * s)
+      return [cx + x * Math.cos(turn) - y * Math.sin(turn), cy + x * Math.sin(turn) + y * Math.cos(turn)]
+    }
+  },
+  /** Circles crowded to one side, each holding the last. */
+  nest(r) {
+    const [a, b, c] = [r(), r(), r()]
+    const left = c < 0.5
+    const lean = 0.5 * (a - 0.5)
+    const px = 300
+    const py = 640 + 120 * b
+    return (t, s) => {
+      const radius = 1000 * t ** 1.25
+      const angle = TAU * s + Math.PI + lean
+      const x = px + radius * (0.8 * Math.cos(lean) + Math.cos(angle))
+      return [left ? x : SIZE - x, py + radius * (0.8 * Math.sin(lean) + Math.sin(angle))]
+    }
+  },
+  /** Rounded squares, each turned a little further than the one inside it. */
+  tumble(r) {
+    const [a, b, c] = [r(), r(), r()]
+    const cx = 700 + 220 * (a - 0.5)
+    const cy = 680 + 90 * (b - 0.5)
+    const way = c < 0.5 ? 1 : -1
+    return (t, s) => {
+      const angle = TAU * s
+      const square = (Math.cos(angle) ** 4 + Math.sin(angle) ** 4) ** -0.25
+      const radius = 930 * t ** 1.1 * square
+      const turn = angle + TAU * (a + way * 0.3 * t)
+      return [cx + radius * Math.cos(turn), cy + radius * Math.sin(turn)]
+    }
+  },
+  /** Water parting round a stone and closing behind it. */
+  stream(r) {
+    const [a, b, c] = [r(), r(), r()]
+    const cx = 480 + 440 * a
+    const cy = 650 + 70 * b
+    const lift = 50 + 40 * c
+    return (t, s) => {
+      const x = across(s)
+      const level = 700 * (t - 0.5)
+      const stone = 250 * Math.exp(-(((x - cx) / 270) ** 2))
+      return [x, cy + lift * Math.sin(TAU * (0.6 * s + c)) + (level < 0 ? -1 : 1) * Math.hypot(level, stone)]
+    }
+  },
+  /** A sheet folded back and forth, the folds deeper toward the front. */
+  chevron(r) {
+    const [a, b] = [r(), r()]
+    const folds = 2.5 + b
+    return (t, s) => {
+      const u = folds * s + a
+      const fold = Math.abs(2 * (u - Math.floor(u + 0.5)))
+      return [across(s), 180 + 1060 * t + (110 + 150 * t) * (2 * fold - 1)]
+    }
+  },
+  /** Cloth hanging in folds, fuller toward the hem. */
+  curtain(r) {
+    const [a, b, c] = [r(), r(), r()]
+    const folds = 2.6 + 1.2 * c
+    return (t, s) => {
+      const hang = TAU * (folds * t + a + 0.14 * Math.sin(TAU * (0.7 * s + b)))
+      return [-120 + 1640 * t + (50 + 26 * s) * Math.sin(hang) + 40 * s * Math.sin(TAU * (t + b)), -60 + 1520 * s]
+    }
+  },
+  /** A wave leaning over, about to break. */
+  crest(r) {
+    const [a, b, c] = [r(), r(), r()]
+    const left = c < 0.5
+    const mean = 0.36 + 0.1 * a
+    return (t, s) => {
+      const z = (s - mean) / (0.17 + 0.04 * t + 0.02 * b)
+      const bump = Math.exp(-0.5 * z * z)
+      const rise = 190 + 640 * t
+      const x = across(s) + 0.62 * rise * bump * bump
+      return [left ? x : SIZE - x, 1040 + 110 * t - rise * bump]
+    }
+  },
+  /** A high shelf falling away to a low one: the shape of a survival curve. */
+  survival(r) {
+    const [a, b, c] = [r(), r(), r()]
+    const left = c < 0.5
+    const half = 0.44 + 0.14 * a
+    return (t, s) => {
+      const z = (s - half - 0.1 * t) / (0.085 + 0.025 * b + 0.05 * t)
+      const fall = 350 + 80 * t + (560 - 200 * t) / (1 + Math.exp(-z))
+      const x = across(s)
+      return [left ? x : SIZE - x, fall + 1110 * t ** 1.25]
+    }
+  },
+  /** The level lines of a saddle: a column that flares out along a floor. */
+  saddle(r) {
+    const [a, b] = [r(), r()]
+    const cx = 700 + 360 * (a - 0.5)
+    const floor = 930 + 60 * b
+    return (t, s) => {
+      const side = t < 0.5 ? -1 : 1
+      const k = 700 + 52000 * Math.abs(2 * t - 1) ** 1.5
+      const u = 3.4 * (1 - 2 * Math.abs(2 * s - 1))
+      const root = Math.sqrt(k)
+      return [cx + side * root * Math.exp(u), floor + (s < 0.5 ? -1 : 1) * root * Math.exp(-u)]
     }
   },
 } satisfies Record<string, (r: Random) => Surface>

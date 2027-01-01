@@ -581,7 +581,7 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   Workflows only**, which approved accounts alone see (D1), because its starting page is a library
   where colour and icons help a reader find one thing among dozens, the redesign (X11) is a month old with its consistency backlog open, and a cover costs
   a third of a phone's screen on pages opened every day. Steps:
-  1. ✅ **The pieces** (`lib/coverArt.ts` with ten cover designs, `lib/familyColor.ts`,
+  1. ✅ **The pieces** (`lib/coverArt.ts` with ten cover designs, twenty since 2027-01-01, `lib/familyColor.ts`,
      `components/ui/Cover.tsx`, `IconTile.tsx`, `FilledCard.tsx`), shown at `/design/base`. No
      screen a reader sees has changed.
   2. ✅ **Workflows' starting page** (`components/workflow/WorkflowLibrary.tsx`, 2026-12-29): the
@@ -1970,6 +1970,12 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 
 ## Appendix B: Revision history
 
+- **2027-01-01, twenty cover designs, and one for every exam (X20).** The maintainer's request: a
+  review of the exams' covers and ten more designs. The review found 38 pairs of exams of a near colour
+  wearing the same design (Exam P and Exam FM among them), a dot of ground at the centre of three
+  designs, and three whose subject fell outside the slice a short cover shows. Ten designs added;
+  `bell`, `fan` and `dunes` redrawn; every exam's design chosen so that none within 52° of hue
+  share one. Style guide §14.1 and §14.6.
 - **2027-01-01, an added exam's cover holds and offers a study plan (X20).** The maintainer's
   request: **Generate study plan** (shown but not pressable without Pro) and **Stay here**. Pro's
   two plan questions moved after it. Style guide §14.6.

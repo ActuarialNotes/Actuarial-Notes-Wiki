@@ -16,10 +16,12 @@ on:
       - '.github/workflows/ci.yml'
   workflow_dispatch:
 
-# Cancel superseded runs on the same ref (e.g. rapid pushes to a PR branch).
+# Cancel superseded runs of a PR branch. On main a run that has started is left
+# to finish: merges come faster than the suite, and cancelling each one left
+# main with no result for days. Only the newest waits behind it.
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   build:
@@ -58,7 +60,12 @@ jobs:
         run: npm run size
 
   e2e:
-    name: e2e smoke (playwright)
+    name: e2e smoke (playwright ${{ matrix.shard }}/4)
+    # One runner took 40 minutes over the suite, so four take a quarter each.
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     # Pinned: `ubuntu-latest` is Ubuntu 26.04, where the pinned Playwright
     # (1.56.1) can't install its browser ("does not support chromium on
     # ubuntu26.04-x64"). Go back to `ubuntu-latest` once @playwright/test is
@@ -87,12 +94,12 @@ jobs:
       # inert Supabase placeholders, so no secrets are needed: every asserted
       # flow works signed-out from bundled content + localStorage.
       - name: Run E2E smoke suite
-        run: npm run test:e2e
+        run: npm run test:e2e -- --shard=${{ matrix.shard }}/4
 
       - name: Upload Playwright report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.shard }}
           path: quiz/playwright-report/
           retention-days: 7

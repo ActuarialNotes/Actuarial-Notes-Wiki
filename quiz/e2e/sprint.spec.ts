@@ -228,6 +228,8 @@ test.describe('Sprints', () => {
     await card(page, 'basic-maths').click()
     await page.getByRole('button', { name: 'Start sprint' }).click()
     await expect(page).toHaveURL(/set=basic-maths/)
+    // The address changes before the sprint is there to take a key.
+    await expect(page.getByTestId('sprint')).toBeVisible()
     await page.keyboard.type('7777777')
     await page.keyboard.press('Enter')
     await expect(page.getByTestId('sprint-miss').locator('.katex').first()).toBeVisible()

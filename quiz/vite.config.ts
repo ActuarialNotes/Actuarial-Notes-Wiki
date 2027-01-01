@@ -1653,6 +1653,9 @@ export default defineConfig({
   // up by vitest's default **/*.spec.ts glob.
   test: {
     include: ['src/**/*.{test,spec}.{ts,tsx}'],
+    // Several files read the whole vault, and take over the default 5 s on a busy
+    // CI runner. It still ends a test that hangs.
+    testTimeout: 20_000,
     // OSFI's filings, installed into the engine for every test (src/test/installFilings.ts).
     setupFiles: ['src/test/installFilings.ts'],
   },

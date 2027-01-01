@@ -1973,6 +1973,11 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 - **2027-01-01, an added exam's cover holds and offers a study plan (X20).** The maintainer's
   request: **Generate study plan** (shown but not pressable without Pro) and **Stay here**. Pro's
   two plan questions moved after it. Style guide §14.6.
+- **2027-01-01, covers follow the theme (X20).** The maintainer's request: in light mode a cover is
+  soft bands on white with black text, on every screen size. Dark is unchanged. Style guide §14.1.
+- **2026-12-30, the covers on a wide screen (X20).** The maintainer's request: Today, Practice,
+  Quiz, Study Guides, an exam's page, Resources, Apply, the Store and Tools open on their cover on
+  a desktop too, as a card in the page's column. Style guide §14.7.
 - **2026-12-29, the credential path takes the cover look (X20).** The maintainer's request: a
   designation's page is the grey ground, with a filled card for each stage. Style guide §13.7.
 - **2026-12-29, an added exam opens with its cover (X20).** The maintainer's request: the exam's

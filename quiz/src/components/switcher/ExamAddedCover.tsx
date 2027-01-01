@@ -14,10 +14,11 @@ import { useEffect, useId, useLayoutEffect, useRef } from 'react'
 import { ExamLogo } from '@/components/ExamLogo'
 import { ProBadge } from '@/components/ProBadge'
 import { Button } from '@/components/ui/button'
-import { CoverArt } from '@/components/ui/Cover'
+import { COVER_GROUND, CoverArt } from '@/components/ui/Cover'
 import { OverlayPortal } from '@/components/ui/OverlayPortal'
 import { useSubscription } from '@/hooks/useSubscription'
 import { examCoverHue, examCoverMotif } from '@/lib/examCover'
+import { cn } from '@/lib/utils'
 import { motionAllowed } from '@/lib/viewTransition'
 import { useExamAdded } from '@/stores/examAdded'
 
@@ -134,7 +135,7 @@ export default function ExamAddedCover() {
       <div
         ref={rootRef}
         // z-[120]: a ceremony, over the popup the exam was added in (style guide §8.2).
-        className="exam-added fixed inset-0 z-[120] overflow-hidden bg-black text-white outline-none"
+        className={cn(COVER_GROUND, 'exam-added fixed inset-0 z-[120] overflow-hidden outline-none')}
         style={leaving ? { pointerEvents: 'none' } : undefined}
         role="dialog"
         aria-modal="true"
@@ -163,17 +164,17 @@ export default function ExamAddedCover() {
             <div className="exam-added-foot relative flex flex-col items-center gap-2.5 px-5 pb-[max(1.75rem,env(safe-area-inset-bottom))] pt-16">
               <Button
                 size="main"
-                className="w-full max-w-sm bg-white text-black hover:bg-white/90 focus-visible:ring-white focus-visible:ring-offset-black disabled:bg-neutral-700 disabled:text-white disabled:opacity-100"
+                className="w-full max-w-sm disabled:bg-neutral-300 disabled:text-black disabled:opacity-100 dark:disabled:bg-neutral-700 dark:disabled:text-white"
                 disabled={!isPro}
                 onClick={() => choose('plan')}
               >
                 Generate study plan
-                {!isPro && !loading && <ProBadge className="bg-white text-black" />}
+                {!isPro && !loading && <ProBadge />}
               </Button>
               <Button
                 variant="edge"
                 size="main"
-                className="w-full max-w-sm border-white bg-black/50 text-white hover:bg-black/70 active:bg-black/70 focus-visible:ring-white focus-visible:ring-offset-black"
+                className="w-full max-w-sm bg-white/60 hover:bg-white/80 active:bg-white/80 dark:bg-black/50 dark:hover:bg-black/70 dark:active:bg-black/70"
                 onClick={() => choose('stay')}
               >
                 Stay here

@@ -20,7 +20,7 @@ export function CoverSearch({ value, onChange, onClear, placeholder, ariaLabel }
   const ref = useRef<HTMLInputElement>(null)
   useSearchTracking(value)
   return (
-    <label className={cn(COVER_GLASS, 'flex h-[50px] w-full items-center gap-2.5 rounded-2xl pl-3.5 pr-1 focus-within:ring-2 focus-within:ring-white/70')}>
+    <label className={cn(COVER_GLASS, 'flex h-[50px] w-full items-center gap-2.5 rounded-2xl pl-3.5 pr-1 focus-within:ring-2 focus-within:ring-ring')}>
       <Search className="h-5 w-5 shrink-0" aria-hidden />
       <input
         ref={ref}
@@ -31,14 +31,14 @@ export function CoverSearch({ value, onChange, onClear, placeholder, ariaLabel }
         aria-label={ariaLabel}
         autoComplete="off"
         spellCheck={false}
-        className="h-full w-0 min-w-0 flex-1 bg-transparent text-[17px] text-white outline-none placeholder:text-white/75"
+        className="h-full w-0 min-w-0 flex-1 bg-transparent text-[17px] outline-none placeholder:text-foreground/75"
       />
       {value && (
         <button
           type="button"
           onClick={() => { if (onClear) onClear(); else onChange(''); ref.current?.blur() }}
           aria-label="Clear search"
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <X className="h-4 w-4" strokeWidth={2.5} aria-hidden />
         </button>

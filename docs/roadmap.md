@@ -1967,6 +1967,8 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 
 ## Appendix B: Revision history
 
+- **2027-01-01, covers follow the theme (X20).** The maintainer's request: in light mode a cover is
+  soft bands on white with black text, on every screen size. Dark is unchanged. Style guide §14.1.
 - **2026-12-30, the covers on a wide screen (X20).** The maintainer's request: Today, Practice,
   Quiz, Study Guides, an exam's page, Resources, Apply, the Store and Tools open on their cover on
   a desktop too, as a card in the page's column. Style guide §14.7.

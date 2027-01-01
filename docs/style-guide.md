@@ -1667,18 +1667,21 @@ drawn on a tool's own page**, which is the same editor given `page`: every piece
 
 ### 14.1 The cover
 
-`components/ui/Cover.tsx`. Dark band art with the place's title, one line and its search over it.
-A cover is black in both themes, so what sits on it is white.
+`components/ui/Cover.tsx`. Band art with the place's title, one line and its search over it. A cover
+follows the theme (the maintainer's request, 2027-01-01; it was black in both before): in light, the
+bands at 60% on white with black text; in dark, full-strength bands on black with white text. The
+60% is the most that keeps black text at 4.5:1 on every band at every hue (`coverArt.test.ts`).
+`COVER_GROUND` is the ground and the text colour together.
 
 | Part | Piece | Rule |
 |---|---|---|
 | Art | `CoverArt`, from `lib/coverArt.ts` | 22 bands within 26° of the family's hue, with fine white lines on their edges. Drawn from a name: the same name, design and hue give the same picture on every device. It shows no data, and a screen reader skips it |
-| Shade | `.cover-shade` | A dark gradient over the art, heaviest at the foot, so white text clears any band |
+| Shade | `.cover-shade` | A gradient over the art in the theme's ground, heaviest at the foot, so the text clears any band |
 | Tall | `<Cover size="tall">` | Opens a place or an exam: at least 270px on a phone, 340px wider. Holds the title (46px and up, bold), one line, and the search |
 | Short | `<Cover size="short">` | As tall as what is on it. Today's (§14.6) |
 | Strip | `CoverStrip` | 60px of art across the top of a card, with the card's icon tile sitting across its lower edge |
-| Glass | `COVER_GLASS` (`.cover-glass`) | The search row, a tag or a round button on a cover: white at 16%, blurred. A reader who asked for less transparency gets a solid grey |
-| The action | `COVER_ACTION` | A cover's filled button is white in both themes. It is still the screen's one filled button (§13.4) |
+| Glass | `COVER_GLASS` (`.cover-glass`) | The search row, a tag or a round button on a cover: blurred, white at 55% with a faint dark edge in light and white at 16% in dark (`--cover-glass`). A reader who asked for less transparency gets it solid |
+| The action | `COVER_ACTION` | A cover's filled button is the app's: black, white in dark. It is still the screen's one filled button (§13.4) |
 
 **Ten designs** (`COVER_MOTIFS`): `squeeze`, `storm`, `weave`, `rings`, `dunes`, `fan`, `petals`,
 `horizon`, `cascade` and `bell`. Give a thing the design that suits it when there is one (`bell`
@@ -1765,7 +1768,7 @@ takes its classes from `components/today/todayLook.ts`, so the screen is one loo
 
 | Part | With the flag off | With the cover |
 |---|---|---|
-| The top of the screen, on a phone | `PlaceTopRow` (the exam switcher, the search, the profile button) and `DaysLeft` (the days, the date, Edit plan) on the ground | The same on `<Cover size="short">` in the exam's hue (`examCoverHue`), all in white. The switcher is a glass pill, the search and the profile button glass rounds (`.today-cover` in `index.css`), the date a glass chip with a calendar, Edit plan a glass round with its icon alone. The days are 60px. Nothing is added to it |
+| The top of the screen, on a phone | `PlaceTopRow` (the exam switcher, the search, the profile button) and `DaysLeft` (the days, the date, Edit plan) on the ground | The same on `<Cover size="short">` in the exam's hue (`examCoverHue`). The switcher is a glass pill, the search and the profile button glass rounds (`.today-cover` in `index.css`), the date a glass chip with a calendar, Edit plan a glass round with its icon alone. The days are 60px. Nothing is added to it |
 | The ground and the cards | `OutlineCard` on `--ground` | `FilledCard` on `SHELF_GROUND`: the day's card, the notices above it, the plan's preview, the tiles, Quiz history. A Pro feature a free reader sees keeps a dashed edge |
 | The session's length | The value, underlined | An outlined pill with a chevron |
 | The session's bar | One bar | A piece a step, each as long as its share of the session, filling in `--tint` |

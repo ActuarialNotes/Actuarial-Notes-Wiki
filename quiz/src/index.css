@@ -2885,11 +2885,23 @@ summary .katex-display,
 .dark .family.family-wells .well {
   background-color: hsl(var(--family-hue, 0) 78% 55% / 0.3);
 }
-/* The shade over a cover's art: dark at the top for the row of controls and
-   darker at the foot for the title, so white text clears any band under it. */
-.cover-shade {
-  background: linear-gradient(180deg, rgb(0 0 0 / 0.55), transparent 30%, rgb(0 0 0 / 0.25) 50%, rgb(0 0 0 / 0.88));
+/* The shade over a cover's art, in the theme's ground: at the top for the row
+   of controls and heavier at the foot for the title, so the text clears any
+   band under it. The glass is the theme's too: pale on white with a faint dark
+   edge, a light wash on black. */
+:root {
+  --cover-shade: linear-gradient(180deg, rgb(255 255 255 / 0.4), rgb(255 255 255 / 0) 30%, rgb(255 255 255 / 0.15) 50%, rgb(255 255 255 / 0.75));
+  --cover-glass: rgb(255 255 255 / 0.55);
+  --cover-glass-edge: rgb(0 0 0 / 0.14);
+  --cover-glass-solid: rgb(244 244 244 / 0.96);
 }
+.dark {
+  --cover-shade: linear-gradient(180deg, rgb(0 0 0 / 0.55), transparent 30%, rgb(0 0 0 / 0.25) 50%, rgb(0 0 0 / 0.88));
+  --cover-glass: rgb(255 255 255 / 0.16);
+  --cover-glass-edge: rgb(255 255 255 / 0.22);
+  --cover-glass-solid: rgb(60 60 60 / 0.9);
+}
+.cover-shade { background: var(--cover-shade); }
 /* An exam added (components/switcher/ExamAddedCover.tsx): its art draws in band
    by band over the whole screen, each one's delay set on it, then the logo and
    the name settle in. The way out is the component's, since it is measured. */
@@ -2898,9 +2910,10 @@ summary .katex-display,
 .cover-draw > path { animation: cover-draw-band 340ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
 .cover-draw > path:last-child { animation: exam-added-fade 400ms ease-out 420ms backwards; }
 .exam-added-shade {
-  background: radial-gradient(closest-side, rgb(0 0 0 / 0.6), transparent);
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0));
   animation: exam-added-fade 400ms ease-out 200ms backwards;
 }
+.dark .exam-added-shade { background: radial-gradient(closest-side, rgb(0 0 0 / 0.6), transparent); }
 .exam-added-logo { animation: exam-added-rise 420ms cubic-bezier(0.34, 1.56, 0.64, 1) 260ms backwards; }
 .exam-added-name { animation: exam-added-rise 420ms cubic-bezier(0.2, 0.7, 0.2, 1) 340ms backwards; }
 @keyframes exam-added-fade { from { opacity: 0; } }
@@ -2913,8 +2926,8 @@ summary .katex-display,
 }
 /* Glass on a cover. The pale fill alone is the fallback, as for a material bar. */
 .cover-glass {
-  background-color: rgb(255 255 255 / 0.16);
-  border: 1px solid rgb(255 255 255 / 0.22);
+  background-color: var(--cover-glass);
+  border: 1px solid var(--cover-glass-edge);
 }
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   .cover-glass {
@@ -2924,7 +2937,7 @@ summary .katex-display,
 }
 @media (prefers-reduced-transparency: reduce), print {
   .cover-glass {
-    background-color: rgb(60 60 60 / 0.9);
+    background-color: var(--cover-glass-solid);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -2932,8 +2945,8 @@ summary .katex-display,
 
 /* A phone's top row is one look on every page (style guide §14.7): the exam
    switcher a pill, the search and the profile button rounds. Off a cover they
-   are filled with a wash of the text colour; on one (`.place-cover`, which
-   carries the `dark` class) they are glass. Same shapes and sizes either way,
+   are filled with a wash of the text colour; on one (`.place-cover`)
+   they are glass. Same shapes and sizes either way,
    so the row doesn't change as the reader moves between pages. */
 @media (max-width: 1023.98px) {
   .paper-chrome-lead > button {
@@ -2961,8 +2974,8 @@ summary .katex-display,
 .place-cover .paper-chrome-search > a,
 .place-cover .paper-chrome-profile > button,
 .place-cover .cover-actions :is(button, a) {
-  background-color: rgb(255 255 255 / 0.16);
-  border: 1px solid rgb(255 255 255 / 0.22);
+  background-color: var(--cover-glass);
+  border: 1px solid var(--cover-glass-edge);
 }
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   .place-cover .paper-chrome-lead > button,
@@ -2978,7 +2991,7 @@ summary .katex-display,
   .place-cover .paper-chrome-search > a,
   .place-cover .paper-chrome-profile > button,
   .place-cover .cover-actions :is(button, a) {
-    background-color: rgb(60 60 60 / 0.9);
+    background-color: var(--cover-glass-solid);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }

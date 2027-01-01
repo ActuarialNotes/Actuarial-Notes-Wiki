@@ -63,6 +63,23 @@ describe('cover art', () => {
     }
   })
 
+  it('is light enough on white for black text over any band, at any hue', () => {
+    // `CoverArt` draws the bands at 60% in the light theme: mixed
+    // with white in sRGB, as the browser does it.
+    const channel = (v: number) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
+    for (let hue = 0; hue < 360; hue += 10) {
+      for (const band of coverArt('Exam P', 'horizon', hue).bands) {
+        const [h, sat, light] = numbers(band.fill)
+        const a = (sat / 100) * Math.min(light / 100, 1 - light / 100)
+        const rgb = [0, 8, 4].map(n => {
+          const k = (n + h / 30) % 12
+          return channel(0.4 + 0.6 * (light / 100 - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))))
+        })
+        expect(0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2] + 0.05).toBeGreaterThan(4.5 * 0.05)
+      }
+    }
+  })
+
   it('picks a motif for a name, the same one each time, and uses them all', () => {
     expect(coverMotifFor('Exam P')).toBe(coverMotifFor('Exam P'))
     const picked = new Set(Array.from({ length: 400 }, (_, i) => coverMotifFor(`name ${i}`)))

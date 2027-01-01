@@ -9,9 +9,10 @@
 
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { ExamLogo } from '@/components/ExamLogo'
-import { CoverArt } from '@/components/ui/Cover'
+import { COVER_GROUND, CoverArt } from '@/components/ui/Cover'
 import { OverlayPortal } from '@/components/ui/OverlayPortal'
 import { examCoverHue, examCoverMotif } from '@/lib/examCover'
+import { cn } from '@/lib/utils'
 import { useExamAdded } from '@/stores/examAdded'
 
 const FOLD_MS = 640
@@ -99,7 +100,7 @@ export default function ExamAddedCover() {
       <div
         ref={rootRef}
         // z-[120]: a ceremony, over the popup the exam was added in (style guide §8.2).
-        className="exam-added fixed inset-0 z-[120] overflow-hidden bg-black text-white"
+        className={cn(COVER_GROUND, 'exam-added fixed inset-0 z-[120] overflow-hidden')}
         style={leaving ? { pointerEvents: 'none' } : undefined}
         onClick={skip}
         data-testid="exam-added-cover"

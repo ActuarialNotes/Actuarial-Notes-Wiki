@@ -1,6 +1,6 @@
 // The cover (style guide §14.1): dark band art drawn from a name, with a
-// place's title, one line and its search over it. Always dark, in both
-// themes, so what sits on it is white.
+// place's title, one line and its search over it. It follows the theme: soft
+// bands on white with black text, or full-strength bands on black with white.
 //
 // The art is `lib/coverArt.ts`'s. It is a picture and shows no data, so it is
 // hidden from a screen reader.
@@ -33,7 +33,8 @@ export const CoverArt = React.memo(function CoverArt({ seed, hue, motif, anchor 
       viewBox={`0 0 ${art.size} ${art.size}`}
       preserveAspectRatio="xMidYMid slice"
       className={cn(
-        'pointer-events-none absolute',
+        // Softer on white, so black text clears every band (coverArt.test.ts).
+        'pointer-events-none absolute opacity-60 dark:opacity-100',
         // Pinned: a square a little wider than the cover, hung a third above its top edge, so a cover of any height shows the same picture and a taller one shows more of it.
         anchor === 'top' ? 'left-1/2 top-0 aspect-square w-[130%] -translate-x-1/2 -translate-y-[34%]' : 'inset-0 h-full w-full',
         drawIn && 'cover-draw',
@@ -48,12 +49,15 @@ export const CoverArt = React.memo(function CoverArt({ seed, hue, motif, anchor 
   )
 })
 
+/** What the art lies on, and the colour of the text over it: white with black, or black with white in the dark theme. */
+export const COVER_GROUND = 'bg-white text-black dark:bg-black dark:text-white'
+
 /** Glass on a cover: a pale, blurred panel for the search row, a tag or a round button. */
 export const COVER_GLASS = 'cover-glass'
 
-/** The one filled button on a cover: white, whatever the theme, since the cover is always dark. */
+/** The one filled button on a cover: black, or white in the dark theme, as everywhere. */
 export const COVER_ACTION =
-  'inline-flex h-[50px] items-center justify-center gap-2 rounded-2xl bg-white px-[18px] text-[17px] font-semibold text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black'
+  'inline-flex h-[50px] items-center justify-center gap-2 rounded-2xl bg-primary px-[18px] text-[17px] font-semibold text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2'
 
 /**
  * How a place's short cover sits on its page: on a phone it runs to the screen's
@@ -61,19 +65,20 @@ export const COVER_ACTION =
  * of the column, tall enough to show the picture, with what is on it at its foot.
  */
 export const PLACE_COVER =
-  'place-cover dark px-5 max-lg:mx-[calc(50%_-_50vw)] lg:min-h-[184px] lg:border lg:border-border lg:justify-end lg:rounded-[22px] lg:px-6 lg:pb-6 lg:pt-5 corner-cover'
+  'place-cover px-5 max-lg:mx-[calc(50%_-_50vw)] lg:min-h-[184px] lg:border lg:border-border lg:justify-end lg:rounded-[22px] lg:px-6 lg:pb-6 lg:pt-5 corner-cover'
 
 export interface CoverProps extends Omit<CoverArtProps, 'anchor' | 'drawIn'>, Omit<React.HTMLAttributes<HTMLDivElement>, 'className'> {
   /** `tall` opens a place and holds its title. `short` is as tall as what is on it. */
   size?: 'tall' | 'short'
 }
 
-/** A cover with its art, the shade that keeps white text readable over any of it, and whatever is put on it. */
+/** A cover with its art, the shade that keeps the text readable over any of it, and whatever is put on it. */
 export function Cover({ seed, hue, motif, size = 'tall', className, children, ...props }: CoverProps) {
   return (
     <div
       className={cn(
-        'relative isolate flex flex-col gap-3.5 overflow-hidden bg-black p-4 text-white',
+        COVER_GROUND,
+        'relative isolate flex flex-col gap-3.5 overflow-hidden p-4',
         size === 'tall' && 'min-h-[270px] sm:min-h-[340px] sm:p-5',
         // A place's cover is chrome: it stays where it is while the page under it moves (`paper-cover`, index.css).
         size === 'short' && 'paper-chrome-cover',
@@ -91,7 +96,7 @@ export function Cover({ seed, hue, motif, size = 'tall', className, children, ..
 /** A card's strip of art, 60px tall, for the card's icon tile to sit across the lower edge of. */
 export function CoverStrip({ seed, hue, motif, className }: CoverArtProps) {
   return (
-    <span className={cn('relative isolate block h-[60px] overflow-hidden bg-black', className)}>
+    <span className={cn(COVER_GROUND, 'relative isolate block h-[60px] overflow-hidden', className)}>
       <CoverArt seed={seed} hue={hue} motif={motif} />
     </span>
   )

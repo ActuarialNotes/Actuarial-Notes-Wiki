@@ -52,7 +52,7 @@ export function DaysLeft({
         onClick={onChangeDate}
         aria-label={dateLabel ? `Exam date, ${dateLabel}. Change` : 'Set your exam date'}
         className={cover
-          ? cn(COVER_GLASS, 'flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white')
+          ? cn(COVER_GLASS, 'flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring')
           : '-my-3 min-h-[44px] rounded-lg text-[15px] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:text-base'}
       >
         {cover && <Calendar className="h-4 w-4" strokeWidth={2.25} aria-hidden="true" />}

@@ -11,6 +11,7 @@ import { DeckLobby } from '@/components/battle/deck/DeckLobby'
 import { DeckJoin } from '@/components/battle/deck/DeckRoom'
 import { DeckLocalBattle, DeckSeating } from '@/components/battle/deck/DeckLocal'
 import { useBattleIntro } from '@/hooks/useBattleIntro'
+import { useBootLifted } from '@/hooks/useBootLifted'
 import { ANY_EXAM } from '@/lib/battleLobby'
 import type { DeckMode } from '@/lib/battleDeck'
 import { useAuth } from '@/hooks/useAuth'
@@ -139,6 +140,7 @@ function BattlePage({ onPlayingChange }: { onPlayingChange?: (playing: boolean) 
 
   // The Deck's intro: once per visit, when the visit opens on the start screen.
   const intro = useBattleIntro(screen.kind === 'home')
+  const bootLifted = useBootLifted()
 
   // Every screen here is one address, so the router never sees a change of
   // screen: the page draws it, as a sheet laid over going in and swiped off
@@ -394,7 +396,7 @@ function BattlePage({ onPlayingChange }: { onPlayingChange?: (playing: boolean) 
   // ── The way in ────────────────────────────────────────────────────────────
   return (
     <DeckScope>
-      {intro.showing && <DeckIntro me={{ name: effectiveSetup.names[0] || myName || DEFAULT_PLAYER_NAMES[0] }} onDone={intro.finish} />}
+      {intro.showing && bootLifted && <DeckIntro me={{ name: effectiveSetup.names[0] || myName || DEFAULT_PLAYER_NAMES[0] }} onDone={intro.finish} />}
       {screen.kind === 'home' && (
         <DeckHome
           exams={exams}

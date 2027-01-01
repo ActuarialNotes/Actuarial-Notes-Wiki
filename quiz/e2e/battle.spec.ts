@@ -241,10 +241,9 @@ test.describe('quiz battle', () => {
 
   test('the intro plays once per visit, and ends on its own', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' })
-    // Not waiting for the load event: on a slow machine the intro is over by then.
-    await page.goto('/battle', { waitUntil: 'commit' })
+    await page.goto('/battle')
     // Left alone, it runs its course and lands on the start screen.
-    await expect(page.getByTestId('battle-intro')).toBeVisible({ timeout: 20_000 })
+    await expect(page.getByTestId('battle-intro')).toBeVisible()
     await expect(page.getByTestId('battle-intro')).toHaveCount(0, { timeout: 6000 })
     await expect(page.getByTestId('battle-home')).toBeVisible()
     // Out to a screen and back up to the start screen is the same visit: no intro.

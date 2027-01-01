@@ -20,6 +20,8 @@ import {
   type Workflow,
   type WorkflowStep,
 } from '@/lib/workflow'
+import { triangleShaped } from '@/lib/workflowCsv'
+import { readingOf } from '@/lib/workflowRead'
 import { cn } from '@/lib/utils'
 import { StepTile } from './AreaTile'
 
@@ -37,7 +39,7 @@ function rowLine(workflow: Workflow, step: WorkflowStep, run: StepRun | undefine
   const table = stepTable(step)
   if (table) {
     const blanks = isDocument(step) ? blankCells(table) : 0
-    return blanks ? `${count(blanks, 'figure')} to fill in` : `${count(table.rows.length, 'row')} · ${count(table.columns.length, 'column')}`
+    return blanks ? `${count(blanks, 'figure')} to fill in` : triangleShaped(table) ? readingOf(table).detail : `${count(table.rows.length, 'row')} · ${count(table.columns.length, 'column')}`
   }
   if (step.ref === CSV_DATA) return 'The file was lost'
   if (step.kind === 'workflow') {

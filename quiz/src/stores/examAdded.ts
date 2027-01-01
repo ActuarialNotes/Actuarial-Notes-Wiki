@@ -1,20 +1,25 @@
-// The moment an exam is added: its cover art fills the screen, then folds up
-// into the cover of the page underneath (components/switcher/ExamAddedCover.tsx,
-// style guide §14.6).
+// The moment an exam is added: its cover art fills the screen and holds there,
+// with the offer of a study plan (components/switcher/ExamAddedCover.tsx, style
+// guide §14.6), until the reader picks one of its two buttons.
 //
-// The timing is kept here and not in the component, so the flow that added the
+// The promise is kept here and not in the component, so the flow that added the
 // exam always goes on, even if the picture never draws.
 
 import { create } from 'zustand'
-import { motionAllowed } from '@/lib/viewTransition'
 
-/** How long the art has the screen: it draws in about 700ms, then the exam's name is read. */
-export const EXAM_ADDED_MS = 1100
+/** How long the art has to draw itself. Past this the flow goes on without it. */
+export const EXAM_ADDED_WAIT_MS = 6000
 /** The longest it may take to leave. The component calls `done` as its way out ends, well before this. */
 export const EXAM_ADDED_OUT_MS = 1600
 
-/** What the art gives way to: the page, or a popup still open over it. */
-export type ExamAddedOnto = 'page' | 'popup'
+/** What the reader picked: a study plan for the exam, or no more for now. */
+export type ExamAddedChoice = 'plan' | 'stay'
+
+/**
+ * What the art gives way to: the page that opens with the same cover (`page`),
+ * the page it was added from (`here`), or the popup still open over it (`popup`).
+ */
+export type ExamAddedOnto = 'page' | 'here' | 'popup'
 
 interface ExamAddedState {
   /** The exam being shown, or null while nothing is. */
@@ -23,41 +28,44 @@ interface ExamAddedState {
   leaving: boolean
   onto: ExamAddedOnto
   /**
-   * Show the exam's art. Resolves while it still covers the screen, so the
-   * caller changes the page under it. A reader who asked for less motion sees
-   * nothing, and the flow goes straight on.
+   * Show the exam's art and wait for the reader. Resolves with their choice
+   * while the art still covers the screen, so the caller changes the page under
+   * it. `stayOnto` is what it gives way to when they stay.
    */
-  play: (exam: { key: string; name: string }, onto?: ExamAddedOnto) => Promise<void>
-  /** A tap or a key: leave now. */
-  skip: () => void
+  play: (exam: { key: string; name: string }, stayOnto?: 'page' | 'here') => Promise<ExamAddedChoice>
+  /** The art is on the screen, and waits for the reader from here on. */
+  shown: () => void
+  /** One of the two buttons. */
+  choose: (choice: ExamAddedChoice) => void
   /** The way out has been drawn. */
   done: () => void
 }
 
-let leave: (() => void) | null = null
+let leave: ((choice: ExamAddedChoice) => void) | null = null
+let waiting: ReturnType<typeof setTimeout> | undefined
 
 export const useExamAdded = create<ExamAddedState>((set, get) => ({
   exam: null,
   leaving: false,
   onto: 'page',
-  play: (exam, onto = 'page') => {
-    if (!motionAllowed()) return Promise.resolve()
-    leave?.()
-    return new Promise<void>(resolve => {
-      const shown = { key: exam.key, name: exam.name }
-      const timer = setTimeout(() => leave?.(), EXAM_ADDED_MS)
-      leave = () => {
+  play: (exam, stayOnto = 'page') => {
+    leave?.('stay')
+    return new Promise<ExamAddedChoice>(resolve => {
+      const current = { key: exam.key, name: exam.name }
+      waiting = setTimeout(() => leave?.('stay'), EXAM_ADDED_WAIT_MS)
+      leave = choice => {
         leave = null
-        clearTimeout(timer)
-        set({ leaving: true })
-        resolve()
+        clearTimeout(waiting)
+        set({ leaving: true, onto: choice === 'plan' ? 'popup' : stayOnto })
+        resolve(choice)
         setTimeout(() => {
-          if (get().exam === shown) set({ exam: null, leaving: false })
+          if (get().exam === current) set({ exam: null, leaving: false })
         }, EXAM_ADDED_OUT_MS)
       }
-      set({ exam: shown, leaving: false, onto })
+      set({ exam: current, leaving: false, onto: stayOnto })
     })
   },
-  skip: () => leave?.(),
+  shown: () => clearTimeout(waiting),
+  choose: choice => leave?.(choice),
   done: () => { if (get().leaving) set({ exam: null, leaving: false }) },
 }))

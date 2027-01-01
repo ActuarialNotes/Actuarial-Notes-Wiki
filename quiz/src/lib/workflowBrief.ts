@@ -47,6 +47,7 @@ import type { ToolSpec } from './tools'
 import { periodLabel } from './tools/filings'
 import { inputLabel, marksDefault, shownValue } from './toolTemplate'
 import { csvText, mappingSentences } from './workflowCsv'
+import { answersText } from './workflowRead'
 import { inputKey } from './workflowSources'
 import { formatPublished, type SourceResource } from './coworkSources'
 
@@ -96,7 +97,8 @@ function linkLines(
   const filled = new Set(arrived.flatMap(a => a.fields))
   const tables = new Set(links.flatMap(([, l]) => (l.via === 'csv' ? [l.from] : [])))
   for (const { from, fields } of arrived) {
-    const table = tables.has(from) ? wf.steps.find(s => s.id === from) : undefined
+    const mapped = fields.filter(f => links.some(([input, l]) => input === f && l.via === 'csv' && l.from === from))
+    const table = tables.has(from) && mapped.length === fields.length ? wf.steps.find(s => s.id === from) : undefined
     if (table) lines.push(`From ${label(from)}: ${mappingSentences(stepTable(table)!, spec, tableMap({ links: Object.fromEntries(links.filter(([input]) => fields.includes(input))) }, from)).join(' ')}`)
     else lines.push(`From ${label(from)}: ${named(spec, fields)}`)
   }
@@ -314,6 +316,8 @@ export function describeWorkflow(wf: Workflow, runs: Map<string, StepRun>, sourc
       if (step.csv) {
         lines.push(`My data, uploaded as ${step.csv.name} (${step.csv.rows.length} rows):`)
         lines.push('', '```csv', csvText(step.csv), '```')
+        const said = answersText(step.csv)
+        if (said) lines.push(said)
       } else lines.push('My uploaded data. The file was lost, so ask me for it.')
     } else if (isDocument(step)) {
       const found = sources?.(step.ref)

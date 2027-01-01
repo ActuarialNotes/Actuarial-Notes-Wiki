@@ -32,12 +32,12 @@ paths:
   (`addExamSections`: ready and beta exams by credential, in-development ones folded; it is the
   full ladder) and which sittings "When is your exam?" offers (`offeredSittings`: rows of
   `data/examSittings.ts`, never made up; a sitting held over a window then asks which day,
-  `windowWeeks` in `lib/planSetup.ts`). With Pro the flow goes on to the plan's own questions —
+  `windowWeeks` in `lib/planSetup.ts`). The exam is then added and its cover holds the screen with **Generate study plan** (Pro's;
+  drawn but disabled without it) and **Stay here**. Generate goes on to the plan's own questions —
   **When do you want to be ready?** (the day before, 1 week or 2 weeks before, or another date)
   and **How do you want to study?** (Recommended path, syllabus order or heaviest topics first) — saves them as the
   exam's study-plan config, builds the plan Today will show and plays it forming, from the ready
-  date back to today (`components/switcher/PlanForming.tsx`, paced by `lib/planForming.ts`). A free
-  reader's flow ends at the date: there is no plan to pace. A **visitor's exams live in the browser**
+  date back to today (`components/switcher/PlanForming.tsx`, paced by `lib/planForming.ts`). A **visitor's exams live in the browser**
   (`quiz.browserExams`, read and written by the same context, joined to the account once on
   sign-in), so `useExamProgress` works signed out and Today is open to a visitor. The screens are
   `components/switcher/`: `ExamSwitcherButton` (the control: logo, name, chevron),
@@ -63,11 +63,13 @@ paths:
   (`AddExamPanel`, opening the switcher) on Today, Study Guides and Practice, never the inline flow.
 
 - **An added exam's cover fills the screen** (`ExamAddedCover.tsx`, style guide §14.6). `AddExamFlow`
-  awaits `useExamAdded().play` after the exam is saved, and changes the page underneath once it
-  resolves. The store owns the timing, so the flow goes on even if the picture never draws. The
+  awaits `useExamAdded().play` after the exam is saved: it resolves with the reader's choice,
+  `plan` or `stay`, and the flow changes what is underneath. The store resolves `stay` by itself if
+  the picture never draws (`EXAM_ADDED_WAIT_MS`), so the flow always goes on. Today's finished-session popup
+  waits for it. The
   fold lands on `.place-cover`, using the numbers of `CoverArt anchor="top"` (130% wide, 34% up):
-  change both together. The e2e suite runs with motion on, so it plays in every spec that adds an
-  exam: wait on what comes after it.
+  change both together. It holds in every spec that adds an
+  exam, motion or not: press *Stay here*.
 
 - `bodyFilter.ts` — the **SOA / CAS / CIA picker**: which body's exams a list shows, one stored
   choice with one fallback (the reader's track's body). Until Phase E it rode the title row of

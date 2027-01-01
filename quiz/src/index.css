@@ -2479,6 +2479,74 @@ summary .katex-display,
   to { transform: translateY(100%); }
 }
 
+/* ── The search grows out of its button ──
+   On a phone the search opens from the magnifier in the top row
+   (lib/searchGrow.ts, SearchOverlay in App.tsx): the button widens into the
+   field, the row it stands in clears around it, and the results come up from
+   the foot of the screen on a sheet of their own. Closing runs it backwards.
+   While it moves (`data-grow`, or drawn leaving by OverlayExit) the search's
+   own ground is clear, so the page shows until the sheet covers it. The
+   overlay's own animation is the longest: its end is the end of the move.
+
+   .search-over    the overlay     .search-field   the field, from the button
+   .search-ground  what is clear   .search-sheet   the paper the results are on
+   .search-bar     the top row     .search-rise    what rides on it */
+.search-sheet { display: none; }
+.search-over:is([data-grow], [data-paper-leaving]) { overflow: hidden; }
+.search-over:is([data-grow], [data-paper-leaving]) .search-sheet {
+  display: block;
+  position: fixed;
+  inset: 60px 0 0; /* under the field: its 12px above and its 48px */
+  z-index: -1;
+  border-radius: 22px 22px 0 0;
+  background-color: hsl(var(--ground));
+  box-shadow: 0 -8px 30px rgb(0 0 0 / 0.14);
+}
+.search-over:is([data-grow], [data-paper-leaving]) .search-field { overflow: hidden; }
+
+.search-over[data-grow],
+.search-over[data-grow] .search-ground { animation: search-clear 420ms linear backwards; }
+.search-over[data-grow] .search-bar { animation: search-bar-in 160ms ease-out backwards; }
+.search-over[data-grow] .search-bar > :not(.search-field) { animation: paper-scrim-in 160ms ease-out 80ms backwards; }
+.search-over[data-grow] .search-field { animation: search-field-in 280ms var(--paper-ease) backwards; }
+.search-over[data-grow] .search-field > :not(svg) { animation: paper-scrim-in 140ms ease-out 100ms backwards; }
+.search-over[data-grow] :is(.search-sheet, .search-rise) { animation: search-rise-in 300ms var(--paper-ease) 120ms backwards; }
+
+.search-over[data-paper-leaving],
+.search-over[data-paper-leaving] .search-ground { background-color: transparent; }
+.search-over[data-paper-leaving] { animation: search-clear 260ms linear both; }
+.search-over[data-paper-leaving] .search-ground { animation: none; }
+.search-over[data-paper-leaving] .search-bar { animation: search-bar-out 140ms ease-in 120ms both; }
+.search-over[data-paper-leaving] .search-bar > :not(.search-field) { animation: paper-scrim-out 120ms ease-in both; }
+.search-over[data-paper-leaving] .search-field { animation: search-field-out 260ms var(--paper-ease) both; }
+.search-over[data-paper-leaving] .search-field > :not(svg) { animation: paper-scrim-out 100ms ease-in both; }
+.search-over[data-paper-leaving] :is(.search-sheet, .search-rise) { animation: search-rise-out 220ms var(--paper-ease) both; }
+
+@keyframes search-clear { from, 99% { background-color: transparent; } }
+@keyframes search-bar-in { from { background-color: transparent; } }
+@keyframes search-bar-out { to { background-color: transparent; } }
+@keyframes search-rise-in { from { translate: 0 100dvh; } }
+@keyframes search-rise-out { to { translate: 0 100dvh; } }
+/* 11.5px, inside the 1.5px border, puts the 18px glyph in the middle of the 44px button. */
+@keyframes search-field-in {
+  from {
+    margin-inline: var(--grow-left) var(--grow-right);
+    height: var(--grow-height);
+    padding-inline: 11.5px 0;
+    translate: 0 var(--grow-y);
+    border-color: hsl(var(--foreground) / 0.08);
+  }
+}
+@keyframes search-field-out {
+  to {
+    margin-inline: var(--grow-left) var(--grow-right);
+    height: var(--grow-height);
+    padding-inline: 11.5px 0;
+    translate: 0 var(--grow-y);
+    border-color: hsl(var(--foreground) / 0.08);
+  }
+}
+
 
 /* ── PCPA workspace ──────────────────────────────────────────────────────────
    docs/pcpa-project.md. Syntax colours for the code editor
@@ -2904,7 +2972,8 @@ summary .katex-display,
 .cover-shade { background: var(--cover-shade); }
 /* An exam added (components/switcher/ExamAddedCover.tsx): its art draws in band
    by band over the whole screen, each one's delay set on it, then the logo and
-   the name settle in. The way out is the component's, since it is measured. */
+   the name settle in, and last its two buttons. Until they arrive they are
+   hidden and can't be pressed: they land where "Add Exam P" was. The way out is the component's, since it is measured. */
 .exam-added { animation: exam-added-fade 120ms ease-out backwards; }
 .cover-draw { animation: cover-draw-settle 900ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
 .cover-draw > path { animation: cover-draw-band 340ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
@@ -2916,11 +2985,17 @@ summary .katex-display,
 .dark .exam-added-shade { background: radial-gradient(closest-side, rgb(0 0 0 / 0.6), transparent); }
 .exam-added-logo { animation: exam-added-rise 420ms cubic-bezier(0.34, 1.56, 0.64, 1) 260ms backwards; }
 .exam-added-name { animation: exam-added-rise 420ms cubic-bezier(0.2, 0.7, 0.2, 1) 340ms backwards; }
+.exam-added-foot {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0), rgb(255 255 255 / 0.75) 55%);
+  animation: exam-added-foot 360ms cubic-bezier(0.2, 0.7, 0.2, 1) 760ms backwards;
+}
+.dark .exam-added-foot { background: linear-gradient(180deg, transparent, rgb(0 0 0 / 0.75) 55%); }
+@keyframes exam-added-foot { from { opacity: 0; visibility: hidden; transform: translateY(18px); } }
 @keyframes exam-added-fade { from { opacity: 0; } }
 @keyframes exam-added-rise { from { opacity: 0; transform: translateY(18px) scale(0.9); } }
 @keyframes cover-draw-settle { from { transform: scale(1.14); } }
 @keyframes cover-draw-band { from { opacity: 0; transform: translateY(110px); } }
-/* The store plays nothing for a reader who asked for less motion; this is for one already running. */
+/* A reader who asked for less motion gets the same screen, still. */
 @media (prefers-reduced-motion: reduce) {
   .exam-added, .exam-added *, .cover-draw, .cover-draw > path { animation: none; }
 }
@@ -3383,7 +3458,7 @@ tr.fc-current { outline-offset: -2px; }
   left: -10000px;
   top: 0;
   --fp: 10pt; /* SCREEN_SCALE in lib/formulaPdf.ts */
-  width: calc(58 * 2.834646 * var(--fp));
+  width: calc(60 * 2.834646 * var(--fp)); /* COLUMN_WIDTH there */
   visibility: hidden;
   color: #000;
   font-family: Helvetica, Arial, sans-serif;
@@ -3396,16 +3471,20 @@ tr.fc-current { outline-offset: -2px; }
 .formula-print-title b { font-size: calc(13 * var(--fp)); }
 .formula-print-brand { margin-left: auto; font-size: calc(10.5 * var(--fp)); font-weight: 700; white-space: nowrap; }
 .formula-print-brand img { display: inline-block; height: calc(13 * var(--fp)); width: calc(13 * var(--fp)); margin-right: calc(4 * var(--fp)); vertical-align: -22%; }
-.formula-print h2 { font-size: calc(10.5 * var(--fp)); font-weight: 700; border-bottom: calc(0.7 * var(--fp)) solid #000; padding: calc(4 * var(--fp)) 0 calc(2 * var(--fp)); break-after: avoid; }
-.formula-print h2 span { font-weight: 400; white-space: nowrap; }
-.formula-print h3 { font-size: calc(9 * var(--fp)); font-weight: 700; margin-top: calc(6 * var(--fp)); break-after: avoid; }
-.formula-print p { margin-top: calc(2 * var(--fp)); break-after: avoid; }
-.formula-print-tex { padding: calc(1.8 * var(--fp)) 0; break-inside: avoid; }
+.formula-print h2 { font-size: calc(11.5 * var(--fp)); font-weight: 700; line-height: 1.2; margin: calc(14 * var(--fp)) 0 calc(5 * var(--fp)); padding: 0 calc(6 * var(--fp)); break-after: avoid; }
+.formula-print section:first-child h2 { margin-top: 0; }
+.formula-print-weight { margin-left: calc(2 * var(--fp)); font-size: calc(9 * var(--fp)); font-weight: 400; white-space: nowrap; }
+/* A concept is a card. The PDF reads its colour, corners and padding from here. */
+.formula-print-card { margin-top: calc(4 * var(--fp)); padding: calc(4.5 * var(--fp)) calc(6 * var(--fp)) calc(2.5 * var(--fp)); border-radius: calc(5 * var(--fp)); background: #f3f3f4; break-inside: avoid; -webkit-box-decoration-break: clone; box-decoration-break: clone; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.formula-print h3 { font-size: calc(9 * var(--fp)); font-weight: 700; line-height: 1.2; margin-bottom: calc(1.5 * var(--fp)); break-after: avoid; }
+.formula-print p { font-size: calc(7.5 * var(--fp)); margin-top: calc(4 * var(--fp)); break-after: avoid; }
+.formula-print-run { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: calc(16 * var(--fp)); }
+.formula-print-tex { max-width: 100%; min-width: 0; padding: calc(2 * var(--fp)) 0; break-inside: avoid; }
 .formula-print .katex { font-size: 1.05em; }
 @media print {
-  @page formulas { margin: 12mm 12mm 14mm; }
+  @page formulas { margin: 12mm; }
   body.prints-formula-sheet { background: #fff; }
   body.prints-formula-sheet > *:not(.formula-print) { display: none !important; }
   .formula-print { --fp: 1pt; position: static; width: auto; visibility: visible; page: formulas; background: #fff; color-scheme: light; }
-  .formula-print-columns { columns: 3; column-gap: 6mm; column-rule: 0.5pt solid #bbb; }
+  .formula-print-columns { columns: 3; column-gap: 3mm; }
 }

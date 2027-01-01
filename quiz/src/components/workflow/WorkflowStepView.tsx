@@ -28,6 +28,7 @@ import { canMove, connectKey, fillers, hasSources, inputChoices, type Filler } f
 import type { SourceResource } from '@/lib/coworkSources'
 import { cn } from '@/lib/utils'
 import { CsvView, SourceView, SubWorkflowView, TableTargets, fieldLabel, secondaryButton, textArea, type OpenSource } from './WorkflowPanels'
+import type { DataFile } from './DataDrop'
 import { JudgmentView, TaskView } from './WorkflowAskView'
 import { StepNumber } from './WorkflowSteps'
 import { StepTile, areaStyle } from './AreaTile'
@@ -52,7 +53,7 @@ export type StepPatch = Partial<Pick<WorkflowStep, 'note' | 'input' | 'label' | 
  */
 export function WorkflowStepView({
   workflow, step, number, run, runs, held, heldWhy, levels, resolve, source, documentTitle, page, colour = false,
-  onClose, onUpdate, onRemove, onMove, onSource, onFill, onTable, onSelectStep, onOpenWorkflow, onNotice, onRead, onDetach, onOpenDocument, onReadSource, onSourcePage,
+  onClose, onUpdate, onRemove, onMove, onSource, onFill, onTable, onSelectStep, onOpenWorkflow, onFile, onNotice, onRead, onDetach, onOpenDocument, onReadSource, onSourcePage,
 }: {
   workflow: Workflow
   step: WorkflowStep
@@ -86,6 +87,8 @@ export function WorkflowStepView({
   onTable: (to: string) => void
   onSelectStep: (id: string) => void
   onOpenWorkflow: (step: WorkflowStep) => void
+  /** Another file to take the place of this step's. */
+  onFile: (file: DataFile) => void
   onNotice: (text: string) => void
   onRead: (concept: string) => void
   onDetach: (key: 'concepts' | 'documents', ref: string) => void
@@ -117,7 +120,7 @@ export function WorkflowStepView({
         <div className="flex min-h-14 items-center gap-3 px-5 pt-3">{title}</div>
       )}
       <div className={cn('space-y-5 pb-4', alone ? '' : onClose ? 'px-3.5' : 'px-5 pt-3')}>
-        {spec && <CalculationView workflow={workflow} step={step} run={run} resolve={resolve} page={page} held={heldWhy ?? undefined} method={method && !page ? { level: levels.levelOf(method), onOpen: () => onRead(method) } : undefined} onUpdate={onUpdate} onSource={onSource} onFill={onFill} />}
+        {spec && <CalculationView workflow={workflow} step={step} run={run} resolve={resolve} page={page} held={heldWhy ?? undefined} method={method && !page ? { level: levels.levelOf(method), onOpen: () => onRead(method) } : undefined} onUpdate={onUpdate} onSource={onSource} onFill={onFill} onSelectStep={onSelectStep} />}
         {isDocument(step) && (
           <SourceView table={step.csv} source={source} onRead={onReadSource} onSourcePage={onSourcePage} onTable={csv => onUpdate({ csv })} />
         )}
@@ -145,7 +148,7 @@ export function WorkflowStepView({
         {step.kind === 'workflow' && (
           <SubWorkflowView node={step} run={run} workflow={workflow} resolve={resolve} held={heldWhy ?? undefined} onOpen={() => onOpenWorkflow(step)} onSelectStep={onSelectStep} />
         )}
-        {step.ref === CSV_DATA && step.csv && <CsvView table={step.csv} onReplace={csv => onUpdate({ csv })} onNotice={onNotice} />}
+        {step.ref === CSV_DATA && step.csv && <CsvView table={step.csv} onChange={csv => onUpdate({ csv })} onFile={onFile} onNotice={onNotice} />}
         {stepTable(step) && <TableTargets workflow={workflow} step={step} onTable={onTable} />}
 
         {(methodRow || others.length > 0 || !!step.documents?.length) && (
@@ -246,7 +249,7 @@ function RestRow({ lead, label, testId, onOpen, onRemove }: { lead: React.ReactN
 }
 
 /** A calculation: its card, told what each input holds, which step supplies it, and what else could. */
-function CalculationView({ workflow, step, run, resolve, page, held, method, onUpdate, onSource, onFill }: {
+function CalculationView({ workflow, step, run, resolve, page, held, method, onUpdate, onSource, onFill, onSelectStep }: {
   workflow: Workflow
   page?: StepPage
   held?: string
@@ -257,6 +260,7 @@ function CalculationView({ workflow, step, run, resolve, page, held, method, onU
   onUpdate: (patch: StepPatch) => void
   onSource: (key: string) => void
   onFill: (key: string, how: Filler) => void
+  onSelectStep: (id: string) => void
 }) {
   const spec = stepTool(step)!
   // The card starts again when what other steps supply changes, so it shows the
@@ -274,9 +278,11 @@ function CalculationView({ workflow, step, run, resolve, page, held, method, onU
   const from: Record<string, StepInputFrom> = {}
   for (const p of run?.piped ?? []) {
     for (const filled of p.fields) {
+      const field = spec.fields.find(f => f.key === filled)
+      // Paid or reported isn't linked: it was said of the file, and that is where it is changed.
+      if (field?.kind === 'choice' && !step.links?.[filled]) from[filled] = { id: filled, name: nameOf(p.from), onOpen: () => onSelectStep(p.from) }
       // A triangle's origins come with its latest values: that line says it for both.
       if (!step.links?.[filled]) continue
-      const field = spec.fields.find(f => f.key === filled)
       for (const key of field?.kind === 'table' ? field.columns.map(c => `${filled}.${c.key}`) : [filled]) {
         if (key !== filled && step.links?.[key]) continue
         const at = connectKey(step, key)

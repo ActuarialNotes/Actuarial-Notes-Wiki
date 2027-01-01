@@ -495,12 +495,15 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   answer is shown that the file doesn't support (columns are matched by name, and an example's
   answer isn't shown beside the reader's file); and the app says what happened to a file (Total rows
   left out, spreadsheet files refused, a step that took nothing says what it needs).
-  Built 2026-12-30: an empty table or triangle offers the reader's own file first (item 51).
-  **Proposed, in order:** ask for the data first; show what the file was read as; read
-  triangles with "12 mo" headers, title rows or as a list; choose a goal and get every step;
-  keep data in one place; swap the "filled in" popup for a
-  line that says what changed, with Undo; put the answer at the top. Four of the 100 change a
-  decision and need the maintainer's yes (its items 20, 35, 71 and 94).
+  **Built 2026-12-30:** an empty table or triangle offers the reader's own file first (item 51); and
+  the new start: an empty workflow asks for the data first, triangles are read with "12 mo" or
+  "Dev 1" headers, title rows or as a list, the reader checks what a file was read as and answers
+  what it doesn't say (paid or reported, how long a period is, whether amounts are running totals),
+  then chooses a goal such as Ultimate claims and gets every step (items 13, 14, 18, 29 to 32 and 41
+  to 44).
+  **Proposed, in order:** keep data in one place; swap the "filled in" popup for a line that says
+  what changed, with Undo; put the answer at the top. Four of the 100 change a decision and need the
+  maintainer's yes (its items 20, 35, 71 and 94).
 
 
 - **C25: a fourth examining body (proposed 2026-12-29).** Every requirement of the SOA, the CAS and
@@ -1835,7 +1838,7 @@ Every planning document in the repo, what it is for, and how healthy it is. A do
 |---|---|---|---|---|
 | `docs/roadmap.md` | **This file**: governance, priorities, status | Everything | Active | 2026-11-01 |
 | `docs/workflows-redesign.md` | Build plan: Workflows as a list of steps, links made from the input, the Formula tool | A13, A14 | Built, every phase. Formula and picking a number held | 2026-12-28 |
-| `docs/workflows-data-first.md` | Review: creating a workflow and connecting data, 100 changes and the ten to do first | A21 | First three groups built, the rest proposed | 2026-12-29 |
+| `docs/workflows-data-first.md` | Review: creating a workflow and connecting data, 100 changes and the ten to do first | A21 | Seven of the ten to do first built, and item 51 of an eighth; the rest proposed | 2026-12-30 |
 | `docs/design-review.md` | Review: the whole app against the Laws of UX, and a redesign proposal (mock-ups in `design-review-mockups.html`) | X11 (§3.4) | Active. Phase 0 built | 2026-11-15 |
 | `docs/redesign-spec.md` | Build spec for the redesign: visual rules, decisions, each designed screen mapped to its code, phases A–I (screens on a linked design canvas) | X11 (§3.4) | Active. Every place designed on a phone; every phase, A to I, built (F, the navigation, last, 2026-11-24); see the spec | 2026-11-23 |
 | `docs/redesign-consistency-review.md` | Backlog: where the app still disagrees with the redesign's rules, screen by screen | X11 (§3.4) | Active. §1 (the info popups) done | 2026-11-24 |
@@ -1967,6 +1970,9 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 
 ## Appendix B: Revision history
 
+- **2027-01-01, an added exam's cover holds and offers a study plan (X20).** The maintainer's
+  request: **Generate study plan** (shown but not pressable without Pro) and **Stay here**. Pro's
+  two plan questions moved after it. Style guide §14.6.
 - **2027-01-01, covers follow the theme (X20).** The maintainer's request: in light mode a cover is
   soft bands on white with black text, on every screen size. Dark is unchanged. Style guide §14.1.
 - **2026-12-30, the covers on a wide screen (X20).** The maintainer's request: Today, Practice,

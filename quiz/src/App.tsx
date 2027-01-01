@@ -1,4 +1,4 @@
-import { Suspense, Component, useEffect, useMemo, useRef, type ReactNode, type ErrorInfo } from 'react'
+import { Suspense, Component, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type ErrorInfo } from 'react'
 import { Routes, Route, Link, Navigate, useNavigate, useLocation, useParams } from 'react-router-dom'
 import { usePageTracking } from '@/hooks/usePageTracking'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
@@ -54,6 +54,7 @@ import { useCommunityAccess } from '@/hooks/useCommunityAccess'
 import { COMMUNITY_ENABLED, JOBS_ENABLED, RESEARCH_TAB_ENABLED, RESUME_ENABLED, TEAM_PROJECTS_ENABLED, TOOLS_ENABLED, TOUR_ENABLED } from '@/lib/featureFlags'
 import { drawsOwnTopRow } from '@/lib/places'
 import { SEARCH_PATH, searchUnder } from '@/lib/searchContext'
+import { growFrom, searchButtonBox } from '@/lib/searchGrow'
 import { upgradeUnder } from '@/lib/upgradeOver'
 import { usePageLocation } from '@/hooks/usePageLocation'
 import { UpgradeOverlay } from '@/components/UpgradeOverlay'
@@ -406,8 +407,13 @@ function ShownRoutes({ children }: { children: ReactNode }) {
   )
 }
 
-/** The search, over the page it was opened on. Back, or its own back arrow, lifts it off. */
+/**
+ * The search, over the page it was opened on. Back, or its own back arrow, lifts
+ * it off. On a phone it grows out of the magnifier in that page's top row
+ * (lib/searchGrow.ts), and goes back into it.
+ */
 function SearchOverlay() {
+  const [button] = useState(searchButtonBox)
   useBodyScrollLock(true)
   // A card catalogue's drawer: slid out as the search opens, pushed home as it
   // is lifted off. In place of the overlay observer's open and close.
@@ -423,11 +429,35 @@ function SearchOverlay() {
       aria-label="Search"
       data-overlay-sound="none"
       data-testid="search-overlay"
-      className="paper-scrim fixed inset-0 z-[60] overflow-y-auto overscroll-contain bg-ground lg:left-[var(--sidebar-width)]"
+      // Landed: a row that turns up later (another tab's) doesn't rise by itself.
+      onAnimationEnd={e => { if (e.target === e.currentTarget) e.currentTarget.removeAttribute('data-grow') }}
+      className={`${button ? 'search-over' : 'paper-scrim'} fixed inset-0 z-[60] overflow-y-auto overscroll-contain bg-ground lg:left-[var(--sidebar-width)]`}
     >
-      <Suspense fallback={null}><Search /></Suspense>
+      <Suspense fallback={null}>
+        <Search />
+        {button && <SearchSheet button={button} />}
+      </Suspense>
     </div>
   )
+}
+
+/**
+ * The sheet the results rise on. It starts the search growing once the field is
+ * there to be measured, before either is first painted, and finds the overlay
+ * from its own node: the overlay's ref isn't set yet when its children mount.
+ */
+function SearchSheet({ button }: { button: DOMRect }) {
+  const ref = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const overlay = ref.current?.closest<HTMLElement>('.search-over')
+    const field = overlay?.querySelector('.search-field')
+    if (!overlay || !field) return
+    for (const [name, value] of Object.entries(growFrom(button, field.getBoundingClientRect()))) {
+      overlay.style.setProperty(name, value)
+    }
+    overlay.dataset.grow = ''
+  }, [button])
+  return <div ref={ref} className="search-sheet" aria-hidden="true" />
 }
 
 function GlobalKeyHandler() {

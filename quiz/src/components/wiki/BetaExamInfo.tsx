@@ -1,8 +1,16 @@
 import { useEffect } from 'react'
+import { BadgeCheck, FilePlus2, Flag, GraduationCap, type LucideIcon } from 'lucide-react'
 import { BetaMark } from '@/components/BetaMark'
-import { InfoSheet, InfoBanner, BannerTile } from '@/components/ui/InfoSheet'
+import { InfoSheet, InfoBanner } from '@/components/ui/InfoSheet'
 import { Group, GroupRow } from '@/components/ui/GroupedList'
 import { EXAM_STATUS_POINTS } from '@/lib/examStatus'
+
+const POINT_ICON: Record<(typeof EXAM_STATUS_POINTS.beta)[number]['id'], LucideIcon> = {
+  checks: BadgeCheck,
+  more: FilePlus2,
+  leaves: GraduationCap,
+  mistake: Flag,
+}
 
 /**
  * What *Beta* means for an exam (`lib/examStatus.ts`), opened from the study
@@ -23,7 +31,7 @@ export default function BetaExamInfo({ onClose }: { onClose: () => void }) {
   return (
     <InfoSheet onClose={onClose} labelledBy="beta-exam-info-title">
       <InfoBanner
-        tile={<BannerTile><BetaMark /></BannerTile>}
+        tile={<BetaMark />}
         title="This exam is in Beta"
         titleId="beta-exam-info-title"
         onClose={onClose}
@@ -32,7 +40,17 @@ export default function BetaExamInfo({ onClose }: { onClose: () => void }) {
         You can study from it now. Its pages and questions are still being added and checked.
       </p>
       <Group label="What Beta means">
-        {EXAM_STATUS_POINTS.beta.map(p => <GroupRow key={p.label} label={p.label} detail={p.detail} />)}
+        {EXAM_STATUS_POINTS.beta.map(p => {
+          const Icon = POINT_ICON[p.id]
+          return (
+            <GroupRow
+              key={p.id}
+              marker={<Icon className="h-5 w-5" aria-hidden />}
+              label={p.label}
+              detail={p.detail}
+            />
+          )
+        })}
       </Group>
     </InfoSheet>
   )

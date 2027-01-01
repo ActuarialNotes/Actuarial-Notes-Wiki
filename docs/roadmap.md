@@ -474,6 +474,11 @@ order below stands.
   the ones beside it.
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
+- **A23: actuarial data in the AI connector (the maintainer's request, proposed 2027-01-01).** What
+  ActuaryMCP offers, done our way: (1) a public `/connect` page and current Treasury rates, which
+  need nobody's permission; (2) the SOA's rate tables by age and duration, behind a flag until D66;
+  (3) the NAIC's VM-20 tables, waiting on D67; (4) Canadian tables and curves. FRED's terms bar
+  storing its data, so rates come from the original publishers. `actuarial-data-connector.md`.
 - **G13: printed workbooks (proposed 2026-12-27; Exam P's and FM's files built the same day).** A coil-bound book of an
   exam's concepts, a spread each, with ruled notes at the foot, a formula sheet and distribution pages at the back, and in Exam FM's five questions a concept beside the notes, typeset from the vault by `npm run book`. Printed on
   demand by Lulu and sold first through its bookstore. Letter size; the same command makes every exam's
@@ -1778,6 +1783,8 @@ Where a default is given, sessions build with it until the decision is made.
 | D63 | Convert the retired SOA Exam C and STAM sample sets | `question-sources.md` §4 | C22 | ✅ settled 2026-12-26 by the maintainer: **no**, skipped |
 | D64 | Whether the **cover look** goes further than Workflows and Today | `style-guide.md` §14.7 | X20 steps 4–5 | ✅ settled 2026-12-29 by the maintainer, before the two weeks were up: **the look through the whole app**, reading text kept black on paper, filled cards allowed everywhere |
 | D65 | Add a fourth examining body, and when: after the three bodies' exams are ready, or pages in development sooner? | §3.4 C25 | C25 | Not started. The three bodies' exams come first |
+| D66 | The **SOA's rate tables** over the connector: wait for a written yes, serve single lookups with a link meanwhile, or leave them out (narrows D3) | `actuarial-data-connector.md` §5 | A23 Phase 2 | Ask the SOA; build behind a flag that stays off until they answer |
+| D67 | The **NAIC's VM-20 tables**: the same question | `actuarial-data-connector.md` §5 | A23 Phase 3 | Ask the NAIC; leave them out until they answer |
 | D31 | Re-run `check-answerable --ids` after a page edit closes an item? | content plan §6 | C20 | ✅ settled 2026-10-30 by the maintainer: **no**; `resolve` proves the item closed in code. A question is re-run only when its own text changes |
 
 ### 6.2 Settled: don't re-open without a new reason
@@ -1860,6 +1867,7 @@ Every planning document in the repo, what it is for, and how healthy it is. A do
 | `docs/tool-template-v4.md` | The simplified tool page: answer, picture, one-line inputs, Use in rows, the rest in the More sheet | A12 (§3.4) | Page built, Trend Fit reads points a year from its periods; tables as phone rows are left (§4) | 2026-12-19 |
 | `docs/osfi-pc-data.md` | Proposal: OSFI's insurer filings (open-data API + Beyond 20/20 archive) across Tools, the connector and Cowork | A11 (§3.4) | Proposed; Phase 0 started | 2026-11-09 |
 | `docs/osfi-tools-design.md` | Three designs for Insurer Return and MCT Ratio, and what was built | A11 (§3.4) | Design C step 1 built | 2026-11-09 |
+| `docs/actuarial-data-connector.md` | Proposal: rate tables, VM-20 tables, current rates and a public page for the AI connector | A23 (§3.4), D66–D67 | Proposed | 2027-01-01 |
 | `docs/actuaria-online.md` | — | — | 🗑 **Deleted** 2026-11-11, with Actuaria | — |
 | `docs/quiz-battle-redesign.md` | Plan and build spec: Quiz Battle as a card game, the pairs draft, stats and tiers | X10 (§3.4), D36 | Active: phases 1–2 built, phase 3 open | 2026-11-09 |
 | `docs/tutor.md` | Plan and build spec: the Tutor | L8 | Phase 1 built; Preview | 2026-10-18 |

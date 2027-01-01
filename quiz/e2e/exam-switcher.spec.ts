@@ -260,7 +260,7 @@ test('an exam added while reading another of the reader\'s exam pages is the one
   expect(await page.evaluate(() => localStorage.getItem('quiz.dashboard.activeExamId'))).toBe('FM-2')
 })
 
-test('an exam added away from Today can be added without leaving the page', async ({ page }) => {
+test('an exam added from another exam\'s guide, staying there, switches the page to it', async ({ page }) => {
   await studying(page, [{ exam_id: 'P', target_date: '2027-01-14' }])
   await page.goto('/wiki/exam/Exam+P-1+(SOA)')
   const control = page.getByTestId('exam-switcher')
@@ -273,10 +273,31 @@ test('an exam added away from Today can be added without leaving the page', asyn
   await expect(added.getByRole('heading', { name: 'Exam FM is added' })).toBeVisible()
   await added.getByRole('button', { name: 'Stay here' }).click()
   await expect(added).toHaveCount(0)
-  await expect(page).toHaveURL(/\/wiki\/exam\/Exam\+P-1/)
+  // The guide, the switcher and the exam in focus are all the exam just added.
+  await expect(page).toHaveURL(/\/wiki\/exam\/Exam\+FM-2/)
+  await expect(control).toHaveAccessibleName('Switch exam, Exam FM-2')
   await control.click()
-  await expect(page.getByRole('dialog', { name: 'Your exams' }).getByRole('radio', { name: /^Exam FM/ })).toBeVisible()
+  await expect(page.getByRole('dialog', { name: 'Your exams' }).getByRole('radio', { name: /^Exam FM/ })).toBeChecked()
+  expect(await page.evaluate(() => localStorage.getItem('quiz.dashboard.activeExamId'))).toBe('FM-2')
 })
+
+// An address that names an exam must not put it back in focus while the new one's cover plays.
+for (const from of ['/practice/quiz?topic=Probability', '/wiki/resources?exam=Exam+P-1']) {
+  test(`an exam added on ${from} becomes the exam in focus`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await studying(page, [{ exam_id: 'P', target_date: '2027-01-14' }])
+    await page.goto(from)
+    await page.getByRole('button', { name: /^Switch exam, Exam P/ }).click({ timeout: 30_000 })
+    await page.getByRole('dialog', { name: 'Your exams' }).getByRole('button', { name: 'Add an exam' }).click()
+    await page.getByTestId('add-exam').getByRole('button', { name: /^Exam FM\b/ }).click()
+    await page.getByTestId('exam-date').getByRole('button', { name: 'Add Exam FM' }).click()
+    if (from.startsWith('/wiki')) await page.getByTestId('exam-added').getByRole('button', { name: 'Stay here' }).click()
+    await expect(page.getByTestId('exam-added-cover')).toHaveCount(0)
+    await expect(page.getByRole('button', { name: /^Switch exam, Exam FM/ })).toBeVisible()
+    await expect(page).not.toHaveURL(/topic=|exam=/)
+    expect(await page.evaluate(() => localStorage.getItem('quiz.dashboard.activeExamId'))).toBe('FM-2')
+  })
+}
 
 test('the Quiz screen opens on the exam in focus, and the switcher changes it', async ({ page }) => {
   await studying(page, [{ exam_id: 'P', target_date: '2027-01-14' }, { exam_id: 'FM', target_date: '2027-04-14' }])

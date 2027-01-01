@@ -68,8 +68,13 @@ export interface PlanChoice {
   strategy: TargetStrengthLevel
 }
 
-/** Adds an exam to the reader's, with its date (and its plan's settings), and puts it in focus. */
-export function useAddExam() {
+/**
+ * Adds an exam to the reader's, with its date (and its plan's settings), and
+ * puts it in focus. `onFocus` runs in the same tick, for a page whose address
+ * names another exam: left where it was even for a moment, the address would
+ * put its own exam straight back in focus (`switchDestination`).
+ */
+export function useAddExam(onFocus?: (examId: string) => void) {
   const { saveExamRows, updateStudyPlanConfig, setFocusId } = useExamProgress()
   return async (exam: ExamChoice, date: string | null, planChoice: PlanChoice | null = null): Promise<boolean> => {
     if (!await saveExamRows([{ exam_id: exam.key, status: 'in_progress', target_date: date }])) return false
@@ -91,6 +96,7 @@ export function useAddExam() {
       await updateStudyPlanConfig(exam.key, lined)
     }
     setFocusId(exam.examId)
+    onFocus?.(exam.examId)
     return true
   }
 }
@@ -892,9 +898,11 @@ export function AddExamList({
  * focus. `initial` starts on the date for an exam already chosen (the page the
  * reader is visiting). `to` is where the reader lands instead of Today:
  * Practice passes its own address, so an exam added there opens its quiz setup.
+ * `onFocus` moves the page underneath to the new exam as it comes into focus,
+ * so staying there, or closing the popup, shows the exam just added.
  */
 export function AddExamFlow({
-  initial = null, onBack, onClose, onDone, onLeave, titleId, to = '/dashboard',
+  initial = null, onBack, onClose, onDone, onLeave, onFocus, titleId, to = '/dashboard',
 }: {
   initial?: ExamChoice | null
   to?: string
@@ -902,11 +910,12 @@ export function AddExamFlow({
   onClose?: () => void
   onDone?: () => void
   onLeave?: () => void
+  onFocus?: (examId: string) => void
   titleId?: string
 }) {
   const navigate = useNavigate()
   const location = useLocation()
-  const addExam = useAddExam()
+  const addExam = useAddExam(onFocus)
   const showAdded = useExamAdded(s => s.play)
   // Its picture is fetched while the reader chooses, so it is here when the exam is added.
   useEffect(() => { import('@/components/switcher/ExamAddedCover').catch(() => {}) }, [])
@@ -1022,7 +1031,7 @@ export function AddExamFlow({
   )
 }
 
-/** The exam is added: go to Today, or stay on the page it was added from. */
+/** The exam is added: go to Today, or stay on the page it was added from, now on the new exam. */
 function AddedStep({
   exam, onClose, onGo, onStay,
 }: {

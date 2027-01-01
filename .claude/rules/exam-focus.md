@@ -27,7 +27,9 @@ paths:
   (`switchDestination`): an exam's study guide goes to the chosen exam's guide, and Practice
   opened on `?topic=` drops the topic. Resources, the Store and Quiz history drop
   their Exam filter the same way (`EXAM_FILTER_PARAMS`), a named exam or All exams, and keep the rest. An exam added from Practice lands on Practice, on its
-  quiz setup (`AddExamFlow`'s `to`); added anywhere else it lands on Today. The
+  quiz setup (`AddExamFlow`'s `to`); added on Today it lands there, and anywhere else it asks: Go to Today, or Stay here.
+  Either way the page underneath moves to the new exam in the same tick it comes into focus
+  (`useAddExam`'s `onFocus`): a tick later, an address naming another exam has put that one back. The
   module is also what the sheet lists (`switcherRows`), what Add an exam lists
   (`addExamSections`: ready and beta exams by credential, in-development ones folded; it is the
   full ladder) and which sittings "When is your exam?" offers (`offeredSittings`: rows of

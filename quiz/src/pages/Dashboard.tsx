@@ -83,6 +83,7 @@ import { AddExamPanel } from '@/components/switcher/ExamScope'
 import { ExamOutcomeNotice } from '@/components/today/ExamOutcomeNotice'
 import { NotificationNotice } from '@/components/today/NotificationNotice'
 import { examRowName } from '@/components/switcher/AddExamFlow'
+import { useExamAdded } from '@/stores/examAdded'
 import { useExamSwitcher } from '@/stores/examSwitcher'
 import { usePodcast } from '@/stores/podcastStore'
 import { upgradePath } from '@/lib/upgradeBenefits'
@@ -125,6 +126,10 @@ export default function Dashboard() {
   const exam = useExamInFocus()
   const wide = !useIsMobile(1023)
   const openAddExam = useExamSwitcher(st => st.openAdd)
+  // An exam being added, or its cover holding the screen: a finished session's popup waits for it.
+  const switcherOpen = useExamSwitcher(st => st.screen !== null)
+  const coverUp = useExamAdded(st => st.exam !== null)
+  const addingExam = switcherOpen || coverUp
 
   const popupOpen = useConceptPopup(s => s.open)
   const closePopup = useConceptPopup(s => s.close)
@@ -908,7 +913,7 @@ export default function Dashboard() {
         />
       </Suspense>
     )}
-    {celebrate && session.view?.finished && (
+    {celebrate && !addingExam && session.view?.finished && (
       <SessionCelebration
         view={session.view}
         missed={session.missedToday.length}

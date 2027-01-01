@@ -13,7 +13,7 @@ import { motionAllowed } from '@/lib/viewTransition'
 // clicks, and focus, keys and the page underneath went back to the reader
 // when the dialog closed. Mounted once, in `App`.
 
-const LEAVES = '.paper-scrim, .paper-fade, .paper-drop, .concept-popup-aside'
+const LEAVES = '.paper-scrim, .search-over, .paper-fade, .paper-drop, .concept-popup-aside'
 /** Longer than the longest exit in index.css, in case `animationend` never comes. */
 const GONE_AFTER_MS = 320
 

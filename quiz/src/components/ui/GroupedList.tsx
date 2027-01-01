@@ -63,7 +63,7 @@ export function GroupRow({
 }) {
   return (
     <div className={cn('flex gap-3 px-3.5 py-3 text-[15px]', detail ? 'items-start' : 'items-center', className)}>
-      {marker && <span className={cn('flex w-4 shrink-0 justify-center', detail ? 'h-5 items-center' : '')}>{marker}</span>}
+      {marker && <span className={cn('flex min-w-4 shrink-0 justify-center', detail ? 'h-5 items-center' : '')}>{marker}</span>}
       <div className="min-w-0 flex-1">
         <div className={cn(strong && 'font-semibold')}>{label}</div>
         {detail && <div className="mt-0.5 text-[13px] leading-relaxed">{detail}</div>}

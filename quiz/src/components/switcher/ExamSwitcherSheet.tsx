@@ -76,11 +76,12 @@ export default function ExamSwitcherSheet() {
   const location = useLocation()
 
   // A page whose address names an exam moves with the exam chosen or added (lib/examFocus.ts).
-  function movePage(examId: string) {
+  // An exam added takes the old one's place in the history: Back must not put that one back in focus.
+  function movePage(examId: string, replace = false) {
     const page = syllabi.find(e => e.examId === examId)
     const examPath = page?.fileName ? wikiRoute({ kind: 'exam', name: page.fileName }) : null
     const dest = switchDestination(location, examPath)
-    if (dest) navigate(dest.to, { replace: dest.replace })
+    if (dest) navigate(dest.to, { replace: replace || dest.replace })
   }
 
   // The row's own cue is the whole of it, a different folder opened on the
@@ -156,7 +157,7 @@ export default function ExamSwitcherSheet() {
           // Added from Practice, the reader stays on Practice, on the new exam.
           to={location.pathname === '/' || location.pathname === QUIZ_SCREEN ? QUIZ_SCREEN : '/dashboard'}
           onLeave={close}
-          onFocus={movePage}
+          onFocus={examId => movePage(examId, true)}
         />
       </Popup>
     )

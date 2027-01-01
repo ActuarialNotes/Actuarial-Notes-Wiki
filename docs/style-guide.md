@@ -1002,6 +1002,7 @@ motion.
 | **Numbers count** | A figure counts to its new value. | `components/AnimatedNumber.tsx` (`lib/countTween.ts`), inside `tabular-nums`. A bar's fill takes `.bar-fill`. |
 | **A list rearranges** | After a filter, a search or a tab, the items that stay slide to their new places on the smear cut and new ones fade in. Every list a reader narrows does it: the one search and Practice's, the Resources shelf, an exam's readings, the Store, the Tools screen, Data Sources and All exams. | `hooks/useFlipList.ts` on the list, given a signature that changes with the filter (not with a row being opened), and `data-flip="<key>"` on each item, unique within the list (`lib/flipList.ts`). A section's heading can carry one too, so it moves with its rows; never put one on an item's ancestor, or it moves twice. |
 | **A sheet has weight** | A sheet let go keeps the speed it was thrown at, a resize carries a little further, and a pull past its tallest gives and springs back. | Nothing: `hooks/useDragToClose.ts` over `lib/sheetDrag.ts` (`settleMs`, `coastHeight`, `rubberBand`). |
+| **The search grows out of its button** | On a phone, the magnifier in the top row widens into the search's field while the results rise from the foot of the screen; closing runs it backwards. On a wide screen, or with the header scrolled away, the search settles in as a dialog does. | Nothing: `SearchOverlay` in `App.tsx` over `lib/searchGrow.ts`, drawn in `index.css`. Something new pinned to the search's screen takes `.search-rise`, so it comes up with the results. |
 | **A swipe moves the desk** | On a phone, a sideways swipe on a page with the place bar goes to the place beside it; in a quiz it turns the question (forward only once answered, never to finish). | `components/SwipeNav.tsx` over `lib/swipeNav.ts`. It reads the swipe when the finger lifts and then draws the ordinary move; the page does not follow the finger. Anything that uses a sideways drag itself is left alone, and `data-no-swipe` opts a subtree out. |
 | **Something new at the foot** | The button that follows Check settles in from just below. | `.rise-in`. |
 | **What loads late arrives** | A page is never ready in one piece: the session is built, the subscription is read, a lazy card lands. Each piece that comes after the page was drawn fades and rises into place in its own turn, top to bottom, 70 ms apart (held back at most 420 ms; nothing off screen waits). What is there as a page slides in rides its sheet instead; the app's first draw, after the start-up screen, has no sheet to ride and arrives the same way. Today, Practice and Apply use it: a place card's lower half (the last quiz, the flashcard squares, recent tools, the attempt in progress) carries it in `PlaceCard`. | `data-arrive` on the element, or `data-arrive="cascade"` on a frame: the frame fades and each child rises, whenever it is added, so a placeholder swapped for its card arrives. `components/ArriveIn.tsx` (mounted once in `App`) over `lib/arrive.ts`. An empty placeholder takes no turn. |
@@ -1782,12 +1783,16 @@ takes its classes from `components/today/todayLook.ts`, so the screen is one loo
   An exam not chosen yet gets `coverMotifFor(examKey)`.
 - **An exam added opens with its cover** (`components/switcher/ExamAddedCover.tsx`, timed by
   `stores/examAdded.ts`). The art draws in band by band over the whole screen, with the exam's
-  logo and name (1.1s), then folds up onto the cover of Today or Practice (0.64s), landing on the
-  same picture. The fold is one unbroken ease and not §9's smear cut, which reads as a snap on
-  art that fills the screen (the maintainer, 2026-12-29). On a wide screen, or with a popup still open (the study plan
-  forming, *Go to Today*), it fades. A tap, Escape, Enter or Space ends it, and a reader who
-  asked for less motion doesn't see it. It is longer than §9's 700ms because it plays once an
-  exam. The date card on a question page and on Today (`ExamDateAsk`) doesn't play it: the reader
+  logo, its name and *is added*, and **holds** (the maintainer, 2027-01-01) until the reader picks
+  one of two buttons at its foot: **Generate study plan**, filled, which goes on to the plan's own
+  questions and is drawn with the Pro tag but can't be pressed without Pro; or **Stay here**,
+  outlined, which folds the art up onto the cover of Today or Practice (0.64s), landing on the
+  same picture. The buttons arrive last and can't be pressed before they do, because they land
+  where *Add Exam P* was. The fold is one unbroken ease and not §9's smear cut, which reads as a snap on
+  art that fills the screen (the maintainer, 2026-12-29). On a wide screen, over the plan's questions,
+  or on any other page the exam was added from, it fades. Escape and the browser's Back stay; a
+  tap on the art does nothing. A reader who asked for less motion gets the same screen, still.
+  The date card on a question page and on Today (`ExamDateAsk`) doesn't play it: the reader
   is in the middle of something.
 - **Red and green exams.** On Exam 9 the step tiles and the days studied are red, on the same
   screen as the Analytics chart's red. Not looked at in the app yet: if a red Fix mistakes tile

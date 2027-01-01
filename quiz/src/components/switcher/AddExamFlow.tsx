@@ -14,7 +14,6 @@ import { useExamProgress } from '@/contexts/examProgress'
 import { TRACKS } from '@/data/tracks'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { useLearningPath } from '@/hooks/useLearningPath'
-import { useSubscription } from '@/hooks/useSubscription'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
 import { PlanForming } from '@/components/switcher/PlanForming'
 import { EXAM_ROW, EXAM_ROW_INSET, ExamCards, ExamRowText } from '@/components/switcher/SeriesList'
@@ -69,35 +68,41 @@ export interface PlanChoice {
 }
 
 /**
- * Adds an exam to the reader's, with its date (and its plan's settings), and
- * puts it in focus. `onFocus` runs in the same tick, for a page whose address
- * names another exam: left where it was even for a moment, the address would
- * put its own exam straight back in focus (`switchDestination`).
+ * Adds an exam to the reader's, with its date, and puts it in focus. `onFocus`
+ * runs in the same tick, for a page whose address names another exam: left
+ * where it was even for a moment, the address would put its own exam straight
+ * back in focus (`switchDestination`).
  */
 export function useAddExam(onFocus?: (examId: string) => void) {
   const { saveExamRows, updateStudyPlanConfig, setFocusId } = useExamProgress()
-  return async (exam: ExamChoice, date: string | null, planChoice: PlanChoice | null = null): Promise<boolean> => {
+  return async (exam: ExamChoice, date: string | null): Promise<boolean> => {
     if (!await saveExamRows([{ exam_id: exam.key, status: 'in_progress', target_date: date }])) return false
     // An exam sat under a syllabus per region: the page picked says which.
     const variant = variantForPage(exam.key, exam.examId)
-    if (variant || planChoice) {
-      const config = {
-        ...loadStudyPlanConfig(exam.key),
-        ...(variant ? { examVariant: variant } : {}),
-        ...(planChoice ? {
-          targetReadyDate: planChoice.readyDate,
-          targetStrengthLevel: planChoice.strategy,
-          planStartDate: todayISO(),
-        } : {}),
-      }
+    if (variant) {
       // Record what the line was started for, so the next change starts it again.
-      const lined = restartPlanLine(config, date, todayISO())
+      const lined = restartPlanLine({ ...loadStudyPlanConfig(exam.key), examVariant: variant }, date, todayISO())
       saveStudyPlanConfig(exam.key, lined)
       await updateStudyPlanConfig(exam.key, lined)
     }
     setFocusId(exam.examId)
     onFocus?.(exam.examId)
     return true
+  }
+}
+
+/** Saves what the reader chose for a new exam's study plan, which starts today. */
+function useSavePlanChoice() {
+  const { updateStudyPlanConfig } = useExamProgress()
+  return async (exam: ExamChoice, date: string | null, choice: PlanChoice) => {
+    const lined = restartPlanLine({
+      ...loadStudyPlanConfig(exam.key),
+      targetReadyDate: choice.readyDate,
+      targetStrengthLevel: choice.strategy,
+      planStartDate: todayISO(),
+    }, date, todayISO())
+    saveStudyPlanConfig(exam.key, lined)
+    await updateStudyPlanConfig(exam.key, lined)
   }
 }
 
@@ -126,7 +131,7 @@ const OPTION = cn(
 )
 
 export function ExamDateStep({
-  exam, current, mode, onBack, onClose, onConfirm, error, confirmLabel, later,
+  exam, current, mode, onBack, onClose, onConfirm, error, later,
 }: {
   exam: ExamChoice
   /** Closes the popup the step is drawn in. */
@@ -137,8 +142,6 @@ export function ExamDateStep({
   onBack?: () => void
   onConfirm: (date: string | null) => void | Promise<void>
   error?: string | null
-  /** The button's words, when the flow goes on past this screen. */
-  confirmLabel?: string
   /** The footer's second button, which leaves this question for later. */
   later?: { label: string; onLater: () => void | Promise<void> }
 }) {
@@ -270,7 +273,7 @@ export function ExamDateStep({
           // A date set is a pin pushed into the calendar; "Not sure yet" is a plain press.
           data-sound={date ? 'examDatePin' : undefined}
         >
-          {confirmLabel ?? (mode === 'add' ? `Add ${exam.name}` : 'Save date')}
+          {mode === 'add' ? `Add ${exam.name}` : 'Save date'}
         </Button>
         {later && <LaterButton label={later.label} onLater={later.onLater} disabled={saving} />}
       </PopupFoot>
@@ -468,16 +471,14 @@ const STRATEGIES = [
 ] as const
 
 export function StrategyStep({
-  exam, initial, onBack, onClose, onConfirm, error, confirmLabel, later,
+  exam, initial, onBack, onClose, onConfirm, confirmLabel, later,
 }: {
   exam: ExamChoice
   initial: TargetStrengthLevel
-  /** The button's words, when the step saves rather than adds the exam. */
-  confirmLabel?: string
+  confirmLabel: string
   onBack?: () => void
   onClose?: () => void
   onConfirm: (strategy: TargetStrengthLevel) => void | Promise<void>
-  error?: string | null
   /** The footer's second button, which leaves this question for later. */
   later?: { label: string; onLater: () => void | Promise<void> }
 }) {
@@ -523,10 +524,9 @@ export function StrategyStep({
           )
         })}
       </div>
-      {error && <p role="alert" className="text-[15px] font-semibold">{error}</p>}
       <PopupFoot>
         <Button size="main" className="w-full shrink-0" disabled={saving} onClick={confirm}>
-          {confirmLabel ?? `Add ${exam.name}`}
+          {confirmLabel}
         </Button>
         {later && <LaterButton label={later.label} onLater={later.onLater} disabled={saving} />}
       </PopupFoot>
@@ -894,12 +894,13 @@ export function AddExamList({
 }
 
 /**
- * The whole flow: pick an exam, say when it is, and land on Today with it in
- * focus. `initial` starts on the date for an exam already chosen (the page the
- * reader is visiting). `to` is where the reader lands instead of Today:
+ * The whole flow: pick an exam and say when it is. It is added, and its cover
+ * holds the screen (ExamAddedCover.tsx) until the reader generates a study
+ * plan, which asks the plan's own questions, or stays. `initial` starts on the date for an exam already chosen (the page the
+ * reader is visiting). `to` is where the plan ends instead of Today:
  * Practice passes its own address, so an exam added there opens its quiz setup.
  * `onFocus` moves the page underneath to the new exam as it comes into focus,
- * so staying there, or closing the popup, shows the exam just added.
+ * so staying there shows the exam just added.
  */
 export function AddExamFlow({
   initial = null, onBack, onClose, onDone, onLeave, onFocus, titleId, to = '/dashboard',
@@ -916,16 +917,14 @@ export function AddExamFlow({
   const navigate = useNavigate()
   const location = useLocation()
   const addExam = useAddExam(onFocus)
+  const savePlanChoice = useSavePlanChoice()
   const showAdded = useExamAdded(s => s.play)
   // Its picture is fetched while the reader chooses, so it is here when the exam is added.
   useEffect(() => { import('@/components/switcher/ExamAddedCover').catch(() => {}) }, [])
-  // The study plan's questions are Pro's: a free reader's session has no plan to pace.
-  const { isPro } = useSubscription()
   const [picked, setPicked] = useState<ExamChoice | null>(initial)
-  const [step, setStep] = useState<'date' | 'ready' | 'strategy' | 'forming' | 'added'>('date')
+  const [step, setStep] = useState<'date' | 'ready' | 'strategy' | 'forming'>('date')
   const [date, setDate] = useState<string | null>(null)
   const [readyDate, setReadyDate] = useState<string | null>(null)
-  const [planChoice, setPlanChoice] = useState<PlanChoice | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   if (!picked) {
@@ -936,48 +935,46 @@ export function AddExamFlow({
     onDone?.()
     navigate(to, { replace: to === QUIZ_SCREEN })
   }
-  // Added from a page other than Today, the reader is asked whether to go there
-  // or stay where they are. Practice goes on to its own quiz setup without asking.
-  const asks = to !== QUIZ_SCREEN && location.pathname !== to
+  // Added from Practice, the reader goes on to its quiz setup; from any other page, they stay on it.
+  const elsewhere = to !== QUIZ_SCREEN && location.pathname !== to
   const stay = () => { (onClose ?? onDone)?.() }
-
-  async function add(exam: ExamChoice, examDate: string | null, choice: PlanChoice | null) {
-    if (!await addExam(exam, examDate, choice)) {
-      setError(`${exam.name} wasn't added. Check your connection and try again.`)
-      return
-    }
-    // The exam's cover fills the screen; what comes next is put in place under it.
-    await showAdded(exam, choice || asks ? 'popup' : 'page')
-    if (choice) {
-      setPlanChoice(choice)
-      setStep('forming')
-    } else if (asks) {
-      setStep('added')
-    } else {
-      finish()
-    }
-  }
+  const leave = elsewhere ? stay : finish
 
   const today = todayISO()
   const hasReadyStep = (d: string | null) => !!d && defaultReadyPreset(d, today) !== null
 
-  // Leaving the plan's questions for later adds the exam with its date and no plan settings.
-  const planLater = { label: 'Set study plan later', onLater: () => add(picked, date, null) }
+  async function add(exam: ExamChoice, examDate: string | null) {
+    setError(null)
+    if (!await addExam(exam, examDate)) {
+      setError(`${exam.name} wasn't added. Check your connection and try again.`)
+      return
+    }
+    // The exam's cover holds the screen; what comes next is put in place under it.
+    const choice = await showAdded(exam, elsewhere ? 'here' : 'page')
+    if (choice === 'plan') {
+      setDate(examDate)
+      setStep(hasReadyStep(examDate) ? 'ready' : 'strategy')
+    } else if (window.location.pathname !== location.pathname) {
+      // The browser's Back answered, and has already moved the page.
+      stay()
+    } else {
+      leave()
+    }
+  }
 
-  if (step === 'forming' && planChoice) {
+  // The exam is already added: this leaves its plan unset.
+  const planLater = { label: 'Set study plan later', onLater: leave }
+
+  if (step === 'forming') {
     return (
       <PlanFormingStep
         exam={picked}
         examDate={date}
         onDone={finish}
-        onStay={asks ? stay : undefined}
+        onStay={elsewhere ? stay : undefined}
         doneLabel={to === QUIZ_SCREEN ? 'Go to Practice' : 'Go to Today'}
       />
     )
-  }
-
-  if (step === 'added') {
-    return <AddedStep exam={picked} onClose={onClose} onGo={finish} onStay={stay} />
   }
 
   if (step === 'ready' && date) {
@@ -986,7 +983,6 @@ export function AddExamFlow({
         exam={picked}
         examDate={date}
         initial={readyDate}
-        onBack={() => setStep('date')}
         onClose={onClose}
         onConfirm={r => { setReadyDate(r); setStep('strategy') }}
         later={planLater}
@@ -999,10 +995,13 @@ export function AddExamFlow({
       <StrategyStep
         exam={picked}
         initial={loadStudyPlanConfig(picked.key).targetStrengthLevel}
-        error={error}
-        onBack={() => setStep(hasReadyStep(date) ? 'ready' : 'date')}
+        confirmLabel="Generate study plan"
+        onBack={hasReadyStep(date) ? () => setStep('ready') : undefined}
         onClose={onClose}
-        onConfirm={strategy => add(picked, date, { readyDate: hasReadyStep(date) ? readyDate : null, strategy })}
+        onConfirm={async strategy => {
+          await savePlanChoice(picked, date, { readyDate: hasReadyStep(date) ? readyDate : null, strategy })
+          setStep('forming')
+        }}
         later={planLater}
       />
     )
@@ -1014,48 +1013,11 @@ export function AddExamFlow({
       mode="add"
       current={date ?? undefined}
       error={error}
-      confirmLabel={isPro ? 'Next' : undefined}
-      later={{ label: 'Set exam date later', onLater: () => { setError(null); return add(picked, null, null) } }}
+      later={{ label: 'Set exam date later', onLater: () => add(picked, null) }}
       onBack={initial ? onBack : () => setPicked(null)}
       onClose={onClose}
-      onConfirm={async d => {
-        setError(null)
-        if (!isPro) {
-          await add(picked, d, null)
-          return
-        }
-        setDate(d)
-        setStep(hasReadyStep(d) ? 'ready' : 'strategy')
-      }}
+      onConfirm={d => add(picked, d)}
     />
-  )
-}
-
-/** The exam is added: go to Today, or stay on the page it was added from, now on the new exam. */
-function AddedStep({
-  exam, onClose, onGo, onStay,
-}: {
-  exam: ExamChoice
-  onClose?: () => void
-  onGo: () => void
-  onStay: () => void
-}) {
-  return (
-    <div className="flex min-h-0 flex-1 flex-col gap-[22px]" data-testid="exam-added">
-      <div className="flex items-center gap-3">
-        <ExamLogo examKey={exam.key} size="md" />
-        <span className="truncate text-[17px] font-semibold">{exam.name}</span>
-        {onClose && <CloseButton onClose={onClose} />}
-      </div>
-      <div className="flex items-center gap-3">
-        <CheckMark className="h-8 w-8 shrink-0 text-foreground" />
-        <h2 className="text-display font-bold leading-tight tracking-tight">{exam.name} is added</h2>
-      </div>
-      <PopupFoot>
-        <Button size="main" className="w-full shrink-0" onClick={onGo} autoFocus>Go to Today</Button>
-        <Button variant="edge" size="main" className="w-full shrink-0" onClick={onStay}>Stay here</Button>
-      </PopupFoot>
-    </div>
   )
 }
 

@@ -1,4 +1,4 @@
-import { expect, test } from './test'
+import { expect, test, type Page } from './test'
 import { signIn } from './fixtures/signedIn'
 import { studying } from './fixtures/visitor'
 
@@ -7,6 +7,11 @@ import { studying } from './fixtures/visitor'
 // visitor's exams are the browser's; an account's are its own.
 
 test.use({ viewport: { width: 390, height: 844 } })
+
+/** An added exam's cover holds the screen until the reader picks. */
+async function stayHere(page: Page) {
+  await page.getByTestId('exam-added-cover').getByRole('button', { name: 'Stay here' }).click({ timeout: 30_000 })
+}
 
 test.beforeEach(async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-11-23T10:00:00'))
@@ -35,6 +40,7 @@ test('a visitor\'s Today is Add an exam, and adding one lands on Today', async (
   await expect(date.getByRole('radio', { name: 'Another date' })).toBeVisible()
   await expect(date.getByRole('radio', { name: 'Not sure yet' })).toBeVisible()
   await date.getByRole('button', { name: 'Add Exam P' }).click()
+  await stayHere(page)
 
   // Today, for the exam added, on its date.
   await expect(page.getByTestId('today-exam')).toHaveAccessibleName('Switch exam, Exam P', { timeout: 30_000 })
@@ -65,6 +71,7 @@ test('Exam 6 is one row that asks for the region, and offers that region\'s sitt
   await expect(date.getByRole('heading', { name: 'When is your exam?' })).toBeVisible()
   await expect(date.getByRole('radio').first()).toContainText('Apr 13–20, 2027')
   await date.getByRole('button', { name: 'Add Exam 6C' }).click()
+  await stayHere(page)
   await expect(page.getByTestId('today-exam')).toHaveAccessibleName('Switch exam, Exam 6C', { timeout: 30_000 })
 
   // Back on the list, Exam 6 names the region added and still opens the choice.
@@ -133,6 +140,7 @@ test('an exam with no sitting on file offers only Another date and Not sure yet'
   await expect(date.getByRole('button', { name: 'Add DISC-DA' })).toBeDisabled()
   await date.getByLabel('Exam date').fill('2027-04-02')
   await date.getByRole('button', { name: 'Add DISC-DA' }).click()
+  await stayHere(page)
   await expect(page.getByTestId('today-exam')).toHaveAccessibleName(/DISC-DA/, { timeout: 30_000 })
   await expect(page.getByText('Fri, Apr 2')).toBeVisible()
 })
@@ -239,8 +247,10 @@ test('an exam page\'s address puts the reader\'s exam in focus; any other exam i
   await sheet.getByRole('button', { name: 'Add Exam MAS-I' }).click()
   await expect(page.getByTestId('exam-date').getByRole('heading', { name: 'When is your exam?' })).toBeVisible()
   await page.getByTestId('exam-date').getByRole('button', { name: 'Add Exam MAS-I' }).click()
-  await page.getByTestId('exam-added').getByRole('button', { name: 'Go to Today' }).click()
-  await expect(page).toHaveURL(/\/dashboard$/)
+  await stayHere(page)
+  // The guide it was added from is still open; Today opens on the new exam.
+  await expect(page).toHaveURL(/\/wiki\/exam\/Exam\+MAS-I/)
+  await page.getByRole('link', { name: 'Today', exact: true }).first().click()
   await expect(page.getByTestId('today-exam')).toHaveAccessibleName('Switch exam, Exam MAS-I', { timeout: 30_000 })
 })
 
@@ -253,9 +263,8 @@ test('an exam added while reading another of the reader\'s exam pages is the one
   await page.getByRole('dialog', { name: 'Your exams' }).getByRole('button', { name: 'Add an exam' }).click()
   await page.getByTestId('add-exam').getByRole('button', { name: /^Exam FM\b/ }).click()
   await page.getByTestId('exam-date').getByRole('button', { name: 'Add Exam FM' }).click()
-  // Added away from Today, the reader is asked where to go.
-  await page.getByTestId('exam-added').getByRole('button', { name: 'Go to Today' }).click()
-  await expect(page).toHaveURL(/\/dashboard$/)
+  await stayHere(page)
+  await page.goto('/dashboard')
   await expect(page.getByTestId('today-exam')).toHaveAccessibleName('Switch exam, Exam FM', { timeout: 30_000 })
   expect(await page.evaluate(() => localStorage.getItem('quiz.dashboard.activeExamId'))).toBe('FM-2')
 })
@@ -269,15 +278,32 @@ test('an exam added from another exam\'s guide, staying there, switches the page
   await page.getByRole('dialog', { name: 'Your exams' }).getByRole('button', { name: 'Add an exam' }).click()
   await page.getByTestId('add-exam').getByRole('button', { name: /^Exam FM\b/ }).click()
   await page.getByTestId('exam-date').getByRole('button', { name: 'Add Exam FM' }).click()
-  const added = page.getByTestId('exam-added')
-  await expect(added.getByRole('heading', { name: 'Exam FM is added' })).toBeVisible()
-  await added.getByRole('button', { name: 'Stay here' }).click()
-  await expect(added).toHaveCount(0)
+  const cover = page.getByTestId('exam-added-cover')
+  await expect(cover.getByRole('heading', { name: 'Exam FM is added' })).toBeVisible()
+  await stayHere(page)
+  await expect(cover).toHaveCount(0)
+  await expect(page.getByTestId('exam-date')).toHaveCount(0)
   // The guide, the switcher and the exam in focus are all the exam just added.
   await expect(page).toHaveURL(/\/wiki\/exam\/Exam\+FM-2/)
   await expect(control).toHaveAccessibleName('Switch exam, Exam FM-2')
   await control.click()
   await expect(page.getByRole('dialog', { name: 'Your exams' }).getByRole('radio', { name: /^Exam FM/ })).toBeChecked()
+  expect(await page.evaluate(() => localStorage.getItem('quiz.dashboard.activeExamId'))).toBe('FM-2')
+})
+
+test('Back on an added exam\'s cover keeps the new exam in focus', async ({ page }) => {
+  await studying(page, [{ exam_id: 'P', target_date: '2027-01-14' }])
+  await page.goto('/wiki')
+  await page.goto('/wiki/exam/Exam+P-1+(SOA)')
+  await page.getByTestId('exam-switcher').click({ timeout: 30_000 })
+  await page.getByRole('dialog', { name: 'Your exams' }).getByRole('button', { name: 'Add an exam' }).click()
+  await page.getByTestId('add-exam').getByRole('button', { name: /^Exam FM\b/ }).click()
+  await page.getByTestId('exam-date').getByRole('button', { name: 'Add Exam FM' }).click()
+  await expect(page.getByTestId('exam-added-cover').getByRole('button', { name: 'Stay here' })).toBeVisible()
+  await expect(page).toHaveURL(/Exam\+FM-2/)
+  await page.goBack()
+  await expect(page).toHaveURL(/\/wiki$/)
+  await expect(page.getByTestId('exam-added-cover')).toHaveCount(0)
   expect(await page.evaluate(() => localStorage.getItem('quiz.dashboard.activeExamId'))).toBe('FM-2')
 })
 
@@ -291,7 +317,7 @@ for (const from of ['/practice/quiz?topic=Probability', '/wiki/resources?exam=Ex
     await page.getByRole('dialog', { name: 'Your exams' }).getByRole('button', { name: 'Add an exam' }).click()
     await page.getByTestId('add-exam').getByRole('button', { name: /^Exam FM\b/ }).click()
     await page.getByTestId('exam-date').getByRole('button', { name: 'Add Exam FM' }).click()
-    if (from.startsWith('/wiki')) await page.getByTestId('exam-added').getByRole('button', { name: 'Stay here' }).click()
+    await stayHere(page)
     await expect(page.getByTestId('exam-added-cover')).toHaveCount(0)
     await expect(page.getByRole('button', { name: /^Switch exam, Exam FM/ })).toBeVisible()
     await expect(page).not.toHaveURL(/topic=|exam=/)
@@ -351,6 +377,7 @@ test('Practice with no exams is Add an exam, and an exam with no questions says 
   // An exam added here opens its quiz setup, on the Quiz screen.
   await page.getByTestId('add-exam').getByRole('button', { name: /^Exam P\b/ }).click()
   await page.getByTestId('exam-date').getByRole('button', { name: 'Add Exam P' }).click()
+  await stayHere(page)
   await expect(page.getByTestId('practice-exam')).toHaveAccessibleName('Switch exam, Exam P-1')
   await expect(page).toHaveURL(/\/practice\/quiz$/)
   await expect(page.locator('[data-tour="start-quiz"]')).toBeVisible()
@@ -365,7 +392,7 @@ test('Practice with no exams is Add an exam, and an exam with no questions says 
   await expect(page).toHaveURL(/\/wiki\/exam\//)
 })
 
-test('with Pro, adding an exam asks for its day, the ready date and the order, then plays the plan forming', async ({ page }) => {
+test('with Pro, an added exam\'s cover leads to the ready date and the order, then plays the plan forming', async ({ page }) => {
   await signIn(page, { pro: true })
   await page.goto('/dashboard')
   await page.getByTestId('today-add-exam').click({ timeout: 30_000 })
@@ -377,7 +404,8 @@ test('with Pro, adding an exam asks for its day, the ready date and the order, t
   await expect(day.getByRole('button', { name: /January 14/ })).toHaveAttribute('aria-pressed', 'true')
   await day.getByRole('button', { name: /January 20/ }).click()
   await expect(day.getByRole('button', { name: /January 20/ })).toHaveAttribute('aria-pressed', 'true')
-  await date.getByRole('button', { name: 'Next' }).click()
+  await date.getByRole('button', { name: 'Add Exam P' }).click()
+  await page.getByTestId('exam-added-cover').getByRole('button', { name: 'Generate study plan' }).click({ timeout: 30_000 })
 
   const ready = page.getByTestId('ready-date')
   await expect(ready.getByRole('heading', { name: 'When do you want to be ready?' })).toBeVisible()
@@ -389,7 +417,7 @@ test('with Pro, adding an exam asks for its day, the ready date and the order, t
   const strategy = page.getByTestId('plan-strategy')
   await expect(strategy.getByRole('radio', { name: /^Syllabus order/ })).toBeChecked()
   await strategy.getByRole('radio', { name: /^Heaviest topics first/ }).click()
-  await strategy.getByRole('button', { name: 'Add Exam P' }).click()
+  await strategy.getByRole('button', { name: 'Generate study plan' }).click()
 
   const forming = page.getByTestId('plan-forming')
   await expect(forming.getByRole('heading', { name: 'Your study plan' })).toBeVisible({ timeout: 30_000 })
@@ -421,7 +449,7 @@ for (const from of ['exam=all', 'exam=Exam+P-1']) {
   })
 }
 
-test('an added exam\'s cover fills the screen, then folds into Today\'s', async ({ page }) => {
+test('an added exam\'s cover holds the screen until the reader picks, then folds into Today\'s', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.goto('/dashboard')
   await page.getByTestId('today-add-exam').click({ timeout: 30_000 })
@@ -431,27 +459,44 @@ test('an added exam\'s cover fills the screen, then folds into Today\'s', async 
 
   const cover = page.getByTestId('exam-added-cover')
   await expect(cover).toBeVisible()
-  await expect(cover.getByRole('status')).toHaveText('Exam P is added')
+  await expect(page.getByRole('dialog', { name: 'Exam P is added' })).toBeVisible()
   expect(await cover.evaluate(el => [el.clientWidth, el.clientHeight])).toEqual([390, 844])
 
+  // Without Pro the study plan is shown, and can't be pressed.
+  const plan = cover.getByRole('button', { name: 'Generate study plan Pro' })
+  await expect(plan).toBeVisible()
+  await expect(plan).toBeDisabled()
+  // A tap on the art leaves it up; Tab stays between its buttons.
+  await page.mouse.click(195, 120)
+  await page.waitForTimeout(1500)
+  await page.keyboard.press('Tab')
+  await expect(cover.getByRole('button', { name: 'Stay here' })).toBeFocused()
+  await page.keyboard.press('Enter')
   await expect(cover).toHaveCount(0)
   await expect(page.getByTestId('today-exam')).toHaveAccessibleName('Switch exam, Exam P', { timeout: 30_000 })
 })
 
-test('a reader who asked for less motion goes straight to Today', async ({ page }) => {
+test('a reader who asked for less motion gets the same choice, and Escape stays', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/dashboard')
   await page.getByTestId('today-add-exam').click({ timeout: 30_000 })
-  await page.evaluate(() => {
-    const seen = window as unknown as { sawCover?: boolean }
-    new MutationObserver(() => {
-      if (document.querySelector('[data-testid="exam-added-cover"]')) seen.sawCover = true
-    }).observe(document.body, { childList: true, subtree: true })
-  })
   await page.getByTestId('add-exam').getByRole('button', { name: /^Exam P\b/ }).click()
   await page.getByRole('button', { name: 'Add Exam P' }).click()
+  await expect(page.getByTestId('exam-added-cover').getByRole('button', { name: 'Stay here' })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page.getByTestId('exam-added-cover')).toHaveCount(0)
   await expect(page.getByTestId('today-exam')).toHaveAccessibleName('Switch exam, Exam P', { timeout: 30_000 })
-  expect(await page.evaluate(() => (window as unknown as { sawCover?: boolean }).sawCover)).toBeUndefined()
+})
+
+test('the browser\'s Back leaves the cover, and the page it goes to stays', async ({ page }) => {
+  await page.goto('/wiki')
+  await page.goto('/')
+  await page.getByTestId('practice-add-exam').click({ timeout: 30_000 })
+  await page.getByTestId('add-exam').getByRole('button', { name: /^Exam P\b/ }).click()
+  await page.getByRole('button', { name: 'Add Exam P' }).click()
+  await expect(page.getByTestId('exam-added-cover')).toBeVisible()
+  await page.evaluate(() => { history.pushState({}, '', '/wiki'); history.back() })
+  await expect(page.getByTestId('exam-added-cover')).toHaveCount(0)
 })
 
 test('the Capstone has one name, and each practice area is a group of its own', async ({ page }) => {

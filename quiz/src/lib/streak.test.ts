@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import {
   emptyStreak,
   localDayKey,
@@ -31,6 +31,32 @@ describe('localDayKey', () => {
     // 23:30 local in Tokyo (UTC+9) on the 6th is the 6th, not the 7th.
     const d = new Date('2026-07-06T14:30:00Z') // 23:30 JST
     expect(localDayKey(d, 'Asia/Tokyo')).toBe('2026-07-06')
+  })
+
+  it('reads the machine\'s own day with no zone, and follows a change of zone', () => {
+    const d = new Date('2026-07-06T02:00:00Z')
+    const before = process.env.TZ
+    try {
+      process.env.TZ = 'America/New_York'
+      expect(localDayKey(d)).toBe('2026-07-05')
+      process.env.TZ = 'Asia/Tokyo'
+      expect(localDayKey(d)).toBe('2026-07-06')
+    } finally {
+      if (before === undefined) delete process.env.TZ
+      else process.env.TZ = before
+    }
+  })
+
+  it('falls back to the UTC day for a zone it does not know', () => {
+    expect(localDayKey(new Date('2026-07-06T02:00:00Z'), 'Mars/Olympus')).toBe('2026-07-06')
+  })
+
+  it('makes one formatter for a zone, however many days it is asked for', () => {
+    const made = vi.spyOn(Intl, 'DateTimeFormat')
+    for (let i = 0; i < 50; i++) localDayKey(new Date(Date.UTC(2026, 0, i + 1)), 'Pacific/Auckland')
+    for (let i = 0; i < 50; i++) localDayKey(new Date(Date.UTC(2026, 0, i + 1)))
+    expect(made.mock.calls.length).toBeLessThanOrEqual(1)
+    made.mockRestore()
   })
 })
 

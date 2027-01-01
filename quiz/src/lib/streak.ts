@@ -44,21 +44,35 @@ export function emptyStreak(): StreakState {
   }
 }
 
+const dayFormats = new Map<string, Intl.DateTimeFormat>()
+
+/**
+ * The formatter for a zone, made once. Making one is slow and holds memory
+ * outside the JS heap, and building a study plan asks for thousands of day keys.
+ */
+function dayFormat(timeZone: string): Intl.DateTimeFormat {
+  let fmt = dayFormats.get(timeZone)
+  if (!fmt) {
+    fmt = new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' })
+    dayFormats.set(timeZone, fmt)
+  }
+  return fmt
+}
+
 /**
  * The user's local calendar day as 'YYYY-MM-DD'. Uses en-CA (which formats as
- * ISO YYYY-MM-DD) in the given IANA timezone. Falls back to the host timezone
- * when none is supplied, and to a UTC slice if Intl is unavailable.
+ * ISO YYYY-MM-DD) in the given IANA timezone, and the UTC day if that zone is
+ * unknown. With no zone it is the machine's own, read off the Date rather than
+ * a kept formatter, so a laptop that changes zone is followed.
  */
 export function localDayKey(date: Date, timeZone?: string): string {
+  if (!timeZone && !Number.isNaN(date.getTime())) {
+    const pad = (n: number, width: number) => String(n).padStart(width, '0')
+    return `${pad(date.getFullYear(), 4)}-${pad(date.getMonth() + 1, 2)}-${pad(date.getDate(), 2)}`
+  }
   try {
-    const fmt = new Intl.DateTimeFormat('en-CA', {
-      timeZone,
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-    })
     // en-CA yields e.g. "2026-07-06"; normalise any locale surprises to dashes.
-    return fmt.format(date).replace(/\//g, '-')
+    return dayFormat(timeZone!).format(date).replace(/\//g, '-')
   } catch {
     return date.toISOString().slice(0, 10)
   }

@@ -82,15 +82,22 @@ var STRANDED = `[${STRANDED_CHARS}]`;
 var MS_PER_DAY = 24 * 60 * 60 * 1e3;
 
 // src/lib/streak.ts
+var dayFormats = /* @__PURE__ */ new Map();
+function dayFormat(timeZone) {
+  let fmt = dayFormats.get(timeZone);
+  if (!fmt) {
+    fmt = new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" });
+    dayFormats.set(timeZone, fmt);
+  }
+  return fmt;
+}
 function localDayKey(date, timeZone) {
+  if (!timeZone && !Number.isNaN(date.getTime())) {
+    const pad = (n, width) => String(n).padStart(width, "0");
+    return `${pad(date.getFullYear(), 4)}-${pad(date.getMonth() + 1, 2)}-${pad(date.getDate(), 2)}`;
+  }
   try {
-    const fmt = new Intl.DateTimeFormat("en-CA", {
-      timeZone,
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit"
-    });
-    return fmt.format(date).replace(/\//g, "-");
+    return dayFormat(timeZone).format(date).replace(/\//g, "-");
   } catch {
     return date.toISOString().slice(0, 10);
   }

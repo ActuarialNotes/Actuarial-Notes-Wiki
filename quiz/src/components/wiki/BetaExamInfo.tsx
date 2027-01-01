@@ -45,7 +45,7 @@ export default function BetaExamInfo({ onClose }: { onClose: () => void }) {
           return (
             <GroupRow
               key={p.id}
-              marker={<Icon className="h-4 w-4" aria-hidden />}
+              marker={<Icon className="h-5 w-5" aria-hidden />}
               label={p.label}
               detail={p.detail}
             />

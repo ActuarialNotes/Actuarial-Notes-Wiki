@@ -65,7 +65,10 @@ interface ReadRow {
 export async function fetchReadConcepts(userId: string): Promise<ReadConcept[] | null> {
   try {
     const { data, error } = await supabase.from('user_read_concepts').select('concept_name, read_at').eq('user_id', userId)
-    if (error) return null
+    if (error) {
+      console.error('read marks: could not be read from the account:', error.message)
+      return null
+    }
     return ((data ?? []) as ReadRow[]).map(r => ({ name: r.concept_name, readAt: Date.parse(r.read_at) || Date.now() }))
   } catch {
     return null
@@ -76,7 +79,7 @@ export async function fetchReadConcepts(userId: string): Promise<ReadConcept[] |
 export async function pushReadConcepts(userId: string, marks: readonly ReadConcept[]): Promise<void> {
   if (marks.length === 0) return
   try {
-    await supabase.from('user_read_concepts').upsert(
+    const { error } = await supabase.from('user_read_concepts').upsert(
       marks.map(m => ({
         user_id: userId,
         concept_key: key(m.name),
@@ -85,6 +88,7 @@ export async function pushReadConcepts(userId: string, marks: readonly ReadConce
       })),
       { onConflict: 'user_id,concept_key', ignoreDuplicates: true },
     )
+    if (error) console.error('read marks: could not be saved to the account:', error.message)
   } catch { /* offline: the union on the next sign-in sends it */ }
 }
 

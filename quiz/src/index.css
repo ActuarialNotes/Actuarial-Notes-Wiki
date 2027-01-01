@@ -2892,7 +2892,8 @@ summary .katex-display,
 }
 /* An exam added (components/switcher/ExamAddedCover.tsx): its art draws in band
    by band over the whole screen, each one's delay set on it, then the logo and
-   the name settle in. The way out is the component's, since it is measured. */
+   the name settle in, and last its two buttons. Until they arrive they are
+   hidden and can't be pressed: they land where "Add Exam P" was. The way out is the component's, since it is measured. */
 .exam-added { animation: exam-added-fade 120ms ease-out backwards; }
 .cover-draw { animation: cover-draw-settle 900ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
 .cover-draw > path { animation: cover-draw-band 340ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
@@ -2903,11 +2904,16 @@ summary .katex-display,
 }
 .exam-added-logo { animation: exam-added-rise 420ms cubic-bezier(0.34, 1.56, 0.64, 1) 260ms backwards; }
 .exam-added-name { animation: exam-added-rise 420ms cubic-bezier(0.2, 0.7, 0.2, 1) 340ms backwards; }
+.exam-added-foot {
+  background: linear-gradient(180deg, transparent, rgb(0 0 0 / 0.75) 55%);
+  animation: exam-added-foot 360ms cubic-bezier(0.2, 0.7, 0.2, 1) 760ms backwards;
+}
+@keyframes exam-added-foot { from { opacity: 0; visibility: hidden; transform: translateY(18px); } }
 @keyframes exam-added-fade { from { opacity: 0; } }
 @keyframes exam-added-rise { from { opacity: 0; transform: translateY(18px) scale(0.9); } }
 @keyframes cover-draw-settle { from { transform: scale(1.14); } }
 @keyframes cover-draw-band { from { opacity: 0; transform: translateY(110px); } }
-/* The store plays nothing for a reader who asked for less motion; this is for one already running. */
+/* A reader who asked for less motion gets the same screen, still. */
 @media (prefers-reduced-motion: reduce) {
   .exam-added, .exam-added *, .cover-draw, .cover-draw > path { animation: none; }
 }

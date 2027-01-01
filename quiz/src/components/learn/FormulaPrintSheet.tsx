@@ -7,7 +7,23 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { FormulaLabel, FormulaTex } from '@/components/learn/FormulaTex'
-import type { SheetObjective } from '@/lib/formulaSheet'
+import type { SheetFormula, SheetObjective } from '@/lib/formulaSheet'
+
+/** A name whose hyphenated words stay on one line: "m-thly" reads wrong in halves. */
+function WholeWords({ text }: { text: string }) {
+  return <>{text.split(/(\S*-\S*)/).map((part, i) => (i % 2 ? <span key={i} className="whitespace-nowrap">{part}</span> : part))}</>
+}
+
+/** A concept's formulas in runs, one for each section heading they are under. */
+function runsOf(formulas: readonly SheetFormula[]) {
+  const runs: { section: string; formulas: SheetFormula[] }[] = []
+  for (const f of formulas) {
+    const last = runs[runs.length - 1]
+    if (last && last.section === f.section) last.formulas.push(f)
+    else runs.push({ section: f.section, formulas: [f] })
+  }
+  return runs
+}
 
 /** A CSS string literal, for the page's margin boxes. */
 const cssString = (text: string) => `"${text.replace(/["\\\n]/g, ' ')}"`
@@ -32,10 +48,12 @@ export function FormulaPrintSheet({ title, choice, objectives, leftOff, onReady 
         const math = box.firstElementChild as HTMLElement | null
         if (!math) continue
         math.style.fontSize = ''
+        // Its own box is as wide as it is, so it is held to the line it sits on.
+        const line = box.parentElement!
         // A long formula breaks at its operators; only what still runs past the
         // column (a wide fraction) is shrunk, in steps, since a smaller size
         // breaks in other places.
-        for (let size = 0.95; size > 0.4 && box.scrollWidth > box.clientWidth; size -= 0.05) {
+        for (let size = 0.95; size > 0.4 && box.scrollWidth > line.clientWidth; size -= 0.05) {
           math.style.fontSize = `${size}em`
         }
       }
@@ -61,14 +79,17 @@ export function FormulaPrintSheet({ title, choice, objectives, leftOff, onReady 
       <div className="formula-print-columns">
         {objectives.map(o => (
           <section key={o.name}>
-            <h2 data-objective={o.name}>{o.name}{o.weight && <span> {o.weight}</span>}</h2>
+            <h2 data-objective={o.name}><WholeWords text={o.name} />{o.weight && <span className="formula-print-weight"> {o.weight}</span>}</h2>
             {o.concepts.map(c => (
-              <div key={c.name}>
-                <h3>{c.name}</h3>
-                {c.formulas.map((f, i) => (
+              <div key={c.name} className="formula-print-card">
+                <h3><WholeWords text={c.name} /></h3>
+                {runsOf(c.formulas).map((run, i) => (
                   <div key={i}>
-                    {f.section && f.section !== c.formulas[i - 1]?.section && <p><FormulaLabel text={f.section} /></p>}
-                    <div className="formula-print-tex"><FormulaTex tex={f.tex} /></div>
+                    {run.section && <p><FormulaLabel text={run.section} /></p>}
+                    {/* Short formulas share a line where they fit. */}
+                    <div className="formula-print-run">
+                      {run.formulas.map((f, j) => <div key={j} className="formula-print-tex"><FormulaTex tex={f.tex} /></div>)}
+                    </div>
                   </div>
                 ))}
               </div>

@@ -3433,7 +3433,7 @@ tr.fc-current { outline-offset: -2px; }
   left: -10000px;
   top: 0;
   --fp: 10pt; /* SCREEN_SCALE in lib/formulaPdf.ts */
-  width: calc(58 * 2.834646 * var(--fp));
+  width: calc(60 * 2.834646 * var(--fp)); /* COLUMN_WIDTH there */
   visibility: hidden;
   color: #000;
   font-family: Helvetica, Arial, sans-serif;
@@ -3446,16 +3446,20 @@ tr.fc-current { outline-offset: -2px; }
 .formula-print-title b { font-size: calc(13 * var(--fp)); }
 .formula-print-brand { margin-left: auto; font-size: calc(10.5 * var(--fp)); font-weight: 700; white-space: nowrap; }
 .formula-print-brand img { display: inline-block; height: calc(13 * var(--fp)); width: calc(13 * var(--fp)); margin-right: calc(4 * var(--fp)); vertical-align: -22%; }
-.formula-print h2 { font-size: calc(10.5 * var(--fp)); font-weight: 700; border-bottom: calc(0.7 * var(--fp)) solid #000; padding: calc(4 * var(--fp)) 0 calc(2 * var(--fp)); break-after: avoid; }
-.formula-print h2 span { font-weight: 400; white-space: nowrap; }
-.formula-print h3 { font-size: calc(9 * var(--fp)); font-weight: 700; margin-top: calc(6 * var(--fp)); break-after: avoid; }
-.formula-print p { margin-top: calc(2 * var(--fp)); break-after: avoid; }
-.formula-print-tex { padding: calc(1.8 * var(--fp)) 0; break-inside: avoid; }
+.formula-print h2 { font-size: calc(11.5 * var(--fp)); font-weight: 700; line-height: 1.2; margin: calc(14 * var(--fp)) 0 calc(5 * var(--fp)); padding: 0 calc(6 * var(--fp)); break-after: avoid; }
+.formula-print section:first-child h2 { margin-top: 0; }
+.formula-print-weight { margin-left: calc(2 * var(--fp)); font-size: calc(9 * var(--fp)); font-weight: 400; white-space: nowrap; }
+/* A concept is a card. The PDF reads its colour, corners and padding from here. */
+.formula-print-card { margin-top: calc(4 * var(--fp)); padding: calc(4.5 * var(--fp)) calc(6 * var(--fp)) calc(2.5 * var(--fp)); border-radius: calc(5 * var(--fp)); background: #f3f3f4; break-inside: avoid; -webkit-box-decoration-break: clone; box-decoration-break: clone; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.formula-print h3 { font-size: calc(9 * var(--fp)); font-weight: 700; line-height: 1.2; margin-bottom: calc(1.5 * var(--fp)); break-after: avoid; }
+.formula-print p { font-size: calc(7.5 * var(--fp)); margin-top: calc(4 * var(--fp)); break-after: avoid; }
+.formula-print-run { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: calc(16 * var(--fp)); }
+.formula-print-tex { max-width: 100%; min-width: 0; padding: calc(2 * var(--fp)) 0; break-inside: avoid; }
 .formula-print .katex { font-size: 1.05em; }
 @media print {
-  @page formulas { margin: 12mm 12mm 14mm; }
+  @page formulas { margin: 12mm; }
   body.prints-formula-sheet { background: #fff; }
   body.prints-formula-sheet > *:not(.formula-print) { display: none !important; }
   .formula-print { --fp: 1pt; position: static; width: auto; visibility: visible; page: formulas; background: #fff; color-scheme: light; }
-  .formula-print-columns { columns: 3; column-gap: 6mm; column-rule: 0.5pt solid #bbb; }
+  .formula-print-columns { columns: 3; column-gap: 3mm; }
 }

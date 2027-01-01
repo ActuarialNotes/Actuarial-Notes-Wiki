@@ -117,7 +117,7 @@ test("the browser's own Print prints the sheet alone, every page of it", async (
 
   // Nothing is wider than its column.
   const wide = await page.locator('.formula-print-tex').evaluateAll(boxes =>
-    boxes.filter(b => b.scrollWidth > b.clientWidth).length)
+    boxes.filter(b => b.scrollWidth > b.parentElement!.clientWidth).length)
   expect(wide).toBe(0)
 
   await page.emulateMedia({ media: 'print' })

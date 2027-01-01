@@ -1970,6 +1970,9 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 
 ## Appendix B: Revision history
 
+- **2027-01-01, an added exam's cover holds and offers a study plan (X20).** The maintainer's
+  request: **Generate study plan** (shown but not pressable without Pro) and **Stay here**. Pro's
+  two plan questions moved after it. Style guide §14.6.
 - **2026-12-29, the credential path takes the cover look (X20).** The maintainer's request: a
   designation's page is the grey ground, with a filled card for each stage. Style guide §13.7.
 - **2026-12-29, an added exam opens with its cover (X20).** The maintainer's request: the exam's

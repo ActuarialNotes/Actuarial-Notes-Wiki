@@ -1783,12 +1783,16 @@ takes its classes from `components/today/todayLook.ts`, so the screen is one loo
   An exam not chosen yet gets `coverMotifFor(examKey)`.
 - **An exam added opens with its cover** (`components/switcher/ExamAddedCover.tsx`, timed by
   `stores/examAdded.ts`). The art draws in band by band over the whole screen, with the exam's
-  logo and name (1.1s), then folds up onto the cover of Today or Practice (0.64s), landing on the
-  same picture. The fold is one unbroken ease and not §9's smear cut, which reads as a snap on
-  art that fills the screen (the maintainer, 2026-12-29). On a wide screen, or with a popup still open (the study plan
-  forming, *Go to Today*), it fades. A tap, Escape, Enter or Space ends it, and a reader who
-  asked for less motion doesn't see it. It is longer than §9's 700ms because it plays once an
-  exam. The date card on a question page and on Today (`ExamDateAsk`) doesn't play it: the reader
+  logo, its name and *is added*, and **holds** (the maintainer, 2027-01-01) until the reader picks
+  one of two buttons at its foot: **Generate study plan**, filled, which goes on to the plan's own
+  questions and is drawn with the Pro tag but can't be pressed without Pro; or **Stay here**,
+  outlined, which folds the art up onto the cover of Today or Practice (0.64s), landing on the
+  same picture. The buttons arrive last and can't be pressed before they do, because they land
+  where *Add Exam P* was. The fold is one unbroken ease and not §9's smear cut, which reads as a snap on
+  art that fills the screen (the maintainer, 2026-12-29). On a wide screen, over the plan's questions,
+  or on any other page the exam was added from, it fades. Escape and the browser's Back stay; a
+  tap on the art does nothing. A reader who asked for less motion gets the same screen, still.
+  The date card on a question page and on Today (`ExamDateAsk`) doesn't play it: the reader
   is in the middle of something.
 - **Red and green exams.** On Exam 9 the step tiles and the days studied are red, on the same
   screen as the Analytics chart's red. Not looked at in the app yet: if a red Fix mistakes tile

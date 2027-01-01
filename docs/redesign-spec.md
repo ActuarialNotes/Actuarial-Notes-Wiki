@@ -415,6 +415,8 @@ reader's exams are `exam_progress` rows, as now (`contexts/ExamProgress`).
    tables (`data/examSittings.ts`), "Another date" and "Not sure yet". Dates are transcribed,
    never constructed; an exam with no sittings on file offers only the last two. Confirming
    adds the exam, makes it the exam in focus and lands on Today in its first-day state.
+   *(Since 2027-01-01 the added exam's cover holds the screen first, with **Generate study plan**
+   and **Stay here**: style guide §14.6.)*
 
 "Edit" (R10) and the desktop form (a popover from the rail) are not drawn.
 

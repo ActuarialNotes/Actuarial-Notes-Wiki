@@ -1,5 +1,5 @@
 // Learn's exam page (docs/redesign-spec.md §7.1): the header (subject and
-// format, the syllabus bar, the official syllabus and the dates), the row
+// format, the syllabus bar, the official syllabus, the dates and the formula sheet), the row
 // about the exam, each learning objective as a card, and the rows at the foot.
 //
 // What it draws is `lib/examPage.ts`: the page's own markdown, read. The
@@ -31,6 +31,7 @@ import { ExamSittingInfoButton } from '@/components/wiki/ExamSittingInfoButton'
 import { FactCheckDialog } from '@/components/FactCheckBadge'
 import { FloatingSearchBack } from '@/components/FloatingSearchBar'
 import { FOCUS_DIM, ObjectiveCard, type PillState } from '@/components/learn/ObjectiveCard'
+import { FormulaSheetButton } from '@/components/learn/FormulaSheetButton'
 import { PracticeButton } from '@/components/learn/PracticeButton'
 import { SyllabusBar } from '@/components/today/TodayTiles'
 import { useExamProgress } from '@/contexts/examProgress'
@@ -45,7 +46,6 @@ import { useYourPath } from '@/stores/yourPath'
 import { examPageIdFromFile, examProgressKeyFromFile, examQuizTopic } from '@/lib/examMenu'
 import { examNoteRows, objectiveOf, objectiveWalk, parseExamPage, stopOf, type ObjectivePill } from '@/lib/examPage'
 import { examStatus } from '@/lib/examStatus'
-import { FORMULA_SHEET_ROUTE } from '@/lib/formulaSheet'
 import { FACT_CHECK_UI_ENABLED } from '@/lib/featureFlags'
 import { buildMasteryLookup, resolveConceptState } from '@/lib/conceptMatch'
 import { objectivePracticeUrl, questionCountLabel } from '@/lib/practiceLaunch'
@@ -203,7 +203,7 @@ function WikiExamPage() {
 
   const page = useMemo(() => (content ? parseExamPage(content) : null), [content])
 
-  // The Formula sheet row, and no row for an exam with no formulas.
+  // The Formula sheet button, and no button for an exam with no formulas.
   const formulas = formulaCounts[examFileName] ?? 0
 
   // The page's own `# ` heading, with the examining-body suffix the vault
@@ -620,7 +620,7 @@ function WikiExamPage() {
       {page && (
         <>
           {/* On a phone the header is the exam's cover (style guide §14.7): the top row in
-              glass, then the title, the syllabus and the two buttons, all over the picture. */}
+              glass, then the title, the syllabus and the buttons, all over the picture. */}
           {phone ? (
             <Cover
               seed={progressKey}
@@ -661,6 +661,7 @@ function WikiExamPage() {
             <div className="cover-actions flex flex-wrap gap-2.5">
               <ExamSyllabusButton examId={wikiExamId} examLabel={title} labelled />
               <ExamSittingInfoButton progressKey={progressKey} wikiExamId={wikiExamId} examLabel={title} labelled />
+              <FormulaSheetButton examFile={examFileName} formulas={formulas} />
             </div>
               </header>
             </Cover>
@@ -695,6 +696,7 @@ function WikiExamPage() {
             <div className="cover-actions flex flex-wrap gap-2.5">
               <ExamSyllabusButton examId={wikiExamId} examLabel={title} labelled />
               <ExamSittingInfoButton progressKey={progressKey} wikiExamId={wikiExamId} examLabel={title} labelled />
+              <FormulaSheetButton examFile={examFileName} formulas={formulas} />
             </div>
           </header>
           )}
@@ -756,13 +758,6 @@ function WikiExamPage() {
                   />
                 </div>
               </FootRow>
-            )}
-            {formulas > 0 && (
-              <Link to={`${FORMULA_SHEET_ROUTE}/${slug}`} className={FOOT_LINK} data-testid="exam-formula-sheet">
-                <span className="min-w-0 flex-1">Formula sheet</span>
-                <span className="font-bold tabular-nums">{formulas}</span>
-                <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
-              </Link>
             )}
             {notes.foot.map(note => (
               <FootRow key={note.title} label={note.title} open={openRow === note.title} onToggle={() => toggleRow(note.title)}>

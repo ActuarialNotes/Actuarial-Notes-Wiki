@@ -1311,7 +1311,7 @@ Built with Phase D (`docs/redesign-spec.md` §7), in `components/learn/`:
   and 52px in the reader's foot, with a count set lighter beside its label.
 - **The read mark** (`ReadMark.tsx`): a disc filled with the correct answer's green, its tick in
   the ground colour, for a concept whose Comprehension Check the reader got right. Right answers
-  earn it, so it takes their green. After the concept's name (24px), on its pill (18px), in the
+  earn it, so it takes their green. After the concept's name on its own page (24px; never in the reader's header), on its pill (18px), in the
   foot (28px) and at the end of the check (80px).
 - **A labelled header button** (`LABELLED_HEADER_BUTTON` in `ExamSyllabusButton.tsx`): 44px,
   outlined in the text colour, an icon and its words.

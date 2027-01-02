@@ -78,6 +78,8 @@ test.describe('comprehension check', () => {
     }
     await expect(check.getByTestId('comprehension-next')).toHaveText('Finish')
     await page.keyboard.press('Escape')
-    await expect(reader.getByTestId('read-mark')).toHaveCount(2)
+    // In the foot alone: the reader's header does not repeat it.
+    await expect(reader.getByTestId('read-mark')).toHaveCount(1)
+    await expect(reader.getByTestId('comprehension-open').getByTestId('read-mark')).toBeVisible()
   })
 })

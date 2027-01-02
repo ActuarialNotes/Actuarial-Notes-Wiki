@@ -39,8 +39,9 @@ paths:
   by its explanation. Closed part way, the button reads "1 of 3" and takes the check up again (for
   the visit, in memory). A missed one comes round again, and once all three are right the page is
   **read** (`hooks/useReadConcepts.ts`): a green disc with a tick (`components/learn/ReadMark.tsx`)
-  after the title on the page and in the reader, in the foot in place of the word Check, and on the
-  concept's pill on the exam page. While the sheet is up the reader leaves Escape and the arrows to it. The questions are
+  after the title on the concept's own page (not in the reader's header, where the foot's is enough:
+  the maintainer, 2027-01-02), in the foot in place of the word Check, and on the concept's pill on
+  the exam page. While the sheet is up the reader leaves Escape and the arrows to it. The questions are
   `comprehension-questions/<exam-id>/*.md` (the `concept-comprehension-questions` skill), in the
   question bank's format and outside the bank, built as `virtual:comprehension-questions` (a chunk
   per exam folder behind an index of concepts). A check moves no level and records nothing but

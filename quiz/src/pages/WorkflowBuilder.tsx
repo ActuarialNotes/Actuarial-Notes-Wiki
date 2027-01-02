@@ -13,7 +13,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronDown, ChevronLeft, ClipboardCopy, Copy, Eraser, Octagon, Trash2 } from 'lucide-react'
 import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { WorkflowEditor } from '@/components/workflow/WorkflowEditor'
-import { COVER_GLASS, CoverArt } from '@/components/ui/Cover'
+import { COVER_GLASS, COVER_GROUND, CoverArt } from '@/components/ui/Cover'
 import { AREA_ICON } from '@/components/workflow/toolIcons'
 import { GROUND } from '@/components/ui/OutlineCard'
 import { ConceptPopup } from '@/components/wiki/ConceptPopup'
@@ -136,12 +136,12 @@ function Header({
   // The bar is a strip of the workflow's own cover: the picture on its card in the library.
   const area = useMemo(() => workflowArea(workflow), [workflow])
   const AreaIcon = AREA_ICON[area]
-  const glass = cn(COVER_GLASS, 'inline-flex h-11 shrink-0 items-center justify-center rounded-full text-white transition-colors hover:bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white')
+  const glass = cn(COVER_GLASS, 'inline-flex h-11 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring')
   return (
-    <header className="sticky top-0 z-30 shrink-0 bg-black text-white" data-testid="workflow-header">
+    <header className={cn(COVER_GROUND, 'sticky top-0 z-30 shrink-0')} data-testid="workflow-header">
       <div className="absolute inset-0 overflow-hidden" aria-hidden>
         <CoverArt seed={workflow.title} motif={AREA_LOOK[area].motif} hue={AREA_LOOK[area].hue} />
-        <div className="absolute inset-0 bg-black/45" />
+        <div className="absolute inset-0 bg-white/45 dark:bg-black/45" />
       </div>
       <div className="relative flex h-14 items-center gap-2 px-3">
         <button
@@ -163,12 +163,12 @@ function Header({
             onClick={() => setMenuOpen(v => !v)}
             aria-haspopup="dialog"
             aria-expanded={menuOpen}
-            className="flex max-w-full items-center gap-1 rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="flex max-w-full items-center gap-1 rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             data-testid="workflow-title"
           >
             <span className="min-w-0">
               <span className="block truncate text-[17px] font-bold leading-tight tracking-tight">{workflow.title}</span>
-              <span className="block truncate text-[13px] tabular-nums text-white/90" data-testid="workflow-tally">
+              <span className="block truncate text-[13px] tabular-nums" data-testid="workflow-tally">
                 {workflow.steps.length} {workflow.steps.length === 1 ? 'step' : 'steps'}
               </span>
             </span>

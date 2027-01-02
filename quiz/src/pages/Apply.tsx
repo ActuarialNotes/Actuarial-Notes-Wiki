@@ -305,7 +305,7 @@ export default function Apply() {
   return (
     <div className={cn(GROUND, family.className, 'min-h-dvh')} style={family.style}>
       <div className="mx-auto flex max-w-xl flex-col gap-2.5 px-3 pb-24 sm:px-6 lg:pt-10" data-arrive="cascade">
-        <PlaceCover title="Apply" className="mb-2.5 lg:px-2" />
+        <PlaceCover title="Apply" className="mb-2.5" />
         {/* Projects is open to approved accounts alone (lib/projectsAccess.ts); everyone else keeps the Coming soon card.
             A cohort's team project is a project too, so it is a row inside the card. */}
         {TEAM_PROJECTS_ENABLED && projects

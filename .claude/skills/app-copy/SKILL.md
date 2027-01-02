@@ -70,6 +70,7 @@ One thing, one name. Use these exactly.
 | The day's work on Today | the **session** ("today's session", "your daily session"); free for every account | Today's Study Plan (that is Pro's plan, which paces the session to the exam date) |
 | The one exam every place opens on | the **exam in focus** in docs and code; on screen it is never named: the control shows the exam ("Exam P") and the sheet is **Your exams** | active exam, current exam, selected exam |
 | Taking an exam on | **Add an exam** (the screen and the row), **Add Exam P** (the button for one exam); an exam on the list is **Added** | Track, Follow, Enrol, Start studying |
+| An exam just added, over its cover | **Exam P is added**, with **Generate study plan** (Pro's; shown with the Pro tag and disabled without it) and **Stay here** | Continue, Go to Today, Create plan, Not now |
 | The date question | **When is your exam?**, with **Another date** and **Not sure yet** | Target date, Sitting, Exam window (as the question) |
 | Every exam, on Resources and the Store | **All exams**, beside the exam's own name on one switch | Everything, Any exam, All |
 | The sheet's Edit actions | **Change date**, **Mark as passed**, **Remove** | Delete, Complete, Archive |
@@ -226,6 +227,16 @@ By screen: **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12
 - 2027-01-02 · Today, the squares under the bar · *Not yet reviewed.* A level square for each concept
   that moved today has no caption. A screen reader hears "Concepts that levelled up or earned points
   today", then each concept's name and level.
+- 2027-01-02 · Jobs, the list · *Not yet reviewed.* Under Nearest the list has two headings, "Near
+  Chicago" (the reader's city, by its name) and "Further away". A row's day is "Dec 28" (was "Posted
+  Dec 28"), and "Saved 0" and "Applied 0" are "Saved" and "Applied". The sort's accessible name is
+  "Sorted by Nearest. Change the order".
+  → A heading says a fact once for its rows; a row doesn't repeat it.
+- 2027-01-01 · An added exam's cover · *The maintainer asked for a "generate plan" primary button, "if
+  not [Pro] still show but can't click", and "stay here" as the secondary.* **Generate study plan**,
+  **Stay here**, under "Exam P is added". The plan's last question ends on **Generate study plan**
+  too (was "Add Exam P"). → An exception to leaving out what a reader can't act on: this one
+  locked button is shown on purpose.
 - 2026-12-30 · Workflows, starting from a file · *Not yet reviewed.* An empty workflow: "Start with your
   data" (was "What do you want to work out?"), "Choose a CSV, or paste cells copied from a spreadsheet.",
   **Start without a file**, "Search every calculation". The file: "A claims triangle", "3 accident years,

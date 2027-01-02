@@ -18,8 +18,8 @@ const PX_TO_PT = 0.75 / SCREEN_SCALE
 
 const MM = 72 / 25.4
 const COLUMNS = 3
-const COLUMN_WIDTH = 58 * MM
-const MARGIN = { side: 12 * MM, top: 12 * MM, bottom: 14 * MM }
+const COLUMN_WIDTH = 60 * MM /* `.formula-print` in index.css */
+const MARGIN = { side: 12 * MM, top: 12 * MM, bottom: 12 * MM }
 /** The room the title takes at the top of page 1. */
 const TITLE_HEIGHT = 26
 /** Where Letter is the everyday paper; A4 everywhere else. */
@@ -29,20 +29,40 @@ export const paperFor = (country: string): 'letter' | 'a4' => (LETTER.has(countr
 
 // ── Columns and pages ────────────────────────────────────────────────────────
 
-/** A formula with the headings over it, which are never split from it: where it runs from and to down the sheet. */
-export interface Extent { top: number; bottom: number }
+/** A line of formulas with the headings over it, which are never split from it: where it runs from and to down the sheet. */
+export interface Extent {
+  top: number
+  bottom: number
+  /** The concept's card it is part of. */
+  card?: number
+  /** Not the card's first: the room its name takes again, over this line, at the top of a column. */
+  lead?: number
+  /** Not the card's last: the card's padding under this line, at the foot of a column. */
+  tail?: number
+}
 export interface Placed { index: number; page: number; column: number; y: number }
 
-/** Fills columns of these heights in order. The gap between two blocks is kept, except at a column's top. */
-function fill(blocks: readonly Extent[], from: number, height: (column: number) => number) {
+/** A card up to this share of a column is never split between two. */
+const KEEP_WHOLE = 0.35
+
+/**
+ * Fills columns of these heights in order. The gap between two blocks is kept,
+ * except at a column's top. A card no taller than `keep` moves whole to the next column.
+ */
+function fill(blocks: readonly Extent[], from: number, height: (column: number) => number, keep: number) {
   const out: { index: number; column: number; y: number }[] = []
   let column = 0
-  let start = blocks[from]?.top ?? 0
+  const topOf = (block: Extent) => block.top - (block.lead ?? 0)
+  const cardEnd = new Map<number, number>()
+  for (const block of blocks) if (block.card !== undefined) cardEnd.set(block.card, block.bottom)
+  let start = blocks[from] ? topOf(blocks[from]!) : 0
   for (let index = from; index < blocks.length; index++) {
     const block = blocks[index]!
-    if (block.bottom - start > height(column) && block.top > start) {
+    const whole = block.card !== undefined && block.lead === undefined ? cardEnd.get(block.card)! : Infinity
+    const end = whole - block.top <= keep ? whole : block.bottom + (block.tail ?? 0)
+    if (end - start > height(column) && topOf(block) > start) {
       column++
-      start = block.top
+      start = topOf(block)
     }
     out.push({ index, column, y: block.top - start })
   }
@@ -51,8 +71,9 @@ function fill(blocks: readonly Extent[], from: number, height: (column: number) 
 
 /** Places every block, `columns` to a page, the last page's columns evened out. */
 export function placeBlocks(blocks: readonly Extent[], firstHeight: number, height: number, columns = COLUMNS): Placed[] {
+  const keep = height * KEEP_WHOLE
   const heightOf = (column: number) => (column < columns ? firstHeight : height)
-  const placed = fill(blocks, 0, heightOf).map(p => ({ ...p, page: Math.floor(p.column / columns), column: p.column % columns }))
+  const placed = fill(blocks, 0, heightOf, keep).map(p => ({ ...p, page: Math.floor(p.column / columns), column: p.column % columns }))
   const last = placed[placed.length - 1]
   if (!last) return []
   const from = placed.findIndex(p => p.page === last.page)
@@ -60,10 +81,20 @@ export function placeBlocks(blocks: readonly Extent[], firstHeight: number, heig
   let high = heightOf(last.page * columns)
   for (let i = 0; i < 24; i++) {
     const mid = (low + high) / 2
-    if (fill(blocks, from, () => mid).at(-1)!.column < columns) high = mid
+    if (fill(blocks, from, () => mid, keep).at(-1)!.column < columns) high = mid
     else low = mid
   }
-  return [...placed.slice(0, from), ...fill(blocks, from, () => high).map(p => ({ ...p, page: last.page }))]
+  return [...placed.slice(0, from), ...fill(blocks, from, () => high, keep).map(p => ({ ...p, page: last.page }))]
+}
+
+/** The sheet's size on the page, tried in turn. */
+const SCALES = [1, 0.98, 0.96, 0.94]
+
+/** Places every block, a little smaller where that saves a page. The places are in the blocks' own units. */
+export function placeToFit(blocks: readonly Extent[], firstHeight: number, height: number): { placed: Placed[]; scale: number } {
+  const tries = SCALES.map(scale => ({ placed: placeBlocks(blocks, firstHeight / scale, height / scale), scale }))
+  const pages = tries.map(t => t.placed.at(-1)?.page ?? 0)
+  return tries[pages.indexOf(Math.min(...pages))]!
 }
 
 // ── A path's outline ─────────────────────────────────────────────────────────
@@ -267,59 +298,113 @@ export async function makeFormulaPdf({ sheet, title, choice, url, paper }: Formu
   const origin = sheet.getBoundingClientRect()
   const ascentOf = ascentReader()
 
-  // A formula takes the headings over it with it.
+  // Each concept's card, and its name, which is drawn again where the card runs on into another column.
+  const cards = [...sheet.querySelectorAll<HTMLElement>('.formula-print-card')].map(el => {
+    const style = getComputedStyle(el)
+    const rect = el.getBoundingClientRect()
+    const name = el.querySelector('h3')!
+    return {
+      el,
+      top: (rect.top - origin.top) * PX_TO_PT,
+      bottom: (rect.bottom - origin.top) * PX_TO_PT,
+      padding: parseFloat(style.paddingBottom) * PX_TO_PT,
+      radius: parseFloat(style.borderTopLeftRadius) * PX_TO_PT,
+      fill: (style.backgroundColor.match(/\d+/g) ?? []).slice(0, 3).map(Number) as [number, number, number],
+      lead: (name.getBoundingClientRect().bottom - rect.top + parseFloat(getComputedStyle(name).marginBottom)) * PX_TO_PT,
+      name: readMarks(name, ascentOf),
+    }
+  })
+  const cardOf = new Map<Element, number>(cards.map((c, i) => [c.el, i]))
+
+  // A line of formulas takes the headings over it with it.
   const groups: { extent: Extent; marks: Mark[]; objective?: string }[] = []
   let open: (typeof groups)[number] | null = null
   for (const el of sheet.querySelectorAll<HTMLElement>('h2, h3, p, .formula-print-tex')) {
     const rect = el.getBoundingClientRect()
-    if (!open) groups.push(open = { extent: { top: (rect.top - origin.top) * PX_TO_PT, bottom: 0 }, marks: [] })
-    open.extent.bottom = (rect.bottom - origin.top) * PX_TO_PT
+    const top = (rect.top - origin.top) * PX_TO_PT
+    const bottom = (rect.bottom - origin.top) * PX_TO_PT
+    // A formula beside the last one is on its line.
+    const before = el.previousElementSibling?.classList.contains('formula-print-tex') ? groups.at(-1) : undefined
+    if (!open && before && top < before.extent.bottom - 0.5) open = before
+    if (!open) groups.push(open = { extent: { top, bottom }, marks: [] })
+    open.extent.top = Math.min(open.extent.top, top)
+    open.extent.bottom = Math.max(open.extent.bottom, bottom)
+    const card = el.closest('.formula-print-card')
+    if (card) open.extent.card = cardOf.get(card)
     open.marks.push(...readMarks(el, ascentOf))
     if (el.dataset.objective) open.objective = el.dataset.objective
     if (el.classList.contains('formula-print-tex')) open = null
   }
+  // A card's first line starts at its top edge (or at the objective over it), and its last ends at its foot.
+  groups.forEach(({ extent }, i) => {
+    if (extent.card === undefined) return
+    const card = cards[extent.card]!
+    if (groups[i - 1]?.extent.card === extent.card) extent.lead = card.lead
+    else extent.top = Math.min(extent.top, card.top)
+    if (groups[i + 1]?.extent.card === extent.card) extent.tail = card.padding
+    else extent.bottom = card.bottom
+  })
 
   const doc = new jsPDF({ unit: 'pt', format: paper, compress: true })
   doc.setCharSpace(0)
   doc.setProperties({ title: `${title}: ${choice}`, author: BRAND, creator: BRAND })
   const logo = await loadLogo()
-  await embedFonts(doc, new Set(groups.flatMap(g => g.marks.flatMap(m => (m.kind === 'text' ? [m.font] : [])))))
+  const everyMark = [...groups.map(g => g.marks), ...cards.map(c => c.name)].flat()
+  await embedFonts(doc, new Set(everyMark.flatMap(m => (m.kind === 'text' ? [m.font] : []))))
 
   const width = doc.internal.pageSize.getWidth()
   const height = doc.internal.pageSize.getHeight()
-  const gutter = (width - 2 * MARGIN.side - COLUMNS * COLUMN_WIDTH) / (COLUMNS - 1)
   const columnHeight = height - MARGIN.top - MARGIN.bottom
   const topOf = (page: number) => MARGIN.top + (page === 0 ? TITLE_HEIGHT : 0)
-  const placed = placeBlocks(groups.map(g => g.extent), columnHeight - TITLE_HEIGHT, columnHeight)
+  const { placed, scale } = placeToFit(groups.map(g => g.extent), columnHeight - TITLE_HEIGHT, columnHeight)
+  // From the sheet's own points to the page's, and from its screen pixels.
+  const pt = (value: number) => value * scale
+  const px = (value: number) => value * PX_TO_PT * scale
+  const columnWidth = pt(COLUMN_WIDTH)
+  const gutter = (width - 2 * MARGIN.side - COLUMNS * columnWidth) / (COLUMNS - 1)
   const pages = (placed.at(-1)?.page ?? 0) + 1
   for (let i = 1; i < pages; i++) doc.addPage()
 
   const write = (line: string) => (doc.internal as unknown as { write: (s: string) => void }).write(line)
   const n = (value: number) => value.toFixed(3)
 
-  for (const { index, page, column, y } of placed) {
-    const { extent, marks, objective } = groups[index]!
-    doc.setPage(page + 1)
-    // The viewer cuts its page bar at these.
-    if (objective) doc.outline.add(null, objective, { pageNumber: page + 1 })
-    const left = MARGIN.side + column * (COLUMN_WIDTH + gutter)
-    const toX = (x: number) => left + (x - origin.left) * PX_TO_PT
-    const toY = (v: number) => topOf(page) + y + (v - origin.top) * PX_TO_PT - extent.top
+  const leftOf = (column: number) => MARGIN.side + column * (columnWidth + gutter)
+
+  // The cards first, under everything: one for each column a concept is in.
+  for (let i = 0; i < placed.length; i++) {
+    const first = placed[i]!
+    const { extent } = groups[first.index]!
+    if (extent.card === undefined) continue
+    const card = cards[extent.card]!
+    while (placed[i + 1]?.column === first.column && placed[i + 1]!.page === first.page && groups[placed[i + 1]!.index]!.extent.card === extent.card) i++
+    const last = placed[i]!
+    const end = groups[last.index]!.extent
+    const top = topOf(first.page) + pt(first.y + (extent.lead === undefined ? card.top - extent.top : -extent.lead))
+    const bottom = topOf(first.page) + pt(last.y + end.bottom - end.top + (end.tail ?? 0))
+    doc.setPage(first.page + 1)
+    doc.setFillColor(...card.fill).roundedRect(leftOf(first.column), top, columnWidth, bottom - top, pt(card.radius), pt(card.radius), 'F')
+    doc.setFillColor(0, 0, 0)
+  }
+
+  /** Draws what was read, `left` and `top` being where the sheet's own corner would fall. */
+  const draw = (marks: readonly Mark[], left: number, top: number) => {
+    const toX = (x: number) => left + px(x - origin.left)
+    const toY = (v: number) => top + px(v - origin.top)
     for (const mark of marks) {
       if (mark.kind === 'rule') {
-        doc.rect(toX(mark.box.x), toY(mark.box.y), mark.box.w * PX_TO_PT, mark.box.h * PX_TO_PT, 'F')
+        doc.rect(toX(mark.box.x), toY(mark.box.y), px(mark.box.w), px(mark.box.h), 'F')
       } else if (mark.kind === 'text') {
         setFont(doc, mark.font)
-        doc.setFontSize(mark.size * PX_TO_PT)
+        doc.setFontSize(px(mark.size))
         const text = fontUrl(mark.font) ? mark.text : latin(mark.text)
         // Set to the width the browser gave it: its Helvetica may be another face.
-        const spare = (mark.width * PX_TO_PT - doc.getTextWidth(text)) / text.length
+        const spare = (px(mark.width) - doc.getTextWidth(text)) / text.length
         doc.text(text, toX(mark.x), toY(mark.baseline), { charSpace: text.length > 1 ? spare : 0 })
       } else {
         const { clip, scaleX, scaleY } = mark
         if (clip.w <= 0 || clip.h <= 0) continue
-        const point = (px: number, py: number) => `${n(toX(mark.x + px * scaleX))} ${n(height - toY(mark.y + py * scaleY))}`
-        write(`q ${n(toX(clip.x))} ${n(height - toY(clip.y + clip.h))} ${n(clip.w * PX_TO_PT)} ${n(clip.h * PX_TO_PT)} re W n`)
+        const point = (x: number, y: number) => `${n(toX(mark.x + x * scaleX))} ${n(height - toY(mark.y + y * scaleY))}`
+        write(`q ${n(toX(clip.x))} ${n(height - toY(clip.y + clip.h))} ${n(px(clip.w))} ${n(px(clip.h))} re W n`)
         for (const [op, ...args] of mark.ops) {
           const points: string[] = []
           for (let i = 0; i < args.length; i += 2) points.push(point(args[i]!, args[i + 1]!))
@@ -327,6 +412,20 @@ export async function makeFormulaPdf({ sheet, title, choice, url, paper }: Formu
         }
         write('f Q')
       }
+    }
+  }
+
+  for (const [i, { index, page, column, y }] of placed.entries()) {
+    const { extent, marks, objective } = groups[index]!
+    doc.setPage(page + 1)
+    // The viewer cuts its page bar at these.
+    if (objective) doc.outline.add(null, objective, { pageNumber: page + 1 })
+    const top = topOf(page) + pt(y)
+    draw(marks, leftOf(column), top - pt(extent.top))
+    const before = placed[i - 1]
+    if (extent.lead !== undefined && (before?.column !== column || before.page !== page)) {
+      const card = cards[extent.card!]!
+      draw(card.name, leftOf(column), top - pt(extent.lead + card.top))
     }
   }
 
@@ -352,13 +451,6 @@ export async function makeFormulaPdf({ sheet, title, choice, url, paper }: Formu
   const printed = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
   for (let page = 0; page < pages; page++) {
     doc.setPage(page + 1)
-    const here = placed.filter(p => p.page === page)
-    const depth = Math.max(...here.map(p => p.y + groups[p.index]!.extent.bottom - groups[p.index]!.extent.top))
-    doc.setDrawColor(187).setLineWidth(0.5)
-    for (let c = 1; c <= Math.max(...here.map(p => p.column)); c++) {
-      const x = MARGIN.side + c * (COLUMN_WIDTH + gutter) - gutter / 2
-      doc.line(x, topOf(page), x, topOf(page) + depth)
-    }
     if (page === 0) {
       setFont(doc, HELVETICA.bold)
       doc.setFontSize(13).text(latin(title), MARGIN.side, MARGIN.top + 11)

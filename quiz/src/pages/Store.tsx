@@ -259,7 +259,7 @@ export default function Store() {
 
   return (
     <>
-      {/* On a phone the Store opens on a cover (style guide §14.7): the top row, the title and the search in glass. */}
+      {/* The Store opens on a cover (style guide §14.7). On a phone it runs to the edges and holds the search; a wide screen keeps its search bar above it. */}
       {phone ? (
         <PlaceCover title="Store" back={<HeaderBack back={back} restoreScroll testId="store-back" />}>
           <CoverSearch value={query} onChange={q => setParam('q', q || null)} placeholder="Search the Store" ariaLabel="Search the Store" />
@@ -269,9 +269,8 @@ export default function Store() {
       )}
       <div className={cn('container mx-auto max-w-5xl space-y-6 px-4 sm:px-6', phone ? 'pb-8 pt-4' : 'py-8')}>
         {/* The Resources page's title row: this exam, or every exam. */}
-        <header className={cn('flex items-center gap-2', phone && 'justify-end')}>
-          {!phone && <HeaderBack back={back} restoreScroll testId="store-back" />}
-          {!phone && <h1 className="-ml-1 min-w-0 flex-1 truncate text-2xl font-bold tracking-tight">Store</h1>}
+        {!phone && <PlaceCover title="Store" back={<HeaderBack back={back} restoreScroll testId="store-back" />} />}
+        <header className="flex items-center justify-end gap-2">
           {(exam || homeExam) && (
             <SegmentedControl
               label="Exams shown"

@@ -160,6 +160,8 @@ export interface CommunityMapProps {
   controlsClassName?: string
   /** Classes for the Back button's place, out of full screen. */
   backClassName?: string
+  /** The map stands for a place's cover (Jobs): its own buttons are a cover's glass, and a shade lies under whatever title the page lays over its top. */
+  glass?: boolean
   /**
    * A sheet lying over the map's foot (hooks/useStopSheet.ts): the map is drawn
    * centred in what the sheet leaves, followed frame by frame as it is pulled,
@@ -230,7 +232,9 @@ const KEY_PAN = 48
 const GLIDE_FROM = 0.12
 const GLIDE_HALF_MS = 160
 
-export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, crowd = NO_MARKS, selected = null, strong = null, onPickMark, sites = NO_SITES, onPickSite, focus = null, card = null, onClearFocus, onCollapse, mini = false, className, controlsClassName, backClassName, foot }: CommunityMapProps) {
+export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, crowd = NO_MARKS, selected = null, strong = null, onPickMark, sites = NO_SITES, onPickSite, focus = null, card = null, onClearFocus, onCollapse, mini = false, className, controlsClassName, backClassName, glass = false, foot }: CommunityMapProps) {
+  const surface = glass ? GLASS : CARD
+  const MAP_BUTTON = cn(MAP_BUTTON_SHAPE, surface, !glass && 'hover:bg-foreground/5')
   const boxRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const cardRef = useRef<HTMLDivElement>(null)
@@ -789,6 +793,8 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
         }}
       />
       {/* Before the buttons, so that a map dragged up carries the card under them. */}
+      {/* Standing for a place's cover (style guide §14.7): a shade in the ground's colour at the top, so a title laid over the map clears any label. */}
+      {glass && !full && <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-ground via-ground/60 to-transparent" data-testid="community-map-shade" />}
       {card && focus && (
         <div
           ref={cardRef}
@@ -815,7 +821,7 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
           onClick={onClearFocus}
           data-testid="community-map-back"
           style={full ? { top: 'max(10px, env(safe-area-inset-top))' } : undefined}
-          className={cn('absolute left-2.5 top-2.5 inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-card shadow-[var(--shadow-card)] pl-2.5 pr-3.5 text-sm font-bold hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', !full && backClassName)}
+          className={cn('absolute left-2.5 top-2.5 inline-flex h-9 items-center gap-1.5 rounded-full pl-2.5 pr-3.5 text-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', surface, !glass && 'hover:bg-foreground/5', !full && backClassName)}
         >
           <ArrowLeft className="h-4 w-4" strokeWidth={2.5} aria-hidden />
           {backTo}
@@ -859,7 +865,7 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
             <LocateFixed className="h-[18px] w-[18px]" strokeWidth={2.25} aria-hidden />
           </button>
         )}
-        <div className="flex flex-col overflow-hidden rounded-full border border-border bg-card shadow-[var(--shadow-card)]">
+        <div className={cn('flex flex-col overflow-hidden rounded-full', surface)}>
           <button
             type="button"
             onClick={() => zoomBy(1 / ZOOM_STEP)}
@@ -901,8 +907,11 @@ export function CommunityMap({ cities, home, radiusKm, marks, what, onPickCity, 
   )
 }
 
-const MAP_BUTTON =
-  'inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-card shadow-[var(--shadow-card)] hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+/** A button's surface over the map: a card's, or a cover's glass. */
+const CARD = 'border border-border bg-card shadow-[var(--shadow-card)]'
+const GLASS = 'cover-glass'
+const MAP_BUTTON_SHAPE =
+  'inline-flex h-9 w-9 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 const ZOOM_BUTTON =
   'inline-flex h-9 w-9 items-center justify-center hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-30'
 

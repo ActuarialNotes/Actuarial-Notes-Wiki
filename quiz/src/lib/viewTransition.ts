@@ -328,8 +328,9 @@ export function sheetInset(doc: Document | null = globalThis.document ?? null): 
   return main ? main.getBoundingClientRect().left : 0
 }
 
-/** The foot of the page's cover on the screen, 0 when it is scrolled away, or null when the page has none. */
+/** The foot of the page's cover on the screen, 0 when it is scrolled away, or null when the page has none. A wide screen's cover is a card on the page and moves with it, so it counts as none. */
 export function coverFoot(doc: Document | null = globalThis.document ?? null): number | null {
+  if (doc?.defaultView?.matchMedia?.('(min-width: 1024px)').matches) return null
   const cover = doc?.querySelector?.('.paper-chrome-cover')
   return cover ? Math.max(0, cover.getBoundingClientRect().bottom) : null
 }

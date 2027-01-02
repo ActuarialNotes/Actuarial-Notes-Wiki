@@ -16,7 +16,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { ChevronLeft, X } from 'lucide-react'
+import { X } from 'lucide-react'
 import { AREAS, decodeRunInput, toolBySlug, toolPath, toolSlug, type PracticeArea, type ToolSpec } from '@/lib/tools'
 import { searchTools } from '@/lib/toolSearch'
 import { CATALOGUE_AREAS, CATALOGUE_TOOLS } from '@/lib/toolCatalogue'
@@ -27,7 +27,7 @@ import { ApplyRow, Chevron } from '@/components/apply/ApplyParts'
 import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { LevelSquare } from '@/components/LevelSquare'
 import { GROUND, OUTLINE_ROW_RULE, OUTLINE_TILE } from '@/components/ui/OutlineCard'
-import { backLabel, useBack, usePageLabel, type Back } from '@/hooks/useBack'
+import { useBack, usePageLabel, type Back } from '@/hooks/useBack'
 import { useConceptLevels } from '@/hooks/useConceptLevels'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { useFlipList } from '@/hooks/useFlipList'
@@ -45,7 +45,6 @@ import { noteSticker } from '@/lib/stickerStore'
 import { STICKERS_ENABLED } from '@/lib/featureFlags'
 import { toolConcept, toolsForExam } from '@/lib/toolExam'
 import type { MasteryState } from '@/lib/mastery'
-import { RESTORE_SCROLL } from '@/lib/routeScrollMemory'
 import { cn } from '@/lib/utils'
 import { HeaderBack } from '@/components/nav/Places'
 import { PlaceCover } from '@/components/nav/PlaceCover'
@@ -132,7 +131,7 @@ function Catalogue() {
 
   return (
     <div className={cn(GROUND, 'min-h-dvh')}>
-      {/* On a phone Tools opens on a cover (style guide §14.7): the top row, the title and the search in glass. */}
+      {/* Tools opens on a cover (style guide §14.7). On a phone it runs to the edges and holds the search; a wide screen keeps its search bar above it. */}
       {phone ? (
         <PlaceCover title="Tools" back={<HeaderBack back={back} restoreScroll testId="tools-back" />}>
           <CoverSearch
@@ -154,20 +153,7 @@ function Catalogue() {
       )}
       <div ref={listRef} className="mx-auto max-w-xl px-5 pb-24 pt-2 sm:px-6">
         {phone && searching && <div className="pt-2"><ToolAreaPills query={query} area={area} onArea={a => setParam('area', a)} /></div>}
-        {!phone && <header className="-ml-3 flex items-center gap-1">
-          <Link
-            to={back.to}
-            state={RESTORE_SCROLL}
-            onClick={back.onLinkClick}
-            aria-label={backLabel(back)}
-            title={backLabel(back)}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            data-testid="tools-back"
-          >
-            <ChevronLeft className="h-[22px] w-[22px]" strokeWidth={2.5} aria-hidden />
-          </Link>
-          <h1 className="text-title font-bold">Tools</h1>
-        </header>}
+        {!phone && <PlaceCover title="Tools" className="mb-3 mt-6" back={<HeaderBack back={back} restoreScroll testId="tools-back" />} />}
         {/* One practice area, as a breadcrumb opens it: say so, with the way to every tool. */}
         {area && !searching && (
           <div className="flex flex-wrap gap-2 pt-3" data-testid="tool-area-filter">

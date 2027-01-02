@@ -10,7 +10,7 @@ import { AREA_LOOK, editedLabel, libraryWorkflows, toolsByArea, workflowArea, wo
 import { toolPath, type ToolSpec } from '@/lib/tools'
 import { Button } from '@/components/ui/button'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
-import { COVER_ACTION, COVER_GLASS, CoverArt } from '@/components/ui/Cover'
+import { COVER_ACTION, COVER_GLASS, COVER_GROUND, CoverArt } from '@/components/ui/Cover'
 import { FAMILY, familyStyle } from '@/lib/familyColor'
 import { AREA_ICON, toolIcon } from './toolIcons'
 import { cn } from '@/lib/utils'
@@ -109,8 +109,8 @@ export function WorkflowLibrary() {
 
   return (
     <div className={cn('min-h-screen', GROUND)}>
-      {/* The cover: dark in both themes, like the cover of a report. */}
-      <header className="relative isolate overflow-hidden bg-black text-white">
+      {/* The cover, like the cover of a report. */}
+      <header className={cn(COVER_GROUND, 'relative isolate overflow-hidden')}>
         <CoverArt seed="Workflows" motif="squeeze" hue={215} className="-z-20" />
         <div className="cover-shade pointer-events-none absolute inset-0 -z-10" aria-hidden />
         <div className="mx-auto flex min-h-[19rem] w-full max-w-5xl flex-col justify-between gap-8 px-4 pb-6 pt-3 sm:px-6">
@@ -120,10 +120,10 @@ export function WorkflowLibrary() {
           <div className="space-y-4">
             <div>
               <h1 className="text-[2.75rem] font-bold leading-none tracking-tight sm:text-[4rem]">Workflows</h1>
-              <p className="mt-2 max-w-[30ch] text-[17px] leading-snug text-white/90">Chain calculations together and run them on your own numbers.</p>
+              <p className="mt-2 max-w-[30ch] text-[17px] leading-snug">Chain calculations together and run them on your own numbers.</p>
             </div>
             <div className="flex flex-wrap gap-2.5">
-              <label className={cn(COVER_GLASS, 'flex h-[50px] min-w-[14rem] flex-1 items-center gap-2.5 rounded-2xl px-3.5 focus-within:ring-2 focus-within:ring-white/70')}>
+              <label className={cn(COVER_GLASS, 'flex h-[50px] min-w-[14rem] flex-1 items-center gap-2.5 rounded-2xl px-3.5 focus-within:ring-2 focus-within:ring-ring')}>
                 <Search className="h-5 w-5 shrink-0" aria-hidden />
                 <input
                   type="search"
@@ -131,7 +131,7 @@ export function WorkflowLibrary() {
                   onChange={e => setQuery(e.target.value)}
                   placeholder="Search workflows, calculations, data"
                   aria-label="Search workflows, calculations and data"
-                  className="h-full min-w-0 flex-1 bg-transparent text-[17px] text-white outline-none placeholder:text-white/75"
+                  className="h-full min-w-0 flex-1 bg-transparent text-[17px] outline-none placeholder:text-foreground/75"
                   data-testid="workflow-search"
                 />
               </label>
@@ -239,19 +239,19 @@ export function WorkflowLibrary() {
 
       {tool && (
         <Popup onClose={() => setTool(null)} labelledBy="workflow-browse-tool" className="overflow-hidden p-0">
-          <div className={cn(FAMILY, 'relative isolate overflow-hidden bg-black p-5 text-white')} style={hueOf(tool.area)}>
+          <div className={cn(FAMILY, COVER_GROUND, 'relative isolate overflow-hidden p-5')} style={hueOf(tool.area)}>
             <CoverArt seed={tool.name} motif={AREA_LOOK[tool.area].motif} hue={AREA_LOOK[tool.area].hue} className="-z-20" />
             <div className="cover-shade pointer-events-none absolute inset-0 -z-10" aria-hidden />
             <div className="flex items-start justify-between">
               <span className={cn(COVER_GLASS, 'flex h-11 w-11 items-center justify-center rounded-[14px]')}>
                 {createElement(toolIcon(tool), { className: 'h-[22px] w-[22px]', 'aria-hidden': true })}
               </span>
-              <button type="button" onClick={() => setTool(null)} aria-label="Close" className={cn(COVER_GLASS, 'inline-flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white')}>
+              <button type="button" onClick={() => setTool(null)} aria-label="Close" className={cn(COVER_GLASS, 'inline-flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring')}>
                 <X className="h-5 w-5" aria-hidden />
               </button>
             </div>
-            <PopupTitle id="workflow-browse-tool" className="mt-8 text-white">{tool.name}</PopupTitle>
-            <p className="mt-1 text-[17px] leading-snug text-white/90">{tool.answers}</p>
+            <PopupTitle id="workflow-browse-tool" className="mt-8">{tool.name}</PopupTitle>
+            <p className="mt-1 text-[17px] leading-snug">{tool.answers}</p>
           </div>
           <div className="space-y-2.5 p-5">
             <Button className="w-full" onClick={() => startTool(tool)} data-testid="workflow-browse-start">Start a workflow with {tool.name}</Button>
@@ -319,7 +319,7 @@ function TemplateTile({ template, onStart }: { template: WorkflowTemplate; onSta
       data-testid="workflow-template"
       data-template={template.id}
     >
-      <span className="relative isolate flex aspect-[16/10] w-full flex-col justify-between overflow-hidden bg-black p-4 text-white">
+      <span className={cn(COVER_GROUND, 'relative isolate flex aspect-[16/10] w-full flex-col justify-between overflow-hidden p-4')}>
         <CoverArt seed={template.title} motif={AREA_LOOK[area].motif} hue={AREA_LOOK[area].hue} className="-z-20" />
         <span className="cover-shade pointer-events-none absolute inset-0 -z-10" aria-hidden />
         <span className="flex items-start justify-between gap-2">
@@ -364,7 +364,7 @@ function WorkflowCard({ workflow, now, resolve }: { workflow: Workflow; now: num
 
   return (
     <div className={cn(FAMILY, OUTLINE_TILE, 'relative')} style={hueOf(area)} data-testid="workflow-card" data-workflow={workflow.id}>
-      <Link to={`/workflows/${workflow.id}`} className="relative isolate block h-[4.5rem] overflow-hidden rounded-t-[17px] bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label={`Open ${workflow.title}`} data-testid="workflow-card-open">
+      <Link to={`/workflows/${workflow.id}`} className={cn(COVER_GROUND, 'relative isolate block h-[4.5rem] overflow-hidden rounded-t-[17px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring')} aria-label={`Open ${workflow.title}`} data-testid="workflow-card-open">
         <CoverArt seed={workflow.title} motif={AREA_LOOK[area].motif} hue={AREA_LOOK[area].hue} />
       </Link>
       <span className={cn(ICON_FILLED, 'pointer-events-none absolute left-4 top-[3.25rem] h-10 w-10 rounded-xl shadow-md')}><Icon className="h-5 w-5" aria-hidden /></span>

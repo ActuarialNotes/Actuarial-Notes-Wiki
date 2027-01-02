@@ -42,7 +42,7 @@ export function DaysLeft({
     <div className={cn('flex justify-between gap-4', cover ? 'items-end' : 'items-baseline', className)}>
       {days !== null && days >= 0 ? (
         <p className="flex items-baseline gap-2 lg:gap-2.5">
-          <span className={cn('font-bold tracking-tight tabular-nums', cover ? 'text-[60px] leading-[0.9]' : 'text-figure leading-none lg:text-5xl')}>{days}</span>
+          <span className={cn('font-bold tracking-tight tabular-nums', cover ? 'text-[60px] leading-[0.9] lg:text-[72px]' : 'text-figure leading-none lg:text-5xl')}>{days}</span>
           <span className={cn('font-medium', cover ? 'text-[19px]' : 'text-[17px] lg:text-xl')}>{days === 1 ? 'day' : 'days'}</span>
         </p>
       ) : <span />}
@@ -52,7 +52,7 @@ export function DaysLeft({
         onClick={onChangeDate}
         aria-label={dateLabel ? `Exam date, ${dateLabel}. Change` : 'Set your exam date'}
         className={cover
-          ? cn(COVER_GLASS, 'flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white')
+          ? cn(COVER_GLASS, 'flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring')
           : '-my-3 min-h-[44px] rounded-lg text-[15px] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:text-base'}
       >
         {cover && <Calendar className="h-4 w-4" strokeWidth={2.25} aria-hidden="true" />}
@@ -64,13 +64,13 @@ export function DaysLeft({
           onClick={onPlan}
           aria-haspopup="dialog"
           data-testid="today-edit-plan"
-          // On the cover the date takes the room, so the plan's button is its icon alone.
+          // On the cover the date takes the room, so on a phone the plan's button is its icon alone.
           aria-label={cover ? 'Edit plan' : undefined}
           title={cover ? 'Edit plan' : undefined}
-          className={cn('flex h-9 shrink-0 items-center gap-1.5 self-center rounded-full text-sm font-semibold', cover ? cn(COVER_GLASS, 'w-9 justify-center') : '-my-2 border-[1.5px] border-foreground px-3.5 hover:bg-foreground/10', 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring')}
+          className={cn('flex h-9 shrink-0 items-center gap-1.5 self-center rounded-full text-sm font-semibold', cover ? cn(COVER_GLASS, 'w-9 justify-center lg:w-auto lg:px-3.5') : '-my-2 border-[1.5px] border-foreground px-3.5 hover:bg-foreground/10', 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring')}
         >
           <CalendarRange className="h-4 w-4" strokeWidth={2.25} aria-hidden="true" />
-          {!cover && 'Edit plan'}
+          {cover ? <span className="max-lg:hidden">Edit plan</span> : 'Edit plan'}
         </button>
       )}
       </div>

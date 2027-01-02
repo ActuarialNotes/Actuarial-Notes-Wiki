@@ -29,7 +29,7 @@ import {
   SyllabusTile,
   WeekRow,
 } from '@/components/today/TodayTiles'
-import { Cover } from '@/components/ui/Cover'
+import { Cover, PLACE_COVER } from '@/components/ui/Cover'
 import { TODAY_CARD, TODAY_COVER, TODAY_GROUND, TODAY_NOTICE } from '@/components/today/todayLook'
 import { FAMILY, familyStyle } from '@/lib/familyColor'
 import { examCoverHue, examCoverMotif } from '@/lib/examCover'
@@ -83,6 +83,7 @@ import { AddExamPanel } from '@/components/switcher/ExamScope'
 import { ExamOutcomeNotice } from '@/components/today/ExamOutcomeNotice'
 import { NotificationNotice } from '@/components/today/NotificationNotice'
 import { examRowName } from '@/components/switcher/AddExamFlow'
+import { useExamAdded } from '@/stores/examAdded'
 import { useExamSwitcher } from '@/stores/examSwitcher'
 import { usePodcast } from '@/stores/podcastStore'
 import { upgradePath } from '@/lib/upgradeBenefits'
@@ -125,6 +126,10 @@ export default function Dashboard() {
   const exam = useExamInFocus()
   const wide = !useIsMobile(1023)
   const openAddExam = useExamSwitcher(st => st.openAdd)
+  // An exam being added, or its cover holding the screen: a finished session's popup waits for it.
+  const switcherOpen = useExamSwitcher(st => st.screen !== null)
+  const coverUp = useExamAdded(st => st.exam !== null)
+  const addingExam = switcherOpen || coverUp
 
   const popupOpen = useConceptPopup(s => s.open)
   const closePopup = useConceptPopup(s => s.close)
@@ -732,15 +737,16 @@ export default function Dashboard() {
         >
           {/* The exam showing, and the reader. On a wide screen the rail
               carries both, so this row is the phone's alone. In the cover
-              look the row and the days left sit on the exam's cover. */}
-          {TODAY_COVER && !wide ? (
+              look the row and the days left sit on the exam's cover, which on
+              a wide screen is a card over both columns. */}
+          {TODAY_COVER && (!wide || exam.loading || (activeSyllabus && activeKey)) ? (
             <Cover
               seed={activeKey ?? 'Today'}
               motif={activeKey ? examCoverMotif(activeKey) : undefined}
               hue={examCoverHue(activeKey)}
               size="short"
               data-testid="today-cover"
-              className={cn('place-cover dark -mt-3 mb-3.5 gap-[18px] px-5 pb-[18px] pt-3 max-lg:mx-[calc(50%_-_50vw)]', dim)}
+              className={cn(PLACE_COVER, 'mb-3.5 gap-[18px] pb-[18px] pt-3 max-lg:-mt-3 lg:mb-8', dim)}
             >
               <PlaceTopRow
                 examKey={hasExams && activeSyllabus ? activeKey : null}
@@ -786,8 +792,8 @@ export default function Dashboard() {
                 {communityRow}
               </div>
               <section aria-label="Where you stand" className={cn('flex min-w-0 flex-[999] basis-[420px] flex-col gap-8 pt-2', dim)} data-arrive="cascade">
-                <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => openPlanStep('date', false)} onPlan={plan ? () => setPlanPanel('plan') : undefined} />
-                <div className="border-t border-border pt-7" data-arrive="cascade">
+                {!TODAY_COVER && <DaysLeft days={daysLeft} dateLabel={dateLabel} onChangeDate={() => openPlanStep('date', false)} onPlan={plan ? () => setPlanPanel('plan') : undefined} />}
+                <div className={TODAY_COVER ? undefined : 'border-t border-border pt-7'} data-arrive="cascade">
                   <SyllabusPanel
                     pct={syllabusPct}
                     gain={gain}
@@ -914,7 +920,7 @@ export default function Dashboard() {
         />
       </Suspense>
     )}
-    {celebrate && session.view?.finished && (
+    {celebrate && !addingExam && session.view?.finished && (
       <SessionCelebration
         view={session.view}
         missed={session.missedToday.length}

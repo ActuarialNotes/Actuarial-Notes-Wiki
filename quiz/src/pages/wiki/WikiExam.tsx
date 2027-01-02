@@ -1,5 +1,5 @@
 // Learn's exam page (docs/redesign-spec.md §7.1): the header (subject and
-// format, the syllabus bar, the official syllabus and the dates), the row
+// format, the syllabus bar, the official syllabus, the dates and the formula sheet), the row
 // about the exam, each learning objective as a card, and the rows at the foot.
 //
 // What it draws is `lib/examPage.ts`: the page's own markdown, read. The
@@ -31,6 +31,7 @@ import { ExamSittingInfoButton } from '@/components/wiki/ExamSittingInfoButton'
 import { FactCheckDialog } from '@/components/FactCheckBadge'
 import { FloatingSearchBack } from '@/components/FloatingSearchBar'
 import { FOCUS_DIM, ObjectiveCard, type PillState } from '@/components/learn/ObjectiveCard'
+import { FormulaSheetButton } from '@/components/learn/FormulaSheetButton'
 import { PracticeButton } from '@/components/learn/PracticeButton'
 import { SyllabusBar } from '@/components/today/TodayTiles'
 import { useExamProgress } from '@/contexts/examProgress'
@@ -45,7 +46,6 @@ import { useYourPath } from '@/stores/yourPath'
 import { examPageIdFromFile, examProgressKeyFromFile, examQuizTopic } from '@/lib/examMenu'
 import { examNoteRows, objectiveOf, objectiveWalk, parseExamPage, stopOf, type ObjectivePill } from '@/lib/examPage'
 import { examStatus } from '@/lib/examStatus'
-import { FORMULA_SHEET_ROUTE } from '@/lib/formulaSheet'
 import { FACT_CHECK_UI_ENABLED } from '@/lib/featureFlags'
 import { buildMasteryLookup, resolveConceptState } from '@/lib/conceptMatch'
 import { objectivePracticeUrl, questionCountLabel } from '@/lib/practiceLaunch'
@@ -203,7 +203,7 @@ function WikiExamPage() {
 
   const page = useMemo(() => (content ? parseExamPage(content) : null), [content])
 
-  // The Formula sheet row, and no row for an exam with no formulas.
+  // The Formula sheet button, and no button for an exam with no formulas.
   const formulas = formulaCounts[examFileName] ?? 0
 
   // The page's own `# ` heading, with the examining-body suffix the vault
@@ -619,19 +619,21 @@ function WikiExamPage() {
 
       {page && (
         <>
-          {/* The header is the exam's cover (style guide §14.7): the title, the syllabus and the two
+          {/* The header is the exam's cover (style guide §14.7): the title, the syllabus and the
               buttons over the picture, under the top row in glass on a phone. A wide screen has
               the exam and the way back in the bar above. */}
+          {/* Two gaps down the page: 20px between groups, 10px inside one. The cover's foot is half
+              of a 20, since in dark it runs into the ground. */}
           <Cover
             seed={progressKey}
             motif={examCoverMotif(progressKey)}
             hue={examCoverHue(progressKey)}
             size="short"
             data-testid="exam-cover"
-            className={cn(PLACE_COVER, 'gap-[18px] pb-5 pt-3 max-lg:-mt-8', dimmed)}
+            className={cn(PLACE_COVER, 'gap-[18px] pb-2.5 pt-3 max-lg:-mt-8', dimmed)}
           >
             {phone && <PlaceTopRow lead={pageIcon} back={<HeaderBack back={back} restoreScroll />} />}
-            <header className="flex flex-col gap-[18px] pt-2">
+            <header className="flex flex-col gap-5 pt-2">
               <div className="flex flex-col gap-1.5">
                 <h1 data-focus-title={title} className="text-[30px] font-bold leading-tight tracking-tight lg:text-[40px]">{title}</h1>
                 {subjectLine && <p className="text-base">{subjectLine}</p>}
@@ -661,20 +663,21 @@ function WikiExamPage() {
               <div className="cover-actions flex flex-wrap gap-2.5">
                 <ExamSyllabusButton examId={wikiExamId} examLabel={title} labelled />
                 <ExamSittingInfoButton progressKey={progressKey} wikiExamId={wikiExamId} examLabel={title} labelled />
+                <FormulaSheetButton examFile={examFileName} formulas={formulas} />
               </div>
             </header>
           </Cover>
 
           {/* What the exam is, before what is on it. */}
           {notes.about && (
-            <div className={cn('surface-card corner-card mt-6 rounded-[22px] px-4 [&>*:first-child]:border-t-0', dimmed)} data-testid="exam-about">
+            <div className={cn('surface-card corner-card mt-2.5 rounded-[22px] px-4 [&>*:first-child]:border-t-0', dimmed)} data-testid="exam-about">
               <FootRow label={notes.about.title} open={openRow === notes.about.title} onToggle={() => toggleRow(notes.about!.title)}>
                 <WikiArticle markdown={notes.about.markdown} onWikiLink={onWikiLink} className="text-foreground" />
               </FootRow>
             </div>
           )}
 
-          <div className="-mx-1 mt-[26px] flex flex-col gap-2.5 sm:mx-0">
+          <div className="-mx-1 mt-2.5 flex flex-col gap-2.5 sm:mx-0">
             {page.objectives.map((objective, i) => (
               <div key={`${objective.name}-${i}`} className="contents">
                 {objective.part && objective.part !== partOf(i - 1) && (
@@ -702,7 +705,7 @@ function WikiExamPage() {
             ))}
           </div>
 
-          <div className={cn('surface-card corner-card mt-4 flex flex-col rounded-[22px] px-4 [&>*:first-child]:border-t-0', page.objectives.length === 0 && 'mt-6', dimmed)}>
+          <div className={cn('surface-card corner-card mt-2.5 flex flex-col rounded-[22px] px-4 [&>*:first-child]:border-t-0', dimmed)}>
             {sourceMaterial && sourceMaterial.entries.length > 0 && (
               <FootRow
                 label="Readings"
@@ -722,13 +725,6 @@ function WikiExamPage() {
                   />
                 </div>
               </FootRow>
-            )}
-            {formulas > 0 && (
-              <Link to={`${FORMULA_SHEET_ROUTE}/${slug}`} className={FOOT_LINK} data-testid="exam-formula-sheet">
-                <span className="min-w-0 flex-1">Formula sheet</span>
-                <span className="font-bold tabular-nums">{formulas}</span>
-                <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
-              </Link>
             )}
             {notes.foot.map(note => (
               <FootRow key={note.title} label={note.title} open={openRow === note.title} onToggle={() => toggleRow(note.title)}>

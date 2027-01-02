@@ -2,14 +2,15 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-19
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a1ec85f796374683da7a215218fa1e348d9f6f6f760b8dc13a6c782057388a22
+  content_hash: sha256:3883c80f0b711c7230b0a3494547182c846157f26e982697b06f7c3f47a1e2fb
   sources:
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-12-19), 14.4 The Poisson Distribution: pmf e^{-a}a^n/n!; g(n-1) < g(n) iff n < a; single mode floor(a), modes a-1 and a for whole a; E = var = rt; sums of independent Poissons; P(N_s = k | N_t = n) binomial(n, s/t); infinitely divisible; binomial(n, p_n) to Poisson(a) when np_n -> a; normal rule of thumb, sha256:cf3d0aacfdb40291bb729d32f6f7692b39e4c4a13a1e09f86ef8826bef61f688 — https://www.randomservices.org/random/poisson/Poisson.html"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-12-19), 14.5 Thinning and Combining: type-1 points form a Poisson process with rate pr, sha256:e07aab3aa8206236541466f57719dcdce9fdf7f1f21a9dd5357d89034cf623ba — https://www.randomservices.org/random/poisson/Splitting.html"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-12-19), 4.6 Generating Functions: P(N even) = [1 + P(-1)]/2; Poisson P(N even) = (1 + e^{-2a})/2, sha256:40fa48baaa2d9caa1ce28569da70af31c2cf65cd86f0fe091974481ad6a2b625 — https://www.randomservices.org/random/expect/Generating.html"
     - "SOA, Probability Exam (Exam P) syllabus, November 2026, Topic 2 Univariate Random Variables (PDF p.3), sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), 14.4 The Poisson Distribution: independent Poisson(a) and Poisson(b) sum to Poisson(a + b); conditional binomial with probability a/(a + b), read 2027-01-02, sha256:cf3d0aacfdb40291bb729d32f6f7692b39e4c4a13a1e09f86ef8826bef61f688 — https://www.randomservices.org/random/poisson/Poisson.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Poisson Distribution.md
@@ -85,17 +86,22 @@ A condition between two other probabilities is an equation in $\lambda$ too. A r
 
 ## Sums of independent Poisson counts
 
-If $X_1$ and $X_2$ are independent Poisson counts with means $\lambda_1$ and $\lambda_2$, their sum is a Poisson count with mean
+If $X_1$ and $X_2$ are independent Poisson counts with means $\lambda_1$ and $\lambda_2$, their sum is a Poisson count whose mean is the sum of theirs:
 
-> $$E[X_1 + X_2] = \lambda_1 + \lambda_2$$
+> $$X_1 + X_2 \sim \text{Poisson}(\lambda_1 + \lambda_2)$$
 
 A count over $t$ units of time, at a rate of $\lambda$ per unit, is Poisson with mean $\lambda t$.
 
 Given their sum $y$, the count $X_1$ is [[Binomial Distribution|binomial]] with $y$ trials:
 
-> $$P(X_1 = k \mid X_1 + X_2 = y) = \binom{y}{k}\,p^k(1 - p)^{y - k}$$
+> $$
+> \begin{aligned}
+> & P(X_1 = k \mid X_1 + X_2 = y) \\
+> & \quad = \binom{y}{k}\,p^k(1 - p)^{y - k} \\
+> & \text{where } p = \frac{\lambda_1}{\lambda_1 + \lambda_2}
+> \end{aligned}
+> $$
 
-- $p = \lambda_1/(\lambda_1 + \lambda_2)$.
 - $k = 0, 1, \ldots, y$.
 
 So given that $n$ independent Poisson counts with a common mean add to $y$, each count is binomial with $y$ trials and probability $1/n$.

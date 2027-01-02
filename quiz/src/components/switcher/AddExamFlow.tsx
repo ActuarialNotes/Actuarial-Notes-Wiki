@@ -955,7 +955,7 @@ export function AddExamFlow({
     // The exam's cover holds the screen; what comes next is put in place under it.
     const theme = import('@/lib/examThemePlayer').catch(() => null)
     void theme.then(m => m?.playExamTheme(exam.key))
-    const choice = await showAdded(exam, elsewhere ? 'here' : 'page')
+    const choice = await showAdded(exam)
     void theme.then(m => m?.stopExamTheme())
     if (choice === 'plan') {
       setDate(examDate)

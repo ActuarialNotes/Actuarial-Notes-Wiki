@@ -9,7 +9,7 @@ paths:
   - "quiz/e2e/wiki.spec.ts"
   - "quiz/src/lib/conceptExam.ts"
   - "quiz/src/lib/{comprehensionQuestions,readConceptSync}*"
-  - "quiz/src/hooks/useReadConcept*"
+  - "quiz/src/hooks/{useReadConcept,useComprehensionCheck}*"
   - "quiz/e2e/comprehension-check.spec.ts"
   - "comprehension-questions/**"
 ---
@@ -22,21 +22,26 @@ paths:
   concept once per objective under the first line that names it, the set `parseExamSyllabus`
   counts (`examPage.test.ts` holds every exam page to it) — with `components/learn/ObjectiveCard.tsx`
   (one open at a time; its **Practice** is the page's held foot), the labelled **Official syllabus**
-  and **Dates and fees** buttons (the sitting picker is in that panel), and foot rows for
+  and **Dates and fees** buttons (the sitting picker is in that panel) with the **Formula sheet** button under them, and foot rows for
   Readings (the Source Material shelf), the page's other notes and Fact Check; **About the exam** is a row above the objectives. **A pill opens the
   concept in the concept popup**, over the exam page, never by navigating; the open concept's
   pill is filled and the walk opens the objective that holds it. The popup's foot is Previous,
-  Practice, Next. The concept's own page (`pages/wiki/WikiConcept.tsx`, `?from=<exam>`: a
+  Check, Practice, Next. The concept's own page (`pages/wiki/WikiConcept.tsx`, `?from=<exam>`: a
   new tab, a search result, a shared link) no longer redirects into the exam page and ends the
   same way: back to where the reader came from, the level button, more, the article, **Next in
   <objective>** and the fixed **Practice**.
 
-- `comprehensionQuestions.ts` — the **Comprehension Check** (2026-12-28): at the end of a concept's
-  article, on its page and in the reader (`components/learn/ComprehensionCheck.tsx`), three short
+- `comprehensionQuestions.ts` — the **Comprehension Check** (2026-12-28; in the foot since
+  2027-01-02): **Check**, outlined beside Practice in the foot of a concept's page and of the reader
+  (`hooks/useComprehensionCheck.tsx`, which hands back the button and the sheet it opens,
+  `components/learn/ComprehensionCheck.tsx`): three short
   questions on what the page says, one at a time, each answered by pressing an option and followed
-  by its explanation. A missed one comes round again, and once all three are right the page is
-  **read** (`hooks/useReadConcepts.ts`): a tick in a ring (`components/learn/ReadMark.tsx`) after
-  the page's title and on the concept's pill on the exam page. The questions are
+  by its explanation. Closed part way, the button reads "1 of 3" and takes the check up again (for
+  the visit, in memory). A missed one comes round again, and once all three are right the page is
+  **read** (`hooks/useReadConcepts.ts`): a green disc with a tick (`components/learn/ReadMark.tsx`)
+  after the title on the concept's own page (not in the reader's header, where the foot's is enough:
+  the maintainer, 2027-01-02), in the foot in place of the word Check, and on the concept's pill on
+  the exam page. While the sheet is up the reader leaves Escape and the arrows to it. The questions are
   `comprehension-questions/<exam-id>/*.md` (the `concept-comprehension-questions` skill), in the
   question bank's format and outside the bank, built as `virtual:comprehension-questions` (a chunk
   per exam folder behind an index of concepts). A check moves no level and records nothing but

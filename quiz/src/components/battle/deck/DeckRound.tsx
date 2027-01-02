@@ -261,7 +261,7 @@ export function DeckRound({
               : isLast ? 'See results' : isFinalRound(battle, round.index + 1) ? 'Final question' : 'Next question'}
           </DeckPrimaryButton>
         ) : canPick ? (
-          <DeckPrimaryButton onClick={() => lockIn(selected)} disabled={!selected} className="flex-1" data-sound="none" data-testid="battle-lock-in">
+          <DeckPrimaryButton onClick={() => lockIn(selected)} disabled={!selected} className="flex-1" data-sound="click" data-testid="battle-lock-in">
             {selected ? `Lock in ${selected}` : 'Pick an answer'}
           </DeckPrimaryButton>
         ) : (

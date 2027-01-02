@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-28
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:d84d9b45e546968b19feb985b117d6dcb4ada0bcc3b2c1b66481ed27142f8abb
+  content_hash: sha256:f65d28cd8c9ead016bba2c748c65c727507d7f482d1889a5b6f19cb8dfda2747
   sources:
     - "Orloff & Bloom, MIT OCW 18.05 (Spring 2022), Reading 7b: Covariance and Correlation, correlation definition and Properties 1-3 (-1 <= rho <= 1; rho = +/-1 iff Y = aX + b) p.5; Ex. 2 zero covariance with Y = X^2 p.3, sha256:71f8a7b5f3b2233de2e8722ec1372f5704195efc2a6fb72c50c8ef505f92c4dc — https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class07-prep-b.pdf"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Covariance and Correlation, cor(a + bX, c + dY) = cor(X,Y) if bd > 0 and -cor(X,Y) if bd < 0; independent implies uncorrelated, HTML fetched 2026-12-19, sha256:23ef4758146296b9865ca3f82f0e849934a667dcc8643afaa28147ad146feef7 — https://www.randomservices.org/random/expect/Covariance.html"
@@ -12,6 +12,7 @@ verification:
     - "SOA Probability Exam (Exam P) syllabus, November 2026, Topic 3 Multivariate Random Variables (23-30%), objective and outcomes a-i, PDF p.4, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
     - "SOA Probability Exam (Exam P) syllabus, January 2027, Topic 3 e): covariance and correlation coefficient for discrete random variables only, p.4; readings pp.5-7, sha256:252d07fc2b3be499bdee55caaf40f5bd610c2d9593bee2f0428b6614d4e14e2a — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-01-exam-p-syllabus.pdf"
     - "SOA Exam P sample questions, May 2026, full-text search: no sample correlation, sha256:91e8823b1b5b9ba903af0802641e2e58f3be315b24d41f218b39dc6f7e41bbe1 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/questions-solutions/2026-05-exam-p-sample-questions.pdf"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Covariance and Correlation: cor(a + bX, Y) = ±cor(X, Y), + for b > 0 and − for b < 0, read 2027-01-02, sha256:23ef4758146296b9865ca3f82f0e849934a667dcc8643afaa28147ad146feef7 — https://www.randomservices.org/random/expect/Covariance.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Correlation Coefficient.md
@@ -51,9 +52,14 @@ Solving the definition for the covariance gives
 
 For constants $a$, $b$, $c$ and $d$ with $a$ and $c$ not 0, changing the units or the origin of $X$ or $Y$ changes the correlation coefficient at most in sign:
 
-> $$\rho(aX + b,\ cY + d) = \pm\,\rho(X, Y)$$
+> $$
+> \begin{aligned}
+> & \rho(aX + b,\ cY + d) \\
+> & \quad = \text{sign}(ac)\,\rho(X, Y)
+> \end{aligned}
+> $$
 
-- The sign is $+$ when $a$ and $c$ have the same sign, and $-$ when they differ.
+- $\text{sign}(ac)$ is 1 when $a$ and $c$ have the same sign, and $-1$ when they differ.
 
 > [!example]- What is the correlation coefficient of the auto cost $10X$ and the home cost $5Y$? {Example}
 > Each auto claim costs 10 and each home claim costs 5.

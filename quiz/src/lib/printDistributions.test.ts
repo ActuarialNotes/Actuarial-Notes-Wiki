@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { isMainSection } from './formulaSheet'
 import { bookFormulas, buildBook } from './printBook'
 import { BOOK_DISTRIBUTIONS, bookDistributions } from './printDistributions'
 
@@ -56,7 +57,10 @@ describe("the book's formula sheet", () => {
       const names = new Set(book.parts.flatMap(x => x.concepts).map(c => c.name))
       const formulas = sheet.flatMap(o => o.concepts).flatMap(c => { expect(names.has(c.name)).toBe(true); return c.formulas })
       expect(formulas.length).toBeGreaterThan(200)
-      expect(new Set(formulas.map(f => f.tex.replace(/\s/g, ''))).size).toBe(formulas.length)
+      // A mean and variance prints whole, so its mean may repeat; nothing else does.
+      const seen = new Set<string>()
+      const repeats = formulas.filter(f => { const key = f.tex.replace(/\s/g, ''); return seen.has(key) || !seen.add(key) })
+      expect(repeats.filter(f => !isMainSection(f.section))).toEqual([])
       for (const f of formulas) expect(f.section).not.toMatch(/concept:|\[\[/)
     }
   })

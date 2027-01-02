@@ -7,7 +7,7 @@ import { OutlineCard, OUTLINE_ROW_RULE } from '@/components/ui/OutlineCard'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { useAuth } from '@/hooks/useAuth'
 import { useGems } from '@/hooks/useGems'
-import { useSoundEffects, useSoundOnMount } from '@/hooks/useSoundEffects'
+import { useSoundEffects } from '@/hooks/useSoundEffects'
 import { claimPlanBonus } from '@/lib/planBonus'
 import { cn } from '@/lib/utils'
 
@@ -61,7 +61,6 @@ export function RewardsOverlay({
 
   const empty = !plan
   const open = state !== 'closed' && !empty
-  useSoundOnMount('complete', open)
 
   // Tell the page when there is nothing (left) to show, so the save prompt waits.
   const onResolvedRef = useRef(onResolved)

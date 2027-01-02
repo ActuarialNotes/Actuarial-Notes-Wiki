@@ -145,6 +145,33 @@ class HoldTest(unittest.TestCase):
     def test_a_development_exam_is_not_held(self):
         self.assertEqual(pr.hold([result("development", *pr.GATES)]), ([], []))
 
+    def answerable(self, status: str, *states: str, changed: tuple = ()) -> dict:
+        r = result(status, "answerable")
+        r["answerability"] = {"not_checked": [], "changed": list(changed), "errors": [], "open": [
+            {"item": f"q-{n}:r1", "state": s, "lost": [{"page": "Loss Cost", "quote": f"passage {n}"}]}
+            for n, s in enumerate(states)]}
+        return r
+
+    def test_a_passage_taken_off_a_ready_exams_page_is_an_error(self):
+        errors, warnings = pr.hold([self.answerable("ready", "gone", "gone")])
+        self.assertEqual((len(errors), warnings), (1, []))
+        for part in ("2 passage(s)", "Loss Cost", "q-0:r1", "passage 1", "relocate --exam x-1 --apply"):
+            self.assertIn(part, errors[0])
+
+    def test_a_long_list_of_lost_passages_is_cut_short(self):
+        errors, _ = pr.hold([self.answerable("ready", *["gone"] * (pr.QUOTES_SHOWN + 3))])
+        self.assertIn("and 3 more", errors[0])
+
+    def test_the_rest_of_g8_still_warns(self):
+        # A reworded question waits for the model check, which CI can't run.
+        errors, warnings = pr.hold([self.answerable("ready", "elsewhere", changed=("q-9",))])
+        self.assertEqual((errors, len(warnings)), ([], 1))
+        errors, warnings = pr.hold([self.answerable("ready", "gone", changed=("q-9",))])
+        self.assertEqual((len(errors), len(warnings)), (1, 1))
+
+    def test_a_beta_exams_lost_passages_are_not_held(self):
+        self.assertEqual(pr.hold([self.answerable("beta", "gone")]), ([], []))
+
     def test_a_ready_exam_passing_every_gate_is_silent(self):
         self.assertEqual(pr.hold([result("ready")]), ([], []))
 

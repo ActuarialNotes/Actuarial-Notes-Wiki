@@ -47,7 +47,7 @@ interface Row { key: string; n: number; label: string; fix: boolean; seen: Quest
 
 /** A tap this soon after Start is the same press, not a skip. */
 const SKIP_GUARD_MS = 400
-/** One eighth at 84 bpm: `begin` counts in on its sixteenths. Every step lands on this grid. */
+/** One eighth at 84 bpm: Every step lands on this grid. */
 const EIGHTH = 60_000 / 84 / 2
 const SIXTEENTH = EIGHTH / 2
 /** The longest the questions may take to drop in, in eighths. */

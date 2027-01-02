@@ -1,16 +1,16 @@
-// The Comprehension Check at the end of a concept's article, on its page and
-// in the reader: three short questions on what the page says
-// (lib/comprehensionQuestions.ts). Getting all three right marks the page read
-// (hooks/useReadConcepts.ts); a missed one comes round again. It is apart from
-// Practice: no level moves and nothing is recorded but the read mark.
-//
-// A concept with no questions draws nothing.
+// The Comprehension Check, as a sheet over a concept's page or the reader:
+// three short questions on what the page says (lib/comprehensionQuestions.ts).
+// The button that opens it is in the foot (hooks/useComprehensionCheck.tsx).
+// Getting all three right marks the page read (hooks/useReadConcepts.ts); a
+// missed one comes round again. It is apart from Practice: no level moves and
+// nothing is recorded but the read mark.
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { X } from 'lucide-react'
 import { MarkdownText } from '@/components/MarkdownText'
 import { FactCheckBadge } from '@/components/FactCheckBadge'
 import { Button } from '@/components/ui/button'
-import { OUTLINE_CARD } from '@/components/ui/OutlineCard'
+import { Popup, PopupFoot, PopupTitle } from '@/components/ui/Popup'
 import { ReadTick } from '@/components/learn/ReadMark'
 import { useIsRead, useReadConcepts } from '@/hooks/useReadConcepts'
 import {
@@ -38,20 +38,21 @@ function Dots({ questions, state }: { questions: readonly Question[]; state: Che
 }
 
 function QuestionStep({
-  question, state, again, last, onAnswer, onNext,
+  question, state, again, onAnswer, onRecord,
 }: {
   question: CheckQuestion
   state: CheckState
   /** The reader missed it earlier and it has come round again. */
   again: boolean
-  last: boolean
   onAnswer: (letter: string) => void
-  onNext: () => void
+  /** The question's fact-check record opened or closed over the sheet. */
+  onRecord: (open: boolean) => void
 }) {
   const picked = state.picked
   const correct = picked === question.answer
-  const nextRef = useRef<HTMLButtonElement>(null)
-  useEffect(() => { if (picked !== null) nextRef.current?.focus({ preventScroll: true }) }, [picked])
+  const verdictRef = useRef<HTMLParagraphElement>(null)
+  // The verdict clears the held foot, so the reader sees it without scrolling.
+  useEffect(() => { if (picked !== null) verdictRef.current?.scrollIntoView({ block: 'nearest' }) }, [picked])
   return (
     <div data-testid="comprehension-question" data-question={question.id}>
       {again && picked === null && <p className="mb-2 text-sm font-semibold">Try this one again</p>}
@@ -86,15 +87,12 @@ function QuestionStep({
       </div>
       {picked !== null && (
         <div className="mt-4" aria-live="polite">
-          <p className={cn('text-base font-bold', correct ? ANSWER_TEXT.correct : ANSWER_TEXT.incorrect)}>
+          <p ref={verdictRef} className={cn('scroll-mb-32 text-base font-bold', correct ? ANSWER_TEXT.correct : ANSWER_TEXT.incorrect)}>
             {correct ? 'Correct' : `Incorrect. The answer is ${question.answer}.`}
           </p>
           <MarkdownText className="mt-2 text-[15px] leading-relaxed [&_li]:mt-1 [&_p+p]:mt-3 [&_ul]:mt-1.5 [&_ul]:list-disc [&_ul]:pl-5">{question.explanation}</MarkdownText>
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <Button ref={nextRef} variant="edge" onClick={onNext} data-testid="comprehension-next">
-              {last ? 'Finish' : 'Next'}
-            </Button>
-            <FactCheckBadge verification={question.verification} contentPath={question.path} contentName={question.id} undated />
+          <div className="mt-4 flex justify-end">
+            <FactCheckBadge verification={question.verification} contentPath={question.path} contentName={question.id} undated onOpenChange={onRecord} />
           </div>
         </div>
       )}
@@ -102,86 +100,116 @@ function QuestionStep({
   )
 }
 
-export function ComprehensionCheck({ concept, className }: { concept: string; className?: string }) {
+export function ComprehensionCheckSheet({
+  concept, state, onState, onClose, practice,
+}: {
+  concept: string
+  /** Where the reader stands, kept while the sheet is closed. Null when no check is under way. */
+  state: CheckState | null
+  onState: (state: CheckState | null) => void
+  onClose: () => void
+  /** The concept's Practice button, offered once the page is read. */
+  practice?: ReactNode
+}) {
   const [questions, setQuestions] = useState<CheckQuestion[] | null>(null)
-  const [state, setState] = useState<CheckState | null>(null)
+  const [failed, setFailed] = useState(false)
+  const [recordOpen, setRecordOpen] = useState(false)
   const read = useIsRead(concept)
   const markRead = useReadConcepts(s => s.markRead)
-  const cardRef = useRef<HTMLElement>(null)
+  const nextRef = useRef<HTMLButtonElement>(null)
+  const topRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     let cancelled = false
-    setQuestions(null)
-    setState(null)
     loadComprehensionQuestions(concept)
-      .then(qs => { if (!cancelled) setQuestions(qs) })
-      .catch(() => { if (!cancelled) setQuestions([]) })
+      .then(qs => { if (!cancelled) { setQuestions(qs); setFailed(qs.length === 0) } })
+      .catch(() => { if (!cancelled) setFailed(true) })
     return () => { cancelled = true }
   }, [concept])
 
-  if (!questions || questions.length === 0) return null
+  // Opening a page's first check starts it; a page already read shows that it is.
+  const check = state ?? (questions && questions.length > 0 && !read ? startCheck(questions) : null)
+  const current = check && questions ? questions.find(q => q.id === check.queue[0]) ?? null : null
+  const picked = check?.picked ?? null
 
-  const count = questions.length
-  const current = state ? questions.find(q => q.id === state.queue[0]) ?? null : null
+  useEffect(() => { if (picked !== null) nextRef.current?.focus({ preventScroll: true }) }, [picked])
 
-  function start() {
-    setState(startCheck(questions!))
-    requestAnimationFrame(() => cardRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }))
+  function answer(letter: string) {
+    if (!check || !current) return
+    const after = answerCheck(check, current, letter)
+    // Read as soon as the last one is right: closing the sheet here loses nothing.
+    if (isLastAnswer(after)) markRead(concept)
+    onState(after)
   }
 
   function next() {
-    if (!state) return
-    const after = advanceCheck(state)
-    if (checkDone(after)) {
-      markRead(concept)
-      setState(null)
-    } else {
-      setState(after)
-    }
+    if (!check) return
+    const after = advanceCheck(check)
+    onState(checkDone(after) ? null : after)
+    requestAnimationFrame(() => topRef.current?.closest('[role="dialog"]')?.scrollTo({ top: 0 }))
   }
 
+  const done = read && !state
+
   return (
-    <section
-      ref={cardRef}
-      aria-labelledby="comprehension-check-title"
-      data-testid="comprehension-check"
-      className={cn(OUTLINE_CARD, 'scroll-mt-24 p-5', className)}
-    >
-      <div className="flex items-center gap-3">
-        <h2 id="comprehension-check-title" className="min-w-0 flex-1 text-[17px] font-semibold">Comprehension Check</h2>
-        {state ? <Dots questions={questions} state={state} /> : read && (
-          <span className="flex items-center gap-1.5 text-sm font-semibold">
-            <ReadTick size="sm" /> Read
-          </span>
+    <Popup onClose={onClose} suspended={recordOpen} labelledBy="comprehension-check-title" className="on-paper">
+      <div ref={topRef} data-testid="comprehension-check" className="flex flex-col gap-4">
+        <div className="flex items-center gap-3">
+          <PopupTitle id="comprehension-check-title" className="min-w-0 flex-1">Comprehension Check</PopupTitle>
+          {check && questions && <Dots questions={questions} state={check} />}
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            data-sound="none"
+            className="-mr-2.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <X className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
+          </button>
+        </div>
+
+        {failed && !done && <p className="text-base">Couldn’t load the questions. Close this and try again.</p>}
+
+        {done && (
+          <div className="flex flex-col items-center pb-2 pt-3 text-center" data-testid="comprehension-done">
+            <span className="study-plan-check-in motion-reduce:animate-none"><ReadTick size="xl" /></span>
+            <p className="mt-4 text-title font-bold">Read</p>
+            <p className="mt-1 text-balance text-base">You got all {questions?.length || 3} questions on {concept} right.</p>
+          </div>
+        )}
+
+        {check && current && (
+          <QuestionStep
+            key={`${current.id}:${check.right.length}:${check.queue.length}`}
+            question={current}
+            state={check}
+            again={check.missed.includes(current.id)}
+            onAnswer={answer}
+            onRecord={setRecordOpen}
+          />
         )}
       </div>
 
-      {!state && (
-        <>
-          <p className="mt-1.5 text-base">
-            {read
-              ? `You got all ${count} questions on this page right.`
-              : `Answer ${count} short questions on this page to mark it read.`}
-          </p>
-          <Button variant="edge" className="mt-4" onClick={start} data-testid="comprehension-start">
-            {read ? 'Take it again' : 'Start the check'}
+      {check && current && picked !== null && (
+        <PopupFoot>
+          <Button ref={nextRef} size="main" onClick={next} data-testid="comprehension-next">
+            {isLastAnswer(check) ? 'Finish' : 'Next'}
           </Button>
-        </>
+        </PopupFoot>
       )}
-
-      {state && current && (
-        <div className="mt-4">
-          <QuestionStep
-            key={`${current.id}:${state.right.length}:${state.queue.length}`}
-            question={current}
-            state={state}
-            again={state.missed.includes(current.id)}
-            last={isLastAnswer(state)}
-            onAnswer={letter => setState(answerCheck(state, current, letter))}
-            onNext={next}
-          />
-        </div>
+      {done && (
+        <PopupFoot>
+          {practice ?? <Button size="main" onClick={onClose}>Done</Button>}
+          <Button
+            variant="edge"
+            className="h-[52px] text-base"
+            disabled={!questions || questions.length === 0}
+            onClick={() => { if (questions) onState(startCheck(questions)) }}
+          >
+            Take it again
+          </Button>
+        </PopupFoot>
       )}
-    </section>
+    </Popup>
   )
 }

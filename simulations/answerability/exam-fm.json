@@ -127,7 +127,15 @@
        "page": "Geometric Progression",
        "quote": "$$\\text{PV} = \\frac{1}{1+i} \\cdot \\frac{1-\\left(\\frac{1+g}{1+i}\\right)^n}{1 - \\frac{1+g}{1+i}}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Progression",
+      "quote": "The sum of the first $n$ terms of a geometric progression with first term $P$ and common ratio $x \\ne 1$ is … $$P\\,\\frac{1 - x^n}{1 - x} \\quad \\text{for } x \\ne 1$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     },
     {
      "id": "r3",
@@ -4848,7 +4856,15 @@
        "page": "Geometric Progression",
        "quote": "$$= \\frac{1-(1+g)^n(1+i)^{-n}}{i-g}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Annuity",
+      "quote": "$$\\text{PV} = P\\,\\frac{1 - \\left(\\frac{1+g}{1+i}\\right)^n}{i - g} \\quad \\text{for } g \\ne i$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     },
     {
      "id": "r3",
@@ -5451,10 +5467,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Macaulay Duration",
-      "quote": "A bond bought at par (coupon rate equal to the yield rate, $Fr = Cj$, so $P = C$) has a Macaulay duration of $\\ddot{a}_{\\overline{n}|j}$ coupon periods, since $j\\,(Ia)_{\\overline{n}|j} + n\\,v^n = \\ddot{a}_{\\overline{n}|j}$.",
-      "note": "written from SOA Exam FM Sample Solutions (rev. Aug 2026), Q50/Q53 pp.15-16 (par bond duration = annuity-due) and Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2009), §26 eq. (26.5) p.235: par bond D_Mac = ä_n at the yield; fact checked run 2026-10-30T19:34Z/bd53",
-      "date": "2026-10-30",
-      "run": "G8 writer + fact check, FM promotion (claude/exciting-shannon-bwp0od)"
+      "quote": "$$D_{\\text{mac}} = \\ddot{a}_{\\overline{n}\\vert i} \\quad \\text{in coupon periods}$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
      }
     }
    ],
@@ -5699,10 +5715,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Macaulay Duration",
-      "quote": "A bond bought at par (coupon rate equal to the yield rate, $Fr = Cj$, so $P = C$) has a Macaulay duration of $\\ddot{a}_{\\overline{n}|j}$ coupon periods, since $j\\,(Ia)_{\\overline{n}|j} + n\\,v^n = \\ddot{a}_{\\overline{n}|j}$.",
-      "note": "written from SOA Exam FM Sample Solutions (rev. Aug 2026), Q50/Q53 pp.15-16 and Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2009), §26 eq. (26.5) p.235: par bond D_Mac = ä_n at the yield; fact checked run 2026-10-30T19:34Z/bd53",
-      "date": "2026-10-30",
-      "run": "G8 writer + fact check, FM promotion (claude/exciting-shannon-bwp0od)"
+      "quote": "A bond bought at par has a coupon equal to the interest on its redemption value, $Fr = Ci$, and a price equal to $C$. Its Macaulay duration, in coupon periods, is then … $$D_{\\text{mac}} = \\ddot{a}_{\\overline{n}\\vert i} \\quad \\text{in coupon periods}$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
      }
     },
     {
@@ -8227,7 +8243,15 @@
        "page": "Geometric Progression",
        "quote": "$$= \\frac{1-(1+g)^n(1+i)^{-n}}{i-g}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Annuity",
+      "quote": "$$\\text{PV} = P\\,\\frac{1 - \\left(\\frac{1+g}{1+i}\\right)^n}{i - g} \\quad \\text{for } g \\ne i$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     }
    ],
    "relocated": "answerability-20261211-142822-fm"
@@ -9175,7 +9199,15 @@
        "page": "Geometric Increasing Annuity",
        "quote": "$$\\text{PV} = \\frac{1 - \\left(\\frac{1+g}{1+i}\\right)^n}{i-g}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Annuity",
+      "quote": "$$\\text{PV} = P\\,\\frac{1 - \\left(\\frac{1+g}{1+i}\\right)^n}{i - g} \\quad \\text{for } g \\ne i$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     },
     {
      "id": "r2",
@@ -9196,10 +9228,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Geometric Increasing Annuity",
-      "quote": "The accumulated value at the last payment is $(1+i)^n$ times the present value: with first payment $P$, growth $g$ and $i \\neq g$, it is $P\\,\\dfrac{(1+i)^n - (1+g)^n}{i-g}$, and $n P (1+i)^{n-1}$ when $i = g$.",
-      "note": "written from Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2009), §26 geometric progression PV (p.238), AV = (1+i)^n PV (p.234, eq. 26.4); §27 geometric annuity-due (p.251): The accumulated value at the last payment is $(1+i)^n$ times the present value: with first payment $P$, growth $g$ and $i \\neq g$, it is $P\\,\\dfrac{(1+i)^n - (1+g)^n}{i-g}$, and $n P (1+i)^{n-1}$ when $i = g$.; fact checked run 2026-10-30T19:35Z/57a4",
-      "date": "2026-10-30",
-      "run": "G8 writer + fact check, FM promotion (claude/exciting-shannon-bwp0od)"
+      "quote": "$$\\text{AV} = P\\,\\frac{(1+i)^n - (1+g)^n}{i - g} \\quad \\text{for } g \\ne i$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
      }
     },
     {
@@ -9479,10 +9511,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Continuous Annuity",
-      "quote": "A continuous payment stream at rate $(1+g)^t$ discounted at force $\\delta$ is a level continuous annuity at the reduced force $\\delta - \\ln(1+g)$, since $(1+g)^t e^{-\\delta t} = e^{-(\\delta - \\ln(1+g))t}$.",
-      "note": "written from Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2009), §29 Continuous varying annuities (p.268, eq. 29.1): A continuous payment stream at rate $(1+g)^t$ discounted at force $\\delta$ is a level continuous annuity at the reduced force $\\delta - \\ln(1+g)$, since $(1+g)^t e^{-\\delta t} = e^{-(\\delta - \\ln(1+g))t}$.; fact checked run 2026-10-30T19:35Z/57a4",
-      "date": "2026-10-30",
-      "run": "G8 writer + fact check, FM promotion (claude/exciting-shannon-bwp0od)"
+      "quote": "\\int_0^\\infty (1+g)^t\\,v^t\\,dt = \\frac{1}{\\delta - \\ln(1+g)}",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
      }
     },
     {
@@ -22835,7 +22867,15 @@
        "page": "Geometric Increasing Annuity",
        "quote": "$$\\text{PV} = \\frac{1 - \\left(\\frac{1+g}{1+i}\\right)^n}{i-g}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Annuity",
+      "quote": "$$\\text{PV} = P\\,\\frac{1 - \\left(\\frac{1+g}{1+i}\\right)^n}{i - g} \\quad \\text{for } g \\ne i$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     },
     {
      "id": "r4",
@@ -22852,7 +22892,15 @@
        "page": "Geometric Progression",
        "quote": "$$\\text{PV} = \\frac{1}{1+i} \\cdot \\frac{1-\\left(\\frac{1+g}{1+i}\\right)^n}{1 - \\frac{1+g}{1+i}}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Progression",
+      "quote": "The sum of the first $n$ terms of a geometric progression with first term $P$ and common ratio $x \\ne 1$ is … $$P\\,\\frac{1 - x^n}{1 - x} \\quad \\text{for } x \\ne 1$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     },
     {
      "id": "r5",
@@ -26276,7 +26324,15 @@
        "page": "Geometric Increasing Annuity",
        "quote": "The present value (at effective rate $i \\neq g$) is:"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Annuity",
+      "quote": "$$\\text{PV} = P\\,\\frac{1 - \\left(\\frac{1+g}{1+i}\\right)^n}{i - g} \\quad \\text{for } g \\ne i$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     },
     {
      "id": "r2",
@@ -27489,7 +27545,15 @@
        "page": "Geometric Increasing Annuity",
        "quote": "\\text{PV} &= 20{,}000 \\cdot \\frac{1-0.46673346}{0.07-0.03}"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Annuity",
+      "quote": "$$\\text{PV} = P\\,\\frac{1 - \\left(\\frac{1+g}{1+i}\\right)^n}{i - g} \\quad \\text{for } g \\ne i$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     }
    ],
    "relocated": "answerability-20261211-142822-fm"
@@ -31056,10 +31120,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Geometric Increasing Annuity",
-      "quote": "The accumulated value at the last payment is $(1+i)^n$ times the present value: with first payment $P$, growth $g$ and $i \\neq g$, it is $P\\,\\dfrac{(1+i)^n - (1+g)^n}{i-g}$, and $n P (1+i)^{n-1}$ when $i = g$.",
-      "note": "written from Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2009), §26 geometric progression PV (p.238), AV = (1+i)^n PV (p.234, eq. 26.4); §27 geometric annuity-due (p.251): The accumulated value at the last payment is $(1+i)^n$ times the present value: with first payment $P$, growth $g$ and $i \\neq g$, it is $P\\,\\dfrac{(1+i)^n - (1+g)^n}{i-g}$, and $n P (1+i)^{n-1}$ when $i = g$.; fact checked run 2026-10-30T19:35Z/57a4",
-      "date": "2026-10-30",
-      "run": "G8 writer + fact check, FM promotion (claude/exciting-shannon-bwp0od)"
+      "quote": "$$\\text{AV} = P\\,\\frac{(1+i)^n - (1+g)^n}{i - g} \\quad \\text{for } g \\ne i$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
      }
     }
    ],
@@ -33352,10 +33416,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Geometric Increasing Annuity",
-      "quote": "$$\\text{PV} = P\\,\\frac{1 - \\left(\\frac{1+g}{1+i}\\right)^n}{i - g}$$",
-      "note": "Re-quoted after converting the page to the concept-page shape",
-      "date": "2026-12-18",
-      "run": "claude/intelligent-hypatia-q98afb"
+      "quote": "$$\\text{PV} = P\\,\\frac{1 - \\left(\\frac{1+g}{1+i}\\right)^n}{i - g} \\quad \\text{for } g \\ne i$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
      }
     },
     {
@@ -33911,7 +33975,15 @@
        "page": "Geometric Increasing Annuity",
        "quote": "$$\\text{PV} = \\frac{1 - \\left(\\frac{1+g}{1+i}\\right)^n}{i-g}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Annuity",
+      "quote": "$$\\text{PV} = P\\,\\frac{1 - \\left(\\frac{1+g}{1+i}\\right)^n}{i - g} \\quad \\text{for } g \\ne i$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     },
     {
      "id": "r4",
@@ -33953,10 +34025,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Geometric Increasing Annuity",
-      "quote": "The accumulated value at the last payment is $(1+i)^n$ times the present value: with first payment $P$, growth $g$ and $i \\neq g$, it is $P\\,\\dfrac{(1+i)^n - (1+g)^n}{i-g}$, and $n P (1+i)^{n-1}$ when $i = g$.",
-      "note": "written from Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2009), §26 geometric progression PV (p.238), AV = (1+i)^n PV (p.234, eq. 26.4); §27 geometric annuity-due (p.251): The accumulated value at the last payment is $(1+i)^n$ times the present value: with first payment $P$, growth $g$ and $i \\neq g$, it is $P\\,\\dfrac{(1+i)^n - (1+g)^n}{i-g}$, and $n P (1+i)^{n-1}$ when $i = g$.; fact checked run 2026-10-30T19:35Z/57a4",
-      "date": "2026-10-30",
-      "run": "G8 writer + fact check, FM promotion (claude/exciting-shannon-bwp0od)"
+      "quote": "$$\\text{AV} = P\\,\\frac{(1+i)^n - (1+g)^n}{i - g} \\quad \\text{for } g \\ne i$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
      }
     },
     {
@@ -35194,9 +35266,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Geometric Increasing Annuity",
-      "quote": "$$\\text{PV} = P\\,\\frac{1 - \\left(\\frac{1+g}{1+i}\\right)^n}{i - g}$$",
-      "note": "The finite geometric annuity-immediate is taught here, with the annuity-due factor below it.",
-      "date": "2026-12-27"
+      "quote": "$$\\text{PV} = P\\,\\frac{1 - \\left(\\frac{1+g}{1+i}\\right)^n}{i - g} \\quad \\text{for } g \\ne i$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
      }
     },
     {
@@ -36275,7 +36348,15 @@
        "page": "Geometric Increasing Annuity",
        "quote": "$$\\text{PV} = \\frac{1 - \\left(\\frac{1+g}{1+i}\\right)^n}{i-g}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Annuity",
+      "quote": "$$\\text{PV} = P\\,\\frac{1 - \\left(\\frac{1+g}{1+i}\\right)^n}{i - g} \\quad \\text{for } g \\ne i$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     },
     {
      "id": "r2",
@@ -36924,7 +37005,15 @@
        "page": "Geometric Increasing Annuity",
        "quote": "For an $n$-payment annuity-immediate with first payment $1$ and growth rate $g$, payments are $1, (1+g), (1+g)^2, \\ldots, (1+g)^{n-1}$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Annuity",
+      "quote": "$$\\text{PV} = P\\,\\frac{1 - \\left(\\frac{1+g}{1+i}\\right)^n}{i - g} \\quad \\text{for } g \\ne i$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     },
     {
      "id": "r2",
@@ -38271,7 +38360,15 @@
        "page": "Geometric Increasing Annuity",
        "quote": "\\text{PV} &= 20{,}000 \\cdot \\frac{1-0.46673346}{0.07-0.03}"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Annuity",
+      "quote": "$$\\text{PV} = P\\,\\frac{1 - \\left(\\frac{1+g}{1+i}\\right)^n}{i - g} \\quad \\text{for } g \\ne i$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     },
     {
      "id": "r6",
@@ -39078,7 +39175,15 @@
        "page": "Geometric Progression",
        "quote": "$$= \\frac{1-(1+g)^n(1+i)^{-n}}{i-g}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Annuity",
+      "quote": "$$\\text{PV} = P\\,\\frac{1 - \\left(\\frac{1+g}{1+i}\\right)^n}{i - g} \\quad \\text{for } g \\ne i$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     },
     {
      "id": "r2",
@@ -44165,7 +44270,15 @@
        "page": "Fund Accumulation",
        "quote": "A common Exam FM scenario: amounts withdrawn from one fund are immediately deposited into and accumulate within a **second** fund earning a different rate"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Fund Accumulation",
+      "quote": "\\text{AV}_n = nK + iK\\,\\frac{s_{\\overline{n+1}|j} - (n+1)}{j}",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     },
     {
      "id": "r3",
@@ -45476,7 +45589,15 @@
        "page": "Geometric Increasing Annuity",
        "quote": "When $i = g$, $\\text{PV} = n \\cdot v = n/(1+i)$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Increasing Annuity",
+      "quote": "When $g = i$, every payment discounts to $Pv$, so the present value of $n$ payments is … \\text{PV} = \\frac{nP}{1+i}",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     },
     {
      "id": "r5",
@@ -49585,10 +49706,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Geometric Increasing Annuity",
-      "quote": "\\text{PV} = \\frac{1 - \\left(\\frac{1+g}{1+i}\\right)^n}{i-g}",
-      "note": "passage on Geometric Increasing Annuity (syllabus page): the geometric annuity-immediate PV formula; the check's miss",
-      "date": "2026-10-30",
-      "run": "G8 sort, FM promotion (claude/exciting-shannon-bwp0od)"
+      "quote": "$$\\text{PV} = P\\,\\frac{1 - \\left(\\frac{1+g}{1+i}\\right)^n}{i - g} \\quad \\text{for } g \\ne i$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
      }
     },
     {
@@ -50792,7 +50913,15 @@
        "page": "Geometric Progression",
        "quote": "$$\\text{PV} = \\frac{1}{1+i} \\cdot \\frac{1-\\left(\\frac{1+g}{1+i}\\right)^n}{1 - \\frac{1+g}{1+i}}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Progression",
+      "quote": "The sum of the first $n$ terms of a geometric progression with first term $P$ and common ratio $x \\ne 1$ is … $$P\\,\\frac{1 - x^n}{1 - x} \\quad \\text{for } x \\ne 1$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     }
    ],
    "relocated": "answerability-20261211-142822-fm"

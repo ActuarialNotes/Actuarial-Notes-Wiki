@@ -62,7 +62,7 @@ npm run book:box -- book-out/p book-out/fm         # the box's artwork, from the
   distribution plots in `Media/*.svg`. Only `Media/Figures/` is printed, and the objectives appear by name and weight.
 - Sections headed "on other exams" or "on later exams", and a section that opens "On Exam FAM …" in the book of an exam it
   doesn't name. A trap card at the foot of one is the page's own, and stays.
-- **A page written for another exam** (`ANOTHER_EXAMS` in `printBook.ts`; the build names it). The Inflation page is all insurance
+- **A page written for another exam** (`ANOTHER_EXAMS` in `formulaSheet.ts`; the build names it). The Inflation page is all insurance
   claims, so Exam FM's book leaves it out: FM's inflation is defined on Real Rate of Interest.
 
 The font is Source Sans 3 (SIL Open Font License), which may be embedded in a book that is sold.

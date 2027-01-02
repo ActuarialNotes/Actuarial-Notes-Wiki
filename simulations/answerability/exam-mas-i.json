@@ -3800,7 +3800,15 @@
        "page": "Order Statistics",
        "quote": "$$P\\bigl(X_{(n)} \\le x\\bigr) = F_1(x)\\,F_2(x)\\cdots F_n(x)$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Order Statistics",
+      "quote": "the CDF of the maximum is … P(X_{(n)} \\le x) = F_1(x)\\,F_2(x) \\cdots F_n(x)",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     },
     {
      "id": "r4",
@@ -4350,10 +4358,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Term Life Insurance",
-      "quote": "its present value random variable is $Z$ and its expected present value (EPV), the net single premium, is",
-      "note": "retagged Term Life Insurance; Term Life Insurance (out of reach; Whole Life links it but is itself only linked) defines the benefit's value as the expected present value of its PV random variable; one tag closes r1 and r4.",
-      "date": "2026-10-30",
-      "run": "g8-exam-mas-i-2026-10-30"
+      "quote": "Its expected present value (EPV), the net single premium, is…A^{1}_{x:\\overline{n}|} = \\sum_{k=0}^{n-1} v^{k+1}\\,{}_kp_x\\,q_{x+k}…is the probability that $(x)$ dies in year $k+1$.",
+      "note": "the page the question tags defines the value as the expected present value: discount factor times probability of payment, summed over payment years",
+      "date": "2027-01-02",
+      "run": "claude/sleepy-lovelace-iusx45"
      }
     },
     {
@@ -4754,7 +4762,15 @@
        "page": "Bias",
        "quote": "the MLE is $\\hat\\theta = X_{(n)}$ with $E[X_{(n)}] = \\frac{n}{n+1}\\theta$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Estimator",
+      "quote": "For a sample of $n$ from a uniform on $(0, \\theta)$, the sample maximum has $E[X_{(n)}] = \\frac{n\\theta}{n+1}$",
+      "note": "same fact, reworded",
+      "date": "2027-01-02",
+      "run": "claude/sleepy-lovelace-iusx45"
+     }
     },
     {
      "id": "r4",
@@ -9148,7 +9164,15 @@
        "page": "Mean Excess Loss",
        "quote": "**Per payment, not per loss:** $e_X(d)$ averages over losses above $d$ only. The expected cost per loss is $e_X(d)\\,S_X(d)$, which is smaller."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Mean Excess Loss",
+      "quote": "The mean excess loss averages over the losses above $d$ only. Averaged over every loss, with the losses below $d$ paying nothing, the [[Payment Random Variable|per-loss]] cost is",
+      "note": "the page's Payment per loss section draws the same per-payment / per-loss distinction",
+      "date": "2027-01-02",
+      "run": "claude/sleepy-lovelace-iusx45"
+     }
     },
     {
      "id": "r3",
@@ -9160,10 +9184,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Lognormal Distribution",
-      "quote": "E[X \\mid X > d] = \\frac{e^{\\mu + \\sigma^2/2}\\,\\Phi\\!\\left(\\sigma - \\frac{\\ln d - \\mu}{\\sigma}\\right)}{1 - \\Phi\\!\\left(\\frac{\\ln d - \\mu}{\\sigma}\\right)}",
-      "note": "written from SOA Tables for Exam C (Loss Models App. A) A.5.1.1 Lognormal, https://www.soa.org/globalassets/assets/files/edu/edu-2009-fall-exam-c-table.pdf; checked by g8-masi-check-A1-2026-10-30",
-      "date": "2026-10-30",
-      "run": "g8-exam-mas-i-2026-10-30"
+      "quote": "E[X \\mid X > d] = \\frac{e^{\\mu + \\sigma^2/2}\\,\\Phi(\\sigma - z)}{1 - \\Phi(z)}",
+      "note": "same formula, with z = (ln d - mu)/sigma defined on the page",
+      "date": "2027-01-02",
+      "run": "claude/sleepy-lovelace-iusx45"
      }
     },
     {
@@ -9177,7 +9201,15 @@
        "page": "Lognormal Distribution",
        "quote": "$$E[X] = e^{\\mu + \\sigma^2/2}$$ … $$F(x) = \\Phi\\!\\left(\\frac{\\ln x - \\mu}{\\sigma}\\right)$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Lognormal Distribution",
+      "quote": "F(x) = \\Phi\\!\\left(\\frac{\\ln x - \\mu}{\\sigma}\\right)…E[X] = e^{\\mu + \\sigma^2/2}",
+      "note": "both formulas, now in the page's new order",
+      "date": "2027-01-02",
+      "run": "claude/sleepy-lovelace-iusx45"
+     }
     },
     {
      "id": "r5",
@@ -10445,7 +10477,15 @@
        "page": "Estimator",
        "quote": "its quality is judged by the distribution it has *before* the data are seen. The number it produces from a particular sample is the **estimate**."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Estimator",
+      "quote": "Its quality is judged by the distribution it has *before* the data are seen, over repeated samples. The estimates from one sample cannot by themselves show its bias.",
+      "note": "states the requirement directly",
+      "date": "2027-01-02",
+      "run": "claude/sleepy-lovelace-iusx45"
+     }
     },
     {
      "id": "r3",
@@ -11174,7 +11214,15 @@
        "page": "Parametric Survival Model",
        "quote": "The exponential model has a constant force $\\mu$, so ${}_tp_x = e^{-\\mu t}$ at every age."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Parametric Survival Model",
+      "quote": "The exponential model has a constant force $\\mu$ at every age, so the survival probability is…{}_tp_x = e^{-\\mu t}…The survival probability does not depend on $x$.",
+      "note": "constant force gives the exponential; not depending on x is the memoryless property",
+      "date": "2027-01-02",
+      "run": "claude/sleepy-lovelace-iusx45"
+     }
     },
     {
      "id": "r4",
@@ -11191,10 +11239,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Parametric Survival Model",
-      "quote": "De Moivre's law has $\\mu_x = 1/(\\omega - x)$, so $T_x$ is",
-      "note": "retagged Parametric Survival Model; the question works from a hazard rate of a survival model, and Parametric Survival Model states that de Moivre's force 1/(ω − x) makes T_x uniform on (0, ω − x).",
-      "date": "2026-10-30",
-      "run": "g8-exam-mas-i-2026-10-30"
+      "quote": "De Moivre's law has $\\mu_x = 1/(\\omega - x)$ for $x < \\omega$, so the survival probability is…{}_tp_x = \\frac{\\omega - x - t}{\\omega - x}",
+      "note": "same law; at x = 0 it is the requirement's S(t)",
+      "date": "2027-01-02",
+      "run": "claude/sleepy-lovelace-iusx45"
      }
     },
     {
@@ -11879,7 +11927,15 @@
        "page": "Single-Parameter Pareto Distribution",
        "quote": "$$f(x) = \\frac{\\alpha\\,\\theta^{\\alpha}}{x^{\\alpha + 1}}, \\quad x > \\theta$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Single-Parameter Pareto Distribution",
+      "quote": "f(x) = \\frac{\\alpha\\,\\theta^{\\alpha}}{x^{\\alpha + 1}}…So the survival function is $S(x) = (\\theta/x)^{\\alpha}$ for $x > \\theta$.",
+      "note": "density and survival function",
+      "date": "2027-01-02",
+      "run": "claude/sleepy-lovelace-iusx45"
+     }
     },
     {
      "id": "r2",
@@ -11896,7 +11952,15 @@
        "page": "Single-Parameter Pareto Distribution",
        "quote": "The log-likelihood is $\\ell(\\alpha) = n\\ln\\alpha + n\\alpha\\ln\\theta - (\\alpha + 1)\\sum \\ln x_i$. Setting $\\ell'(\\alpha) = n/\\alpha - \\sum \\ln(x_i/\\theta) = 0$:"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Single-Parameter Pareto Distribution",
+      "quote": "l(\\alpha) = n\\ln\\alpha + n\\alpha\\ln\\theta - (\\alpha + 1)\\sum \\ln x_i…Setting $l'(\\alpha) = n/\\alpha - \\sum \\ln(x_i/\\theta) = 0$ gives the [[Maximum Likelihood Estimation|maximum likelihood estimate]]",
+      "note": "the method carried out for this distribution",
+      "date": "2027-01-02",
+      "run": "claude/sleepy-lovelace-iusx45"
+     }
     },
     {
      "id": "r3",
@@ -11909,7 +11973,15 @@
        "page": "Single-Parameter Pareto Distribution",
        "quote": "That is why the [[Maximum Likelihood Estimation|maximum likelihood estimate]] of $\\alpha$ from a sample is $\\hat{\\alpha} = n \\big/ \\sum \\ln(x_i/\\theta)$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Single-Parameter Pareto Distribution",
+      "quote": "\\hat{\\alpha} = \\frac{n}{\\sum \\ln(x_i/\\theta)}",
+      "note": "the same estimate: sum ln(x_i/theta) = sum ln x_i - n ln theta",
+      "date": "2027-01-02",
+      "run": "claude/sleepy-lovelace-iusx45"
+     }
     },
     {
      "id": "r4",
@@ -11952,7 +12024,15 @@
        "page": "Estimator",
        "quote": "$$\\text{bias}_{\\hat\\theta}(\\theta) = E[\\hat\\theta \\mid \\theta] - \\theta$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Estimator",
+      "quote": "\\text{Bias}(\\hat\\theta) = E[\\hat\\theta] - \\theta",
+      "note": "same definition, new notation",
+      "date": "2027-01-02",
+      "run": "claude/sleepy-lovelace-iusx45"
+     }
     },
     {
      "id": "r2",
@@ -12045,7 +12125,15 @@
        "page": "Estimator",
        "quote": "$$\\text{MSE}_{\\hat\\theta}(\\theta) = E\\big[(\\hat\\theta - \\theta)^2 \\mid \\theta\\big]$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Estimator",
+      "quote": "The mean squared error of $\\hat\\theta$, the expected squared difference between the estimator and the true value, is",
+      "note": "same definition",
+      "date": "2027-01-02",
+      "run": "claude/sleepy-lovelace-iusx45"
+     }
     },
     {
      "id": "r2",
@@ -12066,7 +12154,15 @@
        "page": "Estimator",
        "quote": "$$\\text{MSE}_{\\hat\\theta}(\\theta) = \\text{Var}(\\hat\\theta \\mid \\theta) + \\big[\\text{bias}_{\\hat\\theta}(\\theta)\\big]^2$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Estimator",
+      "quote": "\\text{MSE}(\\hat\\theta) = \\text{Var}(\\hat\\theta) + \\big[\\text{Bias}(\\hat\\theta)\\big]^2",
+      "note": "same identity, new notation",
+      "date": "2027-01-02",
+      "run": "claude/sleepy-lovelace-iusx45"
+     }
     },
     {
      "id": "r3",
@@ -12087,7 +12183,15 @@
        "page": "Estimator",
        "quote": "$$\\text{bias}_{\\hat\\theta}(\\theta) = E[\\hat\\theta \\mid \\theta] - \\theta$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Estimator",
+      "quote": "\\text{Bias}(\\hat\\theta) = E[\\hat\\theta] - \\theta",
+      "note": "same definition, new notation",
+      "date": "2027-01-02",
+      "run": "claude/sleepy-lovelace-iusx45"
+     }
     },
     {
      "id": "r4",
@@ -13008,10 +13112,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Order Statistics",
-      "quote": "So the expected k-th order statistic of n i.i.d. exponentials is the sum of the mean gaps, each gap's mean being the individual mean divided by the number still surviving.",
-      "note": "written from Sheffield, MIT OCW 18.440 Lecture 20 slide 15, https://ocw.mit.edu/courses/18-440-probability-and-random-variables-spring-2014/9c364e256bcc2b34ba6dd73025e8bcb2_MIT18_440S14_Lecture20.pdf, and Wikipedia Order statistic (Rényi representation); checked by 2026-10-30T21:37Z/a2ck",
-      "date": "2026-10-30",
-      "run": "g8-exam-mas-i-2026-10-30"
+      "quote": "For $n$ i.i.d. lifetimes with mean $\\theta$, the gaps between failures are independent, with means $\\frac{\\theta}{n}$, $\\frac{\\theta}{n-1}$ and so on, so … E[X_{(k)}] = \\theta\\left(\\frac{1}{n} + \\cdots + \\frac{1}{n-k+1}\\right)",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
      }
     },
     {
@@ -13067,7 +13171,15 @@
        "page": "Independent and Identically Distributed",
        "quote": "the maximum has $P(X_{(n)} \\le x) = F(x)^n$ and the minimum has $P(X_{(1)} > x) = [1 - F(x)]^n$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Order Statistics",
+      "quote": "the CDF of the maximum is … P(X_{(n)} \\le x) = F_1(x)\\,F_2(x) \\cdots F_n(x)",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     },
     {
      "id": "r2",
@@ -13655,7 +13767,15 @@
        "page": "Design Matrix",
        "quote": "The **design matrix** $\\mathbf{X}$ is the $n \\times (p+1)$ matrix that holds a regression's predictor values: one row per observation, one column per coefficient, with a leading column of ones for the intercept."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Outlier",
+      "quote": "$p$ is the number of coefficients, including the intercept.",
+      "note": "now a term bullet under Cook's distance",
+      "date": "2027-01-02",
+      "run": "claude/sleepy-lovelace-iusx45"
+     }
     },
     {
      "id": "r5",
@@ -15095,21 +15215,30 @@
   },
   "masi-an-001": {
    "path": "questions/exam-mas-i/masi-an-001.md",
-   "run": "answerability-20261030-mas-i",
-   "input_hash": "sha256:5de2b424bbf949ae2193a908d5095a664ea3aa560b35bab507bbb7ac2dd72754",
+   "run": "answerability-20270102-013316-mas-i",
+   "input_hash": "sha256:8968870bdcad8e740bac481a1951f8d8df5002a1220afb98ada21b848392ed80",
    "verdict": "answerable",
    "requirements": [
     {
      "id": "r1",
      "kind": "fact",
-     "statement": "The waiting time until the n-th event of a Poisson process with rate λ is the sum of n independent exponential interarrival times and therefore follows a gamma distribution with shape n and scale 1/λ.",
+     "statement": "In a Poisson process with rate λ, the interarrival times are independent exponential random variables with mean 1/λ.",
      "concept": "Poisson Process",
      "status": "tagged",
      "places": [
       {
-       "page": "Probability Distributions",
-       "quote": "In a [[Poisson Process|Poisson process]] with rate $\\lambda$, the time until the $n$th event is gamma with $\\alpha = n$ and $\\theta = 1/\\lambda$."
-      },
+       "page": "Poisson Process",
+       "quote": "The [[Interarrival Time|interarrival times]] $T_1, T_2, \\ldots$ of a Poisson process are independent, and each has an [[Exponential Distribution|exponential distribution]] with mean $1/\\lambda$."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "fact",
+     "statement": "The waiting time to the n-th event of a Poisson process, a sum of n independent exponential interarrival times with mean 1/λ, follows a gamma distribution with shape n and scale 1/λ.",
+     "concept": "Gamma Distribution",
+     "status": "tagged",
+     "places": [
       {
        "page": "Poisson Process",
        "quote": "The time of the $n$th event, $S_n = T_1 + T_2 + \\cdots + T_n$, is a sum of $n$ independent exponential interarrival times. It has a [[Gamma|gamma distribution]] with shape $n$ and rate $\\lambda$, so its mean is"
@@ -15117,51 +15246,14 @@
       {
        "page": "Gamma",
        "quote": "The waiting time to the $n$th event of a [[Poisson Process|Poisson process]] with rate $\\lambda$ is gamma with $\\alpha = n$ and $\\theta = 1/\\lambda$."
-      },
-      {
-       "page": "Poisson Process",
-       "quote": "The waiting time $S_n = T_1 + \\cdots + T_n$ to the $n$-th event follows a [[Gamma]] distribution with shape $n$ and rate $\\lambda$"
-      },
-      {
-       "page": "Gamma",
-       "quote": "The sum of $n$ independent $\\text{Exp}(\\theta)$ variables follows $\\text{Gamma}(n, \\theta)$"
-      },
-      {
-       "page": "Interarrival Time",
-       "quote": "The arrival time $S_n$ of the $n$-th event is Gamma (Erlang) with shape $n$ and rate $\\lambda$, mean $n/\\lambda$ and variance $n/\\lambda^2$"
-      }
-     ]
-    },
-    {
-     "id": "r2",
-     "kind": "fact",
-     "statement": "Interarrival times of a Poisson process with rate λ are independent exponential random variables with mean 1/λ.",
-     "concept": "Poisson Process",
-     "status": "tagged",
-     "places": [
-      {
-       "page": "Poisson Process",
-       "quote": "The [[Interarrival Time|interarrival times]] $T_1, T_2, \\ldots$ of a Poisson process are independent, and each has an [[Exponential Distribution|exponential distribution]] with mean $1/\\lambda$."
-      },
-      {
-       "page": "Interarrival Time",
-       "quote": "The interarrival times of a [[Poisson Process|Poisson process]] with rate $\\lambda$ are independent, and each has an [[Exponential Distribution|exponential distribution]] whose mean is"
-      },
-      {
-       "page": "Poisson Process",
-       "quote": "Interarrival times $T_1, T_2, \\ldots$ are i.i.d. $\\text{Exponential}(\\lambda)$ with mean $1/\\lambda$"
-      },
-      {
-       "page": "Interarrival Time",
-       "quote": "For a [[Poisson Process]] with rate $\\lambda$, the interarrival times are independent and identically distributed [[Exponential Distribution|exponential]] variables with mean $1/\\lambda$"
       }
      ]
     },
     {
      "id": "r3",
      "kind": "fact",
-     "statement": "Thinning a Poisson process, where each event is independently kept with probability p, gives a Poisson process with rate pλ, so counts over an interval of length t are Poisson with mean pλt.",
-     "concept": "Poisson Process Thinning",
+     "statement": "If each event of a Poisson process is independently marked with probability p, the marked events form a Poisson process with rate pλ.",
+     "concept": "Poisson Process",
      "status": "tagged",
      "places": [
       {
@@ -15170,51 +15262,44 @@
       },
       {
        "page": "Poisson Thinning",
-       "quote": "The number of type $i$ events in an interval of length $t$ is therefore Poisson with mean $\\lambda p_i t$."
-      },
-      {
-       "page": "Poisson Process",
-       "quote": "A Poisson process with rate $\\lambda$ **thinned** by probability $p$ produces a Poisson process with rate $\\lambda p$"
-      },
-      {
-       "page": "Poisson Thinning",
-       "quote": "$N_1(t) \\sim \\text{Poi}(\\lambda p\\, t)$"
+       "quote": "If each event of a Poisson process with rate $\\lambda$ is of type $i$ with probability $p_i$, then the events of type $i$ form a Poisson process with rate"
       }
      ]
     },
     {
      "id": "r4",
      "kind": "fact",
-     "statement": "A Poisson count whose mean is random with a gamma distribution has an unconditional negative binomial distribution (gamma-Poisson mixture), with variance exceeding the mean.",
-     "concept": "Negative Binomial Distribution",
+     "statement": "The number of events of a Poisson process with rate λ in an interval of length t is Poisson distributed with mean λt.",
+     "concept": "Poisson Process",
      "status": "tagged",
      "places": [
       {
-       "page": "Probability Distributions",
-       "quote": "A Poisson whose mean is gamma with parameters $\\alpha$ and $\\theta$ is negative binomial with $r = \\alpha$ and $\\beta = \\theta$, a [[Mixture Distribution|mixture]]."
-      },
-      {
-       "page": "Negative Binomial Distribution",
-       "quote": "The variance of $Y$ is greater than its mean. That makes it the **overdispersed** count, where a [[Poisson Distribution|Poisson]] count has variance equal to its mean and a [[Binomial Distribution|binomial]] count has variance below it."
-      },
-      {
-       "page": "Mixed Poisson Process",
-       "quote": "When $\\Lambda$ has a [[Gamma|gamma distribution]] with shape $\\alpha$ and scale $\\theta$, the number of events by time $t$ has a [[Negative Binomial Distribution#The form used on later exams|negative binomial distribution]] with parameters"
-      },
-      {
-       "page": "Mixed Poisson Process",
-       "quote": "With a [[Gamma]] mixing distribution the unconditional counts are exactly **[[Negative Binomial Distribution|negative binomial]]**"
-      },
-      {
-       "page": "Mixing Distribution",
-       "quote": "If $\\Lambda \\sim$ [[Gamma]]$(\\alpha, \\theta)$ (shape $\\alpha$, scale $\\theta$), then $N(t)$ is [[Negative Binomial Distribution|negative binomial]] in its failures-count form with $r = \\alpha$ and $p = 1/(1 + \\theta t)$:"
+       "page": "Poisson Process",
+       "quote": "the number of events in any interval of length $t$ has a [[Poisson Distribution|Poisson distribution]] with mean $\\lambda t$."
       }
      ]
     },
     {
      "id": "r5",
      "kind": "fact",
-     "statement": "The exponential distribution is memoryless: the remaining waiting time given that time has already elapsed without an event has the same exponential distribution as the original.",
+     "statement": "A Poisson count whose rate varies across a population according to a gamma distribution has an unconditional negative binomial distribution.",
+     "concept": "Negative Binomial Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Mixed Poisson Process",
+       "quote": "When $\\Lambda$ has a [[Gamma|gamma distribution]] with shape $\\alpha$ and scale $\\theta$, the number of events by time $t$ has a [[Negative Binomial Distribution#The form used on later exams|negative binomial distribution]] with parameters"
+      },
+      {
+       "page": "Mixture Distribution",
+       "quote": "A [[Poisson Distribution|Poisson]] whose mean $\\Lambda$ is [[Gamma|gamma]] with parameters $\\alpha$ and $\\theta$ is [[Negative Binomial Distribution|negative binomial]] with $r = \\alpha$ and $\\beta = \\theta$."
+      }
+     ]
+    },
+    {
+     "id": "r6",
+     "kind": "fact",
+     "statement": "The exponential distribution is memoryless, so the remaining waiting time to the next event has the same exponential distribution regardless of the time already elapsed.",
      "concept": "Exponential Distribution",
      "status": "tagged",
      "places": [
@@ -15225,23 +15310,15 @@
       {
        "page": "Interarrival Time",
        "quote": "Because the exponential distribution is [[Exponential Distribution#Memorylessness|memoryless]], the time already spent waiting for the next event of a Poisson process does not change the distribution of the remaining wait."
-      },
-      {
-       "page": "Exponential Distribution",
-       "quote": "Its defining property is **memorylessness**: $P(X > s + t \\mid X > s) = P(X > t)$, making it the unique continuous distribution with no aging effect"
-      },
-      {
-       "page": "Interarrival Time",
-       "quote": "**Memoryless**: $P(T > s + t \\mid T > s) = P(T > t)$. Time already spent waiting tells you nothing about the wait remaining, so there is no \"due for a claim\" effect"
       }
      ]
     },
     {
-     "id": "r6",
+     "id": "r7",
      "kind": "fact",
-     "statement": "Given that exactly n events of a Poisson process occurred in an interval, the event times are distributed as order statistics of n independent uniform random variables on that interval; for n = 1 the single arrival time is uniform on the interval.",
+     "statement": "Given that exactly n events of a Poisson process occurred in (0, t], the unordered event times are independent and uniformly distributed on (0, t).",
      "concept": "Poisson Process",
-     "status": "syllabus",
+     "status": "tagged",
      "places": [
       {
        "page": "Poisson Process",
@@ -15250,15 +15327,10 @@
       {
        "page": "Interarrival Time",
        "quote": "Given that exactly one event of a Poisson process occurred by time $t$, the time of that event is uniform on $(0, t]$."
-      },
-      {
-       "page": "Interarrival Time",
-       "quote": "Given $N(t) = n$, the $n$ arrival times are distributed as the [[Order Statistics]] of $n$ independent $\\text{Uniform}(0, t)$ draws — arrivals are \"scattered at random\" over the interval"
       }
      ]
     }
-   ],
-   "relocated": "relocate-20261113-mas-i"
+   ]
   },
   "masi-an-002": {
    "path": "questions/exam-mas-i/masi-an-002.md",
@@ -18440,24 +18512,20 @@
   },
   "masi-an-038": {
    "path": "questions/exam-mas-i/masi-an-038.md",
-   "run": "answerability-20261030-mas-i",
-   "input_hash": "sha256:29aad58337fa9c7dcee76f09736119d958c7a6fe0c3364b0e71654ace7286eac",
+   "run": "answerability-20270102-013316-mas-i",
+   "input_hash": "sha256:ec2d48e2fdefe0aa5afe26886889e52a104b704173187e561671c60578181f96",
    "verdict": "gap",
    "requirements": [
     {
      "id": "r1",
      "kind": "formula",
-     "statement": "The covariance of two random variables is Cov(X,Y) = E[XY] - E[X]E[Y].",
+     "statement": "The covariance of two random variables is Cov(X, Y) = E[XY] − E[X]E[Y].",
      "concept": "Covariance",
      "status": "tagged",
      "places": [
       {
        "page": "Covariance",
        "quote": "$$\\text{Cov}(X, Y) = E[XY] - E[X]\\,E[Y]$$"
-      },
-      {
-       "page": "Covariance",
-       "quote": "$$\\text{Cov}(X, Y) = E[XY] - E[X] \\cdot E[Y]$$"
       },
       {
        "page": "Covariance and Correlation Coefficient",
@@ -18468,7 +18536,70 @@
     {
      "id": "r2",
      "kind": "fact",
-     "statement": "If X and Y are independent then Cov(X,Y) = 0, but zero covariance does not imply independence; dependent variables can have zero, positive or negative covariance.",
+     "statement": "A distribution symmetric about zero has zero mean and zero odd moments, provided those moments exist.",
+     "concept": "Symmetric Distribution",
+     "status": "missing",
+     "places": [],
+     "resolution": {
+      "kind": "taught",
+      "page": "Moment",
+      "quote": "Every odd central moment of a symmetric distribution is 0",
+      "note": "about a centre of 0, central moments are raw moments; same page and fact as the earlier resolution (r4, 2026-10-30)",
+      "date": "2027-01-02",
+      "run": "claude/sleepy-lovelace-iusx45"
+     }
+    },
+    {
+     "id": "r3",
+     "kind": "fact",
+     "statement": "Covariance is linear in each argument and adding a constant does not change it, so Cov(X, c − X) = −Var(X).",
+     "concept": "Covariance",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Covariance",
+       "quote": "When $X + Y$ is a constant, such as the numbers of successes and failures in $n$ trials, $\\text{Cov}(X, Y) = -\\text{Var}(X)$ and their [[Covariance and Correlation Coefficient|correlation]] is $-1$."
+      },
+      {
+       "page": "Covariance and Correlation Coefficient",
+       "quote": "Adding a constant to either variable leaves the covariance unchanged, the covariance with a constant is $0$, and $\\text{Cov}(X, X) = \\text{Var}(X)$."
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "fact",
+     "statement": "The variance of a random variable is strictly positive unless the variable is constant with probability one.",
+     "concept": "Variance",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Variance",
+       "quote": "$\\text{Var}(X) \\geq 0$, and $\\text{Var}(X) = 0$ only when $X$ is a constant."
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "kind": "fact",
+     "statement": "Independent random variables have zero covariance when the required moments exist.",
+     "concept": "Covariance",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Covariance",
+       "quote": "If $X$ and $Y$ are [[Independent Random Variables|independent]], then $E[XY] = E[X]\\,E[Y]$, so … $$\\text{Cov}(X, Y) = 0$$"
+      },
+      {
+       "page": "Independent Random Variables",
+       "quote": "The [[Covariance|covariance]] of independent random variables is 0, so the variance of their sum is"
+      }
+     ]
+    },
+    {
+     "id": "r6",
+     "kind": "fact",
+     "statement": "Zero covariance does not imply independence, because covariance measures only linear association and dependent variables can have positive, negative or zero covariance.",
      "concept": "Covariance",
      "status": "tagged",
      "places": [
@@ -18477,117 +18608,12 @@
        "quote": "Random variables with covariance 0 are called **uncorrelated**. Uncorrelated random variables need not be independent."
       },
       {
-       "page": "Independent Random Variables",
-       "quote": "Let $X$ be $-1$, 0 or 1 with probability $\\frac{1}{3}$ each, and let $Y = X^2$. Then $E[X] = 0$ and $E[XY] = E[X^3] = 0$, so $\\text{Cov}(X, Y) = 0$."
-      },
-      {
-       "page": "Covariance",
-       "quote": "If $X$ and $Y$ are [[Independent Random Variables|independent]], $\\text{Cov}(X, Y) = 0$ (but the converse is not necessarily true)"
-      },
-      {
-       "page": "Independent Random Variables",
-       "quote": "Independence implies [[Covariance]] is zero ($\\text{Cov}(X,Y) = 0$), though the converse is not always true"
-      }
-     ]
-    },
-    {
-     "id": "r3",
-     "kind": "fact",
-     "statement": "Covariance measures only linear association, so a variable that is a nonlinear (e.g. U-shaped) function of another can have zero covariance with it.",
-     "concept": "Covariance",
-     "status": "linked",
-     "places": [
-      {
-       "page": "Independent Random Variables",
-       "quote": "Let $X$ be $-1$, 0 or 1 with probability $\\frac{1}{3}$ each, and let $Y = X^2$. Then $E[X] = 0$ and $E[XY] = E[X^3] = 0$, so $\\text{Cov}(X, Y) = 0$."
-      },
-      {
-       "page": "Covariance",
-       "quote": "$E[X] = 0$, so $\\text{Cov}(X, Y) = 0 - 0 = 0$, and $X$ and $Y$ are uncorrelated."
-      },
-      {
        "page": "Covariance and Correlation Coefficient",
        "quote": "$\\rho_{X,Y} = 0$ means no linear relationship, but not necessarily [[Independent Random Variables|independence]]."
       }
      ]
-    },
-    {
-     "id": "r4",
-     "kind": "fact",
-     "statement": "For a distribution symmetric about 0 (such as uniform on (-a, a)), E[X] = 0 and all odd moments E[X^k] are 0.",
-     "concept": "Uniform Distribution",
-     "status": "missing",
-     "places": [
-      {
-       "page": "Covariance",
-       "quote": "$XY = X^3$, which is $-1$, 0 or 1 with equal probability, so $E[XY] = 0$."
-      }
-     ],
-     "resolution": {
-      "kind": "taught",
-      "page": "Moment",
-      "quote": "All odd central moments of a symmetric distribution equal zero, if they exist",
-      "note": "written from Joyce, Math 217 Moments notes (Clark U.), https://mathcs.clarku.edu/~djoyce/ma217/moment.pdf, and Siegrist 4.4 Skewness and Kurtosis; checked by g8-masi-check-A1-2026-10-30",
-      "date": "2026-10-30",
-      "run": "g8-exam-mas-i-2026-10-30"
-     }
-    },
-    {
-     "id": "r5",
-     "kind": "formula",
-     "statement": "Cov(X, a + bY) = b Cov(X, Y), Cov(X, X) = Var(X), and Cov(X, c) = 0 for a constant c; hence Cov(X, n - X) = -Var(X).",
-     "concept": "Covariance",
-     "status": "linked",
-     "places": [
-      {
-       "page": "Covariance",
-       "quote": "$$\\text{Cov}(aX + b,\\ cY + d) = ac\\,\\text{Cov}(X, Y)$$"
-      },
-      {
-       "page": "Covariance and Correlation Coefficient",
-       "quote": "Covariance is bilinear: $\\text{Cov}(aX + bY,\\, Z) = a\\,\\text{Cov}(X, Z) + b\\,\\text{Cov}(Y, Z)$, adding a constant to either variable leaves it unchanged, and $\\text{Cov}(X, X) = \\text{Var}(X)$."
-      }
-     ]
-    },
-    {
-     "id": "r6",
-     "kind": "definition",
-     "statement": "With a deductible d, the retained part is min(loss, d) and the insurer's payment is max(loss - d, 0); the insurer pays only when the loss exceeds d, in which case the retained part equals d.",
-     "concept": "Deductibles",
-     "status": "tagged",
-     "places": [
-      {
-       "page": "Deductible",
-       "quote": "If the loss is at most $d$, the insurer pays nothing, and above $d$ it pays the excess $X - d$."
-      },
-      {
-       "page": "Deductible Rating",
-       "quote": "The losses below $d$ are eliminated in full, and $d$ is eliminated from every loss at or above it."
-      },
-      {
-       "page": "Deductible",
-       "quote": "Under an ordinary deductible $d$ the loss splits in two: the part the policyholder keeps (is not reimbursed for) is the loss capped at the deductible, $\\min(X, d) = X \\wedge d$, and the insurer pays the excess $(X - d)_+$."
-      }
-     ]
-    },
-    {
-     "id": "r7",
-     "kind": "fact",
-     "statement": "The number of successes and the number of failures among n fixed Bernoulli trials sum to n, so they are perfectly negatively correlated (negative covariance) when the success probability is strictly between 0 and 1.",
-     "concept": "Binomial Distribution",
-     "status": "missing",
-     "places": [],
-     "resolution": {
-      "kind": "taught",
-      "page": "Covariance",
-      "quote": "When $X + Y$ is a constant, such as the numbers of successes and failures in $n$ trials, $\\text{Cov}(X, Y) = -\\text{Var}(X)$ and their [[Covariance and Correlation Coefficient|correlation]] is $-1$.",
-      "note": "Added to the tagged page",
-      "date": "2026-11-13",
-      "run": "claude/bold-gauss-49szop"
-     }
     }
-   ],
-   "relocated": "relocate-20261113-mas-i"
+   ]
   },
   "masi-an-039": {
    "path": "questions/exam-mas-i/masi-an-039.md",
@@ -18879,7 +18905,15 @@
        "page": "Future Lifetime Random Variable",
        "quote": "$$\\mathring{e}_x = E[T_x] = \\int_0^{\\infty} {}_tp_x\\,dt$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Expected Value",
+      "quote": "$$E[X] = \\int_0^{\\infty} \\big[1 - F(x)\\big]\\,dx \\quad \\text{for } X \\ge 0$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     }
    ],
    "relocated": "relocate-20261113-mas-i"
@@ -19234,7 +19268,15 @@
        "page": "Estimator",
        "quote": "An estimator is [[Unbiasedness|unbiased]] if its bias is zero for every $\\theta$, asymptotically unbiased if the bias vanishes as $n \\to \\infty$, and [[Consistency|consistent]] if $\\Pr(|\\hat\\theta_n - \\theta| > \\delta) \\to 0$ for every $\\delta > 0$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Consistency",
+      "quote": "**Consistency** is the property of an [[Estimator|estimator]] that [[Convergence in Probability|converges in probability]] to the parameter it estimates as the sample size grows.…\\lim_{n \\to \\infty} P\\left(|\\hat{\\theta}_n - \\theta| > \\varepsilon\\right) = 0",
+      "note": "the question's own tagged page defines it",
+      "date": "2027-01-02",
+      "run": "claude/sleepy-lovelace-iusx45"
+     }
     },
     {
      "id": "r2",
@@ -19268,7 +19310,15 @@
        "page": "Law of Large Numbers",
        "quote": "**Weak LLN:** for any tolerance $\\epsilon > 0$, $\\ P\\!\\left(\\,|\\bar{X}_n - \\mu| > \\epsilon\\,\\right) \\to 0$ as $n \\to \\infty$ — the sample mean is increasingly likely to land near $\\mu$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Law of Large Numbers",
+      "quote": "The same holds for the sample mean of a function of the observations, such as $X_i^2$, which converges to its own expected value.",
+      "note": "states the requirement, X^2 included",
+      "date": "2027-01-02",
+      "run": "claude/sleepy-lovelace-iusx45"
+     }
     },
     {
      "id": "r4",
@@ -19821,7 +19871,15 @@
        "page": "Poisson Superposition",
        "quote": "The merged process inherits independent increments, and a sum of independent Poisson counts is Poisson with the summed mean."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Poisson Distribution",
+      "quote": "If $X_1$ and $X_2$ are independent Poisson counts with means $\\lambda_1$ and $\\lambda_2$, their sum is a Poisson count whose mean is the sum of theirs: … $$X_1 + X_2 \\sim \\text{Poisson}(\\lambda_1 + \\lambda_2)$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     },
     {
      "id": "r4",
@@ -20816,35 +20874,61 @@
   },
   "masi-an-072": {
    "path": "questions/exam-mas-i/masi-an-072.md",
-   "run": "answerability-20261030-mas-i",
-   "input_hash": "sha256:d955fb71568d96e495c01b4a5c23fef54a1c40526bbe9dac90339385003404a1",
-   "verdict": "gap",
+   "run": "answerability-20270102-013316-mas-i",
+   "input_hash": "sha256:36a41e64bf507c326c7124756a17c8e04f0a311683c61e2a2d9ff9091417ae9d",
+   "verdict": "answerable",
    "requirements": [
     {
      "id": "r1",
-     "kind": "formula",
-     "statement": "The mean excess loss (mean residual life) function is e(d) = E[X - d | X > d], and for a Pareto with parameters alpha and theta it equals (d + theta)/(alpha - 1), which is linear in d with slope 1/(alpha - 1).",
+     "kind": "definition",
+     "statement": "The mean excess loss e(d) is the expected amount by which a loss exceeds a threshold d, given that the loss exceeds d.",
      "concept": "Mean Excess Loss",
      "status": "tagged",
      "places": [
       {
        "page": "Mean Excess Loss",
-       "quote": "The [[Pareto Distribution|Pareto]] has $e_X(d) = (d + \\theta)/(\\alpha - 1)$ for $\\alpha > 1$, which increases linearly"
-      },
-      {
-       "page": "Pareto Distribution",
-       "quote": "So the expected payment per payment is $E[X - d \\mid X > d] = \\frac{\\theta + d}{\\alpha - 1}$, which grows with $d$."
+       "quote": "The **Mean Excess Loss** $e_X(d)$ is the expected amount by which a loss exceeds $d$, given that it does exceed $d$."
       },
       {
        "page": "Tail Weight",
-       "quote": "rises linearly in $d$ for the Pareto, $e(d) = (d + \\theta)/(\\alpha - 1)$ when $\\alpha > 1$"
+       "quote": "The [[Mean Excess Loss|mean excess loss]] is the expected amount by which a loss that exceeds $d$ exceeds it:"
       }
      ]
     },
     {
      "id": "r2",
+     "kind": "formula",
+     "statement": "A Pareto distribution has mean excess loss e(d) = (d + θ)/(α − 1) for α > 1, which increases linearly in d with slope 1/(α − 1).",
+     "concept": "Pareto Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Mean Excess Loss",
+       "quote": "The [[Pareto Distribution|Pareto]] has $e_X(d) = (d + \\theta)/(\\alpha - 1)$ for $\\alpha > 1$, which increases linearly, with slope $1/(\\alpha - 1)$ and intercept $\\theta/(\\alpha - 1)$."
+      },
+      {
+       "page": "Pareto Distribution",
+       "quote": "$$e(d) = \\frac{d + \\theta}{\\alpha - 1}$$"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "A Weibull distribution has survival function S(x) = exp[−(x/θ)^τ], so ln[−ln S(x)] is linear in ln x with slope τ, and τ = 1 gives the exponential.",
+     "concept": "Weibull Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Weibull Distribution",
+       "quote": "$$\\ln[-\\ln S(x)] = \\tau\\ln x - \\tau\\ln\\theta$$"
+      }
+     ]
+    },
+    {
+     "id": "r4",
      "kind": "fact",
-     "statement": "The mean excess loss of an exponential distribution is constant in the threshold (memoryless property), equal to its mean.",
+     "statement": "The exponential distribution is memoryless, so its mean excess loss is the same at every threshold and its hazard rate is constant.",
      "concept": "Exponential Distribution",
      "status": "tagged",
      "places": [
@@ -20853,108 +20937,76 @@
        "quote": "The [[Exponential Distribution|exponential]] has a constant mean excess, $e_X(d) = \\theta$, because it is memoryless."
       },
       {
-       "page": "Exponential Distribution",
-       "quote": "A direct consequence: given $X > d$, the excess $X - d$ is again $\\text{Exp}(\\theta)$."
-      }
-     ]
-    },
-    {
-     "id": "r3",
-     "kind": "fact",
-     "statement": "An increasing hazard rate implies a decreasing mean excess loss, and a decreasing hazard rate implies an increasing mean excess loss; this ties the tail behavior of each family to its mean excess trend.",
-     "concept": "Hazard Rate",
-     "status": "tagged",
-     "places": [
+       "page": "Hazard Rate",
+       "quote": "A lifetime with a constant hazard rate $h(x) = \\lambda$ has an [[Exponential Distribution|exponential distribution]] with mean $\\theta = 1/\\lambda$, and its survival function is"
+      },
       {
-       "page": "Mean Excess Loss",
-       "quote": "It moves opposite to the [[Hazard Rate|hazard rate]]: a decreasing hazard rate gives an increasing mean excess, and an increasing hazard rate a decreasing one."
+       "page": "Exponential Distribution",
+       "quote": "So given $X > d$, the excess $X - d$ is again exponential with mean $\\theta$. The exponential is the only continuous distribution with this property."
       }
      ]
-    },
-    {
-     "id": "r4",
-     "kind": "fact",
-     "statement": "A gamma distribution with shape alpha > 1 has an increasing hazard rate that is bounded above by 1/theta (levelling off), and a decreasing mean excess loss that approaches a constant theta.",
-     "concept": "Gamma Distribution",
-     "status": "missing",
-     "places": [],
-     "resolution": {
-      "kind": "taught",
-      "page": "Gamma",
-      "quote": "A gamma with shape $\\alpha > 1$ has an increasing hazard rate bounded above by $1/\\theta$…so for $\\alpha > 1$ the mean excess loss falls as the threshold rises and approaches $\\theta$.",
-      "note": "Restored: new Hazard rate and mean excess loss section",
-      "date": "2026-11-13",
-      "run": "claude/bold-gauss-49szop"
-     }
     },
     {
      "id": "r5",
      "kind": "fact",
-     "statement": "A Weibull with shape tau < 1 has a decreasing hazard rate and an increasing mean excess loss (heavier tail than exponential), growing more slowly than linearly; shape tau = 1 is the exponential and tau > 1 gives an increasing hazard rate.",
-     "concept": "Weibull Distribution",
+     "statement": "A gamma distribution with shape greater than 1 has an increasing hazard rate that levels off at 1/θ, and its mean excess loss decreases toward θ.",
+     "concept": "Gamma Distribution",
      "status": "tagged",
      "places": [
       {
-       "page": "Hazard Rate",
-       "quote": "A decreasing hazard rate describes a population whose worst risks fail early, as in the Weibull distribution with shape $\\tau < 1$ and in many property and casualty risks."
-      },
-      {
-       "page": "Weibull Distribution",
-       "quote": "The hazard rate decreases when $\\tau < 1$, is constant at $1/\\theta$ when $\\tau = 1$, and increases when $\\tau > 1$. A Weibull distribution with $\\tau < 1$ has a heavier [[Tail Weight|tail]] than the exponential and an increasing mean excess loss."
-      },
-      {
-       "page": "Tail Weight",
-       "quote": "The Weibull with $\\tau < 1$ has a decreasing hazard rate and an increasing mean excess loss."
-      },
-      {
-       "page": "Weibull Distribution",
-       "quote": "**Hazard rate:** decreasing for $\\tau < 1$, constant $1/\\theta$ for $\\tau = 1$ (the exponential with mean $\\theta$), increasing for $\\tau > 1$."
-      },
-      {
-       "page": "Tail Weight",
-       "quote": "The Pareto's hazard decreases; the Weibull's decreases for $\\tau < 1$, is constant for $\\tau = 1$ (the [[Exponential Distribution|exponential]]) and increases for $\\tau > 1$."
+       "page": "Gamma",
+       "quote": "An increasing hazard rate implies a decreasing [[Mean Excess Loss|mean excess loss]], so for $\\alpha > 1$ the mean excess loss falls as the threshold rises and approaches $\\theta$."
       }
      ]
     },
     {
      "id": "r6",
      "kind": "fact",
-     "statement": "The lognormal distribution has a heavy right tail with an increasing mean excess loss that grows more slowly than linearly, and its hazard rate does not rise without limit.",
-     "concept": "Lognormal Distribution",
+     "statement": "An increasing hazard rate implies a decreasing mean excess loss, and a decreasing hazard rate implies an increasing mean excess loss.",
+     "concept": "Hazard Rate",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Mean Excess Loss",
+       "quote": "It moves opposite to the [[Hazard Rate|hazard rate]]: a decreasing hazard rate gives an increasing mean excess, and an increasing hazard rate a decreasing one."
+      },
+      {
+       "page": "Gamma",
+       "quote": "An increasing hazard rate implies a decreasing [[Mean Excess Loss|mean excess loss]], so for $\\alpha > 1$ the mean excess loss falls as the threshold rises and approaches $\\theta$."
+      }
+     ]
+    },
+    {
+     "id": "r7",
+     "kind": "fact",
+     "statement": "The lognormal and the Weibull with shape below 1 have mean excess losses that increase with the threshold, but more slowly than linearly.",
+     "concept": "Tail Weight",
      "status": "tagged",
      "places": [
       {
        "page": "Severity Distribution",
-       "quote": "The [[Lognormal Distribution|lognormal]] has every moment but no moment generating function, which makes it heavy-tailed under the more common MGF criterion."
+       "quote": "At large thresholds the lognormal's mean excess loss rises too, but more slowly than a straight line, and its [[Hazard Rate|hazard rate]] rises at first and then falls toward 0."
+      },
+      {
+       "page": "Weibull Distribution",
+       "quote": "A Weibull distribution with $\\tau < 1$ has a heavier [[Tail Weight|tail]] than the exponential and an increasing mean excess loss."
       }
-     ],
-     "resolution": {
-      "kind": "taught",
-      "page": "Severity Distribution",
-      "quote": "At large thresholds the lognormal's mean excess loss rises too, but more slowly than a straight line, and its [[Hazard Rate|hazard rate]] rises at first and then falls toward 0.",
-      "note": "Added a paragraph in Common severity distributions",
-      "date": "2026-11-13",
-      "run": "claude/bold-gauss-49szop"
-     }
+     ]
     },
     {
-     "id": "r7",
-     "kind": "procedure",
-     "statement": "To check a Weibull fit graphically, plot ln[-ln S(x)] against ln x; since S(x)=exp(-(x/theta)^tau), this is a straight line with slope tau and intercept -tau ln theta, so the slope estimates the shape.",
+     "id": "r8",
+     "kind": "fact",
+     "statement": "A Weibull distribution with shape greater than 1 has a hazard rate that increases without bound.",
      "concept": "Weibull Distribution",
-     "status": "missing",
-     "places": [],
-     "resolution": {
-      "kind": "taught",
-      "page": "Weibull Distribution",
-      "quote": "To check a Weibull fit graphically, plot $\\ln[-\\ln S_n(x)]$ against $\\ln x$, where $S_n$ is the empirical survival function. Data from a Weibull distribution lie close to a straight line whose slope estimates the shape $\\tau$ and whose intercept is $-\\tau\\ln\\theta$.",
-      "note": "Restored: new Checking a Weibull fit graphically section",
-      "date": "2026-11-13",
-      "run": "claude/bold-gauss-49szop"
-     }
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Weibull Distribution",
+       "quote": "The hazard rate decreases when $\\tau < 1$, is constant at $1/\\theta$ when $\\tau = 1$, and increases when $\\tau > 1$."
+      }
+     ]
     }
-   ],
-   "relocated": "relocate-20261113-mas-i"
+   ]
   },
   "masi-an-073": {
    "path": "questions/exam-mas-i/masi-an-073.md",
@@ -21039,7 +21091,15 @@
        "page": "Moment",
        "quote": "Moments need not exist. A heavy-tailed Pareto with shape $\\alpha$ has $E[X^n]$ finite only for $n < \\alpha$, so a fitted $\\alpha \\le 2$ means an infinite variance."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Tail Weight",
+      "quote": "The Pareto has $E[X^k] < \\infty$ only for $k < \\alpha$, so a smaller $\\alpha$ gives a heavier tail.…The Pareto, the lognormal and the Weibull with $\\tau < 1$ have none, so they are heavy-tailed by this measure",
+      "note": "moments below alpha only, and no MGF; 'have none' refers to an MGF finite for some t > 0",
+      "date": "2027-01-02",
+      "run": "claude/sleepy-lovelace-iusx45"
+     }
     },
     {
      "id": "r5",
@@ -21732,14 +21792,14 @@
   },
   "masi-an-093": {
    "path": "questions/exam-mas-i/masi-an-093.md",
-   "run": "answerability-20261030-mas-i",
-   "input_hash": "sha256:49cf934514affc43129a8f4b3a5377d972a2e574863594554ad8e6101a48cd7c",
+   "run": "answerability-20270102-013316-mas-i",
+   "input_hash": "sha256:650e309f3eff2a9c36a7d05654bbdacccb9ac6505d89c70901912f7e1ea5994d",
    "verdict": "answerable",
    "requirements": [
     {
      "id": "r1",
      "kind": "fact",
-     "statement": "A Tweedie distribution with power p between 1 and 2 is a compound Poisson-gamma, giving a point mass at zero plus a continuous, right-skewed positive part, so it suits pure premium/loss cost data with many zeros.",
+     "statement": "The Tweedie distribution with power parameter between 1 and 2 is a compound Poisson-gamma with a point mass at zero and a continuous right-skewed positive part, making it suited to modelling loss cost (pure premium).",
      "concept": "Tweedie Distribution",
      "status": "tagged",
      "places": [
@@ -21748,45 +21808,93 @@
        "quote": "So $Y$ has a point mass at zero and a continuous, right-skewed density on positive values. This is the shape of pure premium data, where most policies have no claim."
       },
       {
-       "page": "Tweedie Distribution",
-       "quote": "For $1 < p < 2$ it is a compound Poisson–Gamma distribution: a Poisson number of Gamma-sized claims. That gives it a point mass at zero plus a right-skewed continuous part — exactly the shape of **pure premium** data, where most policies have no claim at all."
-      },
-      {
        "page": "Response Variable",
-       "quote": "**Pure premium or loss cost** — mostly zeros plus a skewed positive amount: the [[Tweedie Distribution|Tweedie]] with power $1 < p < 2$ and a log link"
+       "quote": "| Pure premium | Zero, or a positive amount | [[Tweedie Distribution|Tweedie]], $1 < p < 2$ | Log |"
       }
      ]
     },
     {
      "id": "r2",
      "kind": "fact",
-     "statement": "A binary (yes/no) response is modelled as Bernoulli/binomial with a logit link, which maps probabilities in (0,1) to the whole real line so fitted probabilities stay between 0 and 1.",
-     "concept": "Logistic Regression",
+     "statement": "A binary yes/no response is modelled as Bernoulli (binomial with one trial) in a GLM.",
+     "concept": "Binomial Distribution",
      "status": "tagged",
      "places": [
       {
-       "page": "Logistic Regression",
-       "quote": "A **Logistic Regression** is a [[Generalized Linear Model|generalized linear model]] for a binary response, in which the response $Y_i$ has a [[Binomial Distribution|binomial (Bernoulli) distribution]] with probability of success $\\pi_i$ and the [[Link Function|link function]] is the logit."
-      },
-      {
-       "page": "Model Structure",
-       "quote": "| Binary, or a proportion of successes | Binomial | Logit |"
-      },
-      {
-       "page": "Logistic Regression",
-       "quote": "the outcome is modelled as binomial and the **logit** [[Link Function]] maps the probability $\\pi \\in (0,1)$ onto the whole real line, so the linear predictor can take any value and the fitted probability always stays between $0$ and $1$."
-      },
-      {
        "page": "Response Variable",
-       "quote": "**Binary response** — claim or no claim, renew or lapse, fraud referral: binomial with the logit link, which is [[Logistic Regression]]."
+       "quote": "| Yes or no | $0$ or $1$ | [[Binomial Distribution|Binomial]] | Logit |"
+      },
+      {
+       "page": "Binomial Distribution",
+       "quote": "A single trial, $n = 1$, is a **Bernoulli** random variable: 1 with probability $p$, and 0 with probability $1 - p$."
       }
      ]
     },
     {
      "id": "r3",
      "kind": "fact",
-     "statement": "Claim counts are modelled with a Poisson response and log link, which makes rating factors multiplicative.",
-     "concept": "Poisson Distribution in GLMs",
+     "statement": "The logit link maps a probability in (0, 1) onto the whole real line, so fitted probabilities always stay between 0 and 1.",
+     "concept": "Logit Link Function",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Logistic Regression",
+       "quote": "The logit maps a probability in $(0, 1)$ onto the whole real line, so the linear predictor $\\eta_i = \\beta_0 + \\beta_1 x_{i1} + \\cdots + \\beta_p x_{ip}$ can take any value."
+      },
+      {
+       "page": "Link Function",
+       "quote": "The logit and probit links are used for a probability $\\pi$, because their inverses always lie between 0 and 1."
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "fact",
+     "statement": "The Poisson distribution is the standard GLM response for non-negative integer counts with no fixed upper limit, such as claim frequency.",
+     "concept": "Poisson Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Poisson Regression",
+       "quote": "It is the usual model for claim [[Frequency|frequency]]."
+      },
+      {
+       "page": "Response Variable",
+       "quote": "A Poisson response takes only whole numbers, so it suits claim counts rather than amounts."
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "kind": "procedure",
+     "statement": "In a log-link count model, differing exposure lengths are accounted for by including the natural log of exposure as an offset.",
+     "concept": "Offset",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Offset Variable",
+       "quote": "In a [[Poisson Regression|Poisson GLM]] with a log link, the offset is the logarithm of exposure:"
+      }
+     ]
+    },
+    {
+     "id": "r6",
+     "kind": "fact",
+     "statement": "The Gamma distribution has variance function proportional to the squared mean (constant coefficient of variation), so it suits positive, right-skewed amounts such as claim severity.",
+     "concept": "Gamma Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Model Structure",
+       "quote": "| Positive and right-skewed, variance proportional to $\\mu_i^2$, such as claim severity | Gamma | Log |"
+      }
+     ]
+    },
+    {
+     "id": "r7",
+     "kind": "fact",
+     "statement": "A log link keeps fitted means positive and makes the effects of rating factors multiplicative.",
+     "concept": "Log Link Function",
      "status": "tagged",
      "places": [
       {
@@ -21794,126 +21902,12 @@
        "quote": "The log link keeps every fitted mean positive and makes the predictors act multiplicatively."
       },
       {
-       "page": "Model Structure",
-       "quote": "| Count of events, such as claims | Poisson | Log |"
-      },
-      {
-       "page": "Poisson Regression",
-       "quote": "**Poisson Regression** is the [[Generalized Linear Model]] for count data: the response is Poisson and the log [[Link Function]] makes the predictors act multiplicatively on the expected count."
-      },
-      {
-       "page": "Response Variable",
-       "quote": "**Claim counts** — Poisson ($V(\\mu) = \\mu$), or [[Negative Binomial Distribution|negative binomial]] if overdispersed, with a log link and log exposure as an [[Offset Variable|offset]]: [[Poisson Regression]]"
-      }
-     ]
-    },
-    {
-     "id": "r4",
-     "kind": "procedure",
-     "statement": "When observations have different exposures (e.g., term lengths), include the log of exposure as an offset term in a log-link Poisson GLM.",
-     "concept": "Offset Term in GLMs",
-     "status": "tagged",
-     "places": [
-      {
-       "page": "Poisson Regression",
-       "quote": "$\\ln v_i$ is an [[Offset Variable|offset]], a term in the linear predictor whose coefficient is fixed at 1 rather than estimated."
-      },
-      {
-       "page": "Poisson Regression",
-       "quote": "With a **claim-count** target, the exposure term $\\ln(e_i)$ is an **offset** — a predictor with coefficient fixed at $1$ — required because more exposure carries the expectation of more claims;"
-      },
-      {
-       "page": "Offset Variable",
-       "quote": "For claim counts $N_i \\sim \\text{Poi}(\\mu_i)$, since $E[N_i] = \\text{Exposure}_i \\times \\text{Frequency}_i$, including $\\ln(\\text{Exposure}_i)$ as an offset converts a model for expected claim counts into a model for the underlying claim **[[Frequency]]** rate per unit of exposure"
-      }
-     ]
-    },
-    {
-     "id": "r5",
-     "kind": "fact",
-     "statement": "A gamma response has variance function proportional to the squared mean (variance = phi*mu^2), so the standard deviation is proportional to the mean; it suits positive, right-skewed continuous data such as claim severity, usually with a log link.",
-     "concept": "Gamma Distribution in GLMs",
-     "status": "tagged",
-     "places": [
-      {
-       "page": "Response Variable",
-       "quote": "**Claim severity** — positive and right-skewed, with standard deviation roughly proportional to the mean: [[Gamma]] ($V(\\mu) = \\mu^2$) with a log link, weighted by claim count."
-      },
-      {
-       "page": "Variance Function",
-       "quote": "[[Gamma|gamma]]: $\\mu^2$ (constant coefficient of variation)"
-      }
-     ]
-    },
-    {
-     "id": "r6",
-     "kind": "fact",
-     "statement": "A normal response with identity link assumes constant variance and can produce negative fitted values, so it is a poor fit for skewed, non-negative data such as losses or counts.",
-     "concept": "Normal Distribution in GLMs",
-     "status": "tagged",
-     "places": [
-      {
-       "page": "Poisson Regression",
-       "quote": "A normal response with an identity link would allow negative fitted counts and assume a constant variance."
-      },
-      {
-       "page": "Link Function",
-       "quote": "The identity link, by contrast, makes the effects additive and can give negative fitted means."
-      },
-      {
-       "page": "Response Variable",
-       "quote": "**Continuous, roughly symmetric, constant variance** — Normal with the identity link: ordinary [[Linear Regression]]"
-      },
-      {
-       "page": "Extended Linear Model",
-       "quote": "Ordinary least-squares assumes a Normal response, which can produce negative fitted severities and underweights the right skew."
-      }
-     ]
-    },
-    {
-     "id": "r7",
-     "kind": "fact",
-     "statement": "The log link keeps fitted means positive and makes the effects of predictors multiplicative.",
-     "concept": "Link Functions",
-     "status": "tagged",
-     "places": [
-      {
-       "page": "Link Function",
-       "quote": "Under the log link the mean is the exponential of the linear predictor, which is a product of factors:"
-      },
-      {
        "page": "Response Variable",
        "quote": "The log link keeps each fitted mean positive and makes the effects of the predictors multiplicative."
-      },
-      {
-       "page": "Link Function",
-       "quote": "The **log link** is standard for insurance severity and frequency models because it guarantees positive fitted values and allows multiplicative interpretation: a unit increase in $x_j$ multiplies $\\mu$ by $e^{\\beta_j}$"
-      },
-      {
-       "page": "Response Variable",
-       "quote": "In every case the log (or logit) link keeps the fitted mean in the range the response can take, and makes the coefficients multiplicative."
-      }
-     ]
-    },
-    {
-     "id": "r8",
-     "kind": "fact",
-     "statement": "In a severity GLM using average claim size per policy, the number of claims should be used as a prior weight.",
-     "concept": "Weights in GLMs",
-     "status": "tagged",
-     "places": [
-      {
-       "page": "Response Variable",
-       "quote": "**Claim severity** — positive and right-skewed, with standard deviation roughly proportional to the mean: [[Gamma]] ($V(\\mu) = \\mu^2$) with a log link, weighted by claim count."
-      },
-      {
-       "page": "Variance Function",
-       "quote": "$\\phi$ is the [[Dispersion Parameter|dispersion parameter]] and $w_i$ the prior weight (exposure, claim count)."
       }
      ]
     }
-   ],
-   "relocated": "relocate-20261113-mas-i"
+   ]
   },
   "masi-an-094": {
    "path": "questions/exam-mas-i/masi-an-094.md",
@@ -24629,121 +24623,71 @@
   },
   "masi-an-124": {
    "path": "questions/exam-mas-i/masi-an-124.md",
-   "run": "answerability-20261030-mas-i",
-   "input_hash": "sha256:bd7debfcecb737c608cd41f55e001ad2d7fbf31a167ef31ba0b7e28df515a48a",
+   "run": "answerability-20270102-013316-mas-i",
+   "input_hash": "sha256:4165c3950050f31cbfd730c611c61fc72bca5bc95583a34b320fabb96bb1135b",
    "verdict": "answerable",
    "requirements": [
     {
      "id": "r1",
      "kind": "definition",
-     "statement": "A QQ plot of residuals plots sample quantiles (vertical axis) against theoretical quantiles of the assumed distribution (horizontal axis) with a reference line; points on the line indicate the residuals match the assumed distribution.",
+     "statement": "A QQ plot graphs the ordered sample quantiles against the corresponding quantiles of an assumed theoretical distribution, with a reference line marking where the two agree.",
      "concept": "QQ Plot",
      "status": "tagged",
      "places": [
       {
        "page": "QQ Plot",
        "quote": "A **QQ Plot** (quantile-quantile plot) is a plot of the ordered values of a sample against the corresponding quantiles of an assumed distribution, used to check whether the sample follows that distribution."
-      },
-      {
-       "page": "Model Fit",
-       "quote": "A [[QQ Plot|QQ plot]] of the [[Deviance Residual|deviance residuals]] should track the reference line with only small random departures, because the deviance residuals of a correct model follow the assumed distribution."
-      },
-      {
-       "page": "QQ Plot",
-       "quote": "Plot the $i$-th order statistic $x_{(i)}$ on the vertical axis against the theoretical quantile $F^{-1}(p_i)$ on the horizontal axis, with plotting position $p_i = \\frac{i}{n+1}$ (or $\\frac{i-0.5}{n}$)."
-      },
-      {
-       "page": "Model Fit",
-       "quote": "A [[QQ Plot]] of deviance residuals from a continuous response should be close to a straight line; bent tails mean the data are more or less skewed than the assumed distribution."
       }
      ]
     },
     {
      "id": "r2",
      "kind": "fact",
-     "statement": "Deviance residuals from a correctly specified model should follow the assumed distribution, so a QQ plot that tracks the reference line with only small random wiggles shows no systematic departure.",
+     "statement": "If the assumed severity distribution is correct for a continuous GLM, the deviance residuals are approximately normal, so their QQ plot points follow the reference line closely apart from small random fluctuations.",
      "concept": "Deviance Residuals",
      "status": "tagged",
      "places": [
       {
        "page": "Model Fit",
-       "quote": "A [[QQ Plot|QQ plot]] of the [[Deviance Residual|deviance residuals]] should track the reference line with only small random departures, because the deviance residuals of a correct model follow the assumed distribution."
+       "quote": "A [[QQ Plot|QQ plot]] of the [[Deviance Residual|deviance residuals]] against normal quantiles should track the reference line with only small random departures, because the deviance residuals of a correct model are approximately normal when the response is continuous."
       },
       {
        "page": "Residual",
        "quote": "If the model's distribution is right, the deviance residuals of a continuous response are close to normal, so a QQ plot of them that follows the reference line shows no departure from the assumed distribution."
-      },
-      {
-       "page": "Model Fit",
-       "quote": "A [[QQ Plot]] of deviance residuals from a continuous response should be close to a straight line; bent tails mean the data are more or less skewed than the assumed distribution."
-      },
-      {
-       "page": "Residual",
-       "quote": "Deviance residuals are adjusted for the shape of the assumed distribution, so if it is right they are approximately Normal with constant variance, and a QQ plot of them tests the choice for a continuous response such as a gamma severity."
       }
      ]
     },
     {
      "id": "r3",
      "kind": "fact",
-     "statement": "In a QQ plot, if the low end falls below the line and the high end rises above it (S-shaped), both tails are heavier than the assumed distribution; if the low end is above the line and the high end is below it, both tails are lighter.",
+     "statement": "With sample quantiles on the vertical axis, an upper end above the reference line indicates a right tail heavier than assumed, while an upper end below the line indicates a lighter right tail.",
      "concept": "QQ Plot",
      "status": "tagged",
      "places": [
       {
        "page": "QQ Plot",
-       "quote": "| Low end below the line and high end above it (an S shape) | Both tails are heavier than assumed |… | Low end above the line and high end below it | Both tails are lighter than assumed |"
+       "quote": "Only the high end above the line | The right tail is heavier than assumed, so the sample is more right-skewed"
       },
       {
-       "page": "QQ Plot",
-       "quote": "| Low end above the line, high end below it | Data has lighter (shorter) tails than the theoretical distribution |"
-      },
-      {
-       "page": "QQ Plot",
-       "quote": "| Low end below the line, high end above it | Data has heavier (longer) tails — fat-tailed data |"
+       "page": "Model Fit",
+       "quote": "When the deviance residuals of a [[Gamma]] severity model rise above the line at the high end, the claims are more right-skewed than the Gamma captures."
       }
      ]
     },
     {
      "id": "r4",
      "kind": "fact",
-     "statement": "In a QQ plot, if only the upper end rises above the line, the right tail is heavier than assumed (more right-skewed); if only the lower end falls below the line, the left tail is heavier than assumed (more left-skewed).",
+     "statement": "With sample quantiles on the vertical axis, a lower end below the reference line indicates a left tail heavier than assumed, while a lower end above the line indicates a lighter left tail.",
      "concept": "QQ Plot",
      "status": "tagged",
      "places": [
       {
        "page": "QQ Plot",
-       "quote": "| Only the high end above the line | The right tail is heavier than assumed, so the sample is more right-skewed |… | Only the low end below the line | The left tail is heavier than assumed, so the sample is more left-skewed |"
-      },
-      {
-       "page": "QQ Plot",
-       "quote": "Points above the line in the upper tail | Right tail is heavier than theoretical"
-      },
-      {
-       "page": "Model Fit",
-       "quote": "There are far more large positive deviance residuals than a normal distribution allows, so the claims are more right-skewed than a Gamma captures."
-      }
-     ]
-    },
-    {
-     "id": "r5",
-     "kind": "fact",
-     "statement": "When residuals are more right-skewed than a gamma severity model captures, a distribution with a heavier right tail such as the inverse Gaussian is a natural alternative.",
-     "concept": "Severity GLM Distribution Selection",
-     "status": "tagged",
-     "places": [
-      {
-       "page": "Model Fit",
-       "quote": "When the deviance residuals of a [[Gamma]] severity model rise above the line at the high end, the claims are more right-skewed than the Gamma captures. A distribution with a heavier right tail, such as the inverse Gaussian, is the natural alternative."
-      },
-      {
-       "page": "Model Fit",
-       "quote": "A more skewed error distribution, such as the **inverse Gaussian**, is the natural next candidate: refit and check that its residuals line up."
+       "quote": "Only the low end below the line | The left tail is heavier than assumed, so the sample is more left-skewed"
       }
      ]
     }
-   ],
-   "relocated": "relocate-20261113-mas-i"
+   ]
   },
   "masi-an-125": {
    "path": "questions/exam-mas-i/masi-an-125.md",
@@ -25108,97 +25052,86 @@
        "page": "Model Benchmarking",
        "quote": "A model that beats the current plan finds the risks the plan overcharges, which competitors can take away, and the ones it undercharges, which the insurer keeps."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Overfitting",
+      "quote": "Actual-to-predicted ratios that run from above 1 in the lowest-predicted buckets to below 1 in the highest mean the predictions are too extreme.",
+      "note": "predictions above actual where they are highest and below where they are lowest; charging them over- and undercharges those risks, which is applying the fact to a price",
+      "date": "2027-01-02",
+      "run": "claude/sleepy-lovelace-iusx45"
+     }
     }
    ],
    "relocated": "relocate-20261113-mas-i"
   },
   "masi-an-129": {
    "path": "questions/exam-mas-i/masi-an-129.md",
-   "run": "answerability-20261030-mas-i",
-   "input_hash": "sha256:dd551c6da3f8f3fe8051a8faca2115b9f3f4f6b36b4fd539f1b12990e7aef091",
+   "run": "answerability-20270102-013316-mas-i",
+   "input_hash": "sha256:c3080db37933cd5580d2b348e7f335b7fd5bcee7c0e0ea866e5f497f958454ac",
    "verdict": "answerable",
    "requirements": [
     {
      "id": "r1",
      "kind": "fact",
-     "statement": "A scatter plot of the response against a continuous predictor shows whether the relationship is linear or curved, and its direction and spread.",
-     "concept": "Exploratory Data Analysis for GLMs",
+     "statement": "A scatter plot of the response against a continuous predictor shows the form (linear or curved), direction and spread of their relationship.",
+     "concept": "Scatter Plot",
      "status": "tagged",
      "places": [
       {
        "page": "Scatter Plot",
-       "quote": "| Straight band of constant width | Linear relationship, constant variance | A linear term in a linear regression |"
-      },
-      {
-       "page": "Scatter Plot",
-       "quote": "What to read off it: **direction** (up or down), **form** (straight or curved), **strength** (tight or diffuse), and **outliers** that sit away from the cloud"
-      },
-      {
-       "page": "Bivariate Data Exploration",
-       "quote": "A scatter plot shows the direction, form and strength of a relationship and any points far from the cloud."
+       "quote": "Its spread, whether the scatter about the trend is constant or changes with the predictor."
       }
      ]
     },
     {
      "id": "r2",
      "kind": "fact",
-     "statement": "A bar chart of exposure by level is the univariate display for a categorical variable and reveals levels with little data that cannot support their own coefficient.",
-     "concept": "Exploratory Data Analysis for GLMs",
+     "statement": "A bar chart of exposure by level of a categorical variable shows which levels have too little data to support their own coefficient.",
+     "concept": "Bar Chart",
      "status": "tagged",
      "places": [
       {
        "page": "Univariate Plot",
        "quote": "A bar chart of exposure by level is the univariate plot of a [[Categorical Predictor|categorical predictor]]. A level with few observations has an imprecisely estimated coefficient, with a large standard error."
-      },
-      {
-       "page": "Data Types",
-       "quote": "A level with few observations has a coefficient with a large standard error, so an apparent difference at that level should be confirmed, or given [[Credibility|credibility]] weight, before it is fully priced."
-      },
-      {
-       "page": "Univariate Plot",
-       "quote": "Plot exposures too, not just losses — a univariate plot of exposure by level shows where the data is thin enough that a fitted coefficient will be unstable"
-      },
-      {
-       "page": "Data Types",
-       "quote": "Plot each with a bar chart of counts or exposure by level; that is how thin levels are found before they destabilize a coefficient"
       }
      ]
     },
     {
      "id": "r3",
      "kind": "fact",
-     "statement": "A correlation matrix gives pairwise correlations among continuous predictors and is used to screen for strongly related (collinear) predictor pairs, though it captures only linear relationships and only pairs.",
-     "concept": "Correlation Matrix and Multicollinearity",
+     "statement": "A correlation matrix shows the pairwise linear correlations among continuous predictors and is used to screen for pairs correlated strongly enough to cause collinearity problems in a GLM.",
+     "concept": "Correlation Matrix",
      "status": "tagged",
      "places": [
       {
        "page": "Exploratory Data Analysis",
-       "quote": "A correlation matrix gives the pairwise [[Correlation|correlations]] among numeric predictors and is used to screen for strongly related, collinear pairs. It captures only linear relationships, and only between pairs."
-      },
-      {
-       "page": "Multicollinearity",
-       "quote": "A correlation matrix or a [[Scatter Plot#Scatter plot matrix|scatter plot matrix]] of the predictors shows collinearity between pairs of predictors."
-      },
-      {
-       "page": "Exploratory Data Analysis",
-       "quote": "| **Correlation matrix** | Identify linear relationships among predictors |"
-      },
-      {
-       "page": "Scatter Plot",
-       "quote": "A **scatter plot matrix** (all pairs of predictors) screens for *pairwise* collinearity, as the correlation matrix does — but it can miss [[Multicollinearity]], collinearity among three or more predictors when no pair is highly correlated"
-      },
-      {
-       "page": "Multicollinearity",
-       "quote": "Detect it before fitting with a correlation matrix or a [[Scatter Plot]] matrix of the predictors"
+       "quote": "A correlation matrix gives the pairwise [[Correlation|correlations]] among numeric predictors and is used to screen for strongly related, collinear pairs."
       }
      ]
     },
     {
      "id": "r4",
      "kind": "fact",
-     "statement": "A histogram shows the shape of a single variable's distribution, and for a heavily right-skewed positive variable taking logs first spreads out the bulk of the data so the shape is visible.",
+     "statement": "A histogram shows the shape of a single variable's distribution, including features such as skewness and multiple modes.",
      "concept": "Histogram",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Histogram",
+       "quote": "A histogram shows a variable's range, its skewness and any second mode."
+      },
+      {
+       "page": "Univariate Plot",
+       "quote": "Histogram | Continuous | The shape of the distribution, including skewness and a second mode"
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "kind": "fact",
+     "statement": "Taking the logarithm of a positive, heavily right-skewed variable compresses its long tail and spreads out the bulk of the data, making the distribution's shape easier to see.",
+     "concept": "Log Transformation",
      "status": "tagged",
      "places": [
       {
@@ -25208,52 +25141,27 @@
       {
        "page": "Histogram",
        "quote": "For a heavily right-skewed positive variable, a histogram of the logarithm spreads out the bulk of the data so that the shape is visible."
-      },
-      {
-       "page": "Exploratory Data Analysis",
-       "quote": "For **continuous predictors**: histograms and scatter plots reveal skewness, outliers, and non-linear relationships with the response"
-      },
-      {
-       "page": "Histogram",
-       "quote": "Taking $\\log$ of a positive skewed variable before plotting usually turns an uninformative spike-and-tail into a readable, near-symmetric shape"
-      },
-      {
-       "page": "Data Types",
-       "quote": "Insurance amounts are usually right-skewed, so a log scale is often the readable one"
       }
      ]
     },
     {
-     "id": "r5",
+     "id": "r6",
      "kind": "fact",
-     "statement": "Side-by-side box plots of the response by level of a categorical variable compare the response's median, spread and outliers across levels, showing whether the response differs by level.",
+     "statement": "Side-by-side box plots compare the median, spread and outliers of a continuous response across the levels of a categorical variable.",
      "concept": "Box Plot",
      "status": "tagged",
      "places": [
       {
        "page": "Box Plot",
-       "quote": "Side-by-side box plots, one for each level of a [[Categorical Predictor|categorical predictor]], compare the response's median, spread and outliers across the levels. They show whether the response differs by level:"
+       "quote": "Side-by-side box plots, one for each level of a [[Categorical Predictor|categorical predictor]], compare the response's median, spread and outliers across the levels."
       },
       {
        "page": "Types of Plots",
-       "quote": "Box plots side by side are compact enough to compare many levels at once, at the cost of hiding the shape within each box"
-      },
-      {
-       "page": "Box Plot",
-       "quote": "Box plots are read **side by side**: one box per level of a [[Categorical Predictor]] shows whether a rating variable separates the response, which is exactly the evidence needed before adding that variable to a [[Generalized Linear Model]]"
-      },
-      {
-       "page": "Types of Plots",
-       "quote": "| Box plot | Numerical by categorical | Median, quartiles and outliers, one box per level |"
-      },
-      {
-       "page": "Bivariate Data Exploration",
-       "quote": "Box plots by level compare centres and spreads across groups."
+       "quote": "Box plots side by side, one per level of a categorical variable, compare the median, spread and outliers of a numerical variable across the levels in one compact view."
       }
      ]
     }
-   ],
-   "relocated": "relocate-20261113-mas-i"
+   ]
   },
   "masi-an-130": {
    "path": "questions/exam-mas-i/masi-an-130.md",
@@ -26102,7 +26010,15 @@
        "page": "Lognormal Distribution",
        "quote": "The **Lognormal Distribution** $X \\sim \\text{Lognormal}(\\mu, \\sigma^2)$ applies when $\\ln X \\sim N(\\mu, \\sigma^2)$. It is widely used to model insurance losses, asset prices, and any quantity that must be positive and right-skewed."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Histogram",
+      "quote": "A distribution that is roughly symmetric on the log scale, as a lognormal is, is strongly right-skewed on the original scale.",
+      "note": "states the requirement word for word",
+      "date": "2027-01-02",
+      "run": "claude/sleepy-lovelace-iusx45"
+     }
     }
    ],
    "relocated": "relocate-20261113-mas-i"
@@ -26222,15 +26138,15 @@
   },
   "masi-an-138": {
    "path": "questions/exam-mas-i/masi-an-138.md",
-   "run": "answerability-20261030-mas-i",
-   "input_hash": "sha256:877e4c71bb4013697cac2fa65c508089db8065df34401f94b88e62be7e1a5490",
-   "verdict": "gap",
+   "run": "answerability-20270102-013316-mas-i",
+   "input_hash": "sha256:04b2d9d172a38bc4b47d440a98bc29f57edca05f1cea1df899ad4328a76f3f1b",
+   "verdict": "answerable",
    "requirements": [
     {
      "id": "r1",
      "kind": "fact",
-     "statement": "A fan or wedge pattern in a plot of response against a predictor, with a linear centre and spread widening as the mean rises, indicates non-constant variance that grows with the mean, which ordinary least squares does not handle but a gamma GLM (variance proportional to the squared mean) does.",
-     "concept": "Exploratory Data Analysis for Regression",
+     "statement": "A wedge or fan shape in a plot, where the spread of the response widens as its mean rises, indicates non-constant variance that increases with the mean.",
+     "concept": "Heteroscedasticity",
      "status": "tagged",
      "places": [
       {
@@ -26238,24 +26154,16 @@
        "quote": "| Wedge that widens as the mean rises | Variance grows with the mean | A gamma GLM with a log link, or a transformed response |"
       },
       {
-       "page": "Residual Plot",
-       "quote": "The residuals scatter randomly in a band"
-      },
-      {
-       "page": "Scatter Plot",
-       "quote": "a fan that widens to the right says the variance grows with the mean, which is an argument for a [[Generalized Linear Model]] rather than [[Linear Regression]]"
-      },
-      {
-       "page": "Variance Function",
-       "quote": "[[Gamma|gamma]]: $\\mu^2$ (constant coefficient of variation)"
+       "page": "Heteroscedasticity",
+       "quote": "A funnel shape in the [[Residual Plot|plot of residuals against fitted values]] shows it: the residuals spread wider as the fitted values grow, which happens when the error variance increases with the response."
       }
      ]
     },
     {
      "id": "r2",
      "kind": "fact",
-     "statement": "A curved relationship between the response and a predictor, with a bending centre and constant spread, indicates that a transformation of the predictor, a polynomial term, or banding of the predictor is needed instead of a single linear term.",
-     "concept": "Exploratory Data Analysis for Regression",
+     "statement": "A curved trend in the centre of a scatter plot shows that a single linear term is inadequate and that the predictor needs a transformation or non-linear term, such as a logarithm, polynomial or banding.",
+     "concept": "Variable Transformation",
      "status": "tagged",
      "places": [
       {
@@ -26263,67 +26171,34 @@
        "quote": "| Curved band of constant width | Nonlinear relationship | A transformation, a polynomial term or banding of the predictor |"
       },
       {
-       "page": "Scatter Plot",
-       "quote": "Systematic curvature says the predictor needs a transformation ($\\ln x$, $x^2$, or banding) in the [[Model Structure]]"
-      },
-      {
-       "page": "Predictor Variable",
-       "quote": "a continuous predictor gets one coefficient, or a [[Variable Transformation|transformation]] when its effect is curved"
+       "page": "Variable Transformation",
+       "quote": "The need for a transformation shows up in [[Exploratory Data Analysis|exploratory data analysis]] and in a [[Residual Plot|residual plot]] against the predictor, as a curve where there should be none."
       }
      ]
     },
     {
      "id": "r3",
      "kind": "fact",
-     "statement": "Two parallel bands of points with the same slope but different levels indicate a missing categorical variable, which is added as a categorical predictor that shifts the intercept for one group.",
-     "concept": "Categorical Predictors",
-     "status": "missing",
+     "statement": "Separate parallel bands of points suggest an omitted categorical variable that shifts the intercept between groups while leaving the slope unchanged.",
+     "concept": "Categorical Predictor",
+     "status": "tagged",
      "places": [
       {
        "page": "Scatter Plot",
        "quote": "| Two parallel bands | A missing categorical predictor | An indicator that shifts the intercept for one group |"
       }
-     ],
-     "resolution": {
-      "kind": "taught",
-      "page": "Scatter Plot",
-      "quote": "two parallel bands indicate a missing categorical variable, which is added as an indicator that shifts the intercept for one group",
-      "note": "written from ISLR 2nd ed., §3.3.2, eq. (3.34) and Figure 3.7, printed p.90 ('this amounts to fitting two parallel lines to the data ... different intercepts ... but the same slope'); dummy variables §3.3.1 printed pp.83-84 — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf; checked by 2026-10-30T22:10Z/g8C-chk",
-      "date": "2026-10-30",
-      "run": "g8-exam-mas-i-2026-10-30"
-     }
+     ]
     },
     {
      "id": "r4",
-     "kind": "fact",
-     "statement": "A shapeless cloud with no trend in the centre or spread of the response across the predictor indicates no association between the response and the predictor.",
-     "concept": "Exploratory Data Analysis for Regression",
-     "status": "missing",
-     "places": [
-      {
-       "page": "Scatter Plot",
-       "quote": "| Shapeless cloud | No relationship | The predictor tells nothing about the response |"
-      }
-     ],
-     "resolution": {
-      "kind": "taught",
-      "page": "Scatter Plot",
-      "quote": "with no trend in its centre or its spread, means there is no relationship",
-      "note": "written from NIST/SEMATECH e-Handbook of Statistical Methods, §1.3.3.26.1 'Scatter Plot: No Relationship' (Y ranges all over the place for a given X; amorphous, non-structured appearance -> no relationship) — https://www.itl.nist.gov/div898/handbook/eda/section3/scatter1.htm; checked by 2026-10-30T22:10Z/g8C-chk",
-      "date": "2026-10-30",
-      "run": "g8-exam-mas-i-2026-10-30"
-     }
-    },
-    {
-     "id": "r5",
      "kind": "definition",
-     "statement": "A high-leverage point is an observation with an extreme predictor value far from the others, which can pull the fitted line toward itself and substantially change the fitted slope.",
-     "concept": "Leverage and Influential Points",
+     "statement": "A high-leverage point is an observation whose predictor value lies far from those of the other observations, giving it the potential to pull the fitted line toward itself.",
+     "concept": "Leverage",
      "status": "tagged",
      "places": [
       {
        "page": "Scatter Plot",
-       "quote": "A point far out in $x$ has **high leverage** — on its own it can bend the fitted line, so it deserves a look before it is left in"
+       "quote": "A point whose predictor value is far from the others has high [[Hat Matrix#Leverage|leverage]]. It pulls the least squares line toward itself, so its residual can be small, and with few observations it can dominate both the fitted slope and the correlation."
       },
       {
        "page": "Outlier",
@@ -26332,24 +26207,36 @@
      ]
     },
     {
-     "id": "r6",
-     "kind": "procedure",
-     "statement": "A high-leverage point should be investigated (for data error or a different kind of risk) before being allowed to drive the model fit.",
-     "concept": "Leverage and Influential Points",
+     "id": "r5",
+     "kind": "fact",
+     "statement": "A high-leverage point that also departs from the trend of the other data can materially change the fitted slope and should be investigated.",
+     "concept": "Influential Points",
      "status": "tagged",
      "places": [
       {
-       "page": "Outlier",
-       "quote": "The first question to ask about one is always *why*: an outlier is either an **error** to be corrected, or a **real but extreme** value, such as a [[Large Loss|large loss]], that has to be kept but kept from dominating the fit."
+       "page": "Scatter Plot",
+       "quote": "A high-leverage point should be investigated, for a data error or a different kind of risk, before it is allowed to drive the fit."
       },
       {
+       "page": "Added Variable Plot",
+       "quote": "A point far from the fitted line is an [[Outlier|outlier]]. A point that is both can move the slope a great deal and should be investigated."
+      }
+     ]
+    },
+    {
+     "id": "r6",
+     "kind": "fact",
+     "statement": "A scatter plot in which neither the centre nor the spread of the response changes with the predictor indicates little or no association between them.",
+     "concept": "Scatter Plot",
+     "status": "tagged",
+     "places": [
+      {
        "page": "Scatter Plot",
-       "quote": "A point far out in $x$ has **high leverage** — on its own it can bend the fitted line, so it deserves a look before it is left in"
+       "quote": "| Shapeless cloud | No relationship | The predictor tells nothing about the response |"
       }
      ]
     }
-   ],
-   "relocated": "relocate-20261113-mas-i"
+   ]
   },
   "masi-an-139": {
    "path": "questions/exam-mas-i/masi-an-139.md",
@@ -27525,14 +27412,14 @@
   },
   "masi-an-157": {
    "path": "questions/exam-mas-i/masi-an-157.md",
-   "run": "answerability-20261030-mas-i",
-   "input_hash": "sha256:a2717b183250914de9d7e2005832121000019c552bcaef6ee8ba32a027bf0ae2",
+   "run": "answerability-20270102-013316-mas-i",
+   "input_hash": "sha256:8fd180e4f9d7b92d6e7fed21db19eb70011714b7e513f259be623173d92357b7",
    "verdict": "answerable",
    "requirements": [
     {
      "id": "r1",
-     "kind": "definition",
-     "statement": "Quadratic discriminant analysis assumes that within each class k the predictors follow a multivariate normal distribution with its own class-specific mean vector and its own full covariance matrix Σ_k.",
+     "kind": "fact",
+     "statement": "Quadratic discriminant analysis estimates a separate full covariance matrix, including the covariances between every pair of predictors, for each class.",
      "concept": "Quadratic Discriminant Analysis",
      "status": "tagged",
      "places": [
@@ -27541,110 +27428,107 @@
        "quote": "assumes the $p$ predictors in each class $k$ have a multivariate [[Normal Distribution|normal distribution]] with their own mean vector $\\boldsymbol\\mu_k$ and their own covariance matrix $\\boldsymbol\\Sigma_k$."
       },
       {
-       "page": "Quadratic Discriminant Analysis",
-       "quote": "**Quadratic Discriminant Analysis** (QDA) is a classifier that assumes the predictors in each class $k$ are multivariate normal with their own mean vector $\\boldsymbol\\mu_k$ **and their own covariance matrix** $\\boldsymbol\\Sigma_k$."
+       "page": "Naive Bayes",
+       "quote": "Quadratic discriminant analysis | $\\pi_k$ and a multivariate normal $f_k$ | A full matrix for each class"
       }
      ]
     },
     {
      "id": "r2",
      "kind": "definition",
-     "statement": "Naive Bayes assumes that within each class the predictors are independent, so the joint density factors as f_k(x) = f_k1(x_1) × ... × f_kp(x_p), which sets all within-class covariances to zero.",
+     "statement": "Naive Bayes assumes that the predictors are independent within each class, so it estimates only each predictor's one-dimensional class density and no within-class covariances.",
      "concept": "Naive Bayes Classifier",
      "status": "tagged",
      "places": [
       {
        "page": "Naive Bayes",
-       "quote": "assuming that its $p$ predictors are independent within each class. Under that assumption, the density of the predictors $\\mathbf{x} = (x_1, \\ldots, x_p)$ in class $k$ is the product"
-      },
-      {
-       "page": "Naive Bayes",
-       "quote": "It assumes that, **within each class, the $p$ predictors are independent**, so each class's joint density factors into one-dimensional densities that are easy to estimate."
-      },
-      {
-       "page": "Quadratic Discriminant Analysis",
-       "quote": "[[Naive Bayes]] with normal predictors is QDA with each $\\boldsymbol\\Sigma_k$ restricted to be **diagonal** (predictors independent within a class)."
+       "quote": "assuming that its $p$ predictors are independent within each class"
       }
      ]
     },
     {
      "id": "r3",
      "kind": "procedure",
-     "statement": "In naive Bayes, a qualitative predictor's within-class density f_kj is estimated as the proportion of class-k training observations at each level of that predictor.",
+     "statement": "For a qualitative predictor, naive Bayes estimates the class-conditional probability of each level as the proportion of that class's training observations at that level.",
      "concept": "Naive Bayes Classifier",
      "status": "tagged",
      "places": [
       {
        "page": "Naive Bayes",
        "quote": "For a qualitative predictor, $f_{kj}$ is estimated by the proportion of class-$k$ training observations at each level of predictor $j$."
-      },
-      {
-       "page": "Naive Bayes",
-       "quote": "For a qualitative predictor, use the proportion of class-$k$ training observations at each level."
       }
      ]
     },
     {
      "id": "r4",
      "kind": "fact",
-     "statement": "Naive Bayes and QDA are generative classifiers: they model the distribution of X within each class and the priors π_k, then obtain P(Y=k | X=x) via Bayes' theorem, whereas logistic regression is discriminative and models the posterior directly.",
-     "concept": "Generative vs Discriminative Classifiers",
+     "statement": "Quadratic discriminant analysis assumes the predictors follow a multivariate normal distribution within each class, which is a model for quantitative predictors.",
+     "concept": "Quadratic Discriminant Analysis",
      "status": "tagged",
      "places": [
       {
-       "page": "Naive Bayes",
-       "quote": "Naive Bayes and [[Quadratic Discriminant Analysis|quadratic discriminant analysis]] are generative classifiers. They model the distribution of the predictors within each class and the priors $\\pi_k$, then obtain the probability of each class by Bayes' theorem. [[Logistic Regression|Logistic regression]] is discriminative, because it models the probability of each class directly."
-      },
-      {
-       "page": "Naive Bayes",
-       "quote": "$$P(Y = k \\mid X = \\mathbf{x}) = \\frac{\\pi_k\\,f_{k1}(x_1) \\cdots f_{kp}(x_p)}{\\sum_{l=1}^{K} \\pi_l\\,f_{l1}(x_1) \\cdots f_{lp}(x_p)}$$"
-      },
-      {
        "page": "Quadratic Discriminant Analysis",
-       "quote": "It plugs estimates of these and the class priors into [[Bayes Theorem]] and assigns an observation to the class whose **discriminant function** $\\delta_k(\\mathbf{x})$ is largest."
-      },
-      {
-       "page": "Logistic Regression",
-       "quote": "$$\\ln\\!\\left(\\frac{\\pi}{1-\\pi}\\right) = \\beta_0 + \\beta_1 x_1 + \\cdots + \\beta_p x_p$$"
+       "quote": "assumes the $p$ predictors in each class $k$ have a multivariate [[Normal Distribution|normal distribution]] with their own mean vector $\\boldsymbol\\mu_k$ and their own covariance matrix $\\boldsymbol\\Sigma_k$."
       }
      ]
     },
     {
      "id": "r5",
      "kind": "fact",
-     "statement": "The QDA discriminant function is quadratic in x, so the decision boundary between classes is a quadratic curve or surface, in contrast with LDA, whose common covariance matrix gives a linear boundary.",
-     "concept": "Quadratic Discriminant Analysis",
+     "statement": "Generative classifiers such as naive Bayes and QDA model the predictor distribution within each class and the class priors, then obtain the posterior class probabilities through Bayes' theorem.",
+     "concept": "Generative Classifiers",
      "status": "tagged",
      "places": [
       {
-       "page": "Quadratic Discriminant Analysis",
-       "quote": "Because $\\mathbf{x}$ enters $\\delta_k$ quadratically, the boundary is a quadratic curve or surface, which gives the method its name. With one predictor, the boundary can be two points, so a class with a larger variance can take both tails. A model with one covariance matrix shared by all classes, linear discriminant analysis, has a linear boundary instead, because the quadratic terms cancel."
-      },
-      {
-       "page": "Quadratic Discriminant Analysis",
-       "quote": "$\\mathbf{x}$ enters $\\delta_k$ **quadratically**, hence the name, so the boundary between two classes is a quadratic curve or surface."
+       "page": "Naive Bayes",
+       "quote": "They model the distribution of the predictors within each class and the priors $\\pi_k$, then obtain the probability of each class by Bayes' theorem."
       }
      ]
     },
     {
      "id": "r6",
      "kind": "fact",
-     "statement": "Naive Bayes with normal marginal densities is equivalent to QDA with diagonal class covariance matrices, so when a predictor's variance differs by class its boundary retains a squared term for that predictor and is curved (without cross-product terms).",
+     "statement": "Discriminative classifiers such as logistic regression model the posterior class probability directly as a function of the predictors, without specifying the predictor distribution within each class.",
+     "concept": "Logistic Regression",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Naive Bayes",
+       "quote": "[[Logistic Regression|Logistic regression]] is discriminative, because it models the probability of each class directly."
+      }
+     ]
+    },
+    {
+     "id": "r7",
+     "kind": "fact",
+     "statement": "The QDA discriminant function is quadratic in the predictors, so the decision boundary between two classes can be curved.",
+     "concept": "Quadratic Discriminant Analysis",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Quadratic Discriminant Analysis",
+       "quote": "Because $\\mathbf{x}$ enters $\\delta_k$ quadratically, the boundary is a quadratic curve or surface, which gives the method its name."
+      }
+     ]
+    },
+    {
+     "id": "r8",
+     "kind": "fact",
+     "statement": "Naive Bayes with normal predictor densities is QDA with diagonal covariance matrices, so when a predictor's variance differs between classes the decision boundary is quadratic.",
      "concept": "Naive Bayes Classifier",
      "status": "tagged",
      "places": [
       {
        "page": "Naive Bayes",
-       "quote": "With normal $f_{kj}$, it amounts to QDA with a **diagonal** class covariance matrix."
+       "quote": "Naive Bayes with normal densities is quadratic discriminant analysis with each class's covariance matrix diagonal."
       },
       {
        "page": "Quadratic Discriminant Analysis",
-       "quote": "$$\\delta_k(x) = -\\frac{(x - \\mu_k)^2}{2\\sigma_k^2} - \\ln\\sigma_k + \\ln\\pi_k$$"
+       "quote": "With one predictor, the boundary can be two points, so a class with a larger variance can take both tails."
       }
      ]
     }
-   ],
-   "relocated": "relocate-20261113-mas-i"
+   ]
   },
   "masi-an-158": {
    "path": "questions/exam-mas-i/masi-an-158.md",
@@ -28591,103 +28475,71 @@
   },
   "masi-an-167": {
    "path": "questions/exam-mas-i/masi-an-167.md",
-   "run": "answerability-20261030-mas-i",
-   "input_hash": "sha256:77724d9faca7429c821c83a0873a55aff8bdb5fc3f80215426365840c3d72f2a",
+   "run": "answerability-20270102-013316-mas-i",
+   "input_hash": "sha256:64e158d952dfc7cf2d93b7a69f7d45e20fbde2b306a392b0e5983d430819f58f",
    "verdict": "answerable",
    "requirements": [
     {
      "id": "r1",
      "kind": "definition",
-     "statement": "A chi-squared distribution with k degrees of freedom is the distribution of a sum of k squared independent standard normal random variables.",
+     "statement": "The chi-squared distribution with k degrees of freedom is the distribution of the sum of the squares of k independent standard normal random variables.",
      "concept": "Chi-Squared Distribution",
      "status": "tagged",
      "places": [
       {
        "page": "Chi-Squared Distribution",
        "quote": "A **Chi-Squared Distribution** with $r$ degrees of freedom, written $\\chi^2(r)$, is the distribution of the sum of the squares of $r$ independent standard [[Normal Distribution|normal]] random variables."
-      },
-      {
-       "page": "Chi-Squared Distribution",
-       "quote": "The **Chi-Squared Distribution** $\\chi^2(n)$ with $n$ degrees of freedom is the distribution of the sum of squares of $n$ independent standard [[Normal Distribution|normal]] variables."
       }
      ]
     },
     {
      "id": "r2",
      "kind": "fact",
-     "statement": "For a normal random sample, (X_i - mu)/sigma are independent standard normals, so the sum of squared deviations from the true mean divided by sigma^2 is chi-squared with n degrees of freedom.",
-     "concept": "Sampling Distributions from a Normal Population",
+     "statement": "Subtracting the mean from a normal random variable and dividing by its standard deviation gives a standard normal random variable.",
+     "concept": "Normal Distribution",
      "status": "tagged",
      "places": [
       {
-       "page": "Chi-Squared Distribution",
-       "quote": "Each $(X_i - \\mu)/\\sigma$ is standard normal, and the five are independent. … The sum of their squares is chi-squared with 5 degrees of freedom."
-      },
-      {
        "page": "Normal Distribution",
-       "quote": "Its CDF has no closed form and is evaluated via the standard normal $Z = (X - \\mu)/\\sigma \\sim N(0,1)$ using $\\Phi$ tables"
-      },
-      {
-       "page": "Chi-Squared Distribution",
-       "quote": "The **Chi-Squared Distribution** $\\chi^2(n)$ with $n$ degrees of freedom is the distribution of the sum of squares of $n$ independent standard [[Normal Distribution|normal]] variables."
+       "quote": "$\\Phi$ is the cumulative distribution function of the standard normal $Z = (X - \\mu)/\\sigma$, which has mean 0 and variance 1."
       }
      ]
     },
     {
      "id": "r3",
      "kind": "fact",
-     "statement": "For a normal random sample, (n-1)S^2/sigma^2 is chi-squared with n-1 degrees of freedom, because replacing mu with the sample mean costs one degree of freedom.",
-     "concept": "Sample Variance Distribution for Normal Samples",
-     "status": "tagged",
+     "statement": "The sample mean of a random sample of size n from a normal population with mean μ and variance σ² is normally distributed with mean μ and variance σ²/n.",
+     "concept": "Sample Mean",
+     "status": "linked",
      "places": [
       {
-       "page": "Chi-Squared Distribution",
-       "quote": "replacing $\\mu$ by the [[Sample Mean|sample mean]] $\\bar{X}$ costs one degree of freedom, so the [[Sample Variance|sample variance]] $S^2$ satisfies … $$\\frac{(n-1)S^2}{\\sigma^2} \\sim \\chi^2(n-1)$$"
-      },
-      {
-       "page": "Sample Variance",
-       "quote": "For a random sample from a normal distribution, the sample variance is independent of the sample mean, and … $$\\frac{(n-1)S^2}{\\sigma^2} \\sim \\chi^2(n-1)$$"
-      },
-      {
-       "page": "Chi-Squared Distribution",
-       "quote": "**Normal samples:** for a sample of size $n$ from $N(\\mu, \\sigma^2)$ with [[Sample Variance|sample variance]] $S^2$, $(n - 1)S^2/\\sigma^2 \\sim \\chi^2(n - 1)$."
-      },
-      {
-       "page": "Sample Variance",
-       "quote": "The divisor $n - 1$ is the **degrees of freedom**: one is spent estimating $\\mu$ by $\\bar{X}$, and the deviations $X_i - \\bar{X}$ sum to zero, so only $n-1$ of them are free"
+       "page": "Sample Mean",
+       "quote": "For a random sample from a [[Normal Distribution|normal distribution]], the sample mean is exactly normal with mean $\\mu$ and variance $\\sigma^2/n$, and it is independent of the sample variance $S^2$."
       }
      ]
     },
     {
      "id": "r4",
      "kind": "fact",
-     "statement": "For a normal random sample, the sample mean is N(mu, sigma^2/n), so n(Xbar - mu)^2/sigma^2 is the square of a standard normal and is chi-squared with 1 degree of freedom.",
-     "concept": "Sampling Distributions from a Normal Population",
+     "statement": "For a random sample from a normal population, (n − 1)S²/σ² has a chi-squared distribution with n − 1 degrees of freedom, one degree being lost because the mean is estimated by the sample mean.",
+     "concept": "Sample Variance",
      "status": "tagged",
      "places": [
       {
        "page": "Chi-Squared Distribution",
-       "quote": "The sample mean is normal with variance $\\sigma^2/n$, so $n(\\bar{X} - \\mu)^2/\\sigma^2$ is the square of one standard normal random variable and is $\\chi^2(1)$."
+       "quote": "For a random sample $X_1, \\ldots, X_n$ from a normal distribution, replacing $\\mu$ by the [[Sample Mean|sample mean]] $\\bar{X}$ costs one degree of freedom, so the [[Sample Variance|sample variance]] $S^2$ satisfies"
       },
       {
-       "page": "Sample Mean",
-       "quote": "For a random sample from a [[Normal Distribution|normal distribution]], the sample mean is exactly normal with mean $\\mu$ and variance $\\sigma^2/n$, and it is independent of the sample variance $S^2$."
-      },
-      {
-       "page": "Chi-Squared Distribution",
-       "quote": "The **Chi-Squared Distribution** $\\chi^2(n)$ with $n$ degrees of freedom is the distribution of the sum of squares of $n$ independent standard [[Normal Distribution|normal]] variables."
-      },
-      {
-       "page": "Sample Mean",
-       "quote": "For a Normal population the result is exact: $\\bar{X} \\sim N(\\mu, \\sigma^2/n)$, and $\\bar{X}$ is independent of the [[Sample Variance]] $S^2$"
+       "page": "Sample Variance",
+       "quote": "$$\\frac{(n-1)S^2}{\\sigma^2} \\sim \\chi^2(n-1)$$"
       }
      ]
     },
     {
      "id": "r5",
      "kind": "fact",
-     "statement": "For a normal random sample, the sample mean and the sample variance are independent.",
-     "concept": "Sampling Distributions from a Normal Population",
+     "statement": "For a random sample from a normal population, the sample mean and sample variance are independent.",
+     "concept": "Sample Variance",
      "status": "tagged",
      "places": [
       {
@@ -28697,78 +28549,36 @@
       {
        "page": "Sample Mean",
        "quote": "For a random sample from a [[Normal Distribution|normal distribution]], the sample mean is exactly normal with mean $\\mu$ and variance $\\sigma^2/n$, and it is independent of the sample variance $S^2$."
-      },
-      {
-       "page": "Sample Variance",
-       "quote": "For Normal data, $(n-1)S^2/\\sigma^2 \\sim \\chi^2_{n-1}$ independent of $\\bar{X}$"
-      },
-      {
-       "page": "Sample Mean",
-       "quote": "For a Normal population the result is exact: $\\bar{X} \\sim N(\\mu, \\sigma^2/n)$, and $\\bar{X}$ is independent of the [[Sample Variance]] $S^2$"
       }
      ]
     },
     {
      "id": "r6",
      "kind": "definition",
-     "statement": "A t distribution with k degrees of freedom is the distribution of Z / sqrt(W/k), where Z is standard normal and W is an independent chi-squared with k degrees of freedom.",
+     "statement": "The t distribution with k degrees of freedom is the distribution of a standard normal variable divided by the square root of an independent chi-squared variable with k degrees of freedom over k.",
      "concept": "Student's t Distribution",
      "status": "tagged",
      "places": [
       {
        "page": "Student's t-Distribution",
        "quote": "A **Student's t-Distribution** with $r$ degrees of freedom, written $t(r)$, is the distribution of a standard [[Normal Distribution|normal]] random variable divided by the square root of an independent [[Chi-Squared Distribution|chi-squared]] random variable over its degrees of freedom."
-      },
-      {
-       "page": "Student's t-Distribution",
-       "quote": "**Student's t-Distribution** $t(n)$ with $n$ degrees of freedom is the distribution of a standard [[Normal Distribution|normal]] variable divided by the square root of an independent [[Chi-Squared Distribution|chi-squared]] variable over its degrees of freedom."
       }
      ]
     },
     {
      "id": "r7",
      "kind": "definition",
-     "statement": "An F distribution with (m, k) degrees of freedom is the distribution of the ratio (U/m)/(V/k) of independent chi-squared variables U and V with m and k degrees of freedom.",
+     "statement": "The F distribution with (d1, d2) degrees of freedom is the distribution of the ratio of two independent chi-squared variables, each divided by its degrees of freedom.",
      "concept": "F Distribution",
      "status": "tagged",
      "places": [
       {
        "page": "F-Distribution",
        "quote": "An **F-Distribution** with $r_1$ numerator and $r_2$ denominator degrees of freedom, written $F(r_1, r_2)$, is the distribution of the ratio of two independent [[Chi-Squared Distribution|chi-squared]] random variables, each divided by its degrees of freedom."
-      },
-      {
-       "page": "F-Distribution",
-       "quote": "The **F-Distribution** $F(n, m)$ with $n$ numerator and $m$ denominator degrees of freedom is the distribution of the ratio of two independent [[Chi-Squared Distribution|chi-squared]] variables, each divided by its degrees of freedom."
-      }
-     ]
-    },
-    {
-     "id": "r8",
-     "kind": "fact",
-     "statement": "The square of a t(k) random variable has an F(1, k) distribution.",
-     "concept": "Student's t Distribution",
-     "status": "tagged",
-     "places": [
-      {
-       "page": "Student's t-Distribution",
-       "quote": "The square of a $t(r)$ random variable has the [[F-Distribution|F-distribution]] $F(1, r)$."
-      },
-      {
-       "page": "F-Distribution",
-       "quote": "The square of a random variable with the [[Student's t-Distribution|t-distribution]] $t(r)$ has the $F(1, r)$ distribution."
-      },
-      {
-       "page": "Student's t-Distribution",
-       "quote": "**Link to F:** $T^2 \\sim F(1, n)$, so a two-sided t-test on one coefficient is the [[F-Distribution|F-test]] with one numerator degree of freedom."
-      },
-      {
-       "page": "F-Distribution",
-       "quote": "**Link to t:** if $T \\sim t(m)$ then $T^2 \\sim F(1, m)$ — see [[Student's t-Distribution]]."
       }
      ]
     }
-   ],
-   "relocated": "relocate-20261113-mas-i"
+   ]
   },
   "masi-an-168": {
    "path": "questions/exam-mas-i/masi-an-168.md",
@@ -29228,6 +29038,691 @@
     }
    ],
    "relocated": "relocate-20261113-mas-i"
+  },
+  "masi-an-173": {
+   "path": "questions/exam-mas-i/masi-an-173.md",
+   "run": "answerability-20270102-013316-mas-i",
+   "input_hash": "sha256:67b9e6b801a9e4fc4342ab635356ab08a8543e5da8a64515bb379cb5a8e4d865",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "fact",
+     "statement": "A homogeneous Poisson process has independent increments: the numbers of events in non-overlapping time intervals are independent.",
+     "concept": "Poisson Process",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Poisson Process",
+       "quote": "A **Poisson Process** with rate $\\lambda > 0$ is a [[Counting Process|counting process]] $\\{N(t), t \\ge 0\\}$ in which $N(0) = 0$, the numbers of events in non-overlapping intervals are independent, and the number of events in any interval of length $t$ has a [[Poisson Distribution|Poisson distribution]] with mean $\\lambda t$."
+      },
+      {
+       "page": "Counting Process",
+       "quote": "A counting process has independent increments when the numbers of events in non-overlapping intervals are independent."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "fact",
+     "statement": "In a homogeneous Poisson process with rate λ, the number of events in any interval of length t is Poisson distributed with mean λt, regardless of where the interval starts (stationary increments).",
+     "concept": "Poisson Process",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Poisson Process",
+       "quote": "A **Poisson Process** with rate $\\lambda > 0$ is a [[Counting Process|counting process]] $\\{N(t), t \\ge 0\\}$ in which $N(0) = 0$, the numbers of events in non-overlapping intervals are independent, and the number of events in any interval of length $t$ has a [[Poisson Distribution|Poisson distribution]] with mean $\\lambda t$."
+      },
+      {
+       "page": "Counting Process",
+       "quote": "A counting process has stationary increments when the distribution of the number of events in an interval depends only on the length of the interval."
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "fact",
+     "statement": "The interarrival times of a homogeneous Poisson process with rate λ are independent exponential random variables with rate λ, and therefore mean 1/λ.",
+     "concept": "Poisson Process",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Poisson Process",
+       "quote": "The [[Interarrival Time|interarrival times]] $T_1, T_2, \\ldots$ of a Poisson process are independent, and each has an [[Exponential Distribution|exponential distribution]] with mean $1/\\lambda$."
+      },
+      {
+       "page": "Interarrival Time",
+       "quote": "The interarrival times of a [[Poisson Process|Poisson process]] with rate $\\lambda$ are independent, and each has an [[Exponential Distribution|exponential distribution]] whose mean is … $$E[T_n] = \\frac{1}{\\lambda}$$"
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "fact",
+     "statement": "Given that n events occurred by time t in a homogeneous Poisson process, the arrival times are distributed as the order statistics of n independent uniform random variables on (0, t).",
+     "concept": "Poisson Process",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Poisson Process",
+       "quote": "Given $N(t) = n$, the $n$ event times are distributed as the [[Order Statistics|order statistics]] of $n$ independent random variables, each uniform on $(0, t]$."
+      },
+      {
+       "page": "Interarrival Time",
+       "quote": "Given $N(t) = n$, the $n$ event times are distributed as the [[Order Statistics|order statistics]] of $n$ independent random variables, each uniform on $(0, t]$, as in [[Poisson Process#Conditioning on the number of events|conditioning on the number of events]]."
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "kind": "fact",
+     "statement": "A Poisson random variable has variance equal to its mean.",
+     "concept": "Poisson Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Poisson Process",
+       "quote": "The mean and the variance of the number of events by time $t$ are both … $$E[N(t)] = \\text{Var}(N(t)) = \\lambda t$$"
+      },
+      {
+       "page": "Poisson Distribution",
+       "quote": "The mean and the variance of a Poisson random variable are both $\\lambda$:"
+      }
+     ]
+    }
+   ]
+  },
+  "masi-an-174": {
+   "path": "questions/exam-mas-i/masi-an-174.md",
+   "run": "answerability-20270102-013316-mas-i",
+   "input_hash": "sha256:61c13fdff7eed0e7df3f335ec0140aafaf7115162635c0b26c3458eed30499d9",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "formula",
+     "statement": "The hazard rate is the density divided by the survival function, or equivalently h(t) = -(d/dt) ln S(t).",
+     "concept": "Hazard Rate",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Hazard Rate",
+       "quote": "$$h(x) = \\frac{f(x)}{S(x)}$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "fact",
+     "statement": "An exponential random variable with mean θ has survival function S(t) = e^(-t/θ) and a constant hazard rate 1/θ, and it is the only continuous lifetime distribution with a constant hazard rate.",
+     "concept": "Exponential Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Hazard Rate",
+       "quote": "A lifetime with a constant hazard rate $h(x) = \\lambda$ has an [[Exponential Distribution|exponential distribution]] with mean $\\theta = 1/\\lambda$, and its survival function is"
+      },
+      {
+       "page": "Exponential Distribution",
+       "quote": "$$P(X > x) = e^{-x/\\theta}$$"
+      },
+      {
+       "page": "Weibull Distribution",
+       "quote": "The hazard rate decreases when $\\tau < 1$, is constant at $1/\\theta$ when $\\tau = 1$, and increases when $\\tau > 1$."
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "A Weibull random variable with shape τ and scale θ has survival function S(t) = exp(-(t/θ)^τ), so τ = 1 gives the exponential distribution and any other shape gives a hazard rate that increases or decreases with t.",
+     "concept": "Weibull Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Weibull Distribution",
+       "quote": "The survival function is $S(x) = e^{-(x/\\theta)^{\\tau}}$. When $\\tau = 1$ the Weibull distribution is the [[Exponential Distribution|exponential distribution]] with mean $\\theta$."
+      },
+      {
+       "page": "Hazard Rate",
+       "quote": "An increasing hazard rate describes ageing, as in human mortality and the [[Weibull Distribution|Weibull distribution]] with shape $\\tau > 1$."
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "fact",
+     "statement": "The memoryless property P(T > t + s | T > t) = P(T > s) holds among continuous distributions only for the exponential distribution.",
+     "concept": "Exponential Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Exponential Distribution",
+       "quote": "$$P(X > s + t \\mid X > s) = P(X > t)$$ … The exponential is the only continuous distribution with this property."
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "kind": "formula",
+     "statement": "A Pareto random variable with parameters α and θ has survival function S(t) = (θ/(t+θ))^α and hazard rate α/(θ+t), which decreases with t.",
+     "concept": "Pareto Distribution",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Tail Weight",
+       "quote": "The Pareto has hazard rate $h(x) = \\alpha/(x + \\theta)$ and mean excess loss $e(d) = (d + \\theta)/(\\alpha - 1)$, which rises in a straight line."
+      },
+      {
+       "page": "Pareto Distribution",
+       "quote": "$$S(x) = \\left(\\frac{\\theta}{x + \\theta}\\right)^{\\alpha}$$"
+      }
+     ]
+    }
+   ]
+  },
+  "masi-an-175": {
+   "path": "questions/exam-mas-i/masi-an-175.md",
+   "run": "answerability-20270102-013316-mas-i",
+   "input_hash": "sha256:73c01510a28fecbc88f0e45b5dc104fd2d73e29ff30f19f746455da3ffc6a6ca",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "definition",
+     "statement": "A statistic is sufficient for a parameter if the conditional distribution of the sample given the statistic does not depend on the parameter, so the statistic retains all the sample's information about it.",
+     "concept": "Sufficient Statistic",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Sufficient Statistic",
+       "quote": "The statistic $T$ is sufficient when the conditional distribution of the sample given $T$ does not depend on $\\theta$."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "fact",
+     "statement": "By the factorization theorem, T is sufficient for θ if and only if the joint density or pmf can be written as g(T(x), θ)·h(x), where h does not depend on θ.",
+     "concept": "Sufficient Statistic",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Sufficient Statistic",
+       "quote": "The statistic $T$ is sufficient for $\\theta$ if and only if the joint pmf or pdf of the sample factors as … $$f(x_1, \\ldots, x_n;\\, \\theta) = g\\big(T(x_1, \\ldots, x_n), \\theta\\big)\\, h(x_1, \\ldots, x_n)$$"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "formula",
+     "statement": "The Poisson probability mass function with mean λ is f(x) = e^(−λ) λ^x / x!.",
+     "concept": "Poisson Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Poisson Distribution",
+       "quote": "$$P(X = k) = \\frac{e^{-\\lambda}\\lambda^k}{k!}$$"
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "formula",
+     "statement": "The joint pmf or likelihood of independent observations is the product of their individual pmfs.",
+     "concept": "Likelihood Function",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Maximum Likelihood Estimation",
+       "quote": "For independent observations $x_1, \\ldots, x_n$ from a distribution with pdf or pmf $f(x \\mid \\theta)$, the likelihood function is … $$L(\\theta) = \\prod_{i=1}^{n} f(x_i \\mid \\theta)$$"
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "kind": "fact",
+     "statement": "Any one-to-one function of a sufficient statistic is also sufficient.",
+     "concept": "Sufficient Statistic",
+     "status": "syllabus",
+     "places": [
+      {
+       "page": "Sufficiency",
+       "quote": "When $\\varphi$ is one-to-one, $\\hat{\\theta}$ is itself a sufficient statistic, so it holds all of the information that the sample holds about $\\theta$."
+      }
+     ]
+    },
+    {
+     "id": "r6",
+     "kind": "fact",
+     "statement": "The whole sample is always a sufficient statistic, since conditioning on it leaves nothing random.",
+     "concept": "Sufficient Statistic",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Rao-Blackwell Theorem",
+       "quote": "The whole sample is always sufficient, and conditioning on it returns $W$ unchanged."
+      }
+     ]
+    }
+   ]
+  },
+  "masi-an-176": {
+   "path": "questions/exam-mas-i/masi-an-176.md",
+   "run": "answerability-20270102-013316-mas-i",
+   "input_hash": "sha256:23a4bf2f06abecafd38e1520d53e75f107b53db16ebdca0014264958cb61e71f",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "definition",
+     "statement": "The power of a hypothesis test is the probability of rejecting the null hypothesis when a particular alternative value of the parameter is true.",
+     "concept": "Statistical Power",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Power of a Test",
+       "quote": "The **Power of a Test** is the probability that a [[Hypothesis Testing|hypothesis test]] rejects the null hypothesis $H_0$, as a function of the true value $\\theta$ of the parameter."
+      },
+      {
+       "page": "Hypothesis Testing",
+       "quote": "The [[Power of a Test|power]] of the test, $1 - \\beta$, is the probability that the test rejects $H_0$ when $H_1$ is true."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "procedure",
+     "statement": "A one-sided z-test of a normal mean with known standard deviation rejects the null in favor of a larger mean when the sample mean exceeds the null mean plus the upper-alpha standard normal quantile times sigma divided by the square root of n.",
+     "concept": "Z-Test",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Power of a Test",
+       "quote": "An upper-tailed test of $H_0: \\mu = \\mu_0$ at significance level $\\alpha$, for a normal sample with known standard deviation $\\sigma$, rejects $H_0$ when $\\bar{X} > \\mu_0 + z_\\alpha \\sigma / \\sqrt{n}$."
+      },
+      {
+       "page": "Type II Error",
+       "quote": "An upper-tailed test of $H_0: \\mu = \\mu_0$ at significance level $\\alpha$, for a normal sample with known standard deviation $\\sigma$, rejects $H_0$ when $\\bar{X} > \\mu_0 + z_\\alpha \\sigma / \\sqrt{n}$."
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "fact",
+     "statement": "The mean of n independent normal observations is normally distributed with the population mean and standard deviation sigma divided by the square root of n.",
+     "concept": "Sampling Distribution of the Sample Mean",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Sample Mean",
+       "quote": "For a random sample from a [[Normal Distribution|normal distribution]], the sample mean is exactly normal with mean $\\mu$ and variance $\\sigma^2/n$, and it is independent of the sample variance $S^2$."
+      },
+      {
+       "page": "Normal Distribution",
+       "quote": "If $X_1, \\ldots, X_n$ are independent with $X_i \\sim N(\\mu_i, \\sigma_i^2)$, a linear combination of them is exactly normal, with"
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "fact",
+     "statement": "The power of a z-test increases with a larger sample size, a smaller standard deviation, or a true mean farther from the null value in the direction of the alternative.",
+     "concept": "Statistical Power",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Power of a Test",
+       "quote": "The power increases as the sample size $n$ grows, as $\\sigma$ shrinks, as $\\mu_1$ moves further from $\\mu_0$, and as $\\alpha$ is raised."
+      },
+      {
+       "page": "Type II Error",
+       "quote": "The probability $\\beta$ decreases as the sample size $n$ grows, as $\\sigma$ shrinks, or as $\\mu_1$ moves further from $\\mu_0$."
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "kind": "fact",
+     "statement": "Lowering the significance level raises the critical value and therefore reduces the power of a test, all else equal.",
+     "concept": "Statistical Power",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Type II Error",
+       "quote": "For a fixed sample size, lowering $\\alpha$ raises the [[Critical Value|critical value]] and increases $\\beta$, so the probabilities of a [[Type I Error|Type I error]] and a Type II error trade off against each other."
+      }
+     ]
+    },
+    {
+     "id": "r6",
+     "kind": "procedure",
+     "statement": "A two-sided z-test at level alpha puts alpha/2 in each tail, so its upper critical value is larger than the one-sided one and it has less power against an alternative in the one-sided direction.",
+     "concept": "Z-Test",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Critical Value",
+       "quote": "Using $z_{0.025} = 1.960$, the two-sided value, gives a test whose significance level is 0.025, not 0.05, and whose power is lower."
+      }
+     ]
+    }
+   ]
+  },
+  "masi-an-177": {
+   "path": "questions/exam-mas-i/masi-an-177.md",
+   "run": "answerability-20270102-013316-mas-i",
+   "input_hash": "sha256:b9ce98aed238a83af13b77ef966b352a387f9cea809357623e49316082739e2d",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "definition",
+     "statement": "The canonical link is the link function that sets the linear predictor equal to the natural parameter θ of the exponential-family form f(y) = exp{[yθ − b(θ)]/φ + c(y, φ)}, i.e. it maps the mean μ to θ.",
+     "concept": "Canonical Link Function",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Link Function",
+       "quote": "The canonical link of a distribution in the [[Exponential Family|exponential family]] is the link that sets the linear predictor equal to the distribution's canonical parameter, $g(\\mu) = \\theta$."
+      },
+      {
+       "page": "Exponential Family",
+       "quote": "The canonical link is the [[Link Function|link function]] that sets the linear predictor equal to the canonical parameter, $g(\\mu) = \\theta$."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "fact",
+     "statement": "The canonical link for the Poisson distribution is the log link, ln μ.",
+     "concept": "Canonical Link Function",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Link Function",
+       "quote": "The canonical links are the identity for the normal, the log for the Poisson, the logit for the binomial, the inverse $1/\\mu$ for the gamma and $\\mu^{1-p}$ for the [[Tweedie Distribution|Tweedie]] with $1 < p < 2$."
+      },
+      {
+       "page": "Exponential Family",
+       "quote": "| [[Poisson Distribution|Poisson]] | $\\mu$ | $1$ | $\\ln \\mu$ (log) |"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "fact",
+     "statement": "The canonical link for the gamma distribution is the inverse link, 1/μ (up to sign), not the log link commonly used in practice.",
+     "concept": "Canonical Link Function",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Link Function",
+       "quote": "The canonical links are the identity for the normal, the log for the Poisson, the logit for the binomial, the inverse $1/\\mu$ for the gamma and $\\mu^{1-p}$ for the [[Tweedie Distribution|Tweedie]] with $1 < p < 2$."
+      },
+      {
+       "page": "Exponential Family",
+       "quote": "| [[Gamma]] | $\\mu^2$ | $1/\\alpha$ | $1/\\mu$ (inverse) |"
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "fact",
+     "statement": "The canonical link for the binomial distribution is the logit link, ln[π/(1 − π)].",
+     "concept": "Canonical Link Function",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Link Function",
+       "quote": "The canonical links are the identity for the normal, the log for the Poisson, the logit for the binomial, the inverse $1/\\mu$ for the gamma and $\\mu^{1-p}$ for the [[Tweedie Distribution|Tweedie]] with $1 < p < 2$."
+      },
+      {
+       "page": "Exponential Family",
+       "quote": "| [[Binomial Distribution|Binomial]] proportion | $\\mu(1 - \\mu)$ | $1$ | $\\ln\\frac{\\mu}{1 - \\mu}$ (logit) |"
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "kind": "fact",
+     "statement": "The canonical link for the normal distribution is the identity link, μ.",
+     "concept": "Canonical Link Function",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Link Function",
+       "quote": "The canonical links are the identity for the normal, the log for the Poisson, the logit for the binomial, the inverse $1/\\mu$ for the gamma and $\\mu^{1-p}$ for the [[Tweedie Distribution|Tweedie]] with $1 < p < 2$."
+      },
+      {
+       "page": "Exponential Family",
+       "quote": "| [[Normal Distribution|Normal]] | $1$ | $\\sigma^2$ | $\\mu$ (identity) |"
+      }
+     ]
+    },
+    {
+     "id": "r6",
+     "kind": "fact",
+     "statement": "The canonical link for the inverse Gaussian distribution is the inverse-square link, 1/μ² (up to a constant factor).",
+     "concept": "Canonical Link Function",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Exponential Family",
+       "quote": "| Inverse Gaussian | $\\mu^3$ | estimated | $1/\\mu^2$ |"
+      }
+     ]
+    }
+   ]
+  },
+  "masi-an-178": {
+   "path": "questions/exam-mas-i/masi-an-178.md",
+   "run": "answerability-20270102-013316-mas-i",
+   "input_hash": "sha256:a13456a4ea948847cf6e07b8892f3a03f0d9322717f22d04d573d232a640b8d8",
+   "verdict": "gap",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "definition",
+     "statement": "The saturated model has one parameter per observation, so its fitted values equal the observed responses and it attains the largest log-likelihood possible for the chosen response distribution.",
+     "concept": "Saturated Model",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Deviance",
+       "quote": "The **Deviance** of a [[Generalized Linear Model]] measures how far the fitted model is from the saturated model, the model with one parameter for each observation, which fits every observation exactly."
+      },
+      {
+       "page": "Model Fit",
+       "quote": "The saturated model has as many linearly independent parameters as records. It reproduces every observed response exactly, so its linear predictor is $g(y_i)$ for each record, whatever the link $g$."
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "fact",
+     "statement": "Adding a predictor to a model fitted by maximum likelihood cannot lower the maximized log-likelihood, because the smaller model is the special case where the new coefficient is zero.",
+     "concept": "Maximum Likelihood Estimation",
+     "status": "syllabus",
+     "places": [
+      {
+       "page": "Model Fit",
+       "quote": "Adding a parameter to a model never raises its deviance."
+      },
+      {
+       "page": "Model Selection",
+       "quote": "Adding a parameter to a model never increases its [[Deviance|deviance]] and never decreases its maximized log-likelihood, so a measure of fit to the same data alone always prefers the larger model and does not account for overfitting."
+      },
+      {
+       "page": "Test Error",
+       "quote": "For the same reason, adding a parameter to a [[Generalized Linear Model|GLM]] never increases its residual [[Deviance|deviance]]."
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "fact",
+     "statement": "A better fit to the training data does not guarantee better prediction of new data, since a more flexible model can overfit.",
+     "concept": "Overfitting",
+     "status": "linked",
+     "places": [
+      {
+       "page": "Holdout Sample",
+       "quote": "Training error always falls as terms are added. Holdout error falls, then **rises** once the model starts fitting noise."
+      },
+      {
+       "page": "Overfitting",
+       "quote": "**Overfitting** is fitting a model so closely to its training data that it follows the noise in that sample as well as the signal, so that it predicts new observations worse than a simpler model would."
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "formula",
+     "statement": "The normal log-likelihood with known variance σ² is −(n/2)ln(2πσ²) − Σ(yᵢ − μᵢ)²/(2σ²).",
+     "concept": "Normal Distribution",
+     "status": "missing",
+     "places": [],
+     "resolution": {
+      "kind": "not-required",
+      "note": "a step of this solution's route: statement C needs only that the normal scaled deviance is RSS/sigma^2, which Deviance (normal D = RSS, and D = phi D*) and Dispersion Parameter (phi = sigma^2 for the normal) teach; the log-likelihood itself is the log of the density on Normal Distribution",
+      "date": "2027-01-02",
+      "run": "claude/sleepy-lovelace-iusx45"
+     }
+    },
+    {
+     "id": "r5",
+     "kind": "fact",
+     "statement": "Deviances can be used to compare models only when they share the same response distribution and data, since each is measured against that distribution's own saturated log-likelihood.",
+     "concept": "Deviance",
+     "status": "syllabus",
+     "places": [
+      {
+       "page": "Model Selection",
+       "quote": "| Not nested, including models with different response distributions | AIC and BIC |"
+      }
+     ]
+    }
+   ]
+  },
+  "masi-an-179": {
+   "path": "questions/exam-mas-i/masi-an-179.md",
+   "run": "answerability-20270102-013316-mas-i",
+   "input_hash": "sha256:4e5532440b09dc35b8f62cc62f68b099ce36b33607196e6e300bfcf210e7912b",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "fact",
+     "statement": "In a Poisson process with rate λ, the number of events in an interval of length t has a Poisson distribution with mean λt.",
+     "concept": "Poisson Process",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Poisson Process",
+       "quote": "the number of events in any interval of length $t$ has a [[Poisson Distribution|Poisson distribution]] with mean $\\lambda t$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "A Poisson random variable with mean μ takes the value k with probability e^(−μ) μ^k / k!, so the probability of zero events is e^(−μ).",
+     "concept": "Poisson Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Poisson Distribution",
+       "quote": "$$P(X = k) = \\frac{e^{-\\lambda}\\lambda^k}{k!}$$"
+      },
+      {
+       "page": "Poisson Process",
+       "quote": "$$P(N(t) = k) = \\frac{e^{-\\lambda t}(\\lambda t)^k}{k!}$$"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "fact",
+     "statement": "In a Poisson process with rate λ, the interarrival times are independent exponential random variables with mean 1/λ.",
+     "concept": "Poisson Process",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Poisson Process",
+       "quote": "The [[Interarrival Time|interarrival times]] $T_1, T_2, \\ldots$ of a Poisson process are independent, and each has an [[Exponential Distribution|exponential distribution]] with mean $1/\\lambda$."
+      },
+      {
+       "page": "Interarrival Time",
+       "quote": "The interarrival times of a [[Poisson Process|Poisson process]] with rate $\\lambda$ are independent, and each has an [[Exponential Distribution|exponential distribution]] whose mean is"
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "fact",
+     "statement": "The time of the nth event in a Poisson process is the sum of the first n interarrival times (a gamma random variable), with expected value n/λ.",
+     "concept": "Poisson Process",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Poisson Process",
+       "quote": "The time of the $n$th event, $S_n = T_1 + T_2 + \\cdots + T_n$, is a sum of $n$ independent exponential interarrival times."
+      },
+      {
+       "page": "Interarrival Time",
+       "quote": "The time of the $n$th event, $S_n$, is then a sum of $n$ independent exponential interarrival times. It has a [[Gamma|gamma distribution]] with shape $n$ and rate $\\lambda$, with mean $n/\\lambda$ and variance $n/\\lambda^2$."
+      }
+     ]
+    }
+   ]
+  },
+  "masi-an-180": {
+   "path": "questions/exam-mas-i/masi-an-180.md",
+   "run": "answerability-20270102-013316-mas-i",
+   "input_hash": "sha256:6ba6c88248bff2c329792c8b8eb012b02593a0cfc80c54a156fcb958269d90dc",
+   "verdict": "answerable",
+   "requirements": [
+    {
+     "id": "r1",
+     "kind": "definition",
+     "statement": "An exponential distribution with mean θ has density f(x) = (1/θ)e^(−x/θ) for x > 0.",
+     "concept": "Exponential Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Exponential Distribution",
+       "quote": "$$f(x) = \\frac{1}{\\theta}\\,e^{-x/\\theta}$$"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "kind": "formula",
+     "statement": "The survival function of an exponential distribution with mean θ is P(X > x) = e^(−x/θ).",
+     "concept": "Exponential Distribution",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Exponential Distribution",
+       "quote": "$$P(X > x) = e^{-x/\\theta}$$"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "kind": "fact",
+     "statement": "For a complete (uncensored, untruncated) sample from an exponential distribution, the maximum likelihood estimate of the mean θ is the sample mean.",
+     "concept": "Maximum Likelihood Estimation",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Maximum Likelihood Estimation",
+       "quote": "Setting the score function to 0 gives $\\hat{\\theta} = 20/5 = 4$, the sample mean."
+      }
+     ]
+    }
+   ]
   },
   "masi-sample-q1": {
    "path": "questions/exam-mas-i/masi-sample-001.md",

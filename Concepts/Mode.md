@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-19
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:d798e150d712f6452f402162c84f5ec148603d98cadd10c5a9412cded93aca9c
+  content_hash: sha256:611eed4fb6a454392edb9e09243ecaa619b199c3234f0fa89f925f36d2777c5f
   sources:
     - "Siegrist (randomservices.org), 3.1 Discrete Distributions, an x that maximizes f is a mode, sha256:5e0c93156553d2ef42ae0822655df7b395f7b555f4e9940c2519be1ad294fc04 — https://www.randomservices.org/random/dist/Discrete.html"
     - "Siegrist (randomservices.org), 3.2 Continuous Distributions, an x that maximizes f is a mode, sha256:a6b8f96ad2620d57282798c6fc697c4a604cbd64cdd2407b61e97864aeccc4df — https://www.randomservices.org/random/dist/Continuous.html"
@@ -16,6 +16,8 @@ verification:
     - "Siegrist (randomservices.org), 5.8 The Gamma Distribution, mode at k-1 for shape k>1, sha256:24d8bfbac0c1cdc05848961605509fb8cc7f4182127be1ff73bf9be78fedfeb6 — https://www.randomservices.org/random/special/Gamma.html"
     - "SOA Exam C tables (Loss Models Appendix A excerpts), A.3.2.1 Gamma mode = θ(α-1), PDF p.9; A.3.3.1 Exponential mode = 0, PDF p.11, sha256:cefc3286baa0150b6520455e76104589f1187622212efe05a600926d0bf14e0f — https://www.soa.org/globalassets/assets/files/edu/edu-2009-fall-exam-c-table.pdf"
     - "SOA Probability Exam syllabus, November 2026, Topic 2 Univariate Random Variables, learning outcomes a)-f), PDF p.3, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), 3.2 Continuous Distributions: an x that maximizes f is a mode, read 2027-01-02, sha256:a6b8f96ad2620d57282798c6fc697c4a604cbd64cdd2407b61e97864aeccc4df — https://www.randomservices.org/random/dist/Continuous.html"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), The Triangle Distribution: density 2x/p on [0, p] and 2(1 − x)/(1 − p) on [p, 1]; mode at x = p; decreasing when p = 0, read 2027-01-02, sha256:288f3d00fd0b6ff1943e3cf388d3b073a11e6916fe6f2c70f7d4085bfa1fc645 — https://www.randomservices.org/random/special/Triangle.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Mode.md
@@ -70,9 +72,9 @@ For a [[Geometric Distribution|geometric]] distribution, each probability is $1 
 
 ## The mode of a continuous distribution
 
-A mode inside the support of a continuous $X$ is a point where the density stops rising, which solves
+The mode of a continuous $X$ can be an endpoint of its support, such as 0 for an [[Exponential Distribution|exponential]], or a corner of the density, where two pieces meet. Any other mode is a point where the density stops rising, which solves
 
-> $$f'(x) = 0$$
+> $$f'(x) = 0 \quad \text{or an endpoint or corner}$$
 
 Maximizing $\ln f(x)$ gives the same point, and is often easier. A constant in front of the density does not matter.
 

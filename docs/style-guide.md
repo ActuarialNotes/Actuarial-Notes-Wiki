@@ -1309,6 +1309,10 @@ Built with Phase D (`docs/redesign-spec.md` §7), in `components/learn/`:
   outlined control; it opens Learning Progress.
 - **The Practice button** (`PracticeButton.tsx`): the screen's filled action, 58px on a page
   and 52px in the reader's foot, with a count set lighter beside its label.
+- **The read mark** (`ReadMark.tsx`): a disc filled with the correct answer's green, its tick in
+  the ground colour, for a concept whose Comprehension Check the reader got right. Right answers
+  earn it, so it takes their green. After the concept's name on its own page (24px; never in the reader's header), on its pill (18px), in the
+  foot (28px) and at the end of the check (80px).
 - **A labelled header button** (`LABELLED_HEADER_BUTTON` in `ExamSyllabusButton.tsx`): 44px,
   outlined in the text colour, an icon and its words.
 - **Example and trap cards** (`MarkdownCallout.tsx`) are outlines on every surface: the
@@ -1482,7 +1486,8 @@ rest scrolls, so it is never a scroll away (2026-12-14). Two pieces, one shape:
   `StartPopup` is the same shape.
 
 What goes in it: the filled button, then at most one outlined one under it (a source sheet's
-Cancel). Nothing else but a line of 13–15px text that belongs to the button
+Cancel). A concept is the one exception: its **Check** is outlined and to the left of Practice, on
+the same line, and shrinks to the read mark once the page is read. Nothing else but a line of 13–15px text that belongs to the button
 (the Analytics "…first" line).
 
 Where it is used: the concept page, a tool's page and the exam page (**Practice**: on the exam
@@ -1701,7 +1706,7 @@ things of a near hue never take the same design (§14.6 holds the exams to it).
 
 **Each design arrives in the way it is shaped** (`COVER_MOVES`, 2027-01-01; one move before, the
 bands rising). It plays once, where a cover is first drawn with `drawIn`: an added exam's screen
-(§14.6). The bands come one after another, 18ms apart, and the fine lines fade in last.
+(§14.6), and leaves by carrying on the same way (`COVER_ONWARD`). The bands come one after another, 18ms apart, and the fine lines fade in last.
 
 | Move | What the bands do | Designs |
 |---|---|---|
@@ -1838,12 +1843,16 @@ takes its classes from `components/today/todayLook.ts`, so the screen is one loo
   logo, its name and *is added*, and **holds** (the maintainer, 2027-01-01) until the reader picks
   one of two buttons at its foot: **Generate study plan**, filled, which goes on to the plan's own
   questions and is drawn with the Pro tag but can't be pressed without Pro; or **Stay here**,
-  outlined, which folds the art up onto the cover of Today or Practice (0.64s), landing on the
-  same picture. The buttons arrive last and can't be pressed before they do, because they land
-  where *Add Exam P* was. The fold is one unbroken ease and not §9's smear cut, which reads as a snap on
-  art that fills the screen (the maintainer, 2026-12-29). On a wide screen, over the plan's questions,
-  or on any other page the exam was added from, it fades. Escape and the browser's Back stay; a
-  tap on the art does nothing. A reader who asked for less motion gets the same screen, still.
+  outlined, which goes back to the page. The buttons arrive last and can't be pressed before they
+  do, because they land where *Add Exam P* was. **It flows on
+  through** (the maintainer, 2027-01-02): nothing turns back. The logo, the name and the buttons rise
+  on at the press, then the bands, first in and first out, keep going the way they came: what rose
+  rises off, what swept in from the left sweeps out to the right, what grew grows past the screen and
+  what turned turns on. The ground clears with them (0.62s), and the page is already in its place
+  underneath, header and all. Nothing travels to the header; the fold onto the page's cover that did
+  is gone. It is the same over the plan's questions and on every page and width. Escape
+  and the browser's Back stay; a tap on the art does nothing. A reader who asked for less motion gets
+  the same screen, still.
   The exam's theme plays as the art draws in (`sound-design.md`, "The exam themes").
   The date card on a question page and on Today (`ExamDateAsk`) doesn't play it: the reader
   is in the middle of something.
@@ -1884,9 +1893,11 @@ black and at full contrast; filled cards are fine everywhere.*
   pinned to its top edge, so a taller cover shows the same picture and more of it.
 - **An exam's page opens on its cover too** (`pages/wiki/WikiExam.tsx`): the top
   row (on a phone), the title, the subject and size lines, the syllabus bar and the Official syllabus and
-  Dates and fees buttons (glass, `.cover-actions`) are all over the picture, in that exam's own
+  Dates and fees buttons, with the Formula sheet's full-width button in the same style under them
+  (glass, `.cover-actions`), are all over the picture, in that exam's own
   colour and design. It is the same cover grown taller, so coming from another place it stays
   put and shows more of the picture, and from Study Guides it grows down into it (`open`, §9.1).
+  Down the page there are two gaps: 20px between groups, 10px inside one (the buttons, the cards).
 - **The Quiz screen opens the same way** (`components/practice/QuizCover.tsx`, 2026-12-29, the
   maintainer's request): the Beta line, then the cover with the top row, *Quiz*, the number of
   questions and a glass **Question bank** button, which was the Info tool in the top row and cut

@@ -2,7 +2,7 @@
 
 Roadmap L27, built 2026-12-25. One exam's formulas in syllabus order, narrowed to the ones the
 reader knows or doesn't know yet, and opened as a PDF in the app's own viewer, which downloads it. At `/wiki/formulas/<exam page>`,
-opened from the **Formula sheet** row at the foot of the exam's study guide. Free, and open to a
+opened from the **Formula sheet** button in the header of the exam's study guide (a row at its foot until 2026-12-31). Free, and open to a
 visitor.
 
 | Piece | Where |
@@ -11,7 +11,7 @@ visitor.
 | The screen | `quiz/src/pages/wiki/FormulaSheet.tsx` (lazy) |
 | The paper, typeset off screen | `quiz/src/components/learn/FormulaPrintSheet.tsx`, `.formula-print` in `index.css` |
 | The PDF | `quiz/src/lib/formulaPdf.ts` (fetched by the button) |
-| The row on the exam page | `quiz/src/pages/wiki/WikiExam.tsx`, its count from `virtual:formula-counts` (worked out by the build) |
+| The button on the exam page | `quiz/src/components/learn/FormulaSheetButton.tsx`, a small printed page and the number of formulas; its count from `virtual:formula-counts` (worked out by the build) |
 | Tests | `formulaSheet.test.ts`, `formulaPdf.test.ts`, `formulaSheetVault.test.ts` (every formula of every exam typesets, in shapes the PDF can draw), `e2e/formula-sheet.spec.ts` |
 
 ## What is on it
@@ -26,10 +26,18 @@ callout (an example, a trap) is not a formula box.
   often says when the formula holds.
 - **A formula written on two pages prints once**, under the first of them on *this* sheet. The
   repeats are dropped after the filter, so hiding a concept the reader knows never hides a formula
-  of one they don't.
+  of one they don't. A *Mean and variance* section is the exception: it prints whole unless all of it
+  has printed, so the uniform distribution keeps its mean (2027-01-02).
+- **A condition has to be in the heading.** The sheet prints a formula and its `##` heading, not the
+  sentence before it. A formula that holds only in one case gets a section named for the case
+  (*Macaulay duration of a bond bought at par*), or carries the condition in its box.
+  In a box, a condition with an equals sign (*for g = i*) goes on its own line of an `aligned`: after a
+  `\quad` it is read as a second formula and dropped as a repeat.
+- **Another exam's formulas stay off** where a page teaches a different use of the word:
+  Inflation on Exam FM (`isAnotherExams`, which the printed book uses too).
 - **A page with a critical issue open** (docs/verification.md) is left off, and the sheet names it.
   The screen also says how many of its concept pages are fact checked.
-- An exam whose pages hold no formula has no row.
+- An exam whose pages hold no formula has no button.
 
 ## The two choices
 

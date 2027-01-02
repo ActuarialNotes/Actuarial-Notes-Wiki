@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: medium
-  last_checked: 2026-12-11
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:19ce0ec56836959581a390f04fda9935ec3125c2c0d03164eea1f339effe5ea2
+  content_hash: sha256:9ab9c6a3379d3c5e5c08d7255fd7fba91b08a53c79cef477f92e42a47183d31f
   sources:
     - "SOA Exam FM Sample Solutions (rev. Aug 2026), Q 421, solutions PDF p.110, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
     - "SOA, Notation and terminology used for Exam FM, p.1, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
@@ -12,6 +12,7 @@ verification:
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.380, p.384, p.396, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://web.archive.org/web/20110515191344/http://faculty.atu.edu/mfinan/actuarieshall/mainf.pdf"
     - "SOA, Notation and terminology used for Exam FM, pp.1-2, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, §42-44, PDF pp.380-386, 396-399, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://web.archive.org/web/20110515191344/http://faculty.atu.edu/mfinan/actuarieshall/mainf.pdf"
+    - "SOA Exam FM Sample Solutions, Q50: coupon 190 = 5,000 × 0.038, n = 14 (PDF p.15), read 2027-01-02, sha256:076a1d2dc907b35831c761e49bd4f2541cbaa513f63ad9e635c68c70aec195f5 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Face Value.md
@@ -21,7 +22,7 @@ verification:
 
 The **Face Value** of a [[Bonds|bond]], $F$, also called its par value or face amount, is the amount printed on the bond that the issuer agrees to repay by the maturity date. It is the amount on which the [[Coupon|coupons]] are calculated. At a [[Coupon Rate|coupon rate]] $r$ per coupon period, each coupon is
 
-> $$Fr$$
+> $$\text{Coupon} = Fr$$
 
 - $r$ is the annual coupon rate divided by the number of coupons a year.
 

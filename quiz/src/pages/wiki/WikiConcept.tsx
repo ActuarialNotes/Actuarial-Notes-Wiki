@@ -1,8 +1,7 @@
 // Learn's concept page (docs/redesign-spec.md §7.2): a top row (back to where
 // the reader came from, the reader's level, more), the title as plain text,
-// the article as it is, the Comprehension Check and "Next in <objective>" at
-// its end and a fixed foot,
-// "Practice this".
+// the article as it is, "Next in <objective>" at its end and a fixed foot,
+// the Comprehension Check beside Practice.
 //
 // A concept's address shows the concept and never redirects (docs/seo.md): a
 // pill opened in a new tab, a search result, a shared link. Which exam it
@@ -30,7 +29,7 @@ import { useConceptLevel } from '@/hooks/useConceptStanding'
 import { ConceptMoreButton, MoreRow } from '@/components/learn/ConceptMoreButton'
 import { SpotlightRows } from '@/components/learn/SpotlightRows'
 import { PracticeButton } from '@/components/learn/PracticeButton'
-import { ComprehensionCheck } from '@/components/learn/ComprehensionCheck'
+import { useComprehensionCheck } from '@/hooks/useComprehensionCheck'
 import { ReadMark } from '@/components/learn/ReadMark'
 import { usePastPapers } from '@/hooks/usePastPapers'
 import { useWikiPageHead } from '@/hooks/useWikiPageHead'
@@ -43,6 +42,7 @@ import { nextInObjective, parseExamPage, type ObjectivePill } from '@/lib/examPa
 import { conceptPracticeUrl, questionCountLabel } from '@/lib/practiceLaunch'
 import { compareExamLabels } from '@/lib/resourceExams'
 import { RESTORE_SCROLL } from '@/lib/routeScrollMemory'
+import { cn } from '@/lib/utils'
 import type { WikiEntryRef } from '@/lib/wikiRoutes'
 
 /** "Next in General Probability": the next concept of the objective, with its level. */
@@ -182,7 +182,13 @@ export default function WikiConcept() {
     contentName: conceptName,
     className: 'sticky mt-4 border-t bottom-[var(--action-bar-height,0px)] bg-[hsl(var(--ground))]',
   })
-  const hasFoot = !!questionCount
+  const check = useComprehensionCheck(status === 'ready' ? conceptName : null, {
+    size: 'main',
+    practice: questionCount ? close => (
+      <PracticeButton to={conceptPracticeUrl(conceptName)} concept={conceptName} onClick={close}>Practice</PracticeButton>
+    ) : null,
+  })
+  const hasFoot = !!questionCount || !!check.button
 
   return (
     <div className="calculator-page flex w-full max-w-2xl flex-col text-foreground" data-testid="concept-page">
@@ -273,21 +279,25 @@ export default function WikiConcept() {
         </div>
       )}
 
-      {content !== null && !listen && <ComprehensionCheck concept={conceptName} className="mt-7" />}
-
       {content !== null && next && guide && <NextConcept objective={next.objective} next={next.next} from={guide.id} />}
 
       {hasFoot && (
-        <StickyFoot className="-mx-4 -mb-8 mt-6 px-4 sm:mx-0 sm:px-0" innerClassName="max-w-none">
-          <PracticeButton
-            to={conceptPracticeUrl(conceptName)}
-            concept={conceptName}
-            aside={questionCountLabel(questionCount)}
-          >
-            Practice
-          </PracticeButton>
+        <StickyFoot className="-mx-4 -mb-8 mt-6 px-4 sm:mx-0 sm:px-0" innerClassName="max-w-none flex-row">
+          {check.button}
+          {!!questionCount && (
+            <PracticeButton
+              to={conceptPracticeUrl(conceptName)}
+              concept={conceptName}
+              aside={questionCountLabel(questionCount)}
+              // Beside Check on a phone narrower than most, the count gives way to the word.
+              className={cn('flex-1', check.button && 'px-4 max-[374px]:[&>span:last-child]:hidden')}
+            >
+              Practice
+            </PracticeButton>
+          )}
         </StickyFoot>
       )}
+      {check.sheet}
     </div>
   )
 }

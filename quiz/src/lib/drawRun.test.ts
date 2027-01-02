@@ -30,8 +30,8 @@ describe('drawSchedule', () => {
   })
 
   it('makes each conceptDeal one card: one knock, not two', () => {
-    const knocks = (SOUND_RECIPES.conceptDeal.noise ?? []).filter(n => n.at > 0)
-    expect(knocks).toHaveLength(1)
+    const { tones = [], noise = [] } = SOUND_RECIPES.conceptDeal
+    expect(new Set([...tones, ...noise].map(v => v.at)).size).toBe(1)
   })
 })
 

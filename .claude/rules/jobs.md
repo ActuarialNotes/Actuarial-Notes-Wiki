@@ -26,7 +26,7 @@ paths:
   every posting, the nearest first, each row with its distance (`jobDistance`). Under Nearest the list is two cards,
   **Near <city>** (within 25 km, `isNearby`, `splitNearby`) and **Further away**; the heading is the only mark.
   **It is drawn in the cover look** (2027-01-02): the globe stands for the cover (`CommunityMap`'s `glass`: a shade under the title, buttons in glass),
-  postings and a posting's facts are filled cards, a missing logo is a soft tile in the exam's colour. **Every detail is led by its kind's icon** (`components/jobs/JobMeta.tsx`). **The search** is a
+  postings and a posting's facts are filled cards, a missing logo is a soft tile in the exam's colour. **Every detail is led by its kind's icon** (`components/jobs/JobMeta.tsx`), a row's tags as soft capsules (`JobTag`) under a 60px logo. **The search** is a
   button in the globe's top right corner (`matchJobs`, `?q=`). **A posting is remote or it has a city**
   (`isRemote`: its source says remote, or it names no city): the list's head is **Remote N**
   (`?remote=1`) and **Filter** (a level, a practice area, a location —

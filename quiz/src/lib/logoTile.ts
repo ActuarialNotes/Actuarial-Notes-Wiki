@@ -20,6 +20,10 @@ export const LOGO_TILE_SIZES = {
    * the same object on either tab.
    */
   lg: 48,
+  /** A job's row: the employer's logo, the size an app's icon is in a list. */
+  row: 60,
+  /** The head of a job's page. */
+  page: 84,
 } as const
 
 export type LogoTileSize = keyof typeof LOGO_TILE_SIZES

@@ -24,10 +24,10 @@ import { Fragment, useContext, useDeferredValue, useEffect, useLayoutEffect, use
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Bookmark, Home, Building2, ChevronDown, ChevronRight, ExternalLink, Globe2, LocateFixed, Search, SlidersHorizontal, Star, X } from 'lucide-react'
 import { CommunityMap, type MapFocus, type MapSite } from '@/components/community/CommunityMap'
-import { CityPhotoCard, MAP_BEHIND, MAP_FRAME, MapCityButton, SheetHandleButton, mapChip, mapPanel, mapTab } from '@/components/community/MapScreen'
+import { CityPhotoCard, MAP_BEHIND, MAP_FRAME, MAP_TABS, MapCityButton, SheetHandleButton, mapChip, mapPanel, mapTab } from '@/components/community/MapScreen'
 import { ExamProgressContext } from '@/contexts/examProgress'
 import { HeaderBack } from '@/components/nav/Places'
-import { JOB_META_LINE, JobMeta, JobMetaIcon, type JobMetaKind } from '@/components/jobs/JobMeta'
+import { JOB_META_LINE, JobMeta, JobMetaIcon, JobTag, type JobMetaKind } from '@/components/jobs/JobMeta'
 import { LoadingMark } from '@/components/LoadingMark'
 import { ListPanel, ListRow } from '@/components/ui/ListPanel'
 import { Popup, PopupFoot, PopupTitle } from '@/components/ui/Popup'
@@ -587,7 +587,7 @@ function PostingRow({ job, sources, now, isNew, status, gone, distance, nearby, 
   const mark = status === 'applied' ? { kind: 'applied', text: 'Applied' } as const : gone ? { kind: 'gone', text: 'No longer listed' } as const : isNew ? { kind: 'new', text: 'New' } as const : null
   return (
     <div
-      className="relative flex items-start [&+&]:before:absolute [&+&]:before:left-[62px] [&+&]:before:right-0 [&+&]:before:top-0 [&+&]:before:h-px [&+&]:before:bg-border [&+&]:before:content-['']"
+      className="relative [--row-inset:16px]"
       data-testid="job-posting"
       data-nearby={nearby || undefined}
       onMouseEnter={() => onPoint(true)}
@@ -597,26 +597,28 @@ function PostingRow({ job, sources, now, isNew, status, gone, distance, nearby, 
         type="button"
         onClick={onOpen}
         data-testid="job-open"
-        className="flex min-w-0 flex-1 items-start gap-3 py-3 pl-4 pr-1 text-left hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+        className="flex w-full flex-col gap-3 px-4 py-4 text-left hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
       >
-        <SellerLogo seller={postingLogo(job, from)} size="md" className="mt-0.5 shrink-0" monogramClassName={MONOGRAM} />
-        <span className="min-w-0 flex-1">
-          <span className="block text-body font-semibold leading-snug">{job.title}</span>
-          {from && <span className="block text-subhead leading-snug">{from}</span>}
-          {(where || distance) && (
-            <span className={cn(JOB_META_LINE, 'mt-0.5 text-footnote leading-snug')}>
-              {where && <JobMeta kind={remote ? 'remote' : 'place'}>{where}</JobMeta>}
-              {distance && <JobMeta kind="distance" className="whitespace-nowrap font-semibold" testId="job-distance">{distance}</JobMeta>}
-            </span>
-          )}
-          {(mark || tags.length > 0 || posted) && (
-            <span className={cn(JOB_META_LINE, 'mt-0.5 text-footnote leading-snug')}>
-              {mark && <JobMeta kind={mark.kind} className="font-bold" testId={mark.kind === 'new' ? 'job-new' : 'job-mark'}>{mark.text}</JobMeta>}
-              {tags.map(g => <JobMeta key={g.kind} kind={g.kind} testId="job-tag">{g.pieces.map(p => p.text).join(', ')}</JobMeta>)}
-              {posted && <JobMeta kind="posted">{posted}</JobMeta>}
-            </span>
-          )}
+        <span className="flex items-start gap-3.5 pr-10">
+          <SellerLogo seller={postingLogo(job, from)} size="row" className="shrink-0" monogramClassName={MONOGRAM} />
+          <span className="flex min-h-[60px] min-w-0 flex-1 flex-col justify-center gap-0.5">
+            <span className="text-body font-semibold leading-snug">{job.title}</span>
+            {from && <span className="text-subhead leading-snug">{from}</span>}
+            {(where || distance || posted) && (
+              <span className={cn(JOB_META_LINE, 'text-footnote leading-snug')}>
+                {where && <JobMeta kind={remote ? 'remote' : 'place'}>{where}</JobMeta>}
+                {distance && <JobMeta kind="distance" className="whitespace-nowrap font-semibold" testId="job-distance">{distance}</JobMeta>}
+                {posted && <JobMeta kind="posted" className="whitespace-nowrap">{posted}</JobMeta>}
+              </span>
+            )}
+          </span>
         </span>
+        {(mark || tags.length > 0) && (
+          <span className="flex flex-wrap gap-1.5">
+            {mark && <JobTag kind={mark.kind} solid={mark.kind !== 'gone'} testId={mark.kind === 'new' ? 'job-new' : 'job-mark'}>{mark.text}</JobTag>}
+            {tags.map(g => <JobTag key={g.kind} kind={g.kind} testId="job-tag">{g.pieces.map(p => p.text).join(', ')}</JobTag>)}
+          </span>
+        )}
       </button>
       <button
         type="button"
@@ -625,7 +627,7 @@ function PostingRow({ job, sources, now, isNew, status, gone, distance, nearby, 
         aria-pressed={status !== null}
         aria-label={status === 'applied' ? `Applied: ${job.title}` : status === 'saved' ? `Remove ${job.title} from Saved` : `Save ${job.title}`}
         data-testid="job-save"
-        className="mr-1 mt-2 grid h-11 w-11 shrink-0 place-items-center rounded-full hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-100"
+        className="absolute right-1.5 top-2 grid h-11 w-11 shrink-0 place-items-center rounded-full hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-100"
       >
         <Bookmark className="h-5 w-5" fill={status ? 'currentColor' : 'none'} aria-hidden />
       </button>
@@ -711,8 +713,8 @@ function PostingDetail({ job, sources, status, gone, backLabel, onBack, onSave, 
       </div>
       {/* Children keep their height: a flex child with overflow-hidden (the facts card) would otherwise be squeezed to fit. */}
       <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain px-4 pb-4 [&>*]:shrink-0" data-sheet-scroll>
-        <div className="flex items-start gap-3" data-testid="job-page">
-          <SellerLogo seller={postingLogo(job, from)} size="lg" className="shrink-0" monogramClassName={MONOGRAM} />
+        <div className="flex items-center gap-4" data-testid="job-page">
+          <SellerLogo seller={postingLogo(job, from)} size="page" className="shrink-0" monogramClassName={MONOGRAM} />
           <div className="flex min-w-0 flex-col gap-0.5">
             <h2 id="job-title" className="text-title font-bold leading-tight tracking-tight">{job.title}</h2>
             {from && <span className="text-[15px]">{from}</span>}
@@ -1024,7 +1026,7 @@ export default function Jobs() {
       onPoint={on => { if (wide) setPointed(on ? job.places[0]?.label ?? null : null) }}
     />
   )
-  const rowCard = cn(OUTLINE_CARD, 'overflow-hidden')
+  const rowCard = cn(OUTLINE_CARD, 'row-lines overflow-hidden')
 
   const panel = (
     <aside
@@ -1051,7 +1053,7 @@ export default function Jobs() {
       ) : (
         <>
           <div className={`flex shrink-0 flex-col gap-2.5 px-3 pb-3 ${wide ? 'pt-4' : 'pt-1'}`} data-sheet-head>
-            <div className="-mx-1 flex min-w-0 gap-1 overflow-x-auto px-1 [scrollbar-width:none]" role="group" aria-label="Which list">
+            <div className={MAP_TABS} role="group" aria-label="Which list">
               {(['all', 'saved', 'applied'] as const).map(tab => (
                 <button
                   key={tab}

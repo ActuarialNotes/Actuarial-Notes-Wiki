@@ -32,7 +32,7 @@ import { CommunityMap, type MapFocus } from '@/components/community/CommunityMap
 import { EventPopup, GroupPopup, PostPopup } from '@/components/community/CommunityPopups'
 import { GroupMedia, MediaPopup, MediaRow } from '@/components/community/Media'
 import { ActionRow, EventRow, GroupRow, KindDot, PostRow, ROW_LINE } from '@/components/community/CommunityRows'
-import { CityPhotoCard, MAP_BEHIND, MAP_FRAME, MAP_SEARCH, MapCityButton, SheetHandleButton, mapChip, mapPanel, mapTab } from '@/components/community/MapScreen'
+import { CityPhotoCard, MAP_BEHIND, MAP_FRAME, MAP_SEARCH, MAP_TABS, MapCityButton, SheetHandleButton, mapChip, mapPanel, mapTab } from '@/components/community/MapScreen'
 import { HeaderBack } from '@/components/nav/Places'
 import { useExamFamily } from '@/components/nav/PlaceCover'
 import { LoadingMark } from '@/components/LoadingMark'
@@ -429,7 +429,7 @@ export default function Community() {
 
   const head = (
     <div className={cn('flex shrink-0 flex-col gap-2.5 px-3 pb-3', wide ? 'pt-4' : 'pt-1')} data-sheet-head>
-      <div role="tablist" aria-label="Show" className="-mx-1 flex min-w-0 gap-1 overflow-x-auto px-1 [scrollbar-width:none]">
+      <div role="tablist" aria-label="Show" className={MAP_TABS}>
         {HUB_TABS.map(t => (
           <button key={t.value} type="button" role="tab" aria-selected={t.value === tab} data-sound="tick" onClick={() => chooseTab(t.value)} className={mapTab(t.value === tab)}>
             {t.label}

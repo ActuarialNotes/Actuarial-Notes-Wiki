@@ -2005,6 +2005,8 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 
 ## Appendix B: Revision history
 
+- **2027-01-02, Jobs' rows redrawn (X20).** The maintainer's request: larger logos, tags as soft
+  capsules, and the tabs a segmented control, which Community shares. `docs/jobs.md`, *The cover look*.
 - **2027-01-02, the concept pages measured against Exams P, FM and 5 (C21, C11, C23, D66, D67).** The
   maintainer's request. Every page but two is in the shape, and 670 of 1,954 differ from the standard those
   exams have now. Each exam's pages are tidied before they are fact checked. Content plan §2.0 and §3.3c.

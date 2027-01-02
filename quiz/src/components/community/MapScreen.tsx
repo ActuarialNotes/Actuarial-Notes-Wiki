@@ -24,11 +24,17 @@ export function mapPanel(wide: boolean): string {
     : 'absolute inset-x-0 bottom-0 z-10 flex flex-col overflow-hidden rounded-t-[22px] border-t border-border bg-ground shadow-[0_-8px_24px_rgba(0,0,0,0.08)]'
 }
 
-/** A tab of the list's head: a word at rest, solid when it is the list shown. */
-export const mapTab = (on: boolean) => inkChip(on, cn('h-10 px-3.5 text-subhead font-bold', !on && 'text-foreground'))
+/** The soft fill of the head's controls at rest. */
+const SOFT = 'bg-foreground/[0.07] dark:bg-foreground/[0.12]'
 
-/** A chip of the list's head: outlined at rest, solid in the pick when on. */
-export const mapChip = (on: boolean) => inkChip(on, cn('h-10 gap-1.5 whitespace-nowrap', !on && 'border border-border text-foreground'))
+/** The list's tabs: one segmented control the width of the head. It scrolls sideways when its words don't fit. */
+export const MAP_TABS = cn(SOFT, 'flex min-w-0 rounded-full p-0.5 overflow-x-auto [scrollbar-width:none]')
+
+/** A segment of it: a word at rest, solid when it is the list shown. */
+export const mapTab = (on: boolean) => inkChip(on, cn('h-10 flex-auto px-3.5 text-subhead font-semibold', !on && 'text-foreground'))
+
+/** A chip of the list's head: a soft fill at rest, solid in the pick when on. */
+export const mapChip = (on: boolean) => inkChip(on, cn('h-10 gap-1.5 whitespace-nowrap', !on && cn(SOFT, 'text-foreground')))
 
 /** A search field on a list's sheet, filled as a card is; the glass is laid over its left end. */
 export const MAP_SEARCH = 'h-11 w-full rounded-full border border-border bg-card pl-11 pr-4 text-base text-foreground shadow-[var(--shadow-card)] placeholder:text-foreground/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'

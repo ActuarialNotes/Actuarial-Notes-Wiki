@@ -263,8 +263,11 @@ foot, the search is a button at the top right, and the reader's city is chosen a
   `CommunityMap`'s `glass` lays a shade in the ground's colour under the title (34px, a cover's size)
   and draws the map's buttons, and the page's own, in a cover's glass. The postings are filled cards
   on the sheet's grey, and an employer with no logo has its initials on a soft tile in the colour of
-  the exam in focus (`SellerLogo`'s `monogramClassName`). A row is the title; who
-  it is from; where, with the distance; its tags and the day posted ("Dec 28", `postedShort`). A posting's facts
+  the exam in focus (`SellerLogo`'s `monogramClassName`). A row is its logo at 60px
+  (`row` in `lib/logoTile.ts`; 84px, `page`, on a posting) beside the title, who it is from, and where,
+  with the distance and the day posted ("Dec 28", `postedShort`); under them, across the card, its tags as
+  soft capsules (`JobTag`), New and Applied solid. The tabs are one segmented control (`MAP_TABS`), and the
+  chips a soft fill with no outline (the maintainer's request, 2027-01-02: larger logos, a more Apple look). A posting's facts
   are a filled card.
 - **An icon for each detail** (2027-01-02). Every detail Jobs prints is led by the icon of its kind
   (`components/jobs/JobMeta.tsx`), the same one in a row, a posting's facts, the filter, the head

@@ -16,10 +16,10 @@ export const EXAM_ADDED_OUT_MS = 1600
 export type ExamAddedChoice = 'plan' | 'stay'
 
 /**
- * What the art gives way to: the page that opens with the same cover (`page`),
- * the page it was added from (`here`), or the popup still open over it (`popup`).
+ * What the art gives way to: the page, once the popup the exam was added in has
+ * closed, or that popup, still open with the plan's questions.
  */
-export type ExamAddedOnto = 'page' | 'here' | 'popup'
+export type ExamAddedOnto = 'page' | 'popup'
 
 interface ExamAddedState {
   /** The exam being shown, or null while nothing is. */
@@ -30,9 +30,9 @@ interface ExamAddedState {
   /**
    * Show the exam's art and wait for the reader. Resolves with their choice
    * while the art still covers the screen, so the caller changes the page under
-   * it. `stayOnto` is what it gives way to when they stay.
+   * it.
    */
-  play: (exam: { key: string; name: string }, stayOnto?: 'page' | 'here') => Promise<ExamAddedChoice>
+  play: (exam: { key: string; name: string }) => Promise<ExamAddedChoice>
   /** The art is on the screen, and waits for the reader from here on. */
   shown: () => void
   /** One of the two buttons. */
@@ -48,7 +48,7 @@ export const useExamAdded = create<ExamAddedState>((set, get) => ({
   exam: null,
   leaving: false,
   onto: 'page',
-  play: (exam, stayOnto = 'page') => {
+  play: exam => {
     leave?.('stay')
     return new Promise<ExamAddedChoice>(resolve => {
       const current = { key: exam.key, name: exam.name }
@@ -56,13 +56,13 @@ export const useExamAdded = create<ExamAddedState>((set, get) => ({
       leave = choice => {
         leave = null
         clearTimeout(waiting)
-        set({ leaving: true, onto: choice === 'plan' ? 'popup' : stayOnto })
+        set({ leaving: true, onto: choice === 'plan' ? 'popup' : 'page' })
         resolve(choice)
         setTimeout(() => {
           if (get().exam === current) set({ exam: null, leaving: false })
         }, EXAM_ADDED_OUT_MS)
       }
-      set({ exam: current, leaving: false, onto: stayOnto })
+      set({ exam: current, leaving: false, onto: 'page' })
     })
   },
   shown: () => clearTimeout(waiting),

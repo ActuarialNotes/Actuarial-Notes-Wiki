@@ -1973,6 +1973,9 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 
 ## Appendix B: Revision history
 
+- **2027-01-02, an added exam's cover flows on through (X20).** The maintainer's request: the art no
+  longer folds onto the header. Its bands carry on the way they came in, and the page is already in
+  place underneath. Style guide §14.6.
 - **2027-01-02, the quote guard (Phase R, step 2).** `publication_readiness.py --hold` fails a PR
   that takes a passage off a page when a ready exam's answerability record quotes it, lists the
   passages by page, and prints the commands that find them again. It holds P, FM and MAS-I. Exam 5 is next.

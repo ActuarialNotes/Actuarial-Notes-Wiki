@@ -33,16 +33,16 @@ describe('the exam-added cover', () => {
     expect(state()).toMatchObject({ exam: null, leaving: false })
   })
 
-  it('gives way to the plan\'s questions in the popup, or to the page it was added from', async () => {
-    const first = state().play(EXAM_5, 'here')
+  it('gives way to the plan\'s questions in the popup, or to the page', async () => {
+    const first = state().play(EXAM_5)
     state().choose('plan')
     expect(await first).toBe('plan')
     expect(state().onto).toBe('popup')
 
-    const second = state().play(EXAM_5, 'here')
+    const second = state().play(EXAM_5)
     state().choose('stay')
     expect(await second).toBe('stay')
-    expect(state().onto).toBe('here')
+    expect(state().onto).toBe('page')
   })
 
   it('goes on without the picture when it never draws', async () => {

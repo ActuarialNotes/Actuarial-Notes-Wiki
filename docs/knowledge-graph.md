@@ -108,6 +108,9 @@ back. The list shows 24 rows at a time.
 the three scores read off the lines, then what the reader has learned. The first three concepts are its
 example.
 
+- **The picture** (`components/learn/LinkExample.tsx`), under the first paragraph: four concepts in a Y, an
+  arrow to the page referenced, and how each score is counted on them. A test runs the same four through
+  `graphCentrality`, so its counts are the app's.
 - **The scores** (`scoreFacts`), a column a concept: **Reach**, **Links** and **References**, all three for
   every pathway. One the pathway counts has a filled icon; one it doesn't is grey and says "Not used in
   Foundations". The filled last row is the pathway's own score, named by the pathway, with its formula.

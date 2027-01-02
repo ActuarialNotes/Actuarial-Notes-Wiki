@@ -227,6 +227,12 @@ By screen: **Knowledge graph** 2027-01-02 · **Everywhere** 2026-12-26, 2026-12-
 **Learn** 2026-11-23 · **Sprints** 2026-12-29 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2027-01-02 · Knowledge graph, the learning order popup's picture · *The maintainer asked for a graphic
+  under the first paragraph: two concepts joined by a line, linked to two others, and how each score is
+  counted. The lines are not yet reviewed.* "An arrow points to the page that’s referenced."; "From A, you
+  get to B in one link, and to C and D in two. That’s all the others, so A’s reach is 100%."; "Count the
+  lines. A has 1 and B has 3."; "Count the arrows pointing in. A has 1 and B has 2."
+  → Show how a figure is counted on a case small enough to count, before the real figures.
 - 2027-01-02 · Knowledge graph, the learning order popup in the maintainer's words · *The maintainer wrote
   the title and the three sentences below, asked for one name for each score, for all three on every pathway
   with the used ones marked, and asked "Why is Event 3rd if its score is highest?"* **Learning order**; "In

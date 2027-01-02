@@ -31,6 +31,7 @@ import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { Group, GroupRow } from '@/components/ui/GroupedList'
 import { INFO_CLOSE } from '@/components/ui/InfoSheet'
 import { LevelSquare } from '@/components/LevelSquare'
+import { LinkExample } from '@/components/learn/LinkExample'
 import { PracticeButton } from '@/components/learn/PracticeButton'
 import { KnowledgeGraphCanvas, type KnowledgeGraphHandle } from '@/components/learn/KnowledgeGraphCanvas'
 import { searchBy } from '@/lib/appSearch'
@@ -1057,6 +1058,7 @@ function OrderAbout({ picks, facts, onClose }: {
       <p className="text-[15px] leading-relaxed">
         In the knowledge graph, concepts are connected by a line if one is referenced in the other. That basic information is used to determine which concepts are the most important.
       </p>
+      <LinkExample icons={FACT_ICON} />
       <p className="text-[15px] leading-relaxed">The links between concepts can be used to calculate 3 scores.</p>
       {picks.length > 0 && (
         <div className="overflow-hidden rounded-[18px] border border-border">

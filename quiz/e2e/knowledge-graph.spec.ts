@@ -181,6 +181,7 @@ test.describe('knowledge graph', () => {
     // The info button explains the order: the three scores for the first three concepts, then why each sits there.
     await page.getByTestId('knowledge-graph-order-info').click()
     const about = page.getByRole('dialog', { name: 'Learning order', exact: true })
+    await expect(about.getByRole('img', { name: /^Four concepts/ })).toBeVisible()
     await expect(about.getByRole('columnheader')).toHaveCount(3)
     for (const name of ['Reach', 'Links', 'References', 'Recommended path']) await expect(about.getByRole('rowheader', { name, exact: true })).toBeVisible()
     await expect(about).toContainText('It scores higher than Set and Sample Space, but you need Sample Space first.')

@@ -206,3 +206,13 @@ describe('pickReason', () => {
     expect(waitedFor(0, rank, adj, pos)).toEqual([])
   })
 })
+
+describe("the popup's picture", () => {
+  // components/learn/LinkExample.tsx: A and B joined, B joined to C and D. B refers to A; C and D refer to B.
+  const c = graphCentrality(4, [0, 1, 2, 3], [1, 0, 2, 1, 3, 1], [1, 1, 1])
+  it('counts A and B as it says', () => {
+    expect(scoreFacts('torque', c, [0, 1]).slice(0, 3).map(f => [f.label, ...f.values])).toEqual([
+      ['Reach', '100%', '100%'], ['Links', '1', '3'], ['References', '1', '2'],
+    ])
+  })
+})

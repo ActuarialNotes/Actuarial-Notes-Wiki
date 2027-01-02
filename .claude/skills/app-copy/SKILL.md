@@ -224,6 +224,9 @@ By screen: **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12
 **Learn** 2026-11-23 · **Sprints** 2026-12-29 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2027-01-02 · Today, the squares under the bar · *Not yet reviewed.* A level square for each concept
+  that moved today has no caption. A screen reader hears "Concepts that levelled up or earned points
+  today", then each concept's name and level.
 - 2027-01-02 · Jobs, the list · *Not yet reviewed.* Under Nearest the list has two headings, "Near
   Chicago" (the reader's city, by its name) and "Further away". A row's day is "Dec 28" (was "Posted
   Dec 28"), and "Saved 0" and "Applied 0" are "Saved" and "Applied". The sort's accessible name is

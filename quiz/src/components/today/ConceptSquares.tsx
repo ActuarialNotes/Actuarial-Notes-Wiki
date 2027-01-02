@@ -21,10 +21,14 @@ const TIP_HALF = 120
 const TIP_MARGIN = 8
 
 export function ConceptSquares({
-  names, states, today, current, onConcept, size = 'md', className,
+  names, states, toward, label, today, current, onConcept, size = 'md', className,
 }: {
   names: readonly string[]
   states: readonly MasteryState[]
+  /** How far each concept is toward its next level, 0 to 1: the square part fills. */
+  toward?: readonly number[]
+  /** What the row of squares is, for a screen reader. */
+  label?: string
   /** Indexes of the concepts in today's session. */
   today?: ReadonlySet<number>
   /** The concept the reader is open on, lower-cased. */
@@ -42,7 +46,7 @@ export function ConceptSquares({
 
   return (
     <>
-      <ul className={cn('flex flex-wrap', size === 'lg' ? 'gap-2' : 'gap-1', className)}>
+      <ul aria-label={label} className={cn('flex flex-wrap', size === 'lg' ? 'gap-2' : 'gap-1', className)}>
         {names.map((name, i) => {
           const state = states[i]
           const inToday = today?.has(i) ?? false
@@ -51,7 +55,7 @@ export function ConceptSquares({
             <li key={`${name}:${i}`} className="flex">
               <button
                 type="button"
-                aria-label={`${name}, ${levelSquareLabel(state, inToday)}`}
+                aria-label={`${name}, ${levelSquareLabel(state, inToday, toward?.[i])}`}
                 aria-current={reading || undefined}
                 data-concept-square={name}
                 onClick={e => { hide(); e.currentTarget.blur(); onConcept(name) }}
@@ -69,6 +73,7 @@ export function ConceptSquares({
                   state={state}
                   size={size}
                   today={inToday}
+                  toward={toward?.[i]}
                   decorative
                   className={cn(reading && 'ring-2 ring-foreground ring-offset-2 ring-offset-ground')}
                 />

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { computeExamReadiness } from './readiness'
-import { planShare, syllabusSummary } from './syllabusObjectives'
+import { conceptsMovedToday, planShare, syllabusSummary } from './syllabusObjectives'
 import type { ConceptMasteryRecord, MasteryState } from './mastery'
+import { localDayKey } from './streak'
 import type { WikiExamSyllabus } from './wikiParser'
 
 const NOW = new Date('2026-08-04T12:00:00Z')
@@ -61,5 +62,32 @@ describe('syllabusSummary', () => {
     expect(syllabusSummary([o('A', [0]), o('B', [])])).toBe('Today: 1 concept in A')
     expect(syllabusSummary([o('A', [0]), o('B', [1])])).toBe('Today: 2 concepts in A and B')
     expect(syllabusSummary([o('A', [0]), o('B', [1]), o('C', [2])])).toBe('Today: 3 concepts in A and 2 more')
+  })
+})
+
+describe('conceptsMovedToday', () => {
+  const today = localDayKey(NOW)
+  const hoursAgo = (h: number) => new Date(NOW.getTime() - h * 3_600_000).toISOString()
+
+  it('lists what levelled up and what earned points, in the order answered', () => {
+    const records: ConceptMasteryRecord[] = [
+      { ...record('Bayes Theorem', 'level2'), points: 2, level_up_at: NOW.toISOString() },
+      { ...record('Variance', 'new'), points: 0.5, level_up_at: null, last_correct_at: hoursAgo(1) },
+      { ...record('Expected Value', 'level1'), points: 1.5, level_up_at: hoursAgo(72), last_correct_at: hoursAgo(2) },
+    ]
+    expect(conceptsMovedToday(SYLLABUS, records, today)).toEqual([
+      { name: 'Expected Value', state: 'level1', toward: 0.5 },
+      { name: 'Variance', state: 'new', toward: 0.5 },
+      { name: 'Bayes Theorem', state: 'level2', toward: 0 },
+    ])
+  })
+
+  it('leaves out a miss, an earlier day, and a Level 3 concept with nothing left to earn', () => {
+    const records: ConceptMasteryRecord[] = [
+      { ...record('Bayes Theorem', 'level1'), points: 1.5, level_up_at: hoursAgo(72), last_correct_at: hoursAgo(72) },
+      { ...record('Variance', 'new'), points: 0, level_up_at: null, last_correct_at: null },
+      { ...record('Expected Value', 'level3'), points: 3, level_up_at: hoursAgo(72) },
+    ]
+    expect(conceptsMovedToday(SYLLABUS, records, today)).toEqual([])
   })
 })

@@ -73,7 +73,7 @@ import { localDayKey } from '@/lib/streak'
 import { addDays, daysBetween, todayISO, type StudyPlan } from '@/lib/studyPlan'
 import { vacationTester } from '@/lib/studyVacation'
 import { supabase } from '@/lib/supabase'
-import { planShare, syllabusObjectives } from '@/lib/syllabusObjectives'
+import { conceptsMovedToday, planShare, syllabusObjectives } from '@/lib/syllabusObjectives'
 import { dayNote, dayPractice, dayTitle, planDayView, sessionConceptKeys, sessionPlanItems, sessionWalk, weeksAround } from '@/lib/todaySession'
 import { cn } from '@/lib/utils'
 import { examAccentStyle } from '@/lib/examColors'
@@ -362,6 +362,11 @@ export default function Dashboard() {
 
   // ── The weeks: this exam's days studied ─────────────────────────────────
   const today = todayISO()
+  // What today's answers moved: a square each on the session card.
+  const movedToday = useMemo(
+    () => (activeSyllabus ? conceptsMovedToday(activeSyllabus, examRecords, today) : []),
+    [activeSyllabus, examRecords, today],
+  )
   const sessionDone = session.view?.finished ?? false
   const sessionEmpty = session.empty
   const { weeks, current: currentWeek } = useMemo(() => {
@@ -620,6 +625,7 @@ export default function Dashboard() {
       onFixMissed={session.fixMissed}
       reading={todayReading}
       reveal={reveal}
+      moved={{ concepts: movedToday, onConcept: openSyllabusConcept, current: readingConcept }}
       listen={podcast}
       week={weekForCard}
       pace={!isPro && !subscriptionLoading && !previewShown ? { to: upgradePath('plan'), dateLabel: shortDate } : undefined}

@@ -223,6 +223,9 @@ By screen: **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12
 **Learn** 2026-11-23 · **Sprints** 2026-12-29 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2027-01-02 · Today, the squares under the bar · *Not yet reviewed.* A level square for each concept
+  that moved today has no caption. A screen reader hears "Concepts that levelled up or earned points
+  today", then each concept's name and level.
 - 2026-12-30 · Workflows, starting from a file · *Not yet reviewed.* An empty workflow: "Start with your
   data" (was "What do you want to work out?"), "Choose a CSV, or paste cells copied from a spreadsheet.",
   **Start without a file**, "Search every calculation". The file: "A claims triangle", "3 accident years,

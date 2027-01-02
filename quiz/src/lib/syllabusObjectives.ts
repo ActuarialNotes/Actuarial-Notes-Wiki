@@ -3,9 +3,10 @@
 // Today's Syllabus panel and the exam page both draw these, from this one
 // function, so the two can't print different figures (docs/redesign-spec.md §4.4).
 
-import { buildMasteryLookup, resolveConceptState } from './conceptMatch'
-import type { ConceptMasteryRecord, MasteryState } from './mastery'
+import { buildMasteryLookup, lookupConceptRecord, resolveConceptState } from './conceptMatch'
+import { towardNextLevel, type ConceptMasteryRecord, type MasteryState } from './mastery'
 import type { ExamReadinessAssessment } from './readiness'
+import { localDayKey } from './streak'
 import type { WikiExamSyllabus } from './wikiParser'
 
 export interface SyllabusObjective {
@@ -90,6 +91,42 @@ export function planShare(
     }
   }
   return done + left > 0 ? { done, left } : null
+}
+
+/** A concept a right answer moved today: its level now, and how far it is toward the next. */
+export interface MovedConcept {
+  name: string
+  state: MasteryState
+  /** 0 to 1 (`towardNextLevel`). */
+  toward: number
+}
+
+/**
+ * The syllabus's concepts that levelled up today or earned points toward their
+ * next level, in the order they were last answered. A Level 3 concept answered
+ * right again has nothing left to earn, so it is here only on the day it got there.
+ */
+export function conceptsMovedToday(
+  syllabus: WikiExamSyllabus,
+  examRecords: readonly ConceptMasteryRecord[],
+  today: string,
+): MovedConcept[] {
+  const lookup = buildMasteryLookup(examRecords as ConceptMasteryRecord[])
+  const isToday = (iso: string | null | undefined) => !!iso && localDayKey(new Date(iso)) === today
+  const moved = new Map<string, MovedConcept & { at: number }>()
+  for (const topic of syllabus.topics) {
+    for (const c of topic.concepts) {
+      const key = c.name.toLowerCase()
+      const record = lookupConceptRecord(lookup, c)
+      if (moved.has(key) || !record?.last_correct_at || !isToday(record.last_correct_at)) continue
+      const toward = towardNextLevel(record)
+      // A record from before `level_up_at` was kept: its last right answer stands in (lib/mastery.ts).
+      const levelled = isToday(record.level_up_at ?? record.last_correct_at)
+      if (!levelled && toward === 0) continue
+      moved.set(key, { name: c.name, state: record.state, toward, at: Date.parse(record.last_correct_at) })
+    }
+  }
+  return [...moved.values()].sort((a, b) => a.at - b.at).map(({ name, state, toward }) => ({ name, state, toward }))
 }
 
 /** The closed panel's one line: where today's session is on the syllabus. */

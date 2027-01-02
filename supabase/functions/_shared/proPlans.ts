@@ -16,8 +16,8 @@ export interface ProPlan {
 export const PRO_PLANS: readonly ProPlan[] = [
   { id: 'month', months: 1, cents: 1500, renewCents: 1000 },
   { id: 'three_months', months: 3, cents: 3900, renewCents: 2500 },
-  { id: 'six_months', months: 6, cents: 6900, renewCents: 4500 },
-  { id: 'year', months: 12, cents: 11900, renewCents: 8500 },
+  { id: 'six_months', months: 6, cents: 6900, renewCents: 4300 },
+  { id: 'year', months: 12, cents: 11900, renewCents: 7200 },
 ]
 
 /** What one payment is: the pass's price, or less when it renews itself. */

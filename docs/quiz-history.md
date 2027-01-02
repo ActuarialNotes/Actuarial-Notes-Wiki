@@ -32,7 +32,7 @@ kept with the account. Nothing is fetched for them (`useQuizHistory`'s `enabled`
 keeps today's `/review` as before. Decided with the maintainer: no free taste of the last few
 quizzes.
 
-**Upgrade** has a card for it, *Look Back at Every Quiz* (`history` in `lib/upgradeBenefits.ts`):
+**Upgrade** has a card for it, *Quiz History* (`history` in `lib/upgradeBenefits.ts`):
 the popup's and the locked page's Upgrade to Pro open `/upgrade?for=history`, which leads with it
 and the headline "Look back at every <exam> quiz you've taken." Its picture is a demo
 (`HistoryArt` in `components/ProBenefitArt.tsx`, data `historyDemo` in `lib/proBenefitDemo.ts`):

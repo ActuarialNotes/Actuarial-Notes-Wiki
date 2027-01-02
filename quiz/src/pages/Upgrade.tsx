@@ -40,11 +40,12 @@ import { cn } from '@/lib/utils'
 // on a back arrow and has no place bar (lib/places.ts).
 
 // What Pro unlocks: each one a thing the app actually gates on `isPro` today,
-// told as what it does for the reader. Keep this list honest: a benefit belongs
+// named (`title`), with its payoff in a few words for the table (`line`) and
+// what it does on its card (`body`). Keep this list honest: a benefit belongs
 // here only once a surface checks for it, and a free feature goes in
-// `FREE_FEATURES` instead. The table's Pro rows are these cards' titles,
-// so each feature has one name on the page and its facts are said once, on its
-// card. The benefit the reader came from is drawn first (`?for=`,
+// `FREE_FEATURES` instead. The table's Pro rows are these titles and
+// lines, so each feature has one name on the page, the one the app uses for it,
+// and its facts are said once, on its card. The benefit the reader came from is drawn first (`?for=`,
 // lib/upgradeBenefits.ts). The copy follows the app-copy skill
 // (.claude/skills/app-copy/, "Selling Pro").
 //
@@ -55,6 +56,7 @@ import { cn } from '@/lib/utils'
 interface Benefit {
   id: UpgradeBenefit
   title: string
+  line: string
   body: string
   Art: (props: { exam: UpgradeExam | null }) => React.JSX.Element
 }
@@ -62,50 +64,58 @@ interface Benefit {
 const BENEFITS: Benefit[] = [
   {
     id: 'plan',
-    title: 'Know What to Study Each Day',
-    body: 'Set your exam date and the plan works back from it, choosing what each day’s session learns and reviews. It is rebuilt every morning from where you are, so a missed day moves into the days left.',
+    title: 'Today’s Study Plan',
+    line: 'Know what to study each day',
+    body: 'Set your exam date and you’ll know what to learn and review each day until then. The plan is updated every morning, so if you miss a day, its work moves to the days you have left.',
     Art: ({ exam }) => <StudyPlanArt concepts={exam?.concepts} daysLeft={exam?.daysLeft} />,
   },
   {
     id: 'strategy',
-    title: 'Study the Heaviest Topics First',
-    body: 'Work through the syllabus in order, or start with the topics worth the most marks. Switch whenever you like and the plan is rebuilt to match.',
+    title: 'Study Order',
+    line: 'Put the heaviest topics first',
+    body: 'Go through the syllabus in order, or start with the topics worth the most marks. You can switch whenever you like, and your plan changes to match.',
     Art: ({ exam }) => <StrategyArt sections={exam?.syllabusSections} />,
   },
   {
     id: 'listen',
-    title: 'Listen to Your Study Plan as a Podcast',
-    body: 'Hear the day’s concepts read aloud as one short episode, with your phone in your pocket. Each concept gets its definition, its key formulas and the trap to watch for.',
+    title: 'Daily Podcast',
+    line: 'Listen to your study plan',
+    body: 'Hear the day’s concepts in one short episode, with your phone in your pocket. You get each one’s definition, its key formulas and the trap to watch for.',
     Art: ({ exam }) => <PodcastArt concept={exam?.concepts[1] ?? exam?.concepts[0]} concepts={exam?.concepts.slice(0, 4)} />,
   },
   {
     id: 'analytics',
-    title: 'Analyze Where You’re Losing Marks',
-    body: 'See how often you’re right over 7, 30 or 90 days, and your time per question against the exam’s pace. Each syllabus section is listed with the marks it cost you, and on Exams 5 to 9, the points your written answers kept.',
+    title: 'Quiz Analysis',
+    line: 'See where you’re losing marks',
+    body: 'See how often you’re right, how your pace compares with the exam’s, and how many marks each syllabus section cost you. On the CAS’s written exams, you also see the points your written answers earned.',
     Art: ({ exam }) => <AnalyticsArt section={exam?.sections[0]} sections={exam?.sections} />,
   },
   {
     id: 'history',
-    title: 'Look Back at Every Quiz',
-    body: 'You keep every quiz you finish, with its score and time. Filter them by exam, kind and span, and open any one on its results again, with what to fix and what levelled up.',
+    title: 'Quiz History',
+    line: 'Look back at every quiz',
+    body: 'We keep every quiz you finish, with your score and time. Open any one to see its results again, with what to fix and what levelled up.',
     Art: ({ exam }) => <HistoryArt concepts={exam?.concepts} />,
   },
   {
     id: 'spreadsheet',
-    title: 'Practice in the Pearson VUE Spreadsheet or Excel',
-    body: 'A question opens beside the spreadsheet its exam is sat with, its tables already in: Pearson VUE’s on the CAS exams, Excel on ALTAM and ASTAM. On a CAS question, your formulas are checked against Pearson VUE’s own list of functions.',
+    title: 'Exam Spreadsheet',
+    line: 'Practice in Pearson VUE’s or Excel',
+    body: 'Work a question in the spreadsheet you’ll have on the exam, with its tables already filled in. That’s Pearson VUE’s on the CAS exams, and Excel on ALTAM and ASTAM.',
     Art: ({ exam }) => <SpreadsheetArt name={exam?.spreadsheet} />,
   },
   {
     id: 'grade',
-    title: 'See Your Grade on the CAS’s 0 to 10 Scale',
-    body: 'Finish a CAS Practice Exam and see where your score falls on the CAS’s 0 to 10 scale, against the pass marks published by the CAS. Each syllabus section shows the points you lost and the time you spent.',
+    title: 'Estimated Grade',
+    line: 'See it on the CAS’s 0 to 10 scale',
+    body: 'Finish a CAS Practice Exam and we’ll estimate your grade from the pass marks the CAS has published. You also see the points you lost and the time you spent on each syllabus section.',
     Art: ({ exam }) => <DebriefArt sitting={exam?.gradeSitting} sections={exam?.sections} />,
   },
   {
     id: 'project',
-    title: 'Rehearse the PCPA Project',
-    body: 'Pick a case, get a data set and build your model in R or Python in the browser. Write the report under the real 1,250-word limit, then see how your model does on data it hasn’t seen.',
+    title: 'PCPA Rehearsal',
+    line: 'Practice the project start to finish',
+    body: 'Pick a case, get a data set and build your model in R or Python in your browser. Write the report under the real 1,250-word limit, then see how your model does on data it hasn’t seen.',
     Art: ({ exam }) => <ProjectArt inExam={!!exam} />,
   },
 ]
@@ -117,20 +127,22 @@ function forExam(benefit: Benefit, exam: UpgradeExam | null): Benefit {
     const pearson = exam.spreadsheet === 'Pearson VUE'
     return {
       ...benefit,
-      title: pearson ? 'Practice in the Pearson VUE Spreadsheet' : 'Practice in Excel',
+      title: pearson ? 'Pearson VUE Spreadsheet' : 'Excel Spreadsheet',
+      line: `Practice in the one on ${exam.label}`,
       body: pearson
-        ? `A question opens beside the spreadsheet ${exam.label} is sat with, its tables already in, and your formulas are checked against Pearson VUE’s own list of functions.`
-        : `${exam.label} is sat with Excel, so a question opens beside a spreadsheet with its tables already in.`,
+        ? `Work a question in the spreadsheet you’ll have on ${exam.label}, with its tables already filled in. We’ll tell you if you use a function Pearson VUE doesn’t have.`
+        : `You’ll have Excel on ${exam.label}, so work a question in a spreadsheet with its tables already filled in.`,
     }
   }
   if (benefit.id === 'analytics' && !exam.writtenFeedback) {
-    return { ...benefit, body: 'See how often you’re right over 7, 30 or 90 days, and your time per question against the exam’s pace. Each syllabus section is listed with the marks it cost you.' }
+    return { ...benefit, body: 'See how often you’re right, how your pace compares with the exam’s, and how many marks each syllabus section cost you.' }
   }
   if (benefit.id !== 'project' || exam.isPcpa) return benefit
   return {
     ...benefit,
-    title: 'Rehearse Research Projects',
-    body: 'Pick a case, get a data set and build your model in R or Python in the browser. Write the report under a word limit, then see how your model does on data it hasn’t seen.',
+    title: 'Research Projects',
+    line: 'Build a model and write it up',
+    body: 'Pick a case, get a data set and build your model in R or Python in your browser. Write the report under a word limit, then see how your model does on data it hasn’t seen.',
   }
 }
 
@@ -338,7 +350,7 @@ export default function Upgrade({ onClose }: { onClose?: () => void }) {
 
       {buying && (
         <OutlineCard className="flex flex-col gap-4">
-          {hasPass && <p className="text-[17px] leading-normal" data-testid="upgrade-pass-ends">Your pass ends {starts.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}. Another one starts that day.</p>}
+          {hasPass && <p className="text-[17px] leading-normal" data-testid="upgrade-pass-ends">Your pass ends {starts.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}. If you get another one now, it starts that day.</p>}
           <PlanPicker
             value={plan.id}
             onChange={setPicked}
@@ -362,7 +374,7 @@ export default function Upgrade({ onClose }: { onClose?: () => void }) {
       )}
 
       <OutlineCard className="flex flex-col gap-5">
-        <TierTable pro={benefits.map(b => b.title)} />
+        <TierTable pro={benefits} />
         {isPro && !subLoading && (
           <p className="border-t border-border pt-4 text-[17px] font-semibold" data-testid="upgrade-on-pro">
             You’re on Pro. Thank you.
@@ -371,7 +383,7 @@ export default function Upgrade({ onClose }: { onClose?: () => void }) {
       </OutlineCard>
 
       <section className="flex flex-col gap-3" aria-labelledby="upgrade-what">
-        <h2 id="upgrade-what" className="text-title font-bold">What you get</h2>
+        <h2 id="upgrade-what" className="text-title font-bold">What Pro adds</h2>
         <div className={cn('grid grid-cols-[minmax(0,1fr)] gap-3', onClose ? 'md:grid-cols-2' : 'lg:grid-cols-2')}>
           {benefits.map(({ id, title, body, Art }) => (
             <OutlineCard key={id} className="flex min-w-0 flex-col gap-4 p-4">

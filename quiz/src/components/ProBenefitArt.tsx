@@ -126,7 +126,7 @@ export function StudyPlanArt({ concepts, daysLeft }: { concepts?: string[]; days
   const daily = perDay(plan.remaining - plan.done.length, plan.daysLeft - 1)
   const todayPct = plan.today.length ? (plan.done.length / plan.today.length) * 100 : 100
   return (
-    <ArtFrame label="Know What to Study Each Day" className="flex flex-col gap-3">
+    <ArtFrame label="Today’s Study Plan" className="flex flex-col gap-3">
       <div className="flex items-baseline justify-between">
         <span className="font-bold">Today</span>
         <span className="tabular-nums">Exam in {plan.daysLeft} {plan.daysLeft === 1 ? 'day' : 'days'}</span>
@@ -213,7 +213,7 @@ export function StrategyArt({ sections }: { sections?: DemoSection[] }) {
     )
   }
   return (
-    <ArtFrame label="Study the Heaviest Topics First" className="flex flex-col gap-3">
+    <ArtFrame label="Study Order" className="flex flex-col gap-3">
       <div role="radiogroup" aria-label="Order" className="flex flex-col gap-2">
         {option('syllabus', 'Syllabus order')}
         {option('heaviest', 'Heaviest topics first')}
@@ -349,7 +349,7 @@ export function SpreadsheetArt({ name }: { name?: string | null }) {
     }
   }
   return (
-    <ArtFrame label="Practice in the spreadsheet" className="flex flex-col gap-2.5">
+    <ArtFrame label="Exam Spreadsheet" className="flex flex-col gap-2.5">
       <div className="flex items-center gap-2">
         <label className="flex min-w-0 flex-1 items-center gap-1.5 rounded-[8px] border border-border px-2.5 py-1.5 font-mono text-[13px] focus-within:border-foreground">
           <span className="shrink-0 font-bold">{cellName(...selected)}</span>
@@ -416,7 +416,7 @@ export function DebriefArt({ sitting, sections }: { sitting?: string | null; sec
   const [share, setShare] = useState(93)
   const grade = casGrade(share / 100)
   return (
-    <ArtFrame label="See your grade on the CAS’s scale" className="flex flex-col gap-2.5">
+    <ArtFrame label="Estimated Grade" className="flex flex-col gap-2.5">
       <div className="flex items-baseline gap-2.5">
         <span className={cn('min-w-[1.5ch] text-[32px] font-bold leading-none tabular-nums', ACCENT_TEXT)}>{gradeLabel(grade)}</span>
         <span className="text-[13px] tabular-nums">{share}% of the {sitting ?? 'Fall 2019'} pass mark</span>
@@ -455,7 +455,7 @@ export function AnalyticsArt({ section, sections }: { section?: string | null; s
   const max = Math.max(...columns.map(d => d.right + d.missed), 1)
   const col = picked !== null ? columns[picked] : null
   return (
-    <ArtFrame label="Analyze where you’re losing marks" className="flex flex-col gap-3">
+    <ArtFrame label="Quiz Analysis" className="flex flex-col gap-3">
       <div className="flex items-baseline gap-2">
         <span className="text-display font-bold leading-none tabular-nums">
           {col ? (col.right + col.missed ? Math.round((col.right / (col.right + col.missed)) * 100) : 0) : accuracy(columns)}%
@@ -532,7 +532,7 @@ export function HistoryArt({ concepts }: { concepts?: string[] }) {
   if (open) {
     const score = historyScore(open)
     return (
-      <ArtFrame label="Look back at every quiz" className="flex flex-col gap-2.5">
+      <ArtFrame label="Quiz History" className="flex flex-col gap-2.5">
         <button type="button" onClick={() => setOpen(null)} className={cn('-ml-1.5 flex min-h-8 items-center gap-0.5 self-start rounded-[8px] px-1.5 font-semibold', TAP, FOCUS)}>
           <ChevronLeft aria-hidden="true" className="h-4 w-4" />
           Quiz history
@@ -558,7 +558,7 @@ export function HistoryArt({ concepts }: { concepts?: string[] }) {
     )
   }
   return (
-    <ArtFrame label="Look back at every quiz" className="flex flex-col gap-2.5">
+    <ArtFrame label="Quiz History" className="flex flex-col gap-2.5">
       <div className="flex items-baseline gap-2">
         <span className="text-display font-bold leading-none tabular-nums">{historyAccuracy(shown)}%</span>
         <span className="min-w-0 flex-1 truncate font-medium">over {shown.length} {shown.length === 1 ? 'quiz' : 'quizzes'}</span>
@@ -623,7 +623,7 @@ export function PodcastArt({ concept, concepts }: { concept?: string | null; con
   }, [playing])
   const now = episodeAt(at, EPISODE_SECONDS, list)
   return (
-    <ArtFrame label="Listen to your study plan" className="flex flex-col gap-3">
+    <ArtFrame label="Daily Podcast" className="flex flex-col gap-3">
       <div className="flex items-center gap-2.5">
         <button
           type="button"

@@ -20,7 +20,7 @@ test('a free account sees Analytics locked, and nothing is read for it', async (
   })
   await page.goto('/dashboard')
   await expect(page.getByTestId('today-start')).toBeVisible({ timeout: 30_000 })
-  const tile = page.getByRole('link', { name: 'Analytics, a Pro feature' })
+  const tile = page.getByRole('link', { name: 'Quiz Analysis, a Pro feature' })
   await expect(tile).toBeVisible()
   await expect(page.getByTestId('today-plan-preview')).toBeVisible()
   await expect(page.getByTestId('plan-preview-upgrade')).toHaveAttribute('href', '/upgrade?for=plan')

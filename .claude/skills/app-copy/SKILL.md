@@ -153,6 +153,8 @@ One thing, one name. Use these exactly.
 | The assistants | **Claude or ChatGPT** where the connector serves both; **Claude** only where only Claude | AI |
 | An empty filter | "No resources match these filters." | No sources / the current filters |
 | A syllabus change | **Added** | New in |
+| Pro's features | **Today's Study Plan**, **Study Order**, **Daily Podcast**, **Quiz Analysis**, **Quiz History**, **Exam Spreadsheet** (**Pearson VUE Spreadsheet** or **Excel Spreadsheet** for one exam), **Estimated Grade**, **PCPA Rehearsal**, **Research Projects** | Analytics, Insights, Reports |
+| Free's features, on the Upgrade page | **All Exams**, **Study Guides**, **Question Bank**, **Practice Exams**, **Flashcards**, **Formula Sheets**, **Daily Session**, **Concept Levels**, **AI Assistants** | a sentence in place of a name |
 | Spelling | British: levelled, personalised. But **practice** with a *c*, noun and verb (decided 2026-11-15), and **analyze** with a *z* (decided 2026-11-29) | practise, analyse, leveled |
 
 Inside a game (Quiz Battle, Concept Craft), keep the game's own nouns (card,
@@ -164,7 +166,8 @@ in-world word's plain meaning beside it the first time it appears on a screen.
 The shapes of a title, a body, a button, a tooltip, an error and the rest are in
 `docs/writing-style.md`. Two more belong to the app:
 
-- **Card title:** a verb and the most specific thing the reader gets: the payoff
+- **Pro feature's card:** its name as the title ("Quiz Analysis"); the payoff is its line in the table.
+- **Card title, elsewhere:** a verb and the most specific thing the reader gets: the payoff
   ("Analyze Where You're Losing Marks"), the real-world name ("Practice in the Pearson VUE
   Spreadsheet") or the format ("Listen to Your Study Plan as a Podcast"). A generic verb and
   a generic noun ("Read Your Analytics", "Open Questions in a Spreadsheet") is accurate but
@@ -187,8 +190,8 @@ still hold; these are added because persuading is a different job from explainin
    ready") and never "Upgrade" or "Pricing" alone. The subtitle says how, with the
    mechanism the reader can picture ("from the number of days remaining until your exam
    day").
-2a. **Each card's title is its own small headline**: the payoff or the real-world thing,
-   not the feature's menu label (see Shapes).
+2a. **Every feature has a name**, free or Pro, and it is the name the app uses (2027-01-02). The
+   payoff goes in the short line under it in the table ("See where you're losing marks").
 3. **Never list a free feature as a benefit of Pro.** The Upgrade page's table shows what is
    free in its own column and promises it stays free (2027-01-02).
 4. **A benefit is a fact the reader could check in the app**: a figure (7, 30 or 90 days;
@@ -223,11 +226,19 @@ stands until they decide.
 
 Rule numbers in entries before 2026-12-26 are those of an older, longer `docs/writing-style.md`.
 
-By screen: **Knowledge graph** 2027-01-02 · **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12-24 · **Levels, before a quiz and results** 2026-12-22 · **Notifications** 2026-12-18 · **About** 2026-12-24, 2026-12-13 · **Today, exam outcome** 2026-12-13 · **Gem Shop** 2026-11-30 · **Upgrade page** 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-31,
+By screen: **Knowledge graph** 2027-01-02 · **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12-24 · **Levels, before a quiz and results** 2026-12-22 · **Notifications** 2026-12-18 · **About** 2026-12-24, 2026-12-13 · **Today, exam outcome** 2026-12-13 · **Gem Shop** 2026-11-30 · **Upgrade page** 2027-01-02, 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-31,
 2026-10-24, 2026-10-23 · **Today** 2026-11-23, 2026-11-02 · **The session** 2026-11-23 ·
 **Learn** 2026-11-23 · **Sprints** 2026-12-29 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2027-01-02 · Upgrade, a name for every feature · The maintainer: "Give every feature a name. Like
+  "Quiz Analysis" and "Quiz History"", and "Highlight pro features in table with background". This
+  replaces 2026-11-29's payoff titles ("Know What to Study Each Day"), which are now the short line under
+  each name. Analytics is **Quiz Analysis** on Today and on its own screen too. *The other names and lines
+  are not yet reviewed:* the two glossary rows; "Everything in Free stays free."; "What Pro adds" (was
+  "What you get"); "Pro covers every exam on Actuarial Notes. When you pass Exam P, you can go straight on
+  to the next." (was "Your plan covers…", where *plan* also meant the study plan).
+  → A feature is named the same on Upgrade as on the screen it opens. On this page *plan* is the study plan.
 - 2027-01-02 · Knowledge graph, the learning order popup's picture · *The maintainer asked for a graphic
   under the first paragraph: two concepts joined by a line, linked to two others, and how each score is
   counted. The lines are not yet reviewed.* "An arrow points to the page that’s referenced."; "From A, you
@@ -398,8 +409,8 @@ By screen: **Knowledge graph** 2027-01-02 · **Everywhere** 2026-12-26, 2026-12-
   in the Free column stays free.", "How long do you want Pro?", "Covers Exam P on Jan 14", "$45 today,
   then every 6 months until you cancel.", "I’m getting reimbursed", "Get your invoice", "Every Exam, One
   Price", "Your plan covers every exam on Actuarial Notes. When you’ve passed Exam P, use it for the
-  next.", "Exam you’re studying for", "Auto-renew, save 28–35%", "You save $24
-  (34%)" (the maintainer asked for the savings; worked out from the prices, never typed), "$69, paid once. It won’t renew.", "Get another pass". → A longer
+  next.", "Exam you’re studying for", "Auto-renew, save 33–39%", "You save $26
+  (37%)" (the maintainer asked for the savings; worked out from the prices, never typed), "$69, paid once. It won’t renew.", "Get another pass". → A longer
   plan shows what it comes to a month, never "Save 25%".
 - 2026-12-27 · Workflows, Phase 1 of the redesign · *Not yet reviewed.* The empty board: "Add data and
   calculations, one after another. A calculation that can use the result of the step before it fills

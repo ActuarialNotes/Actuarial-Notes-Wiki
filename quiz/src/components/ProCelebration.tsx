@@ -121,7 +121,7 @@ function ProCelebrationOverlay({ paid, onClose }: { paid: boolean; onClose: () =
         <div className="space-y-1.5">
           <p className="text-title font-bold leading-tight">You have Pro</p>
           <p className="text-[15px]">
-            Today's Study Plan, Analytics, Quiz history and the daily podcast are now on your account.
+            You now have Today’s Study Plan, Quiz Analysis, Quiz History and the Daily Podcast.
           </p>
         </div>
       </div>

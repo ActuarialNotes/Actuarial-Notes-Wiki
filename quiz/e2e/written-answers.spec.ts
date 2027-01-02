@@ -31,7 +31,7 @@ test.beforeEach(async ({ page }) => {
 
 test('Written answers shows the points kept by kind and command word, and a word opens the parts it lost', async ({ page }) => {
   await page.goto('/dashboard/analytics')
-  const overlay = page.getByRole('dialog', { name: 'Analytics' })
+  const overlay = page.getByRole('dialog', { name: 'Quiz Analysis' })
   await overlay.getByRole('group', { name: 'Days' }).getByRole('button', { name: '30 days', exact: true }).click({ timeout: 30_000 })
   // Written answers is a row at the foot of the main view.
   await overlay.getByRole('button', { name: 'Written answers' }).click()
@@ -59,7 +59,7 @@ test('Written answers shows the points kept by kind and command word, and a word
   await expect(parts.first().getByText('Many candidates incorrectly assumed an even earning pattern', { exact: false })).toBeVisible()
   await page.screenshot({ path: 'test-results/written-answers.png' })
 
-  await group.getByRole('button', { name: 'Back to Analytics' }).click()
+  await group.getByRole('button', { name: 'Back to Quiz Analysis' }).click()
   await expect(section).toBeVisible()
 
   await section.getByRole('button', { name: /^Calculate: / }).click()

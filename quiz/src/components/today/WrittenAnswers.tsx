@@ -188,7 +188,7 @@ export function WrittenGroupView({ rows, questions, today, span, group, onBack, 
   return (
     <div data-testid="written-group" className="flex flex-col gap-5">
       <div className="flex items-center gap-2">
-        <button type="button" onClick={onBack} aria-label="Back to Analytics" className="-ml-2 rounded-full p-2 hover:bg-muted">
+        <button type="button" onClick={onBack} aria-label="Back to Quiz Analysis" className="-ml-2 rounded-full p-2 hover:bg-muted">
           <ChevronLeft aria-hidden="true" className="h-5 w-5" />
         </button>
         <h3 className="min-w-0 flex-1 text-xl font-bold">{group.label}</h3>

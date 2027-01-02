@@ -26,7 +26,7 @@ export function EveryExamCard({ examLabel }: { examLabel?: string }) {
       <div className="flex flex-col gap-1.5">
         <h2 className="text-title font-bold">Every Exam, One Price</h2>
         <p className="text-[17px] leading-normal">
-          Your plan covers every exam on Actuarial Notes. When you’ve passed {examLabel ?? 'one'}, use it for the next.
+          Pro covers every exam on Actuarial Notes. When you pass {examLabel ?? 'one'}, you can go straight on to the next.
         </p>
       </div>
       <div className="flex flex-wrap items-center gap-1.5">

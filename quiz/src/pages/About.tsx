@@ -104,7 +104,7 @@ function HowItWorks() {
         <P>
           You can read and practice without an account. Create one to see your progress on every
           device. <Link to="/upgrade" className={LINK}>Pro</Link> gives you Today’s Study Plan,
-          paced to your exam date, with Analytics and the daily podcast.
+          paced to your exam date, with Quiz Analysis and the daily podcast.
         </P>
       </Part>
       <Part part="ai">

@@ -73,7 +73,7 @@ export function HowItWorksSlide() {
       </p>
       <p>
         The Syllabus tile adds up your levels across the whole syllabus, weighted the way the exam weights it. With
-        Pro, the Analytics tile shows how your answers are going.
+        Pro, the Quiz Analysis tile shows how your answers are going.
       </p>
     </div>
   )

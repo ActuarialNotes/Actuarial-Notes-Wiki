@@ -398,11 +398,11 @@ export function AnalyticsTile({
       type="button"
       onClick={onOpen}
       aria-haspopup="dialog"
-      aria-label={accuracyPct !== null ? `Analytics: ${accuracyPct}% accuracy over ${days} days` : 'Analytics: no answers yet'}
+      aria-label={accuracyPct !== null ? `Quiz Analysis: ${accuracyPct}% accuracy over ${days} days` : 'Quiz Analysis: no answers yet'}
       data-testid="today-analytics"
       className={TILE}
     >
-      <TileHead>Analytics</TileHead>
+      <TileHead>Quiz Analysis</TileHead>
       {peek ?? (
         <>
           <span className="text-2xl font-bold leading-none">–</span>
@@ -416,8 +416,8 @@ export function AnalyticsTile({
 /** Analytics for a reader without Pro: a lock and the Pro tag in place of the figure. */
 export function AnalyticsLockedTile({ to }: { to: string }) {
   return (
-    <Link to={to} aria-label="Analytics, a Pro feature" data-testid="today-analytics" className={cn(TILE, TODAY_LOCKED_EDGE)}>
-      <TileHead aside={<ProBadge />}>Analytics</TileHead>
+    <Link to={to} aria-label="Quiz Analysis, a Pro feature" data-testid="today-analytics" className={cn(TILE, TODAY_LOCKED_EDGE)}>
+      <TileHead aside={<ProBadge />}>Quiz Analysis</TileHead>
       <Lock className="h-6 w-6" aria-hidden="true" />
       <span aria-hidden="true" className="flex h-4 items-end gap-[3px]">
         {[6, 9, 7, 11, 10, 14, 16, 12, 8, 11].map((h, i) => (
@@ -479,7 +479,7 @@ export function AnalyticsLockedPanel({ to }: { to: string }) {
   return (
     <Link
       to={to}
-      aria-label="Analytics, a Pro feature"
+      aria-label="Quiz Analysis, a Pro feature"
       data-testid="today-analytics"
       className="group flex flex-col gap-4 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >

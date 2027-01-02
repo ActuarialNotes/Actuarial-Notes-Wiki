@@ -816,7 +816,7 @@ export default function Dashboard() {
                           type="button"
                           onClick={() => setOverlay('analytics')}
                           aria-haspopup="dialog"
-                          aria-label={`Analytics: ${accuracyPct}% accuracy over ${TILE_SPAN} days`}
+                          aria-label={`Quiz Analysis: ${accuracyPct}% accuracy over ${TILE_SPAN} days`}
                           data-testid="today-analytics"
                           className="flex min-h-11 items-center gap-1.5 rounded-lg text-[15px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >

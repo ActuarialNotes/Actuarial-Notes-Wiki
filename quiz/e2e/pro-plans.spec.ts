@@ -33,11 +33,11 @@ test.describe('Pro’s plans', () => {
     await expect(page.getByTestId('plan-three_months')).toContainText('Covers Exam P on Jan 14')
     await expect(page.getByTestId('upgrade-terms')).toContainText('$39, paid once. It won’t renew.')
 
-    await expect(page.getByTestId('upgrade-every-exam')).toContainText('When you’ve passed Exam P, use it for the next.')
+    await expect(page.getByTestId('upgrade-every-exam')).toContainText('When you pass Exam P, you can go straight on to the next.')
     const table = page.getByTestId('tier-table')
-    await expect(table.getByRole('row', { name: 'Every practice question Included Included' })).toBeVisible()
-    await expect(table.getByRole('row', { name: 'Know What to Study Each Day Not included Included' })).toBeVisible()
-    await expect(table).toContainText('Everything in the Free column stays free.')
+    await expect(table.getByRole('row', { name: 'Question Bank Every practice question Included Included' })).toBeVisible()
+    await expect(table.getByRole('row', { name: 'Today’s Study Plan Know what to study each day Not included Included' })).toBeVisible()
+    await expect(table).toContainText('Everything in Free stays free.')
     await page.screenshot({ path: 'test-results/upgrade-plans.png', fullPage: true })
 
     await page.getByTestId('plan-six_months').click()
@@ -47,12 +47,12 @@ test.describe('Pro’s plans', () => {
     await expect(page.getByTestId('upgrade-terms')).toContainText('$119, paid once.')
 
     // Renewing is off until it is turned on, and each plan says what it saves.
-    const renew = page.getByRole('switch', { name: 'Auto-renew, save 28–35%' })
-    await expect(page.getByTestId('saving-year')).toHaveText('Renewing saves $34')
+    const renew = page.getByRole('switch', { name: 'Auto-renew, save 33–39%' })
+    await expect(page.getByTestId('saving-year')).toHaveText('Renewing saves $47')
     await expect(renew).not.toBeChecked()
     await renew.click()
-    await expect(page.getByTestId('saving-year')).toHaveText('You save $34 (28%)')
-    await expect(page.getByTestId('upgrade-terms')).toContainText('$85 today, then every year until you cancel.')
+    await expect(page.getByTestId('saving-year')).toHaveText('You save $47 (39%)')
+    await expect(page.getByTestId('upgrade-terms')).toContainText('$72 today, then every year until you cancel.')
 
     await page.getByTestId('upgrade-reimbursed').click()
     // It starts on the exam in focus, and any other can be chosen.
@@ -90,7 +90,7 @@ test.describe('Pro’s plans', () => {
     await expect(page.getByTestId('settings-pro')).toContainText('Until Feb 28, 2027', { timeout: 30_000 })
     await page.getByTestId('settings-pro').click()
     await page.getByRole('link', { name: 'Get another pass' }).click()
-    await expect(page.getByTestId('upgrade-pass-ends')).toHaveText('Your pass ends February 28, 2027. Another one starts that day.')
+    await expect(page.getByTestId('upgrade-pass-ends')).toHaveText('Your pass ends February 28, 2027. If you get another one now, it starts that day.')
     await expect(page.getByTestId('upgrade-renew')).toHaveCount(0)
     await page.getByTestId('plan-month').click()
     await page.getByTestId('upgrade-get-pro').click()

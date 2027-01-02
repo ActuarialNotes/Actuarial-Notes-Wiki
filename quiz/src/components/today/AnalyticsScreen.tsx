@@ -121,7 +121,7 @@ export function AnalyticsOverlay({ trends, rows, onClose, accent, ...rest }: Ana
         <AnalyticsBody trends={trends} rows={rows} onClose={onClose} titleId={titleId} {...rest} />
       ) : (
         <div className="flex min-h-[240px] items-center justify-center">
-          <h2 id={titleId} className="sr-only">Analytics</h2>
+          <h2 id={titleId} className="sr-only">Quiz Analysis</h2>
           <LoadingMark />
         </div>
       )}
@@ -236,7 +236,7 @@ function AnalyticsBody({
   if (view.kind === 'written' && showWritten) {
     return (
       <div data-testid="analytics-overlay" className="flex flex-col gap-[26px]">
-        <h2 id={titleId} className="sr-only">Analytics</h2>
+        <h2 id={titleId} className="sr-only">Quiz Analysis</h2>
         <WrittenGroupView
           rows={writtenRows}
           questions={examQuestions}
@@ -253,7 +253,7 @@ function AnalyticsBody({
   if (view.kind === 'written-all' && showWritten) {
     return (
       <div data-testid="analytics-overlay" className="flex flex-col gap-5">
-        <h2 id={titleId} className="sr-only">Analytics</h2>
+        <h2 id={titleId} className="sr-only">Quiz Analysis</h2>
         <BackHeader title="Written answers" onBack={back} />
         <WrittenAnswersSection
           rows={writtenRows}
@@ -269,7 +269,7 @@ function AnalyticsBody({
   if (view.kind === 'repeats' && repeats.length > 0) {
     return (
       <div data-testid="analytics-overlay" className="flex flex-col gap-5">
-        <h2 id={titleId} className="sr-only">Analytics</h2>
+        <h2 id={titleId} className="sr-only">Quiz Analysis</h2>
         <BackHeader title="Missed more than once" onBack={back} />
         <ul className="flex flex-col">
           {repeats.map(r => (
@@ -291,7 +291,7 @@ function AnalyticsBody({
     if (index !== -1 && leak) {
       return (
         <div data-testid="analytics-overlay">
-          <h2 id={titleId} className="sr-only">Analytics</h2>
+          <h2 id={titleId} className="sr-only">Quiz Analysis</h2>
           <SectionView
             topic={syllabus.topics[index]}
             objective={page?.objectives.find(o => o.name === view.name) ?? page?.objectives[index] ?? null}
@@ -313,7 +313,7 @@ function AnalyticsBody({
   if (view.kind === 'slowest' && pace && slowest.length > 0) {
     return (
       <div data-testid="analytics-overlay">
-        <h2 id={titleId} className="sr-only">Analytics</h2>
+        <h2 id={titleId} className="sr-only">Quiz Analysis</h2>
         <SlowView
           answers={slowest}
           allowed={pace.allowed}
@@ -333,7 +333,7 @@ function AnalyticsBody({
         <div className="flex flex-col gap-4">
           <div className="flex items-center gap-3">
             <ExamLogo examKey={examKey} size="sm" />
-            <h2 id={titleId} className="min-w-0 flex-1 text-xl font-bold">Analytics</h2>
+            <h2 id={titleId} className="min-w-0 flex-1 text-xl font-bold">Quiz Analysis</h2>
             <CloseButton onClose={onClose} />
           </div>
           {focus && (

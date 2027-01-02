@@ -35,15 +35,22 @@ export function orderBenefits<T extends { id: UpgradeBenefit }>(items: readonly 
  * The Free column of the Upgrade page's table, which says under it that these
  * stay free (the maintainer's guarantee, 2027-01-02; docs/pro-plans.md). So
  * nothing listed here may be put behind Pro, and a line goes in only when no
- * surface checks `isPro` for it.
+ * surface checks `isPro` for it. Each has a name, as Pro's do (Upgrade.tsx),
+ * and one short line saying what it is.
  */
-export const FREE_FEATURES: readonly string[] = [
-  'Every exam on Actuarial Notes',
-  'Every study guide and concept page',
-  'Every practice question',
-  'Practice Exams',
-  'Flashcards and formula sheets',
-  'A daily session',
-  'Your level on every concept',
-  'The notes in Claude or ChatGPT',
+export interface TierFeature {
+  title: string
+  line: string
+}
+
+export const FREE_FEATURES: readonly TierFeature[] = [
+  { title: 'All Exams', line: 'Every exam on Actuarial Notes' },
+  { title: 'Study Guides', line: 'Every guide and concept page' },
+  { title: 'Question Bank', line: 'Every practice question' },
+  { title: 'Practice Exams', line: 'As long as the real one' },
+  { title: 'Flashcards', line: 'Build a deck from any concept' },
+  { title: 'Formula Sheets', line: 'Print one or save it as a PDF' },
+  { title: 'Daily Session', line: 'Fix mistakes, learn and review' },
+  { title: 'Concept Levels', line: 'How well you know each one' },
+  { title: 'AI Assistants', line: 'Study in Claude or ChatGPT' },
 ]

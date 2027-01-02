@@ -80,7 +80,7 @@ describe('upgradeHeadline', () => {
     expect(said(upgradeHeadline('gems', null))).toBe('Pace your study plan to your exam date.')
   })
 
-  it('opens on where marks are lost from the Analytics tile', () => {
+  it('opens on where marks are lost from the Quiz Analysis tile', () => {
     const h = upgradeHeadline('analytics', exam5)
     expect(h.exam).toBe('Exam 5')
     expect(said(h)).toBe('See where you’re losing marks on Exam 5.')

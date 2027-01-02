@@ -50,7 +50,7 @@ test('the quiz builder carries the same deadline', async ({ page }) => {
 test('Analytics opens over Today and reads the span: a fraction until 20 answers, then the percentage and pace', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/dashboard/analytics')
-  const overlay = page.getByRole('dialog', { name: 'Analytics' })
+  const overlay = page.getByRole('dialog', { name: 'Quiz Analysis' })
   const days = overlay.getByRole('group', { name: 'Days' })
   await expect(days).toBeVisible({ timeout: 30_000 })
   await days.getByRole('button', { name: '7 days', exact: true }).click()
@@ -80,7 +80,7 @@ test('Analytics opens over Today and reads the span: a fraction until 20 answers
 test('Analytics leads with one question, and every figure opens what is behind it', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/dashboard/analytics')
-  const overlay = page.getByRole('dialog', { name: 'Analytics' })
+  const overlay = page.getByRole('dialog', { name: 'Quiz Analysis' })
   const days = overlay.getByRole('group', { name: 'Days' })
   await expect(days).toBeVisible({ timeout: 30_000 })
   await days.getByRole('button', { name: '30 days', exact: true }).click()
@@ -96,7 +96,7 @@ test('Analytics leads with one question, and every figure opens what is behind i
   // The foot's row opens the questions missed more than once.
   await overlay.getByRole('button', { name: /^Missed more than once/ }).click()
   await expect(overlay.getByRole('button', { name: /^Fix (this|the first) one$/ })).toBeVisible()
-  await overlay.getByRole('button', { name: 'Back to Analytics' }).click()
+  await overlay.getByRole('button', { name: 'Back to Quiz Analysis' }).click()
 
   // A section opens its learning objectives.
   await overlay.getByRole('button', { name: /^Bonds/ }).click()
@@ -105,7 +105,7 @@ test('Analytics leads with one question, and every figure opens what is behind i
   await expect(section.getByRole('button', { name: /^Bonds: \d+ of \d+ right/ }).first()).toBeVisible()
   await expect(section.getByRole('button', { name: 'Practice 1 question' })).toBeVisible()
   await page.screenshot({ path: 'test-results/analytics-section.png', fullPage: true })
-  await section.getByRole('button', { name: 'Back to Analytics' }).click()
+  await section.getByRole('button', { name: 'Back to Quiz Analysis' }).click()
 
   // Start opens that question on its own.
   await focus.getByRole('button', { name: 'Start' }).click()
@@ -116,9 +116,9 @@ test('Today\'s Analytics tile carries the accuracy and opens the overlay', async
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/dashboard')
   const tile = page.getByTestId('today-analytics')
-  await expect(tile).toHaveAccessibleName(/Analytics: \d+% accuracy over 7 days/, { timeout: 30_000 })
+  await expect(tile).toHaveAccessibleName(/Quiz Analysis: \d+% accuracy over 7 days/, { timeout: 30_000 })
   await tile.click()
-  await expect(page.getByRole('dialog', { name: 'Analytics' }).getByTestId('analytics-headline')).toBeVisible({ timeout: 30_000 })
+  await expect(page.getByRole('dialog', { name: 'Quiz Analysis' }).getByTestId('analytics-headline')).toBeVisible({ timeout: 30_000 })
   await expect(page).toHaveURL(/\/dashboard$/)
   await page.screenshot({ path: 'test-results/analytics-overlay-phone.png' })
 })

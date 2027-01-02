@@ -234,7 +234,7 @@ function FilterPopup({ pool, city, country, sources, filter, onChange, onLeaveCi
             kind="company"
             value={filter.company ?? null}
             options={[
-              { value: null, label: foldLabel(<Building2 className="h-5 w-5 shrink-0" aria-hidden />, 'Any company'), count: filterJobs(jobs, { ...filter, company: null }).length },
+              { value: null, label: foldLabel(null, 'Any company'), count: filterJobs(jobs, { ...filter, company: null }).length },
               ...companies.map(c => ({ value: c.company, label: foldLabel(companyLogo(c.company), c.company), count: c.count })),
             ]}
             onPick={company => onChange({ ...filter, company })}
@@ -469,7 +469,7 @@ function WhereToLookPopup({ body, near, gap, onClose }: { body: string | null; n
       </div>
       <FoldPicker
         name="Country"
-        kind="country"
+        kind="place"
         value={country}
         options={[null, ...choices].map(code => ({
           value: code,

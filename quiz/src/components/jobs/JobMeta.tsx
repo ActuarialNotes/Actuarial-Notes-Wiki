@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils'
 
 export type JobMetaKind =
   | 'place' | 'remote' | 'distance' | 'level' | 'area' | 'exams' | 'credentials' | 'language' | 'posted'
-  | 'new' | 'applied' | 'gone' | 'company' | 'country' | 'site' | 'students' | 'jobs'
+  | 'new' | 'applied' | 'gone' | 'company' | 'site' | 'students' | 'jobs'
 
 const META_ICON: Readonly<Record<JobMetaKind, LucideIcon>> = {
   place: MapPin,
@@ -27,7 +27,6 @@ const META_ICON: Readonly<Record<JobMetaKind, LucideIcon>> = {
   applied: CheckCircle2,
   gone: CircleOff,
   company: Building2,
-  country: Globe2,
   site: Globe2,
   students: GraduationCap,
   jobs: Briefcase,

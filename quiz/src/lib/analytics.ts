@@ -127,7 +127,8 @@ export interface AnalyticsEventMap {
   craft_topic_completed: { exam: string; topic: string }
   /** A Concept Craft medal won — its share of the board's score in its share of the pairs. */
   craft_medal_won: { medal: string; connections: number; concepts: number }
-  upgrade_clicked: Record<string, never>
+  /** Get Pro pressed, signed in: which plan (`lib/proPlans.ts`), and whether invoice details were added. */
+  upgrade_clicked: { plan: string; invoice: boolean }
   /**
    * The preview of Today's Study Plan drawn on Today for a reader without Pro
    * whose exam is close (lib/planPreview.ts), once per exam per page load;
@@ -613,8 +614,8 @@ export function trackProjectStarted(params: AnalyticsEventMap['project_started']
   track('project_started', params)
 }
 
-export function trackUpgradeClicked() {
-  track('upgrade_clicked')
+export function trackUpgradeClicked(params: AnalyticsEventMap['upgrade_clicked']) {
+  track('upgrade_clicked', params)
 }
 
 /** Fires when a reader follows a Store product out to its seller. */

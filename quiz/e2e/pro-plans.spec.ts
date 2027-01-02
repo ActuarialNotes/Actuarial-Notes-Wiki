@@ -1,0 +1,89 @@
+import type { Page } from '@playwright/test'
+import { expect, test } from './test'
+import { account } from './fixtures/account'
+import { PLACEHOLDER } from './fixtures/signedIn'
+
+// Pro's plans and invoices (docs/pro-plans.md): the price picked is the one
+// checkout is asked for, and a paid invoice is a press away in Settings.
+
+const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' }
+
+/** Answer one edge function, keeping the bodies it was sent. */
+async function answer(page: Page, name: string, reply: (body: Record<string, unknown>) => unknown) {
+  const sent: Record<string, unknown>[] = []
+  await page.route(`${PLACEHOLDER}/functions/v1/${name}`, route => {
+    if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 200, headers: CORS })
+    const body = route.request().postDataJSON() ?? {}
+    sent.push(body)
+    return route.fulfill({ status: 200, headers: CORS, contentType: 'application/json', body: JSON.stringify(reply(body)) })
+  })
+  return sent
+}
+
+test.describe('Pro’s plans', () => {
+  test.use({ viewport: { width: 390, height: 844 } })
+
+  test('the page opens on the plan that runs through the exam, and sells the one picked', async ({ page }) => {
+    // Nov 25, 2026, with Exam P on Jan 14: a month is too short.
+    await account(page, { pro: false })
+    const sent = await answer(page, 'stripe-create-checkout', body => ({ url: '/about', plan: body.plan }))
+    await page.goto('/upgrade')
+    const picker = page.getByTestId('plan-picker')
+    await expect(picker.getByRole('radio', { name: /3 months/ })).toBeChecked({ timeout: 30_000 })
+    await expect(page.getByTestId('plan-three_months')).toContainText('Covers Exam P on Jan 14')
+    await expect(page.getByTestId('upgrade-terms')).toContainText('$25 today, then every 3 months until you cancel.')
+
+    const table = page.getByTestId('tier-table')
+    await expect(table.getByRole('row', { name: 'Every practice question Included Included' })).toBeVisible()
+    await expect(table.getByRole('row', { name: 'Know What to Study Each Day Not included Included' })).toBeVisible()
+    await expect(table).toContainText('Everything in the Free column stays free.')
+    await page.screenshot({ path: 'test-results/upgrade-plans.png', fullPage: true })
+
+    await page.getByTestId('plan-six_months').click()
+    await expect(page.getByTestId('upgrade-terms')).toContainText('$45 today, then every 6 months until you cancel.')
+    await page.keyboard.press('ArrowDown')
+    await expect(picker.getByRole('radio', { name: /1 year/ })).toBeChecked()
+    await expect(page.getByTestId('upgrade-terms')).toContainText('$85 today, then every year until you cancel.')
+
+    await page.getByTestId('upgrade-reimbursed').click()
+    await page.getByLabel('Your name').fill('Ada Lovelace')
+    await page.getByLabel('Employer', { exact: true }).fill('Analytical Mutual')
+    await page.getByLabel('Reference (optional)').fill('PO 1843')
+    await page.screenshot({ path: 'test-results/upgrade-reimbursed.png' })
+    await page.getByTestId('upgrade-get-pro').click()
+    await expect(page).toHaveURL(/\/about/)
+    expect(sent).toEqual([{ plan: 'year', invoice: { name: 'Ada Lovelace', employer: 'Analytical Mutual', reference: 'PO 1843' } }])
+  })
+
+  test('a checkout for another plan than the one picked is not opened', async ({ page }) => {
+    await account(page, { pro: false })
+    await answer(page, 'stripe-create-checkout', () => ({ url: '/about' }))
+    await page.goto('/upgrade?plan=year')
+    await page.getByTestId('upgrade-get-pro').click({ timeout: 30_000 })
+    await expect(page.getByRole('alert')).toContainText('Checkout didn’t open.')
+    await expect(page).toHaveURL(/\/upgrade/)
+  })
+
+  test('Settings lists the paid invoices and saves what the next ones say', async ({ page }) => {
+    await account(page)
+    const row = { tier: 'premium', status: 'active', current_period_end: '2099-03-03T00:00:00Z', stripe_subscription_id: 'sub_e2e', stripe_customer_id: 'cus_e2e' }
+    await page.route(`${PLACEHOLDER}/rest/v1/user_subscriptions*`, route => {
+      const single = (route.request().headers()['accept'] ?? '').includes('vnd.pgrst.object')
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(single ? row : [row]) })
+    })
+    const invoices = [
+      { id: 'in_2', number: 'AN-0002', paidAt: '2026-11-20T15:00:00Z', amount: 4500, currency: 'usd', periodStart: '2026-11-20T15:00:00Z', periodEnd: '2027-05-20T15:00:00Z', pdf: 'https://pay.stripe.com/invoice/in_2/pdf' },
+    ]
+    const sent = await answer(page, 'stripe-invoices', body => ({ invoices, details: body.details ?? { name: '', employer: '', reference: '' } }))
+    await page.goto('/settings')
+    await page.getByTestId('settings-invoices').click({ timeout: 30_000 })
+    const sheet = page.getByRole('dialog', { name: 'Invoices' })
+    await expect(sheet.getByRole('link', { name: 'Download the invoice for $45.00, paid Nov 20, 2026' })).toHaveAttribute('href', invoices[0].pdf)
+    await expect(sheet.getByTestId('invoice-list')).toContainText('Pro, Nov 20, 2026 to May 20, 2027')
+    await page.screenshot({ path: 'test-results/invoices.png' })
+    await sheet.getByLabel('Employer', { exact: true }).fill('Analytical Mutual')
+    await sheet.getByRole('button', { name: 'Save details' }).click()
+    await expect(sheet.getByRole('status')).toHaveText('Saved.')
+    expect(sent.at(-1)).toEqual({ details: { name: '', employer: 'Analytical Mutual', reference: '' } })
+  })
+})

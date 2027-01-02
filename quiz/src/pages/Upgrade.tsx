@@ -20,6 +20,12 @@ import { GROUND, OutlineCard, OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import { CheckMark } from '@/components/CheckMark'
 import { AnalyticsArt, DebriefArt, HistoryArt, PodcastArt, ProjectArt, SpreadsheetArt, StrategyArt, StudyPlanArt } from '@/components/ProBenefitArt'
 import { trackUpgradeClicked } from '@/lib/analytics'
+import { InvoiceFields } from '@/components/InvoiceFields'
+import { PlanPicker } from '@/components/PlanPicker'
+import { TierTable } from '@/components/TierTable'
+import { SwitchRow } from '@/components/you/rows'
+import { NO_DETAILS } from '@/lib/proInvoices'
+import { dayText, openingPlan, planTerms, planThroughExam, proPlan, type ProPlanId } from '@/lib/proPlans'
 import { RESTORE_SCROLL } from '@/lib/routeScrollMemory'
 import { orderBenefits, type UpgradeBenefit } from '@/lib/upgradeBenefits'
 import { cn } from '@/lib/utils'
@@ -33,9 +39,8 @@ import { cn } from '@/lib/utils'
 
 // What Pro unlocks: each one a thing the app actually gates on `isPro` today,
 // told as what it does for the reader. Keep this list honest: a benefit belongs
-// here only once a surface checks for it, and a free feature never appears
-// (levels and the daily session are free: docs/pro-proposal.md §3,
-// docs/redesign-spec.md R1). The list beside the price is these cards' titles,
+// here only once a surface checks for it, and a free feature goes in
+// `FREE_FEATURES` instead. The table's Pro rows are these cards' titles,
 // so each feature has one name on the page and its facts are said once, on its
 // card. The benefit the reader came from is drawn first (`?for=`,
 // lib/upgradeBenefits.ts). The copy follows the app-copy skill
@@ -178,6 +183,14 @@ export default function Upgrade({ onClose }: { onClose?: () => void }) {
   const headline = upgradeHeadline(focus, exam)
   const benefits = ordered.filter(b => benefitApplies(b.id, exam))
   const elsewhere = ordered.filter(b => !benefitApplies(b.id, exam))
+  // The plan: the one picked, else the one the page opens on, which can change
+  // while the exam's date is still loading.
+  const [picked, setPicked] = useState<ProPlanId | null>(null)
+  const opening = openingPlan(params.get('plan'), targetDate, new Date())
+  const plan = proPlan(picked ?? opening)!
+  const throughExam = exam ? planThroughExam(targetDate, new Date()) : null
+  const [reimbursed, setReimbursed] = useState(false)
+  const [details, setDetails] = useState(NO_DETAILS)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [betaCode, setBetaCode] = useState('')
@@ -185,9 +198,11 @@ export default function Upgrade({ onClose }: { onClose?: () => void }) {
   const [betaError, setBetaError] = useState<string | null>(null)
   const [betaSuccess, setBetaSuccess] = useState(false)
 
-  // Back here once signed in, on the same benefit and over the same page.
+  // Back here once signed in, on the same benefit and plan, over the same page.
   function signIn() {
-    navigate('/auth', { state: { from: `/upgrade${location.search}`, fromState: location.state } })
+    const search = new URLSearchParams(location.search)
+    search.set('plan', plan.id)
+    navigate('/auth', { state: { from: `/upgrade?${search}`, fromState: location.state } })
   }
 
   async function handleBetaCode() {
@@ -237,13 +252,13 @@ export default function Upgrade({ onClose }: { onClose?: () => void }) {
       signIn()
       return
     }
-    trackUpgradeClicked()
+    trackUpgradeClicked({ plan: plan.id, invoice: reimbursed })
     setSubmitting(true)
     setError(null)
     try {
-      const { data, error: invokeError } = await supabase.functions.invoke<{ url?: string; error?: string }>(
+      const { data, error: invokeError } = await supabase.functions.invoke<{ url?: string; plan?: string; error?: string }>(
         'stripe-create-checkout',
-        { body: {} },
+        { body: { plan: plan.id, ...(reimbursed ? { invoice: details } : {}) } },
       )
       if (invokeError) {
         let msg = invokeError.message
@@ -262,6 +277,8 @@ export default function Upgrade({ onClose }: { onClose?: () => void }) {
       }
       if (data?.error) throw new Error(data.error)
       if (!data?.url) throw new Error('Missing checkout URL')
+      // A function deployed before the plans existed sells the month whatever it is asked for.
+      if (data.plan !== plan.id) throw new Error(`Checkout opened for ${data.plan ?? 'no plan'}, not ${plan.id}`)
       window.location.assign(data.url)
     } catch (err) {
       console.error('upgrade: checkout failed:', err)
@@ -281,6 +298,7 @@ export default function Upgrade({ onClose }: { onClose?: () => void }) {
   }
 
   const waiting = subLoading || submitting
+  const buying = !isPro && !owesPayment
 
   // The page's own title is its `h1`; over another page, which has one, it is an `h2`.
   const Headline = onClose ? 'h2' : 'h1'
@@ -303,19 +321,30 @@ export default function Upgrade({ onClose }: { onClose?: () => void }) {
         <p className="text-[17px] leading-normal" data-testid="upgrade-lead">{headline.lead}</p>
       </div>
 
+      {buying && (
+        <OutlineCard className="flex flex-col gap-4">
+          <PlanPicker
+            value={plan.id}
+            onChange={setPicked}
+            through={throughExam && exam && targetDate ? { id: throughExam.id, text: `Covers ${exam.label} on ${dayText(targetDate)}` } : null}
+            disabled={submitting}
+          />
+          {user && (
+            <div className="flex flex-col gap-3.5" data-testid="upgrade-invoice">
+              <SwitchRow label="I’m getting reimbursed" on={reimbursed} onChange={setReimbursed} testId="upgrade-reimbursed" />
+              {reimbursed && (
+                <>
+                  <InvoiceFields value={details} onChange={setDetails} disabled={submitting} />
+                  <p className="text-[15px] leading-normal">We’ll print these on your invoice. You can download it from Settings once you’ve paid.</p>
+                </>
+              )}
+            </div>
+          )}
+        </OutlineCard>
+      )}
+
       <OutlineCard className="flex flex-col gap-5">
-        <div className="flex items-baseline gap-2.5">
-          <span className="text-hero font-bold leading-none tracking-[-0.03em]">$10</span>
-          <span className="text-[20px] font-medium">a month</span>
-        </div>
-        <ul className={cn('grid gap-3 text-[15px] leading-snug', onClose && 'md:grid-cols-2')}>
-          {benefits.map(({ id, title }) => (
-            <li key={id} className="flex items-start gap-3">
-              <CheckMark className={cn('mt-px h-[18px] w-[18px]', ACCENT_TEXT)} />
-              <span>{title}</span>
-            </li>
-          ))}
-        </ul>
+        <TierTable pro={benefits.map(b => b.title)} />
         {isPro && !subLoading && (
           <p className="border-t border-border pt-4 text-[17px] font-semibold" data-testid="upgrade-on-pro">
             You’re on Pro. Thank you.
@@ -418,7 +447,7 @@ export default function Upgrade({ onClose }: { onClose?: () => void }) {
           </>
         ) : user ? 'Get Pro' : 'Sign in to get Pro'}
       </Button>
-      <p className="text-center text-[13px]">Secure checkout with Stripe. Cancel anytime.</p>
+      <p className="text-center text-[13px]" data-testid="upgrade-terms">{planTerms(plan)} Secure checkout with Stripe.</p>
     </div>
   ) : null
 

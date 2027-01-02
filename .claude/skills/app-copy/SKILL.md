@@ -189,8 +189,8 @@ still hold; these are added because persuading is a different job from explainin
    day").
 2a. **Each card's title is its own small headline**: the payoff or the real-world thing,
    not the feature's menu label (see Shapes).
-3. **Never list a free feature as a benefit.** Saying what is free is optional; the
-   Upgrade page leaves it out (2026-11-29).
+3. **Never list a free feature as a benefit of Pro.** The Upgrade page's table shows what is
+   free in its own column and promises it stays free (2027-01-02).
 4. **A benefit is a fact the reader could check in the app**: a figure (7, 30 or 90 days;
    1,250 words; 0 to 10), a name, a thing on screen. If the sentence would be true of any
    study app, it isn't one.
@@ -392,6 +392,12 @@ By screen: **Knowledge graph** 2027-01-02 · **Everywhere** 2026-12-26, 2026-12-
   numbers". The title's menu gains **Remove every step** ("Removed every step", with Undo). Add a
   step says "In this workflow already" (was "On the board already").
   → An input says **from** and the step's name; *linked* is off the screen.
+- 2027-01-02 · Upgrade, the plans and the table · The maintainer: "we should show free as a tier of
+  course. Because there's so much already included in free and we want to make that guarantee". This
+  replaces 2026-11-29's choice to leave out what is free. *The lines are not yet reviewed:* "Everything
+  in the Free column stays free.", "How long do you want Pro?", "Covers Exam P on Jan 14", "$45 today,
+  then every 6 months until you cancel.", "I’m getting reimbursed", "Get your invoice". → A longer
+  plan shows what it comes to a month, never "Save 25%".
 - 2026-12-27 · Workflows, Phase 1 of the redesign · *Not yet reviewed.* The empty board: "Add data and
   calculations, one after another. A calculation that can use the result of the step before it fills
   that input in for you." A concept goes on a step: "Added Duration to Interest Converter", or, with

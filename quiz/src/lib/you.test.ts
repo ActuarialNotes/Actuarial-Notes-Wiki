@@ -142,7 +142,7 @@ describe('the values on the Settings rows', () => {
   it('says what the Pro sheet says, by plan', () => {
     const base = { isPro: true, hasBilling: true, paymentDue: false, endsAtPeriodEnd: false, date: 'March 3, 2027' }
     expect(proSheetText(base)).toEqual({
-      lines: ['Renews March 3, 2027.', 'Change your card, switch plans or cancel on the billing page.'],
+      lines: ['Renews March 3, 2027.', 'Change your card or cancel on the billing page.'],
       manage: true,
     })
     const cancelled = proSheetText({ ...base, endsAtPeriodEnd: true })

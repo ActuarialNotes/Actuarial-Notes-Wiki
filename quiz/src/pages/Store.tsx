@@ -25,6 +25,7 @@ import { CALCULATORS, STUDY_PRODUCTS } from '@/data/storeCatalog'
 import { useExamProgress } from '@/contexts/examProgress'
 import { useSubscription } from '@/hooks/useSubscription'
 import { ProBadge } from '@/components/ProBadge'
+import { PRO_PLANS, dollars } from '@/lib/proPlans'
 import { usePageHead } from '@/hooks/usePageHead'
 import { useBack } from '@/hooks/useBack'
 import { HeaderBack } from '@/components/nav/Places'
@@ -252,7 +253,7 @@ export default function Store() {
           </LogoTile>
         }
         title="Actuarial Notes Pro"
-        trailing={isPro ? <span className="text-[15px] font-semibold">Active</span> : <PriceTag>$10 / month</PriceTag>}
+        trailing={isPro ? <span className="text-[15px] font-semibold">Active</span> : <PriceTag>{dollars(PRO_PLANS[0].cents)} / month</PriceTag>}
       />
     </ListPanel>
   )

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Sparkles, Star } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
 import { useSubscription } from '@/hooks/useSubscription'
@@ -10,7 +11,9 @@ import {
   requestCelebration,
 } from '@/lib/proCelebration'
 import { Button } from '@/components/ui/button'
+import { buttonVariants } from '@/components/ui/buttonVariants'
 import { Popup } from '@/components/ui/Popup'
+import { cn } from '@/lib/utils'
 
 /**
  * The welcome to Pro: mounted once at the app root, it watches the
@@ -21,7 +24,7 @@ import { Popup } from '@/components/ui/Popup'
 export function ProCelebration() {
   const { user } = useAuth()
   const userId = user?.id ?? null
-  const { isPro, loading, refresh } = useSubscription()
+  const { isPro, hasBilling, loading, refresh } = useSubscription()
   const watch = useRef(EMPTY_WATCH)
   const [open, setOpen] = useState(false)
 
@@ -42,7 +45,7 @@ export function ProCelebration() {
   }), [])
 
   if (!open) return null
-  return <ProCelebrationOverlay onClose={() => setOpen(false)} />
+  return <ProCelebrationOverlay paid={hasBilling} onClose={() => setOpen(false)} />
 }
 
 // Stars thrown out from behind the chip: an angle and a distance each, fixed
@@ -57,7 +60,8 @@ const BURST = [
   { angle: 235, dist: 70, size: 17, delay: 380 },
 ]
 
-function ProCelebrationOverlay({ onClose }: { onClose: () => void }) {
+/** `paid`: Pro came from checkout, so there is an invoice to show the way to. */
+function ProCelebrationOverlay({ paid, onClose }: { paid: boolean; onClose: () => void }) {
   useSoundOnMount('levelUp')
 
   const confetti = useMemo(
@@ -125,6 +129,11 @@ function ProCelebrationOverlay({ onClose }: { onClose: () => void }) {
       <Button size="main" className="w-full" onClick={onClose} autoFocus>
         Start studying
       </Button>
+      {paid && (
+        <Link to="/settings#invoices" onClick={onClose} className={cn(buttonVariants({ variant: 'edge', size: 'lg' }), 'w-full')}>
+          Get your invoice
+        </Link>
+      )}
     </Popup>
   )
 }

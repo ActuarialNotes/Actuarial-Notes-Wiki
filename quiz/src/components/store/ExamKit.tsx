@@ -18,6 +18,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { ChevronDown, ChevronRight } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { ProBadge } from '@/components/ProBadge'
+import { PRO_PLANS, dollars } from '@/lib/proPlans'
 import { ListPanel, ListRow } from '@/components/ui/ListPanel'
 import { Button } from '@/components/ui/button'
 import { StickyFoot } from '@/components/ui/StickyFoot'
@@ -182,7 +183,7 @@ export function ExamKit({
             to="/upgrade"
             leading={<ProBadge size="sm" />}
             title="Actuarial Notes Pro"
-            trailing={isPro ? <span className="text-[15px] font-semibold">Active</span> : <PriceTag>$10 / month</PriceTag>}
+            trailing={isPro ? <span className="text-[15px] font-semibold">Active</span> : <PriceTag>{dollars(PRO_PLANS[0].cents)} / month</PriceTag>}
           />
         </ListPanel>
       </section>

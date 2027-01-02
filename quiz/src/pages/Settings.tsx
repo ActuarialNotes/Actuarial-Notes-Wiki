@@ -10,7 +10,7 @@
 
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { AtSign, BadgeCheck, BarChart3, Download, KeyRound, Loader2, Mail, Plus, Route, RotateCcw, Sparkles, Target, Timer, UserRound, Volume2 } from 'lucide-react'
+import { AtSign, BadgeCheck, BarChart3, Download, KeyRound, Loader2, Mail, Plus, Route, RotateCcw, Sparkles, Target, Timer, UserRound, Volume2, ReceiptText } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
 import { useSettings } from '@/hooks/useSettings'
 import { useSubscription } from '@/hooks/useSubscription'
@@ -47,6 +47,7 @@ import {
   TextFieldSheet,
   ThemeRow,
 } from '@/components/you/SettingsSheets'
+import { InvoicesSheet } from '@/components/you/InvoicesSheet'
 import { Row, RowGroup, SwitchRow, YouScreen } from '@/components/you/rows'
 import { credentialSteps, doneSet, pathValue } from '@/lib/examCreditClaims'
 import { useYourPath } from '@/stores/yourPath'
@@ -58,7 +59,7 @@ import { cn } from '@/lib/utils'
 type Sheet =
   | 'length' | 'goal' | 'email-daily'
   | 'sound' | 'ai'
-  | 'name' | 'email' | 'password' | 'pro'
+  | 'name' | 'email' | 'password' | 'pro' | 'invoices'
   | 'export' | 'reset' | 'delete'
 
 export default function Settings() {
@@ -67,7 +68,7 @@ export default function Settings() {
   const { theme, toggleTheme } = useTheme()
   const sound = useSoundEffects()
   const xp = useXp()
-  const { isPro, isBetaTester, hasBilling, paymentDue, endsAtPeriodEnd, currentPeriodEnd, loading: subLoading } = useSubscription()
+  const { isPro, isBetaTester, hasBilling, hasInvoices, paymentDue, endsAtPeriodEnd, currentPeriodEnd, loading: subLoading } = useSubscription()
   const { rows: proExtensions } = useProExtensions(user?.id ?? null)
   const emailPrefs = useEmailPrefs()
   const { changePassword, updateProfile, resetHistory, deleteAccount, accountState } = useSettings()
@@ -77,9 +78,10 @@ export default function Settings() {
   const credits = useExamCredits()
   const showPath = useYourPath(s => s.show)
 
-  // `/settings#ai` opens AI assistants: Workflows' Run in Claude links to it.
+  // `/settings#ai` opens AI assistants (Workflows' Run in Claude links to it),
+  // and `/settings#invoices` the invoices (the welcome to Pro does).
   const { hash } = useLocation()
-  const [sheet, setSheet] = useState<Sheet | null>(hash === '#ai' ? 'ai' : null)
+  const [sheet, setSheet] = useState<Sheet | null>(hash === '#ai' ? 'ai' : hash === '#invoices' ? 'invoices' : null)
   const [examKey, setExamKey] = useState<string | null>(null)
   const [length, setLength] = useState(() => readLength(user?.user_metadata?.session_minutes))
   const [analyticsOff, setAnalyticsOff] = useState(isAnalyticsOptedOut)
@@ -212,6 +214,7 @@ export default function Settings() {
             ) : (
               <Row label="Pro" icon={BadgeCheck} value={proValue} testId="settings-pro" />
             )}
+            {hasInvoices && <Row label="Invoices" icon={ReceiptText} onClick={() => setSheet('invoices')} testId="settings-invoices" />}
           </RowGroup>
         )}
 
@@ -317,6 +320,7 @@ export default function Settings() {
           onClose={close}
         />
       )}
+      {sheet === 'invoices' && user && <InvoicesSheet onClose={close} />}
       {sheet === 'export' && user && <ExportSheet userId={user.id} owner={name} onClose={close} />}
       {sheet === 'reset' && <ResetSheet onReset={resetHistory} onClose={close} />}
       {sheet === 'delete' && (

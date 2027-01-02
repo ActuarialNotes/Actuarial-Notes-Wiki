@@ -30,3 +30,19 @@ export function orderBenefits<T extends { id: UpgradeBenefit }>(items: readonly 
   const first = items.filter(item => item.id === focus)
   return [...first, ...items.filter(item => item.id !== focus)]
 }
+
+/**
+ * The Free column of the Upgrade page's table, which says under it that these
+ * stay free (the maintainer's guarantee, 2027-01-02; docs/pro-plans.md). So
+ * nothing listed here may be put behind Pro, and a line goes in only when no
+ * surface checks `isPro` for it.
+ */
+export const FREE_FEATURES: readonly string[] = [
+  'Every study guide and concept page',
+  'Every practice question',
+  'Practice Exams',
+  'Flashcards and formula sheets',
+  'A daily session',
+  'Your level on every concept',
+  'The notes in Claude or ChatGPT',
+]

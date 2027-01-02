@@ -209,7 +209,7 @@ export function proSheetText(plan: {
     return {
       lines: [
         ...(date ? [`Renews ${date}.`] : []),
-        'Change your card, switch plans or cancel on the billing page.',
+        'Change your card or cancel on the billing page.',
       ],
       manage: true,
     }

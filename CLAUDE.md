@@ -144,6 +144,7 @@ Rules are in `.claude/rules/`, docs in `docs/` (named without `.md`). Bold is th
 | The Tutor | `tutor` | **tutor** |
 | Sound | `sound` | **sound-design** |
 | You, streaks, XP, stickers, gems, leagues | `you-rewards` | **stickers**, gem-economy, leagues |
+| Upgrade, Pro's plans, invoices | `pro-plans` | **pro-plans**, pro-proposal |
 | Email, notifications, Updates | `email-notifications` | **communications**, daily-plan-email, exam-countdown-email, notifications, pro-extensions, updates |
 | Analytics, usage reports | `analytics` | **analytics-and-monitoring**, usage-report, communications-report |
 | AI connector (MCP) and its skill | `ai-connector` | **ai-connector** |

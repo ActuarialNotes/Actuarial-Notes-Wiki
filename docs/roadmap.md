@@ -1188,7 +1188,8 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   others sitting the same exam, anonymous by default, moderated), the Tutor for Pro (kept), examiner
   marking for CAS written answers, and a comeback plan after a fail. It also proposes making a
   learner's own mastery levels free. **The Upgrade page's §3 changes are done (2026-10-31):** the headline is "Know you're ready before you sit", Learning Progress and the concept levels on the quiz builder are free, and the funding card is gone; the forecast it would show is item 1. Eight decisions (D-P1–D-P8) are the maintainer's; each has a
-  default until decided. Ranking under §0.3: items 1–4 are packaging over existing code; the Study
+  default until decided. **Built 2027-01-02:** 3 month, 6 month and 1 year plans, invoices an employer can
+  reimburse, and a Free column the page promises stays free (`docs/pro-plans.md`). Ranking under §0.3: items 1–4 are packaging over existing code; the Study
   Group is a new surface, so Later until its privacy and moderation design exists. *(Proposed 2026-10-30.)*
 
 - **Pro for MAS-I onwards (the maintainer's direction, 2026-11-28).** The buyer is a candidate
@@ -1882,6 +1883,7 @@ Every planning document in the repo, what it is for, and how healthy it is. A do
 | `docs/tutor.md` | Plan and build spec: the Tutor | L8 | Phase 1 built; Preview | 2026-10-18 |
 | `docs/calculator.md` | calculator keys beside worked examples, and the simulator (mock-up in `calculator-mockup.html`) | L38 (§3.4), D56–D60 | Phases 1 and 2 built | 2026-12-25 |
 | `docs/sprints.md` | Build spec: sprints | L15 | Step 1 built (P, FM) | 2026-12-25 |
+| `docs/pro-plans.md` | Pro's plans, the free guarantee, invoices | P1 | Built | 2027-01-02 |
 | `docs/quiz-history.md` | Build spec: quiz history | L35 | Built, Pro | 2026-12-09 |
 | `docs/classes.md` | Plan and build spec: classes, taught by Ami | L31 | Built, Pro, v2 (§11) too; Ami answering the room planned | 2026-12-01 |
 | `docs/community.md` | Build spec: the Community tab | X9 | Built; Preview | 2026-10-19 |
@@ -1987,6 +1989,9 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 
 ## Appendix B: Revision history
 
+- **2027-01-02, Pro's plans and invoices (P1).** The maintainer's request: 3 months, 6 months and 1 year
+  beside the month, invoices for an employer to reimburse, and Free in the comparison table with the
+  guarantee that it stays free. `pro-plans.md`.
 - **2027-01-02, the study plan as a calendar to use.** The maintainer's request: press a day of the
   drawn plan for its concepts and a concept to read it, and open the plan again from Your plan
   (**Plan calendar**). `study-plan-generation.md`, "The plan calendar".

@@ -21,13 +21,14 @@
 export type SubscriptionTier = 'free' | 'premium'
 export type SubscriptionStatus = 'active' | 'canceled' | 'past_due' | 'inactive'
 
-/** The columns read. The last two may be missing (an older row or database). */
+/** The columns read. The optional ones may be missing (an older row or database). */
 export interface SubscriptionRow {
   tier: string
   status: string
   current_period_end: string | null
   stripe_subscription_id?: string | null
   cancel_at_period_end?: boolean | null
+  stripe_customer_id?: string | null
   /** When this run of Pro began (Stripe's start date, or the code's redemption). */
   pro_since?: string | null
 }
@@ -41,6 +42,8 @@ export interface SubscriptionFields {
    * has a billing page to manage and cancel on, whatever else it holds.
    */
   hasBilling: boolean
+  /** The account has been to checkout, so it can have invoices, even with Pro over. */
+  hasInvoices: boolean
   /** A payment failed: being retried (still Pro) or given up on (not Pro). */
   paymentDue: boolean
   /** Cancelled on the billing page; paid, and Pro, until the period ends. */
@@ -55,6 +58,7 @@ export const NO_SUBSCRIPTION: SubscriptionFields = {
   status: 'inactive',
   isPro: false,
   hasBilling: false,
+  hasInvoices: false,
   paymentDue: false,
   endsAtPeriodEnd: false,
   currentPeriodEnd: null,
@@ -86,6 +90,7 @@ export function readSubscription(row: SubscriptionRow | null, now = Date.now()):
     status,
     isPro: isActivePro(tier, status, row.current_period_end, now),
     hasBilling,
+    hasInvoices: !!row.stripe_customer_id,
     paymentDue: hasBilling && (status === 'past_due' || status === 'inactive'),
     endsAtPeriodEnd: hasBilling && row.cancel_at_period_end === true,
     currentPeriodEnd: row.current_period_end,

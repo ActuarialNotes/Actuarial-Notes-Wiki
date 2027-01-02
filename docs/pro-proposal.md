@@ -178,7 +178,7 @@ last column applies.
 |---|---|---|
 | D-P1 | Headline and the outcome-first copy on `/upgrade` | **Decided 2026-10-31:** the §3 headline, levels free, no funding card |
 | D-P2 | Trial length and whether it is offered to every account that sets an exam date | Not offered |
-| D-P3 | The Sitting Pass: price, duration and whether it replaces or sits beside monthly | Not offered |
+| D-P3 | The Sitting Pass: price, duration and whether it replaces or sits beside monthly | **Built 2027-01-02** as 3 months, 6 months and 1 year, with invoices (`pro-plans.md`). They sit beside monthly, by default |
 | D-P4 | Study Group: separate from Actuaria cohorts, or the same mechanism | Moot: Actuaria, cohorts included, was removed 2026-11-11 |
 | D-P5 | Study Group privacy: anonymous by default, and whether members can ever be named | Anonymous, not nameable |
 | D-P6 | Pass promise: what "Ready" means, what is refunded or re-offered, and when it goes live | Not shown |

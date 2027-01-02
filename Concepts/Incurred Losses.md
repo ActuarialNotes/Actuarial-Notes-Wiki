@@ -1,13 +1,14 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:7f8c85618047815200b371188ca2545945f740e5bfc7e8e75f1cf41feaac1465
+  content_hash: sha256:d92e4fca79e1265221d3cd18035cec652a3a35b6ca3fe01117e5fc76bb5cfb99
   sources:
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 30 2010), Ch.1 p.15 (PDF 21); Ch.5 p.52 (PDF 58); Ch.13; Ch.17 p.392 incl. fn.99 (PDF 398), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
-  open_findings: 1
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.1 p.15 (PDF p.21); Ch.2 pp.23-25 (PDF pp.29-31); Ch.3 pp.33, 36 (PDF pp.39, 42); Ch.5 p.52 (PDF p.58), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Part 3 introduction p.80 (PDF p.86); Ch.7 pp.96-102 (PDF pp.102-108); Ch.13 pp.285-286 (PDF pp.291-292); Ch.16 p.372 (PDF p.378); Ch.17 p.392 and footnote 99 (PDF p.398), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Incurred Losses.md
 ---
@@ -20,7 +21,7 @@ verification:
 
 - $\text{Paid Claims}$ are the cumulative payments on the accident year's claims through the valuation date.
 - $\text{Case Outstanding}$ is the case reserves on its reported claims at the valuation date, which is also the average case outstanding times the number of open claims.
-- Both are net of the same recoveries, such as deductibles.
+- Reported claims net of recoveries, such as deductibles, need both amounts net of them. Insurers differ on whether their case outstanding is set net of the deductible.
 
 The ultimate claims are the reported claims plus the IBNR, so the IBNR is
 

@@ -143,3 +143,38 @@ created: 2026-09-13
 - checks_run: Werner Ch.3 Data Aggregation and Friedland Ch.3 calendar/accident-year sections re-read this session; definition against Werner p.42; CY EP formula against Friedland p.40 (WP + beginning UEP - ending UEP); reported-loss formula against Werner p.43 and Friedland p.39; finance incurred incl. IBNR against Friedland p.36; never-develops against Friedland p.40 and Werner pp.42-43; accident-year mixing against Werner p.43 ('Losses, however, may include payments and reserve changes on claims from policies issued years ago'); both examples recomputed before reading the answers: 5,000,000 - (2,400,000 - 1,800,000) = 4,400,000; 7,200,000 + 1,100,000 + 400,000 = 8,700,000, /12,000,000 = 72.5%, (8,700,000 - 900,000)/12,000,000 = 65.0%, gap 7.5 points. Links and LaTeX checked.
 - sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 3 pp.42-44 (PDF pp.54-56); Ch. 5 p.69 (PDF p.81), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ed. 2010), Ch. 3 pp.36, 39-40 (PDF pp.42, 45-46), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf
 - note: F-001 and F-002 resolved; three new findings (F-003 minor, F-004 major, F-005 minor) fixed and resolved. Confidence medium: the page carries vault-authored worked examples and commentary (recomputed, not sourced).
+
+## [F-006] A fall in case reserves was blamed on payments only
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- severity: nit
+- status: open
+- locus: section before the first example, last sentence
+- claim: A fall in case reserves reduces calendar year reported losses, because the payments release reserves already held.
+- evidence: Werner & Modlin Ch.3 p.43 (PDF p.55) defines reported losses as paid losses plus the change in case reserves, whatever caused the change. Case reserves also fall when an estimate is lowered: Ch.1 p.3 (PDF p.15) says they are adjusted as payments are made and as new information arrives.
+- source_rank: 2
+- proposed_action: Delete the 'because' clause.
+- applied: true
+- fingerprint: 75ff6bebd022
+
+## [F-006/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- resolves: F-006
+- status: resolved
+- note: The clause is deleted. The rest of the sentence follows from the formula.
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Definition and reported loss formula against Werner & Modlin pp.42-43, 91 and Friedland p.39; earned premium formula against Friedland p.40; negative written exposure on cancellation against Werner & Modlin p.54; incurred losses including IBNR against Friedland p.392, where Kittel's calendar year incurred claims are paid claims plus the change in case outstanding and IBNR; uses, advantages and disadvantages against Werner & Modlin p.43 and Friedland pp.39-40. Recomputed every example: 2,000 - 1,000 + 8,000 = 9,000; 4,400,000; 1.00, -0.25, 0.50, 0.25 (the same policy as Werner & Modlin's Policy D); 650; 8,700,000, 72.5% and 65.0%.
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.1 p.3 (PDF p.15); Ch.3 pp.42-44 (PDF pp.54-56); Ch.4 pp.51-55 (PDF pp.63-67); Ch.5 p.69 (PDF p.81); Ch.6 pp.91-93 (PDF pp.103-105), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.3 pp.36, 39-40 (PDF pp.42, 45-46); Ch.17 p.392 (PDF p.398), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf
+- note: One nit opened, fixed and closed. Medium: most examples are the page's own. Both earlier sources were reopened.

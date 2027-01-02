@@ -72,3 +72,14 @@ created: 2026-10-18
 - checks_run: new bullets diffed against W&M Ch.12: three simplifying assumptions (p.218), advantages and disadvantages (p.220), 'some arbitrary amount (k)' (p.217) - F-002 opened and applied. Older content re-checked: Z = min(1, sqrt(n/n_full)), square root rule, 1,082 at p = 90%, k = 5% (W&M pp.218-219; (1.645/0.05)^2 = 1,082.41), exposure standard = claims / frequency (W&M p.219, LDA §9.2.1), aggregate standard (LDA §9.2.2: (mu_N mu_X)^2 = (y_p/k)^2 (mu_N sigma_X^2 + mu_X^2 sigma_N^2), consistent with CV_S^2 = CV_N^2 + CV_X^2/E[N]). Examples recomputed: sqrt(400/1,082) = 0.608; 0.70(0.85) + 0.30(0.75) = 0.820.
 - sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 12 pp.217-220 (PDF pp.229-232), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Frees et al., Loss Data Analytics (open text), Ch. 9 Experience Rating Using Credibility Theory, §§9.2.1–9.2.2, sha256:35a840449990c8fda61687ebde4646508b6296ffac3daba18f0181eb2511fa36 — https://openacttexts.github.io/Loss-Data-Analytics/ChapCredibility.html
 - note: Shared with MAS-I/MAS-II/Exam 8: nothing they rely on (formulas, standards, examples) was changed.
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T02:21Z/1a50
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Estimate, full credibility and square root rule against Werner pp.217-218; the three assumptions p.218; the pure premium standard with the squared coefficient of variation p.219; advantages and disadvantages p.220; frequency, severity and aggregate standards against Loss Data Analytics §9.2.1-9.2.3. Recomputed: 0.820; 1,082.4 claims, 5,412 claims, Z = 0.577, estimate 237.3.
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.12 pp.216-220 (PDF pp.228-232), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Frees et al., Loss Data Analytics (open text), Ch. 9 Experience Rating Using Credibility Theory, §§9.2.1–9.2.3, sha256:35a840449990c8fda61687ebde4646508b6296ffac3daba18f0181eb2511fa36 — https://openacttexts.github.io/Loss-Data-Analytics/ChapCredibility.html
+- note: No issues found. Werner p.220 lists the first two disadvantages; the third, the choice of p and k, comes from p.217, which calls k 'some arbitrary amount', and from Loss Data Analytics §9.2.1. The page no longer credits the list to Werner. Medium because the worked examples are the page's own.

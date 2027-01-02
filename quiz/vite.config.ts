@@ -2,6 +2,7 @@
 import { defineConfig, loadEnv, type Logger, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { PDFJS_ASSET_DIRS } from './src/lib/pdfjsAssets'
+import { PLACEMENT_EXAMS } from './src/lib/placement'
 import { sharedFormulaPages } from './src/lib/formulaSymbols'
 import { conceptFormulas, formulaCount, sheetMarkdown, wholeSheet } from './src/lib/formulaSheet'
 import path from 'path'
@@ -1172,6 +1173,24 @@ function comprehensionQuestionsPlugin(): Plugin {
   }
 }
 
+// The placement test's few questions (lib/placement.ts), apart from their
+// exam's folder above: a new reader's first screen waits for them.
+function placementQuestionsPlugin(): Plugin {
+  const ID = 'virtual:placement-questions'
+  return {
+    name: 'placement-questions',
+    resolveId: (id) => id === ID ? '\0' + id : undefined,
+    load: async (id) => {
+      if (id !== '\0' + ID) return
+      const exams = await Promise.all(Object.entries(PLACEMENT_EXAMS).map(async ([key, exam]) => [
+        key,
+        await Promise.all(exam.steps.map(s => readFile(path.join(REPO_ROOT, 'comprehension-questions', exam.folder, `${s.check}.md`), 'utf-8'))),
+      ]))
+      return `export default ${JSON.stringify(Object.fromEntries(exams))}`
+    },
+  }
+}
+
 // ── Exam guides ──────────────────────────────────────────────────────────────
 // The tip pages behind an exam page's "How to Study" card: one markdown file
 // per tip under Guides/<exam page>/<tip>.md, ordered by each page's `order:`
@@ -1652,7 +1671,7 @@ function seoPagesPlugin(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), examPagesPlugin(), examSyllabiPlugin(), wikiContentPlugin(), storeBooksPlugin(), readingRoutesPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), calculatorKeysPlugin(), calculatorQuestionKeysPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionBanksPlugin(), questionCountsPlugin(), formulaCountsPlugin(), formulaPagesPlugin(), conceptFiguresPlugin(), factCheckCoveragePlugin(), updatesPlugin(), unaskableConceptsPlugin(), studyPlanDataPlugin(), teamMediaPlugin(), knowledgeGraphPlugin(), learningPathsPlugin(), comprehensionChecksPlugin(), comprehensionQuestionsPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
+  plugins: [react(), examPagesPlugin(), examSyllabiPlugin(), wikiContentPlugin(), storeBooksPlugin(), readingRoutesPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), calculatorKeysPlugin(), calculatorQuestionKeysPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionBanksPlugin(), questionCountsPlugin(), formulaCountsPlugin(), formulaPagesPlugin(), conceptFiguresPlugin(), factCheckCoveragePlugin(), updatesPlugin(), unaskableConceptsPlugin(), studyPlanDataPlugin(), teamMediaPlugin(), knowledgeGraphPlugin(), learningPathsPlugin(), comprehensionChecksPlugin(), comprehensionQuestionsPlugin(), placementQuestionsPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
   resolve: {
     alias: { '@': path.resolve(__dirname, 'src') },
   },

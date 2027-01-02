@@ -126,3 +126,49 @@ created: 2026-10-31
 - checks_run: Read Werner Ch.11 pp.206-215 before re-reading the page; formulas checked against the page images (I = L x F/cV with I <= F and I <= L, p.210; a = min(F/cV, 1), p.209; penalty cases L-I / F-I / 0, p.210; empirical rate formula, p.212). Each bullet's page reference checked (pp.208-213). A14 wording (coinsurance among alternative ratemaking procedures) against the Fall 2026 outline p.4. Examples recomputed before reading answers: (1) cV = 576,000, a = 5/6; L 120k -> I 100k, e 20k; L 540k -> I 450k, e = F - I = 30k; L 600k -> 500k capped at 480k, e 0, 120k uninsured; max e at L = F = 80k. (2) E[min(L,F)] 112.5 / 130 / 135 (000); pure premium 2,250 / 2,600 / 2,700; rate per 1,000 11.25 / 8.67 / 6.75, steps 2.58 then 1.92, decreasing at a decreasing rate; 2,700/2,250 = 1.20. (3) 300 x 6.75 = 2,025 vs 2,600; 400 x 6.75 = 2,700 vs 2,700; +675 premium, +100 loss, 575 shortfall. All match. Exam-section shapes consistent with the bank's CAS papers (cas5-2013f-013 adequacy/equity discussion, cas5-2016f-q14 penalty and max penalty, cas5-2019f-014 two coinsurance percentages, cas5-2018f-013 rate per 1,000 by amount of insurance). Wiki links and figure resolve.
 - sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.11 pp.206-215 (PDF pp.218-227; pp.210-212 read as page images), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; CAS Exam 5 Content Outline, Fall 2026 (Exam_5_CO_2026_F v02), p.4 task A14, sha256:fd8373ae9bbe7e56b93f99cee304c76c1d29a9d0dc7f07e6ed500bd647f41795 — https://www.casact.org/sites/default/files/2026-03/Exam_5_CO_2026_Fall.pdf
 - note: Verified. F-002, F-003, F-004 resolved by the rewrite; Werner's own skewness inconsistency (pp.212 vs 213) logged as a comment, handled honestly on the page.
+
+## [F-005] 'Every partial loss' settled at the coinsurance ratio
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T02:21Z/1a50
+- date: 2027-01-02
+- severity: minor
+- status: open
+- locus: Lead, sentence after the apportionment ratio
+- claim: Fall short and every partial loss is settled at the ratio of insurance carried to insurance required.
+- evidence: Werner & Modlin Ch.11 pp.210-211 (PDF pp.222-223): the clause reduces the payment only when the loss is less than the coinsurance requirement. On a $500,000 home insured for $300,000 with a $400,000 requirement, a $450,000 loss is a partial loss, and it is paid $300,000, not 0.75 x 450,000 = $337,500. The page's own formula and its $600,000 loss show the same.
+- source_rank: 2
+- proposed_action: Say 'every loss smaller than the requirement'.
+- applied: true
+- fingerprint: 83f6d378cd53
+
+## [F-005/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T02:21Z/1a50
+- date: 2027-01-02
+- resolves: F-005
+- status: resolved
+- note: The sentence now reads 'Fall short and every loss smaller than the requirement is settled at the ratio of insurance carried to insurance required.' The formula was already right.
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T02:21Z/1a50
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Formula, symbols and apportionment ratio against Werner pp.209-210; the three penalty cases, its conditions and its shape against pp.210-211; the rate formula and the three loss distribution shapes against p.212; equity and adequacy against p.208; the ways insurers encourage insurance to value against pp.212-213. Recomputed: cV 576,000, ratio 5/6, payments 100,000, 450,000 and 480,000, penalties 20,000, 30,000 and 0, largest 80,000; expected payments 112.5, 130.0 and 135.0 thousand, rates 11.25, 8.67 and 6.75; premiums 2,025 and 2,700 against losses 2,600 and 2,700.
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.11 pp.206-213 (PDF pp.218-225), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; CAS Exam 5 Content Outline v.1 (1 December 2026, effective April/May 2027), p.3, task A.4.2, sha256:870a25f62582a69a104daedc6d67c28710ee8e31e4d2f79f22c6186ad192d9eb — https://www.casact.org/sites/default/files/2026-03/Exam_5_CO_2026_Fall.pdf
+- note: One minor issue found and fixed (F-005). The outline at the cited address is now the April/May 2027 edition, where coinsurance is in task A.4.2. Medium because the worked examples, and the remark on percentage participation, are the page's own.
+
+## [C-005] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:47Z/4016
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: The condition F < cV now in the formula, and the bullet for an insured who carries at least cV, against Werner & Modlin p.210 (PDF p.222). Tested the penalty cases against min(L, F) - I for every loss on the example home with F below, at and above cV; they agree, and the source's four losses give 50,000, 75,000, 37,500 and 0.
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.11 pp.206-213 (PDF pp.218-225), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; CAS Exam 5 Content Outline v.1 (1 December 2026, effective April/May 2027), p.3, task A.4.2, sha256:870a25f62582a69a104daedc6d67c28710ee8e31e4d2f79f22c6186ad192d9eb — https://www.casact.org/sites/default/files/2026-03/Exam_5_CO_2026_Fall.pdf
+- note: Claims that did not change rest on the check of run 2027-01-02T02:21Z/1a50. The Exam 5 outline was not reopened.

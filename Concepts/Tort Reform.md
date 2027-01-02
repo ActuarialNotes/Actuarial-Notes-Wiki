@@ -1,13 +1,14 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:9ae4b3cc83c35aa4b72c6478313410498fd246295f08c378e72eacdb26c4837a
+  content_hash: sha256:5d702f30a09263a59e1617ff7205e9f8eca0ec56021e9b3a998cc74376c99e6f
   sources:
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, 2010), Ch.7 p.96 (PDF 102); Ch.8 pp.133-134 (PDF 139-140); Ch.11 pp.204, 211 (PDF 210, 217), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
-    - "Automobile Insurance Advisory Committee, Report on Fundamental Reform of the Alberta Automobile Insurance Compensation System (2020), pp.74, 185, sha256:2fb0e97ad65126b5f2bcd44abf9f1215a21f2240dc2be147e9df66f86e8a163e — https://www.casact.org/sites/default/files/2021-05/6C_Alberta_Auto_Reform.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 30, 2010), Ch.6 p.71 (PDF 77); Ch.7 p.96 (PDF 102); Ch.8 pp.132-136 (PDF 138-142); Ch.11 pp.204, 211 (PDF 210, 217), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Automobile Insurance Advisory Committee, Report on Fundamental Reform of the Alberta Automobile Insurance Compensation System (2020), pp.74, 77-78, 95, 185-186, sha256:2fb0e97ad65126b5f2bcd44abf9f1215a21f2240dc2be147e9df66f86e8a163e — https://www.casact.org/sites/default/files/2021-05/6C_Alberta_Auto_Reform.pdf"
+    - "CAS Exam 5 Content Outline v.1 (1 December 2026, effective April/May 2027), pp.3-6, task B.3.11, sha256:870a25f62582a69a104daedc6d67c28710ee8e31e4d2f79f22c6186ad192d9eb — https://www.casact.org/sites/default/files/2026-03/Exam_5_CO_2026_Fall.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Tort Reform.md
@@ -17,11 +18,16 @@ verification:
 
 **Tort Reform** is legislation designed to reduce liability costs through limits on various kinds of damages, through modification of liability rules, or both. A cap on claim settlements and a shorter statute of limitations are examples. A reform changes the legal environment the claims are settled in, so historical claims from before it are not a guide to claims after it until they are restated. In the [[Expected Loss Method|expected claims technique]], each year's claims are restated as if they had occurred in the new legal environment:
 
-> $$\text{Adjusted Claims} = \text{Claims} \times (1 - r)$$
+> $$
+> \begin{aligned}
+> & \text{Adjusted Claims} = \text{Claims} \times (1 - r) \\
+> & \text{for years wholly before the reform}
+> \end{aligned}
+> $$
 
 - $r$ is the estimated reduction in the cost of claims that the reform brings, from an independent analysis of the reform.
 
-The factor $1 - r$ applies to the years wholly before the reform. A year in which the reform took effect part-way through gets a pro rata factor for the part of its claims that occurred before the reform, and the years wholly after it are not adjusted. The restated claims sit beside the trend and rate level adjustments, so the claim ratios averaged into an expected claim ratio are all at the tort environment of the year being estimated.
+A year in which the reform took effect part-way through gets a pro rata factor for the part of its claims that occurred before the reform, and the years wholly after it are not adjusted. The restated claims sit beside the trend and rate level adjustments, so the claim ratios averaged into an expected claim ratio are all at the tort environment of the year being estimated.
 
 > [!example]- What is the straight-average expected claim ratio for accident year 2026? {Example}
 > A reform effective January 1, 2022 cuts the cost of claims occurring after it by 25%. The trended, on-level claim ratios of accident years 2020 to 2024 are 88%, 92%, 70%, 72% and 74%.
@@ -51,7 +57,9 @@ In a [[Frequency-Severity Method|frequency-severity technique]], the reform adju
 
 ## Tort reform in Canadian automobile insurance
 
-Canadian provinces reform automobile insurance by moving the balance between tort and [[No-Fault Insurance|no-fault]] benefits. Manitoba replaced its tort system entirely with no-fault benefits in 1994, and the KPMG report found a net premium reduction of 34% in the first two years. Alberta's 2003–2004 reform kept tort but capped non-pecuniary damages for defined minor injuries at $\$4{,}000$, a [[Cap on Non-Pecuniary Damages|cap on non-pecuniary damages]], with diagnostic and treatment protocols. Premiums decreased between 2004 and 2011, the only such interval from 1990 to 2018. After a court decision in January 2012 ruled a category of injury outside the cap, bodily injury costs rose, and some insurers reported a 6.4% cost increase annually since 2014. The government amended the Minor Injury Regulation in May 2018 to reverse the decision.
+Canadian provinces reform automobile insurance by moving the balance between tort and [[No-Fault Insurance|no-fault]] benefits. Manitoba replaced its tort system entirely with no-fault benefits in 1994, and the KPMG report found a net premium reduction of 34% in the first two years.
+
+Alberta's 2003–2004 reform kept tort but capped non-pecuniary damages for defined minor injuries at $\$4{,}000$, a [[Cap on Non-Pecuniary Damages|cap on non-pecuniary damages]], with diagnostic and treatment protocols. Premiums decreased between 2004 and 2011, the only such interval from 1990 to 2018. After a court decision in January 2012 ruled a category of injury outside the cap, bodily injury costs rose, and some insurers reported a 6.4% cost increase annually since 2014. The government amended the Minor Injury Regulation in May 2018 to reverse the decision.
 
 > [!example]- Why did the savings from Alberta's 2004 reform not last? {Example}
 > - The reform's saving depended on which injuries the courts held to be "minor".

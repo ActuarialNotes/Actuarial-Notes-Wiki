@@ -1,15 +1,17 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-10
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:ddeae3a334a682e8d78fc1b08885e0228282935d334250bd8afdedcd9815f4a1
+  content_hash: sha256:3cc6203d0ba925950531817cd82aa818dca27fc196f229d963a7285ccdeb4f6d
   sources:
-    - "AF Group / Accident Fund, Premium Audit Process (web page, read 2026-10-10): estimate vs actual exposures and classifications, online/mail/phone/virtual/physical audits, audit noncompliance charge varies by state, sha256:bb3f82a60aebdb65467e3bf0144b0406cce6742e2713a6ea2c3df00b3f096259 — https://accidentfund.com/ph/premium-audit-process"
-    - "Fla. Admin. Code R. 69O-189.003(4)(b) and (f) (via Cornell LII), voluntary-market minimum audit requirements, records examined, classification audits, sha256:a361d22c0e135409ed917b6df625d654dda03db24afd8fbd17602e93d6fff80f — https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-69O-189-003"
-    - "IRMI glossary, 'premium audit', sha256:4d303e9e2670eb03ca6e5050b336726d99d40c4294ec4a273a9a9f79a6b79909 — https://www.irmi.com/term/insurance-definitions/premium-audit"
-  open_findings: 0
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.4 pp.51-52 (PDF pp.63-64); Ch.5 pp.65, 80-82 (PDF pp.77, 92-94); Ch.15 p.303 (PDF p.315), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "CAS Exam 5 Fall 2014, Q2, paper p.2 and sample answers (PDF pp.5, 35-36), sha256:abffb72eed3ed01ca6b60fdafd8717a26af71d185c07a0eaf23ea739816e0bb7 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_f14-5.pdf"
+    - "AF Group / Accident Fund, Premium Audit Process (web page), sha256:62e0bcf0863087a69b06915a4434b4674964aae6f9ec0d2d899fa6175e31578b — https://accidentfund.com/ph/premium-audit-process"
+    - "Fla. Admin. Code R. 69O-189.003(4)(b) (via Cornell LII), voluntary market audit requirements, sha256:a361d22c0e135409ed917b6df625d654dda03db24afd8fbd17602e93d6fff80f — https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-69O-189-003"
+    - "IRMI glossary, 'premium audit', sha256:985c3c173e05bbe3d99f7bf39cc2d6d59b0c998b8a5beac03c8b4cf22243a179 — https://www.irmi.com/term/insurance-definitions/premium-audit"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Premium Audit.md
 ---
@@ -38,7 +40,9 @@ A positive adjustment is billed as **additional premium**, and a negative one is
 
 The premium charged at inception is an estimate, and the exposures and classifications behind it change during the policy. The audit compares the actual exposures and classifications with the estimate to fix the final premium, which can go down as well as up, and it checks that each employee's duties are assigned to the right classification. Payroll for duties in another class is moved to that class and charged at its rate.
 
-An audit may be physical, at the insured's premises, or virtual, by telephone, mail or online. The records reviewed include payroll records, federal reports of employee income, state reemployment tax forms, cash disbursement journals and other accounting records, certificates of insurance for subcontractors, and independent contractor documents. Florida's workers compensation rule, for example, requires a physical audit every year for a voluntary market policy with an estimated annual premium of \$10,000 or more, allows a mail or physical audit below that, and requires a physical audit for new business with construction classifications. An insured that does not cooperate with an audit can face an audit noncompliance charge, which varies by state.
+An audit may be physical, at the insured's premises, or virtual, by telephone, mail or online. The records reviewed include payroll records, federal reports of employee income, state reemployment tax forms, cash disbursement journals and other accounting records, certificates of insurance for subcontractors, and independent contractor documents.
+
+Florida's workers compensation rule, for example, requires a physical audit every year for a voluntary market policy with an estimated annual premium of \$10,000 or more, allows a mail or physical audit below that, and requires a physical audit for new business with construction classifications. An insured that does not cooperate with an audit can face an audit noncompliance charge, which varies by state.
 
 > [!example]- An employer's deposit premium was set on an estimated payroll of $\$1{,}500{,}000$, all in a clerical class at $\$0.50$ per $\$100$. At audit the payroll is $\$1{,}600{,}000$, of which $\$400{,}000$ is for employees doing field installation, a class rated at $\$6.00$ per $\$100$. What is the adjustment? {Example}
 > - The deposit premium is $(1{,}500{,}000/100) \times 0.50 = \$7{,}500$.

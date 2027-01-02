@@ -96,8 +96,8 @@ export interface ConceptActionMenuProps {
   levelRow?: boolean
   /**
    * The host marks its article's text by Fact Check (`components/wiki/FactCheckLayer.tsx`):
-   * the Fact Check row turns the marks on and off instead of opening the record,
-   * which the strip's ⓘ opens.
+   * the Fact Check row turns the marks on as it opens the record, and then reads
+   * Hide Fact Check. The strip's ⓘ opens the record again.
    */
   factCheckInPage?: boolean
 }
@@ -343,8 +343,9 @@ export function ConceptActionMenu({
         <button
           type="button"
           onClick={() => {
+            // Turning the marks on opens the record with them; hiding them only hides.
             if (factCheckInPage) setMarksOn(!marksOn)
-            else setShowFactCheck(true)
+            if (!factCheckInPage || !marksOn) setShowFactCheck(true)
             onClose()
           }}
           aria-pressed={factCheckInPage ? marksOn : undefined}

@@ -207,7 +207,8 @@ assumes it.
 - **L17, a placement check:** an optional short diagnostic (about one question per
   section, adaptive) when an exam is added, which seeds mastery at Level 1 where it is
   answered right. It might also lower the first-quiz drop-off (L10), if new users leave
-  because the start feels too basic.
+  because the start feels too basic. *(Built for Exam FM 2027-01-02, as a starting point
+  that seeds no level: roadmap L17.)*
 
 ### 3.8 The app never learns whether its users passed (→ L18)
 

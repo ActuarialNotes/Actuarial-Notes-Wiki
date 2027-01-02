@@ -321,10 +321,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Cape Cod Method",
-      "quote": "It comes from the data, not from judgment, so it responds to a change in the claim ratios that is in the data, as the development technique does.",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "The **Cape Cod Method**, or Stanard-Bühlmann method, is the [[Bornhuetter-Ferguson Method|Bornhuetter-Ferguson method]] with the expected claim ratio derived from the reported claims experience instead of selected by judgment.",
+      "note": "Re-quoted from the page as corrected in fact-check run 2027-01-02T03:00Z/6066",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:00Z/6066"
      }
     }
    ]
@@ -5163,7 +5163,15 @@
        "page": "Increased Limits",
        "quote": "$$\\text{ILF}(L) = \\frac{E[X \\wedge L]}{E[X \\wedge B]}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Increased Limits",
+      "quote": "$$\n\\begin{aligned}\n& \\text{ILF}(L) = \\frac{E[X \\wedge L]}{E[X \\wedge B]} \\\\\n& \\text{if only severity varies by limit and all} \\\\\n& \\text{underwriting expenses are variable}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
+     }
     },
     {
      "id": "r6",

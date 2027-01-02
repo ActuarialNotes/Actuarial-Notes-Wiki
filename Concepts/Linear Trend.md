@@ -1,13 +1,15 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
   content_hash: sha256:1cbe9608b99f6f6304c445853d6ebdfeb79ed82c2d28e46051354bc62147e882
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 6 pp. 110, 112, 115 (PDF pp. 122, 124, 127); Ch. 5 p. 84 (PDF p. 96), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
-  open_findings: 1
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 6 pp.110-112, 115 (PDF pp.122-124, 127); Ch. 5 p.84 (PDF p.96), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "ASOP No. 13, Trending Procedures in Property/Casualty Insurance (ASB, 2009), Sections 3.4 and 3.6, p.3 (PDF p.7), sha256:5d985e9cbf666cda56b67bb6489e2f1430313278145e87816c7b2297dcd59acd — https://www.casact.org/sites/default/files/2021-03/5_ASOP_13.pdf"
+    - "SOA Exam SRM Sample Questions and Solutions, Q38, PDF pp.28 and 67, sha256:6453fceb7380d90f1480b2693accb233fdc52091fca590a0e67ca944e70f390e — https://www.soa.org/globalassets/assets/Files/Edu/2018/exam-srm-sample-questions.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Linear Trend.md
 ---

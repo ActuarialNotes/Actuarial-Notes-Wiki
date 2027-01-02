@@ -1,13 +1,16 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-09-12
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:c41a805d1b6c1f4548a8589c1816fccfe6088938cc3446c528eb14211c7ed22d
+  content_hash: sha256:436cc9e0ecfad47cd0d1da56b5b2c51bcec2bc1252323697ff906dc3fa877dc4
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 6 pp.94 and 98-99 (PDF pp.106, 110-111), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf"
-  open_findings: 0
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 6 pp.94-99, 108, 112, 122 (PDF pp.106-111, 120, 124, 134); Appendix B pp.B-1-B-6 and B-8 (PDF pp.359-364, 366), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "CAS Exam 5 Fall 2014 — exam and examiner's report, Q5 and Q24, PDF pp.41, 83-85, sha256:abffb72eed3ed01ca6b60fdafd8717a26af71d185c07a0eaf23ea739816e0bb7 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_f14-5.pdf"
+    - "CAS Exam 5 Spring 2016 — exam and examiner's report, Q8, PDF pp.49-52, sha256:cceff1e20d684ed64664ee84a16b65b9483edd9ba83516968b42f4a4bc987ef3 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_sp16-5.pdf"
+    - "SOA GI 101 Curated Past Exam Solutions, earthquake catastrophe loading questions, PDF pp.281, 302-303, sha256:05316ce3c58d448624e0b5e212918033e1a55934f09023a2376af04473b86cf0 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-101-solutions.pdf"
+  open_findings: 2
   open_critical: 0
   log: .verify/Concepts/Catastrophe Loss.md
 ---
@@ -55,7 +58,9 @@ A ratio to house-years would rise over a twenty-year period with inflation, whic
 
 ## Modeled catastrophe provision
 
-Hurricanes and earthquakes are too sporadic for even thirty years of data to show their expected cost. A [[Catastrophe Modelling|catastrophe model]], built by insurance professionals, meteorologists and engineers, simulates events of varying magnitudes against the insurer's current exposure and gives the expected annual catastrophe loss. The model's provision is at ultimate and at the future cost level, so it is added to the non-catastrophe losses after they have been developed and trended. Adding it before over-adjusts it. In most years the actual catastrophe losses are below the provision, and in a year with a major event they are far above it.
+Hurricanes and earthquakes are too sporadic for even thirty years of data to show their expected cost. A [[Catastrophe Modelling|catastrophe model]], built by insurance professionals, meteorologists and engineers, simulates events of varying magnitudes against the insurer's current exposure and gives the expected annual catastrophe loss.
+
+When the model's provision is the ultimate losses expected in the future policy period, it is added to the non-catastrophe losses after they have been developed and trended. Adding it before over-adjusts it. In most years the actual catastrophe losses are below the provision, and in a year with a major event they are far above it.
 
 > [!example]- Ten years of a coastal insurer's catastrophe losses are $\$0$, $\$1$M, $\$0$, $\$4$M, $\$0$, $\$0$, $\$38$M, $\$2$M, $\$0$ and $\$1$M. Is their average a good hurricane provision? {Example}
 > - The average is $\$4.6$ million a year, driven almost entirely by the one $\$38$ million year.
@@ -67,7 +72,9 @@ Companies also monitor the number of policies in catastrophe-prone areas. They m
 
 ## Catastrophe losses in reserving
 
-Catastrophe claims have different frequency, severity, reporting and development patterns from non-catastrophe claims. Combining them in one triangle distorts the IBNR and adds volatility, so catastrophe losses are analyzed separately from the non-catastrophe losses. When a catastrophe in the latest year is not separately identified, it can be estimated from the expected claims. The expected reported claims at the evaluation age are the expected ultimate claims divided by the reported CDF, and the excess of the actual reported claims over that amount is treated as the catastrophe. The development method is then applied to the non-catastrophe claims, and the catastrophe claims are estimated on their own. Reported development would otherwise leverage the catastrophe into an overstated ultimate, because the historical patterns contain no such event.
+Catastrophe claims have different frequency, severity, reporting and development patterns from non-catastrophe claims. Combining them in one triangle distorts the IBNR and adds volatility, so catastrophe losses are analyzed separately from the non-catastrophe losses.
+
+When a catastrophe in the latest year is not separately identified, it can be estimated from the expected claims. The expected reported claims at the evaluation age are the expected ultimate claims divided by the reported CDF, and the excess of the actual reported claims over that amount is treated as the catastrophe. The development method is then applied to the non-catastrophe claims, and the catastrophe claims are estimated on their own. Reported development would otherwise leverage the catastrophe into an overstated ultimate, because the historical patterns contain no such event.
 
 > [!trap] Trending and developing the modeled provision
-> A catastrophe model's expected annual loss is already at ultimate and at the future cost level. Adding it to the historical losses before they are developed and trended applies both adjustments to it a second time.
+> When a catastrophe model outputs the ultimate losses expected in the future policy period, adding that provision to the historical losses before they are developed and trended applies both adjustments to it a second time.

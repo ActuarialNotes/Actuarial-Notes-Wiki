@@ -71,3 +71,14 @@ created: 2026-09-12
 - checks_run: F-001 fixed and both examples recomputed in python; every bullet diffed against Werner Ch.7 (denominators p.127-128, commission changes p.128, trending p.135).
 - sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 7 pp.125-135 (PDF pp.137-147), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 1 p.9 (PDF p.21), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf
 - note: Confidence medium (was high): vault-authored examples, per the resolve-run policy.
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T02:21Z/1a50
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Definition, standard examples, premium denominators by category, the same treatment in every projection method, and the gross-up in the rate formula compared with Ch.7 pp.125-134 and Ch.1 p.9; the fee gross-up with Ch.14 p.266; variation by line and channel, new and renewal commission rates and contingent commissions with pp.126-127; prospective selection with pp.128-129; no trend with p.135. Recomputed: V 20%; $453.33 with $90.67 and $22.67; $425, $106.25, $318.75; 465/0.735 = $632.65, 472.20/0.803 = $588.04, a 7.1% decrease.
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.7 pp.125-135 (PDF pp.137-147), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.1 p.9 (PDF p.21), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.14 p.266 (PDF p.278), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf
+- note: Whole page re-read after its rewrite; nothing wrong found. Medium: the examples are the page's own.

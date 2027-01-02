@@ -96,3 +96,38 @@ created: 2026-09-12
 - checks_run: Fundamental insurance equation against Werner p.141 (rendered); ratemaking prospective against the Statement of Principles Part II and Werner p.6; four principles checked word by word against the Statement (Principle 4: 'reasonable and not excessive, inadequate, or unfairly discriminatory if it is an actuarially sound estimate of the expected value of all future costs associated with an individual risk transfer'); marketing goals, competition and legal restrictions as considerations against the Statement Part I; both indication formulas against Werner pp.141-143; equivalence against pp.146-147; lifetime value against p.257. Examples recomputed before reading: 250,000/1,000 = $250; (250 + 40)/0.73 = 397.26; 397.26/385 - 1 = +3.18%.
 - sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 1 pp.5-6 (PDF pp.17-18); Ch. 3 p.42 (PDF p.54); Ch. 6 pp.120-121 (PDF pp.132-133); Ch. 8 pp.141-148 (PDF pp.153-160); Ch. 13 p.257 (PDF p.269), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; CAS Statement of Principles Regarding Property and Casualty Insurance Ratemaking (1988), Parts I-II, pp.1-2, sha256:f240ea62dd033aac827c2073e56c0a4061d5c84531e5cf6be02d333a8f9f2140 — https://www.casact.org/sites/default/files/2021-05/Statement-Of-Principles-Ratemaking.pdf; Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ed. 2010), Ch. 3 p.39 (PDF p.45), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf
 - note: F-001 (major) resolved; two new minor findings fixed and resolved. Confidence medium: vault-authored examples.
+
+## [F-004] Loss reserving is called retrospective
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- severity: minor
+- status: open
+- locus: Opening section, last sentence
+- claim: Loss reserving is retrospective: it estimates the unpaid cost of claims that have already occurred.
+- evidence: The rewrite brought back the word removed when F-003 was resolved. Friedland Ch.3 p.39 (PDF p.45) describes the estimate of unpaid claims as of a valuation date and does not call the work retrospective. An unpaid claim estimate is itself a projection of future payments.
+- source_rank: 2
+- proposed_action: Delete 'is retrospective: it'.
+- applied: true
+- fingerprint: e3a12fa59741
+
+## [F-004/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- resolves: F-004
+- status: resolved
+- note: The sentence now says only that loss reserving estimates the unpaid cost of claims that have already occurred.
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Fundamental insurance equation, both indication formulas and their equivalence, and the four principles word for word against the sources. Recomputed 70,000 and 7%, 290/0.73 = 397.26 and +3.2%, +10%, and 368.30.
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.1 pp.5-6 (PDF pp.17-18); Ch.3 p.42 (PDF p.54); Ch.6 pp.120-121 (PDF pp.132-133); Ch.8 pp.141-149 (PDF pp.153-161); Ch.13 p.257 (PDF p.269), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; CAS Statement of Principles Regarding Property and Casualty Insurance Ratemaking (1988), Parts I-II, pp.1-2, sha256:f240ea62dd033aac827c2073e56c0a4061d5c84531e5cf6be02d333a8f9f2140 — https://www.casact.org/sites/default/files/2021-05/Statement-Of-Principles-Ratemaking.pdf; Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.3 p.39 (PDF p.45), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf
+- note: All the page's earlier sources were opened again. The examples are the page's own.

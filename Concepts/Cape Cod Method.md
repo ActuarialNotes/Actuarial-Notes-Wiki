@@ -1,14 +1,15 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:5881295a684643bab6bc6e650dcafc167fa489e742600353488725d50f28a4e5
+  content_hash: sha256:e12b847f92307923c1f997aaecbc90624854bd8d6a8c7944320e9a9563a77aa1
   sources:
-    - "Patrik, Reinsurance, Ch.7 of Foundations of Casualty Actuarial Science (4th ed., CAS 2001) — Exam 7's reading before Friedland (2022), printed pp.451-458 (PDF pp.109-116: CL and BF disadvantages; Stanard-Bühlmann method, earned risk pure premium net of commissions, brokerage and internal expenses, Formula 7.64, used-up premium, Table 7.65 and the accuracy comparison; Credibility IBNR, Formula 7.66), sha256:26f2fc8441b1a2f8b335a9bfc9e20f0c742fa340c4b7f6eff93376c3c340cf06 — https://www.casact.org/sites/default/files/database/studynotes_ch7.pdf"
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, 2010), Ch.10 Cape Cod Technique, PDF pp.180-185 (printed 174-179: Cape Cod = reported BF with the expected claim ratio from reported experience; used-up premium = EP x % reported; % reported = 1/CDF; not as appropriate as BF for thin or volatile data; on-level premium and trended claims required in theory; Scenario 3 case-strength overstatement), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
-    - "Gluck, Balancing Development and Trend in Loss Reserve Analysis (PCAS LXXXIV, 1997), printed pp.482, 494-496 (PDF pp.1, 13-15: Generalized Cape Cod; Cape Cod gives excessive weight to out-of-date results; decay weight D^|i-j| decreases with the trending period, so each year of origin gets its own drifting expected pure premium, eq. 6.1), sha256:98aa10a8d79b378de986f403150d498778088c48a9d0d5f4f18689e664a9da1c — https://casact.org/sites/default/files/database/proceed_proceed97_97482.pdf"
+    - "Patrik, Reinsurance, Ch.7 of Foundations of Casualty Actuarial Science (4th ed., CAS 2001), printed pp.451-458 (PDF pp.109-116): Stanard-Bühlmann method, Formula 7.64, Table 7.65, credibility IBNR Formula 7.66, sha256:26f2fc8441b1a2f8b335a9bfc9e20f0c742fa340c4b7f6eff93376c3c340cf06 — https://www.casact.org/sites/default/files/database/studynotes_ch7.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.10 pp.174-179, 183 (PDF pp.180-185, 189): expected claim ratio from reported claims, used-up premium, thin data, on-level and trend, claim ratios restated to each year, scenarios 2-3, product mix; Ch.15 p.349 (PDF p.355), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Gluck, Balancing Development and Trend in Loss Reserve Analysis (PCAS LXXXIV, 1997), printed pp.482, 494-496 (PDF pp.1, 13-15): Generalized Cape Cod, decay weights, eq. 6.1, sha256:98aa10a8d79b378de986f403150d498778088c48a9d0d5f4f18689e664a9da1c — https://casact.org/sites/default/files/database/proceed_proceed97_97482.pdf"
+    - "Clark, LDF Curve-Fitting and Stochastic Reserving: A Maximum Likelihood Approach (CAS 2003 Reserves Call Paper Program), pp.50-55, 64-67 (PDF pp.10-15, 24-27): Cape Cod expected loss ratio, reserve formula, parameter counts, truncation, on-level premium, sha256:1db0baa8ca6aef6711e6483601de5be6e180f016b1110a7fb0e49765c0953b9e — https://www.casact.org/sites/default/files/2021-03/7_Clark.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Cape Cod Method.md
@@ -43,7 +44,9 @@ The total IBNR is the sum over the accident years. With paid claims and the paid
 
 ## Adjusting claims and premium to a common level
 
-One ratio is applied to every year, so the claims and premium of all years must be on a common level first. The premium is brought to the current rate level ([[On Level Premium|on-level premium]]), and the reported claims are trended to a common cost level and adjusted for tort reform or benefit changes. The ratio derived from them is then restated to each year's own rate, cost and legal level before it multiplies that year's premium. For a year whose premium has on-level factor $\text{OLF}$ and whose claims are trended $n$ years to the common level, the expected claim ratio at the year's own level is
+One ratio is applied to every year, so the claims and premium of all years must be on a common level first. The premium is brought to the current rate level ([[On Level Premium|on-level premium]]), and the reported claims are trended to a common cost level and adjusted for tort reform or benefit changes.
+
+The ratio derived from the adjusted claims and premium is then restated to each year's own rate, cost and legal level before it multiplies that year's premium. For a year whose premium has on-level factor $\text{OLF}$ and whose claims are trended $n$ years to the common level, the expected claim ratio at the year's own level is
 
 > $$\text{Year's Claim Ratio} = \frac{\text{Expected Claim Ratio} \times \text{OLF}}{(1 + t)^n \times \text{Reform Factor}}$$
 
@@ -63,7 +66,7 @@ Where the history of rate changes or trend is not available, the method is often
 
 The key assumption is that unreported claims will develop based on expected claims, which are derived from the reported claims and earned premium. The two methods differ only in where the expected claims come from, so the comments on the Bornhuetter-Ferguson method apply to both. Reinsurers are among its most frequent users.
 
-- **The expected claim ratio is mechanical.** It comes from the data, not from judgment, so it responds to a change in the claim ratios that is in the data, as the development technique does. A change anticipated but not yet in the data, such as a coming severity increase, can be built into a Bornhuetter-Ferguson ratio and not into a Cape Cod one.
+- **The expected claim ratio is mechanical.** It comes from the data, not from judgment, so it responds to a change in the claim ratios that is in the data, though less fully than the development technique does. A change anticipated but not yet in the data, such as a coming severity increase, can be built into a Bornhuetter-Ferguson ratio and not into a Cape Cod one.
 - **One weighted ratio covers every year.** A Bornhuetter-Ferguson analysis can select different ratios for older and recent years. The Cape Cod method cannot. It assumes a single expected claim ratio across all years once they are on a common rate level. Gluck's [[Generalized Cape Cod Method|generalized Cape Cod method]] relaxes that assumption. It gives each year its own expected claim ratio, weighting the other years less the further they lie from it, because the claim ratio level can drift.
 - **It needs credible data.** With thin or volatile data, or very high attachment points with sparse experience, the derived ratio is unreliable and the Bornhuetter-Ferguson method with a benchmark ratio is more appropriate.
 - **It depends on the CDFs twice.** CDFs that are too high understate the used-up premium, which overstates the expected claim ratio, and they also overstate the percent unreported, so the IBNR is overstated. A strengthening of case reserves does both and also inflates the reported claims in the ratio's numerator.
@@ -79,9 +82,13 @@ The key assumption is that unreported claims will develop based on expected clai
 
 ## The Cape Cod method in Exam 7
 
-In Clark's growth-curve model, the Cape Cod method uses the expected percent of ultimate reported by age $x$, $G(x)$, in place of $1/\text{CDF}$. The expected loss ratio is the total claims to date over the total of each year's on-level premium times $G(x)$, and each year's reserve is that ratio times its premium times $1 - G(x)$, or $G(T) - G(x)$ when the curve is truncated at age $T$. It has fewer parameters than Clark's LDF method, one expected loss ratio for all years in place of an ultimate for each year. Several treaties can be combined by pooling their premiums, used-up premiums and reported claims into one ratio.
+In Clark's growth-curve model, the Cape Cod method uses the expected percent of ultimate reported by age $x$, $G(x)$, in place of $1/\text{CDF}$. The expected loss ratio is the total claims to date over the total of each year's on-level premium times $G(x)$, and each year's reserve is that ratio times its premium times $1 - G(x)$, or $G(T) - G(x)$ when the curve is truncated at age $T$.
 
-In Patrik's chapter, the premium is each treaty year's earned risk pure premium: the premium net of commissions, brokerage and internal expenses, adjusted to remove rate-level differences between years. As long as those adjustments are reasonably accurate, Stanard-Bühlmann gives more accurate estimates than the chain ladder for the recent, immature years and overall. When those adjustments are not fully trusted, the chain ladder and Stanard-Bühlmann IBNRs are credibility weighted. The weight on the chain ladder is $Z = \text{CF} \times \text{Rlag}$, a credibility factor $0 \le \text{CF} \le 1$ times the year's percent reported, so green years lean on Stanard-Bühlmann and older years on the chain ladder. Each year's IBNR is then $Z$ times its chain ladder IBNR plus $1 - Z$ times its Stanard-Bühlmann IBNR.
+The Cape Cod method has fewer parameters than Clark's LDF method, one expected loss ratio for all years in place of an ultimate for each year. Several treaties can be combined by pooling their premiums, used-up premiums and reported claims into one ratio.
+
+In Patrik's chapter, the premium is each treaty year's earned risk pure premium: the premium net of commissions, brokerage and internal expenses, adjusted to remove rate-level differences between years. As long as those adjustments are reasonably accurate, Stanard-Bühlmann gives more accurate estimates than the chain ladder for the recent, immature years and overall.
+
+When those premium adjustments are not fully trusted, the chain ladder and Stanard-Bühlmann IBNRs are credibility weighted. The weight on the chain ladder is $Z = \text{CF} \times \text{Rlag}$, a credibility factor $0 \le \text{CF} \le 1$ times the year's percent reported, so green years lean on Stanard-Bühlmann and older years on the chain ladder. Each year's IBNR is then $Z$ times its chain ladder IBNR plus $1 - Z$ times its Stanard-Bühlmann IBNR.
 
 > [!trap] Developing the claims in the ratio
 > The numerator is reported claims, not ultimate claims. Developing each year's claims and dividing by the full premium weights the years by premium instead of by used-up premium. In the three-year example, total developed claims over total premium give $20{,}010/31{,}500 = 63.5\%$ in place of 64.2%, because the immature year now counts with its full premium.

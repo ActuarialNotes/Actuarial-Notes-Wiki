@@ -1,14 +1,15 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:5d1e01ba41512fb7deb8811264bfa6e037038d877ce801abf044dae75bd26c56
+  content_hash: sha256:0cff4c10c4cad8c172731829d39dd24f9823341369e187b76de0db25065fc11d
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.11 pp.199-202 (PDF pp.211-214); Ch.9 p.161 (PDF p.173); Ch.15 p.303 (PDF p.315), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.11 pp.199-203 (PDF pp.211-215); Ch.9 p.161 (PDF p.173); Ch.15 p.303 (PDF p.315), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Palmer, Increased Limits Ratemaking for Liability Insurance (CAS study note, 2006), PDF pp.13-14, sha256:44fcc71dbf33647fd07be04e515239989907eb894fc8df5fb18b541ebe301cf7 — https://www.casact.org/sites/default/files/database/studynotes_palmer.pdf"
-    - "D. R. Clark, Basics of Reinsurance Pricing (CAS study note, rev. 2014), p.27 (truncated Pareto severity for excess loss factors, closed-form E[x;L]), sha256:1c4429fee538cc8d90157c1849ca689a3a2173a2670fc57f212d866b493e2c63 — https://www.casact.org/sites/default/files/2021-03/8_Clark.pdf"
+    - "D. R. Clark, Basics of Reinsurance Pricing (CAS study note, rev. 2014), p.27 (truncated Pareto severity, closed-form E[x;L]), sha256:1c4429fee538cc8d90157c1849ca689a3a2173a2670fc57f212d866b493e2c63 — https://www.casact.org/sites/default/files/2021-03/8_Clark.pdf"
+    - "CAS Exam MAS-I Tables, A.3.3.1 exponential limited expected value, PDF p.12, sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Loss Elimination Ratio.md
@@ -34,9 +35,9 @@ Because every loss contributes at most $d$, the LER captures both the small clai
 
 ## Loss elimination ratio of a fitted distribution
 
-When the ground-up loss of every claim is not known, the LER is computed from a continuous distribution fitted to the losses, such as a [[Pareto Distribution|Pareto]] or an exponential, whose limited expected value has a closed form. For an exponential distribution with mean $\theta$, $E[X \wedge d] = \theta\left(1 - e^{-d/\theta}\right)$ and $E[X] = \theta$, so the loss elimination ratio is
+The LER can also be computed from a continuous distribution fitted to the losses, such as a [[Pareto Distribution|Pareto]] or an exponential, whose limited expected value has a closed form. For an exponential distribution with mean $\theta$, $E[X \wedge d] = \theta\left(1 - e^{-d/\theta}\right)$ and $E[X] = \theta$, so the loss elimination ratio is
 
-> $$\text{LER}(d) = 1 - e^{-d/\theta}$$
+> $$\text{LER}(d) = 1 - e^{-d/\theta} \quad \text{for exponential losses}$$
 
 > [!example]- Losses are exponential with mean $\$2{,}000$. What is the loss elimination ratio of a $\$500$ deductible? {Example}
 > - The ratio of the deductible to the mean is $500/2{,}000 = 0.25$.

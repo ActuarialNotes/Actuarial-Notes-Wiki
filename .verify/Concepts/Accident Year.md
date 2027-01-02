@@ -130,3 +130,38 @@ created: 2026-09-13
 - checks_run: Added bullet vs Friedland Ch.3 p.41 (PDF 47): tracking by AY valuable for economic/regulatory forces (inflation, law amendments) and major claim events (atypical weather, catastrophe) — near-verbatim; PY claims extend over 24 months for 12-month policies. Werner's three aggregation objectives re-read (PDF 54). Example 2 recomputed (55.0%, 66.25%, 6,095,000, 76.2%).
 - sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, 2010), Ch.3 pp.40-41 (PDF 46-47), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf; Werner & Modlin, Basic Ratemaking (CAS, 5th ed. 2016), Ch.3 p.42 (PDF 54), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf
 - note: Addition checks against Friedland Ch.3; one nit ('is' -> 'can be' spread across two policy years) fixed.
+
+## [F-005] The trap said accident year losses always grow
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- severity: minor
+- status: open
+- locus: trap 'Quoting an immature accident year loss ratio', sentence 1
+- claim: An accident year's losses grow with every evaluation.
+- evidence: Werner & Modlin Ch.3 p.43 (PDF p.55) says accident year reported losses 'can and often do change'. Ch.6 pp.107-108 (PDF pp.119-120) says development can be negative, from salvage, subrogation or case reserves set too high, and gives age-to-age factors below 1.00.
+- source_rank: 2
+- proposed_action: Say the losses can change at every evaluation.
+- applied: true
+- fingerprint: 30e1b0c2a991
+
+## [F-005/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- resolves: F-005
+- status: resolved
+- note: The sentence now reads 'can change at every evaluation'.
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Definition, reported loss formula and valuation-date rule against Werner & Modlin pp.43, 91 and Friedland p.40; calendar year premium pairing against pp.43 and 40; triangle rows, columns and diagonals against Werner & Modlin p.106; each advantage and disadvantage against Friedland p.41; policy limits and deductibles against Friedland p.283. Recomputed both examples before reading the answers: 6,000 on one claim, then 5,000 + 6,000 = 11,000 on two; 55.0%, 66.25%, 6,095,000 and 76.19%.
+- sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.1 p.14 (PDF p.20); Ch.3 pp.39-42 (PDF pp.45-48); Ch.13 p.283 (PDF p.289), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf; Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.3 pp.42-43 (PDF pp.54-55); Ch.6 pp.91-93, 106-108 (PDF pp.103-105, 118-120), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf
+- note: One minor issue opened, fixed and closed. Medium: the examples are the page's own. Both earlier sources were reopened.

@@ -39,6 +39,11 @@ callout (an example, a trap) is not a formula box.
   The screen also says how many of its concept pages are fact checked.
 - An exam whose pages hold no formula has no button.
 
+## Opening an objective
+
+Every objective starts folded, so the sheet opens as a list of the exam's objectives with each one's
+weight and number of formulas (2027-01-02; the first was open until then). One is open at a time.
+
 ## The two choices
 
 Both are remembered in the browser (`formula-sheet:choice`).

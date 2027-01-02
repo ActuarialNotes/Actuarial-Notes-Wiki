@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-29
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:df34ebb4b40b1cd7a8924775496d7aaf9995f9e060036b2488536219d1476f09
+  content_hash: sha256:b4b4b179bfbc2679f8c29468a5684f57c3fb31054bcb7e6cc299dfc0bd815c2d
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 1 pp.7-8 (PDF pp.19-20), Ch. 6 pp.93-94 and 110 (PDF pp.105-106, 122), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf"
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, 2010), Ch. 11 pp.194-196 (PDF pp.200-202), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
@@ -22,7 +22,9 @@ verification:
 
 - The [[Earned Exposure|earned exposures]] are measured in the unit of the [[Exposure Base|exposure base]], such as car-years, employee-years or $\$100$ of payroll.
 
-A vehicle-year is one vehicle insured for one year, so the earned vehicle-years of a fleet are the number of vehicles multiplied by the fraction of the year each is insured. The same claims measured in a smaller unit of exposure give a proportionally larger frequency. Claims per car-year and claims per six-month policy term are different quantities. Frequency also depends on which claims are counted: reported claims, closed claims and claims with payment give three different frequencies from the same data. A frequency computed on reported counts at an early age is too low, because claims are still being reported, so the counts are first developed to ultimate with a [[Claim Count Triangle|claim count triangle]].
+A vehicle-year is one vehicle insured for one year, so the earned vehicle-years of a fleet are the number of vehicles multiplied by the fraction of the year each is insured. The same claims measured in a smaller unit of exposure give a proportionally larger frequency. Claims per car-year and claims per six-month policy term are different quantities.
+
+Frequency also depends on which claims are counted: reported claims, closed claims and claims with payment give three different frequencies from the same data. A frequency computed on reported counts at an early age is too low, because claims are still being reported, so the counts are first developed to ultimate with a [[Claim Count Triangle|claim count triangle]].
 
 > [!example]- What is its claim frequency? {Example}
 > A fleet insures 50 vehicles from January 1 to June 30 and 150 vehicles from July 1 to December 31. It has 12 claims during the year.

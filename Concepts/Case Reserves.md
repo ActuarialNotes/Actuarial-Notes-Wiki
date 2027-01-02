@@ -1,12 +1,14 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:4e3cebc1a6963914543a457581e6a4694a24924496cac5b8ce29f074de0686fe
+  content_hash: sha256:194d06b97a3aa28a7191358e14bd704fa58e33909cd056ea9aeefa5d72c5749a
   sources:
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 30 2010), Ch.1 p.14 (PDF 20); Ch.2 'Overview' p.17 (PDF 23); Part 3 intro pp.79-80 (PDF 85-86); Ch.13 pp.284-290 (PDF 290-296), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.1 pp.14-15 (PDF pp.20-21); Ch.2 pp.17-19 (PDF pp.23-25); Part 3 introduction pp.79-80 (PDF pp.85-86), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.7 pp.101-102 (PDF pp.107-108); Ch.12 pp.265-267 (PDF pp.271-273); Ch.13 pp.284-290 (PDF pp.290-296), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "CAS Exam 5 Spring 2017, sample answers and examiner's report, Q26, PDF pp.95-96, sha256:f42f48b0e1bec884aba2e4c0eca91ee2b95b3f5cc6fd7f02de78086899f9e0c6 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_sp17-5.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Case Reserves.md
@@ -45,6 +47,6 @@ Insurers also differ on whether case reserves include claim adjustment expenses 
 
 ## Case adequacy and development
 
-Changes in case reserving adequacy over time distort development triangle patterns. A strengthening of case reserves raises the latest diagonal of the reported triangle and its factors, so historical reported factors applied to it overstate ultimate claims, most for the latest accident years. A large gap between the paid and reported projections is the usual sign. The [[Berquist-Sherman Method|Berquist-Sherman]] adjustment restates the historical triangles to the current [[Case Adequacy|case adequacy]].
+Changes in case reserving adequacy over time distort development triangle patterns. A strengthening of case reserves raises the latest diagonal of the reported triangle and its factors, so historical reported factors applied to it overstate ultimate claims, most for the latest accident years. Signs of a change include a large gap between the paid and reported projections, and average case outstanding growing faster than average paid claims. The [[Berquist-Sherman Method|Berquist-Sherman]] adjustment restates the historical triangles to the current [[Case Adequacy|case adequacy]].
 
-The [[Case Outstanding Development Method|case outstanding development technique]] projects future payments from the case reserves, so it estimates the development on known claims but not the pure IBNR. It suits data with no pure IBNR, such as a [[Report Year|report year]] or claims-made coverage.
+The [[Case Outstanding Development Method|case outstanding development technique]] projects future payments from the case reserves, and it assumes that claims activity on IBNR is related consistently to the claims already reported. It suits data with little pure IBNR, such as a [[Report Year|report year]] or claims-made coverage.

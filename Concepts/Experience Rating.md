@@ -1,13 +1,20 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:359b84e8b2566661d28359116af6a4a189af629c95afd43b6d84ce645f7735db
+  content_hash: sha256:fa2913ad348f045d5c79823541508963c221aeea46b8deb20303fc61ec3fb252
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 11 p.201 (PDF p.213); Ch. 15 pp.295-296, Tables 15.4-15.5 (PDF pp.307-308); App. D p.D-2 (PDF p.395), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
-  open_findings: 1
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.11 p.201 (PDF p.213); Ch.15 pp.289-297, Tables 15.1-15.5 (PDF pp.301-309); App. D p.D-2 (PDF p.395), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Fisher, McTaggart, Petker & Pettingell, Individual Risk Rating (CAS Study Note, v3 Oct 2019), Ch.1 §1-10, PDF pp.8-18; Ch.2 §2, PDF p.22, sha256:3182cd5d8ebccc92be67a246e61a527acda5b304b823448d99f8a2546ca07b81 — https://www.casact.org/sites/default/files/2021-03/8_Fisher_et_al.pdf"
+    - "CAS Exam 8 Fall 2012, exam and examiner's report, Q14, booklet p.16, report pp.63-64 (ISO plan: Rule 4, factors 13B and 13C, detrend, Table 16), sha256:f0a8a4e1060ad54d4a69208dd574d53dbcafc29ceddbabe7be0a2da2e0f9232b — https://www.casact.org/sites/default/files/2021-03/f12-8.pdf"
+    - "CAS Exam 8 Fall 2015, sample answers and examiner's report, Q9, pp.57-59, sha256:02718b9e95a9c4fc0203158467fe573920d774e0498460bb2dee0d6b4db1a0df — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam8_15-8.pdf"
+    - "CAS Exam 8 Fall 2017, sample answers and examiner's report, Q9, pp.59-60, sha256:9496e4d8e8eeea922abcb05728d8df22b73ca717b8bde0ee5e877f6d33bc3a65 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam8_17-8.pdf"
+    - "NCCI, ABCs of Experience Rating, PDF pp.3-7, sha256:cb7a2314666add999c3cded978e0cd84c55934786cc2e22b6f11dfa036e6a3f9 — https://www.ncci.com/Articles/Documents/UW_ABC_Exp_Rating.pdf"
+    - "Evans, The Recent Review and Changes to the NCCI Individual Risk Experience Rating Plan (CAS Variance, vol. 9 no. 1), pp.40, 43 (PDF pp.5, 8), sha256:714f2c56d121f1280dc61d01ba10eae97379502b04ff551ecb0329a0f7f05405 — https://casact.org/sites/default/files/2021-07/Review-Changes-NCCI-Evans.pdf"
+    - "CIA, Study Note, Experience rating on group health insurance (May 2023), pp.4, 7, 10, sha256:02758169109e63be01326d0337546440590674cea12ec953e2cadaa3f848ac12 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36313&fid=17207"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Experience Rating.md
 ---
@@ -45,7 +52,12 @@ Credibility rises with size. A small risk's mod stays near $1.0$ however good or
 
 Experience rating uses a Bühlmann framework, $Z = E/(E + K)$, where $K$ is the expected value of the process variance divided by the variance of the hypothetical means. Substituted into the mod, it gives
 
-> $$M = \frac{A + K}{E + K}$$
+> $$
+> \begin{aligned}
+> & M = \frac{A + K}{E + K} \\
+> & \text{when } Z = \frac{E}{E + K}
+> \end{aligned}
+> $$
 
 Process variance is purely random and should not be charged to the risk. The variance of the hypothetical means is the risk being innately different from its class, and $Z$ is the portion of experience due to those differences.
 
@@ -99,7 +111,9 @@ Capping every loss at the basic limit makes the ISO plan respond mostly to frequ
 
 ## Split loss plans
 
-The NCCI workers compensation plan splits losses into primary and excess components, so that it weights frequency more heavily than severity, on the theory that frequency is more predictive of future experience than severity. Apply the split point to each claim separately: the claim's primary loss is the lesser of the claim's loss and the split point, and its excess loss is the remainder above the split point, which is zero for a claim at or below the split point. With a low split point the primary layer measures **frequency** and the excess layer **severity**. With primary credibility $Z_p$ and excess credibility $Z_e$, the mod is
+The NCCI workers compensation plan splits losses into primary and excess components, so that it weights frequency more heavily than severity, on the theory that frequency is more predictive of future experience than severity. Apply the split point to each claim separately: the claim's primary loss is the lesser of the claim's loss and the split point, and its excess loss is the remainder above the split point, which is zero for a claim at or below the split point.
+
+With a low split point the primary layer measures **frequency** and the excess layer **severity**. With primary credibility $Z_p$ and excess credibility $Z_e$, the mod is
 
 > $$M = \frac{Z_p A_p + (1-Z_p)E_p + Z_e A_e + (1-Z_e)E_e}{E} = 1 + Z_p\frac{A_p - E_p}{E} + Z_e\frac{A_e - E_e}{E}$$
 
@@ -141,10 +155,10 @@ Whatever already shows in a risk's past losses is already reflected in its exper
 
 An insurer that experience rates a group health or dental plan compares the group's own claims with the premium at current rates. The rate change its experience calls for is
 
-> $$\Delta_{\text{exp}} = \frac{C_p - X + K + \Delta V}{P} \times \frac{1 + T}{\text{TLR}} - 1$$
+> $$\Delta_{\text{exp}} = \frac{C_p - X + \text{PC} + \Delta V}{P} \times \frac{1 + T}{\text{TLR}} - 1$$
 
 - $P$ is the premium of the experience period restated at current rates.
-- $C_p$ is paid claims, $X$ the amounts above the [[Claim Pooling|pooling point]] and $K$ the pooling charge.
+- $C_p$ is paid claims, $X$ the amounts above the [[Claim Pooling|pooling point]] and $\text{PC}$ the pooling charge.
 - $\Delta V$ is the increase in the reserve for unreported claims.
 - $T$ is the trend from the middle of the experience period to the middle of the rating period.
 - $\text{TLR}$ is the target loss ratio, the share of premium left for claims after retention.

@@ -1,12 +1,12 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-09-13
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:c406d25e6524381b7d6e83b4226b1e7a7de116228b819d58f3950c5b1321e547
+  content_hash: sha256:a7f35881e83a762e8e7561162c90629aac917a2c24e1c247b06fcb3f1d20c413
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.2 'Rating Manuals', printed pp.13, 16, 27-28 and 31-32 (PDF pp.25, 28, 39-40, 43-44), and Ch.10 printed p.176 (PDF p.188), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.2 pp.13-16, 28, 31-32 (PDF pp.25-28, 40, 43-44); Ch.10 p.176 (PDF p.188), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Rating Algorithm.md
@@ -31,7 +31,7 @@ The algorithm is very specific, and gives explicit instructions on:
 3. Any maximum and minimum premiums, or maximum discount.
 4. Any rounding.
 
-A product with several coverages has a separate algorithm for each.
+A product with several coverages may have a separate algorithm for each.
 
 > [!example]- What is the premium, and what would it be if the discount came before the fee? {Example}
 > The base rate is $\$500$, the territory relativity 1.20 and the class relativity 0.90. A $\$25$ policy fee is added, then a 10% paid-in-full discount is applied, then a $\$400$ minimum premium.
@@ -45,7 +45,9 @@ A product with several coverages has a separate algorithm for each.
 
 ## Multiplicative and additive structures
 
-Relativities that compound are the norm for class, territory and vehicle factors, and they fall out of a log-link [[Generalized Linear Model|GLM]]. Additive charges are used for flat loadings and fees. The structure should follow how the costs actually combine. A fixed per-policy cost is additive, and a risk characteristic that scales the whole loss cost is multiplicative. An additive charge adds the same dollar amount whatever the premium it is added to. To re-rate a policy whose premium includes a flat fee, the fee is removed, the rest is multiplied by the ratio of the new combined factor to the old, and the fee is added back.
+Relativities that compound are the norm for class, territory and vehicle factors, and they fall out of a log-link [[Generalized Linear Model|GLM]]. Additive charges are used for flat loadings and fees. The structure should follow how the costs actually combine. A fixed per-policy cost is additive, and a risk characteristic that scales the whole loss cost is multiplicative.
+
+An additive charge adds the same dollar amount whatever the premium it is added to. To re-rate a policy whose premium includes a flat fee, the fee is removed, the rest is multiplied by the ratio of the new combined factor to the old, and the fee is added back.
 
 ## Implementation rules in the algorithm
 
@@ -60,4 +62,4 @@ The algorithm also encodes the implementation rules: the [[Minimum Premium|minim
 > > - The current premium is $3{,}400 \times 620 + 600 \times 400 = \$2{,}348{,}000$.
 > > - The new premium is $3{,}400 \times 682 + 600 \times 400 = \$2{,}558{,}800$.
 > > - The change is $2{,}558{,}800/2{,}348{,}000 - 1 = +9.0\%$, not 11.8%.
-> > - The capped policies need a second year to reach the intended level, and the minimum-premium policies never get there until the minimum itself is raised.
+> > - The capped policies need a second year to reach the intended level, and the minimum-premium policies pay $\$400$ for as long as their rated premium is below it.

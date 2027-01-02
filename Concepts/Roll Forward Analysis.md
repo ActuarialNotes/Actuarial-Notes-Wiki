@@ -1,15 +1,15 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a287dd7537b421491489f400fa1bd4716c02ebde923623a2b837700bf85685b6
+  content_hash: sha256:6481dfbcb3b37b95acd39b234c0d9294e02fbbde9a5e5b34060f12f08db3fed5
   sources:
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ver. July 2010), Ch.1 pp.4-5, 9 fn.5 (PDF pp.10-11, 15); Ch.15 pp.350-351 (PDF pp.356-357), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.1 pp.4-5, 9 (PDF pp.10-11, 15); Ch.15 pp.345, 350-351 (PDF pp.351, 356-357), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
     - "ASOP No. 43, Property/Casualty Unpaid Claim Estimates (ASB, June 2007, Doc. No. 159), §3.6.2, p.6 (PDF p.11), sha256:776302c442cb8d3210fc41269d38caeec4c547da8159084b80fa2ac4ce949cce — https://www.actuarialstandardsboard.org/wp-content/uploads/2014/02/asop043_159.pdf"
-    - "CAS Exam 5 Content Outline, Fall 2026, pp.3-6 (tasks A3, B16-B20; Complete Text References), sha256:fd8373ae9bbe7e56b93f99cee304c76c1d29a9d0dc7f07e6ed500bd647f41795 — https://www.casact.org/sites/default/files/2026-03/Exam_5_CO_2026_Fall.pdf"
-  open_findings: 1
+    - "CAS Exam 5 Content Outline v.1, December 1, 2026 (April/May 2027 administration), task B.3.8, pp.3-5, sha256:870a25f62582a69a104daedc6d67c28710ee8e31e4d2f79f22c6186ad192d9eb — https://www.casact.org/sites/default/files/2026-03/Exam_5_CO_2026_Fall.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Roll Forward Analysis.md
 ---
@@ -29,7 +29,7 @@ Some very large companies analyze unpaid claims in detail every quarter, but man
 > [!example]- Unpaid claims were $\$10{,}000{,}000$ at December 31, 2023. During 2024, the new accident year's ultimate claims are estimated at $\$2{,}500{,}000$, $\$3{,}200{,}000$ is paid on all accident years, and the prior accident years' ultimate claims are raised by $\$400{,}000$. What are the unpaid claims at December 31, 2024? {Example}
 > - The calendar-year incurred claims are $2{,}500{,}000 + 400{,}000 = \$2{,}900{,}000$.
 > - The unpaid claims at the end are the $\$10{,}000{,}000$ at the start, plus $\$2{,}900{,}000$ incurred, less $\$3{,}200{,}000$ paid, which is $\$9{,}700{,}000$.
-> - The unpaid claims fell $\$300{,}000$ although the prior years' estimate rose by $\$400{,}000$, because payments exceeded the new accident year's claims.
+> - The unpaid claims fell $\$300{,}000$ although the prior years' estimate rose by $\$400{,}000$, because payments exceeded the incurred claims.
 
 ## Prior-year development
 

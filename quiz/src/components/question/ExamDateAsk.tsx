@@ -1,4 +1,4 @@
-// "When is your exam?", asked in two places (lib/examDateAsk.ts):
+// "When is your exam?", asked in three places (lib/examDateAsk.ts):
 //
 // - on a question page, right after the first answer there (docs/seo.md,
 //   "Question pages"). The date is saved where it is asked: the exam is added
@@ -7,6 +7,10 @@
 //   device.
 // - on Today, above the session, while the exam in focus has no date. "Not sure
 //   yet" there puts it off until tomorrow: Today asks until it is answered.
+//
+// - on the results of the question a placement test led to (lib/placement.ts),
+//   before the account is asked for. "Not sure yet" there adds the exam with no
+//   date, so Practice and Today open on it.
 //
 // Lazy, so the add-exam code stays out of the question page's and Today's chunks.
 
@@ -24,8 +28,8 @@ import { loadSkipped, loadSkippedToday, saveSkipped, saveSkippedToday, shouldAsk
 import { trackExamDateAsked, trackExamDateSet, trackExamDateSkipped } from '@/lib/analytics'
 import { cn } from '@/lib/utils'
 
-/** Where the question is asked: `question_page` or `today` (the analytics events' `surface`). */
-export type ExamDateSurface = 'question_page' | 'today'
+/** Where the question is asked: `question_page`, `today` or `placement` (the analytics events' `surface`). */
+export type ExamDateSurface = 'question_page' | 'today' | 'placement'
 const FOCUS_RING = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground'
 const ROW = cn(
   'flex min-h-[52px] w-full items-center gap-3 rounded-[14px] border-[1.5px] border-border px-4 py-2 text-left hover:border-foreground disabled:opacity-50',
@@ -40,9 +44,11 @@ function longDay(iso: string): string {
   return new Date(`${iso}T12:00:00`).toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' })
 }
 
-export default function ExamDateAsk({ page, surface = 'question_page', className }: {
+export default function ExamDateAsk({ page, surface = 'question_page', onDone, className }: {
   page: ExamPage
   surface?: ExamDateSurface
+  /** Answered, put off, or never needed: whatever waits for this can go on. */
+  onDone?: () => void
   className?: string
 }) {
   const SURFACE = surface
@@ -71,7 +77,8 @@ export default function ExamDateAsk({ page, surface = 'question_page', className
     })
     setAsk(yes)
     if (yes) trackExamDateAsked({ exam: exam.key, surface: SURFACE })
-  }, [ask, loadingExams, exam, progress, targetDates, onToday, today, SURFACE])
+    else onDone?.()
+  }, [ask, loadingExams, exam, progress, targetDates, onToday, today, SURFACE, onDone])
 
   const [other, setOther] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
@@ -95,13 +102,25 @@ export default function ExamDateAsk({ page, surface = 'question_page', className
     }
     trackExamDateSet({ exam: exam.key, surface: SURFACE, choice, days_away: daysUntil(date, today) })
     setSaved(date)
+    onDone?.()
   }
 
-  function notNow() {
-    if (onToday) saveSkippedToday(exam.key, isoDay(today))
+  async function notNow() {
+    if (surface === 'placement' && !progress[exam.key]) {
+      if (saving) return
+      setSaving(true)
+      setError(null)
+      const ok = await addExam(exam, null)
+      setSaving(false)
+      if (!ok) {
+        setError("The exam wasn't added. Check your connection and try again.")
+        return
+      }
+    } else if (onToday) saveSkippedToday(exam.key, isoDay(today))
     else saveSkipped(exam.key)
     trackExamDateSkipped({ exam: exam.key, surface: SURFACE })
     setAsk(false)
+    onDone?.()
   }
 
   if (saved) {

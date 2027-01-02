@@ -1,14 +1,16 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-09
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:f0f8cb28f1125424b7e59ecc16452e9039c7a9757f5c0805826be2a956a89c76
+  content_hash: sha256:7953aff6bb20ee9498a69ee69bcd4d79026ce11eb714c695736c1f257e528eb0
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.6 pp.95-98 (PDF pp.107-110), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ed. 2010), Ch.3 p.32 (PDF p.38); Ch.7 p.96 (PDF p.102), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
-  open_findings: 0
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.6 pp.95-98, 108-109, 112 (PDF pp.107-110, 120-121, 124); Ch.11 pp.193-196 (PDF pp.205-208); Ch.15 pp.290, 292-296, 305-307 (PDF pp.302, 304-308, 317-319), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.3 p.32 (PDF p.38); Ch.6 p.73 (PDF p.79); Ch.7 pp.96-97 (PDF pp.102-103); Ch.9 p.155 (PDF p.161); Ch.11 p.210 (PDF p.216); Ch.16 p.373 (PDF p.379), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Fisher et al., Individual Risk Rating (CAS study note, October 31, 2019), p.6 (PDF p.11), sha256:3182cd5d8ebccc92be67a246e61a527acda5b304b823448d99f8a2546ca07b81 — https://www.casact.org/sites/default/files/2021-03/8_Fisher_et_al.pdf"
+    - "CAS Exam 5 Fall 2015, examiners' report, Q15 part a sample answers (PDF p.68), sha256:a3367c88f08abf0726c14d2034c8772c03594cbcf07494b93b35b6433dbca42c — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_f15-5.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Large Loss.md
 ---
@@ -55,11 +57,11 @@ Ideally the threshold is the point at which losses become extraordinary and thei
 
 1. The number of claims over the threshold each year.
 2. The size of claims relative to policy limits.
-3. The size of claims relative to reinsurance retentions and limits.
+3. The size of claims relative to reinsurance limits.
 4. The credibility of internal data on large claims.
 5. The availability of relevant external data.
 
-The threshold may vary by line of business, by region and by the size of the book. The claims department's large claim reports are a starting point.
+The threshold may vary by line of business, by region, between analyses and by the size of the book. The claims department's large claim reports are a starting point.
 
 ## Large claims in reserving
 

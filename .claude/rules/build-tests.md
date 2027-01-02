@@ -55,6 +55,7 @@ modules that read directly from the repo root:
   `npm run size` (`scripts/bundle-budget.mjs`, a CI step) fails a build whose first paint
   (the entry script, what it preloads and its CSS, gzipped) is over budget
 - `virtual:comprehension-checks` — `comprehension-checks/<exam-id>/`
+- `virtual:placement-questions` — the placement test's few comprehension questions (`lib/placement.ts`)
 - `virtual:comprehension-questions` — `comprehension-questions/<exam-id>/`, a chunk per folder (a
   concept's lowercased name → its question files) behind an index of which folder holds a concept's
   (`lib/comprehensionQuestions.ts`); fetched lazily by a concept's page

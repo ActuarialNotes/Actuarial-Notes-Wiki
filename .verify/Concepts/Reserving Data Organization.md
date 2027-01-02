@@ -71,3 +71,62 @@ created: 2026-09-13
 - checks_run: F-001 re-read and fixed; each time basis diffed against Friedland Ch.3 (calendar year a diagnostic and exposure basis, accident year the most common, policy/underwriting year the true match with 24-month span, report year fixed count and no pure IBNR); segmentation bullets against Ch.3 p.29 (homogeneity characteristics) and Ch.14; calendar-year example recomputed (1.61 > 1.53, 1.26 > 1.20, 1.14 > 1.08 on the latest diagonal).
 - sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ed. 2010), Ch.3 pp.29, 39-43 (PDF pp.35, 45-49), Ch.4 p.44 (PDF p.50), Ch.5 p.73 (PDF p.79), Ch.13 p.288 (PDF p.294), Ch.14 pp.330-331 (PDF pp.336-337), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf
 - note: F-001 fixed; one nit (F-002) found and fixed. Medium rather than the earlier high because the page carries vault-authored worked examples.
+
+## [F-003] Accident year data match claims to exposures only approximately
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- severity: minor
+- status: open
+- locus: text after the table of bases
+- claim: Accident year data carry pure IBNR and match claims to the exposures that generated them, so they are preferred for liability lines.
+- evidence: Friedland Ch.3 p.40 (PDF p.46) says calendar year earned premiums give 'an approximate matching' with accident year claims, and p.41 (PDF p.47): 'The most significant disadvantage of accident year aggregation is the potential mismatch between claims and exposures for insurers.' The Spring 2016 Exam 5 sample answers, Q15(c) (PDF p.70), say accident year 'provides a better match of premium to losses than calendar year'.
+- source_rank: 1
+- proposed_action: Say that accident year data match claims to premium better than calendar year data.
+- applied: true
+- fingerprint: 8f589f15da7a
+
+## [F-003/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- resolves: F-003
+- status: resolved
+- note: Changed on the page as proposed.
+
+## [F-004] 'Only if' is too strict for combining lines
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- severity: minor
+- status: open
+- locus: Segmenting the data, paragraph on thin lines
+- claim: A thin line may be combined with another for credibility, but only if the two have similar development patterns, growth rates and mix.
+- evidence: Friedland Ch.3 p.30 (PDF p.36): 'In some circumstances, it may be appropriate to combine personal automobile and commercial automobile data even though these lines typically exhibit different underlying claims patterns. However, if the relative volume of business is changing between these two lines of insurance, the grouping may not be appropriate.' The Spring 2016 Q15(d) answers (PDF p.70) reject combining lines whose patterns and growth rates differ, and one allows it where credibility is lacking.
+- source_rank: 1
+- proposed_action: Replace 'but only if' with 'when'.
+- applied: true
+- fingerprint: 5b8d702b1c93
+
+## [F-004/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- resolves: F-004
+- status: resolved
+- note: Changed on the page as proposed.
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Each basis's definition, advantages and disadvantages compared with Friedland Ch.3 pp.38-43; segmentation with pp.29-30; choice of basis and combining lines with the Spring 2016 Q15 and Fall 2013 Q14 sample answers. Recomputed: the calendar year figure of 950 and each claim's year under every basis. Links and LaTeX checked.
+- sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 30, 2010), Ch.3 pp.28-37, 38-43 (PDF 34-43, 44-49); Ch.4 p.44 (PDF 50); Ch.5 p.73 (PDF 79); Ch.13 p.288 (PDF 294); Ch.14 pp.330-331 (PDF 336-337), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf; CAS Exam 5 Spring 2016, sample answers and examiner's report, Q15, PDF pp.70-71, sha256:cceff1e20d684ed64664ee84a16b65b9483edd9ba83516968b42f4a4bc987ef3 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_sp16-5.pdf; CAS Exam 5 Fall 2013, sample answers and examiner's report, Q14, PDF pp.34, 67, sha256:8c824dd5483be0452370435b98d9ae76979a56ad43a82aa309c4f42e99f90364 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_f13-5.pdf; CAS Exam 5 Content Outline v.1 (1 December 2026, effective April/May 2027), pp.3-6, tasks B.1.1 and B.1.3, sha256:870a25f62582a69a104daedc6d67c28710ee8e31e4d2f79f22c6186ad192d9eb — https://www.casact.org/sites/default/files/2026-03/Exam_5_CO_2026_Fall.pdf
+- note: 'Preferred for liability lines' rests on the Fall 2013 Q14(c) sample answers, where report year was also accepted after a legal or social change; Friedland calls accident year the most common basis without limiting it to liability lines.

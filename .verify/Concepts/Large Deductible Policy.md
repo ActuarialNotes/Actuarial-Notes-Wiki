@@ -48,3 +48,49 @@ created: 2026-10-31
 - checks_run: Delta only (commit 7d13ec8e vs 2d40ad52): the restated 'Excess ratios' bullet against Fisher p.18; leverage tail unchanged (Bahnemann p.167, verified in run 714a); no question's numbers
 - sources_checked: Fisher, McTaggart, Petker & Pettingell, Individual Risk Rating (CAS Study Note, v3 Oct 2019), Ch.2 p.18 (PDF p.23), sha256:3182cd5d8ebccc92be67a246e61a527acda5b304b823448d99f8a2546ca07b81 — https://www.casact.org/sites/default/files/2021-03/8_Fisher_et_al.pdf; Bahnemann, Distributions for Actuaries, CAS Monograph 2 (2015), printed p.155 (PDF p.167), sha256:d4d172f9646852ab018ae3f0df95e5fbdbfabda4db55d6d4596977ed2eaa3ef8 — https://www.casact.org/sites/default/files/2021-03/8_Bahnemann.pdf
 - note: Rest of page verified this morning (run 714a) against Werner Ch.15, Fisher Ch.2-3 and Bahnemann; F-001 resolved by the restatement.
+
+## [F-002] The aggregate charge formula does not fit a Table L charge
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:25Z/bef6
+- date: 2027-01-02
+- severity: minor
+- status: open
+- locus: Aggregate deductible limit, fourth and fifth sentences
+- claim: The total expected loss is the excess of the deductible plus the aggregate charge times the expected limited loss, whichever of the three tables the charge is read from.
+- evidence: Fisher et al. Ch.3 p.79 (PDF p.84): the Table L charge and savings 'are both expressed as ratios to expected unlimited loss', and the charge already includes k, 'the loss cost of the per-occurrence excess portion'. Applied to a Table L charge, the page's sum would count the per-occurrence excess twice and use the wrong base. It is right for Table M_D and the ICRLL procedure (pp.84-85 and answer 13, p.112).
+- source_rank: 2
+- proposed_action: Limit the sentence to the first two tables.
+- applied: true
+- fingerprint: 8b9f28af3baf
+
+## [F-002/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:25Z/bef6
+- date: 2027-01-02
+- resolves: F-002
+- status: resolved
+- note: The sentence now starts 'With either of the first two', which limits it to Table M_D and the ICRLL procedure.
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:25Z/bef6
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Premium formula, the four pricing considerations and the first example line by line against Werner & Modlin pp.303-305 (308,824); the Fisher et al. components, taxes, and all four differences from a self-insured retention against pp.22-24; leverage against Bahnemann p.156. Recomputed 1,182,759, 2,982,759 and 3,075,862; 800,000 to 904,000 (13.0%); 700,000 to 716,000 (2.3%).
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.15 pp.303-305 (PDF pp.315-317); Ch.12 pp.224, 231 (PDF pp.236, 243), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Fisher, McTaggart, Petker & Pettingell, Individual Risk Rating (CAS Study Note, v3 Oct 2019), Ch.2 pp.16-18, 22-24 (PDF pp.21-23, 27-29); Ch.3 pp.79-80, 84-85, 112 (PDF pp.84-85, 89-90, 117), sha256:3182cd5d8ebccc92be67a246e61a527acda5b304b823448d99f8a2546ca07b81 — https://www.casact.org/sites/default/files/2021-03/8_Fisher_et_al.pdf; Bahnemann, Distributions for Actuaries, CAS Monograph 2 (2015), §5.5 pp.154-156 (PDF pp.166-168), sha256:d4d172f9646852ab018ae3f0df95e5fbdbfabda4db55d6d4596977ed2eaa3ef8 — https://www.casact.org/sites/default/files/2021-03/8_Bahnemann.pdf
+- note: The clause about losses too sparse to price from, removed when F-001 was resolved, is back in the rewrite. It now has a source: Werner & Modlin Ch.12 name large deductible policies as excess products (p.224) and say 'typically there are very few claims in the excess layers' (p.231), so it was kept. The second and third examples are the page's own.
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:47Z/4016
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: The aggregate limit paragraph, split and reordered: components, premium tax and assessments against Fisher et al. pp.22-23 (PDF pp.27-28); the aggregate charge on limited losses, and the total expected loss, against p.79 and pp.84-85 (PDF pp.84, 89-90). The premium formula and considerations against Werner & Modlin pp.303-305 (PDF pp.315-317).
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.15 pp.303-305 (PDF pp.315-317); Ch.12 pp.224, 231 (PDF pp.236, 243), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Fisher, McTaggart, Petker & Pettingell, Individual Risk Rating (CAS Study Note, v3 Oct 2019), Ch.2 pp.16-18, 22-24 (PDF pp.21-23, 27-29); Ch.3 pp.79-80, 84-85, 112 (PDF pp.84-85, 89-90, 117), sha256:3182cd5d8ebccc92be67a246e61a527acda5b304b823448d99f8a2546ca07b81 — https://www.casact.org/sites/default/files/2021-03/8_Fisher_et_al.pdf; Bahnemann, Distributions for Actuaries, CAS Monograph 2 (2015), §5.5 pp.154-156 (PDF pp.166-168), sha256:d4d172f9646852ab018ae3f0df95e5fbdbfabda4db55d6d4596977ed2eaa3ef8 — https://www.casact.org/sites/default/files/2021-03/8_Bahnemann.pdf
+- note: Claims that did not change rest on the check of run 2027-01-02T03:25Z/bef6. Bahnemann was not reopened.

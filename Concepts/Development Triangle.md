@@ -1,13 +1,13 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:bb5be6f05d5de0b6948d9f23dd2c835dc31e7702faf0032b6b0d9eb849f07315
+  content_hash: sha256:c410f116c41cd250759b8bc3e77732ad91af1162a946c013a6902c4711092d64
   sources:
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, 2010), Ch.5 pp.54-57, 61 (PDF 60-63, 67); Ch.7 pp.96-97 (PDF 102-103); Ch.13 p.283 (PDF 289), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
-  open_findings: 1
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.5 pp.51-62 (PDF pp.57-68); Ch.6 pp.65-76 (PDF pp.71-82); Ch.7 pp.84-97 (PDF pp.90-103); Ch.13 p.283 (PDF p.289), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Development Triangle.md
 ---
@@ -44,7 +44,7 @@ The triangle is triangular because a $2024$ accident year cannot yet have a $36$
 Each of the three directions says something different:
 
 1. **A row** is one cohort, a fixed group of claims, and shows how it develops.
-2. **A column** is one age, so reading down a column compares successive cohorts at the *same* maturity. A change down a column is a change in cost level, [[Mix of Business|mix]] or volume.
+2. **A column** is one age, so reading down a column compares successive cohorts at the *same* maturity. A change down a column can be a change in cost level, [[Mix of Business|mix]] or volume.
 3. **A diagonal** is one valuation date, so the change from one diagonal to the next shows everything that happened in one calendar period. A change in [[Case Adequacy|case adequacy]], in [[Settlement Rate|settlement speed]] or in [[Inflation|inflation]] shows on the diagonals and reaches every accident year at once.
 
 > [!example]- What should the actuary conclude? {Example}
@@ -82,8 +82,10 @@ The same claims are put in several triangles: [[Paid Losses|paid claims]], case 
 
 Triangles may be annual, semi-annual or quarterly. Finer periods are more responsive and show seasonality. They also thin the data and multiply the factors to select. Friedland names the credibility of the experience and the stability of development as the considerations.
 
-An annual cohort is comparable with the years before it only if its claims are spread through the year in the same way. A cumulative factor for an accident year at 12 months is in effect an average of the factors for its accident months, from January at 12 months to December at 1 month. When exposures grow during a year, its average accident date is later, so it is less mature at each age than the history its factors came from, and those factors understate its ultimate. Berquist and Sherman substitute accident quarters for accident years when the growth rate of earned exposures changes markedly.
+An annual cohort is comparable with the years before it only if its claims are spread through the year in the same way. A cumulative factor for an accident year at 12 months is in effect an average of the factors for its accident months, from January at 12 months to December at 1 month.
+
+When exposures grow during a year, its average accident date is later, so it is less mature at each age than the history its factors came from, and those factors understate its ultimate. Berquist and Sherman substitute accident quarters for accident years when the growth rate of earned exposures changes markedly.
 
 ## Assumptions behind a development triangle
 
-Projecting from a triangle assumes that each cohort develops in a similar pattern, that the pattern is stable over time and that the mix inside each cohort is comparable. Every distortion of a development projection is one of these failing.
+Projecting from a triangle assumes that each cohort develops in a similar pattern, that the pattern is stable over time and that the mix inside each cohort is comparable.

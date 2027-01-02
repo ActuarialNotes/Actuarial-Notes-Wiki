@@ -95,3 +95,14 @@ created: 2026-09-12
 - checks_run: Re-read Werner Current Rate Level end to end: extension of exposures (p.73, 'the most accurate current rate level method'; needs rating characteristics of every historical policy), parallelogram Steps 1-6 (p.74), the CY 2011 areas 0.125/0.375/0.500 (p.75), OLF = current cumulative index / average index (p.76), law-mandated vertical line (pp.78-79), the two shortcomings and the actual-distribution-of-writings remedy (p.80). Example 1 recomputed before reading: 0.5(0.5)^2 = 0.125, avg index 0.875 + 0.125(1.12) = 1.015, OLF 1.12/1.015 = 1.10345; CY 2024 avg 1.105, OLF 1.01357; CY 2025 1.000. Example 2: 12.5% is the uniform-writing area for a 7/1 change; remedies match Werner p.80.
 - sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 5 pp.71-80 (PDF pp.83-92); Ch. 5 p.82 (PDF p.94); Ch. 6 p.100 (PDF p.112), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf
 - note: F-001 resolved; two new minor findings fixed and resolved. Confidence medium: both examples are vault-authored (recomputed), and the 'single policy term' assumption and 'captures distributional shifts' are the vault's inferences rather than Werner's words.
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T02:21Z/1a50
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Both methods, the diagonal and vertical lines, the law-mandated change, the two weaknesses, the boat owners example and the remedies read against Ch.5 pp.73-80. The triangle formula checked against the areas 0.125 and 0.500 on p.75. Recomputed: 1.0150 and 1.1034; 1.1050 and 1.0136; 0.975 and 0.9744; 0.125 for the crop book; 1.176/1.0150 = 1.1586 in the trap.
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.5 pp.71-80 (PDF pp.83-92); Ch.5 pp.81-82 (PDF pp.93-94); Ch.6 p.100 (PDF p.112), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf
+- note: No findings. Medium: the examples are the page's own, and the single policy term as an assumption is an inference from the method's dependence on term (p.73).

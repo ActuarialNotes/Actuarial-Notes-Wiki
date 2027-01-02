@@ -1,12 +1,12 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:73eac54c50a28b9794ee4c94d0705018e646de208d59d170ffcc5d16940ca2ff
+  content_hash: sha256:3ca27dfa41da5c8fb03b8043221788dd4954167554531a202d8b26313124c5eb
   sources:
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch. 4 pp. 44-47; Ch. 6 pp. 68-76 (management reports, closed-to-reported, average values, CNP, footnote 29); Ch. 7 pp. 96-103; Ch. 9 p. 158; Ch. 11 p. 206; Ch. 13 pp. 283-293; Ch. 15 p. 349, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.4 pp.44-48 (PDF pp.50-54): changes in claims management and the interview questions; Ch.6 pp.68-76 (PDF pp.74-82): paid-to-reported, closed-to-reported, average case outstanding, footnote 29; Ch.7 pp.96-97, 101-102 (PDF pp.102-103, 107-108); Ch.8 p.138 (PDF p.144); Ch.9 p.158 (PDF p.164); Ch.11 p.206 (PDF p.212); Ch.13 pp.283-292 (PDF pp.289-298); Ch.15 p.349 (PDF p.355), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Claims Processing Changes.md
@@ -52,7 +52,9 @@ Read down a column of the [[Data Diagnostic Analysis|diagnostic]] triangles, eac
 
 ## Changes in the handling of large and small claims
 
-A shift in the claims department's emphasis between large and small claims affects both triangles. More attention to large claims, which are fewer, more complex and slower to settle, can slow the settlement of small claims while speeding up the large ones. The large claims' case outstanding then leaves the triangle sooner and their payments appear at earlier ages than in the past. Changes in handling, such as adding adjusters or clearing a backlog, change which claims close in a period. That moves the average paid per closed claim without any change in the underlying cost of claims. A change in the timing of ALAE payments, such as paying legal expenses earlier in a claim's life, makes historical ALAE development factors inappropriate in the same way.
+A shift in the claims department's emphasis between large and small claims affects both triangles. More attention to large claims, which are fewer, more complex and slower to settle, can slow the settlement of small claims while speeding up the large ones. The large claims' case outstanding then leaves the triangle sooner and their payments appear at earlier ages than in the past.
+
+Changes in handling, such as adding adjusters or clearing a backlog, change which claims close in a period. That moves the average paid per closed claim without any change in the underlying cost of claims. A change in the timing of ALAE payments, such as paying legal expenses earlier in a claim's life, makes historical ALAE development factors inappropriate in the same way.
 
 To understand a change, the actuary asks the claims department about its case reserving philosophy, its claims system and reserve formulas, its adjusters' staffing and experience, and its settlement strategy, and when each changed.
 
@@ -61,7 +63,7 @@ To understand a change, the actuary asks the claims department about its case re
 >
 > > [!answer]-
 > > - The rising disposal rate shows claims closing faster, which overstates paid development.
-> > - The average case outstanding rising faster than trend shows case reserves strengthened, which overstates reported development.
+> > - The average case outstanding rising faster than trend points to stronger case reserves, which overstate reported development. Part of the rise may come from the faster settlement, which leaves the more expensive claims open.
 > > - Both triangles are distorted, so neither can serve as the clean check on the other.
 > > - The two Berquist-Sherman adjustments, one for settlement rate and one for case adequacy, restate each triangle before development.
 > > - The [[Expected Loss Method|expected claims technique]] relies on an a priori estimate of ultimate claims and is unaffected by changes in settlement rate or case adequacy.

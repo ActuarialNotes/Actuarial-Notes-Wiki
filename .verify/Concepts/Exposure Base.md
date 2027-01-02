@@ -152,3 +152,14 @@ created: 2026-09-12
 - checks_run: The two new bullets diffed against W&M Ch.4 p.49 (two-year home = twice one-year's expected loss), p.58 (six-month policy = one-half written exposure), p.50 (workers/hours move payroll and risk together), Ch.6 p.101, App. D p.D-2; rest of the page re-read and stands on the 2026-10-09/10-31 passes (IRMI, Bailey & Simon sources unchanged).
 - sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 4 pp. 49-51, 58 (PDF pp. 61-63, 70); Ch. 6 p. 101 (PDF p. 113); App. D p. D-2 (PDF p. 395), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf
 - note: One minor finding opened and applied. Medium: vault-authored examples.
+
+## [C-006] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T02:21Z/1a50
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Three criteria, the $200,000 and $100,000 home illustration, payroll's responsiveness, products in use against gross sales, and the three costs of changing a base read against Ch.4 pp.49-51. All eight rows of the table compared with Table 4.1. Self-insurer bases compared with Friedland's table on p.35. Indemnity tied to wages against Ch.6 p.101 and App. D p.D-2. Recomputed 4,000,000/100 x 2.50 = $100,000, and the 3% premium fall in the wage example.
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.4 pp.49-51, 57-58, 61-62 (PDF pp.61-63, 69-70, 73-74); Ch.6 p.101 (PDF p.113); App. D p.D-2 (PDF p.395), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS), p.35 (PDF p.41), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/database/studynotes_friedland_estimating.pdf
+- note: No findings. Medium: the answer on replacing car-years with miles driven applies Werner & Modlin's criteria and is not their conclusion.

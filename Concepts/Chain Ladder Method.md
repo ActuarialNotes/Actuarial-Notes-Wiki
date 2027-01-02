@@ -1,14 +1,15 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:5b99882df2917a165782293d82dea6d66fd1119c52833753d9a75c115f8a064c
+  content_hash: sha256:a3f05013c94344172bad4198026e98203f0e67af7f337154573d61c2e7910409
   sources:
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch.7 Development Technique, PDF pp.90-103 (printed 84-97): key assumptions, mechanics, when it works, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch.9, PDF p.158-159 (printed 152-153), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
-  open_findings: 2
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.7 pp.84-105 (PDF pp.90-111); Ch.6 p.73 (PDF p.79); Ch.9 pp.152-155 (PDF pp.158-161), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Venter, Testing the Assumptions of Age-to-Age Factors (PCAS 1998), pp.808-814, 816, 828-831 (PDF pp.2-8, 10, 22-25), sha256:58523222aa33f1b8c82455818e8c2da1b8f24aee7d83badf8c88d2f71a638dcb — https://www.casact.org/sites/default/files/database/proceed_proceed98_980807.pdf"
+    - "CAS Exam 7 Spring 2018, sample answers and examiner's report, Q10 (PDF pp.67-69), sha256:b5f6e6454919cfb04da8295ac4a70c89af58e770707daa4faf575bdca8a4fa6b — https://www.casact.org/sites/default/files/2021-03/18-7_0.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Chain Ladder Method.md
 ---
@@ -117,7 +118,9 @@ When an assumption fails, the actuary adjusts the factors (or restates the trian
 
 ## Large claims and immature years
 
-At an immature age the CDF is large, so the projection is highly leveraged: every dollar on the diagonal becomes CDF dollars of ultimate. A large claim, a catastrophe or a burst of early payments in a young year is multiplied by the full CDF, and in a [[Long Tail Lines|long-tail line]] the paid CDF at 12 months can exceed 10. The method works best for high-frequency, low-severity lines with stable, timely reporting and a large volume of data. For immature years of long-tail lines, or thin and volatile data, the [[Bornhuetter-Ferguson Method|Bornhuetter-Ferguson]] or [[Expected Loss Method|expected claims]] technique is preferred.
+At an immature age the CDF is large, so the projection is highly leveraged: every dollar on the diagonal becomes CDF dollars of ultimate. A large claim, a catastrophe or a burst of early payments in a young year is multiplied by the full CDF, and in a [[Long Tail Lines|long-tail line]] the paid CDF at 12 months can exceed 10.
+
+The method works best for high-frequency, low-severity lines with stable, timely reporting and a large volume of data. For immature years of long-tail lines, or thin and volatile data, the [[Bornhuetter-Ferguson Method|Bornhuetter-Ferguson]] or [[Expected Loss Method|expected claims]] technique is preferred.
 
 A known [[Large Loss|large claim]] is handled separately. It is removed from the triangle, the remaining claims are developed, and the claims department's estimate of the large claim's ultimate is added back. The total is the sum of the two segments.
 
@@ -132,7 +135,7 @@ A known [[Large Loss|large claim]] is handled separately. It is removed from the
 
 ## The chain ladder in Exam 7
 
-In Exam 7's readings the chain ladder is a statistical model. The expected claims emerging in the next development period are proportional to the claims to date, through the age-to-age factor. Testing the model checks that this factor, the slope of next-age claims on current claims, is significant, and that the factors show no trend or shift in level across accident years. An additive model, in which the future emergence does not depend on the claims to date, is the Bornhuetter-Ferguson alternative, and an unusually high diagonal does not leverage it.
+In Exam 7's readings the chain ladder is a statistical model. The expected claims emerging in the next development period are proportional to the claims to date, through the age-to-age factor. Testing the model checks that this factor, the slope of the next period's incremental claims on the claims to date, is significant, and that the factors show no trend or shift in level across accident years. In an additive model the future emergence does not depend on the claims to date, so an unusually high diagonal does not leverage it.
 
 > [!trap] Applying the CDF for the wrong age
 > Each accident year takes the CDF for its own current age, applied to its own latest diagonal. In the triangle example, AY 2023 is 24 months old, so its ultimate is $900 \times 1.230 = 1{,}107$. Applying the 12-month CDF instead gives $900 \times 1.859 = 1{,}673$, which develops 12 months of claims that have already emerged a second time.

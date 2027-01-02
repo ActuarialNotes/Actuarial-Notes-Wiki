@@ -1,13 +1,13 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:feb497c29cd098340911e8af97148c997819700b89e929c8d53c31bd0bb97aa8
+  content_hash: sha256:910e7ee1700aef1e5b68f4c1da6573828e6790d755f9cb67e95f8e73b125a0ee
   sources:
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, 2010), Ch.3 pp.40-41 (PDF 46-47), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. 2016), Ch.3 p.42 (PDF 54), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.1 p.14 (PDF p.20); Ch.3 pp.39-42 (PDF pp.45-48); Ch.13 p.283 (PDF p.289), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.3 pp.42-43 (PDF pp.54-55); Ch.6 pp.91-93, 106-108 (PDF pp.103-105, 118-120), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Accident Year.md
@@ -71,4 +71,4 @@ Friedland calls accident year aggregation the accepted norm for P&C insurers in 
 Its main disadvantage is the potential mismatch between claims and exposures. An accident year's losses come from policies written in two years, priced and underwritten at more varied times than a policy year's. It can therefore mask a change in policy limits, deductibles or retentions, which a policy year isolates. Accident year matches losses and premium better than calendar year and worse than policy year.
 
 > [!trap] Quoting an immature accident year loss ratio
-> An accident year's losses grow with every evaluation, while its premium is fixed. The 55.0% loss ratio at 12 months above is not a measure of the year's profitability. Develop the losses to ultimate first, which gives 76.2%.
+> An accident year's losses can change at every evaluation, while its premium is fixed. The 55.0% loss ratio at 12 months above is not a measure of the year's profitability. Develop the losses to ultimate first, which gives 76.2%.

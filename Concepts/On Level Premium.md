@@ -1,12 +1,12 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-09-12
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:12b1420e974ad45fecefbb2bec34f8b910d874abab1325f6566c6c31fd13ed71
+  content_hash: sha256:7ea417b89c92657fe1fe2da77a176bef794e15826c836a849fbece31ab6d0fe4
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 5 pp. 72-79 (PDF pp. 84-91), Current Rate Level: parallelogram method Steps 1-6, Tables 5.18-5.21, sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.5 pp.64, 71-80 (PDF pp.76, 83-92), incl. Steps 1-6 and Tables 5.18-5.19; Ch.8 p.146 (PDF p.158), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/On Level Premium.md
@@ -54,4 +54,4 @@ The [[Pure Premium Method]] needs no on-leveling at all, because it never divide
 > > - The unadjusted indication asks again for the 10% increase the insurer already took.
 
 > [!trap] Leaving out a change made after the experience period
-> The numerator is the current index, not the last index inside the experience period. In the first example, stopping at $1.1340$ gives a 2022 factor of $1.0500$ instead of $1.0185$, on-leveling to rates no longer charged.
+> The numerator is the current index, not the last index inside the experience period. In the first example, stopping at $1.1340$ gives a factor of $1.0500$ instead of $1.0185$, on-leveling to rates no longer charged.

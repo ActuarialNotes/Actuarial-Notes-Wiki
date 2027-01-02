@@ -19,6 +19,7 @@ import { buildMasteryLookup, lookupConceptRecord, resolveConceptState } from '@/
 import type { ConceptMasteryRecord } from '@/lib/mastery'
 import type { Question } from '@/lib/parser'
 import type { DailyLevelUp } from '@/lib/dailyProgressStore'
+import { fromStart, placedObjective, placementFirstQuestion } from '@/lib/placement'
 import { planConceptsToday } from '@/lib/planCompletion'
 import { linkedConcept, storeSessionMistakes } from '@/lib/quizBuilder'
 import { paceForExam, pointsForPace } from '@/lib/quizTiming'
@@ -308,20 +309,27 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
     const kept = key ? readStoredSession(key) : null
     if (kept?.day === today) return kept.credit ?? null
     const wasNew = new Set(levelUps.filter(l => l.from === 'new').map(l => l.conceptSlug.toLowerCase()))
+    // The question a placement test led to isn't the day's work: what it alone
+    // covered is left out.
+    const placed = placementFirstQuestion(examKey)
+    const first = examQuestions.find(q => q.id === placed && fixedToday.has(q.id))
+    const placedOnly = new Set(first ? creditedLinks(first).map(linkedConcept) : [])
+    for (const name of rightToday(examQuestions, todayResults.filter(([id]) => id !== placed))) placedOnly.delete(name)
     const learn: string[] = []
     const review: string[] = []
     for (const c of standings) {
       const name = c.name.toLowerCase()
+      if (placedOnly.has(name)) continue
       if (!achievedToday.has(name) && !rightTodaySet.has(name)) continue
       const slug = lookupConceptRecord(lookup, c)?.concept_slug.toLowerCase()
       const fresh = c.state === 'new' || wasNew.has(name) || (slug !== undefined && wasNew.has(slug))
       ;(fresh ? learn : review).push(c.name)
     }
     if (learn.length + review.length === 0) return null
-    return { learn, review, questions: examQuestions.filter(q => fixedToday.has(q.id)).length }
+    return { learn, review, questions: examQuestions.filter(q => q.id !== placed && fixedToday.has(q.id)).length }
     // stored: a session built or changed here is read back from the browser.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key, stored, today, levelUps, standings, achievedToday, rightTodaySet, lookup, examQuestions, fixedToday])
+  }, [key, stored, today, levelUps, standings, achievedToday, rightTodaySet, lookup, examQuestions, fixedToday, todayResults, examKey])
 
   const supply = useMemo<SessionSupply>(() => {
     // Oldest first (the hook hands the misses newest first), with the Biggest
@@ -337,7 +345,8 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
     // quiz: a concept whose questions were all answered too recently for its
     // level would stay first in Learn and hold up every concept after it.
     const pool = quizzable.size > 0 ? standings.filter(c => movable.has(c.name.toLowerCase())) : standings
-    const freeLearn = learnCandidates(pool)
+    // A reader who took the placement test begins at the objective it found.
+    const freeLearn = fromStart(learnCandidates(pool), syllabus?.topics ?? [], placedObjective(examKey))
     const freeReview = reviewCandidates(pool, now, today, iso => localDayKey(new Date(iso)))
     if (plan) {
       // A paid plan: what it introduces today, then what it brings back. A
@@ -373,7 +382,7 @@ export function useTodaySession(input: TodaySessionInput): TodaySession {
       }
     }
     return { mistakes: outstanding, learn: freeLearn, review: freeReview }
-  }, [mistakes, focusConcept, plan, planDone, today, standings, quizzable, movable, now])
+  }, [mistakes, focusConcept, plan, planDone, today, standings, quizzable, movable, now, syllabus, examKey])
 
   /**
    * Questions the quiz for these misses and concepts takes when it stops once

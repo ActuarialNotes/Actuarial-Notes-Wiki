@@ -549,11 +549,13 @@ function WikiExamPage() {
 
   // ── The strip above the page ──────────────────────────────────────────────
   // The strip's icon is the exam switcher: this exam's logo and name, and the
-  // way to the reader's others.
+  // way to the reader's others. On a wide screen it draws nothing and the rail
+  // names this exam, so the strip is the way back alone. Not a visit until the
+  // reader's exams have loaded.
   const stripLabel = examDisplayName(examFileName)
   const pageIcon = useMemo(
-    () => <ExamSwitcherButton examKey={progressKey} label={stripLabel} visiting={isMine ? null : pageId} />,
-    [progressKey, stripLabel, isMine, pageId],
+    () => <ExamSwitcherButton examKey={progressKey} label={stripLabel} visiting={isMine || examsLoading ? null : pageId} />,
+    [progressKey, stripLabel, isMine, examsLoading, pageId],
   )
   // Always back to the exam list: the browser's Back when the reader came
   // from it (its filters and scroll intact), and up to it from anywhere else.

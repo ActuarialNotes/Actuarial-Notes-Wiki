@@ -1,13 +1,13 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:1c61c460b489a61abab9200550eac64c58599a5565d624e0ee005039cb29e4a3
+  content_hash: sha256:066f8364b62bafb19cef9f7245e7e00121147efc6cd03d9f420d40275adfdb32
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 11 pp.193-198 (PDF pp.205-210); Ch. 12 pp.223-235 (PDF pp.235-247), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch. 9 p.156 (PDF p.162), Ch. 10 p.174 (PDF p.180), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.11 pp.193-198 (PDF pp.205-210); Ch.12 pp.223-235 (PDF pp.235-247), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.9 p.156 (PDF p.162); Ch.10 p.174 (PDF p.180), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Complement of Credibility.md
@@ -55,7 +55,9 @@ Werner & Modlin give six first-dollar complements:
 3. **Rate change from the larger group applied to present rates**: the larger group's indicated change applied to the subject's current loss cost, rather than the larger group's loss costs used directly.
 4. **Harwayne's method**: other states' data adjusted to remove the overall differences between states before it is used, so that a state with a higher cost level does not import that level into the class complement.
 5. **Trended present rates**: the current rate adjusted to what was last *indicated* rather than implemented, and trended from the original target effective date of the current rates to that of the new rates. The trend applied is an annual loss trend, often the one used in the latest rate level indication, because the change in loss cost level since the current rates were set comes from monetary inflation, distributional shifts, safety advances and the like.
-6. **Competitors' rates**, used by a new or small company whose own data is too unreliable, on the reasoning that a competitor with many more exposures has less process error. Competitors' manual rates reflect not only their loss costs but also marketing considerations, judgment and the effects of the regulatory process, all of which can make them inaccurate. Competitors may also have different underwriting and claim practices, which creates a bias that may be difficult to quantify. The rates are independent of the company's own data, but they may be difficult or time-consuming to obtain. A similar competitor's rates bear a logical relationship to the subject and are generally accepted by regulators, so this complement is often the only viable alternative (Werner & Modlin, Ch. 12).
+6. **Competitors' rates**, used by a new or small company whose own data is too unreliable, on the reasoning that a competitor with many more exposures has less process error. Competitors' manual rates reflect not only their loss costs but also marketing considerations, judgment and the effects of the regulatory process, all of which can make them inaccurate. Competitors may also have different underwriting and claim practices, which creates a bias that may be difficult to quantify.
+
+   The rates are independent of the company's own data, but they may be difficult or time-consuming to obtain. A similar competitor's rates bear a logical relationship to the subject and are generally accepted by regulators, so this complement is often the only viable alternative (Werner & Modlin, Ch. 12).
 
 The loss costs of a larger related group may be biased. Method 3 mitigates this by transferring the larger group's indicated *change* rather than its loss cost, so even when the subject and the larger group have different overall loss costs the complement is largely unbiased. Its independence depends on how large the subject is relative to the larger group.
 
@@ -96,9 +98,14 @@ The complement is the exposure-weighted average of the adjusted class pure premi
 
 Excess layers have very few claims, so the complement is often more important than the subject experience, and actuaries predict the excess loss costs from losses below the attachment point. For a layer from the attachment point $A$ to $A + L$, the increased limits analysis complement is
 
-> $$M = L_A \times \frac{\text{ILF}_{A+L} - \text{ILF}_A}{\text{ILF}_A}$$
+> $$
+> \begin{aligned}
+> & M = \text{Losses}_A \times \frac{\text{ILF}_{A+L} - \text{ILF}_A}{\text{ILF}_A} \\
+> & \text{by increased limits analysis}
+> \end{aligned}
+> $$
 
-- $L_A$ is the losses capped at the attachment point.
+- $\text{Losses}_A$ is the losses capped at the attachment point.
 - $\text{ILF}_A$ and $\text{ILF}_{A+L}$ are the increased limits factors at the attachment point and at the top of the layer.
 
 > [!example]- Losses capped at a $\$500{,}000$ attachment point total $\$3{,}000{,}000$. The ILF is $1.40$ at $\$500{,}000$ and $1.60$ at $\$1{,}000{,}000$. What is the increased limits analysis complement for the layer from $\$500{,}000$ to $\$1{,}000{,}000$? {Example}
@@ -107,10 +114,18 @@ Excess layers have very few claims, so the complement is often more important th
 
 Werner & Modlin (Ch. 12) give Boor's four methods:
 
-1. **Increased limits analysis.** The losses capped at the attachment point are multiplied by the ILF at the top of the layer minus the ILF at the attachment point, divided by the ILF at the attachment point. It needs ground-up losses that have not been capped anywhere below the attachment point, so a policy whose limit is below the attachment point cannot supply them. The subject's size-of-loss distribution may differ from the one behind the ILFs, which biases it. Its error is the parameter error in the selected ILFs, which tends to be independent of the base statistic, and it is more logically related to the losses below the attachment point than to the layer.
-2. **Lower limits analysis.** The same calculation with losses capped at a limit below the attachment point, often the basic limit: the losses capped at the lower limit are multiplied by the ILF at the top of the layer minus the ILF at the attachment point, divided by the ILF at the lower limit. Increased limits analysis is the special case where the lower limit is the attachment point. Losses capped at the basic limit can be taken from policies at every limit at or above it, and insurers usually code them for statistical reporting. Capping lower may make the estimate more stable, but differences in size-of-loss distributions are exacerbated, so it is likely more biased, and it is related to the lower-limit losses rather than to the losses in the layer.
-3. **Limits analysis.** Used when losses capped at a single point are not available, as for a reinsurer without the full loss distribution facing policies written at many limits. Each policy limit is analysed separately. Premium at a limit times the expected loss ratio estimates the expected losses of the policies at that limit, and an ILF ratio takes the share of those losses that falls in the layer. The complement is the total limits expected loss ratio times the sum, over the policy limits, of the total premium at each limit times that limit's share. A limit at or below the attachment point contributes nothing to the layer. For a limit inside the layer the share is the ILF at the limit minus the ILF at the attachment point, divided by the ILF at the limit. For a limit above the top of the layer the share is the ILF at the top of the layer minus the ILF at the attachment point, divided by the ILF at the limit. It adds the assumption that the expected loss ratio does not vary by limit.
-4. **Fitted curves.** A curve fitted to the data smooths its volatility and extrapolates to higher limits, and the share of the curve's total losses that falls in the layer is applied to the total limits loss costs. It tends to be less biased and more stable than the other three, and more accurate when the higher layers have few claims, but it is less independent, the most complex to compute and harder to communicate.
+1. **Increased limits analysis.** The losses capped at the attachment point are multiplied by the ILF at the top of the layer minus the ILF at the attachment point, divided by the ILF at the attachment point. It needs ground-up losses that have not been capped anywhere below the attachment point, so a policy whose limit is below the attachment point cannot supply them.
+
+   The subject's size-of-loss distribution may differ from the one behind the ILFs, which biases the estimate. The estimate's error is the parameter error in the selected ILFs, which tends to be independent of the base statistic, and it is more logically related to the losses below the attachment point than to the layer.
+2. **Lower limits analysis.** The same calculation with losses capped at a limit below the attachment point, often the basic limit: the losses capped at the lower limit are multiplied by the ILF at the top of the layer minus the ILF at the attachment point, divided by the ILF at the lower limit. Increased limits analysis is the special case where the lower limit is the attachment point.
+
+   Losses capped at the basic limit can be taken from policies at every limit at or above it, and insurers usually code them for statistical reporting. Capping lower may make the estimate more stable, but differences in size-of-loss distributions are exacerbated, so it is likely more biased, and it is related to the lower-limit losses rather than to the losses in the layer.
+3. **Limits analysis.** Used when losses capped at a single point are not available, as for a reinsurer without the full loss distribution facing policies written at many limits. Each policy limit is analysed separately. Premium at a limit times the expected loss ratio estimates the expected losses of the policies at that limit, and an ILF ratio takes the share of those losses that falls in the layer.
+
+   The complement is the total limits expected loss ratio times the sum, over the policy limits, of the total premium at each limit times that limit's share. A limit at or below the attachment point contributes nothing to the layer.
+
+   For a limit inside the layer the share is the ILF at the limit minus the ILF at the attachment point, divided by the ILF at the limit. For a limit above the top of the layer the share is the ILF at the top of the layer minus the ILF at the attachment point, divided by the ILF at the limit. The method adds the assumption that the expected loss ratio does not vary by limit.
+4. **Fitted curves.** A curve fitted to the data smooths its volatility and extrapolates to higher limits, and the share of the curve's total losses that falls in the layer is applied to the total limits loss costs. If the fitted curve replicates the general shape of the actual data, it tends to be less biased and more stable than the other three. It tends to be more accurate when the higher layers have few claims, but it is less independent, the most complex to compute and harder to communicate.
 
 ## Complement in reserving
 

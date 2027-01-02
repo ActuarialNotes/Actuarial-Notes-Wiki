@@ -35,3 +35,29 @@ created: 2026-09-12
 - checks_run: Delta check: diffed from commit f46336499 (run 58a9) to HEAD; additions are three bullets (statutory recording; loss reserves and the UPR; premium deficiency), the 'When the Unearned Premium Falls Short' example and tip/warning callouts. Statutory recording against SSAP 53 ¶6 (UPR established upon recording written premium) and ¶8 (daily or monthly pro rata). Full premium held despite expensed acquisition costs, 'a more conservative solvency-focused presentation because it results in lower policyholders' surplus': Odomirok PDF pp.36-37. 'Nearly 60%' (loss and LAE reserves) and 'approximately 20%' (UPR) of industry liabilities at 12/31/2011: Odomirok PDF p.34. Loss recognized when the covered event occurs, claims-made when reported; reported + IBNR + LAE: SSAP 55 ¶4, ¶6.a-c. PDR test and its elements (anticipated losses, LAE, commissions and other acquisition costs, maintenance costs vs UPR plus future installments; previously expensed acquisition costs need not be considered; grouping as marketed, serviced and measured; no offset; disclose amount and use of investment income): SSAP 53 ¶17-18 — every element matches. Example recomputed before reading the answer: 8.7M + 1.1M + 1.0M = 10.8M against UPR 10.0M, PDR 0.8M; agrees. The 'moves into the loss reserves' narrative is the vault's own synthesis of ¶4 and ¶6 and contradicts neither.
 - sources_checked: NAIC, Accounting Practices and Procedures Manual, as of March 2025, Part 1 (Indiana DOI copy), SSAP No. 53 ¶6-8, 17-18 (PDF pp.348-350); SSAP No. 55 ¶4, 6 (PDF p.362), sha256:a29e7223b53854eff1beb79c3fd6a969c54529d2dacc74510ea122a5c7b4ad13 — https://www.in.gov/idoi/files/INDAP25-Pt-1.pdf; Odomirok, McFarlane, Kennedy & Brenden, Financial Reporting Through the Lens of a Property/Casualty Actuary (CAS, 2014), pp.34, 36-37 (printed 33, 35-36), sha256:eee4cf26c25cc24d4802029ecc44bbc9b419f2bfa9d1859e6e808884a0ec04e6 — https://www.casact.org/sites/default/files/database/studynotes_odomirok-etal_financial-reportingv4.pdf; Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.5 pp.68-70 incl. footnote 12 (PDF pp.80-82) — prior-pass source, re-fetched this run, hash unchanged, sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf
 - note: Additions confirmed; the earlier medium-confidence reservation (the statutory PDR claim was unverified in run 58a9) is now resolved by SSAP 53 ¶17. Confidence stays medium: the worked examples are vault-authored.
+
+## [F-001] The effective-date rule is stated without its workers compensation exception
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T02:21Z/1a50
+- date: 2027-01-02
+- severity: nit
+- status: open
+- locus: section 'Statutory unearned premium', first sentence
+- claim: Under SSAP No. 53, the full written premium is recorded on the policy's effective date and placed in the unearned premium reserve at once.
+- evidence: SSAP No. 53 ¶6 (PDF p.348) states this rule for 'all other contracts'. ¶4 lets workers' compensation premium be written in installments as it is billed, so the full premium is not always recorded at the start.
+- source_rank: 1
+- proposed_action: Open the sentence with 'For contracts other than workers compensation, whose premium may be written as it is billed,'.
+- applied: false
+- fingerprint: 112103bc14ab
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T02:21Z/1a50
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Definition, calendar year identity and short rate footnote against Ch.5 pp.68-70; unearned exposures against Ch.4 p.57; pro rata methods, endorsements and every element of the premium deficiency test (costs counted, installments, grouping, no offset, investment income disclosure) against SSAP 53 ¶8-9, 17-18; loss recognition against SSAP 55 ¶4; the nearly 60% and about 20% shares of 2011 liabilities against Odomirok p.33. Recomputed: $900; $12M, $15M and $27M; $1,800 and $600; $10.8M less $10.0M is $800,000; $900 left after three months in the trap.
+- sources_checked: NAIC, Accounting Practices and Procedures Manual, as of March 2025, Part 1 (Indiana DOI copy), SSAP No. 53 ¶4, 6-9, 17-18 (PDF pp.348-350); SSAP No. 55 ¶4, 6 (PDF p.362), sha256:a29e7223b53854eff1beb79c3fd6a969c54529d2dacc74510ea122a5c7b4ad13 — https://www.in.gov/idoi/files/INDAP25-Pt-1.pdf; Odomirok, McFarlane, Kennedy & Brenden, Financial Reporting Through the Lens of a Property/Casualty Actuary (CAS, 2014), pp.34, 36-37 (printed 33, 35-36), sha256:eee4cf26c25cc24d4802029ecc44bbc9b419f2bfa9d1859e6e808884a0ec04e6 — https://www.casact.org/sites/default/files/database/studynotes_odomirok-etal_financial-reportingv4.pdf; Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.4 p.57 (PDF p.69); Ch.5 pp.67-70 incl. footnote 12 (PDF pp.79-82), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf
+- note: One nit left open. Every source the page cited before was opened again this session. Medium: the examples are the page's own.

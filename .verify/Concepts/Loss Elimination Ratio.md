@@ -48,3 +48,38 @@ created: 2026-09-13
 - checks_run: delta check of the link-only edit in c7887a25 against the target page and the cited reading; rest of the page unchanged since its prior pass
 - sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.11 pp.199-202 (PDF pp.211-214); Ch.9 p.161 (PDF p.173); Ch.15 p.303 (PDF p.315), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Palmer, Increased Limits Ratemaking for Liability Insurance (CAS study note, 2006), PDF pp.13-14, sha256:44fcc71dbf33647fd07be04e515239989907eb894fc8df5fb18b541ebe301cf7 — https://www.casact.org/sites/default/files/database/studynotes_palmer.pdf; D. R. Clark, Basics of Reinsurance Pricing (CAS study note, rev. 2014), p.27 (truncated Pareto severity for excess loss factors, closed-form E[x;L]), sha256:1c4429fee538cc8d90157c1849ca689a3a2173a2670fc57f212d866b493e2c63 — https://www.casact.org/sites/default/files/2021-03/8_Clark.pdf
 - note: Delta pass for one link: 'or from a fitted continuous distribution, such as a [[Pareto Distribution|Pareto]], whose limited expected value has a closed form'. Clark p.27 gives the closed form of E[x;L] for the truncated Pareto, and the target page carries the Pareto LEV formula. Rest of the page unchanged.
+
+## [F-002] Fitted distribution given as the method for unknown ground-up losses
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T02:21Z/1a50
+- date: 2027-01-02
+- severity: minor
+- status: open
+- locus: Loss elimination ratio of a fitted distribution, first sentence
+- claim: When the ground-up loss of every claim is not known, the LER is computed from a continuous distribution fitted to the losses.
+- evidence: Werner & Modlin Ch.11 pp.201-203 (PDF pp.213-215): when ground-up losses are not known, the ratio is calculated from the net losses of the policies with lower deductibles. The fitted approach is a separate option, for when a continuous distribution of losses is given; the reading does not tie it to unknown ground-up losses.
+- source_rank: 2
+- proposed_action: Say that the ratio can also be computed from a fitted distribution.
+- applied: true
+- fingerprint: 335ca67a5581
+
+## [F-002/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T02:21Z/1a50
+- date: 2027-01-02
+- resolves: F-002
+- status: resolved
+- note: The sentence now begins 'The LER can also be computed from a continuous distribution fitted to the losses'. How net losses are used is on Deductible Rating.
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T02:21Z/1a50
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Definition and relativity against Werner p.200; each claim capped at the deductible pp.200-201; fitted formula p.203; trend p.202 with p.197 and Palmer's leveraged effect. Recomputed: 400,000/1,500,000 = 26.7%, 40% of claims; 22.1% and 0.779; 18.8% and 0.812; growth of losses above the deductible 1.251.
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.11 pp.199-203 (PDF pp.211-215); Ch.9 p.161 (PDF p.173); Ch.15 p.303 (PDF p.315), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Palmer, Increased Limits Ratemaking for Liability Insurance (CAS study note, 2006), PDF pp.13-14, sha256:44fcc71dbf33647fd07be04e515239989907eb894fc8df5fb18b541ebe301cf7 — https://www.casact.org/sites/default/files/database/studynotes_palmer.pdf; D. R. Clark, Basics of Reinsurance Pricing (CAS study note, rev. 2014), p.27 (truncated Pareto severity, closed-form E[x;L]), sha256:1c4429fee538cc8d90157c1849ca689a3a2173a2670fc57f212d866b493e2c63 — https://www.casact.org/sites/default/files/2021-03/8_Clark.pdf
+- note: One minor issue found and fixed (F-002). Medium because the worked examples are the page's own.

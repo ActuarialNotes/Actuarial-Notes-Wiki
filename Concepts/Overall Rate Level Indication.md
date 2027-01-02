@@ -1,13 +1,14 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-09
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b99f159b581fc1ec136c5785d411ce744828c67fe33822c4ac217059646a415a
+  content_hash: sha256:013c568189f88c53b7e860493fdbd43515443f9ba6d6a1fd340e60f0b5dc1f9f
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 5 p.64 (PDF p.76); Ch. 6 p.94 (PDF p.106); Ch. 7 pp.137, 139 (PDF pp.149, 151); Ch. 8 pp.141-148 (PDF pp.153-160), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 5 p.64 (PDF p.76); Ch. 6 pp.94, 121-122 (PDF pp.106, 133-134); Ch. 7 pp.137, 139 (PDF pp.149, 151); Ch. 8 pp.141-148 (PDF pp.153-160); Ch. 12 pp.223, 225-230 (PDF pp.235, 237-242); Appendix A p.A-2 (PDF p.339); Appendix C p.C-7 (PDF p.380), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "ASOP No. 13, Trending Procedures in Property/Casualty Insurance (ASB, 2009), Section 3.8, p.4 (PDF p.8), sha256:5d985e9cbf666cda56b67bb6489e2f1430313278145e87816c7b2297dcd59acd — https://www.casact.org/sites/default/files/2021-03/5_ASOP_13.pdf"
+    - "SOA GI 101 Curated Past Exam Solutions, earthquake catastrophe loading questions, PDF pp.281, 302-303, sha256:05316ce3c58d448624e0b5e212918033e1a55934f09023a2376af04473b86cf0 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-101-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Overall Rate Level Indication.md
@@ -29,7 +30,7 @@ The projected loss and LAE ratio puts the losses and the premium of the experien
 2. **Losses** are the reported losses with extraordinary [[Large Loss|large losses]] and [[Catastrophe Loss|catastrophes]] replaced by a long-term provision, [[Loss Development|developed]] to ultimate, [[Loss Trend|trended]] to the future cost level, and restated for any benefit or coverage change.
 3. **LAE** is included with the losses: [[Allocated Loss Adjustment Expense|ALAE]] with them, and [[Unallocated Loss Adjustment Expenses ULAE|ULAE]] as a percentage load, multiplying the loss and ALAE by $1 + \text{ULAE ratio}$.
 
-Werner & Modlin prescribe no single order for the adjustments. A catastrophe model's provision is already at ultimate and at the future cost level, so it is added after the non-catastrophe losses have been developed and trended.
+Werner & Modlin prescribe no single order for the adjustments. When a catastrophe model's provision is the ultimate losses expected in the future policy period, it is added after the non-catastrophe losses have been developed and trended.
 
 > [!example]- What is the indicated change? {Example}
 > Two accident years have the premium and losses below. Loss trend is $6\%$ a year, with trend periods of 3 and 2 years, and LAE is $10\%$ of loss. Variable expenses are $23\%$, the fixed expense ratio is $6\%$ and the target profit provision is $5\%$.

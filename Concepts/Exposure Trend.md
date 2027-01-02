@@ -1,12 +1,12 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:46241664935e5c85d6897a5b4e74e9c056e88509c02011ae3be9f011f0918833
+  content_hash: sha256:8a6fd58b2253578652256002274a5d4f28fa28e78b6b659a5b8bcc34228b9eb9
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 4 pp. 61-62 (PDF pp. 73-74); Ch. 6 pp. 119-120 (PDF pp. 131-132); App. D pp. D-1-D-2, D-6 (PDF pp. 394-395, 399), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.4 pp.61-62 (PDF pp.73-74); Ch.5 pp.81-82 (PDF pp.93-94); Ch.6 pp.98, 119-120 (PDF pp.110, 131-132); App. D pp.D-1 to D-2, D-6 (PDF pp.394-395, 399), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Exposure Trend.md
@@ -46,7 +46,7 @@ In the [[Pure Premium Method|pure premium method]] the exposures are the denomin
 
 ## Exposure trend in the loss ratio method
 
-Under the [[Loss Ratio Method|loss ratio method]] the effect enters through [[Premium Trend|premium trend]] instead. The premium at current rates grows with the exposure base even with no rate change. The two methods handle the same inflation in different places, and it is not applied twice.
+Under the [[Loss Ratio Method|loss ratio method]] the effect enters through the premium instead. The premium at current rates grows with the exposure base even with no rate change. The two methods handle the same inflation in different places, and it is not applied twice.
 
 For workers compensation, Werner & Modlin bring historical premium at current rate level to the current payroll level with the cumulative product of the annual payroll level changes after each year. It is then multiplied by one plus the wage increase expected up to the period the rates will be in effect.
 

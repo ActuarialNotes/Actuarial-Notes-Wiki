@@ -1,13 +1,20 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
   content_hash: sha256:359b84e8b2566661d28359116af6a4a189af629c95afd43b6d84ce645f7735db
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 11 p.201 (PDF p.213); Ch. 15 pp.295-296, Tables 15.4-15.5 (PDF pp.307-308); App. D p.D-2 (PDF p.395), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
-  open_findings: 1
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.11 p.201 (PDF p.213); Ch.15 pp.289-297, Tables 15.1-15.5 (PDF pp.301-309); App. D p.D-2 (PDF p.395), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Fisher, McTaggart, Petker & Pettingell, Individual Risk Rating (CAS Study Note, v3 Oct 2019), Ch.1 §1-10, PDF pp.8-18; Ch.2 §2, PDF p.22, sha256:3182cd5d8ebccc92be67a246e61a527acda5b304b823448d99f8a2546ca07b81 — https://www.casact.org/sites/default/files/2021-03/8_Fisher_et_al.pdf"
+    - "CAS Exam 8 Fall 2012, exam and examiner's report, Q14, booklet p.16, report pp.63-64 (ISO plan: Rule 4, factors 13B and 13C, detrend, Table 16), sha256:f0a8a4e1060ad54d4a69208dd574d53dbcafc29ceddbabe7be0a2da2e0f9232b — https://www.casact.org/sites/default/files/2021-03/f12-8.pdf"
+    - "CAS Exam 8 Fall 2015, sample answers and examiner's report, Q9, pp.57-59, sha256:02718b9e95a9c4fc0203158467fe573920d774e0498460bb2dee0d6b4db1a0df — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam8_15-8.pdf"
+    - "CAS Exam 8 Fall 2017, sample answers and examiner's report, Q9, pp.59-60, sha256:9496e4d8e8eeea922abcb05728d8df22b73ca717b8bde0ee5e877f6d33bc3a65 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam8_17-8.pdf"
+    - "NCCI, ABCs of Experience Rating, PDF pp.3-7, sha256:cb7a2314666add999c3cded978e0cd84c55934786cc2e22b6f11dfa036e6a3f9 — https://www.ncci.com/Articles/Documents/UW_ABC_Exp_Rating.pdf"
+    - "Evans, The Recent Review and Changes to the NCCI Individual Risk Experience Rating Plan (CAS Variance, vol. 9 no. 1), pp.40, 43 (PDF pp.5, 8), sha256:714f2c56d121f1280dc61d01ba10eae97379502b04ff551ecb0329a0f7f05405 — https://casact.org/sites/default/files/2021-07/Review-Changes-NCCI-Evans.pdf"
+    - "CIA, Study Note, Experience rating on group health insurance (May 2023), pp.4, 7, 10, sha256:02758169109e63be01326d0337546440590674cea12ec953e2cadaa3f848ac12 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=36313&fid=17207"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Experience Rating.md
 ---

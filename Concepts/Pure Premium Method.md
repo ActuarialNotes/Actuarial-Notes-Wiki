@@ -1,14 +1,13 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
   content_hash: sha256:902a2bfb7c9e2f56b2905c378b85499cc74faf5f582925d47aa19ed6be9215d2
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.9 printed pp.161-168 (PDF 173-180); Ch.10 pp.171-174 (PDF 183-186), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 8 pp.141-142 and 145-147 (PDF pp.153-154, 157-159), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf"
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 2 p.29 (PDF p.41) — NCCI loss costs adjusted by each insurer for its own expenses, sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 2 p.29 (PDF p.41); Ch. 4 p.50 (PDF p.62); Ch. 6 p.119 (PDF p.131); Ch. 8 pp.141-148 (PDF pp.153-160); Ch. 9 pp.161-168 (PDF pp.173, 175-180); Ch. 10 p.171 (PDF p.183); Appendix B pp.B-1-B-3, B-5 and B-8 (PDF pp.359-361, 363, 366); Appendix D p.D-1 (PDF p.394), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "New Jersey Department of Banking and Insurance, Insurer Rate Filing: Adoption of Advisory Organization Prospective Loss Cost, item 6, p.1, sha256:450386b686e56c87c18900161a5696640f9d4ee75b45f8b2394fdf6908eea4b8 — https://nj.gov/dobi/division_insurance/propcasualty/losscostfiling.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Pure Premium Method.md

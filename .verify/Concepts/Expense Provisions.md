@@ -130,3 +130,14 @@ created: 2026-09-12
 - checks_run: Whole page re-read; new 'Selecting the provisions' and 'Distortions' sections diffed against W&M Ch.7 pp.128-135: year-by-year ratios and selection (p.128), stable -> average / trend -> latest (p.131), select then split 75% fixed (p.131), prospective examples (pp.128-129), non-recurring/extraordinary and surplus funding (p.129), state disallowances (p.129), countrywide vs state data (p.128, Table 7.6 fn.25), premium-based distortions x3 and remedies (pp.131-132), exposure-based shortcomings x4 (pp.134-135). Examples unchanged since the 2026-10-09 pass (V 21.0%, F $52.00, $272.97 vs $222.22 re-confirmed).
 - sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 7 pp. 126-137 (PDF pp. 138-149), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf
 - note: One minor finding opened and applied (extraordinary-item sentence anchored to Table 7.1). Medium: vault-authored examples.
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T02:21Z/1a50
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Rate formula, the four expense categories, Table 7.2's premium and countrywide or state data by category, selection and non-recurring items (pp.128-129), the all-variable method and its bias (pp.129-130, Table 7.3), the premium-based method and its three distortions (pp.130-133), the exposure/policy method, its denominators and four shortcomings (pp.133-135, Tables 7.5 and 7.6), trending and trend periods (pp.135-137), reinsurance (p.137), and VPLR and PLR (p.139), each compared with the page. Recomputed: $250 and its split; 4.7%, 5.3%, 5.1%, average 5.0%; $193.75, $187.50 (-3.2%), $306.25, $312.50 (+2.0%); V 21.0%, F% 6.5%, $52.00; $256.25; $23,396,377/4,872,000 = $4.80 and 1.4%; trend from July 1, 2015 to January 1, 2018 = 2.5 years, $5.17; $192 against $200.
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.7 pp.125-139 (PDF pp.137-151), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.8 pp.141-143 (PDF pp.153-155), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf
+- note: Whole page re-read after its rewrite; nothing wrong found. Medium: some examples are the page's own.

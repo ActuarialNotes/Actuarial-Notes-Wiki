@@ -1,13 +1,13 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-09
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:0c8beeee88df4bb3c3afd99a1f9bcce653f605cf46ca7d06ca88aeb6ba9aab2c
+  content_hash: sha256:e4bab32b3aab9c61ce92eccc975fbfc3a2c925a36274dad84c4cff8ba0a119f7
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 6 p.94 (PDF p.106); Ch. 7 pp.129-130, 137, 139 (PDF pp.141-142, 149, 151); Ch. 8 p.143 (PDF p.155), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
-  open_findings: 0
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.6 p.94 (PDF p.106); Ch.7 pp.129-130, 137, 139 (PDF pp.141-142, 149, 151); Ch.8 pp.143-145 (PDF pp.155-157); Ch.13 p.243 (PDF p.255); App. C LR Indication exhibit (PDF p.380), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Permissible Loss Ratio.md
 ---
@@ -79,7 +79,7 @@ The same denominator turns an expected loss into a premium. Every load that is a
 
 - $\text{Variable Loads}$ is the sum of every load expressed as a percentage of premium.
 
-The profit provision is a margin sized for an average risk. Writing below-average risks at an average rate erodes it rather than being absorbed by it.
+The profit provision is a margin sized for an average risk. Risks with above-average expected costs, written at the average rate, earn less than the provision.
 
 > [!trap] Counting fixed expenses twice
 > Fixed expenses go either in the numerator, with the VPLR in the denominator, or in the total PLR, never both. Adding $F\%$ to the loss ratio and also subtracting it in the denominator overstates the indication, as the $+4.6\%$ against $-6.8\%$ above shows.

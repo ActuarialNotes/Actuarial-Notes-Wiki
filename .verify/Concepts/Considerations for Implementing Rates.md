@@ -58,3 +58,14 @@ created: 2026-09-13
 - checks_run: Additions diffed: capping reasons vs Ch.14 p.283 ('reduce the probability that the insured shops for a better deal'; 'a regulation or law may limit the increase'); approximated average rate differential vs pp.272-274 (S approximated as the product of exposure-weighted average differentials; additive discounts subtracted from one; distributional bias as the shortcoming, $217.96 vs $218.07); competitive comparisons vs Ch.13 pp.247-248 (sample risks / market basket fn.46, quoted risks, existing insureds; base rate advantage). Rest unchanged since 2026-10-09.
 - sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 13 pp. 247-248 (PDF pp. 259-260); Ch. 14 pp. 263-264, 272-274, 283 (PDF pp. 275-276, 284-286, 295), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf
 - note: Clean pass on the additions. Medium: vault-authored examples.
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T02:21Z/1a50
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Base rate formula without additive premium and the off-balance factor compared with pp.275-276; the capped relativity with Tables 14.10-14.11; transition rules with pp.283-284; the in-force distribution and uneven profitability with pp.284-285; the approximated average differential and distributional bias with pp.272-275; non-pricing solutions with pp.263-264; competitive comparisons with Ch.13 pp.247-248; communication with pp.286-287. Recomputed: 1.0242, $491.59, +9.7%; 1.20/(0.9749 x 1.15) x 0.80 = 0.8563, $8,459/$975,889 = 0.87%; 1.20/1.15 = 4.3%; 9.1% and $3.64 million.
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.13 pp.247-248, 256 (PDF pp.259-260, 268); Ch.14 pp.263-264, 271-276, 279-287 (PDF pp.275-276, 283-288, 291-299), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf
+- note: Whole page re-read after its rewrite; nothing wrong found. Medium: two examples are the page's own.

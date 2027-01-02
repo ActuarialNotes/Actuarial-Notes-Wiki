@@ -1,13 +1,13 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:8b17aac983759cbacc6298491f9f8dd234be47f663c3aff5e23321aa2d0e047c
+  content_hash: sha256:bd3f0aa43d383452ebc98e983d758e6a1ec079f4b20a53f06f77ad652cbf6b31
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.11 pp.206-215 (PDF pp.218-227; pp.210-212 read as page images), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
-    - "CAS Exam 5 Content Outline, Fall 2026 (Exam_5_CO_2026_F v02), p.4 task A14, sha256:fd8373ae9bbe7e56b93f99cee304c76c1d29a9d0dc7f07e6ed500bd647f41795 — https://www.casact.org/sites/default/files/2026-03/Exam_5_CO_2026_Fall.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.11 pp.206-213 (PDF pp.218-225), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "CAS Exam 5 Content Outline v.1 (1 December 2026, effective April/May 2027), p.3, task A.4.2, sha256:870a25f62582a69a104daedc6d67c28710ee8e31e4d2f79f22c6186ad192d9eb — https://www.casact.org/sites/default/files/2026-03/Exam_5_CO_2026_Fall.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Coinsurance Rating.md
@@ -24,7 +24,7 @@ verification:
 - $c$ is the required [[Coinsurance Percentage|coinsurance percentage]].
 - $F < cV$. An insured who carries at least $cV$ is paid the loss, up to $F$.
 
-$cV$ is the coinsurance requirement, the minimum amount of insurance the insured must carry to avoid a penalty, and $\min(F/cV,\,1)$ is the apportionment ratio. Fall short and every partial loss is settled at the ratio of insurance carried to insurance required. The clause works only if the value of the property can be established when a loss is settled. The clause is a penalty on underinsurance, applied to the loss payment, and is distinct from a percentage participation under which the insured shares a fixed percentage of every loss.
+$cV$ is the coinsurance requirement, the minimum amount of insurance the insured must carry to avoid a penalty, and $\min(F/cV,\,1)$ is the apportionment ratio. Fall short and every loss smaller than the requirement is settled at the ratio of insurance carried to insurance required. The clause works only if the value of the property can be established when a loss is settled. The clause is a penalty on underinsurance, applied to the loss payment, and is distinct from a percentage participation under which the insured shares a fixed percentage of every loss.
 
 > [!idea] The idea
 > Because most property losses are partial, a policy for 60% of a home's value still pays most losses in full, so it must either pay less on a loss or cost more per $\$1{,}000$ of insurance.

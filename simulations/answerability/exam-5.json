@@ -115,6 +115,15 @@
       {
        "page": "Classification Ratemaking",
        "quote": "A **univariate** (one-way) pure premium or loss ratio analysis attributes to a variable the effect of everything correlated with it."
+      },
+      {
+       "page": "Classification Ratemaking",
+       "quote": "A **univariate** (one-way) pure premium analysis attributes to a variable the effect of everything correlated with it.",
+       "relocated": {
+        "from": "A **univariate** (one-way) pure premium or loss ratio analysis attributes to a variable the effect of everything correlated with it.",
+        "similarity": 0.942,
+        "date": "2027-01-02"
+       }
       }
      ]
     },
@@ -4397,10 +4406,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Rating Algorithm",
-      "quote": "The capped policies need a second year to reach the intended level, and the minimum-premium policies never get there until the minimum itself is raised.",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "The capped policies need a second year to reach the intended level, and the minimum-premium policies pay $\\$400$ for as long as their rated premium is below it.",
+      "note": "Re-quoted from the page as corrected in fact-check run 2027-01-02T02:21Z/1a50",
+      "date": "2027-01-02",
+      "run": "2027-01-02T02:21Z/1a50"
      }
     },
     {
@@ -7857,6 +7866,15 @@
       {
        "page": "Pure Premium Analysis",
        "quote": "A univariate analysis assigns the whole effect to territory and would double-count when the other variables are rated too — the problem multivariate methods exist to solve."
+      },
+      {
+       "page": "Classification Ratemaking",
+       "quote": "A **univariate** (one-way) pure premium analysis attributes to a variable the effect of everything correlated with it.",
+       "relocated": {
+        "from": "A **univariate** (one-way) pure premium or loss ratio analysis attributes to a variable the effect of everything correlated with it.",
+        "similarity": 0.942,
+        "date": "2027-01-02"
+       }
       }
      ]
     },
@@ -14765,6 +14783,15 @@
       {
        "page": "Classification Ratemaking",
        "quote": "A **univariate** (one-way) pure premium or loss ratio analysis attributes to a variable the effect of everything correlated with it. If young drivers also drive older cars, a one-way age relativity contains part of the vehicle-age effect, and rating both double-counts."
+      },
+      {
+       "page": "Classification Ratemaking",
+       "quote": "A **univariate** (one-way) pure premium analysis attributes to a variable the effect of everything correlated with it. If young drivers also drive older cars, a one-way age relativity contains part of the vehicle-age effect, and rating both double-counts.",
+       "relocated": {
+        "from": "A **univariate** (one-way) pure premium or loss ratio analysis attributes to a variable the effect of everything correlated with it. If young drivers also drive older cars, a one-way age relativity contains part of the vehicle-age effect, and rating both double-counts.",
+        "similarity": 0.973,
+        "date": "2027-01-02"
+       }
       }
      ]
     },
@@ -18454,6 +18481,15 @@
       {
        "page": "Pure Premium Analysis",
        "quote": "They must be [[Credibility|credibility-weighted]] against the overall average, and — because a univariate pure premium picks up the effect of every correlated variable — checked against a multivariate ([[Generalized Linear Model|GLM]]) result before use."
+      },
+      {
+       "page": "Classification Ratemaking",
+       "quote": "A **univariate** (one-way) pure premium analysis attributes to a variable the effect of everything correlated with it. If young drivers also drive older cars, a one-way age relativity contains part of the vehicle-age effect, and rating both double-counts.",
+       "relocated": {
+        "from": "A **univariate** (one-way) pure premium or loss ratio analysis attributes to a variable the effect of everything correlated with it. If young drivers also drive older cars, a one-way age relativity contains part of the vehicle-age effect, and rating both double-counts.",
+        "similarity": 0.973,
+        "date": "2027-01-02"
+       }
       }
      ]
     },
@@ -32753,6 +32789,15 @@
       {
        "page": "Pure Premium Analysis",
        "quote": "because a univariate pure premium picks up the effect of every correlated variable — checked against a multivariate ([[Generalized Linear Model|GLM]]) result before use."
+      },
+      {
+       "page": "Classification Ratemaking",
+       "quote": "A **univariate** (one-way) pure premium analysis attributes to a variable the effect of everything correlated with it.",
+       "relocated": {
+        "from": "A **univariate** (one-way) pure premium or loss ratio analysis attributes to a variable the effect of everything correlated with it.",
+        "similarity": 0.942,
+        "date": "2027-01-02"
+       }
       }
      ]
     },
@@ -32946,6 +32991,15 @@
       {
        "page": "Classification Ratemaking",
        "quote": "A **univariate** (one-way) pure premium or loss ratio analysis attributes to a variable the effect of everything correlated with it. If young drivers also drive older cars, a one-way age relativity contains part of the vehicle-age effect, and rating both double-counts."
+      },
+      {
+       "page": "Classification Ratemaking",
+       "quote": "A **univariate** (one-way) pure premium analysis attributes to a variable the effect of everything correlated with it. If young drivers also drive older cars, a one-way age relativity contains part of the vehicle-age effect, and rating both double-counts.",
+       "relocated": {
+        "from": "A **univariate** (one-way) pure premium or loss ratio analysis attributes to a variable the effect of everything correlated with it. If young drivers also drive older cars, a one-way age relativity contains part of the vehicle-age effect, and rating both double-counts.",
+        "similarity": 0.973,
+        "date": "2027-01-02"
+       }
       }
      ]
     },
@@ -40932,6 +40986,15 @@
       {
        "page": "Pure Premium Analysis",
        "quote": "A univariate analysis assigns the whole effect to territory and would double-count when the other variables are rated too — the problem multivariate methods exist to solve."
+      },
+      {
+       "page": "Classification Ratemaking",
+       "quote": "A **univariate** (one-way) pure premium analysis attributes to a variable the effect of everything correlated with it.",
+       "relocated": {
+        "from": "A **univariate** (one-way) pure premium or loss ratio analysis attributes to a variable the effect of everything correlated with it.",
+        "similarity": 0.942,
+        "date": "2027-01-02"
+       }
       }
      ]
     },
@@ -47587,6 +47650,15 @@
       {
        "page": "Pure Premium Analysis",
        "quote": "because a univariate pure premium picks up the effect of every correlated variable"
+      },
+      {
+       "page": "Classification Ratemaking",
+       "quote": "A **univariate** (one-way) pure premium analysis attributes to a variable the effect of everything correlated with it.",
+       "relocated": {
+        "from": "A univariate** (one-way) pure premium or loss ratio analysis attributes to a variable the effect of everything correlated with it.",
+        "similarity": 0.942,
+        "date": "2027-01-02"
+       }
       }
      ]
     },

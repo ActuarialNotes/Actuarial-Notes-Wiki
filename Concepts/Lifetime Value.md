@@ -1,12 +1,17 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
   content_hash: sha256:3dae8e16f8039004af45fef3375a67f0abc35446792d0d86e8178ddfb62cebb1
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 13 pp. 257-258 (PDF pp. 269-270), Tables 13.16-13.17, sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.13 pp.255-260 (PDF pp.267-271), Tables 13.16-13.17; Ch.1 p.10 (PDF p.22), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Feldblum, Personal Automobile Premiums: An Asset Share Pricing Approach for Property/Casualty Insurance (PCAS LXXXIII, 1996), pp.191-195, 199-201, 206-210, 228 (PDF pp.2-6, 10-12, 17-21, 39), sha256:9defd8f629310dbde14cac22d5f1a32e31a2db9cd4f2b70a80492344c688bad2 — https://www.casact.org/sites/default/files/database/proceed_proceed96_96190.pdf"
+    - "CAS Exam 5 Fall 2019 — sample answers and examiner's report, Q8, PDF pp.52-53, sha256:51609658f7f72676944585c38f8eb3bbb52fcdafc58070de5524051435100df0 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_f19-5.pdf"
+    - "CAS Exam 5 Fall 2016 — sample answers and examiner's report, Q13c, PDF p.58, sha256:ca09c50a744a462ecef90f59e436daec7da51ede0493cd5ebadc65f761e826f7 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_f16-5.pdf"
+    - "Panning, Managing Interest Rate Risk: ALM, Franchise Value, and Strategy (Willis Re, July 2006), pp.5-7, sha256:9f569b0edf7a677b08716b2c06103c0c7826007d00c5a17c5f4d32f129e32278 — https://www.casact.org/sites/default/files/2021-03/9_Panning.pdf"
+    - "CAS Exam 9 Spring 2017 — sample answers and examiner's report, Q12 part a, PDF pp.61-62, sha256:bca96aba31c0e64a7b054e54622485f16ed3195dcce4b2c7bf94505134ab7176 — https://www.casact.org/sites/default/files/2021-03/17-9.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Lifetime Value.md

@@ -1,13 +1,14 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:da2c38ea0c6c2a23ccb3154db5f3d1adfff62f39ac8dbe8b01f3277c204a93e4
+  content_hash: sha256:951b16f66eae829ceba00f4dc31b6957f5d617d6bceaee5ca29087f269b14849
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 14 pp. 263-264, 287-288 (PDF pp. 275-276, 299-300); App. D p. D-5 (PDF p. 398), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
-  open_findings: 1
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.14 pp.263-264, 287-288 (PDF pp.275-276, 299-300); App. D p.D-5 (PDF p.398), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.5 pp.74-75 (PDF pp.86-87); Ch.13 p.256 (PDF p.268), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Non-Pricing Solutions.md
 ---
@@ -35,7 +36,7 @@ A pricing solution raises the current average premium toward the indicated one. 
 ## Types of non-pricing solutions
 
 1. **Reduce expenses.** Underwriting or LAE expenses are cut, for example with a smaller marketing budget or lower staffing levels. This lowers $F$ or $V$.
-2. **Change the portfolio.** The insurer tightens underwriting criteria, or non-renews policies whose premium is grossly inadequate relative to expected costs. Premium leaves along with the losses, so the action helps only if the loss reduction is greater than the premium reduction.
+2. **Change the portfolio.** The insurer tightens underwriting criteria, or non-renews policies whose premium is grossly inadequate relative to expected costs. Premium leaves along with the losses. If the loss reduction is greater than the premium reduction, the action can move the equation back toward balance.
 3. **Reduce coverage.** A coverage level change, such as excluding mold from homeowners, removes previously covered losses. Without a matching rate decrease it is equivalent to a rate increase.
 4. **Improve loss control.** A workers compensation insurer may reduce average severity with proactive medical management and return-to-work programs for disability claims that are likely to escalate.
 5. **Improve [[Claims Handling|claims handling]].** Better claims handling lowers the losses paid without a change in rate.
@@ -55,4 +56,4 @@ Non-pricing solutions are used where rates are promulgated or increases are hard
 > > - If total fixed expenses of $\$350{,}000$ stay with the smaller book, they rise to $350{,}000/9{,}200 = \$38.04$ per policy, and the indication is $(378.26 + 38.04)/0.73 = \$570.28$, which is +0.1%.
 
 > [!trap] Counting only the losses that leave
-> A portfolio change removes premium as well as losses. Non-renewing a segment improves the indication only by the amount its losses exceed its premium, and fixed expenses that stay with the book raise the per-policy load on what remains.
+> A portfolio change removes premium as well as losses, so the losses that leave overstate the improvement. Fixed expenses that stay with the book also raise the per-policy load on what remains.

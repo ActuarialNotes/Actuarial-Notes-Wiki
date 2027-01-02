@@ -142,3 +142,14 @@ created: 2026-09-12
 - checks_run: F-001 to F-003 re-checked against the cited pages and fixed; both examples rebuilt/recomputed in python (27.0%, 9.0%, 36.0%, 64.0%, 100.0%; V 21.08%, F% 6.74%, $53.60); every bullet diffed against Werner Ch.1 and Ch.7; links and LaTeX checked.
 - sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 1 pp.4, 9-10 (PDF pp.16, 21-22), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 7 pp.126-131 (PDF pp.138-143), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 8 p.144 (PDF p.156), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf
 - note: The critical (OER with ULAE instead of LAE) is fixed and resolved. Two more findings opened and applied (F-004 major growing-book bullet, F-005 minor denominator). Confidence medium: vault-authored examples.
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T02:21Z/1a50
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Underwriting expense ratio and its written and earned premium denominators, operating expense ratio with all LAE over earned premium, the historical combined ratio, and LAE counted once, compared with Ch.1 pp.9-10. Growing-book reasoning with Ch.7 p.128, the fixed and variable split with p.131, the direct writer and agency comparison with p.127. Recomputed: 15.0%, 2.5%, 4.0%, 6.3%, total 27.8%; 27.0% all over written; 9.0%, 36.0%, 64.0%, 100.0%; 74/1.15 = 64.3% and 9.7%.
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.1 pp.4, 9-10 (PDF pp.16, 21-22), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.7 pp.126-131 (PDF pp.138-143), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.8 p.144 (PDF p.156), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf
+- note: Whole page re-read after its rewrite; the earlier corrections are still in place and nothing new is wrong. Medium: the examples are the page's own.

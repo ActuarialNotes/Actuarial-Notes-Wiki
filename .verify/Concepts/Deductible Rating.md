@@ -85,3 +85,14 @@ created: 2026-09-13
 - checks_run: Formulas against Werner's discrete and continuous LER (pp.200-202). Consistency bullet re-grounded on Werner's continuous eliminated-loss formula (derivative 1 - F(D)). Empirical vs fitted LERs and the net-loss data restriction (p.201). Behavioural bullet (pp.202-203). Inflation bullet against Werner p.202 (trend comments from the ILF section apply to deductibles) and Palmer's leveraged effect. Deductible recovery bullet rewritten to Werner's large-deductible considerations (p.303: reimbursement, processing cost, credit risk, rarely fully collateralized). Unsourced 'fit matters most for large deductibles' deleted. Example 1 recomputed: 530.10/480.50/396.80; 845.21/775.35/657.46; 0.140 and 0.079 per $1; Example 2: 0.53%/0.24%/0.28% per $100.
 - sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.11 pp.197-204 (PDF pp.209-216); Ch.9 p.161 (PDF p.173); Ch.15 p.303 (PDF p.315), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Palmer, Increased Limits Ratemaking for Liability Insurance (CAS study note, 2006), PDF pp.13-14, sha256:44fcc71dbf33647fd07be04e515239989907eb894fc8df5fb18b541ebe301cf7 — https://www.casact.org/sites/default/files/database/studynotes_palmer.pdf
 - note: F-001, F-002 fixed; F-003 found and fixed. Medium: examples are vault-authored.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T02:21Z/1a50
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: The relativity and its two expense assumptions against Werner p.200; the discrete method against pp.200-201 and Table 11.8; net losses against pp.201-202 and Table 11.9; the fitted formula against p.203; fixed expenses against Ch.9 p.161; claim reporting, self-selection, the $405 credit and the three ways to limit it against pp.203-204; large deductibles against p.303. Recomputed: 1,841,703/13,604,390 = 0.135; 505,682/4,705,075 = 0.107; exponential 0.393; rates 845.21, 775.35 and 657.46, credits of 14.0 and 7.9 cents per dollar, 25% of losses against 22% of premium; 0.53%, 0.24% and 0.28% per $100.
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.11 pp.199-204 (PDF pp.211-216); Ch.9 p.161 (PDF p.173); Ch.15 p.303 (PDF p.315), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Palmer, Increased Limits Ratemaking for Liability Insurance (CAS study note, 2006), PDF pp.13-14, sha256:44fcc71dbf33647fd07be04e515239989907eb894fc8df5fb18b541ebe301cf7 — https://www.casact.org/sites/default/files/database/studynotes_palmer.pdf
+- note: No issues found. Medium because the fixed-expense example and the filing example are the page's own.

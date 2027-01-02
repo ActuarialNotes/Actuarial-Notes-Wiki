@@ -116,3 +116,62 @@ created: 2026-09-12
 - checks_run: whole-page read; criteria-in-detail bullets diffed sentence by sentence against Werner Ch.9 pp.155-158 incl. fn.29; ASOP 12 paragraph against §3.2.1-3.2.2 (PDF 9-10); one-way approaches against Ch.9 pp.163, 165 and App. E columns 4-9 and the loss ratio exhibit; ASOP 12 §3.3.2-3.3.4 and App. 1 re-read; pure premium example recomputed (PP 200 and 300, relativity 1.50, base rate 333.33, class A 500.00); Balancing Back link target read
 - sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.9 printed pp.155-168 (PDF 167-180) criteria, pure premium, loss ratio and adjusted pure premium approaches; App. E pp.E-1 to E-4 (PDF 409-414), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Actuarial Standards Board, ASOP No. 12, Risk Classification (for All Practice Areas), Doc. No. 132 (Dec. 2005), §3.2.1-3.2.7, §3.3.1-3.3.4 pp.3-5 (PDF 9-11); Appendix 1 p.8 (PDF 14), sha256:7d4f2631a589bac24cf34b1f622e95aa7bfa979aaca96de27c651099c0b12dc7 — https://www.actuarialstandardsboard.org/wp-content/uploads/2014/02/asop012_132.pdf
 - note: No findings. Every added claim is in the readings: statistical significance, objective definitions (surgeon proxies), affordability (law, lender, combine classes and subsidies), causality (sump pump, credit-score backlash), controllability (WC loss control, age and gender, fn.29), privacy (express consent) at Werner pp.155-158; ASOP 12 §3.2.1 correlation and §3.2.2 no cause-and-effect required; relativity to total then rebased and the consistent-basis reason (p.163); App. E normalized current relativities as complement, exposures as proxy for premium adjusted to base class, credibility-weighted then adjusted to base class; loss ratio indicated change times current relativity (p.165).
+
+## [F-003] Loss ratio analysis grouped with the pure premium analysis on correlated variables
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T02:21Z/1a50
+- date: 2027-01-02
+- severity: minor
+- status: open
+- locus: Univariate and multivariate methods, first sentence
+- claim: A univariate (one-way) pure premium or loss ratio analysis attributes to a variable the effect of everything correlated with it.
+- evidence: Werner & Modlin Ch.9 p.164 (PDF p.176) gives this double counting as the shortcoming of the pure premium approach. Ch.9 p.166 (PDF p.178) says the loss ratio approach helps adjust for it, because premium already reflects the current relativities of the other variables; what is left is only the error in those relativities. The page says the same itself in the section above.
+- source_rank: 2
+- proposed_action: Delete 'or loss ratio' from the sentence.
+- applied: true
+- fingerprint: f6dd9b7ae406
+
+## [F-003/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T02:21Z/1a50
+- date: 2027-01-02
+- resolves: F-003
+- status: resolved
+- note: The sentence now speaks of the pure premium analysis only. The section above it keeps what the loss ratio method does.
+
+## [F-004] Indicated relativity from the loss ratio approach not said to need rebasing
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T02:21Z/1a50
+- date: 2027-01-02
+- severity: minor
+- status: open
+- locus: The pure premium and loss ratio approaches, sentence before the loss ratio formula
+- claim: Each level's loss ratio divided by the loss ratio of all levels combined is the indicated change to its current relativity, so the indicated relativity is the current relativity times that ratio.
+- evidence: Werner & Modlin Ch.9 pp.165-166, Table 9.11 (PDF pp.177-178): the change factor against the total loss ratio, times the current relativity, gives column 7 (0.6600, 1.0092, 1.2160). Column 8 then divides each by the base level's 1.0092 to give 0.6540, 1.0000 and 1.2049. Without that step the base level's relativity is not 1.00.
+- source_rank: 2
+- proposed_action: Say that the formula's result is before division by the base level's relativity.
+- applied: true
+- fingerprint: e53d54d79534
+
+## [F-004/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T02:21Z/1a50
+- date: 2027-01-02
+- resolves: F-004
+- status: resolved
+- note: The sentence now reads 'the indicated relativity, before it is divided by the base level's, is'.
+
+## [C-007] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T02:21Z/1a50
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Every criterion and sub-criterion against Werner pp.155-158; adverse selection against pp.151-153; the pure premium steps against p.163 and Table 9.9; the loss ratio formula against pp.164-166 and Table 9.11; minimum bias against p.171; Principle 3 in the Statement of Principles; the ASOP 12 paragraphs against §3.2.1, §3.2.2, §3.3.2-3.3.4 and Appendix 1. Recomputed: pure premiums 200 and 300, relativity 1.50, rate 500.00; 1.20 x 0.72/0.64 = 1.35; 1.80 x 1.56 = 2.808 against 1.55 x 1.20 = 1.86, 51% more.
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.9 pp.151-168 (PDF pp.163-180); Ch.10 pp.171-172 (PDF pp.183-184), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Actuarial Standards Board, ASOP No. 12, Risk Classification (for All Practice Areas), Doc. No. 132 (Dec. 2005), §3.2.1-3.2.7, §3.3.1-3.3.4 pp.3-5 (PDF pp.9-11); Appendix 1 p.8 (PDF p.14), sha256:7d4f2631a589bac24cf34b1f622e95aa7bfa979aaca96de27c651099c0b12dc7 — https://www.actuarialstandardsboard.org/wp-content/uploads/2014/02/asop012_132.pdf; CAS Statement of Principles Regarding Property and Casualty Insurance Ratemaking (adopted May 1988; reinstated May 2021), Principle 3, sha256:f240ea62dd033aac827c2073e56c0a4061d5c84531e5cf6be02d333a8f9f2140 — https://www.casact.org/sites/default/files/2021-05/Statement-Of-Principles-Ratemaking.pdf
+- note: Two minor issues found and fixed (F-003, F-004). Medium because the worked examples and the anti-theft example are the page's own. Appendix E, cited by an earlier check, was not reopened.

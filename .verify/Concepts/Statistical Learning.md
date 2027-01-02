@@ -142,3 +142,14 @@ created: 2026-10-05
 - checks_run: delta check: diffed c6dc6efc9^ (last verified bytes, run 3707) to HEAD; additions are the 'Regression vs. Classification' block and the tip/trap callouts; each checked against ISLR §2.1.4-2.1.5 and §2.2; F-004 (wrong DISC section reference) applied; prior-pass sources re-fetched, hashes unchanged
 - sources_checked: James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021, CAS-hosted copy), §2.1.4-2.1.5 PDF pp.37-40 (delta: regression vs classification, logistic regression, KNN and boosting); prior-pass sections §2.1-2.2.3, §4.4.3-4.4.4, §5.1-5.2, §7.5, §7.7.2, §12.4, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf; CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), James reading list PDF p.6, sha256:245892366dea073ff44e89b3ac2ae1401517b127d36d51c8a1198b3185faa2ed — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf; CAS Exam MAS-II Content Outline 2026, Domain C and James reading list PDF pp.3-4, sha256:babf0548b7d674e02d2cffdaee11e5063f8e8c03b3461b8ba2bdfdbc0f90ea1b — https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf
 - note: Unchanged content carries run 3707's verification (same source bytes).
+
+## [C-005] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T07:30Z/df29
+- date: 2027-01-02
+- status_set: verified
+- confidence: high
+- checks_run: the boxed model and its two conditions against eq. (2.1); regression and classification, prediction and inference, flexibility and interpretability against the text; both syllabus tables against the 2026 reading lists; the K = 1 and K = 100 example
+- sources_checked: James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §2.1-2.2.3, pp.16-42 (PDF pp.27-53), incl. eq. (2.1), Fig. 2.7, §2.1.4-2.1.5, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf; CAS Exam MAS-I Content Outline 2026, James reading list p.6, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf; CAS Exam MAS-II Content Outline 2026, Domain C tasks and James reading list, sha256:be575fe72a0b8f623beead203d96a94590d50967914c184baf7a4e619e122095 — https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf
+- note: No problems found. Both content outlines have been re-issued since the last check; the James chapters listed on the page are unchanged.

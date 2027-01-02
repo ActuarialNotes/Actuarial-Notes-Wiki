@@ -1,16 +1,17 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:429ff42da3321dcc4280997c079928da0ae320140cd1d76b712d1caeae055130
+  content_hash: sha256:0590428e46c3353f37d1b00d350c32a07069019a9ce543ca4bdb8ef7d71bd2df
   sources:
-    - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. (OTexts, open online text), §2.3 Time series patterns (seasonal vs cyclic), §2.8 seasonal ACF, read 2026-10-18, sha256:a13a2a978731e95537586c671e4b4edda0fbb1711e81a1f01e2c2b967f4212b7 — https://otexts.com/fpp3/graphics.html"
-    - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. (OTexts, open online text), §3.2 additive vs multiplicative, log transform equivalence; §3.4 seasonal components adjusted to add to zero / to m, read 2026-10-18, sha256:c11e3a143a4e52c5365ce641b76b17dd41e682b285de613906a5a661dab3e00f — https://otexts.com/fpp3/decomposition.html"
-    - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. (OTexts, open online text), §7.4 seasonal dummy variables and Fourier series, read 2026-10-18, sha256:0ef490a9dabfd7bb9be230474135cd45077cf20a695a4fdc3be360ac1ebfd5f4 — https://otexts.com/fpp3/regression.html"
-    - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. (OTexts, open online text), §9.1 seasonal differencing, §9.9 seasonal ARIMA, read 2026-10-18, sha256:35587d5a25830d81dcb41d6196d18eaee424556c40cae948bf52a5a1d1a79650 — https://otexts.com/fpp3/arima.html"
-    - "NIST/SEMATECH e-Handbook of Statistical Methods (public domain), 6.4.4.3 Seasonality, sha256:adf8c97f38a47374958e44f0839ee93378ac58d664cfb81526b475ea520cfeb5 — https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc443.htm"
+    - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. (OTexts, open online text), §7.4 seasonal dummies and Fourier terms; K at most m/2; 11 terms for monthly data, read 2027-01-02, sha256:3c956f23116c2507936129390a4b0b6429e1cb683dd62bffa7eb97d38d55064c — https://otexts.com/fpp3/regression.html"
+    - "Reschenhofer (University of Vienna), Cycles, pp.1-3: frequencies 2πk/n for k ≤ [n/2]; sin(πt) = 0 when n is even, sha256:a01fe440e591de2e934573b77df8cd334908f268580f1dd4ce76157f921660e4 — https://homepage.univie.ac.at/erhard.reschenhofer/pdf/zr/Cycles.pdf"
+    - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. (OTexts, open online text), §3.2, §3.4, read 2027-01-02, sha256:a34c7f8fc5726dd8bc5910967a1135b881d4096d84a70ee5b0a90780e5ca4984 — https://otexts.com/fpp3/decomposition.html"
+    - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. (OTexts, open online text), §2.3 seasonal and cyclic; §2.8 seasonal lags, read 2027-01-02, sha256:b1fe80c17d0a15c810296d9b276b38316f9b5e6fe51c6a02fb47e85d459ba83b — https://otexts.com/fpp3/graphics.html"
+    - "Exploration of Autocorrelation Concepts – BYU-Idaho Time Series, chocolate series autocorrelations (lesson notes that follow Cowpertwait & Metcalfe section by section), sha256:962c872f517f84ce974fa6efcafdb5282fe355fc22b96ac1f1734a6714827306 — https://byuistats.github.io/timeseries/chapter_2_lesson_3.html"
+    - "Seasonal ARIMA Models – BYU-Idaho Time Series, seasonal difference (lesson notes that follow Cowpertwait & Metcalfe section by section), sha256:4a3493f77aba749a9fe2410ab6c493d9fa174cb2b0aacc19c9f9ef15097ff03c — https://byuistats.github.io/timeseries/chapter_7_lesson_2.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Seasonality.md
@@ -25,7 +26,7 @@ verification:
 - $m_t$ is the trend and $z_t$ the random part.
 - $s_t = s_{t+s}$, and the $s$ seasonal effects sum to zero.
 
-In the sample [[Autocorrelation Function|autocorrelations]], seasonality shows as large values at lags $s, 2s, 3s, \ldots$ that do not die away.
+In the sample [[Autocorrelation Function|autocorrelations]], seasonality shows as larger values at lags $s, 2s, 3s, \ldots$ than at the lags around them.
 
 > [!example]- The seasonal effects of a quarterly additive model are $-40$, $25$ and $60$ for Q1 to Q3. What is the Q4 effect? {Example}
 > - The four effects sum to zero.
@@ -49,7 +50,14 @@ A seasonal effect that grows with the level is multiplicative. Taking logs turns
 
 ## Seasonal effects in a regression
 
-A deterministic seasonal pattern is fitted by [[Linear Regression|regression]] on indicator variables, one for each season, or on sine and cosine terms of period $s$. A stochastic seasonal pattern is removed by the seasonal [[Differencing|difference]] $\nabla_s x_t = x_t - x_{t-s}$.
+A deterministic seasonal pattern is fitted by [[Linear Regression|regression]] on indicator variables, one for each season, or on sine and cosine terms of period $s$. The harmonic form of the seasonal effect is
+
+> $$s_t = \sum_{i=1}^{\lfloor s/2 \rfloor}\left[a_i\sin\frac{2\pi i t}{s} + b_i\cos\frac{2\pi i t}{s}\right]$$
+
+- $a_i$ and $b_i$ are the coefficients of the $i$th harmonic, which has $i$ cycles in each period of $s$.
+- When $s$ is even, the sine term at $i = s/2$ is $\sin(\pi t) = 0$, so it is left out and $s - 1$ coefficients remain.
+
+A few harmonics are often enough for a smooth seasonal pattern, so the harmonic form can need fewer parameters than an indicator for each season. A stochastic seasonal pattern is removed by the seasonal [[Differencing|difference]] $\nabla_s x_t = x_t - x_{t-s}$.
 
 > [!example]- What is the forecast for $t = 48$, a December? {Example}
 > A monthly regression has a linear trend and an indicator for each month, with $\hat{x}_t = 200 + 1.5t + \hat{s}_{\text{month}}$ and a December effect of 35.

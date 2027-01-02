@@ -74,3 +74,23 @@ created: 2026-10-04
 - checks_run: Checked after an edit for the Exam MAS-I formula sheet. What changed: the box now says it gives the number of values in the range. Checked that statement against the source passages cited, and that no other formula or example on the page changed.
 - sources_checked: NIST/SEMATECH e-Handbook, Histogram, normalised counts, sha256:6f879d6363380094831489a00cb915041b36063589c0e5d1a553ad6c818823be — https://www.itl.nist.gov/div898/handbook/eda/section3/histogra.htm; R manual, hist, probability densities, sha256:5da41391851aee0ce0edf9e6dadecb1ffafa60fc272ab7473b318783d827d1f3 — https://stat.ethz.ch/R-manual/R-devel/library/graphics/html/hist.html
 - note: The claims that did not change stand on the earlier passes in this log.
+
+## [F-002/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T07:30Z/df29
+- date: 2027-01-02
+- resolves: F-002
+- status: resolved
+- note: The page now says right-skewed, more strongly the more the logarithms vary, and the example gives a standard deviation of 1.5. Siegrist's formula, (e^(σ²) + 2)√(e^(σ²) - 1), gives a skewness of 33.5 there.
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T07:30Z/df29
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Whole page. Density-scale height, total area 1 and what the shape shows against NIST and R; gamma and lognormal losses against Loss Data Analytics; Tweedie for zeros with positive values against Larsen; spread by group and wedge shapes against NIST. The reordered number-in-range formula is the same product as before and inverts the height formula. Recomputed: 0.18, area 0.36; areas sum to 1; 0.52 × 500 = 260. Lognormal skewness computed for four values of σ. At σ = 1.5 it is 33.5, and the mode is about a tenth of the median, so the example's tall bar near zero and long right tail follow.
+- sources_checked: 1.3.3.14. Histogram, §1.3.3.14, count over n times class width, area one, skewness and modes, sha256:f2e85c889adaa83fd855d07e91084090db699c3dc60b95c4353ae11d37b02542 — https://www.itl.nist.gov/div898/handbook/eda/section3/histogra.htm; R: Histograms, density scale has a total area of one, sha256:5da41391851aee0ce0edf9e6dadecb1ffafa60fc272ab7473b318783d827d1f3 — https://stat.ethz.ch/R-manual/R-devel/library/graphics/html/hist.html; CAS_Study_Note_GLM_06_26_2016 VRP_ml_07_06_2016, Larsen, pp.1-2, box plots and Tweedie, sha256:5c4ed4e8eacf72624f38c5313eb6903f57d627b6ac81ce52e0a5a69404af90bd — https://www.casact.org/sites/default/files/2021-03/MAS-I_Larsen.pdf; Chapter 3 Modeling Loss Severity | Loss Data Analytics, Ch.3, gamma and lognormal losses, sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html; 1.3.3.7. Box Plot, §1.3.3.7, comparing groups, sha256:1e8dab5b34dfe8e9da830e601379539a410f2a0d5d09cd83a0b274f9cff764ce — https://www.itl.nist.gov/div898/handbook/eda/section3/boxplot.htm; 1.3.3.26. Scatter Plot, §1.3.3.26, variation in Y changing with X, sha256:fef0497b49cec8406443256631c9643d28b5b9e087c8ea9442b3ceb052da6e97 — https://www.itl.nist.gov/div898/handbook/eda/section3/scatterp.htm; The Lognormal Distribution, skewness formula, sha256:cec8c0b516a0fcc03bb953f82c186e3faa8ec2eee2479caf48df2850bfe2c51c — https://www.randomservices.org/random/special/LogNormal.html
+- note: F-002 is corrected: the skewness now depends on how much the logarithms vary, and the example gives a standard deviation of 1.5. Both boxed formulas agree with the sources.

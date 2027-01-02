@@ -7,6 +7,7 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { FormulaLabel, FormulaTex } from '@/components/learn/FormulaTex'
+import { holdBrackets } from '@/lib/formulaBreaks'
 import type { SheetFormula, SheetObjective } from '@/lib/formulaSheet'
 
 /** A name whose hyphenated words stay on one line: "m-thly" reads wrong in halves. */
@@ -50,6 +51,7 @@ export function FormulaPrintSheet({ title, choice, objectives, leftOff, onReady 
         math.style.fontSize = ''
         // Its own box is as wide as it is, so it is held to the line it sits on.
         const line = box.parentElement!
+        holdBrackets(math, line.clientWidth)
         // A long formula breaks at its operators; only what still runs past the
         // column (a wide fraction) is shrunk, in steps, since a smaller size
         // breaks in other places.

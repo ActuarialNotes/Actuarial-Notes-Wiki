@@ -1,14 +1,15 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:749e6c04f61fc7d2a100d54cd0199c723e54585d0a7a49084b0c8bcd08e51e6a
+  content_hash: sha256:266f0d4ef127d9f0f7989d0e58b48f4a7c60b6ef2b52c2459359e0b23108bdfd
   sources:
-    - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. (OTexts, open online text), Ch.5 §5.8 Evaluating point forecast accuracy: e = y − ŷ, MAE = mean|e|, RMSE = sqrt(mean e²), errors 'on the same scale as the data', p_t = 100 e_t/y_t, MAPE = mean|p_t|, percentage errors unit-free but infinite/undefined at y_t = 0 and extreme near 0; §5.5 naïve σ_h = σ√h, read 2026-10-31, sha256:3f114823a602e9008e8a85e0e7557e03e9c59232317d61304a8b02353e4e7016 — https://otexts.com/fpp3/accuracy.html"
-    - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. (OTexts, open online text), Ch.9 §9.3 AR(p), §9.4 AR(1) as MA(∞) with weights φ1^j, §9.5 eq.(9.4) c = μ(1 − φ1 − … − φp), §9.8 Forecasting (point-forecast recursion; MA(q) interval σ²[1+Σθ²]; AR(1) via MA(∞); stationary intervals converge; intervals too narrow — parameter and order uncertainty not included), §9.10 ETS(A,N,N) = ARIMA(0,1,1), read 2026-10-31, sha256:5f778f68d8dcb368933b34ee303bb1bc883425b2da4a801a7d5622a98a7ffa47 — https://otexts.com/fpp3/arima.html"
-    - "R. Nau (Duke), 'What's the bottom line? How to compare models', 'The mean error (ME) and mean percentage error (MPE)… are signed measures of error which indicate whether the forecasts are biased'; MSE = VAR(E) + ME², sha256:fd3d4ff8bd34dc51afcdcf2636240c3622b315ef75eb7de03e2845acafcc060e — https://people.duke.edu/~rnau/compare.htm"
+    - "Penn State STAT 510, Lesson 3 (forecast error variance sigma_w^2 sum_{j=0}^{m-1} Psi_j^2; 95% limits +/- 1.96 times its root, with the assumption of normally distributed errors), read 2027-01-02 — https://online.stat.psu.edu/stat510/Lesson03.html"
+    - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. (OTexts, open online text), Ch.9 §9.8 point forecasts, MA(q) forecast variance, convergence, intervals too narrow, read 2027-01-02, sha256:b47f4229b3706c5257a99aeb8c1b13f89bd6cdb4d977b804f37f384911b67c7b — https://otexts.com/fpp3/arima.html"
+    - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. (OTexts, open online text), Table 5.2 and §5.8 accuracy measures, read 2027-01-02, sha256:c8689247b16c40ad8c63fecc40649839a98528b7ef425ce87e3737d2ea8974fc — https://otexts.com/fpp3/toolbox.html"
+    - "How to compare regression models, ME and MPE as signed measures of bias, sha256:fd3d4ff8bd34dc51afcdcf2636240c3622b315ef75eb7de03e2845acafcc060e — https://people.duke.edu/~rnau/compare.htm"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Time Series Forecast.md
@@ -30,7 +31,12 @@ The forecast is built recursively. Each known past value stands for itself, each
 
 The forecast error $x_{t+k} - \hat{x}_{t+k \mid t}$ is a sum of the $k$ future white noise terms, weighted, and its variance is
 
-> $$\text{Var}(e_{t+k}) = \sigma^2\sum_{j=0}^{k-1}\psi_j^2$$
+> $$
+> \begin{aligned}
+> & \text{Var}(e_{t+k}) = \sigma^2\sum_{j=0}^{k-1}\psi_j^2 \\
+> & \text{for MA}(\infty) \text{ weights } \psi_j \text{, with } \psi_0 = 1
+> \end{aligned}
+> $$
 
 - $\sigma^2$ is the white noise variance, estimated by the mean square error of the fitted model.
 - $\psi_0 = 1, \psi_1, \psi_2, \ldots$ are the weights of the model written as an infinite moving average.
@@ -47,7 +53,12 @@ A [[Random Walk|random walk]] $x_t = x_{t-1} + c_t$ has increments $c_t$ that ar
 
 > $$\hat{x}_{t+k \mid t} = x_t + k\bar{c}$$
 
-> $$\text{SE} = s_c\sqrt{k}$$
+> $$
+> \begin{aligned}
+> & \text{SE} = s_c\sqrt{k} \\
+> & \text{for increments } c_t = x_t - x_{t-1}
+> \end{aligned}
+> $$
 
 The forecast error is the sum of the $k$ actual future increments minus $k\bar{c}$. The forecast continues the trend of the increments from the last value, and its interval widens without limit.
 

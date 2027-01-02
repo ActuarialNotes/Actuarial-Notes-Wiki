@@ -39,3 +39,23 @@ created: 2026-10-18
 - checks_run: new algorithm steps 1-3 against Algorithm 8.2; rest re-read
 - sources_checked: James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021, CAS-hosted copy), §8.2.3 Algorithm 8.2, eqs (8.10)-(8.12), and the tuning parameters, p.347 (PDF 355), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf
 - note: Delta pass after the SRM G8 writer's edits (commit 54b25be3b): every added passage read against the source at its locator; unchanged content was verified against the same source bytes in the prior pass in this log, re-read on the page for consistency with the new passages; wiki-links and figure embeds resolve. Checked by a different agent from the writer. Step 1 'Set f̂(x) = 0 and r_i = y_i for all i in the training set'; step 2 (a)-(c) and output (8.12) match. F-001 (minor, unsourced bias/gradient-boosting/λ claims) remains open, hence medium.
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T07:30Z/df29
+- date: 2027-01-02
+- resolves: F-001
+- status: resolved
+- note: The gradient boosting, Poisson and Tweedie text and the claim about a smaller lambda giving a better minimum are gone from the page. The claim that boosting reduces bias is sourced: The Elements of Statistical Learning p.588 says boosted trees are 'grown in an adaptive way to remove bias'.
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T07:30Z/df29
+- date: 2027-01-02
+- status_set: verified
+- confidence: high
+- checks_run: the model (8.12), both updates (8.10) and (8.11), and Algorithm 8.2; tuning parameters and typical values; all examples recomputed (8; 18.2 then 16.7; B = 1,200)
+- sources_checked: James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §8.2.3 pp.345-348, Algorithm 8.2, eqs (8.10)-(8.12) (PDF pp.353-356); §8.3.4 p.359, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf; Hastie, Tibshirani & Friedman, The Elements of Statistical Learning, 2nd ed. (corrected 12th printing, 2017), authors' free PDF, §15.2 p.588, sha256:8d098d65cf53925ba0fc13a52a2790d48a32433223cbd876d0a527cd1afe2e0f — https://hastie.su.domains/ElemStatLearn/
+- note: No problems found.

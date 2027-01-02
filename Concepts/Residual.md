@@ -1,12 +1,26 @@
 ---
 verification:
   status: verified
-  confidence: high
+  confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:832dbf1df57d8674f2b1f1b2f4e5cc50f8eb00c54e448c01f7b03e1fab97356a
+  content_hash: sha256:0133b3b4799822fccae36ceb7630059e8af7aa8ec853f6f50f80199303273333
   sources:
-    - "Rodríguez, Lecture Notes on GLMs, Ch. 4, Poisson deviance, p.7, sha256:1caaa05c152c35d73ab90400c526e871016283aade13ee812c40032f6dfa8fbe — https://grodri.github.io/glms/notes/c4.pdf"
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021, CAS-hosted copy; MAS-I reading), §3.1.1 residual and RSS, printed pp.61-62 (PDF pp.71-72); §3.2.2 eq. 3.25, printed p.80 (PDF p.90); §3.3.3 studentized residuals beyond 3 and leverage, printed pp.97-99 (PDF pp.107-109), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "Shalizi, CMU 36-401 Modern Regression (Fall 2015), Lecture 20 'Outliers and Influential Points', §3 eqs. 23-29 and §4 eqs. 30-38, PDF pp.10-13 (Var(e_i) = sigma^2 (1 - H_ii), standardized and studentized residuals, Cook's distance), sha256:9c64986b7180e09c42899a5c904b88db69c16c1b7a7f099b7cc14834f30ad850 — https://www.stat.cmu.edu/~cshalizi/mreg/15/lectures/20/lecture-20.pdf"
+    - "Utts, UC Irvine Statistics 110, Lecture 13 (compact), PDF p.3 (Cook's distance D_i = (1/(k+1)) stdres_i^2 h_i/(1 - h_i); above 0.5 moderate, above 1 extreme), sha256:19b926b86eb8d0315cbe312af560cf55ee20f75be2986e7fb29c3b44039e30cc — https://www.ics.uci.edu/~jutts/110/Lecture13Compact.pdf"
+    - "Shedden, 'Fitting and inference for linear models using least squares' (U. Michigan regression notes), slides 12 and 60 (residuals sum to zero with an intercept), sha256:a5bd6e211288d845a8edd8e3c541920708ca811800460599c1484e7f9a6b2f7a — https://dept.stat.lsa.umich.edu/~kshedden/Courses/Regression_Notes/least-squares.pdf"
+    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, 2nd ed. (CAS Monograph 5), §6.3 and §6.3.1, printed pp.67-69 (PDF pp.77-79), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
+    - "statsmodels 0.15 documentation, GLMResults.resid_pearson: (endog - mu)/sqrt(VAR(mu)), VAR the distribution-specific variance function, sha256:a88ec9a98794d3c906c89c6c4b33107e34c78c23e4dc287d3caba054520a9882 — https://www.statsmodels.org/stable/generated/statsmodels.genmod.generalized_linear_model.GLMResults.resid_pearson.html"
+    - "Rodriguez, GLM lecture notes (Princeton), ch.3 'Logit Models for Binary Data', §3.8.1 Pearson residuals, PDF p.47, sha256:2243f2c49c0e15545740a0b4fb8d98ad8a5b3e37653c13feee545195801efedc — https://grodri.github.io/glms/notes/c3.pdf"
+    - "Rodriguez, GLM lecture notes, ch.4 'Poisson Models for Count Data', §4.2.2 PDF pp.7-8 (Poisson deviance; Pearson chi-squared), sha256:1caaa05c152c35d73ab90400c526e871016283aade13ee812c40032f6dfa8fbe — https://grodri.github.io/glms/notes/c4.pdf"
+    - "Rodriguez, 'Models for Count Data With Overdispersion' (GLM notes addendum), PDF p.2 (phi-hat = Pearson chi-squared/(n - p); var(y) = phi mu), sha256:956c3ad4849787d3a60c6d0f42b8c7e60d23e80be1da988417f9e9a42c73121e — https://grodri.github.io/glms/notes/c4a.pdf"
+    - "Rodriguez, 'Models for Longitudinal and Clustered Data' (GLM notes), PDF p.4 (intra-class correlation sigma_a^2/(sigma_a^2 + sigma_e^2)), sha256:59a9530438fb4812feeabbb9abdc8eb89551e1f8d457cd8e18faf77601e40ce3 — https://grodri.github.io/glms/notes/c8.pdf"
+    - "Loy & Hofmann, 'HLMdiag', J. Stat. Softw. 56(5) (2014), §1.1 p.3 (V_i = I + Z_i D Z_i^T, times sigma^2) and §2 p.4 (conditional and marginal residuals), sha256:9617af122fc354147433f01e5db23d77526c052d3e46bb025e5be1641fe1b39d — https://www.jstatsoft.org/index.php/jss/article/view/v056i05/v56i05.pdf"
+    - "Tebbs, STAT 520 Forecasting and Time Series course notes (U. South Carolina, Fall 2013), §8 residual analysis, PDF p.215 (residual = Y_t less its fitted value from past observations; white noise if the model is right), PDF pp.222-225 (residual ACF, +/-2 standard errors, Ljung-Box), sha256:435f62a5c8413d9d805a48083c87447f3a6233e47114683fe0034811d94561f7 — https://people.stat.sc.edu/Tebbs/stat520/f13notes.pdf"
+    - "NIST/SEMATECH e-Handbook §6.4.4.8 Box-Jenkins Model Diagnostics (residuals should be white noise), sha256:4f86ef8caaf69b27e9bef39d7cced270878e118060b8e076f1f09327b1fc6f8b — https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc448.htm"
+    - "NIST/SEMATECH e-Handbook §1.3.3.1 Autocorrelation Plot (95% bands +/- z/sqrt(N)), sha256:18d5be5ef2b0423e564a5e18fc4a7e56a84fa1143fb6513f19c1483b68cc0f60 — https://www.itl.nist.gov/div898/handbook/eda/section3/autocopl.htm"
+    - "R source, stats package, glm.R, residuals.glm, lines 920-924 (Pearson residual = (y - mu) sqrt(wts) / sqrt(variance(mu)), so the form without weights holds when every prior weight is 1), sha256:e55eae58b8146662bfe2e16728c4358af19a012f903641254a36cdb840bd5300 — https://raw.githubusercontent.com/wch/r-source/trunk/src/library/stats/R/glm.R"
   open_findings: 2
   open_critical: 0
   log: .verify/Concepts/Residual.md
@@ -52,7 +66,12 @@ An observation with $D_i$ greater than 1 is usually treated as influential.
 
 In a [[Generalized Linear Model|generalized linear model]] the variance of the response depends on its mean, so raw residuals are not comparable across observations. The Pearson residual divides the raw residual by the standard deviation the model assumes:
 
-> $$r_i^{P} = \frac{y_i - \hat\mu_i}{\sqrt{V(\hat\mu_i)}}$$
+> $$
+> \begin{aligned}
+> & r_i^{P} = \frac{y_i - \hat\mu_i}{\sqrt{V(\hat\mu_i)}} \\
+> & \text{for prior weights of 1}
+> \end{aligned}
+> $$
 
 - $\hat\mu_i$ is the fitted mean, and $V$ is the [[Variance Function|variance function]].
 

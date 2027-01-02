@@ -4,9 +4,10 @@ verification:
   confidence: high
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:f942528607fd4518845a5439bd1064830fdb25bbb67306d1d5f080eb30ab2955
+  content_hash: sha256:81b9e3bcd394a526043f3ebca929f89494febcad142f3c53ca07c5ceb62577cb
   sources:
-    - "Siegrist, Random, games/Timid, ruin probabilities for p ≠ 1/2 and p = 1/2, sha256:e0ac4e5bbd2287e7322092c87063ddb9afdea4bbeacf83ab9597df579d86459b — https://www.randomservices.org/random/games/Timid.html"
+    - "Ross, Introduction to Probability Models, §4.5.1 pp.217-219 (PDF pp.33-35), Eq. (4.14), limits as N grows, Ex. 4.24 two players, sha256:9f01ac6c0ef8a6a641de075fe6af109d7215bad8c33734807fd654d4a1ad53e1 — https://arvidn.folk.ntnu.no/TMA4265/Chap%204%20from%20Ross.pdf"
+    - "Timid Play, probability of reaching the target for p ≠ 1/2 and p = 1/2, sha256:e0ac4e5bbd2287e7322092c87063ddb9afdea4bbeacf83ab9597df579d86459b — https://www.randomservices.org/random/games/Timid.html"
   open_findings: 0
   open_critical: 0
   log: ".verify/Concepts/Gambler's Ruin Problem.md"
@@ -16,7 +17,13 @@ The **Gambler's Ruin Problem** is the problem of finding the probability that a 
 
 If $p \ne \frac12$, the probability that a gambler starting with $i$ units reaches $N$ before $0$ is
 
-> $$P_i = \frac{1 - (q/p)^i}{1 - (q/p)^N} \quad \text{for } p \ne \tfrac12$$
+> $$
+> \begin{aligned}
+> & P_i = \frac{1 - (q/p)^i}{1 - (q/p)^N} \quad \text{for } p \ne \tfrac12 \\
+> & \text{the probability of reaching } N \text{ before } 0 \\
+> & \text{starting from } i
+> \end{aligned}
+> $$
 
 - $0 \le i \le N$.
 

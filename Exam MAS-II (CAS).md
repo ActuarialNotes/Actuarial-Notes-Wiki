@@ -2,17 +2,21 @@
 verification:
   status: verified
   confidence: medium
-  last_checked: 2026-10-18
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:78f4b465ee4a9179f4d7ca5ee1fa3b64dbca1318ba79d20fa340f256ee33ea41
+  content_hash: sha256:7472ef3d09cb411dc7e140b6ef85b8110de366ad37ab27ec6fb766e322e2bb7e
   sources:
-    - "CAS, Exam Content Outline — Modern Actuarial Statistics II (MAS-II), 2026 (MASII_CO_S_2026 v06 2026_1_13), PDF pp.1-6: delivery p.1, domains and weights p.2, Domain A-D preambles, tasks and readings pp.2-3, Complete Text References p.4, Assumed Knowledge p.5, sha256:babf0548b7d674e02d2cffdaee11e5063f8e8c03b3461b8ba2bdfdbc0f90ea1b — https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf"
-    - "James et al., An Introduction to Statistical Learning 2nd ed., CAS-hosted PDF, full-text search located by bookmark section (2.2, 4.4, 8.1-8.2, 10.1-10.7, 12.1-12.4), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
-    - "Goldburd, Khare, Tevet & Guller, GLMs for Insurance Rating, CAS Monograph 5, 2nd ed., full-text search, Ch.7 Model Validation and Selection, sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
-    - "Salis, Measures of Predictive Accuracy, CAS Study Note for MAS-II (Nov 2025), full-text search, sha256:e952ace6ea6cdc1bea50ffcd81e53227de836e9e7b58a85bb13e86885f67a010 — https://www.casact.org/sites/default/files/2026-01/MAS-II_Measures_of_Predictive_Accuracy_Study_Note-1.pdf"
-    - "Tse, Nonlife Actuarial Models (Cambridge 2009), publisher preview, printed Contents pp.ix-x (PDF pp.11-12), sha256:f6d009afdd1776907db090b41b72dd5a76d0b5ba3f0ee42e8b07279d5763b404 — https://api.pageplace.de/preview/DT0400.9780511630231_A24404031/preview-9780511630231_A24404031.pdf"
-    - "Cowpertwait & Metcalfe, Introductory Time Series with R (Springer 2009), contents, library TOC scan PDF pp.2-6, sha256:64c8d1acd2d515e84acce255da1766a7b544603ad1096f40b2ed7949bc4d791c — https://obalkyknih.cz/file/toc/233741/pdf"
-    - "West, Welch & Galecki, Linear Mixed Models 3rd ed., Routledge product page, Table of Contents (Chs 1-9, Apps A-C), sha256:92d5e15fd36f955bae4b032095aa1b1f6ce8ab8c20ff57d7df47283321d6454a — https://www.routledge.com/Linear-Mixed-Models-A-Practical-Guide-Using-Statistical-Software/West-Welch-Galecki/p/book/9781032019321"
+    - "CAS Exam MAS-II Content Outline (MASII_CO_S_2026 v06 2026_1_13), pp.1-6, sha256:be575fe72a0b8f623beead203d96a94590d50967914c184baf7a4e619e122095 — https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf"
+    - "CAS, Exam MAS-II page, labels this outline for January/February and April/May 2027, sha256:5554a197b364edf9383a32f905ca82d521acace61a0d25ad843a348f087b0be5 — https://www.casact.org/exam/exam-mas-ii-modern-actuarial-statistics-ii"
+    - "Cowpertwait & Metcalfe, Introductory Time Series with R (Springer, 2009), Contents, PDF pp.2-6, sha256:64c8d1acd2d515e84acce255da1766a7b544603ad1096f40b2ed7949bc4d791c — https://obalkyknih.cz/file/toc/233741/pdf"
+    - "Cowpertwait & Metcalfe, Introductory Time Series with R (Springer, 2009), chapter preview, Ch.3 pp.45-46, §§3.2.1-3.2.2, sha256:aa814aba1c6b51c7ecf76c9b89ce562cef652e8ab2c2d6dc75848d2e2acbea4a — https://page-one.springer.com/pdf/preview/10.1007/978-0-387-88698-5_3"
+    - "Tse, Nonlife Actuarial Models (Cambridge, 2009), publisher preview, Contents pp.ix-x (PDF pp.11-12), sha256:f6d009afdd1776907db090b41b72dd5a76d0b5ba3f0ee42e8b07279d5763b404 — https://api.pageplace.de/preview/DT0400.9780511630231_A24404031/preview-9780511630231_A24404031.pdf"
+    - "Tse, Nonlife Actuarial Models, the author's own lecture slides for Chapter 8, §§8.1-8.4, sha256:8407bac9845c8175ce2e2dc0f807c31791a98c7649eaf61e31cddad04cfc38c0 — http://www.mysmu.edu/faculty/yktse/NAM/NAM_S8.pdf"
+    - "Tse, Nonlife Actuarial Models, the author's own lecture slides for Chapter 9, §§9.1-9.3, sha256:40eebe6032ec3d5f4d4c77655f66bec52ee819ef3b80d3e382abe4db101985a4 — http://www.mysmu.edu/faculty/yktse/NAM/NAM_S9.pdf"
+    - "James et al., An Introduction to Statistical Learning, 2nd ed. (CAS-hosted), fetched, unchanged since the October 2026 check of its sections, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "Goldburd, Khare, Tevet & Guller, GLMs for Insurance Rating, CAS Monograph 5, 2nd ed., fetched, unchanged since the October 2026 check of Ch.7, sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
+    - "Salis, Measures of Predictive Accuracy (CAS Study Note, November 2025), fetched, unchanged since the October 2026 check, sha256:e952ace6ea6cdc1bea50ffcd81e53227de836e9e7b58a85bb13e86885f67a010 — https://www.casact.org/sites/default/files/2026-01/MAS-II_Measures_of_Predictive_Accuracy_Study_Note-1.pdf"
+    - "West, Welch & Galecki, Linear Mixed Models, 3rd ed., publisher page, Table of Contents, sha256:1d4aa226cc38753da4f0fc78a4a4cb596fe1807f3e1c0228cdd043e946398bc0 — https://www.routledge.com/Linear-Mixed-Models-A-Practical-Guide-Using-Statistical-Software/West-Welch-Galecki/p/book/9781032019321"
   open_findings: 1
   open_critical: 0
   log: .verify/Exam MAS-II (CAS).md
@@ -124,7 +128,7 @@ The **Modern Actuarial Statistics II** exam is a 4-hour computer-based exam cove
 > Candidates should understand the basic applications of the [[ARIMA|Auto Regressive Integrated Moving Average]] ([[ARIMA]]) [[Time Series|time series]] model.
 > 
 > 1. Model relationships of current and [[Backward Shift Operator|past values]] of a [[Time Series|statistic/metric]]
->    - *Key concepts:* [[Autoregressive Model]] · [[Moving Average Model]] · [[Stationarity]] · [[Differencing]] · [[White Noise]] · [[Random Walk]] · [[Autocorrelation Function]] · [[Partial Autocorrelation Function]] · [[Correlogram]]
+>    - *Key concepts:* [[Autoregressive Model]] · [[Moving Average Model]] · [[Stationarity]] · [[Differencing]] · [[White Noise]] · [[Random Walk]] · [[Autocorrelation Function]] · [[Partial Autocorrelation Function]] · [[Correlogram]] · [[Cross-Correlation]]
 > 2. Understand the framework of [[ARIMA]] models (e.g., [[Deterministic and Stochastic Trend|trends]] and [[Seasonality|seasonality]])
 >    - *Key concepts:* [[Time Series Decomposition]]
 > 3. Calculate [[Deterministic and Stochastic Trend|trends]] and [[Seasonality|seasonality]] using [[Time Series|time series]] with [[Linear Regression|regression]] (e.g., [[Deterministic and Stochastic Trend|deterministic vs. stochastic trend]])

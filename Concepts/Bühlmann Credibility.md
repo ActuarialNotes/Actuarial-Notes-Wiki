@@ -1,15 +1,16 @@
 ---
 verification:
   status: verified
-  confidence: medium
+  confidence: high
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:748a5d5cd8686e4a474e317c096335a766a00b6f9bbcb743801680a39f8048cb
+  content_hash: sha256:53515a51bb1eab302c40a586bef3a670f7416d733c56a4fe92426412bcf401a7
   sources:
-    - "Frees et al., Loss Data Analytics (open text), Ch. 9 Experience Rating Using Credibility Theory, §§9.3–9.3.1, 9.5.3, sha256:35a840449990c8fda61687ebde4646508b6296ffac3daba18f0181eb2511fa36 — https://openacttexts.github.io/Loss-Data-Analytics/ChapCredibility.html"
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.12 pp.220-223 (PDF pp.232-235), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
-    - "Tse, Nonlife Actuarial Models (Cambridge 2009), publisher preview, Contents pp. ix–x (PDF pp.11–12), sha256:f6d009afdd1776907db090b41b72dd5a76d0b5ba3f0ee42e8b07279d5763b404 — https://api.pageplace.de/preview/DT0400.9780511630231_A24404031/preview-9780511630231_A24404031.pdf"
-    - "CAS Exam MAS-II Content Outline (Spring 2026, v06), p.2 Domain A, p.4 Tse, sha256:be575fe72a0b8f623beead203d96a94590d50967914c184baf7a4e619e122095 — https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf"
+    - "Tse, Nonlife Actuarial Models, the author's own lecture slides for Chapter 7, §§7.1-7.3, eqs. 7.3-7.35, pp.3-35, sha256:96925bcd1a6a8566e3e151f3d115b6f7dd3058d5e11a31c1607b34da53ed5b4c — http://www.mysmu.edu/faculty/yktse/NAM/NAM_S7.pdf"
+    - "Tse, Nonlife Actuarial Models, the author's own lecture slides for Chapter 8, §8.3, pp.31-45, 48-49, sha256:8407bac9845c8175ce2e2dc0f807c31791a98c7649eaf61e31cddad04cfc38c0 — http://www.mysmu.edu/faculty/yktse/NAM/NAM_S8.pdf"
+    - "Frees et al., Loss Data Analytics (open text), §§9.3, 9.3.1, 9.5.3, eqs. 9.7-9.8, sha256:35a840449990c8fda61687ebde4646508b6296ffac3daba18f0181eb2511fa36 — https://openacttexts.github.io/Loss-Data-Analytics/ChapCredibility.html"
+    - "Werner & Modlin, Basic Ratemaking, 5th ed. (CAS, 2016), Ch.12 pp.220-221 (PDF pp.232-233), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "CAS Exam MAS-II Content Outline (v06 2026_1_13), pp.2-4: Domain A tasks; Tse Chapters 6.1-6.3, 7.1-7.4, 8.1-8.2, 9.1-9.2, sha256:be575fe72a0b8f623beead203d96a94590d50967914c184baf7a4e619e122095 — https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf"
   open_findings: 0
   open_critical: 0
   log: ".verify/Concepts/Bühlmann Credibility.md"
@@ -28,7 +29,10 @@ With $n$ observations the credibility is
 
 > $$Z = \frac{n}{n + k}$$
 
-- $k = v/a$ is the Bühlmann credibility parameter.
+The Bühlmann credibility parameter $k$ is
+
+> $$k = \frac{v}{a} = \frac{\text{EPV}}{\text{VHM}}$$
+
 - $v$ is the [[Expected Value of Process Variance|expected value of the process variance]] (EPV).
 - $a$ is the [[Variance of Hypothetical Means|variance of the hypothetical means]] (VHM).
 

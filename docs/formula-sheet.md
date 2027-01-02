@@ -37,7 +37,9 @@ callout (an example, a trap) is not a formula box.
   Inflation on Exam FM (`isAnotherExams`, which the printed book uses too).
   Where only some of a page's sections are another exam's, `ANOTHER_EXAMS_SECTIONS` names those
   sections by objective and concept (2027-01-02): exposure curves and chain-ladder residuals are off
-  MAS-I, and the rest of each page stays on. The sheet on the exam those sections belong to keeps them.
+  MAS-I, excess complements, Harwayne's method and the copula choice are off MAS-II, and the rest of each page stays on. The sheet on the exam those sections belong to keeps them.
+- **A long formula breaks at its operators, never inside a bracket** that fits the column
+  (`lib/formulaBreaks.ts`): *P(N = 0)* stays whole.
 - **A formula says what it gives.** A bare expression (*e^β*) reads in its paragraph and not on a
   sheet, so its box names the quantity: *Relativity =*.
 - **A page with a critical issue open** (docs/verification.md) is left off, and the sheet names it.

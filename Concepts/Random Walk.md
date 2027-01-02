@@ -1,13 +1,16 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:0b2cee5cfc5b48967ea02a5282e0fb49d536ff98200a4f603337f3d23549953c
+  content_hash: sha256:a5cb04c6b7b6813b23e8e4a30d4a3b681ed8f4948518e3ff028556a1b9dfc7b2
   sources:
-    - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. (OTexts, open online text), §9.1 random walk and random walk with drift, Table 9.1, read 2026-10-18, sha256:35587d5a25830d81dcb41d6196d18eaee424556c40cae948bf52a5a1d1a79650 — https://otexts.com/fpp3/arima.html"
-    - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. (OTexts, open online text), §5.2 naive forecasts optimal for a random walk, §5.5 Table 5.2 naive h-step sd = sigma*sqrt(h), read 2026-10-18, sha256:d72117b50768eed014ba8ec8bc835940cdfa2b34ca7ec76b22ce2b0484877f9a — https://otexts.com/fpp3/toolbox.html"
+    - "White Noise and Random Walks - Part 1 – BYU-Idaho Time Series, random walk, covariance tσ², autocorrelation 1/√(1 + k/t), slowly falling correlogram (lesson notes that follow Cowpertwait & Metcalfe section by section), sha256:d869ecc6d09a6de21c160eca2715e54f1af5b3c23ae40aacf268cc06e857e7f0 — https://byuistats.github.io/timeseries/chapter_4_lesson_1.html"
+    - "White Noise and Random Walks - Part 2 – BYU-Idaho Time Series, differences are white noise; random walk with drift (lesson notes that follow Cowpertwait & Metcalfe section by section), sha256:a0ec9bdd7bb25541d79311fa146b675f617bd348932a19d558928a6bba922dfb — https://byuistats.github.io/timeseries/chapter_4_lesson_2.html"
+    - "Cowpertwait & Metcalfe, Introductory Time Series with R (Springer, 2009), publisher's free chapter preview, p.138: ∇x_t = w_t, sha256:e18e5cf802be378a9843b9a9419c2a435a8be1ccf95f26e73e877a206b41b641 — https://page-one.springer.com/pdf/preview/10.1007/978-0-387-88698-5_7"
+    - "Wang (University of South Carolina), STAT 720 Time Series notes, pp.12, 22: random walk with drift, mean δt, covariance min(t, t+h)σ², sha256:38231699290fcf695e635e5bca31f19bedfdd7d2466afd1bb75aa8f93762a1ad — https://people.stat.sc.edu/wang528/Stat%20720/STAT720%20Notes.pdf"
+    - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. (OTexts, open online text), Table 5.2: naive forecast SD σ√h, read 2027-01-02, sha256:c8689247b16c40ad8c63fecc40649839a98528b7ef425ce87e3737d2ea8974fc — https://otexts.com/fpp3/toolbox.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Random Walk.md
@@ -25,9 +28,23 @@ It is an [[Autoregressive Model|AR(1)]] model with coefficient $\alpha_1 = 1$, w
 
 With $x_0$ fixed, the variance is
 
-> $$\text{Var}(x_t) = t\sigma^2$$
+> $$
+> \begin{aligned}
+> & \text{Var}(x_t) = t\sigma^2 \\
+> & \text{for a fixed } x_0
+> \end{aligned}
+> $$
 
-The variance grows with $t$, so a random walk is not [[Stationarity|stationary]]. It wanders, with no mean to return to, and its sample [[Autocorrelation Function|autocorrelations]] start near 1 and decay very slowly.
+and the autocorrelation between $x_t$ and $x_{t+k}$ is
+
+> $$
+> \begin{aligned}
+> & \rho_k(t) = \frac{1}{\sqrt{1 + k/t}} \\
+> & \text{for a fixed } x_0
+> \end{aligned}
+> $$
+
+The variance grows with $t$ and the autocorrelation depends on it, so a random walk is not [[Stationarity|stationary]]. It wanders, with no mean to return to, and its sample [[Autocorrelation Function|autocorrelations]] start near 1 and decay very slowly.
 
 > [!example]- A random walk starts at $x_0 = 100$, and its white noise has variance $\sigma^2 = 4$. What are the mean and standard deviation of $x_{25}$? {Example}
 > - Each white noise term has mean zero, so $E[x_{25}] = 100$.

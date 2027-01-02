@@ -1,12 +1,14 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:8ea5fa3daa42a8e1e82b653f1c6880fbce8abf4a85a2032e7ee5a31a589f8696
+  content_hash: sha256:91fe13cb14dfd335b1c1abcb002fa68fc59178a3ee5e5313fe10841ef668b72c
   sources:
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021, CAS-hosted copy), §12.4 opening p.517 (PDF 523); §12.4.3 Small Decisions, Validating the Clusters, Other Considerations, A Tempered Approach pp.530-532 (PDF 536-538), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §12.4, eq. 12.16, §12.4.2-12.4.3, PDF pp.522-538; §12.5.3, PDF p.547, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. 2016), Ch. 11 'Clustering' (PDF p.203), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf"
+    - "CAS Exam MAS-II Content Outline 2026, Domain C tasks 5-9 (PDF p.3) and James ch. 10 and 12 in the text references (PDF p.4), sha256:be575fe72a0b8f623beead203d96a94590d50967914c184baf7a4e619e122095 — https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Clustering.md
@@ -32,7 +34,19 @@ For the same number of clusters the two methods need not give the same clusters,
 
 ## Dissimilarity and scaling
 
-Clustering needs a dissimilarity measure between observations, usually Euclidean distance, sometimes a correlation-based distance. When the variables are left on their raw scales, the distance is dominated by the variable with the largest numeric spread, so that variable drives the clusters. Standardizing each variable to standard deviation one gives every variable equal weight. Whether to standardize depends on the application, and it is advisable when the variables are measured in different units.
+Clustering needs a dissimilarity measure between observations, usually Euclidean distance, sometimes a correlation-based distance. The Euclidean distance between observations $i$ and $i'$ on $p$ variables is
+
+> $$\text{Euclidean: } d_{ii'} = \sqrt{\sum_{j=1}^{p} (x_{ij} - x_{i'j})^2}$$
+
+- $x_{ij}$ is the value of variable $j$ for observation $i$.
+
+A correlation-based distance is
+
+> $$\text{Correlation-based: } d_{ii'} = 1 - r_{ii'}$$
+
+- $r_{ii'}$ is the correlation between observations $i$ and $i'$, taken across the $p$ variables.
+
+When the variables are left on their raw scales, the distance is dominated by the variable with the largest numeric spread, so that variable drives the clusters. Standardizing each variable to standard deviation one gives every variable equal weight. Whether to standardize depends on the application, and it is advisable when the variables are measured in different units.
 
 > [!example]- Two drivers are aged 30 and 60 and drive 12,000 and 12,500 miles a year. Which variable drives their Euclidean distance on the raw scales? {Example}
 > - The distance is $\sqrt{30^2 + 500^2} = 500.9$.

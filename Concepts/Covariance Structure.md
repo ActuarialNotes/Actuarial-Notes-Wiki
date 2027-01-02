@@ -1,12 +1,12 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:aca9678180f40f1f8df64d0341320e4f26b1f65686511284e71e60a96d447181
+  content_hash: sha256:31d730c9a218d1dda97b4ca027073d7fbb570dd4a53e4c549d058b849e7d1429
   sources:
-    - "SAS/STAT 13.1 User's Guide, Chapter 63: The MIXED Procedure (SAS Institute), Notation p.5236; Mixed Models Theory pp.5315-5316 (RANDOM intercept constrains the correlation to be positive, REPEATED CS leaves it unconstrained; Z is 3s x s, G is s x s), p.5322; Computational Issues pp.5352-5354 (boundary estimates, drop a zero variance component, Convergence Problems: PARMS initial values and grid search, rescaling); REPEATED GROUP= option; Example 63.5, sha256:bbde853def15e236149d167e1b35f191c5b2d002efd59792b75f5d22449a72a1 — https://support.sas.com/documentation/onlinedoc/stat/131/mixed.pdf"
+    - "SAS/STAT 13.1 User's Guide, Ch.63 The MIXED Procedure, Table 63.17 pp.5303-5304 (AR(1), CS, TOEP, TOEP(q), UN elements and parameter counts), p.5310 (TOEP(q) banded), pp.5314-5316 (V = ZGZ' + R; compound symmetry block; random intercept constrains the correlation to be positive), p.5322 (likelihood ratio test of covariance models), sha256:bbde853def15e236149d167e1b35f191c5b2d002efd59792b75f5d22449a72a1 — https://support.sas.com/documentation/onlinedoc/stat/131/mixed.pdf"
     - "Bates, Maechler, Bolker & Walker, Fitting Linear Mixed-Effects Models Using lme4, J. Stat. Softw. 67(1), 2015 (CC BY), Sections 1.1, 2.2-2.3 (Tables 2, 4), 3.4 (eqs. 30-41), 5.2, Appendix A.1 (unstructured 3x3 covariance of intercept and two slopes), pp.2-9, 16-17, 24-25, 34, 42, sha256:a9ae8934fbe46ac4c3a6d333a75c2c815f9d2ed7725d7613ddce1d5a5244bbff — https://www.jstatsoft.org/index.php/jss/article/view/v067i01/946"
     - "Grace-Martin, When the Hessian Matrix Goes Wacky, The Analysis Factor ('run a marginal (aka population-averaged) model instead of a mixed model ... using a Repeated statement instead of a Random statement'; rescaling; removing a random effect) — https://www.theanalysisfactor.com/wacky-hessian-matrix/"
   open_findings: 0
@@ -30,7 +30,7 @@ The common structures for $\mathbf{R}_i$ (or $\mathbf{D}$), for $n$ repeated mea
 | Scaled identity (independent) | $0$ | 1 |
 | Compound symmetry | one common covariance | 2 |
 | First-order autoregressive, AR(1) | $\sigma^2\rho^{\lvert j-k\rvert}$ | 2 |
-| Toeplitz (banded) | depends only on $\lvert j - k \rvert$ | $n$ |
+| Toeplitz | depends only on $\lvert j - k \rvert$ | $n$ |
 | Unstructured | each free | $n(n+1)/2$ |
 
 A scaled identity $\mathbf{R}_i = \sigma^2\mathbf{I}$ gives every residual the same variance and makes residuals of the same subject uncorrelated, with only $\sigma^2$ to estimate. Compound symmetry gives every pair of observations of a subject the same covariance. Under AR(1) the correlation at lag $k$ is $\rho^k$, so successive off-diagonals are $\sigma^2\rho$, $\sigma^2\rho^2$, and so on, and a positive $\rho$ makes every covariance positive. A banded structure has covariance depending only on lag but zero beyond a certain lag. An unstructured matrix imposes no pattern and estimates each variance and covariance.
@@ -40,6 +40,20 @@ A scaled identity $\mathbf{R}_i = \sigma^2\mathbf{I}$ gives every residual the s
 > - The lag-2 entry is 1, so the matrix is AR(1) with $\sigma^2 = 4$ and $\rho = 0.5$.
 
 For repeated trials on the same subject, residuals are expected to be correlated, so compound symmetry or AR(1) replaces the scaled identity.
+
+## Compound symmetry and AR(1) matrices
+
+For three repeated measures, the compound symmetry covariance matrix is
+
+> $$\mathbf{R}_i^{\text{CS}} = \begin{pmatrix} \sigma^2 + \sigma_1 & \sigma_1 & \sigma_1 \\ \sigma_1 & \sigma^2 + \sigma_1 & \sigma_1 \\ \sigma_1 & \sigma_1 & \sigma^2 + \sigma_1 \end{pmatrix}$$
+
+- $\sigma_1$ is the covariance of any two measures, and $\sigma^2 + \sigma_1$ is the variance of each.
+
+The AR(1) covariance matrix is
+
+> $$\mathbf{R}_i^{\text{AR(1)}} = \begin{pmatrix} \sigma^2 & \sigma^2\rho & \sigma^2\rho^2 \\ \sigma^2\rho & \sigma^2 & \sigma^2\rho \\ \sigma^2\rho^2 & \sigma^2\rho & \sigma^2 \end{pmatrix}$$
+
+- $\rho$ is the correlation of two measures one period apart.
 
 ## Random intercept and compound symmetry
 

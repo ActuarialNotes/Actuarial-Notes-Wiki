@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: medium
-  last_checked: 2026-12-29
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:c7204527b9a7a17aa4b6798b24bbbcb51ce4e8402096d992a93c93b326f2692a
+  content_hash: sha256:270c48fbb7f1740b2284a91c59edd949f32a98004cc390c41dc57229b23ffafd
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021, CAS-hosted copy), §3.2.2 eqs (3.23)-(3.24) and footnote 6, printed pp.76-77 (PDF pp.86-87); TSS and RSS, printed p.70 (PDF p.80), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
     - "Rodríguez, G., Lecture Notes on Generalized Linear Models (Princeton WWS 509), Ch.2 'Linear Models for Continuous Data', §2.3.3 Table 2.2 and order of entry, PDF pp.13-14; §2.5.4 Tables 2.7-2.8, PDF pp.24-25; §2.6.4 Table 2.12, PDF p.31; §2.8 analysis of covariance, PDF p.42, sha256:b9fae913696a54bb97a9a0f60cdddd8a5c72c9e9cf0451e503a0043d888edf1f — https://grodri.github.io/glms/notes/c2.pdf"
@@ -12,7 +12,7 @@ verification:
     - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision), §6.2.1 eq (17), F test, m - 1 parameters for m levels, printed pp.64-66 (PDF pp.74-76), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
     - "NIST/SEMATECH e-Handbook of Statistical Methods, §7.4.7 multiple comparisons after equality of means is rejected, sha256:6f38716a174792e2408d854f75eefadb292978ed3782fd08aeda1885e4f5fc08 — https://www.itl.nist.gov/div898/handbook/prc/section4/prc47.htm"
     - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06, 2026-06-29), Domain C tasks 4 and 7, PDF p.5, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/ANOVA.md
 ---
@@ -31,7 +31,7 @@ In both the sum of squares and the degrees of freedom columns, the regression an
 
 > $$F = \frac{(\text{TSS} - \text{RSS})/p}{\text{RSS}/(n - p - 1)}$$
 
-- Under $H_0$, $F$ has an [[F-Distribution|$F$ distribution]] with $p$ and $n - p - 1$ degrees of freedom.
+- Under $H_0$ and with normal errors, $F$ has an [[F-Distribution|$F$ distribution]] with $p$ and $n - p - 1$ degrees of freedom. Without normal errors this holds approximately when $n$ is large.
 
 $H_0$ is rejected at level $\alpha$ when $F$ exceeds the upper-$\alpha$ critical value of that distribution. Software output gives $p$ as the numerator degrees of freedom of $F$ and $n - p - 1$ as the residual degrees of freedom, from which $n$ follows.
 
@@ -48,7 +48,7 @@ One-way ANOVA tests whether the means of $J$ groups are equal. It is the regress
 > $$F = \frac{(\text{TSS} - \text{RSS})/(J - 1)}{\text{RSS}/(n - J)}$$
 
 - $\bar{y}_j$ is the mean of group $j$, and $n$ is the total number of observations.
-- Under $H_0$ that all the group means are equal, $F$ has an $F$ distribution with $J - 1$ and $n - J$ degrees of freedom.
+- Under $H_0$ that all the group means are equal, and with normal errors, $F$ has an $F$ distribution with $J - 1$ and $n - J$ degrees of freedom.
 
 When $H_0$ is rejected, [[Multiple Comparisons|multiple comparison]] procedures find which means differ. Adding a continuous covariate to the group indicators gives an [[Analysis of Covariance|analysis of covariance]].
 
@@ -68,7 +68,7 @@ To test whether $q$ of the coefficients of a model with $p$ predictors are all z
 > $$F = \frac{(\text{RSS}_0 - \text{RSS})/q}{\text{RSS}/(n - p - 1)}$$
 
 - $\text{RSS}_0$ is the residual sum of squares of the restricted model, and $\text{RSS}$ is that of the full model.
-- Under $H_0$, $F$ has an $F$ distribution with $q$ and $n - p - 1$ degrees of freedom.
+- Under $H_0$ and with normal errors, $F$ has an $F$ distribution with $q$ and $n - p - 1$ degrees of freedom.
 
 The overall test is the case $q = p$, in which the restricted model has only the intercept and $\text{RSS}_0 = \text{TSS}$. A sequential ANOVA table lists, for each predictor in the order it entered the model, the drop in RSS from adding it, so a predictor's row depends on the predictors entered before it.
 

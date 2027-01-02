@@ -4,16 +4,14 @@ verification:
   confidence: high
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e01b69994c377e3ab43849a1a9e23ee86f2584786827834a7ebe80d773cf4a00
+  content_hash: sha256:423699aefb502dec424f31216ec1c3082213c604e9d3138c2ecf6a9f5e8e1cdd
   sources:
-    - "Siegrist (randomservices.org), 3.6 Distribution and Quantile Functions, quantile of order p; F^{-1}(p) = min{x: F(x) >= p}; ordinary inverse when F strictly increasing; quantile of order 1/2 is a median, sha256:50c869a04cf2c1fdbb4816de5a7a594436951d2e00cadfa069d12a10d6bd7173 — https://www.randomservices.org/random/dist/CDF.html"
-    - "SOA Exam C tables (Loss Models Appendix A excerpts), A.3.3.1 Exponential VaR_p(X) = -θ ln(1-p), PDF p.11, sha256:cefc3286baa0150b6520455e76104589f1187622212efe05a600926d0bf14e0f — https://www.soa.org/globalassets/assets/files/edu/edu-2009-fall-exam-c-table.pdf"
-    - "SOA Exam P normal distribution table (rev. 4-29-21), z for Pr(Z<z) = 0.95 is 1.6449, PDF p.2, sha256:5dbd8a242813fe585c3eb085d32617ff14bcaa0517ca547b263e7b03541a8bcb — https://www.soa.org/globalassets/assets/files/edu/2021/p-1-table-rev-4-29-21.pdf"
-    - "Pishro-Nik, Introduction to Probability (probabilitycourse.com), 4.2.1 Uniform Distribution, uniform CDF (x-a)/(b-a), sha256:70d3cb92566364ebd351232d5d4cfab6fe10c11a3b08e09d736fee9f03e699a1 — https://www.probabilitycourse.com/chapter4/4_2_1_uniform.php"
-    - "Siegrist (randomservices.org), 3.7 Transformations of Random Variables, distribution of r(X) for strictly increasing r, sha256:827bba81a7f85933f2ba982a09155f5277f5ec19838e2ffe70ac0563a56aca69 — https://www.randomservices.org/random/dist/Transformations.html"
-    - "SOA Exam C tables (Loss Models Appendix A excerpts), Poisson p_k = e^{-λ} λ^k / k!, PDF p.14, sha256:cefc3286baa0150b6520455e76104589f1187622212efe05a600926d0bf14e0f — https://www.soa.org/globalassets/assets/files/edu/edu-2009-fall-exam-c-table.pdf"
-    - "SOA Probability Exam syllabus, November 2026, Topic 2 Univariate Random Variables, learning outcomes a)-f), PDF p.3, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
-    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), 3.7 Transformations: r strictly increasing ⇒ P(r(X) ≤ y) = F[r⁻¹(y)], read 2027-01-02, sha256:827bba81a7f85933f2ba982a09155f5277f5ec19838e2ffe70ac0563a56aca69 — https://www.randomservices.org/random/dist/Transformations.html"
+    - "Distribution and Quantile Functions, 3.6, quantile of order p, smallest x with F(x) ≥ p, median, sha256:50c869a04cf2c1fdbb4816de5a7a594436951d2e00cadfa069d12a10d6bd7173 — https://www.randomservices.org/random/dist/CDF.html"
+    - "Transformations of Variables, 3.7, strictly increasing transformations, sha256:827bba81a7f85933f2ba982a09155f5277f5ec19838e2ffe70ac0563a56aca69 — https://www.randomservices.org/random/dist/Transformations.html"
+    - "Uniform Distribution | Definition, 4.2.1, uniform CDF, sha256:25c2623e51a202f6d1bf03c9fb45163837d8f05ddfcac6aa6382c446a070d9ca — https://www.probabilitycourse.com/chapter4/4_2_1_uniform.php"
+    - "SOA Exam C tables, A.3.3.1 exponential (PDF p.11), Poisson (PDF p.14), sha256:cefc3286baa0150b6520455e76104589f1187622212efe05a600926d0bf14e0f — https://www.soa.org/globalassets/assets/files/edu/edu-2009-fall-exam-c-table.pdf"
+    - "The Normal Distribution, z = 1.6449 for 0.95, PDF p.2, sha256:5dbd8a242813fe585c3eb085d32617ff14bcaa0517ca547b263e7b03541a8bcb — https://www.soa.org/globalassets/assets/files/edu/2021/p-1-table-rev-4-29-21.pdf"
+    - "Topic 2, learning outcomes c and e, PDF p.3, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Percentile.md
@@ -29,7 +27,12 @@ A **Percentile** of a [[Random Variable|random variable]] $X$ is a value at or b
 
 When $F$ is continuous and strictly increasing, $x_p$ is the solution of
 
-> $$F(x_p) = p$$
+> $$
+> \begin{aligned}
+> & F(x_p) = p \\
+> & \text{for a continuous } F
+> \end{aligned}
+> $$
 
 The 50th percentile is the [[Median|median]]. Value at Risk at level $p$ is the $100p$th percentile of a loss.
 

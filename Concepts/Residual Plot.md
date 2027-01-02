@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: medium
-  last_checked: 2026-12-29
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:3078efbcbaf5472114fde0a40c6ab24a616ad7976423ea0c985987bbb6dd5bf2
+  content_hash: sha256:afafbc058c054d48a81543337621310f1aa457b8008dcb69f5257fc51b5665c7
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021, CAS-hosted copy; MAS-I reading), §3.3.3, printed pp.92-99 (PDF pp.102-109: residual plots, U-shape, funnel, outliers, missing predictor), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
     - "Shalizi, CMU 36-401 Modern Regression (Fall 2015), Lecture 20 'Outliers and Influential Points', §3 eq. 29, PDF p.12 (standardized residual; flat with constant variance when plotted), sha256:9c64986b7180e09c42899a5c904b88db69c16c1b7a7f099b7cc14834f30ad850 — https://www.stat.cmu.edu/~cshalizi/mreg/15/lectures/20/lecture-20.pdf"
@@ -15,7 +15,7 @@ verification:
     - "CAS Exam 7 Spring 2015, Q3 sample answers and examiners' report, PDF pp.40-41 (weighted residual; decreasing trend with claim size violates the variance assumption), sha256:b3ff9352d93b7aeaa7ffe531de52bc928e635bd72fae89247fb310580c99a568 — https://www.casact.org/sites/default/files/2021-03/15-7.pdf"
     - "Shapland, Using the ODP Bootstrap Model: A Practitioner's Guide (CAS Monograph 4, 2016), §5.1-5.2, printed pp.32-35 (PDF pp.40-43), sha256:51b072243c0fe839cd776d9dc77532c544e2d52e025a29610e1aaea2cff07abf — https://www.casact.org/sites/default/files/2021-03/7_Shapland.pdf"
     - "CAS Exam 7 Spring 2016, Q13 sample answers and examiner's report, PDF pp.68-69 (residual plots; features that call for a model adjustment, including the 45 degree line), sha256:e07f38dd81edc9715ef2528c1861e75c609c85b598b51b723d665cf63b745b84 — https://www.casact.org/sites/default/files/2021-03/16-7.pdf"
-    - "CAS Exam MAS-I Content Outline 2026 (the copy served on 2026-12-29), Domain C task 8, PDF p.5, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
+    - "R source, stats package, glm.R, residuals.glm, lines 920-924 (Pearson residual = (y - mu) sqrt(wts) / sqrt(variance(mu)), so the form without weights holds when every prior weight is 1), sha256:e55eae58b8146662bfe2e16728c4358af19a012f903641254a36cdb840bd5300 — https://raw.githubusercontent.com/wch/r-source/trunk/src/library/stats/R/glm.R"
   open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Residual Plot.md
@@ -58,7 +58,12 @@ If the model is right, the residuals scatter randomly in a band of constant widt
 
 The raw residuals of a [[Generalized Linear Model|GLM]] have a spread that depends on the mean, so a GLM's residual plot uses residuals scaled by the [[Variance Function|variance function]] $V(\mu)$. The Pearson residual is
 
-> $$r_i^P = \frac{y_i - \hat{\mu}_i}{\sqrt{V(\hat{\mu}_i)}}$$
+> $$
+> \begin{aligned}
+> & r_i^P = \frac{y_i - \hat{\mu}_i}{\sqrt{V(\hat{\mu}_i)}} \\
+> & \text{for prior weights of 1}
+> \end{aligned}
+> $$
 
 - $\hat{\mu}_i$ is the fitted mean of observation $i$.
 

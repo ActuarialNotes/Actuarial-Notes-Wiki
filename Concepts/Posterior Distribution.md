@@ -1,16 +1,18 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
-  last_checked_by: agent:checker-tse
-  content_hash: sha256:936109ea7bc354c6ed8c6e6b1aac7b7e1c061fd8c2cdc47dfbf6e9317b684498
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:8a4a5dc8655a137ecafd6a64c1090ceb6efda3ee6194846689ef7f3283fe9514
   sources:
-    - "Frees et al., Loss Data Analytics (open text), Ch. 4 §4.4.2 Bayesian Model (improper prior) and Example 4.4.5 (uniform prior on an interval), sha256:c5fe1ff26cec4dee6f8bcc285b75c840202c947246f7b5d5598f9b837ccad021 — https://openacttexts.github.io/Loss-Data-Analytics/ChapModelSelection.html"
-    - "Gelman et al., Bayesian Data Analysis, 3rd ed., author-hosted non-commercial electronic edition, §2.1 p.30, §2.8 pp.51–53, §4.1 pp.85–86, §4.3 p.90, sha256:246f7d34daad4971d40fa247f1045bf3fce4f912dcea9b4267b161ee7a70b306 — https://sites.stat.columbia.edu/gelman/book/BDA3.pdf"
-    - "Frees et al., Loss Data Analytics (open text), Ch. 9 Experience Rating Using Credibility Theory, Ch. 9 §§9.2–9.6, sha256:35a840449990c8fda61687ebde4646508b6296ffac3daba18f0181eb2511fa36 — https://openacttexts.github.io/Loss-Data-Analytics/ChapCredibility.html"
-    - "Frees et al., Loss Data Analytics (open text), Appendix B, §16.3 Conjugate Distributions, sha256:66a757e0d3dfdac6e4196cd9458ad437bb4ea690dca28797e4c1fe403c5f9e92 — https://openacttexts.github.io/Loss-Data-Analytics/CAppB.html"
-    - "CAS Exam MAS-II Content Outline 2026, p.2 Domain A; p.4 Tse Chs 6.1–6.3, 7.1–7.4, 8.1–8.2, 9.1–9.2, sha256:babf0548b7d674e02d2cffdaee11e5063f8e8c03b3461b8ba2bdfdbc0f90ea1b — https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf"
+    - "Tse, Nonlife Actuarial Models, the author's own lecture slides for Chapter 8, §§8.1-8.1.3, eqs. 8.1-8.18, pp.3-23, sha256:8407bac9845c8175ce2e2dc0f807c31791a98c7649eaf61e31cddad04cfc38c0 — http://www.mysmu.edu/faculty/yktse/NAM/NAM_S8.pdf"
+    - "Frees et al., Loss Data Analytics (open text), §§4.4.1-4.4.4, Example 4.4.5, sha256:c5fe1ff26cec4dee6f8bcc285b75c840202c947246f7b5d5598f9b837ccad021 — https://openacttexts.github.io/Loss-Data-Analytics/ChapModelSelection.html"
+    - "Frees et al., Loss Data Analytics (open text), §9.5, sha256:35a840449990c8fda61687ebde4646508b6296ffac3daba18f0181eb2511fa36 — https://openacttexts.github.io/Loss-Data-Analytics/ChapCredibility.html"
+    - "Frees et al., Loss Data Analytics (open text), §16.3, sha256:66a757e0d3dfdac6e4196cd9458ad437bb4ea690dca28797e4c1fe403c5f9e92 — https://openacttexts.github.io/Loss-Data-Analytics/CAppB.html"
+    - "Mahler & Dean, Credibility, ch. 8 of Foundations of Casualty Actuarial Science, 4th ed., §5.3, pp.8-100 to 8-102, sha256:bccdb7968ae276e041bf7f6eb5aea3aea473f1dc7739bc64352419c8a6a0f3c5 — https://www.soa.org/globalassets/assets/files/edu/c-21-01.pdf"
+    - "Gelman et al., Bayesian Data Analysis, 3rd ed. (author-hosted edition), §2.1 p.30, §2.8 pp.52-53, §4.1 pp.85-86, §4.3 p.90, sha256:246f7d34daad4971d40fa247f1045bf3fce4f912dcea9b4267b161ee7a70b306 — https://sites.stat.columbia.edu/gelman/book/BDA3.pdf"
+    - "CAS Exam MAS-II Content Outline (v06 2026_1_13), pp.2-4: Domain A tasks; Tse Chapters 6.1-6.3, 7.1-7.4, 8.1-8.2, 9.1-9.2, sha256:be575fe72a0b8f623beead203d96a94590d50967914c184baf7a4e619e122095 — https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Posterior Distribution.md
@@ -91,7 +93,12 @@ Outside its support the posterior is zero, because the prior is a factor of the 
 
 A prior is improper when its integral over the parameter space is infinite, so it cannot be normalised into a distribution. A constant density on the whole real line is one, and $q^{-1}(1-q)^{-1}$ on $(0, 1)$, the improper Beta$(0, 0)$ kernel, is another. The algebra still runs, but the result is a usable posterior only if it has a finite integral:
 
-> $$\int f(\mathbf{x} \mid \theta)\,\pi(\theta)\,d\theta < \infty$$
+> $$
+> \begin{aligned}
+> & \int f(\mathbf{x} \mid \theta)\,\pi(\theta)\,d\theta < \infty \\
+> & \text{for the posterior to be proper}
+> \end{aligned}
+> $$
 
 Whether it does depends on the data. With the Beta$(0, 0)$ prior and binomial data, the posterior is improper when every trial is a success or every trial is a failure. An improper posterior is not a probability distribution, so it has no posterior mean or any other summary to report.
 

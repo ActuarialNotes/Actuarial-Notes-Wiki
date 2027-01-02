@@ -1,13 +1,13 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:062182af08a4928ca5cafcf2e17c762ed1013b9d5d8dadfd90d062cbcda91b6f
+  content_hash: sha256:f6e0d121fdb2702d952ac969e22a35b143b35f3f2c539e6d8fbdbc74c7e231ec
   sources:
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §10.1-10.2, pp.404-410 (PDF 411-417); §10.7, pp.434-439 (PDF 441-446), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
-    - "Goodfellow, Bengio & Courville, Deep Learning (MIT Press 2016), author-hosted Ch.6 Deep Feedforward Networks, Ch.6 §7 weight decay; §6.4.1 universal approximation, sha256:14d53b99e734892233699b5814588592cb38a24c5437e811a012b135ba510ad2 — https://www.deeplearningbook.org/contents/mlp.html"
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §10.1-10.2, PDF pp.411-417; §10.6, PDF pp.439-440; §10.9.1, PDF pp.450-451, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "Goodfellow, Bengio & Courville, Deep Learning (MIT Press 2016), author-hosted Ch.6, §6.4.1 universal approximation, sha256:14d53b99e734892233699b5814588592cb38a24c5437e811a012b135ba510ad2 — https://www.deeplearningbook.org/contents/mlp.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Hidden Layer.md
@@ -39,11 +39,18 @@ The layer is hidden because the activations $A_k$ are never observed: they are n
 
 ## Number of weights
 
-A hidden layer of $K$ units fed by $p$ inputs has
+For a hidden layer of $K$ units fed by $p$ inputs, the number of weights, counting each unit's bias, is
 
-> $$K(p + 1)$$
+> $$\text{Weights into the layer} = K(p + 1)$$
 
-weights, counting each unit's bias. A quantitative output fed by the layer adds $K + 1$ more.
+A quantitative output fed by the layer adds $K + 1$ more, so a network with one hidden layer has in all
+
+> $$
+> \begin{aligned}
+> & \text{Weights} = K(p + 1) + (K + 1) \\
+> & \text{for one quantitative output}
+> \end{aligned}
+> $$
 
 > [!example]- A network takes 12 rating variables, has hidden layers of 16 and 8 units, and one output. How many weights does it have? {Example}
 > - The first hidden layer has $16(12 + 1) = 208$ weights.

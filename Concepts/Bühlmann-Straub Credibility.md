@@ -1,14 +1,15 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
-  last_checked_by: agent:checker-tse
-  content_hash: sha256:d160a49854b19fb5c7cc95570e9552d03805bc50e156439620298a27f88b06d9
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:b3969d8c8cd0d5a33b006bb923a6365d1a4cb497d12e51fc7ca70f429e36a351
   sources:
-    - "Frees et al., Loss Data Analytics (open text), Ch. 9 Experience Rating Using Credibility Theory, Ch. 9 §§9.2–9.6, sha256:35a840449990c8fda61687ebde4646508b6296ffac3daba18f0181eb2511fa36 — https://openacttexts.github.io/Loss-Data-Analytics/ChapCredibility.html"
-    - "Tse, Nonlife Actuarial Models (Cambridge 2009), publisher preview, Contents pp. ix–x (PDF pp.11–12), sha256:f6d009afdd1776907db090b41b72dd5a76d0b5ba3f0ee42e8b07279d5763b404 — https://api.pageplace.de/preview/DT0400.9780511630231_A24404031/preview-9780511630231_A24404031.pdf"
-    - "CAS Exam MAS-II Content Outline 2026, p.2 Domain A; p.4 Tse Chs 6.1–6.3, 7.1–7.4, 8.1–8.2, 9.1–9.2, sha256:babf0548b7d674e02d2cffdaee11e5063f8e8c03b3461b8ba2bdfdbc0f90ea1b — https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf"
+    - "Tse, Nonlife Actuarial Models, the author's own lecture slides for Chapter 7, §7.4, eqs. 7.36-7.57, pp.36-44, sha256:96925bcd1a6a8566e3e151f3d115b6f7dd3058d5e11a31c1607b34da53ed5b4c — http://www.mysmu.edu/faculty/yktse/NAM/NAM_S7.pdf"
+    - "Tse, Nonlife Actuarial Models, the author's own lecture slides for Chapter 9, §9.2, eqs. 9.2-9.47, pp.5-20, sha256:40eebe6032ec3d5f4d4c77655f66bec52ee819ef3b80d3e382abe4db101985a4 — http://www.mysmu.edu/faculty/yktse/NAM/NAM_S9.pdf"
+    - "Frees et al., Loss Data Analytics (open text), §9.4 (eqs. 9.9-9.10), §9.6.2, §9.6.4, sha256:35a840449990c8fda61687ebde4646508b6296ffac3daba18f0181eb2511fa36 — https://openacttexts.github.io/Loss-Data-Analytics/ChapCredibility.html"
+    - "CAS Exam MAS-II Content Outline (v06 2026_1_13), pp.2-4: Domain A tasks; Tse Chapters 6.1-6.3, 7.1-7.4, 8.1-8.2, 9.1-9.2, sha256:be575fe72a0b8f623beead203d96a94590d50967914c184baf7a4e619e122095 — https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf"
   open_findings: 0
   open_critical: 0
   log: ".verify/Concepts/Bühlmann-Straub Credibility.md"
@@ -53,7 +54,11 @@ The VHM estimate is
 
 > $$\hat{a} = \frac{\sum_{i=1}^{r} m_i\left(\bar{X}_i - \bar{X}\right)^2 - (r - 1)\hat{v}}{m - \frac{1}{m}\sum_{i=1}^{r} m_i^2}$$
 
-With these, $\hat{k} = \hat{v}/\hat{a}$, and each risk gets its own credibility $Z_i = m_i/(m_i + \hat{k})$. The overall mean is the average loss per exposure over all risks, not the plain average of the $\bar{X}_i$.
+With these, each risk gets its own credibility
+
+> $$Z_i = \frac{m_i}{m_i + \hat{k}}, \quad \hat{k} = \frac{\hat{v}}{\hat{a}}$$
+
+The overall mean is the average loss per exposure over all risks, not the plain average of the $\bar{X}_i$.
 
 > [!example]- What is each risk's credibility estimate? {Example}
 > Risk A has 100 exposures with mean 0.30, and risk B has 300 exposures with mean 0.10. The pooled EPV estimate is $\hat{v} = 0.6$.
@@ -65,3 +70,14 @@ With these, $\hat{k} = \hat{v}/\hat{a}$, and each risk gets its own credibility 
 > > - $\hat{k} = 0.6/0.016 = 37.5$.
 > > - $Z_A = 100/137.5 = 0.727$, so A's estimate is $0.727(0.30) + 0.273(0.15) = 0.259$.
 > > - $Z_B = 300/337.5 = 0.889$, so B's estimate is $0.889(0.10) + 0.111(0.15) = 0.106$.
+
+## Credibility-weighted overall mean
+
+With $\hat{\mu} = \bar{X}$, the credibility estimates of all the risks generally don't reproduce the total losses observed. They do when the overall mean is instead weighted by the credibilities:
+
+> $$\hat{\mu} = \frac{\sum_{i=1}^{r} Z_i\bar{X}_i}{\sum_{i=1}^{r} Z_i}$$
+
+> [!example]- Risks A and B have credibilities 0.727 and 0.889 and means 0.30 and 0.10. What is the credibility-weighted overall mean? {Example}
+> - It is $[0.727(0.30) + 0.889(0.10)]/(0.727 + 0.889) = 0.307/1.616 = 0.190$.
+> - With exposures of 100 and 300, the estimates are then $0.727(0.30) + 0.273(0.190) = 0.270$ and $0.889(0.10) + 0.111(0.190) = 0.110$.
+> - The total estimated losses are $100(0.270) + 300(0.110) = 60$, which equals the losses observed.

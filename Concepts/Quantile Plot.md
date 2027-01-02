@@ -1,13 +1,12 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
-  last_checked_by: agent:checker-islr-a
-  content_hash: sha256:a47a4f329733aa5b3a42ac2cd9a8373d3850765dfeb04eb955db19555dfcf593
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:5a0683adeff6e7c74a554063d50de76c1b0922a1007efaa2c6d1e8471baf4e05
   sources:
-    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed., §7.2 and §7.2.1 'Simple Quantile Plots' incl. the three criteria, printed pp.76-78 (PDF pp.86-88), §7.2.2, sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
-    - "Van Calster, McLernon, van Smeden, Wynants & Steyerberg, 'Calibration: the Achilles heel of predictive analytics', BMC Medicine 17:230 (2019), open access, PMC6912996, sections on overfitting and the calibration slope ('estimated risks are too extreme, i.e., too high ... at high risk and too low ... at low risk'), Europe PMC full-text XML sha256:c31e3eb24e490682a92af5c5ff1b197579a09122c867354392e9edce63c1ffaf — https://bmcmedicine.biomedcentral.com/articles/10.1186/s12916-019-1466-7"
+    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision), §6.1.1 p.62; §7.1-7.2.2 pp.75-79, sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Quantile Plot.md
@@ -52,7 +51,7 @@ A narrow range of predictions close to the average is no evidence of accuracy. E
 
 ## Between the null and saturated models
 
-A model that ranks nothing, the null model, has a flat plot at the overall mean, even though it is well calibrated on average. The saturated model is the most extreme, separating the actual values completely. A practical model's plot lies between the two, with predictions rising across the quantiles. A model can also rank well and be badly calibrated, its actuals rising but sitting above its predictions throughout.
+A model that ranks nothing, the null model, has a flat plot at the overall mean, even though it is well calibrated on average. The saturated model is the other extreme. It has as many predictors as records, so on the data it was fitted to it separates the actual values completely, but it is overfitted and of no use on new data. A practical model's plot lies between the two, with predictions rising across the quantiles. A model can also rank well and be badly calibrated, its actuals rising but sitting above its predictions throughout.
 
 ## Comparing two models
 

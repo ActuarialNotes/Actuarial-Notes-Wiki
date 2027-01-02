@@ -2005,6 +2005,12 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 - **2027-01-02, the quote guard (Phase R, step 2).** `publication_readiness.py --hold` fails a PR
   that takes a passage off a page when a ready exam's answerability record quotes it, lists the
   passages by page, and prints the commands that find them again. It holds P, FM and MAS-I. Exam 5 is next.
+- **2027-01-02, the MAS-II formula sheet complete (Phase R).** The sheet compared with every assigned
+  reading: 40-odd formulas added to the pages (ARMA(1, 1), the general MA, random slopes, the fixed
+  effects' *t* and *F*, a geometric count with a beta prior, BART), and conditions printed in their
+  boxes. Nine sections that belong to other exams are off it, and on paper no formula breaks inside a
+  bracket. Its stale pages were fact checked by agents that didn't write them, and so were the
+  MAS-I pages given a missing condition. Exams 5, 6C and 6U next, for the same check.
 - **2027-01-02, MAS-I ready again (Phase R).** `publication_readiness.py --check MAS-I`: 8 / 8. G7:
   its last six questions fact checked, no findings. G8: 17 questions run through `check-answerable`
   ($0.74), and 21 requirements quoted again from the pages as they read now, with no page edited.

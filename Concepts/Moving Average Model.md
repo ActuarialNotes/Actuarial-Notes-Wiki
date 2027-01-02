@@ -1,12 +1,14 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:0e9620f26a5b9a39fb6a55e04f1389f1f7a9b8349c2bd4267116d627cc20c2c2
+  content_hash: sha256:4c8605b32df105396ef8fed5e08650800579014567d09e71bcf8ea8423f9d3af
   sources:
-    - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. (OTexts, open online text), §9.4 Moving average models (definition, invertibility, MA(1) constraint), §9.5 identification, §9.8 MA(q) forecast variance, read 2026-10-18, sha256:35587d5a25830d81dcb41d6196d18eaee424556c40cae948bf52a5a1d1a79650 — https://otexts.com/fpp3/arima.html"
+    - "Cowpertwait & Metcalfe, Introductory Time Series with R (Springer, 2009), publisher's free chapter preview, p.122 eqs 6.1-6.3: MA(q) definition, variance σ²(1+β1²+…+βq²), ρ(k), sha256:f4dcd2cfc8e8414d9ef6445c8a00d2454b7f86dbdc935858c896b2bb59d7dba8 — https://page-one.springer.com/pdf/preview/10.1007/978-0-387-88698-5_6"
+    - "Moving Average (MA) Models – BYU-Idaho Time Series, MA(q) autocorrelation, invertibility theorem, ACF/PACF table (lesson notes that follow Cowpertwait & Metcalfe section by section), sha256:20f4f7c05781e8ace7a6718c9f22a05b4aac072488fc52c157e180e96714a387 — https://byuistats.github.io/timeseries/chapter_6_lesson_1.html"
+    - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. (OTexts, open online text), Ch.9 §9.4 invertibility limits, read 2027-01-02, sha256:b47f4229b3706c5257a99aeb8c1b13f89bd6cdb4d977b804f37f384911b67c7b — https://otexts.com/fpp3/arima.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Moving Average Model.md
@@ -29,6 +31,26 @@ An MA model is always [[Stationarity|stationary]], because a finite sum of white
 > - The future noise terms are forecast as 0.
 > - $\hat{x}_{t+1} = 50 + 0.4(-3) = 48.8$.
 > - $\hat{x}_{t+2} = 50$, because the shock at time $t$ has left the model after one period.
+
+## Variance and autocorrelation of an MA($q$) model
+
+With $\beta_0 = 1$, the variance of an MA($q$) model is
+
+> $$\text{Var}(x_t) = \sigma^2\sum_{i=0}^{q}\beta_i^2, \quad \beta_0 = 1$$
+
+and its autocorrelation at lag $k$ is
+
+> $$
+> \begin{aligned}
+> & \rho_k = \frac{\sum_{i=0}^{q-k}\beta_i\,\beta_{i+k}}{\sum_{i=0}^{q}\beta_i^2} \\
+> & \text{for } k = 1, \ldots, q \text{, and } 0 \text{ for } k > q
+> \end{aligned}
+> $$
+
+> [!example]- What are the autocorrelations of $x_t = w_t + 0.5w_{t-1} + 0.4w_{t-2}$? {Example}
+> - The sum of the squared coefficients is $1 + 0.25 + 0.16 = 1.41$.
+> - $\rho_1 = [1(0.5) + 0.5(0.4)]/1.41 = 0.7/1.41 = 0.496$.
+> - $\rho_2 = 1(0.4)/1.41 = 0.284$, and $\rho_k = 0$ beyond lag 2.
 
 ## The MA(1) model
 

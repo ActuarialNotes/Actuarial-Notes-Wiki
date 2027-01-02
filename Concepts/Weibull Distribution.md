@@ -4,10 +4,13 @@ verification:
   confidence: high
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:1c28ecb40cfd53823074fb4c45633d0df25080fccea5cafdd8b42b3a86acb1f0
+  content_hash: sha256:9da1c599247a038d22e98ceb27eeed4b46421a1403f0196445ef74a7073d2c86
   sources:
-    - "Siegrist, Random, special/Weibull, minimum of independent Weibull variables, sha256:d673ebeb4242d5daa56d213fd6245374f7ead872173ad01ad58e5e74ee4bc57f — https://www.randomservices.org/random/special/Weibull.html"
-  open_findings: 1
+    - "CAS Exam MAS-I Tables, A.3.2.3 Weibull, PDF p.12, sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
+    - "The Weibull Distribution, failure rate, quantile function, shape 1, minimum of n independent variables has scale b/n^(1/k), sha256:d673ebeb4242d5daa56d213fd6245374f7ead872173ad01ad58e5e74ee4bc57f — https://www.randomservices.org/random/special/Weibull.html"
+    - "Chapter 3 Modeling Loss Severity | Loss Data Analytics, Loss Data Analytics §3.2.3, hazard and tail by shape, sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
+    - "8.2.2.1. Probability plotting, §8.2.2.1, Weibull plot is linear in ln t with slope equal to the shape, sha256:6e4af176ceecae7f7bc500fb1f183b24e093bb89b343714320a6ed8ac2c92a83 — https://www.itl.nist.gov/div898/handbook/apr/section2/apr221.htm"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Weibull Distribution.md
 ---
@@ -82,7 +85,7 @@ If $X_1, \ldots, X_n$ are independent and each is Weibull with parameters $\thet
 > $$
 > \begin{aligned}
 > & \min X_i \text{ is Weibull with shape } \tau \\
-> & \text{and scale } \theta\,n^{-1/\tau}
+> & \text{and scale } \theta\,n^{-1/\tau} \text{, for i.i.d. } X_i
 > \end{aligned}
 > $$
 
@@ -95,5 +98,5 @@ This is the lifetime of a [[System Reliability|series system]] of $n$ identical 
 > > - The system's lifetime is Weibull with $\tau = 0.5$ and $\theta = 2{,}000 \times 4^{-2} = 125$.
 > > - The probability is $e^{-(500/125)^{0.5}} = e^{-2} = 0.1353$.
 
-> [!trap] Treating $\theta$ as a rate
+> [!trap] Leaving $\theta$ outside the power
 > In $F(x) = 1 - e^{-(x/\theta)^{\tau}}$, $\theta$ divides $x$ inside the power. With $\theta = 2{,}000$ and $\tau = 0.5$, $P(X > 5{,}000) = e^{-(5{,}000/2{,}000)^{0.5}} = 0.2057$, not $e^{-5{,}000^{0.5}/2{,}000} = 0.9653$.

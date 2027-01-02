@@ -1,16 +1,20 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-16
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:ef02ebefbc3cd2cb86c2c0cdc9b82ae5729f182494655cce0da9d7959f1ced3d
+  content_hash: sha256:84411e3c0960b03f721c7d81257b9ba95ce8a67dc22bcf2e2838455fd03bcbe8
   sources:
-    - "Mahler & Dean, Credibility, ch. 8 of Foundations of Casualty Actuarial Science, 4th ed. (CAS, 2001), prepublication copy, SOA study note C-21-01, §4.2-4.3 (pp. 8-80 to 8-90) and §5.2-5.3 (pp. 8-95 to 8-104), sha256:bccdb7968ae276e041bf7f6eb5aea3aea473f1dc7739bc64352419c8a6a0f3c5 — https://www.soa.org/globalassets/assets/files/edu/c-21-01.pdf"
-    - "Verrall, Variance 1(1) 2007, Sections 1, 3, 5, 6.1 (pp. 53-60, 61-63, 65-66; PDF 1-8, 9-11, 13-14), sha256:da4a19ac50ec7756ad651c5632e73b71ff99f584d7db436772f94de1ec024506 — https://www.casact.org/sites/default/files/2021-03/7_Verrall.pdf"
-    - "Shapland, CAS Monograph 4 (2016), Sections 1, 3.2-3.4, 4.1.1, 5.5.1, 6, 6.1 (pp. 1-3, 8-19, 21-22, 41-49; PDF 9-11, 16-27, 29-30, 49-57), sha256:51b072243c0fe839cd776d9dc77532c544e2d52e025a29610e1aaea2cff07abf — https://www.casact.org/sites/default/files/2021-03/7_Shapland.pdf"
-    - "Meyers, Stochastic Loss Reserving Using Bayesian MCMC Models, 2nd ed., CAS Monograph 8 (2019), title/copyright and contents (PDF 1-5), Preface, Sections 1-12, References and Appendix, pp. 1-85 (PDF 11-98), sha256:3c01999f6c8a170dc412968658d4f7d673d637e74cb27d84b4173ea60532d2d1 — https://www.casact.org/sites/default/files/2021-02/08-Meyers.pdf"
-    - "Exam 7 Content Outline, Fall 2026, PDF pp.4-6, readings list and complete text references, sha256:be1833c4f35a9344e33b1c48336dca9724d6556890997b3d8715f9de709ca5ed — https://www.casact.org/sites/default/files/2026-03/Exam_7_CO_2026_Fall.pdf"
+    - "Tse, Nonlife Actuarial Models, the author's own lecture slides for Chapter 8, §8.1.2, eqs. 8.3, 8.12-8.18, pp.6, 15-18, sha256:8407bac9845c8175ce2e2dc0f807c31791a98c7649eaf61e31cddad04cfc38c0 — http://www.mysmu.edu/faculty/yktse/NAM/NAM_S8.pdf"
+    - "Tse, Nonlife Actuarial Models, the author's own lecture slides for Chapter 7, eq. 7.4, p.9, sha256:96925bcd1a6a8566e3e151f3d115b6f7dd3058d5e11a31c1607b34da53ed5b4c — http://www.mysmu.edu/faculty/yktse/NAM/NAM_S7.pdf"
+    - "Frees et al., Loss Data Analytics (open text), §4.4.1 and §4.4.3.2, sha256:c5fe1ff26cec4dee6f8bcc285b75c840202c947246f7b5d5598f9b837ccad021 — https://openacttexts.github.io/Loss-Data-Analytics/ChapModelSelection.html"
+    - "Mahler & Dean, Credibility, ch. 8 of Foundations of Casualty Actuarial Science, 4th ed., §§5.2-5.3, pp.8-97 to 8-104, sha256:bccdb7968ae276e041bf7f6eb5aea3aea473f1dc7739bc64352419c8a6a0f3c5 — https://www.soa.org/globalassets/assets/files/edu/c-21-01.pdf"
+    - "Verrall, Obtaining Predictive Distributions for Reserves Which Incorporate Expert Opinion, Variance 1(1), 2007, pp.59-62 (PDF pp.7-10), sha256:da4a19ac50ec7756ad651c5632e73b71ff99f584d7db436772f94de1ec024506 — https://www.casact.org/sites/default/files/2021-03/7_Verrall.pdf"
+    - "Shapland, Using the ODP Bootstrap Model, CAS Monograph 4 (2016), p.12 and footnotes 17-18 (PDF p.20), sha256:51b072243c0fe839cd776d9dc77532c544e2d52e025a29610e1aaea2cff07abf — https://www.casact.org/sites/default/files/2021-03/7_Shapland.pdf"
+    - "Meyers, Stochastic Loss Reserving Using Bayesian MCMC Models, 2nd ed., CAS Monograph 8 (2019), pp.1, 17-18 (PDF pp.11, 27-28), sha256:3c01999f6c8a170dc412968658d4f7d673d637e74cb27d84b4173ea60532d2d1 — https://www.casact.org/sites/default/files/2021-02/08-Meyers.pdf"
+    - "CAS Exam 7 Content Outline v.1, December 2026, readings, pp.3-5, sha256:e95df415e1a47597af75da3b67ebac19b46b7d188c2dc9bfc7f8704b48118c21 — https://www.casact.org/sites/default/files/2026-03/Exam_7_CO_2026_Fall.pdf"
+    - "CAS Exam MAS-II Content Outline (v06 2026_1_13), pp.2-4: Domain A tasks; Tse Chapters 6.1-6.3, 7.1-7.4, 8.1-8.2, 9.1-9.2, sha256:be575fe72a0b8f623beead203d96a94590d50967914c184baf7a4e619e122095 — https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Predictive Distribution.md
@@ -41,7 +45,12 @@ The prior predictive (or marginal) distribution uses the prior $\pi(\theta)$ in 
 
 It is the denominator of [[Bayes Theorem|Bayes' theorem]], and it describes a risk nothing is yet known about. Mixing over the unknown parameter adds variance: the Gamma-Poisson's Negative Binomial has the same mean as the Poisson but a larger variance, from the uncertainty of not knowing which risk was selected. By the law of total variance,
 
-> $$\mathrm{Var}(N) = E[\Lambda] + \mathrm{Var}(\Lambda)$$
+> $$
+> \begin{aligned}
+> & \mathrm{Var}(N) = E[\Lambda] + \mathrm{Var}(\Lambda) \\
+> & \text{for Poisson counts with mean } \Lambda
+> \end{aligned}
+> $$
 
 - $\Lambda$ is the Poisson mean of the risk selected.
 
@@ -58,9 +67,12 @@ It is the denominator of [[Bayes Theorem|Bayes' theorem]], and it describes a ri
 
 For Poisson counts and a gamma prior with shape $\alpha$ and scale $\beta$, the predictive distribution of next year's count is negative binomial with the posterior gamma's parameters in place of the prior's:
 
-> $$r = \alpha + \sum x_i$$
-
-> $$\beta^* = \frac{\beta}{1 + n\beta}$$
+> $$
+> \begin{aligned}
+> & X_{n+1} \mid \mathbf{x} \sim \text{Negative binomial}(r,\ \beta^*) \\
+> & r = \alpha + \sum x_i, \quad \beta^* = \frac{\beta}{1 + n\beta}
+> \end{aligned}
+> $$
 
 Beta-Bernoulli and normal-normal are other [[Conjugate Prior|conjugate pairs]] with predictive distributions in closed form.
 

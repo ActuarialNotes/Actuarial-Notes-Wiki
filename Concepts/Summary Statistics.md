@@ -1,8 +1,8 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-10
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
   content_hash: sha256:7a8010ee4c22988bb6a10514df6b9638aae5304546870fa015023c93feef805a
   sources:
@@ -12,6 +12,7 @@ verification:
     - "Bates, Maechler, Bolker & Walker, Fitting Linear Mixed-Effects Models Using lme4 (vignette), PDF p.35 (refit with ML for models differing in fixed effects), sha256:60474d07bdb3a511f804a6cd2e73494fd8eb5713f532e2382f69c5dea2e8782e — https://cran.r-project.org/web/packages/lme4/vignettes/lmer.pdf"
     - "R documentation AIC {stats}, Description and Details (-2 logLik + k npar, k = log(n) for BIC), sha256:f55c97cef5d53ab762953509b4e5c4da1e8891b8263ce021ef04dcb27c81b8df — https://stat.ethz.ch/R-manual/R-devel/library/stats/html/AIC.html"
     - "Bolker et al., GLMM FAQ, LRT on the boundary: p-value approx. twice as large in the single-variance case (Pinheiro and Bates 2000), sha256:53ab8a0c586ae5893841de85a84585e1cb46e79852c7c349c9e5bedb5c63d231 — https://bbolker.github.io/mixedmodels-misc/glmmFAQ.html"
+    - "SAS/STAT 13.1 User's Guide, Ch.63 The MIXED Procedure, pp.5322-5323: likelihood ratio test, boundary, ML for fixed effects, sha256:bbde853def15e236149d167e1b35f191c5b2d002efd59792b75f5d22449a72a1 — https://support.sas.com/documentation/onlinedoc/stat/131/mixed.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Summary Statistics.md

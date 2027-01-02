@@ -15429,7 +15429,7 @@
      "places": [
       {
        "page": "Percentile",
-       "quote": "When $F$ is continuous and strictly increasing, $x_p$ is the solution of … $$F(x_p) = p$$"
+       "quote": "When $F$ is continuous and strictly increasing, $x_p$ is the solution of … & F(x_p) = p \\\\"
       },
       {
        "page": "Percentile",

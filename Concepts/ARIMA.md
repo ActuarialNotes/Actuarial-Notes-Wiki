@@ -1,13 +1,17 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:272029b4cdde0eb92481190c4ad8547be783fa51ecd6a88e76f32fee5cb5e888
+  content_hash: sha256:2db46ee9535ee2c2729a487b276886b37388526399141707ba4c408fd9b6db93
   sources:
-    - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. (OTexts, open online text), Ch.9 §9.1 (differencing), §9.2 (backshift), §9.3-9.5 (AR, MA, ARIMA definition, Table 9.1 special cases, ACF/PACF identification), §9.9 (seasonal ARIMA), read 2026-10-18, sha256:35587d5a25830d81dcb41d6196d18eaee424556c40cae948bf52a5a1d1a79650 — https://otexts.com/fpp3/arima.html"
-    - "NIST/SEMATECH e-Handbook of Statistical Methods (public domain), 6.4.4.6 Box-Jenkins Model Identification, sha256:f6bec26320777b285bb8a39e47608912daa869d9303a23d4d47dc3f5678e8ee7 — https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc446.htm"
+    - "Bingham (Imperial College), SMF Lecture 10, ARMA processes, pp.1-3: ARMA(1,1) γ0 = σ²(1+2φθ+θ²)/(1−φ²) and ρ_τ = φ^(τ−1)(φ+θ)(1+φθ)/(1+2φθ+θ²) for τ ≥ 1, |φ| < 1, sha256:1e9084f2d6aee00c5acccba8575336d3bff3496968a490812b24fa72ca906395 — https://www.ma.ic.ac.uk/~bin06/SMF/2016/2015/2011/smfl10.pdf"
+    - "Seasonal ARIMA Models – BYU-Idaho Time Series, seasonal ARIMA definition and special cases (lesson notes that follow Cowpertwait & Metcalfe section by section), sha256:4a3493f77aba749a9fe2410ab6c493d9fa174cb2b0aacc19c9f9ef15097ff03c — https://byuistats.github.io/timeseries/chapter_7_lesson_2.html"
+    - "Introduction to Non-stationary Models and Differencing – BYU-Idaho Time Series, ARIMA(p,d,q) definition (lesson notes that follow Cowpertwait & Metcalfe section by section), sha256:bfeab49cbef462eb4d183a1e77b3b0874dd7f735921661b7822809acc7fd7259 — https://byuistats.github.io/timeseries/chapter_7_lesson_1.html"
+    - "Autoregressive Moving Average (ARMA) Models – BYU-Idaho Time Series, ARMA definition, stationarity, invertibility, ACF/PACF table (lesson notes that follow Cowpertwait & Metcalfe section by section), sha256:4bb7a86c62bb1bcb9a875270bd2c488b5c4384532c8c36f2ce5fc564b649cc1a — https://byuistats.github.io/timeseries/chapter_6_lesson_2.html"
+    - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. (OTexts, open online text), Ch.9 §9.5 ARIMA special cases and order identification, read 2027-01-02, sha256:b47f4229b3706c5257a99aeb8c1b13f89bd6cdb4d977b804f37f384911b67c7b — https://otexts.com/fpp3/arima.html"
+    - "6.4.4.6. Box-Jenkins Model Identification, p.1: slow ACF decay, differencing, choosing p and q, sha256:fb284aa9f1ef67b9886732830e084b0612736e6be45246993dfb48af47a5433d — https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc446.htm"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/ARIMA.md
@@ -39,6 +43,31 @@ An ARMA($p$, $q$) model is [[Stationarity|stationary]] if and only if every root
 > - The AR equation $1 - 0.9\mathbf{B} = 0$ has root $1/0.9 = 1.11$, outside the unit circle, so the model is stationary.
 > - The MA equation $1 + 1.5\mathbf{B} = 0$ has root $-1/1.5 = -0.67$, inside the unit circle, so the model is not invertible.
 
+## The ARMA(1, 1) model
+
+The ARMA(1, 1) model $x_t = \alpha x_{t-1} + w_t + \beta w_{t-1}$ with $|\alpha| < 1$ has variance and autocorrelation
+
+> $$
+> \begin{aligned}
+> & \text{Var}(x_t) = \sigma^2\,\frac{1 + 2\alpha\beta + \beta^2}{1 - \alpha^2} \\
+> & \text{for } x_t = \alpha x_{t-1} + w_t + \beta w_{t-1}, \ |\alpha| < 1
+> \end{aligned}
+> $$
+
+> $$
+> \begin{aligned}
+> & \rho_k = \alpha^{k-1}\,\frac{(\alpha + \beta)(1 + \alpha\beta)}{1 + 2\alpha\beta + \beta^2} \\
+> & \text{for } k \ge 1
+> \end{aligned}
+> $$
+
+After lag 1 the autocorrelation decays as in an AR(1) model, $\rho_k = \alpha\,\rho_{k-1}$.
+
+> [!example]- An ARMA(1, 1) model has $\alpha = 0.7$, $\beta = 0.5$ and $\sigma^2 = 1$. What are its variance, $\rho_1$ and $\rho_2$? {Example}
+> - $1 + 2\alpha\beta + \beta^2 = 1 + 0.7 + 0.25 = 1.95$.
+> - The variance is $1.95/(1 - 0.49) = 3.824$.
+> - $\rho_1 = (1.2)(1.35)/1.95 = 0.831$, and $\rho_2 = 0.7(0.831) = 0.582$.
+
 ## Identifying the orders
 
 1. Plot the series and its [[Correlogram|correlogram]]. A slowly decaying ACF means the series is not stationary: difference it, and count the differences as $d$.
@@ -55,4 +84,15 @@ An ARMA($p$, $q$) model is [[Stationarity|stationary]] if and only if every root
 
 ## Seasonal ARIMA
 
-A seasonal ARIMA($p$, $d$, $q$)($P$, $D$, $Q$)$_s$ model adds AR, differencing and MA terms at the seasonal lag $s$, such as $s = 12$ for monthly data, to model [[Seasonality|seasonality]].
+A seasonal ARIMA($p$, $d$, $q$)($P$, $D$, $Q$)$_s$ model adds AR, differencing and MA terms at the seasonal lag $s$, such as $s = 12$ for monthly data, to model [[Seasonality|seasonality]]:
+
+> $$\alpha_s(\mathbf{B}^s)\,\alpha(\mathbf{B})(1 - \mathbf{B}^s)^D(1 - \mathbf{B})^d x_t = \beta_s(\mathbf{B}^s)\,\beta(\mathbf{B})\,w_t$$
+
+- $\alpha_s(\mathbf{B}^s)$ is the seasonal AR polynomial, of order $P$ in $\mathbf{B}^s$.
+- $\beta_s(\mathbf{B}^s)$ is the seasonal MA polynomial, of order $Q$ in $\mathbf{B}^s$.
+- $(1 - \mathbf{B}^s)^D$ takes the seasonal difference $D$ times.
+
+> [!example]- What is the ARIMA(0, 1, 0)(0, 0, 1)$_{12}$ model with seasonal MA coefficient 0.6, written out? {Example}
+> - One difference and no other non-seasonal terms give $x_t - x_{t-1}$ on the left.
+> - The seasonal MA polynomial is $1 + 0.6\mathbf{B}^{12}$, which gives $w_t + 0.6w_{t-12}$ on the right.
+> - The model is $x_t = x_{t-1} + w_t + 0.6w_{t-12}$.

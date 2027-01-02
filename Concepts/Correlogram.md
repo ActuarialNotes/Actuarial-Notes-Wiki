@@ -1,15 +1,15 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
-  last_checked_by: agent:checker-ts
-  content_hash: sha256:0941c3ce83edf998f344264be1c6004b1b3aba96021b91eceea6b59b39b844cb
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:4790577ad392c68b93ad972f2ecfb1f78855a581e6c57806ab55a23b7de8b1ee
   sources:
-    - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. (OTexts, open online text), Ch. 2, §2.8 Autocorrelation (r_k formula; trended ACF large, positive, slowly decaying; seasonal peaks), §2.9 White noise (95% of spikes within ±1.96/√T), read 2026-10-31, sha256:9ac4109a793cf41388d4d737c2b457334d63fe527f8276ded8ebe829b8e1d72c — https://otexts.com/fpp3/acf.html"
-    - "Shumway & Stoffer, Time Series Analysis and Its Applications Using R, EZ Edition (CC BY-NC 4.0, version 2016.12.30), Property 1.2 (PDF p.24: white-noise sample ACF approx N(0,1/n), ±2/√n), §1.5 CCF Def. 1.5/1.11, §3.2 eqs (3.3), (3.9), (3.13) (PDF pp.57-61: φ(B)x_t = θ(B)w_t), §3.7 overdifferencing (PDF p.88), §3.9 Regression with Autocorrelated Errors (PDF pp.94-96), §5.2 Unit Root Testing (PDF p.161: DF null H0: φ = 1), sha256:a0fd39387167c0c6b618f4bd853e99782e418ba4679b42542a4fb664b4aa463d — http://www.math-evry.cnrs.fr/_media/members/aguilloux/enseignements/timeseries_light_free.pdf"
-    - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. (OTexts, open online text), Ch. 5, §5.4 Residual diagnostics, §5.5 prediction intervals (naïve σ√h), read 2026-10-31, sha256:3f114823a602e9008e8a85e0e7557e03e9c59232317d61304a8b02353e4e7016 — https://otexts.com/fpp3/residuals.html"
-    - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. (OTexts, open online text), Ch. 9, §9.1 unit-root tests, §9.2 Backshift notation, §9.3 AR(1) as MA(∞), §9.5 ARIMA in backshift form (eq. 9.2), roots outside unit circle, ACF/PACF patterns for AR/MA identification, §9.8 forecasting steps and prediction intervals, read 2026-10-31, sha256:5f778f68d8dcb368933b34ee303bb1bc883425b2da4a801a7d5622a98a7ffa47 — https://otexts.com/fpp3/backshift.html"
+    - "Dufour (McGill), Estimation of the mean and autocorrelations of a stationary process, p.5 §2.2 and p.6 Theorem 3.1 and §3.2: mean −(T−k)/(T(T−1)), E(r_1) = −1/T, normal approximation, sha256:d3799c9429201930714a93c83247320d6bfa7c320308699fb0ddddec63bb8a0b — https://www.jeanmariedufour.research.mcgill.ca/ResE/Dufour_2008_C_TS_Autocorrelations.pdf"
+    - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. (OTexts, open online text), §2.8 trend and seasonality in ACF plots; §2.9, read 2027-01-02, sha256:b1fe80c17d0a15c810296d9b276b38316f9b5e6fe51c6a02fb47e85d459ba83b — https://otexts.com/fpp3/graphics.html"
+    - "Exploration of Autocorrelation Concepts – BYU-Idaho Time Series, reading a correlogram (lesson notes that follow Cowpertwait & Metcalfe section by section), sha256:962c872f517f84ce974fa6efcafdb5282fe355fc22b96ac1f1734a6714827306 — https://byuistats.github.io/timeseries/chapter_2_lesson_3.html"
+    - "White Noise and Random Walks - Part 1 – BYU-Idaho Time Series, multiple testing in a correlogram (lesson notes that follow Cowpertwait & Metcalfe section by section), sha256:d869ecc6d09a6de21c160eca2715e54f1af5b3c23ae40aacf268cc06e857e7f0 — https://byuistats.github.io/timeseries/chapter_4_lesson_1.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Correlogram.md
@@ -19,7 +19,12 @@ A **Correlogram** is a plot of the sample autocorrelations $r_k$ of a [[Time Ser
 
 For a [[White Noise|white noise]] series of $n$ observations, $r_k$ is approximately normal with mean $-1/n$ and variance $1/n$, so the approximate 95% bounds are
 
-> $$-\frac{1}{n} \pm \frac{2}{\sqrt{n}}$$
+> $$
+> \begin{aligned}
+> & \text{95\% bounds for } r_k = -\frac{1}{n} \pm \frac{2}{\sqrt{n}} \\
+> & \text{for white noise}
+> \end{aligned}
+> $$
 
 For large $n$ the bounds are simply $\pm 2/\sqrt{n}$. If a question prints its own bounds, use the ones it gives.
 

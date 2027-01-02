@@ -1,14 +1,14 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:6a66254b52a307677471dd856b8c3b1a21e6537faf3032401b22f1ae5dbda0a2
+  content_hash: sha256:ba57606a970f4089401abd5bcc5f6280a918f3c10570101815023d96494f1f3a
   sources:
-    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed., Chapter 7, §7.1-7.3.1 incl. fn 17, pp.75-85 (PDF pp.85-95), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted, §4.4.2 pp.148-152 (Tables 4.4-4.7, Fig. 4.8) and §8.1.2 pp.336-338 (eqs 8.6-8.7); §2.2 pp.30, 37 (test MSE, test error rate), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
-    - "Salis, Measures of Predictive Accuracy, CAS Study Note for MAS-II (updated November 6, 2025), §§1-4, pp.1-12 (whole note), sha256:e952ace6ea6cdc1bea50ffcd81e53227de836e9e7b58a85bb13e86885f67a010 — https://www.casact.org/sites/default/files/2026-01/MAS-II_Measures_of_Predictive_Accuracy_Study_Note-1.pdf"
+    - "Salis, Measures of Predictive Accuracy, CAS Study Note for MAS-II (updated November 6, 2025), §4.2 pp.8-12, Tables 8-12, sha256:e952ace6ea6cdc1bea50ffcd81e53227de836e9e7b58a85bb13e86885f67a010 — https://www.casact.org/sites/default/files/2026-01/MAS-II_Measures_of_Predictive_Accuracy_Study_Note-1.pdf"
+    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision), §7.3.1 pp.82-85, incl. fn 17, sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §4.4.2 pp.150-152, Fig. 4.8, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/AUROC.md
@@ -38,7 +38,14 @@ A threshold above every predicted probability flags nothing and gives the point 
 
 The AUROC is the probability that the model gives a randomly chosen actual positive a higher score than a randomly chosen actual negative, a tie counting half. Grouping the observations by predicted value from highest to lowest, it is
 
-> $$\text{AUROC} = \frac{1}{2NP}\sum_{i=1}^{I} n_i\left(c_{i-1} + c_i\right)$$
+> $$
+> \begin{aligned}
+> & \text{AUROC} = \frac{1}{2NP}\sum_{i=1}^{I} n_i\left(c_{i-1} + c_i\right) \\
+> & \text{for groups from the highest score down,} \\
+> & n_i \text{ negatives in group } i \text{ and} \\
+> & c_i \text{ positives in groups 1 to } i
+> \end{aligned}
+> $$
 
 - $N$ and $P$ are the numbers of actual negatives and positives.
 - $n_i$ is the number of negatives in group $i$, and $c_i$ the cumulative number of positives through group $i$, with $c_0 = 0$.

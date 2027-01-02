@@ -1,12 +1,14 @@
 ---
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
   content_hash: sha256:29a603d30216f0c4e7fee17cf5301978142c107d79ce093278042b8a6235d606
-  sources: []
-  open_findings: 0
+  sources:
+    - "Shapland, Using the ODP Bootstrap Model: A Practitioner's Guide (CAS Monograph 4, 2016), §3.2 printed pp.11-14 (PDF pp.19-22), §4.1 formulas 4.4-4.5 printed p.21 (PDF p.29), §4.7.1 printed p.28 (PDF p.36), sha256:51b072243c0fe839cd776d9dc77532c544e2d52e025a29610e1aaea2cff07abf — https://www.casact.org/sites/default/files/2021-03/7_Shapland.pdf"
+    - "Shapland, Monograph 4 Errata, p.1 (formula 3.5: variance = phi m^z; number of parameters 2n - 1), sha256:0ed7707772c959ff87c1f424bcd5793af45b149edf3313ed5f157b82eb28efa8 — https://www.casact.org/sites/default/files/2021-02/Errata-ODP-Bootstrap-Monograph_4.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Pearson Residual.md
 ---

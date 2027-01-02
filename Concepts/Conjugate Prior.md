@@ -1,17 +1,19 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:fe9977690d95894206279725228df6f1653169730b28d228d15ef131a06350b1
+  content_hash: sha256:e3475bd78a56631a73221bc5598a0c32d12b867f69ca519adb6c8e4227b9c91c
   sources:
-    - "Frees et al., Loss Data Analytics (open text), Ch. 4, §4.4.4 Conjugate Distributions, sha256:c5fe1ff26cec4dee6f8bcc285b75c840202c947246f7b5d5598f9b837ccad021 — https://openacttexts.github.io/Loss-Data-Analytics/ChapModelSelection.html"
-    - "Frees et al., Loss Data Analytics (open text), Appendix B, §16.3 Conjugate Distributions, sha256:66a757e0d3dfdac6e4196cd9458ad437bb4ea690dca28797e4c1fe403c5f9e92 — https://openacttexts.github.io/Loss-Data-Analytics/CAppB.html"
-    - "Frees et al., Loss Data Analytics (open text), Ch. 9 Experience Rating Using Credibility Theory, Ch. 9 §§9.2–9.6, sha256:35a840449990c8fda61687ebde4646508b6296ffac3daba18f0181eb2511fa36 — https://openacttexts.github.io/Loss-Data-Analytics/ChapCredibility.html"
-    - "Tse, Nonlife Actuarial Models (Cambridge 2009), publisher preview, Contents pp. ix–x (PDF pp.11–12), sha256:f6d009afdd1776907db090b41b72dd5a76d0b5ba3f0ee42e8b07279d5763b404 — https://api.pageplace.de/preview/DT0400.9780511630231_A24404031/preview-9780511630231_A24404031.pdf"
-    - "CAS Exam MAS-II Content Outline 2026, p.2 Domain A; p.4 Tse Chs 6.1–6.3, 7.1–7.4, 8.1–8.2, 9.1–9.2, sha256:babf0548b7d674e02d2cffdaee11e5063f8e8c03b3461b8ba2bdfdbc0f90ea1b — https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf"
-  open_findings: 1
+    - "Tse, Nonlife Actuarial Models, the author's own lecture slides for Chapter 8, §8.2, eqs. 8.19-8.24, Table A.3, pp.24-30; §8.3, Examples 8.7-8.9, pp.31-45, sha256:8407bac9845c8175ce2e2dc0f807c31791a98c7649eaf61e31cddad04cfc38c0 — http://www.mysmu.edu/faculty/yktse/NAM/NAM_S8.pdf"
+    - "Frees et al., Loss Data Analytics (open text), §4.4.4, sha256:c5fe1ff26cec4dee6f8bcc285b75c840202c947246f7b5d5598f9b837ccad021 — https://openacttexts.github.io/Loss-Data-Analytics/ChapModelSelection.html"
+    - "Frees et al., Loss Data Analytics (open text), §16.3.2, sha256:66a757e0d3dfdac6e4196cd9458ad437bb4ea690dca28797e4c1fe403c5f9e92 — https://openacttexts.github.io/Loss-Data-Analytics/CAppB.html"
+    - "Frees et al., Loss Data Analytics (open text), §§9.5.1-9.5.3, sha256:35a840449990c8fda61687ebde4646508b6296ffac3daba18f0181eb2511fa36 — https://openacttexts.github.io/Loss-Data-Analytics/ChapCredibility.html"
+    - "Gelman et al., Bayesian Data Analysis, 3rd ed. (author-hosted edition), §2.5, eqs. 2.9-2.12, pp.39-42 (PDF pp.49-52), sha256:246f7d34daad4971d40fa247f1045bf3fce4f912dcea9b4267b161ee7a70b306 — https://sites.stat.columbia.edu/gelman/book/BDA3.pdf"
+    - "CAS Exam MAS-I Tables, Inverse gamma, A.3.2.2, PDF p.12, sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
+    - "CAS Exam MAS-II Content Outline (v06 2026_1_13), pp.2-4: Domain A tasks; Tse Chapters 6.1-6.3, 7.1-7.4, 8.1-8.2, 9.1-9.2, sha256:be575fe72a0b8f623beead203d96a94590d50967914c184baf7a4e619e122095 — https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Conjugate Prior.md
 ---
@@ -26,17 +28,22 @@ A **Conjugate Prior** is a prior distribution for a risk parameter that, combine
 | Bernoulli / Binomial | Beta$(a, b)$ | Beta$\left(a + \sum x_i,\; b + n - \sum x_i\right)$ | $a + b$ |
 | Normal$(\theta, \sigma^2)$ | Normal$(\mu, \tau^2)$ | Normal, precision-weighted | $\sigma^2/\tau^2$ |
 | Exponential, mean $\theta$ | Inverse gamma$(\alpha, \beta)$ | Inverse gamma$(\alpha + n,\; \beta + \sum x_i)$ | $\alpha - 1$ |
+| Geometric$(q)$ | Beta$(a, b)$ | Beta$\left(a + n,\; b + \sum x_i\right)$ | $a - 1$ |
 
 For the binomial, $n$ counts the Bernoulli trials.
 
 > [!idea] The idea
-> Every posterior mean in the table is linear in $\bar{x}$, so for a conjugate pair the [[Bühlmann Credibility|Bühlmann]] and Bayesian estimates are identical, not merely close.
+> For every pair in the table, the posterior mean of the expected observation is linear in $\bar{x}$, so the [[Bühlmann Credibility|Bühlmann]] and Bayesian estimates of it are identical, not merely close.
 
-The prior's parameters act like observations already seen. A gamma prior with shape $\alpha$ and scale $\beta$ behaves like $1/\beta$ exposures with $\alpha$ claims. Outside a conjugate pair the posterior generally has no closed form, and Bühlmann is a linear approximation to it.
+The prior's parameters act like observations already seen. A gamma prior with shape $\alpha$ and scale $\beta$ behaves like $1/\beta$ exposures with $\alpha$ claims. Outside a conjugate pair the posterior generally has no closed form, and the Bühlmann estimate is a linear approximation to the Bayesian premium.
 
 ## Poisson likelihood with a gamma prior
 
-For Poisson counts with mean $\lambda$, and a gamma prior with shape $\alpha$ and scale $\beta$, the posterior mean of $\lambda$ is
+For Poisson counts with mean $\lambda$, and a gamma prior with shape $\alpha$ and scale $\beta$, the posterior distribution of $\lambda$ is
+
+> $$\lambda \mid \mathbf{x} \sim \text{Gamma}\left(\alpha + \sum x_i,\ \frac{\beta}{1 + n\beta}\right)$$
+
+and its posterior mean is
 
 > $$E[\lambda \mid \mathbf{x}] = \left(\alpha + \sum x_i\right)\frac{\beta}{1 + n\beta}$$
 
@@ -52,7 +59,11 @@ It equals $Z\bar{x} + (1 - Z)\alpha\beta$ with $Z = n/(n + 1/\beta)$.
 
 ## Binomial likelihood with a beta prior
 
-For $n$ Bernoulli trials with $x$ successes, and a beta prior with parameters $a$ and $b$, the posterior is Beta$(a + x, b + n - x)$, with mean
+For $n$ Bernoulli trials with $x$ successes, and a beta prior with parameters $a$ and $b$, the posterior distribution is
+
+> $$q \mid x \sim \text{Beta}(a + x,\ b + n - x)$$
+
+with mean
 
 > $$E[q \mid x] = \frac{a + x}{a + b + n}$$
 
@@ -69,11 +80,20 @@ It equals $Z\bar{x} + (1 - Z)\frac{a}{a + b}$ with $Z = n/(n + a + b)$.
 
 For normal observations with mean $\theta$ and known variance $\sigma^2$, and a normal prior with mean $\mu$ and variance $\tau^2$, the posterior is normal with mean
 
-> $$E[\theta \mid \mathbf{x}] = Z\bar{x} + (1 - Z)\mu$$
+> $$
+> \begin{aligned}
+> & E[\theta \mid \mathbf{x}] = Z\bar{x} + (1 - Z)\mu \\
+> & \text{where } Z = \frac{n}{n + \sigma^2/\tau^2}
+> \end{aligned}
+> $$
 
-- $Z = n/(n + \sigma^2/\tau^2)$.
+- $Z$ is the Bühlmann credibility of the $n$ observations.
 
-The posterior variance is $(1/\tau^2 + n/\sigma^2)^{-1}$, so the precisions of the prior and the data add.
+The posterior variance is
+
+> $$\text{Var}(\theta \mid \mathbf{x}) = \left(\frac{1}{\tau^2} + \frac{n}{\sigma^2}\right)^{-1}$$
+
+The precisions of the prior and the data add.
 
 > [!example]- What is the posterior distribution of the mean? {Example}
 > Observations are normal with variance 100, and their mean has a normal prior with mean 50 and variance 25. Four observations average 60.
@@ -85,7 +105,11 @@ The posterior variance is $(1/\tau^2 + n/\sigma^2)^{-1}$, so the precisions of t
 
 ## Exponential likelihood with an inverse gamma prior
 
-For exponential claim sizes with mean $\theta$, and an inverse gamma prior with parameters $\alpha$ and $\beta$, the posterior is inverse gamma with parameters $\alpha + n$ and $\beta + \sum x_i$, with mean
+For exponential claim sizes with mean $\theta$, and an inverse gamma prior with parameters $\alpha$ and $\beta$, the posterior distribution is
+
+> $$\theta \mid \mathbf{x} \sim \text{Inverse gamma}\left(\alpha + n,\ \beta + \sum x_i\right)$$
+
+with mean
 
 > $$E[\theta \mid \mathbf{x}] = \frac{\beta + \sum x_i}{\alpha + n - 1}$$
 
@@ -98,3 +122,39 @@ The prior mean is $\beta/(\alpha - 1)$.
 > > - The prior mean is $3{,}000/3 = 1{,}000$.
 > > - The posterior mean is $(3{,}000 + 2{,}500)/(4 + 2 - 1) = 1{,}100$.
 > > - In credibility form, $k = 3$ and $Z = 2/5$, so $0.4(1{,}250) + 0.6(1{,}000) = 1{,}100$.
+
+The same model can be written with the exponential rate $\lambda = 1/\theta$. A gamma prior for $\lambda$ with shape $\alpha$ and scale $\beta$, where this $\beta$ is the reciprocal of the inverse gamma's, gives the posterior distribution
+
+> $$
+> \begin{aligned}
+> & \lambda \mid \mathbf{x} \sim \text{Gamma}\left(\alpha + n,\ \frac{\beta}{1 + \beta\sum x_i}\right) \\
+> & \text{for a Gamma}(\alpha,\ \text{scale } \beta) \text{ prior on the rate } \lambda
+> \end{aligned}
+> $$
+
+## Geometric likelihood with a beta prior
+
+For $n$ geometric counts with probability function $q(1 - q)^x$, $x = 0, 1, 2, \ldots$, and a beta prior for $q$ with parameters $a$ and $b$, the posterior distribution is
+
+> $$
+> \begin{aligned}
+> & q \mid \mathbf{x} \sim \text{Beta}\left(a + n,\ b + \sum x_i\right) \\
+> & \text{for } p(x) = q(1 - q)^x, \quad x = 0, 1, 2, \ldots
+> \end{aligned}
+> $$
+
+Given $q$, the mean count is $(1 - q)/q$. Its posterior mean is
+
+> $$E\left[\frac{1 - q}{q} \,\middle|\, \mathbf{x}\right] = \frac{b + \sum x_i}{a + n - 1}$$
+
+- $a > 1$, so that the prior mean $b/(a - 1)$ is finite.
+
+It equals $Z\bar{x} + (1 - Z)\frac{b}{a - 1}$ with $Z = n/(n + a - 1)$.
+
+> [!example]- What is the posterior mean count for this policyholder? {Example}
+> A geometric claim count has a beta prior for $q$ with $a = 4$ and $b = 2$. A policyholder has 1, 0 and 2 claims in three years.
+>
+> > [!answer]-
+> > - The posterior is Beta$(4 + 3, 2 + 3)$, which is Beta$(7, 5)$.
+> > - The posterior mean count is $5/(7 - 1) = 0.8333$.
+> > - With credibility, $Z = 3/(3 + 3) = 0.5$ and the prior mean is $2/3$, so the estimate is $0.5(1) + 0.5(0.6667) = 0.8333$.

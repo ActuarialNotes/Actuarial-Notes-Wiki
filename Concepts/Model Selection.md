@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: medium
-  last_checked: 2026-12-29
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:6376fc73a37b4e12c9d2a27804830febd2a362ca566e831586a57bde82058971
+  content_hash: sha256:11f09b277540edc09e4e4590892fb04ac2a2748aa1a6a05f116ceca67a08ef1a
   sources:
     - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), Domain C tasks 1, 2 and 7 (PDF p.5), sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
     - "CAS Exam MAS-II Content Outline 2026, Domain B (PDF p.2), sha256:be575fe72a0b8f623beead203d96a94590d50967914c184baf7a4e619e122095 — https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf"
@@ -17,6 +17,11 @@ verification:
     - "Venter, 'Tails of Copulas', PCAS LXXXIX (2002), pp.68-69 (copula separates marginals from dependence; same overall correlation, different tails; workers compensation and property correlated in the extreme tails only), pp.83-85 (R(z) = Pr(U > z | V > z); Gumbel and HRT R > 0, normal and Frank none in the limit), pp.91-94 (loss and expense), sha256:fd0251da893a2eddee0e67a44fe11fca86636686a81b3c14bac1815a4956dc06 — https://www.casact.org/sites/default/files/database/proceed_proceed02_02068.pdf"
     - "CAS Exam 7 Spring 2019, sample answers and examiner's report, Q20b, PDF p.89: HRT for lines generally uncorrelated, such as workers comp and homeowners, that are highly correlated in extreme events such as an earthquake, sha256:f6c6d52b71498f5c65eae5da824d1f74f31bf531f5059dcc64f0bfcf7c4b8416 — https://www.casact.org/sites/default/files/2021-03/19-7_0.pdf"
     - "Embrechts, McNeil & Straumann, 'Correlation and Dependency in Risk Management: Properties and Pitfalls', §4.4 PDF p.19: the Gaussian copula is asymptotically independent for ρ < 1, sha256:2705fc20f5bad0de8bf45ab6325cee27fe86f119b9919438a455c3393e6653cd — https://people.math.ethz.ch/~embrecht/ftp/pitfalls.pdf"
+    - "Baey & Kuhn, varTestnlme: variance components testing in mixed-effect models, sec.3.1 eqs.(10)-(12), PDF p.7: degrees of freedom of the chi-bar-square mixture when a variance is tested alone or with covariances, sha256:9a0d42aafe7cb6d3673aaf50e552efff621bf98980047882dfca7c07ebff9a47 — https://arxiv.org/pdf/2007.04791"
+    - "Newsom, Random Effects Likelihood Ratio Test Examples, Psy 526/626, Portland State Univ., pp.2-3: slope variance and intercept-slope covariance tested together use a chi-bar mixture, 5% critical value 5.14; slope variance alone, with no covariance, uses 2.706, sha256:b7fbf26a73b2d1f7557fdab88c2b45a085afcb71999edf6de53f35d03f6dc8dd — https://web.pdx.edu/~newsomj/mlrclass/ho_LR%20tests.pdf"
+    - "Saville & Herring, Testing Random Effects in the Linear Mixed Model Using Approximate Bayes Factors, sec.4.3: random intercept against random intercept and slope, 50:50 mixture of chi-square with 1 and 2 df, sha256:5837d845ec973e8b42c87edbda485aca730850d1cc7e78cc9231743315bd9219 — https://pmc.ncbi.nlm.nih.gov/articles/PMC3136354"
+    - "Maciak, NMST422 Longitudinal and Panel Data, Lecture 7 (Charles University), PDF p.20: H0 g12 = g21 = g22 = 0, LRT converges to a mixture of chi-square 1 and 2, sha256:4cb486ee83004a2b3cb1e142b59217d45ac28ac9b6eb5d63f5bb75ebc55bdc01 — https://www.karlin.mff.cuni.cz/~maciak/NMST422/l7.pdf"
+    - "SAS/STAT 13.1 User's Guide, Ch.63 The MIXED Procedure, pp.5322-5323: likelihood ratio test of covariance parameters, boundary mixture, ML for fixed effects, sha256:bbde853def15e236149d167e1b35f191c5b2d002efd59792b75f5d22449a72a1 — https://support.sas.com/documentation/onlinedoc/stat/131/mixed.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Model Selection.md
@@ -73,11 +78,25 @@ The family of an [[Extended Linear Model|extended linear model]] is chosen from 
 
 ## Testing a variance component
 
-In a [[Linear Mixed Model|linear mixed model]], whether a random effect is needed is tested with $H_0$ that its variance is 0. A variance cannot be negative, so the null value lies on the boundary of the parameter space, and the likelihood ratio statistic $w$ does not have the usual chi-squared distribution. For one variance component, it has a 50:50 mixture of a chi-squared distribution with 0 degrees of freedom and one with 1, and its p-value is
+In a [[Linear Mixed Model|linear mixed model]], whether a random effect is needed is tested with $H_0$ that its variance is 0. A variance cannot be negative, so the null value lies on the boundary of the parameter space, and the likelihood ratio statistic $w$ does not have the usual chi-squared distribution. For a variance tested alone, as for a model's only random effect or a second one uncorrelated with the first, it has a 50:50 mixture of a chi-squared distribution with 0 degrees of freedom and one with 1, and its p-value is
 
-> $$p = \tfrac{1}{2} P(\chi^2_1 \ge w)$$
+> $$
+> \begin{aligned}
+> & p = \tfrac{1}{2} P(\chi^2_1 \ge w) \\
+> & \text{for a variance tested alone}
+> \end{aligned}
+> $$
 
 - $\chi^2_1$ is a chi-squared random variable with 1 degree of freedom.
+
+For a second random effect correlated with the first, such as a random slope added to a random intercept, $H_0$ sets its variance and its covariance with the first to 0. The distribution is then a 50:50 mixture with 1 and 2 degrees of freedom, and the p-value is
+
+> $$
+> \begin{aligned}
+> & p = \tfrac{1}{2} P(\chi^2_1 \ge w) + \tfrac{1}{2} P(\chi^2_2 \ge w) \\
+> & \text{for a variance and one covariance}
+> \end{aligned}
+> $$
 
 The test rejects $H_0$, and selects the model with the random effect, when this p-value is below the significance level. The mixture applies only to a parameter on the boundary. Models whose fixed effects differ are compared with ML log-likelihoods, and models that differ only in their random effects or covariance structure may be compared with [[Restricted Maximum Likelihood|REML]] log-likelihoods.
 

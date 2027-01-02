@@ -1,13 +1,14 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:24b18e6b7c21b0d4b6081c4775547cefd430b9fdc23d9f44af4c60ed1093ad4e
+  content_hash: sha256:9e746861776438841f67f1c50d2460f10022646e4f05623c161c1c28de333698
   sources:
-    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed., Chapter 7, §7.1-7.3.1 incl. fn 17, pp.75-85 (PDF pp.85-95), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
-    - "Salis, Measures of Predictive Accuracy, CAS Study Note for MAS-II (updated November 6, 2025), §§1-4, pp.1-12 (whole note), sha256:e952ace6ea6cdc1bea50ffcd81e53227de836e9e7b58a85bb13e86885f67a010 — https://www.casact.org/sites/default/files/2026-01/MAS-II_Measures_of_Predictive_Accuracy_Study_Note-1.pdf"
+    - "Salis, Measures of Predictive Accuracy, CAS Study Note for MAS-II (updated November 6, 2025), §3.1 p.4, sha256:e952ace6ea6cdc1bea50ffcd81e53227de836e9e7b58a85bb13e86885f67a010 — https://www.casact.org/sites/default/files/2026-01/MAS-II_Measures_of_Predictive_Accuracy_Study_Note-1.pdf"
+    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision), §7.2-7.2.4 pp.76-81, sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
+    - "Minitab Support, 'Gain chart and Lift chart for CART Classification' (gain against percent of counts; slope-1 line is random; lift is gain over the random result), sha256:b59f41a8379288b53f0c1af9ab806bdc051d5d9b451e00430ef7c8624d6ded9b — https://support.minitab.com/minitab/help-and-how-to/statistical-modeling/predictive-analytics/how-to/cart-classification/interpret-the-results/all-statistics-and-graphs/gain-chart-and-lift-chart"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Lift.md
@@ -57,7 +58,7 @@ The measures of model lift are:
 
 1. The simple [[Quantile Plot|quantile plot]], judged on predictive accuracy, monotonicity and lift.
 2. The [[Double Lift Chart|double lift chart]], which compares two models directly.
-3. The loss ratio chart.
+3. The loss ratio chart, which sorts holdout data by predicted loss ratio into buckets of equal exposure and plots each bucket's actual loss ratio.
 4. The [[Gini Index|Gini index]], where a higher Gini index means greater lift.
 
 ## Gain chart

@@ -1,13 +1,14 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:124b01cc264272ce6f0f1f19a3b64f5d3cc83253068ccf86cf4e66a580991538
+  content_hash: sha256:cfb415c324bc4b13b581fbf93670595e603077be25ba2ebffecbcdfc6deda229
   sources:
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §8.2.1-8.2.3 and 8.2.5, printed pp.340-347, 351-352 (PDF pp.348-355, 359-360), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
-  open_findings: 1
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §8.2.1 pp.340-343, §8.2.2 p.344 (PDF pp.348-352), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "Hastie, Tibshirani & Friedman, The Elements of Statistical Learning, 2nd ed. (corrected 12th printing, 2017), authors' free PDF, §15.2 p.588 eq. (15.1), sha256:8d098d65cf53925ba0fc13a52a2790d48a32433223cbd876d0a527cd1afe2e0f — https://hastie.su.domains/ElemStatLearn/"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Bagging.md
 ---
@@ -20,7 +21,7 @@ verification:
 
 - $\hat{f}^{*b}$ is the tree fitted to the $b$th bootstrap sample.
 
-For classification, the bagged prediction is the majority vote of the $B$ trees. The trees are grown deep and unpruned, so each has low bias, and averaging cuts their variance while leaving the bias essentially unchanged. $B$ is not a tuning parameter: adding trees does not cause overfitting, because the error flattens as $B$ grows and never increases. $B$ is set large enough for the error to settle, often a few hundred trees.
+For classification, the bagged prediction is the majority vote of the $B$ trees. The trees are grown deep and unpruned, so each has low bias, and averaging cuts their variance while leaving the bias essentially unchanged. $B$ is not a tuning parameter: adding trees does not cause overfitting, because the error settles down as $B$ grows. $B$ is set large enough for the error to settle, often a few hundred trees.
 
 > [!example]- Which shows the larger improvement in test MSE? {Example}
 > An actuary bags 500 deep regression trees, and separately 500 ordinary least squares fits, on the same data.

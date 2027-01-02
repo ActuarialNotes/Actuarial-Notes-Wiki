@@ -1,10 +1,10 @@
 ---
 verification:
   status: verified
-  confidence: medium
-  last_checked: 2026-12-29
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:ca9df79f845fdd44e2dcac201f836b41136c961b79cc0c5fce782942af45094b
+  content_hash: sha256:f95cc11d5f919ed1c2b92b2d6d383178dc1a1e84317be9d35c59a9ff72efb397
   sources:
     - "CAS Exam MAS-I Tables (version 01/15/2018; handed out with the exam), Loss Models appendix: gamma A.3.2.1 PDF p.11; exponential A.3.3.1 PDF p.12; Poisson, geometric, binomial, negative binomial B.2.1.1-B.2.1.4 PDF p.15 (probabilities, means, variances), sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
     - "Daniel, Poisson processes (and mixture distributions), CAS Study Note (June 2008; MAS-I reading), Def. & Prop. 1.1 p.4 (Poisson), 1.20 p.11 (gamma: mean αθ, variance αθ², α = 1 is exponential, integer α is a sum of exponentials), 1.21 p.11 (negative binomial: rβ, rβ(1+β)), Example 1.22 p.12 (Poisson-gamma mixture), Fact 1.26 p.13 (nth event time gamma α = n, θ = 1/λ), sha256:e345451e9daae82b400aed77f2da0c96c361ed4fbdfd22456b8f711ca0d50888 — https://www.casact.org/sites/default/files/2021-03/MAS-I_Daniel_1.pdf"
@@ -16,7 +16,7 @@ verification:
     - "Johnson, GLM (Generalized Linear Model) #1 (2006), citing Dobson (2000) p.44, §1.3 pp.4-5: canonical form when a(y) = y; b(θ) is the natural parameter, sha256:936a522dfbdba3f8cda872d6179166e080a44ee30b056127045ec2cd8ea72c00 — https://pj.freefaculty.org/guides/stat/Regression-GLM/GLM1-Overview/GLM1-guide.pdf"
     - "Loss Data Analytics (Frees et al., open textbook), Appendix B §16.3.1: the linear exponential family (normal, binomial, Poisson, gamma and others) is the basis of generalized linear models, sha256:66a757e0d3dfdac6e4196cd9458ad437bb4ea690dca28797e4c1fe403c5f9e92 — https://openacttexts.github.io/Loss-Data-Analytics/CAppB.html"
     - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06, 2026-06-29), Domain C tasks 1-2 PDF p.5; text references PDF p.6, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
-  open_findings: 1
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Probability Distributions.md
 ---
@@ -77,9 +77,14 @@ The claim-size distributions, including the [[Weibull Distribution|Weibull]] and
 
 A distribution belongs to the [[Exponential Family|exponential family]] if its probability function can be written in the form
 
-> $$f(y; \theta) = \exp\left[a(y)\,b(\theta) + c(\theta) + d(y)\right]$$
+> $$
+> \begin{aligned}
+> & f(y; \theta) = \exp\left[a(y)\,b(\theta) + c(\theta) + d(y)\right] \\
+> & \text{with any other parameters known}
+> \end{aligned}
+> $$
 
-- $\theta$ is the parameter of the distribution.
+- $\theta$ is the one parameter of interest. Any other parameter, such as $\sigma^2$ for the normal or $\alpha$ for the gamma, is treated as known.
 - $a(y)$ and $d(y)$ are functions of $y$ alone, and $b(\theta)$ and $c(\theta)$ are functions of $\theta$ alone.
 
 The distribution is in canonical form when $a(y) = y$, and $b(\theta)$ is then its natural parameter. The binomial, Poisson, normal, exponential and gamma distributions are all in the exponential family, which is what makes them the response distributions of a [[Generalized Linear Model|generalized linear model]].

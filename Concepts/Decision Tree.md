@@ -1,13 +1,14 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:11e200bc86a8eb2bebf9d0f158c22cf5235a70626e75be88513a540dab9b5927
+  content_hash: sha256:e60435aa87e1bcd031ecd003c3b213cf3473a186da42d43f744316720bd2b5cb
   sources:
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021, CAS-hosted copy), §8.1.4 Advantages and Disadvantages of Trees, pp.339-340 (PDF 347-348), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
-  open_findings: 1
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §8.1.1-8.1.4 pp.327-340 (PDF pp.335-348), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "Hastie, Tibshirani & Friedman, The Elements of Statistical Learning, 2nd ed. (corrected 12th printing, 2017), authors' free PDF, §9.2.2 p.308, §15.2 p.588, sha256:8d098d65cf53925ba0fc13a52a2790d48a32433223cbd876d0a527cd1afe2e0f — https://hastie.su.domains/ElemStatLearn/"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Decision Tree.md
 ---
@@ -61,7 +62,7 @@ Disadvantages:
 1. They generally predict less accurately than other regression and classification approaches.
 2. They are non-robust: they have high variance, so a small change in the data can cause a large change in the final tree.
 
-[[Tree Ensemble|Tree ensembles]], such as [[Bagging|bagging]], [[Random Forest|random forests]] and [[Boosting|boosting]], combine many trees to reduce this variance.
+[[Tree Ensemble|Tree ensembles]], such as [[Bagging|bagging]], [[Random Forest|random forests]] and [[Boosting|boosting]], combine many trees to predict more accurately.
 
 > [!trap] Splits are axis-parallel
 > Each split uses one predictor, so every boundary between regions is a vertical or horizontal line in the predictor space. A class pattern divided by a diagonal line can only be approximated by a staircase of splits.

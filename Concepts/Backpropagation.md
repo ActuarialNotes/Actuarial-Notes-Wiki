@@ -1,14 +1,14 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
-  last_checked_by: agent:checker-islr-a
-  content_hash: sha256:1367b22684488c639deecd42dfd8c3df2ed560d57bef2638772b6ded28f0e553
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:a46d0d4235c20085e4a61e1522da06707150ccf857610582b390be4475eb2039
   sources:
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §10.1-10.2, printed pp.404-410 (PDF 411-417); §10.7 incl. eqs. (10.23)-(10.31), printed pp.434-439 (PDF 441-446), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
-    - "Goodfellow, Bengio & Courville, Deep Learning (MIT Press 2016), author-hosted Ch.6 §6.5 (back-propagation cost of the same order as forward propagation), sha256:14d53b99e734892233699b5814588592cb38a24c5437e811a012b135ba510ad2 — https://www.deeplearningbook.org/contents/mlp.html"
-    - "Goodfellow, Bengio & Courville, Deep Learning, author-hosted Ch.8 §8.3.1 SGD (learning rate too large: violent oscillations, cost increasing; too low: learning proceeds slowly), sha256:95f2810d0ab10e3934ad7dd858e816572b6a30893e7fca19163b211f6dfe91a1 — https://www.deeplearningbook.org/contents/optimization.html"
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §10.7 eqs. 10.23-10.31, PDF pp.441-445, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "Goodfellow, Bengio & Courville, Deep Learning (MIT Press 2016), author-hosted Ch.6, §6.5 (backward pass has the same cost as the forward pass), sha256:14d53b99e734892233699b5814588592cb38a24c5437e811a012b135ba510ad2 — https://www.deeplearningbook.org/contents/mlp.html"
+    - "Goodfellow, Bengio & Courville, Deep Learning, author-hosted Ch.8 §8.3.1 (learning rate too large: violent oscillations; too low: slow learning), sha256:95f2810d0ab10e3934ad7dd858e816572b6a30893e7fca19163b211f6dfe91a1 — https://www.deeplearningbook.org/contents/optimization.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Backpropagation.md
@@ -36,11 +36,11 @@ A learning rate that is too large makes the loss oscillate or diverge, and one t
 
 ## Forward and backward passes
 
-The forward pass computes each hidden unit's weighted combination and activation, then the output and the loss. The backward pass carries the derivative of the loss from the output back through each layer, reusing each layer's result for the one below. For a weight into hidden unit $k$, with $z_k$ the unit's weighted combination, the chain rule gives
+The forward pass computes each hidden unit's weighted combination and activation, then the output and the loss. The backward pass carries the derivative of the loss from the output back through each layer, reusing each layer's result for the one below. For observation $i$, with loss $R_i = \frac{1}{2}(y_i - f_\theta(x_i))^2$, and a weight into hidden unit $k$, with $z_{ik}$ the unit's weighted combination, the chain rule gives
 
-> $$\frac{\partial R}{\partial w_{kj}} = \frac{\partial R}{\partial A_k}\cdot\frac{\partial A_k}{\partial z_k}\cdot\frac{\partial z_k}{\partial w_{kj}}$$
+> $$\frac{\partial R_i}{\partial w_{kj}} = \frac{\partial R_i}{\partial A_k}\cdot\frac{\partial A_k}{\partial z_{ik}}\cdot\frac{\partial z_{ik}}{\partial w_{kj}}$$
 
-The backward pass costs about as much as the forward pass, which is what makes fitting a network with thousands of weights feasible.
+The gradient of $R$ is the sum of these over the observations. The backward pass costs about as much as the forward pass, which is what makes fitting a network with thousands of weights feasible.
 
 ## Gradient of an output weight
 

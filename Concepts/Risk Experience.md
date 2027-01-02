@@ -1,17 +1,20 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:c1fce27eca2c62b369e813e8d57ae89e92ce290b8e7ce5c44d25d0866e797863
+  content_hash: sha256:6f5bcd9f9cf48b6c9f145bd323642479475c9b16a9f581f50e55017f0d5d1452
   sources:
-    - "Mahler, An Example of Credibility and Shifting Risk Parameters, PCAS LXXVII (1990), printed pp.225-245 (PDF pp.1-21): §4 chi-squared test on 5-year segments, 11 degrees of freedom, correlation by lag falling until about ten years; §5 linear combinations of estimators, grand mean 50%; §6.4 retrospective tests; §6.5 the fourth method, Z/N to each of the N most recent years and 1 - Z to the grand mean; §7.1-7.3 the three criteria (least squared error, Bühlmann/Bayesian as least squares; small chance of large errors; Meyers/Dorweiler); §8.3 more than one or two years did worse, sha256:101593b055845cf0882738352dde247da6c40bb5f029f394b5c1ebc597dfdb58 — https://www.casact.org/sites/default/files/database/proceed_proceed90_90225.pdf"
-    - "Werner & Modlin, Basic Ratemaking, 5th ed. (CAS, 2016), Ch.15, PDF p.302 (experience period usually two to five policy years ending with the last complete year; per-occurrence caps with expected losses on the same basis), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
-    - "Fisher, McTaggart, Petker & Pettingell, Individual Risk Rating (CAS Study Note, v3 Oct 2019), PDF pp.8-9 (mod indicates expected loss relative to the class; not a charge-back), p.26 (incurred retro first evaluated 6 months after expiration, 18 months of development, then annually), sha256:3182cd5d8ebccc92be67a246e61a527acda5b304b823448d99f8a2546ca07b81 — https://www.casact.org/sites/default/files/2021-03/8_Fisher_et_al.pdf"
-    - "Bailey & Simon, An Actuarial Note on the Credibility of Experience of a Single Private Passenger Car (PCAS XLVI, 1959), PDF p.3 (two-fifths), sha256:3e44bb5b3d17e96aaae61b27b0d72889043c44feb049a3ca3444095101f456e2 — https://www.casact.org/sites/default/files/2021-03/8_Bailey_Simon.pdf"
-    - "CAS Exam 8 Fall 2018 — sample answers and examiner's report, Q1(a)-(b), PDF pp.37-38 (chi-square on actual vs expected counts; MSE for trial Z from the frequencies that would have been estimated historically, using the cumulative frequency available up to that point; common mistake: the overall five-year frequency as the complement), sha256:7993ff15f4c6aae538bde337a57fbbf775aab27f3a232b8a828458ac52a330c4 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam8_18-8.pdf"
-  open_findings: 1
+    - "Tse, Nonlife Actuarial Models, the author's own lecture slides for Chapter 9, §§9.1-9.3, eqs. 9.2-9.48, pp.3-28, sha256:40eebe6032ec3d5f4d4c77655f66bec52ee819ef3b80d3e382abe4db101985a4 — http://www.mysmu.edu/faculty/yktse/NAM/NAM_S9.pdf"
+    - "Frees et al., Loss Data Analytics (open text), §§9.6.2-9.6.3, sha256:35a840449990c8fda61687ebde4646508b6296ffac3daba18f0181eb2511fa36 — https://openacttexts.github.io/Loss-Data-Analytics/ChapCredibility.html"
+    - "Mahler, An Example of Credibility and Shifting Risk Parameters, PCAS LXXVII (1990), §§4.2-8.3, pp.234-245 (PDF pp.10-21), sha256:101593b055845cf0882738352dde247da6c40bb5f029f394b5c1ebc597dfdb58 — https://www.casact.org/sites/default/files/database/proceed_proceed90_90225.pdf"
+    - "Werner & Modlin, Basic Ratemaking, 5th ed. (CAS, 2016), Ch.15 p.290 (PDF p.302), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Fisher, McTaggart, Petker & Pettingell, Individual Risk Rating (CAS Study Note, 2019), Ch.1 §§1-5 (PDF pp.8-9); retro valuation (PDF p.26), sha256:3182cd5d8ebccc92be67a246e61a527acda5b304b823448d99f8a2546ca07b81 — https://www.casact.org/sites/default/files/2021-03/8_Fisher_et_al.pdf"
+    - "Bailey & Simon, An Actuarial Note on the Credibility of Experience of a Single Private Passenger Car, PCAS XLVI (1959), conclusion (3), p.161 (PDF p.3), sha256:3e44bb5b3d17e96aaae61b27b0d72889043c44feb049a3ca3444095101f456e2 — https://www.casact.org/sites/default/files/2021-03/8_Bailey_Simon.pdf"
+    - "CAS Exam 8 Fall 2018, sample answers and examiner's report, Q1(a)-(b), PDF pp.37-38, sha256:7993ff15f4c6aae538bde337a57fbbf775aab27f3a232b8a828458ac52a330c4 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam8_18-8.pdf"
+    - "CAS Exam MAS-II Content Outline (v06 2026_1_13), pp.2-4: Domain A tasks; Tse Chapters 6.1-6.3, 7.1-7.4, 8.1-8.2, 9.1-9.2, sha256:be575fe72a0b8f623beead203d96a94590d50967914c184baf7a4e619e122095 — https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Risk Experience.md
 ---
@@ -56,11 +59,14 @@ In retrospective and loss-sensitive rating the "actual loss" is the current poli
 
 ## Estimating the structural parameters from experience
 
-In credibility estimation (MAS-II), experience does double duty. It supplies each risk's own mean, and pooled across risks it is the data the structural parameters are estimated from. $\hat{v}$ comes from year-to-year variation within risks, and $\hat{a}$ from how much the risk means spread beyond what $\hat{v}$ explains (*non-parametric*). Alternatively, an assumed family supplies one of them. For Poisson counts,
+In credibility estimation (MAS-II), experience does double duty. It supplies each risk's own mean, and pooled across risks it is the data the structural parameters are estimated from. $\hat{v}$ comes from year-to-year variation within risks, and $\hat{a}$ from how much the risk means spread beyond what $\hat{v}$ explains (*non-parametric*). Alternatively, an assumed family supplies one of them. For Poisson counts observed for one period per risk,
 
-> $$\hat{v} = \bar{X}$$
-
-> $$\hat{a} = s^2 - \hat{v}$$
+> $$
+> \begin{aligned}
+> & \hat{v} = \bar{X}, \quad \hat{a} = s^2 - \hat{v} \\
+> & \text{for Poisson counts, one period per risk}
+> \end{aligned}
+> $$
 
 - $s^2$ is the sample variance of the counts across risks.
 

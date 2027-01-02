@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: medium
-  last_checked: 2026-12-29
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:7d11135cf2c099acba3774042da2c5c7ac82c427e9c7dc0b0426846399bd0dc6
+  content_hash: sha256:5c9b7dfee8b780707e87cd1eaff3ba519341a113e55e0954d0bced553822af10
   sources:
     - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021, CAS-hosted copy), §6.1.3 eq (6.3), printed p.234 (PDF p.242): BIC, log n > 2 for n > 7, smaller models than Cp, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
     - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision), §6.2.2, printed pp.66-67 (PDF pp.76-77), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
@@ -39,7 +39,13 @@ The BIC's penalty for each parameter is $\ln n$, and the AIC's is 2. Since $\ln 
 
 For a linear model with normal errors fitted by least squares with $p$ predictors, the BIC is, up to a constant,
 
-> $$\text{BIC} = \frac{1}{n}\left(\text{RSS} + p\,\hat{\sigma}^2 \ln n\right)$$
+> $$
+> \begin{aligned}
+> & \text{BIC} = \frac{1}{n}\left(\text{RSS} + p\,\hat{\sigma}^2 \ln n\right) \\
+> & \text{up to constants, for ranking models,} \\
+> & \text{with } \hat{\sigma}^2 \text{ from the full model}
+> \end{aligned}
+> $$
 
 - $\text{RSS}$ is the [[Residual Sum of Squares|residual sum of squares]] of the model.
 - $\hat{\sigma}^2$ is the estimate of the error variance from the full model, used for every model compared.

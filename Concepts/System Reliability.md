@@ -1,17 +1,18 @@
 ---
 verification:
   status: verified
-  confidence: medium
-  last_checked: 2026-12-29
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:158e2eb0f4e02e6e4669b71cd29b122658274053cde4714b83b957ecf35db7df
+  content_hash: sha256:e80d9baf917cead836c7f2bccfccc5ceb964ddd623c087a097c0162db0580ed4
   sources:
     - "Jensen & Bard, Operations Research Models and Methods (Univ. of Texas at Austin ORMM supplement), Ch. 26 'Reliability' (5/28/02): structure function and R = P{phi(X)=1} = E[phi(X)] PDF p.2; series and parallel eqs (2)-(5) and a system reduced block by block PDF pp.3-4; k-out-of-n eqs (6)-(7), 2-of-3 with p = 0.9 giving 0.972 PDF pp.4-5; coherent system PDF p.7; minimal paths and cuts, structure functions from them eqs (9)-(11) PDF pp.8-9; 2-of-3 minimal paths and cuts PDF p.15, sha256:4dc0c5592ed88249e31a90b2dedc12b9bfc355cba4262dc36ee757daa4d67a3d — https://utw11041.utweb.utexas.edu/ORMM/supplements/units/reliability/reliability.pdf"
     - "Rausand, System Reliability Theory course slides, NTNU, Ch. 3 'Structure Analysis': k-out-of-n, noon = series, 1oon = parallel PDF pp.8-9; path and cut sets, minimal sets of the bridge PDF pp.14-17; pivotal decomposition PDF p.25, sha256:e7e0e27e5ba2e4647b0280b7650cc6f8ce06f5a1cad591bc036ce9a818adc624 — https://www.ntnu.edu/documents/624876/1277590549/chapt03-structure.pdf/ce525e3b-3f22-43c8-9ed3-d1dcba174742"
     - "Rausand, System Reliability Theory course slides, NTNU, Ch. 4 'System of Independent Components': k-out-of-n reliability as a binomial tail PDF p.12; 2oo3 survivor function 3e^{-2 lambda t} - 2e^{-3 lambda t}, MTTF = integral = 5/(6 lambda) PDF p.29, sha256:5acd59f70a27bd39e8c7514208db1e8ef55f6e640350d023b2278a13385227c6 — https://www.ntnu.edu/documents/624876/1277590549/chapt04-1.pdf"
     - "Huseby & Dahl, STK3405 Lecture 8 (Univ. of Oslo, autumn 2021), slides 3 and 12-14 (use of importance; Birnbaum importance = h(1_i,p) - h(0_i,p) = dh/dp_i for a binary monotone system of independent components, by pivotal decomposition), PDF sha256:f7372935a3a3dc0a45c77a2a2cf77e6afada5f5c66c7499e682d0e0b6a57fb38 — https://www.uio.no/studier/emner/matnat/math/STK3405/h21/forelesningsnotater/lecture-8.pdf"
     - "CAS Exam MAS-I Content Outline 2026, Domain A tasks 1-6 and readings (p.3), reading list (p.6: Ross A1-A6, including sections 9.1-9.6; Struppeck A5-6), sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
-  open_findings: 1
+    - "Rausand, System Reliability Theory course slides, NTNU, Ch.5 Component Importance, slides 8-13: Birnbaum's measure as dh/dp_i = h(1_i,p) - h(0_i,p), by pivotal decomposition, for independent components, sha256:c8e172a2e1ab7abea92f0d5db615f7fdf784b3a6e0eb2c5c4042d7a1efa704ac — https://www.ntnu.edu/documents/624876/1277590549/chapt05.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/System Reliability.md
 ---
@@ -83,13 +84,23 @@ A series system is an $n$-out-of-$n$ system, and a parallel system is a 1-out-of
 
 A path set is a set of components whose functioning ensures that the system functions. A minimal path set is a path set that contains no smaller path set. A cut set is a set of components whose failure ensures that the system fails, and a minimal cut set is a cut set that contains no smaller cut set. A set that strictly contains a path set or a cut set is therefore not minimal.
 
-The system functions exactly when all the components of at least one minimal path set function. With minimal path sets $A_1, \ldots, A_s$, the structure function is
+A system is monotone when replacing a failed component by a working one never makes a working system fail. Every system on this page is monotone. A monotone system functions exactly when all the components of at least one minimal path set function. With minimal path sets $A_1, \ldots, A_s$, the structure function is
 
-> $$\phi(\mathbf{x}) = \max_{j} \prod_{i \in A_j} x_i$$
+> $$
+> \begin{aligned}
+> & \phi(\mathbf{x}) = \max_{j} \prod_{i \in A_j} x_i \\
+> & \text{for a monotone system}
+> \end{aligned}
+> $$
 
-The system fails exactly when all the components of at least one minimal cut set fail. With minimal cut sets $C_1, \ldots, C_t$, the structure function is
+It fails exactly when all the components of at least one minimal cut set fail. With minimal cut sets $C_1, \ldots, C_t$, the structure function is
 
-> $$\phi(\mathbf{x}) = \prod_{j} \max_{i \in C_j} x_i$$
+> $$
+> \begin{aligned}
+> & \phi(\mathbf{x}) = \prod_{j} \max_{i \in C_j} x_i \\
+> & \text{for a monotone system}
+> \end{aligned}
+> $$
 
 The probability that the system fails is therefore the probability of the union of the events that each minimal cut set fails, and [[Inclusion-Exclusion Principle#Bounds on the probability of a union|inclusion and exclusion]] gives it, or bounds it. With independent components, all the components of a cut set fail with probability $\prod_{i \in C_j} (1 - p_i)$.
 

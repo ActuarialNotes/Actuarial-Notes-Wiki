@@ -1,13 +1,15 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:65d93d2d75c1845c55a1bdb2aa41b382628d2531418f9ee53a967ba273178c5a
+  content_hash: sha256:e0aec2c32091ff290cb8440f3db872c20732cead3637b6833d87700467eb465c
   sources:
-    - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. (OTexts, open online text), §9.1 stationarity, §9.3 AR(1) and AR(2) stationarity constraints, §9.4 MA always stationary/invertibility, §9.5 'I' = differences, read 2026-10-18, sha256:35587d5a25830d81dcb41d6196d18eaee424556c40cae948bf52a5a1d1a79650 — https://otexts.com/fpp3/arima.html"
-    - "NIST/SEMATECH e-Handbook of Statistical Methods (public domain), 6.4.4.2 Stationarity, sha256:bdd8bd72f717c2b0488542dade0efc709ed5cf65224e586ceb9af681f08c2099 — https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc442.htm"
+    - "Cowpertwait & Metcalfe, Introductory Time Series with R (Springer, 2009), publisher's free chapter preview, pp.121-122: strict and second-order stationarity; MA processes are stationary, sha256:f4dcd2cfc8e8414d9ef6445c8a00d2454b7f86dbdc935858c896b2bb59d7dba8 — https://page-one.springer.com/pdf/preview/10.1007/978-0-387-88698-5_6"
+    - "Autoregressive (AR) Models – BYU-Idaho Time Series, characteristic equation and stationarity of AR processes (lesson notes that follow Cowpertwait & Metcalfe section by section), sha256:b085e58ae4830445af7382634a34303532e27b1ba194e463b83ebcee7ff7076c — https://byuistats.github.io/timeseries/chapter_4_lesson_3.html"
+    - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. (OTexts, open online text), Ch.9 §9.1 signs of non-stationarity; §9.3 −1 < φ1 < 1, read 2027-01-02, sha256:b47f4229b3706c5257a99aeb8c1b13f89bd6cdb4d977b804f37f384911b67c7b — https://otexts.com/fpp3/arima.html"
+    - "White Noise and Random Walks - Part 1 – BYU-Idaho Time Series, random walk covariance tσ² (lesson notes that follow Cowpertwait & Metcalfe section by section), sha256:d869ecc6d09a6de21c160eca2715e54f1af5b3c23ae40aacf268cc06e857e7f0 — https://byuistats.github.io/timeseries/chapter_4_lesson_1.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Stationarity.md
@@ -36,7 +38,12 @@ The signs that a series is not stationary are a trend in its level, a variance t
 
 The [[Autoregressive Model|AR(1)]] model is
 
-> $$x_t = \alpha_1 x_{t-1} + w_t$$
+> $$
+> \begin{aligned}
+> & x_t = \alpha_1 x_{t-1} + w_t \\
+> & \text{stationary if and only if } |\alpha_1| < 1
+> \end{aligned}
+> $$
 
 - $\{w_t\}$ is [[White Noise|white noise]].
 - The model is stationary if and only if $\lvert \alpha_1 \rvert < 1$.
@@ -51,7 +58,12 @@ A constant added to the model shifts the mean but does not change this condition
 
 An AR($p$) model $x_t = \alpha_1 x_{t-1} + \cdots + \alpha_p x_{t-p} + w_t$ is stationary when every root of its characteristic equation is greater than 1 in absolute value. The characteristic equation, written in the [[Backward Shift Operator|backward shift operator]] $\mathbf{B}$, is
 
-> $$1 - \alpha_1\mathbf{B} - \cdots - \alpha_p\mathbf{B}^p = 0$$
+> $$
+> \begin{aligned}
+> & 1 - \alpha_1\mathbf{B} - \cdots - \alpha_p\mathbf{B}^p = 0 \\
+> & \text{stationary when every root has } |\mathbf{B}| > 1
+> \end{aligned}
+> $$
 
 A [[Moving Average Model|moving average model]] of finite order is stationary for any coefficients.
 

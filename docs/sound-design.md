@@ -910,33 +910,41 @@ purpose (five imitations, four synthesizers; the other eight were deleted). A st
 box: overtones far off the harmonic series and gone in a tenth of a second, the box answering an
 octave below, and the thumb. It is drawn in `examThemePlayer.ts` and is the themes' alone.
 
-**An orchestra swells behind it** (the maintainer's request, 2027-01-02). One chord, held once: cellos,
-then violas, violins and a horn, up from almost nothing and let go over two seconds. The tune stays in front.
+**An orchestra swells behind it** (the maintainer's request, 2027-01-02; the same day, a double bass,
+jazzier chords and more reverb). One chord, held once: basses and cellos, then violas, violins and a horn, up from
+almost nothing, let go over a second and a half, and left ringing in the hall. The tune stays in front.
 
-- **It is a recording.** Violin, viola and cello sections and a horn from VS Chamber Orchestra, Community
+- **It is a recording.** String sections, a double bass and a horn from VS Chamber Orchestra, Community
   Edition (Versilian Studios, CC0), mixed by `scripts/exam_swells.py`. The synth strings in `musicVoices.ts`
-  are not used. As it rises, each part's loud recording takes over from its soft one, so it grows
+  are not used. As it rises, each section's loud recording takes over from its soft one, so it grows
   brighter as well as louder. Never hand-edit the files: change the script and run it again.
-- **Three chords, chosen by the note the tune lands on** (`themeSwell`), in the key's five notes: C for a
-  landing on C, E or G; an open G for D; C with its A for A. A new tune needs nothing more.
+- **Three chords, chosen by the note the tune lands on** (`themeSwell`): C major nine for E or G, F major
+  nine for C or A, G six-nine for D. They are the one place a theme leaves the pentatonic, for B and F, and no
+  chord has a note a semitone from the landing. A new tune needs nothing more.
+- **The bass is for headphones, and its octave for a phone.** It plays the root, C2 to G2, and the cellos double it an
+  octave up, where a phone can sound it. It goes past the tune's 200 Hz floor, so it is held down instead: set to one
+  level under every chord, and never above 0.04 of full scale, a quarter of what `complete` puts down there.
 - **It crests 0.35 s after the last note, never with it** (`SWELL_AFTER`), as the note dies away. The
   ending a phone broke up on was everything arriving at once. A theme that lands early starts partway
   up the swell, so the crest is always on time.
+- **Its reverb is its own**, in the recording: a larger hall than the tune's (4.6 s), with nothing under 180 Hz in it.
+  More reverb goes here, not on the kalimba, whose last note is kept light (below). The hall is set by what it
+  gives back of a held note; set by its energy, it drowned the strings and made each chord's level a matter of luck.
 - **No cymbal.** A cymbal roll is a band of noise that swells, which rule 5 forbids.
-- **58 KB, and only the chord needed**, fetched once the exam is picked. If it hasn't arrived when the
+- **86 KB, and only the chord needed**, fetched once the exam is picked. If it hasn't arrived when the
   theme starts, the tune plays alone; it never comes in late.
 
 **The ending is kept light** (the same day: on the maintainer's phone the last note's reverb was too
 strong, and the speaker broke up). The last note had been given the whole hall, a loud echo and an
 octave under it, all at once. Now it gets half the hall, a quiet echo and no low note; the hall's
-return is a third lower and opens to 3.8 kHz, not 6.5; and nothing of a theme plays under 200 Hz,
+return is a third lower and opens to 3.8 kHz, not 6.5; and nothing of the tune plays under 200 Hz,
 which a phone can't sound and is only shaken by. Don't add to the ending without a phone in hand.
 
 **Measured, not heard.** Rendered through the engine in Chromium: every theme peaks 2 to 8 dB under
 `complete` (A-weighted, loudest tenth of a second), around the level of `correct`, and never above
-0.15 of full scale. The hall after the last note is 16 to 20 dB under the notes, 8 dB less than
-before it was lightened. At its crest the orchestra is 2 to 8 dB under the loudest
-of the tune (5 in the middle), and moves the loudest tenth of a second by less than 2 dB.
+0.17 of full scale. The tune's hall after the last note is 16 to 20 dB under the notes, 8 dB less than
+before it was lightened. At its crest the orchestra is 2 to 6 dB under the loudest
+of the tune (5 in the middle).
 
 **When it plays.** Once, as the exam is added, motion or not. It fades when the reader picks a button
 on the cover. It is silent with the sound off, under a voice (`audioClaimed`), and while the browser

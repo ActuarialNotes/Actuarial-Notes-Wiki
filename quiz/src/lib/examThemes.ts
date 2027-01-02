@@ -188,13 +188,15 @@ export function themeNotes(theme: ExamTheme): ThemeNote[] {
 // ── The swell ───────────────────────────────────────────────────────────────
 
 /** The chords an orchestra can hold under a theme: one file each, `assets/exam-swells/`. */
-export type SwellChord = 'c' | 'g' | 'a'
+export type SwellChord = 'c' | 'f' | 'g'
 
 /** The chord under each note a theme can land on. The chords are written out in `scripts/exam_swells.py`. */
-const SWELL_UNDER: Readonly<Record<string, SwellChord>> = { C: 'c', D: 'g', E: 'c', G: 'c', A: 'a' }
+const SWELL_UNDER: Readonly<Record<string, SwellChord>> = { C: 'f', D: 'g', E: 'c', G: 'c', A: 'f' }
 
 /** Seconds into each file at which its swell is loudest. `CREST` in `scripts/exam_swells.py`: change both. */
 export const SWELL_CREST = 1.3
+/** How long each file is, its hall's tail included. `LENGTH` in the same script. */
+export const SWELL_SECONDS = 6.2
 /**
  * How long after the last note is struck the swell crests. Never together: the
  * strings are still rising as the note lands and are loudest as it dies, so the

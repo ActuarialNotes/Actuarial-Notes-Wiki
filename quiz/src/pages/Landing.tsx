@@ -647,7 +647,7 @@ export default function Landing() {
 
           {currentExam?.progressKey && (
             <Suspense fallback={null}>
-              <div className="mt-4 empty:hidden"><RegistrationNudge examKey={currentExam.progressKey} /></div>
+              <div className="mt-4 empty:hidden"><RegistrationNudge examKey={currentExam.progressKey} examLabel={currentExam.label} /></div>
             </Suspense>
           )}
 

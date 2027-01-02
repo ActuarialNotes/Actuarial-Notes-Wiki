@@ -34,12 +34,18 @@ import { examAccentStyle } from '@/lib/examColors'
 export function ExamVersionMenu({
   progressKey,
   layer = 'z-[70]',
+  shown,
+  onChoose,
 }: {
   progressKey: string
   /** The menu's stacking layer; raised when the trigger sits in a dialog. */
   layer?: string
+  /** The sitting the panel around it is showing, when that isn't the reader's own. */
+  shown?: ExamSitting | null
+  onChoose?: () => void
 }) {
-  const { sittings, selected, choose: chooseVersion } = useExamVersion(progressKey)
+  const { sittings, selected: version, choose: chooseVersion } = useExamVersion(progressKey)
+  const selected = shown ?? version
 
   const [open, setOpen] = useState(false)
   const [box, setBox] = useState<MenuPlacement | null>(null)
@@ -98,6 +104,7 @@ export function ExamVersionMenu({
   function choose(s: ExamSitting) {
     setOpen(false)
     chooseVersion(s)
+    onChoose?.()
   }
 
   const label = sittingVersionLabel(selected)

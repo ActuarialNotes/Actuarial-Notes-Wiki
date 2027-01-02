@@ -47,6 +47,30 @@ test('the quiz builder carries the same deadline', async ({ page }) => {
   await expect(nudge.getByText(/for the December 3 sitting/)).toBeVisible()
 })
 
+// The study guide's own panel, over the quiz builder, on the notice's sitting
+// even when the reader's exam date is a later one.
+test('Dates and fees on the notice opens the study guide\'s panel on the sitting it is about', async ({ page }) => {
+  await signIn(page, { pro: true, examProgress: [{ exam_id: 'FM', status: 'in_progress', target_date: '2027-02-15' }] })
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/?topic=Financial%20Mathematics')
+  const button = page.getByTestId('registration-nudge').getByRole('button', { name: 'Dates and fees' })
+  await button.click({ timeout: 20_000 })
+  const panel = page.getByRole('dialog', { name: 'Exam FM-2' })
+  await expect(panel.getByText('December 2026 sitting')).toBeVisible()
+  await expect(panel.getByText('The exam', { exact: true })).toBeVisible()
+  await expect(page).not.toHaveURL(/\/store/)
+  await page.screenshot({ path: 'test-results/registration-dates.png' })
+
+  // Another sitting, chosen in the panel, is the one it then shows.
+  await panel.getByRole('button', { name: 'Exam version: Dec 2026 sitting' }).click()
+  await page.getByRole('option', { name: /Feb.*CBT/ }).click()
+  await expect(panel.getByText('February 2027 sitting')).toBeVisible()
+
+  await page.keyboard.press('Escape')
+  await expect(panel).toBeHidden()
+  await expect(button).toBeFocused()
+})
+
 test('Analytics opens over Today and reads the span: a fraction until 20 answers, then the percentage and pace', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/dashboard/analytics')

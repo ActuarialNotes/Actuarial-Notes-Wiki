@@ -9,21 +9,20 @@ export interface ProPlan {
   months: number
   /** Paid once. */
   cents: number
+  /** Each payment when the plan renews itself. */
+  renewCents: number
 }
 
 export const PRO_PLANS: readonly ProPlan[] = [
-  { id: 'month', months: 1, cents: 1500 },
-  { id: 'three_months', months: 3, cents: 3900 },
-  { id: 'six_months', months: 6, cents: 6900 },
-  { id: 'year', months: 12, cents: 11900 },
+  { id: 'month', months: 1, cents: 1500, renewCents: 1000 },
+  { id: 'three_months', months: 3, cents: 3900, renewCents: 2500 },
+  { id: 'six_months', months: 6, cents: 6900, renewCents: 4500 },
+  { id: 'year', months: 12, cents: 11900, renewCents: 8500 },
 ]
-
-/** Percent off every payment when the plan renews itself. */
-export const RENEW_DISCOUNT = 20
 
 /** What one payment is: the pass's price, or less when it renews itself. */
 export function planCents(plan: ProPlan, renew: boolean): number {
-  return renew ? Math.round(plan.cents * (100 - RENEW_DISCOUNT) / 100) : plan.cents
+  return renew ? plan.renewCents : plan.cents
 }
 
 /** What a pass is called on its invoice. */

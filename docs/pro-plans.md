@@ -4,21 +4,25 @@ Built 2027-01-02, the maintainer's request (roadmap P1, D-P3).
 
 ## The plans
 
-One-time passes, at the prices recommended to the maintainer and chosen on 2027-01-02. **Auto-renew and
-save 20%** is a switch under the plans, off until the reader turns it on.
+One-time passes, at the prices recommended to the maintainer and chosen on 2027-01-02. Renewing plans cost
+what the maintainer first asked for. The switch **Auto-renew, save 28–35%** under the plans is off until
+the reader turns it on, and each plan says what renewing saves on it.
 
-| Plan | Paid once | With auto-renew |
-|---|---|---|
-| 1 month | $15 | $12 |
-| 3 months | $39 | $31.20 |
-| 6 months | $69 | $55.20 |
-| 1 year | $119 | $95.20 |
+| Plan | Paid once | With auto-renew | Saves |
+|---|---|---|---|
+| 1 month | $15 | $10 | $5 (33%) |
+| 3 months | $39 | $25 | $14 (35%) |
+| 6 months | $69 | $45 | $24 (34%) |
+| 1 year | $119 | $85 | $34 (28%) |
 
-The line under Get Pro says which it is: "$69, paid once. It won’t renew." or "$55.20 today, then every
+The savings are worked out from the prices (`planSaving`, `savingRange`), with percents rounded down so
+none is overstated.
+
+The line under Get Pro says which it is: "$69, paid once. It won’t renew." or "$45 today, then every
 6 months until you cancel." The page opens on the shortest plan that runs past the reader's exam date,
 marked "Covers Exam P on Jan 14", and on 6 months when there is no date.
 
-**To change a price or the 20%**, edit both `quiz/src/lib/proPlans.ts` (what the page prints) and
+**To change a price**, edit both `quiz/src/lib/proPlans.ts` (what the page prints) and
 `supabase/functions/_shared/proPlans.ts` (what checkout charges). `proPlans.test.ts` fails if they
 differ.
 

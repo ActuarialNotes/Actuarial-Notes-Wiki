@@ -46,11 +46,13 @@ test.describe('Pro’s plans', () => {
     await expect(picker.getByRole('radio', { name: /1 year/ })).toBeChecked()
     await expect(page.getByTestId('upgrade-terms')).toContainText('$119, paid once.')
 
-    // Renewing is off until it is turned on, and takes 20% off.
-    const renew = page.getByRole('switch', { name: 'Auto-renew and save 20%' })
+    // Renewing is off until it is turned on, and each plan says what it saves.
+    const renew = page.getByRole('switch', { name: 'Auto-renew, save 28–35%' })
+    await expect(page.getByTestId('saving-year')).toHaveText('Renewing saves $34')
     await expect(renew).not.toBeChecked()
     await renew.click()
-    await expect(page.getByTestId('upgrade-terms')).toContainText('$95.20 today, then every year until you cancel.')
+    await expect(page.getByTestId('saving-year')).toHaveText('You save $34 (28%)')
+    await expect(page.getByTestId('upgrade-terms')).toContainText('$85 today, then every year until you cancel.')
 
     await page.getByTestId('upgrade-reimbursed').click()
     // It starts on the exam in focus, and any other can be chosen.

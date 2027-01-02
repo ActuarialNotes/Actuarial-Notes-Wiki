@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import * as server from '../../../supabase/functions/_shared/proPlans.ts'
 import * as invoice from '../../../supabase/functions/_shared/invoiceDetails.ts'
 import { paidPass } from '../../../supabase/functions/_shared/proPass.ts'
-import { PRO_PLANS, RENEW_DISCOUNT, openingPlan, planCents, planEnd, planMonthly, planName, planTerms, planThroughExam, proPlan } from './proPlans'
+import { PRO_PLANS, openingPlan, planCents, planSaving, savingRange, planEnd, planMonthly, planName, planTerms, planThroughExam, proPlan } from './proPlans'
 import { invoiceExamChoices, invoiceExamName } from './invoiceExams'
 import { MAX_DETAIL, invoiceAmount, invoiceCovers } from './proInvoices'
 
@@ -25,8 +25,8 @@ describe('the plans', () => {
     const [, , six, year] = PRO_PLANS
     expect(planMonthly(year, false)).toBe('$9.92 a month')
     expect(planTerms(six, false)).toBe('$69, paid once. It won’t renew.')
-    expect(planTerms(six, true)).toBe('$55.20 today, then every 6 months until you cancel.')
-    expect(planTerms(year, true)).toBe('$95.20 today, then every year until you cancel.')
+    expect(planTerms(six, true)).toBe('$45 today, then every 6 months until you cancel.')
+    expect(planTerms(year, true)).toBe('$85 today, then every year until you cancel.')
   })
   it('end on the month’s last day when the day doesn’t exist', () => {
     expect(planEnd(proPlan('three_months')!, at(2026, 11, 30)).toDateString()).toBe(new Date(2027, 1, 28).toDateString())
@@ -34,9 +34,12 @@ describe('the plans', () => {
 })
 
 describe('renewing itself', () => {
-  it('takes exactly a fifth off every plan', () => {
-    expect(PRO_PLANS.map(p => planCents(p, true))).toEqual([1200, 3120, 5520, 9520])
-    for (const p of PRO_PLANS) expect(planCents(p, true) * 100).toBe(p.cents * (100 - RENEW_DISCOUNT))
+  it('costs less on every plan, and says by how much without rounding up', () => {
+    expect(PRO_PLANS.map(p => planCents(p, true))).toEqual([1000, 2500, 4500, 8500])
+    expect(PRO_PLANS.map(planSaving)).toEqual([
+      { cents: 500, percent: 33 }, { cents: 1400, percent: 35 }, { cents: 2400, percent: 34 }, { cents: 3400, percent: 28 },
+    ])
+    expect(savingRange()).toBe('28–35%')
   })
 })
 
@@ -79,7 +82,7 @@ describe('checkout', () => {
   })
   it('only reuses a Stripe price that charges exactly the plan', () => {
     const plan = server.PRO_PLANS[2]
-    const price = { unit_amount: 5520, currency: 'usd', product: 'prod_1', recurring: { interval: 'month', interval_count: 6 } }
+    const price = { unit_amount: 4500, currency: 'usd', product: 'prod_1', recurring: { interval: 'month', interval_count: 6 } }
     expect(server.priceMatchesPlan(price, plan, 'prod_1', 'usd')).toBe(true)
     expect(server.priceMatchesPlan({ ...price, unit_amount: 6900 }, plan, 'prod_1', 'usd')).toBe(false)
     expect(server.priceMatchesPlan({ ...price, product: 'prod_2' }, plan, 'prod_1', 'usd')).toBe(false)

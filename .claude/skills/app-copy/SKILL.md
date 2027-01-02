@@ -398,8 +398,8 @@ By screen: **Knowledge graph** 2027-01-02 · **Everywhere** 2026-12-26, 2026-12-
   in the Free column stays free.", "How long do you want Pro?", "Covers Exam P on Jan 14", "$45 today,
   then every 6 months until you cancel.", "I’m getting reimbursed", "Get your invoice", "Every Exam, One
   Price", "Your plan covers every exam on Actuarial Notes. When you’ve passed Exam P, use it for the
-  next.", "Exam you’re studying for", "Auto-renew and save 20%" (the
-  maintainer’s own offer), "$69, paid once. It won’t renew.", "Get another pass". → A longer
+  next.", "Exam you’re studying for", "Auto-renew, save 28–35%", "You save $24
+  (34%)" (the maintainer asked for the savings; worked out from the prices, never typed), "$69, paid once. It won’t renew.", "Get another pass". → A longer
   plan shows what it comes to a month, never "Save 25%".
 - 2026-12-27 · Workflows, Phase 1 of the redesign · *Not yet reviewed.* The empty board: "Add data and
   calculations, one after another. A calculation that can use the result of the step before it fills

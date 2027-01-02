@@ -5,7 +5,7 @@
 import { useId } from 'react'
 import { CheckMark } from '@/components/CheckMark'
 import { SwitchRow } from '@/components/you/rows'
-import { PRO_PLANS, RENEW_DISCOUNT, dollars, planCents, planMonthly, planName, type ProPlanId } from '@/lib/proPlans'
+import { PRO_PLANS, dollars, planCents, planMonthly, planName, planSaving, savingRange, type ProPlanId } from '@/lib/proPlans'
 import { cn } from '@/lib/utils'
 
 export function PlanPicker({ value, onChange, renew, onRenew, through, disabled }: {
@@ -42,6 +42,11 @@ export function PlanPicker({ value, onChange, renew, onRenew, through, disabled 
             <span className="flex min-w-0 flex-1 flex-col">
               <span className="text-[17px] font-semibold">{planName(plan)}</span>
               {through?.id === plan.id && <span className="text-[13px] leading-snug">{through.text}</span>}
+              {onRenew && (
+                <span className="text-[13px] leading-snug" data-testid={`saving-${plan.id}`}>
+                  {renew ? `You save ${dollars(planSaving(plan).cents)} (${planSaving(plan).percent}%)` : `Renewing saves ${dollars(planSaving(plan).cents)}`}
+                </span>
+              )}
             </span>
             <span className="flex shrink-0 flex-col items-end tabular-nums">
               <span className="text-[20px] font-bold leading-tight">{dollars(planCents(plan, renew))}</span>
@@ -50,7 +55,7 @@ export function PlanPicker({ value, onChange, renew, onRenew, through, disabled 
           </label>
         )
       })}
-      {onRenew && <SwitchRow label={`Auto-renew and save ${RENEW_DISCOUNT}%`} on={renew} onChange={onRenew} testId="upgrade-renew" />}
+      {onRenew && <SwitchRow label={`Auto-renew, save ${savingRange()}`} on={renew} onChange={onRenew} testId="upgrade-renew" />}
     </fieldset>
   )
 }

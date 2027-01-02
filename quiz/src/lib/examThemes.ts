@@ -16,7 +16,7 @@ import { EXAM_SERIES } from './examColors'
 import { roomImpulse, type RoomShape } from './soundEngine'
 
 export interface ExamTheme {
-  /** Seconds a step. */
+  /** Seconds a step, as written: it is played slower, and not evenly (`playedAt`). */
   step: number
   /** One word a step: `E5` strikes a note, `E4+A4` two at once, `.` lets the last one ring. */
   tune: string
@@ -118,13 +118,31 @@ export const EXAM_THEMES: Readonly<Record<string, ExamTheme>> = {
 }
 
 /** How long the last note rings, in seconds. */
-export const THEME_RING = 1.5
+export const THEME_RING = 2.1
 /** How long a note before it rings, in seconds: a tine goes on sounding under the next. */
-const NOTE_RING = 0.8
+const NOTE_RING = 1.3
+
+/** How much slower a theme is played than it is written. */
+const SLOWER = 1.55
+/** How freely: the opening and the last step are this much longer than an even one, the middle that much shorter. */
+export const RUBATO = 0.3
+
+/**
+ * When step `i` of a theme is struck, in seconds. **Played rubato**, as a
+ * person would: it lingers over the opening, moves on through the middle and
+ * holds back before the last note. The time taken is given back, so how long a
+ * theme lasts is its tempo's business alone, and no step is ever out of order.
+ */
+function playedAt(theme: ExamTheme, i: number): number {
+  const steps = theme.tune.split(' ').length - 1
+  const through = i / steps
+  const eased = through + RUBATO * Math.sin(2 * Math.PI * through) / (2 * Math.PI)
+  return eased * steps * theme.step * SLOWER
+}
 
 /** When the last note is struck, in seconds: the moment the theme lands. */
 export function themeLanding(theme: ExamTheme): number {
-  return (theme.tune.split(' ').length - 1) * theme.step
+  return playedAt(theme, theme.tune.split(' ').length - 1)
 }
 
 /** A note of a theme, and where it stands: the stage is `examThemePlayer.ts`'s. */
@@ -146,7 +164,9 @@ export interface ThemeNote {
 
 /** How far to either side the notes reach. Narrow: a phone held upright has one speaker. */
 const WIDTH = 0.35
-/** The least of a note the hall hears, and how much more for each second of quiet after it. */
+/** Notes nearer than this are a run (seconds). */
+const CLOSE = 0.2
+/** The least of a note the hall hears, and how much more for each second of quiet after a run's pace. */
 const WET_FLOOR = 0.14
 const WET_PER_SECOND = 0.7
 const WET_CEILING = 0.42
@@ -172,14 +192,16 @@ export function themeNotes(theme: ExamTheme): ThemeNote[] {
     const last = i === words.length - 1
     let quiet = 1
     while (words[i + quiet] === '.') quiet++
+    const at = playedAt(theme, i)
+    const wait = last ? 0 : playedAt(theme, i + quiet) - at
     const degrees = word.split('+').map(degree)
     return degrees.map(d => ({
-      at: i * theme.step,
+      at,
       dur: last ? THEME_RING : NOTE_RING,
       freq: 440 * 2 ** (SEMITONES_FROM_A4[d] / 12),
       gain: (last ? 0.85 : 0.72) / Math.sqrt(degrees.length),
       pan: (d / (SCALE.length - 1) - 0.5) * 2 * WIDTH,
-      wet: last ? WET_LAST : Math.min(WET_CEILING, WET_FLOOR + WET_PER_SECOND * (quiet - 1) * theme.step),
+      wet: last ? WET_LAST : Math.min(WET_CEILING, WET_FLOOR + WET_PER_SECOND * Math.max(0, wait - CLOSE)),
       last,
     }))
   })
@@ -194,9 +216,9 @@ export type SwellChord = 'c' | 'f' | 'g'
 const SWELL_UNDER: Readonly<Record<string, SwellChord>> = { C: 'f', D: 'g', E: 'c', G: 'c', A: 'f' }
 
 /** Seconds into each file at which its swell is loudest. `CREST` in `scripts/exam_swells.py`: change both. */
-export const SWELL_CREST = 1.3
+export const SWELL_CREST = 2.1
 /** How long each file is, its hall's tail included. `LENGTH` in the same script. */
-export const SWELL_SECONDS = 6.2
+export const SWELL_SECONDS = 7.5
 /**
  * How long after the last note is struck the swell crests. Never together: the
  * strings are still rising as the note lands and are loudest as it dies, so the

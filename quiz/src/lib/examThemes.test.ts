@@ -42,13 +42,28 @@ describe('the exam themes', () => {
     expect(new Set(firsts.map(shape)).size).toBe(firsts.length)
   })
 
-  it('lands as the name settles on the cover, and is over well inside three seconds', () => {
+  it('is slow without keeping the reader: lands around a second in, and is over inside four', () => {
     for (const [key, theme] of themes) {
-      expect(themeLanding(theme), key).toBeGreaterThanOrEqual(0.55)
-      expect(themeLanding(theme), key).toBeLessThanOrEqual(0.95)
+      expect(themeLanding(theme), key).toBeGreaterThanOrEqual(0.85)
+      expect(themeLanding(theme), key).toBeLessThanOrEqual(1.5)
       const end = Math.max(...themeNotes(theme).map(n => n.at + n.dur))
       expect(end, key).toBeCloseTo(themeLanding(theme) + THEME_RING, 5)
     }
+  })
+
+  it('is played rubato: lingers over the opening, moves on, and holds back before the last note', () => {
+    // Exam SRM's four notes are written evenly, and Exam PCPA's six.
+    for (const key of ['SRM', 'CAS-PCPA']) {
+      const at = themeNotes(EXAM_THEMES[key]).map(n => n.at)
+      const gaps = at.slice(1).map((t, i) => t - at[i])
+      const middle = gaps[Math.floor(gaps.length / 2)]
+      expect(gaps[0], key).toBeGreaterThan(middle * 1.3)
+      expect(gaps.at(-1), key).toBeGreaterThan(middle * 1.3)
+    }
+    // Compound interest still comes sooner each time: the rubato bends a rhythm, and never breaks it.
+    const fm = themeNotes(EXAM_THEMES.FM).map(n => n.at)
+    const rises = fm.slice(1).map((t, i) => t - fm[i])
+    for (let i = 1; i < rises.length - 1; i++) expect(rises[i]).toBeLessThan(rises[i - 1])
   })
 
   it('gives the hall the notes left alone, and the most of the last one, but never all of it', () => {
@@ -63,8 +78,7 @@ describe('the exam themes', () => {
       }
     }
     // Exam 5's three run together and stay dry; the note before each gap is wetter.
-    const [e, d, c] = themeNotes(EXAM_THEMES['CAS-5'])
-    expect(e.wet).toBe(d.wet)
+    const [, d, c] = themeNotes(EXAM_THEMES['CAS-5'])
     expect(c.wet).toBeGreaterThan(d.wet)
   })
 

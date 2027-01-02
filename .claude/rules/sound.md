@@ -59,7 +59,7 @@ paths:
   `docs/sound-design.md`.
 
 - **An added exam plays its theme** (`lib/examThemes.ts`, played by `lib/examThemePlayer.ts`; the doc's
-  "The exam themes"). Keep them simple: two to six notes on a kalimba. The richness is the
+  "The exam themes"). Keep them simple: two to six notes on a kalimba, written in even steps and played rubato (`playedAt`). The richness is the
   hall they ring in (`HALL`), which follows the tune and is the themes' alone (the cues' room stays small), and one
   recorded orchestral swell behind them (`themeSwell`; three chords rendered by `scripts/exam_swells.py`, never
   hand-edited), which crests after the last note, never with it. Keep the ending light: a phone's speaker

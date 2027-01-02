@@ -885,8 +885,8 @@ wrong tune.
   brighter for each (`EXAM_SERIES`). Write the first exam's tune and the rest follow.
 
 `examThemes.test.ts` holds the rest: every exam with a colour has a theme; the notes are the key's,
-from C4 to A5, where a phone plays them; no two tunes have the same shape; a theme lands 0.55 to
-0.95 s in, as the name settles on the cover, and is over 1.5 s later.
+from C4 to A5, where a phone plays them; no two tunes have the same shape; a theme lands 0.85 to
+1.5 s in, once the name has settled on the cover, and has rung out 2.1 s later.
 
 **The place it is played in** (the maintainer's request, 2027-01-01: better sound, a reverb that moves,
 immersive). The tune stayed as simple as it was; what changed is the room around it, all of it in
@@ -910,14 +910,21 @@ purpose (five imitations, four synthesizers; the other eight were deleted). A st
 box: overtones far off the harmonic series and gone in a tenth of a second, the box answering an
 octave below, and the thumb. It is drawn in `examThemePlayer.ts` and is the themes' alone.
 
-**An orchestra swells behind it** (the maintainer's request, 2027-01-02; the same day, a double bass,
-jazzier chords and more reverb). One chord, held once: basses and cellos, then violas, violins and a horn, up from
-almost nothing, let go over a second and a half, and left ringing in the hall. The tune stays in front.
+**The tunes are played rubato** (the maintainer's request, 2027-01-02: slower, and freer). A theme is written in
+even steps and played by `playedAt`: about half as slow again, lingering over the opening, moving on through the
+middle and holding back before the last note. The time taken is given back, so the rhythm bends and never breaks.
 
-- **It is a recording.** String sections, a double bass and a horn from VS Chamber Orchestra, Community
+**An orchestra swells behind it** (the same day, in three goes: strings and a horn; then a double bass,
+jazzier chords and more reverb; then truer strings). One chord, held once: basses and cellos, then violas, violins and
+a horn, up from almost nothing, let go over two seconds, and left ringing in the hall. The tune stays in front.
+
+- **It is a recording.** String sections, a double bass, a solo violin and a horn from VS Chamber Orchestra, Community
   Edition (Versilian Studios, CC0), mixed by `scripts/exam_swells.py`. The synth strings in `musicVoices.ts`
-  are not used. As it rises, each section's loud recording takes over from its soft one, so it grows
-  brighter as well as louder. Never hand-edit the files: change the script and run it again.
+  are not used. Never hand-edit the files: change the script and run it again.
+- **What makes it people and not a pad.** Each note is two desks from two recordings, never one twice, a hair apart
+  in pitch, place, entry, crest and release. Each starts with its own bow catching the string, and is only
+  half levelled, so its own swelling is kept. As it rises the loud recordings take over from the
+  soft ones, so it grows brighter as well as louder. One solo violin sits on the top line, just heard.
 - **Three chords, chosen by the note the tune lands on** (`themeSwell`): C major nine for E or G, F major
   nine for C or A, G six-nine for D. They are the one place a theme leaves the pentatonic, for B and F, and no
   chord has a note a semitone from the landing. A new tune needs nothing more.
@@ -927,11 +934,14 @@ almost nothing, let go over a second and a half, and left ringing in the hall. T
 - **It crests 0.35 s after the last note, never with it** (`SWELL_AFTER`), as the note dies away. The
   ending a phone broke up on was everything arriving at once. A theme that lands early starts partway
   up the swell, so the crest is always on time.
-- **Its reverb is its own**, in the recording: a larger hall than the tune's (4.6 s), with nothing under 180 Hz in it.
-  More reverb goes here, not on the kalimba, whose last note is kept light (below). The hall is set by what it
-  gives back of a held note; set by its energy, it drowned the strings and made each chord's level a matter of luck.
+- **Its hall is a real one**: the Arvedi Auditorium in Cremona, built for string instruments and measured with a
+  source at each chair of a quartet, so each section answers from its own place on the stage. It rings for 1.4 s; it
+  is let ring longer, with a soft generated tail (4.6 s) under it. CC BY 4.0: the credit is in
+  `quiz/src/assets/exam-swells/CREDITS.md` and stays with the files. More reverb goes here, not on the
+  kalimba, whose last note is kept light (below). A hall is set by what it gives back of a held note (`as_loud`); set by
+  its energy, it drowned the strings and made each chord's level a matter of luck.
 - **No cymbal.** A cymbal roll is a band of noise that swells, which rule 5 forbids.
-- **86 KB, and only the chord needed**, fetched once the exam is picked. If it hasn't arrived when the
+- **104 KB, and only the chord needed**, fetched once the exam is picked. If it hasn't arrived when the
   theme starts, the tune plays alone; it never comes in late.
 
 **The ending is kept light** (the same day: on the maintainer's phone the last note's reverb was too

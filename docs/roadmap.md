@@ -2008,7 +2008,7 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
   MAS-I is in `READY_EXAMS` and `exam_catalog.json`. The quote guard (step 2) is next, then Exam 5.
 - **2027-01-02, an orchestra behind the exam themes (X20).** The maintainer's request: recorded
   strings, a double bass and a horn swell once under each tune, on a major ninth or six-nine chord, crest as its
-  last note dies away and ring on in a large hall.
+  last note dies away and ring on in a measured concert hall. The tunes are slower and played rubato.
   `sound-design.md`, "The exam themes".
 - **2027-01-01, the exam themes made simple (X20).** The maintainer's request: two to six strikes
   on one wooden bar, where each had been up to four instruments. A series shares one tune, a note higher

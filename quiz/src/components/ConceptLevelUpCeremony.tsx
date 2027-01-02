@@ -83,11 +83,6 @@ export function ConceptLevelUpCeremony({ transitions, onResolved }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the run is scheduled once
   }, [])
 
-  // The run is over: the completion chord, as the summary used to play it.
-  useEffect(() => {
-    if (done) play('complete')
-  }, [done, play])
-
   const finish = () => {
     if (done) return
     setStillFrom(landed)

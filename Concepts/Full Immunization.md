@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: medium
-  last_checked: 2026-12-11
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:7a0841b8b553f4fcb8bddf0832f6ee820e93439ec8343023e0225a61d45070e3
+  content_hash: sha256:9c152c7a6d67f19370150afc2acdcf0ba66b8c84e3ba50c268451ef8713c4412
   sources:
     - "SOA Exam FM Sample Solutions (rev. Aug 2026), Q 382, solutions PDF p.101, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
     - "SOA Exam FM Sample Solutions (rev. Aug 2026), Q 307, solutions PDF p.81, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
@@ -12,6 +12,7 @@ verification:
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, pp.486-489, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://web.archive.org/web/20110515191344/http://faculty.atu.edu/mfinan/actuarieshall/mainf.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, pp.486-488, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://web.archive.org/web/20110515191344/http://faculty.atu.edu/mfinan/actuarieshall/mainf.pdf"
     - "SOA Exam FM Sample Solutions (rev. Aug 2026), Q 382, p.100, sha256:156a906e6f00cff0091d214d132c6a6fcb3346331a3debbfa047daeefcc0fe5d — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
+    - "SOA Exam FM Sample Solutions, Q339: the two full immunization equations valued at the liability date (PDF p.89), read 2027-01-02, sha256:076a1d2dc907b35831c761e49bd4f2541cbaa513f63ad9e635c68c70aec195f5 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Full Immunization.md
@@ -31,7 +32,13 @@ The third condition makes the assets' [[Convexity|convexity]] greater than the l
 
 With an amount $A$ received at time $T - a$ and an amount $B$ at time $T + b$, funding a liability $L$ due at time $T$, conditions 1 and 2 are
 
-> $$A\,(1+i)^{a} + B\,(1+i)^{-b} = L$$
+> $$
+> \begin{aligned}
+> & A\,(1+i)^{a} + B\,(1+i)^{-b} = L \\
+> & A \text{ is paid } a \text{ years before } L \\
+> & B \text{ is paid } b \text{ years after } L
+> \end{aligned}
+> $$
 
 > $$a\,A\,(1+i)^{a} = b\,B\,(1+i)^{-b}$$
 

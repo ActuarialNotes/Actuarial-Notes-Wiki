@@ -1,6 +1,10 @@
 import { describe, it, expect } from 'vitest'
 import { REVEAL_STEP_MS } from './doneReveal'
 import {
+  CLICK_UP_AT,
+  ONE_HIT,
+  PAGE_TURNS,
+  RUNS_ON,
   BELL_PARTIALS,
   KEY,
   SOUND_RECIPES,
@@ -38,8 +42,11 @@ const REWARDS = ['correct', 'addToDeck', 'collect', 'levelUp', 'levelUpStep', 's
  */
 const LAUNCHES = ['begin', 'launch', 'study'] as const
 
+/** Page moves: events the soundtrack hears, with nothing to play. */
+const SILENT_EVENTS = ['navigate', 'back', 'slide'] as const
+
 /** Everything a user hears dozens of times an hour. */
-const INTERFACE = ['click', 'press', 'check', 'select', 'tick', 'untick', 'tickAll', 'untickAll', 'toggleOn', 'toggleOff', 'navigate', 'back', 'slide',
+const INTERFACE = ['click', 'press', 'check', 'select', 'tick', 'untick', 'tickAll', 'untickAll', 'toggleOn', 'toggleOff',
   'lift', 'lay', 'unfold', 'fold', 'discard', 'pickUp', 'putDown', 'connect',
   'open', 'close', 'dismiss', 'page', 'ruffle', 'shuffle', 'draw', 'fileAway', 'fileIn', 'loading', 'loaded', 'crank', 'levelClick'] as const
 
@@ -133,9 +140,13 @@ function levelAt(recipe: SoundRecipe, t: number): number {
 
 /** The loudest instant of a cue, after its own master gain. */
 function peakLevel(recipe: SoundRecipe): number {
+  // A band of noise can spike to about twice the share of the level it keeps.
+  // Each burst is read from its own stretch of the buffer, so bursts add as
+  // power; only the tones can line up.
+  const bursts = (recipe.noise ?? []).map(n => ({ ...recipe, tones: [], noise: [{ ...n, gain: (n.gain ?? 1) * Math.min(1, 2 * bandShare(n)) }] }))
   let peak = 0
   for (let t = 0; t < recipeDuration(recipe); t += 0.0005) {
-    peak = Math.max(peak, levelAt(recipe, t))
+    peak = Math.max(peak, levelAt({ ...recipe, noise: [] }, t) + Math.hypot(...bursts.map(b => levelAt(b, t))))
   }
   return peak * recipe.gain
 }
@@ -160,6 +171,20 @@ function noiseCentre(n: { from: number; to?: number; type?: BiquadFilterType }):
   return mid
 }
 
+/**
+ * How much of the noise's level is left once its filter has taken a band of
+ * it. The buffer is pink, so each of its ten or so octaves carries an equal
+ * share of the power: a narrow knock (q 4) keeps about a quarter of the level
+ * its gain is written at, a broad brush (q 0.8) about half.
+ */
+function bandShare(n: NoiseSpec): number {
+  const mid = Math.sqrt(n.from * (n.to ?? n.from))
+  const octaves = n.type === 'highpass' ? Math.log2(20000 / mid)
+    : n.type === 'lowpass' ? Math.log2(mid / 20)
+      : (Math.PI / 2 / (n.q ?? 1)) / Math.LN2
+  return Math.sqrt(Math.min(10, Math.max(0.2, octaves)) / 10)
+}
+
 /** How long the ear sums a sound over when judging its loudness, in seconds. */
 const LOUDNESS_WINDOW = 0.1
 
@@ -176,7 +201,7 @@ function loudness(recipe: SoundRecipe): number {
   const weighted: SoundRecipe = {
     gain: recipe.gain,
     tones: (recipe.tones ?? []).map(t => ({ ...t, gain: (t.gain ?? 1) * aWeight(t.freq) })),
-    noise: (recipe.noise ?? []).map(n => ({ ...n, gain: (n.gain ?? 1) * aWeight(noiseCentre(n)) })),
+    noise: (recipe.noise ?? []).map(n => ({ ...n, gain: (n.gain ?? 1) * aWeight(noiseCentre(n)) * bandShare(n) })),
   }
   const step = 0.0005
   const power: number[] = []
@@ -211,6 +236,7 @@ if (process.env.SOUND_LEVELS) {
 describe('sound catalogue', () => {
   it('gives every cue something to play', () => {
     for (const [event, recipe] of entries()) {
+      if ((SILENT_EVENTS as readonly string[]).includes(event)) continue
       const voices = (recipe.tones?.length ?? 0) + (recipe.noise?.length ?? 0)
       expect(voices, `${event} has no voices`).toBeGreaterThan(0)
     }
@@ -272,14 +298,10 @@ describe('sound catalogue', () => {
       expect(notes).toHaveLength(1)
     })
 
-    it('marks the answer in pencil before the note rings', () => {
-      // The tick is the mark on the paper; the note is the reward. Two
-      // strokes of noise, the second rising, all before the strike.
-      const strokes = (correct.noise ?? []).filter(n => n.at < notes[0].at)
-      expect(strokes.length, 'no pencil before the note').toBeGreaterThanOrEqual(2)
-      const last = strokes[strokes.length - 1]
-      expect(last.to!, 'the second stroke does not lift off').toBeGreaterThan(last.from)
-      for (const stroke of strokes) expect(correct.tones?.some(t => t.at <= stroke.at), 'a tone under the pencil').toBe(false)
+    it('has the pencil on its front edge', () => {
+      const strokes = (correct.noise ?? []).filter(n => n.to !== undefined)
+      expect(strokes.length, 'no pencil in the note').toBeGreaterThan(0)
+      for (const stroke of strokes) expect(stroke.at).toBeLessThanOrEqual(ONE_HIT)
     })
 
     it('is struck rather than faded in', () => {
@@ -412,32 +434,12 @@ describe('sound catalogue', () => {
       }
     })
 
-    it('gives the quiz launch a run-up before its first note', () => {
-      // The point of `begin`: momentum is heard over time, so the cue spends
-      // its first part on the desk (two taps and the latch of the book) and
-      // doesn't strike a note until those are done.
-      const begin = SOUND_RECIPES.begin
-      const firstNote = Math.min(...principals(begin).map(t => t.at))
-      expect(Math.min(...(begin.noise ?? []).map(n => n.at)), 'nothing leads in').toBe(0)
-      expect(firstNote, 'the note comes too early to have a run-up').toBeGreaterThan(0.15)
-      const lead = (begin.noise ?? []).filter(n => (n.swell ?? 0) === 0 && n.at < firstNote)
-      expect(new Set(lead.map(n => n.at)).size, 'no taps before the note').toBeGreaterThanOrEqual(3)
-      for (const tone of begin.tones ?? []) {
-        if (tone.at < firstNote) expect(isThud(tone), 'a note in the run-up').toBe(true)
-      }
-    })
 
-    it('splits the launch across the two Start Quiz presses', () => {
-      // Opening a quiz is two presses — Start Quiz, then the concept list's
-      // Start Quiz — so the bugle is split between them: the first strikes one
-      // note and leaves it hanging, the second picks it up a fourth higher.
-      // Whatever happened in between, the phrase resumes rather than restarts.
+    it('strikes one note on the first Start and adds the fifth on the second', () => {
       const first = principals(SOUND_RECIPES.begin)
       const second = principals(SOUND_RECIPES.launch)
-      expect(first, 'the first press should strike one note and stop').toHaveLength(1)
-      expect(second.length, 'the second press has no phrase to finish').toBeGreaterThan(1)
-      expect(semitones(first[0].freq, second[0].freq), 'the second press restarts instead of resuming')
-        .toBe(5)
+      expect(first).toHaveLength(1)
+      expect(second.map(t => semitones(first[0].freq, t.freq))).toEqual([0, 7])
     })
 
     it('stops the quiz launch on the fifth rather than resolving home', () => {
@@ -481,12 +483,12 @@ describe('sound catalogue', () => {
         .toBeLessThan(SOUND_RECIPES.correct.lowpass!)
     })
 
-    it('starts the study cue on paper, like the rest of the flashcard family', () => {
-      // `shuffle`, `fileAway` and `page` are all paper; the cue that opens the
-      // deck has to live in the same physical world, not sound like a prize.
+    it('starts the study cue on the desk, like the rest of the flashcard family', () => {
+      // The deck squared off before the first note: it opens the deck, and has
+      // to sound like the deck rather than a prize.
       const first = (SOUND_RECIPES.study.noise ?? []).find(n => n.at === 0)
-      expect(first, 'the study cue has no paper under it').toBeDefined()
-      expect(first!.to!, 'the deck settles, so the sweep falls').toBeLessThan(first!.from)
+      expect(first, 'the study cue has no deck under it').toBeDefined()
+      expect(first!.type).toBe('lowpass')
     })
   })
 
@@ -615,18 +617,88 @@ describe('sound catalogue', () => {
   })
 
   describe('the click', () => {
-    it('is a wooden key, not a note', () => {
-      // At most a knock of wood under the snap, too short to carry a pitch.
-      // The pencil tick has no tone at all.
-      for (const tone of SOUND_RECIPES.click.tones ?? []) expect(tone.dur).toBeLessThanOrEqual(0.03)
-      expect(SOUND_RECIPES.click.noise?.length ?? 0).toBeGreaterThan(0)
-      expect(SOUND_RECIPES.tick.tones ?? [], 'the tick has a tone in it').toHaveLength(0)
-      // The press's thud is too short to be a note either.
-      for (const tone of SOUND_RECIPES.press.tones ?? []) expect(tone.dur).toBeLessThanOrEqual(0.1)
+    it('is a switch, not a note: no tone in it, nor in any press but a thud', () => {
+      // However short, a bare sine is heard as a beep.
+      for (const event of ['click', 'clickDown', 'clickUp', 'check', 'press', 'select', 'tick', 'untick', 'toggleOn', 'toggleOff',
+        'page', 'discard', 'flagOn', 'flagOff', 'eraseAnswer', 'similarCard', 'gradePartial', 'gradeNone', 'cardAgain'] as const) {
+        for (const tone of SOUND_RECIPES[event].tones ?? []) expect(isThud(tone), `${event} beeps`).toBe(true)
+      }
     })
 
-    it('is over in a few hundredths of a second', () => {
-      expect(recipeDuration(SOUND_RECIPES.click)).toBeLessThanOrEqual(0.035)
+    it('has nothing in a press narrow enough to whistle', () => {
+      for (const [event, recipe] of entries()) {
+        if (RUNS_ON.has(event)) continue
+        for (const n of recipe.noise ?? []) expect(n.q ?? 1, `${event} rings`).toBeLessThanOrEqual(2.5)
+      }
+    })
+
+    it('is over in a tenth of a second, and each beat in a few hundredths', () => {
+      expect(recipeDuration(SOUND_RECIPES.click)).toBeLessThanOrEqual(0.11)
+      for (const beat of ['clickDown', 'clickUp'] as const) expect(recipeDuration(SOUND_RECIPES[beat])).toBeLessThanOrEqual(0.03)
+    })
+
+    it('is never followed by a third sound: what a press adds is one hit', () => {
+      for (const [event, recipe] of entries()) {
+        if (RUNS_ON.has(event)) continue
+        const starts = [...(recipe.tones ?? []), ...(recipe.noise ?? [])].map(v => v.at)
+        if (starts.length === 0) continue
+        expect(Math.min(...starts), `${event} is late for its beat`).toBe(0)
+        expect(Math.max(...starts), `${event} is more than one hit`).toBeLessThanOrEqual(ONE_HIT + 1e-9)
+      }
+    })
+
+    it('goes down, and comes back up lighter and higher', () => {
+      const { click, clickDown, clickUp } = SOUND_RECIPES
+      expect(loudness(clickUp)).toBeLessThan(loudness(clickDown))
+      const lowest = (r: SoundRecipe) => Math.min(...r.noise!.map(n => n.from))
+      expect(lowest(clickUp)).toBeGreaterThan(lowest(clickDown))
+      // The whole click is its two halves, at the gap a quick press has.
+      expect(click.noise).toHaveLength(clickDown.noise!.length + clickUp.noise!.length)
+      expect(Math.max(...click.noise!.map(n => n.at))).toBeGreaterThanOrEqual(CLICK_UP_AT)
+    })
+
+    it('is heard under every layer a press adds', () => {
+      // Anything a press adds lands with the button coming back up, and the
+      // two together still leave headroom and still sit under a right answer.
+      const { clickUp: click, correct } = SOUND_RECIPES
+      for (const event of ['check', 'press', 'select', 'tick', 'untick', 'toggleOn', 'toggleOff',
+        'gradeFull', 'gradePartial', 'gradeNone', 'cardAgain', 'page', 'discard'] as const) {
+        const layer = SOUND_RECIPES[event]
+        // Tones can line up; two bursts of noise don't, and the soft clip takes what's left.
+        const low = (r: SoundRecipe) => peakLevel({ ...r, noise: [] })
+        expect((low(click) + low(layer)) * LOUDEST_PLAY, `${event} over the click clips`).toBeLessThan(0.85)
+        expect(Math.hypot(loudness(click), loudness(layer)), `${event} over the click is as loud as a right answer`)
+          .toBeLessThan(loudness(correct))
+      }
+    })
+  })
+
+  describe('whooshes', () => {
+    it('has none: no broad band of air swelling or sliding in any cue', () => {
+      // The maintainer's rule (2027-01-02). A pencil stroke is a narrower band
+      // (q 1.4 up) and stays; a mallet's felt neither swells nor slides.
+      for (const [event, recipe] of entries()) {
+        if ((PAGE_TURNS as readonly string[]).includes(event)) continue
+        for (const n of recipe.noise ?? []) {
+          const broad = n.type === 'lowpass' || (n.q ?? 1) < 1.2
+          const air = n.dur >= 0.05 && broad && ((n.swell ?? 0) >= 0.3 || (n.to !== undefined && (n.swell ?? 0) > 0.05))
+          expect(air, `${event} has a whoosh in it`).toBe(false)
+        }
+      }
+    })
+
+    it('answers a press within a few hundredths of a second', () => {
+      for (const [event, recipe] of entries()) {
+        const voices = [...(recipe.tones ?? []), ...(recipe.noise ?? [])]
+        if (voices.length) expect(Math.min(...voices.map(v => v.at)), `${event} starts late`).toBeLessThanOrEqual(0.03)
+      }
+    })
+
+    it('moves between pages in silence', () => {
+      for (const event of SILENT_EVENTS) {
+        expect(SOUND_RECIPES[event].tones).toBeUndefined()
+        expect(SOUND_RECIPES[event].noise).toBeUndefined()
+      }
     })
   })
 
@@ -846,22 +918,22 @@ describe('sound catalogue', () => {
   describe('interface cues', () => {
     it('keeps a click short and quiet enough to fire on every press', () => {
       const click = SOUND_RECIPES.click
-      expect(recipeDuration(click)).toBeLessThan(0.1)
+      expect(recipeDuration(click)).toBeLessThan(0.12)
       expect(loudness(click)).toBeLessThan(loudness(SOUND_RECIPES.correct))
       expect(click.throttleMs ?? 60).toBeLessThanOrEqual(50)
     })
 
     it('keeps the weight for the press', () => {
-      // Only `press` (the stamp) lands with a body. A wooden key may have the
-      // faintest knock under it, but nothing a user hits dozens of times an
-      // hour carries a third of the stamp's weight, or a session turns into
-      // knocking on a desk.
+      // `press` (the stamp) and `check` land with a body. The click has a small
+      // one of its own, and no other layer adds a third of the stamp's weight,
+      // or a session turns into knocking on a desk.
       const isThump = (t: ToneSpec) => t.freq <= 500 && (t.glide ?? t.freq) <= t.freq
       const weight = (event: SoundEvent) => Math.max(0, ...(SOUND_RECIPES[event].tones ?? [])
         .filter(isThump).map(t => (t.gain ?? 1) * SOUND_RECIPES[event].gain))
       const press = weight('press')
       expect(press, 'press lost its body').toBeGreaterThan(0)
-      for (const event of ['click', 'select', 'tick', 'untick', 'tickAll', 'untickAll', 'toggleOn', 'toggleOff', 'lift', 'lay', 'unfold', 'fold', 'pickUp', 'putDown', 'connect', 'fileIn', 'loading', 'loaded'] as const) {
+      expect(weight('click'), 'the click is as heavy as a stamp').toBeLessThan(press)
+      for (const event of ['select', 'tick', 'untick', 'tickAll', 'untickAll', 'toggleOn', 'toggleOff', 'lift', 'lay', 'unfold', 'fold', 'pickUp', 'putDown', 'connect', 'fileIn', 'loading', 'loaded'] as const) {
         expect(weight(event), `${event} has a body thumping under it`).toBeLessThan(press / 3)
       }
     })
@@ -870,20 +942,10 @@ describe('sound catalogue', () => {
       expect(recipeDuration(SOUND_RECIPES.press)).toBeLessThan(0.1)
     })
 
-    it('checks an answer with a thump and then a click', () => {
-      const { check, press, click } = SOUND_RECIPES
-      const thump = check.tones!.find(isThud)!
-      expect(thump, 'check has no thump').toBeDefined()
-      expect(thump.at).toBe(0)
-      // The thump carries at least the stamp's weight.
-      expect((thump.gain ?? 1) * check.gain).toBeGreaterThanOrEqual((press.tones![0].gain ?? 1) * press.gain)
-      // The click is the wooden key's: its snap and its 750 Hz knock, just after the thump lands.
-      const knock = check.noise!.find(n => n.type === 'bandpass' && n.from === click.noise![1].from)!
-      const snap = check.noise!.find(n => n.type === 'highpass')!
-      expect(knock.at).toBeGreaterThan(0)
-      expect(snap.at).toBe(knock.at)
-      expect(principals(check), 'check has a melody').toHaveLength(0)
-      expect(recipeDuration(check)).toBeLessThan(0.15)
+    it('checks an answer with a latch, and no thump', () => {
+      const { tones = [], noise = [] } = SOUND_RECIPES.check
+      expect(tones).toHaveLength(0)
+      for (const n of noise) expect(n.from, 'something low in Check').toBeGreaterThan(1000)
     })
 
     it('draws the list tick in pencil: two strokes, the second lifting off', () => {
@@ -900,10 +962,9 @@ describe('sound catalogue', () => {
       for (const event of ['open', 'close', 'page', 'ruffle', 'shuffle'] as const) {
         expect(SOUND_RECIPES[event].noise?.length ?? 0, event).toBeGreaterThan(0)
       }
-      // The three that are *only* paper. `open` and `close` each keep one low
-      // tone underneath, so a panel reads as an object moving rather than a
-      // hiss; a sheet going past has no note in it at all.
-      for (const event of ['page', 'ruffle', 'shuffle'] as const) {
+      // The two that are *only* paper. `open`, `close` and `page` have taps in
+      // them, each falling and too short to be a note.
+      for (const event of ['ruffle', 'shuffle'] as const) {
         expect(SOUND_RECIPES[event].tones ?? [], `${event} has a note in it`).toHaveLength(0)
       }
     })
@@ -924,18 +985,15 @@ describe('sound catalogue', () => {
       expect(recipeDuration(SOUND_RECIPES.ruffle)).toBeLessThan(0.1)
     })
 
-    it('flicks a dragged sheet off without landing it, under the close it replaces', () => {
+    it('lets a dragged sheet go with a lighter tap than the close it replaces', () => {
       const { dismiss, close } = SOUND_RECIPES
-      expect(dismiss.tones ?? [], 'dismiss lands with a knock').toHaveLength(0)
-      const slide = dismiss.noise!.find(n => n.to !== undefined)!
-      expect(slide.to!).toBeLessThan(slide.from)
       expect(loudness(dismiss)).toBeLessThan(loudness(close))
     })
 
     it('opens a menu smaller than a popup', () => {
-      // A menu opens far more often than a popup: no slide, no thud.
+      // A menu opens far more often than a popup: one light tap, no thud.
       for (const event of ['lift', 'lay'] as const) {
-        expect(SOUND_RECIPES[event].tones ?? [], `${event} has a thud`).toHaveLength(0)
+        for (const tone of SOUND_RECIPES[event].tones ?? []) expect(tone.freq, `${event} has a thud`).toBeGreaterThan(400)
         expect(loudness(SOUND_RECIPES[event]), `${event} is as big as open`).toBeLessThan(loudness(SOUND_RECIPES.open))
         expect(recipeDuration(SOUND_RECIPES[event])).toBeLessThan(recipeDuration(SOUND_RECIPES.open))
       }
@@ -947,14 +1005,6 @@ describe('sound catalogue', () => {
       }
     })
 
-    it('hears Back as the push falling, and a move between places as neither', () => {
-      const push = SOUND_RECIPES.navigate.noise![0]
-      const pop = SOUND_RECIPES.back.noise![0]
-      const slide = SOUND_RECIPES.slide.noise![0]
-      expect(push.to!).toBeGreaterThan(push.from)
-      expect(pop.to!).toBeLessThan(pop.from)
-      expect(slide.to).toBeUndefined()
-    })
 
     it('removes, drags, connects, files and waits with no note and no climb', () => {
       for (const event of ['discard', 'pickUp', 'putDown', 'connect', 'fileIn', 'loading', 'loaded'] as const) {
@@ -966,8 +1016,6 @@ describe('sound catalogue', () => {
     it('hears a wait as a drawer: out with nothing landing, home under the sheet it opens', () => {
       const { loading, loaded, open } = SOUND_RECIPES
       expect(loading.tones ?? [], 'loading lands with a knock').toHaveLength(0)
-      const runners = loading.noise![0]
-      expect(runners.to!).toBeGreaterThan(runners.from)
       for (const event of ['loading', 'loaded'] as const) {
         expect(loudness(SOUND_RECIPES[event]), `${event} is as loud as open`).toBeLessThan(loudness(open))
         // Heard twice a wait at most, never a run of them.
@@ -977,11 +1025,10 @@ describe('sound catalogue', () => {
       expect(recipeDuration(loaded)).toBeLessThan(0.15)
     })
 
-    it('sweeps `open` upward and `close` back down', () => {
-      const open = SOUND_RECIPES.open.noise![0]
-      const close = SOUND_RECIPES.close.noise![0]
-      expect(open.to!).toBeGreaterThan(open.from)
-      expect(close.to!).toBeLessThan(close.from)
+    it('opens higher than it closes', () => {
+      const top = (event: SoundEvent) => Math.max(...SOUND_RECIPES[event].noise!.filter(n => n.type === 'bandpass').map(n => n.from))
+      expect(top('open')).toBeGreaterThan(top('close'))
+      expect(top('lift')).toBeGreaterThan(top('lay'))
     })
   })
 
@@ -1064,7 +1111,7 @@ describe('the battle cues', () => {
   })
 
   it('gives a steal more than a right answer — it replaces one', () => {
-    expect(peakLevel(SOUND_RECIPES.steal)).toBeGreaterThan(peakLevel(SOUND_RECIPES.correct))
+    expect(loudness(SOUND_RECIPES.steal)).toBeGreaterThan(loudness(SOUND_RECIPES.correct))
   })
 
   it('keeps the clock and the other player’s lock-in free of pitch', () => {

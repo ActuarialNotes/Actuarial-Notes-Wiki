@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-19
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:824bd7af821bac0f75237d087d90291399143a4717c25f3f3db2650d2f2f3864
+  content_hash: sha256:47625a765ad9add7074dddc97fa6790f875a3901b7e7a42152274106c28282a7
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., GNU FDL), Def. 2.2 F(x) = P(X <= x), Thm 2.1, PDF p.69 (printed 61), sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Siegrist (randomservices.org), 3.6 Distribution and Quantile Functions, F increasing, limits 0 and 1, right-tail function 1 - F, F(x^-) = P(X<x), jump = P(X=x), P(a<X<=b)=F(b)-F(a), sha256:50c869a04cf2c1fdbb4816de5a7a594436951d2e00cadfa069d12a10d6bd7173 — https://www.randomservices.org/random/dist/CDF.html"
@@ -12,6 +12,8 @@ verification:
     - "Siegrist (randomservices.org), 3.7 Transformations of Random Variables, Minimum and Maximum: H(x) = F_1(x)...F_n(x), sha256:827bba81a7f85933f2ba982a09155f5277f5ec19838e2ffe70ac0563a56aca69 — https://www.randomservices.org/random/dist/Transformations.html"
     - "SOA Exam C tables (Loss Models Appendix A excerpts), A.3.3.1 Exponential F(x) = 1 - e^{-x/θ}, PDF p.11, sha256:cefc3286baa0150b6520455e76104589f1187622212efe05a600926d0bf14e0f — https://www.soa.org/globalassets/assets/files/edu/edu-2009-fall-exam-c-table.pdf"
     - "SOA Probability Exam syllabus, November 2026, Topic 2 Univariate Random Variables, learning outcomes a)-f), PDF p.3, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), 6.6 Order Statistics: F_n(x) = [F(x)]^n for the maximum of a random sample, read 2027-01-02, sha256:19ff485c600d4294e888c1b3d05ff7eb9196449f958d3325fd72b416aca56d63 — https://www.randomservices.org/random/sample/OrderStatistics.html"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), 3.7 Transformations, Minimum and Maximum: H(x) = F_1(x)⋯F_n(x) for independent variables, read 2027-01-02, sha256:827bba81a7f85933f2ba982a09155f5277f5ec19838e2ffe70ac0563a56aca69 — https://www.randomservices.org/random/dist/Transformations.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Cumulative Distribution Function (CDF).md
@@ -82,9 +84,14 @@ At a jump, $F(x)$ already includes the probability at $x$. For a count on $0, 1,
 
 ## The CDF of the largest of several values
 
-If $X_1, \ldots, X_n$ are independent with common CDF $F$, their largest value is at most $x$ only when every one of them is. So the CDF of the largest value is
+If $X_1, \ldots, X_n$ are independent with common CDF $F$ ([[Independent and Identically Distributed|i.i.d.]]), their largest value is at most $x$ only when every one of them is. So the CDF of the largest value is
 
-> $$P(\max(X_1, \ldots, X_n) \leq x) = F(x)^n$$
+> $$
+> \begin{aligned}
+> & P(\max(X_1, \ldots, X_n) \leq x) = F(x)^n \\
+> & \text{for i.i.d. } X_i
+> \end{aligned}
+> $$
 
 > [!example]- Three independent losses are each uniform on $[0, 1]$. What is the probability that the largest is at most 0.5? {Example}
 > - Each loss has $F(0.5) = 0.5$.

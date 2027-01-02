@@ -267,7 +267,7 @@ function DrawStep({ snapshot, draft, catalogue, levels, onChoose, onLock, onLeav
                       aria-disabled={locked || undefined}
                       aria-pressed={selected}
                       onClick={() => toggle(topic.name)}
-                      data-sound="none"
+                      data-sound="click"
                       data-testid="battle-topic"
                       data-topic={topic.name}
                       title={`${topic.name} — ${topic.questions} ${topic.questions === 1 ? 'question' : 'questions'}${collected ? '' : ' · not collected yet'}`}
@@ -289,7 +289,7 @@ function DrawStep({ snapshot, draft, catalogue, levels, onChoose, onLock, onLeav
             Locked in. Waiting for {oppName}…
           </p>
         ) : (
-          <DeckPrimaryButton onClick={lock} disabled={!full} data-sound="none" data-testid="battle-topics-lock">Lock in my hand</DeckPrimaryButton>
+          <DeckPrimaryButton onClick={lock} disabled={!full} data-sound="click" data-testid="battle-topics-lock">Lock in my hand</DeckPrimaryButton>
         )}
       </div>
     </div>

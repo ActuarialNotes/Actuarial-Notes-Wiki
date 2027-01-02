@@ -62,13 +62,13 @@ import { PRACTICE_EXAM_LABEL } from '@/lib/pastExams'
 import { progressLabel, segmentGroups, sessionSegments } from '@/lib/sessionProgress'
 import { FIX_PARAM, fixCue, isFixAttempt, isFixQuiz, leavesFixStep, orderBySteps, readQuizSteps } from '@/lib/sessionSteps'
 import { useQuestionAttempts } from '@/hooks/useQuestionAttempts'
-import { FIX_LEAD_MS } from '@/lib/soundConfig'
+import { holdFollowUps, playPress } from '@/lib/soundEngine'
 import { useSimilarQuestion } from '@/hooks/useSimilarQuestion'
 import { cn } from '@/lib/utils'
 import { QUIZ_SCREEN } from '@/lib/practiceHome'
 
-/** How long a finish's own cue (an envelope sealed, crumbs brushed) runs before the desk bell. */
-const FINISH_LEAD_MS = 330
+/** How long the desk bell covers the page moves and arrivals a finish causes. */
+const FINISH_HOLD_MS = 830
 
 // Open in Spreadsheet (docs/question-spreadsheet.md): Fortune-sheet is the
 // heaviest thing the quiz can show, so the pane is its own chunk.
@@ -514,7 +514,7 @@ export default function Quiz() {
     if (option) {
       // Picking with the number keys should sound like picking with the mouse;
       // the delegated listener only sees pointer/Enter activations.
-      playSound('select')
+      playPress('select')
       // A multiple selection's number keys tick and untick, as a tap does.
       handleSelectAnswer(currentQuestion.type === 'multiple-select' ? toggleSelection(pendingAnswer, option.key) : option.key)
     }
@@ -527,19 +527,21 @@ export default function Quiz() {
     '4': () => selectAnswerByIndex(3),
     '5': () => selectAnswerByIndex(4),
     'Enter': () => {
-      if (isLocked) handleNextFromAnswer()
-      else if (pendingAnswer !== null) {
+      if (isLocked) {
+        playPress(isLastQuestion ? 'press' : undefined)
+        handleNextFromAnswer()
+      } else if (pendingAnswer !== null) {
         // A page shortcut, not a press the delegated listener sees.
-        playSound('check')
+        playPress('check')
         handleConfirmAnswer()
       }
     },
     'ArrowRight': () => { if (isLocked) handleNextFromAnswer() },
     'ArrowLeft': () => { if (currentIndex > 0) goToPreviousQuestion() },
-    'f': () => flagCurrent(),
+    'f': () => { playPress(); flagCurrent() },
     // The confirmation is only audible when the toggle just turned sound *on*,
     // which is exactly when the user needs to hear that it worked.
-    'm': () => { toggleSound(); playSound('toggleOn') },
+    'm': () => { toggleSound(); playPress('toggleOn') },
     '?': () => setShowShortcutsHelp(v => !v),
     'i': () => { if (currentQuestion) setShowQuestionInfo(v => !v) },
   }, !anyDialogOpen && !conceptPopupOpen && !showConceptList && status !== 'idle' && status !== 'complete')
@@ -641,13 +643,13 @@ export default function Quiz() {
     // right answer in a row, and this drops it back to where it started.
     // With the answers held back for the review screen the arpeggio would give
     // the verdict away, so it only plays when the answer is revealed anyway.
-    // A past mistake put right is scribbled out first (scritch-scratch), and
-    // the arpeggio lands once the pencil lifts — still climbing the same run.
+    // A past mistake put right is struck out under the same note, still
+    // climbing the same run.
     if (correct && !isChangingAnswer && reveal === 'during') {
       if (isFixAttempt(steps, currentIndex, searchParams)) {
         // Missed more than once before: crossed out twice (`fixAgain`).
         playSound(fixCue(attempts.get(currentQuestion.id)))
-        window.setTimeout(() => playSound('correct'), FIX_LEAD_MS)
+        playSound('correct')
       } else {
         playSound(revives(currentQuestion) ? 'dustOff' : 'correct')
       }
@@ -743,12 +745,7 @@ export default function Quiz() {
             storeQuestions.every(q => questionOutcome(q, responses[q.id]?.chosen, grades) === 'correct')
           ? 'fixesCleared'
           : null
-      if (lead) {
-        playSound(lead)
-        window.setTimeout(() => playSound('complete'), FINISH_LEAD_MS)
-      } else {
-        playSound('complete')
-      }
+      if (lead) playSound(lead)
       // Persist essay self-grades collected on the reveal='end' self-grade screen
       // into the store (keyed `${id}__${label}`) so they're saved with the session
       // and shown on the /review end screen — otherwise they'd be lost.
@@ -756,6 +753,10 @@ export default function Quiz() {
         setManualGrade(key, grade)
       }
       await completeQuiz(user?.id ?? null, masteryRecords)
+      // The bell once the quiz is really finished, never over a save that
+      // failed, and once: the move to the results it causes is covered.
+      playSound('complete')
+      holdFollowUps(FINISH_HOLD_MS)
       // In the quiz's place, not after it: Back from the review goes to where
       // the quiz was started, never onto a quiz that is over.
       navigate(`/review?${searchParams.toString()}`, { replace: true, state: REPLACE_AS_PUSH })
@@ -970,7 +971,7 @@ export default function Quiz() {
           spreadsheet={sheetRow}
           calculator={calculatorRow}
           soundOn={soundEnabled}
-          onSound={() => { toggleSound(); playSound('toggleOn') }}
+          onSound={() => { toggleSound(); playPress('toggleOn') }}
           onSettings={() => setShowSettings(true)}
           onShortcuts={() => setShowShortcutsHelp(true)}
           onPrevious={currentIndex > 0 ? goToPreviousQuestion : undefined}
@@ -1114,12 +1115,12 @@ export default function Quiz() {
           </Button>
         )}
         {isLocked && showExplanation && missed && similar && (
-          <Button variant="edge" size="main" onClick={handleTrySimilar} data-sound="none" className={cn(FOOT_BUTTON, 'rise-in')}>
+          <Button variant="edge" size="main" onClick={handleTrySimilar} data-sound="click" className={cn(FOOT_BUTTON, 'rise-in')}>
             Try a similar one
           </Button>
         )}
         {isLocked && !showExplanation && (
-          <Button variant="edge" size="main" onClick={handleChangeAnswer} data-sound="none" className={FOOT_BUTTON}>
+          <Button variant="edge" size="main" onClick={handleChangeAnswer} data-sound="click" className={FOOT_BUTTON}>
             Change Answer
           </Button>
         )}
@@ -1127,9 +1128,9 @@ export default function Quiz() {
           <Button
             onClick={handleNextFromAnswer}
             size="main"
-            // Next turns the question (`page`, played by the turn itself);
-            // only Finish, which commits, keeps the stamp.
-            {...(isLastQuestion ? {} : { 'data-sound': 'none' })}
+            // Next is the click, and the turn itself plays `page` over it;
+            // only Finish, which commits, takes the stamp.
+            {...(isLastQuestion ? {} : { 'data-sound': 'click' })}
             disabled={isLastQuestion && isSubmitting}
             className={cn(FOOT_BUTTON, 'rise-in')}
           >

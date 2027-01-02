@@ -1706,7 +1706,7 @@ things of a near hue never take the same design (§14.6 holds the exams to it).
 
 **Each design arrives in the way it is shaped** (`COVER_MOVES`, 2027-01-01; one move before, the
 bands rising). It plays once, where a cover is first drawn with `drawIn`: an added exam's screen
-(§14.6). The bands come one after another, 18ms apart, and the fine lines fade in last.
+(§14.6), and leaves by carrying on the same way (`COVER_ONWARD`). The bands come one after another, 18ms apart, and the fine lines fade in last.
 
 | Move | What the bands do | Designs |
 |---|---|---|
@@ -1843,12 +1843,16 @@ takes its classes from `components/today/todayLook.ts`, so the screen is one loo
   logo, its name and *is added*, and **holds** (the maintainer, 2027-01-01) until the reader picks
   one of two buttons at its foot: **Generate study plan**, filled, which goes on to the plan's own
   questions and is drawn with the Pro tag but can't be pressed without Pro; or **Stay here**,
-  outlined, which folds the art up onto the cover of Today or Practice (0.64s), landing on the
-  same picture. The buttons arrive last and can't be pressed before they do, because they land
-  where *Add Exam P* was. The fold is one unbroken ease and not §9's smear cut, which reads as a snap on
-  art that fills the screen (the maintainer, 2026-12-29). On a wide screen, over the plan's questions,
-  or on any other page the exam was added from, it fades. Escape and the browser's Back stay; a
-  tap on the art does nothing. A reader who asked for less motion gets the same screen, still.
+  outlined, which goes back to the page. The buttons arrive last and can't be pressed before they
+  do, because they land where *Add Exam P* was. **It flows on
+  through** (the maintainer, 2027-01-02): nothing turns back. The logo, the name and the buttons rise
+  on at the press, then the bands, first in and first out, keep going the way they came: what rose
+  rises off, what swept in from the left sweeps out to the right, what grew grows past the screen and
+  what turned turns on. The ground clears with them (0.62s), and the page is already in its place
+  underneath, header and all. Nothing travels to the header; the fold onto the page's cover that did
+  is gone. It is the same over the plan's questions and on every page and width. Escape
+  and the browser's Back stay; a tap on the art does nothing. A reader who asked for less motion gets
+  the same screen, still.
   The exam's theme plays as the art draws in (`sound-design.md`, "The exam themes").
   The date card on a question page and on Today (`ExamDateAsk`) doesn't play it: the reader
   is in the middle of something.

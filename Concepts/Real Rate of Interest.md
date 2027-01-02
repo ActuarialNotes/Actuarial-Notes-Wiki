@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: medium
-  last_checked: 2026-12-11
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b4c6262b615d33aeb733e7d50053bf12c209dcf4cb6e1369fa488512de126cf4
+  content_hash: sha256:0db559c040aca88fb96449f16c4437ccb15793344ed13979e8eb3b2ce094d98c
   sources:
     - "SOA Exam FM Sample Questions (rev. Aug 2026), Q 402, questions PDF p.170, sha256:d20b5cf2b78cb4cddb3dc556e0df62c40b7d510b7941b546809cc58c4b71a069 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-questions.pdf"
     - "SOA Exam FM Sample Solutions (rev. Aug 2026), Q 402, solutions PDF p.106, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
@@ -14,6 +14,8 @@ verification:
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2011), §52, PDF p.454-455, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://web.archive.org/web/20110515191344/http://faculty.atu.edu/mfinan/actuarieshall/mainf.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.454, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://web.archive.org/web/20110515191344/http://faculty.atu.edu/mfinan/actuarieshall/mainf.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.455, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://web.archive.org/web/20110515191344/http://faculty.atu.edu/mfinan/actuarieshall/mainf.pdf"
+    - "Hendel, The FM Lecture Notes (Towson University, 2017), §§6.2-6.4 modified interest rate for payments that grow with inflation, first payment at t = 1 (PDF pp.39-40), read 2027-01-02, sha256:3d6cde5dc45a1a4d0d378b1c0703ff38c5ed518dbc7c3e287afc7a069e1d9051 — https://tigerweb.towson.edu/rhendel/TheFMLectureNotesofDrHendel.pdf"
+    - "Wikipedia, Real interest rate: 1 + i = (1 + r)(1 + π), read 2027-01-02, sha256:36b36c1927d3550280e3d78a99ce58b97755713a7fd0bfa57d0ed5128cea52fe — https://en.wikipedia.org/wiki/Real_interest_rate"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Real Rate of Interest.md
@@ -46,9 +48,16 @@ At $i = 8\%$ and $r = 3\%$ the approximation gives $5\%$, against the exact $4.8
 
 Payments that rise with inflation are discounted at the real rate when the payments are stated in today's dollars. Payments $R(1+r)^t$ at the end of each year $t$ for $n$ years, discounted at $i$, have [[Present Value|present value]]
 
-> $$R\,a_{\overline{n}|i'}$$
+> $$
+> \begin{aligned}
+> & \text{PV} = R\,a_{\overline{n}|i'} \\
+> & \text{for a first payment of } R(1+r)
+> \end{aligned}
+> $$
 
 - $a_{\overline{n}|i'}$ is the present value of an [[Annuity Immediate|annuity-immediate]] of 1 for $n$ years at the real rate $i'$.
+
+If the first payment is $R$ itself, one year from now, the present value is this divided by $1 + r$.
 
 Payments not affected by inflation, and payments whose amounts already include the inflation, are discounted at $i$.
 

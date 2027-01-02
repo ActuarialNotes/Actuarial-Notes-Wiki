@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: medium
-  last_checked: 2026-12-11
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:4b16d89c62e368f0e6de0a59081d14c8297fc7656d2c4d884e547d631446e484
+  content_hash: sha256:e6aaf1b00ffe4c98094d350a70e7629848f6408cd0416bd0e712d248dec820c6
   sources:
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.228-230, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://web.archive.org/web/20110515191344/http://faculty.atu.edu/mfinan/actuarieshall/mainf.pdf"
     - "SOA Exam FM Sample Solutions (rev. Aug 2026), Q 115, solutions PDF p.33, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
@@ -12,6 +12,7 @@ verification:
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2011), §29 continuous varying annuities eq. 29.1, PDF p.268, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://web.archive.org/web/20110515191344/http://faculty.atu.edu/mfinan/actuarieshall/mainf.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.144-147, 157-161, 168, 176-178, 184, 192, 210-213, 218-220, 228-232, 237-239, 268, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://web.archive.org/web/20110515191344/http://faculty.atu.edu/mfinan/actuarieshall/mainf.pdf"
     - "SOA, Notation and terminology used for Exam FM, p.1-2, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
+    - "Alghamdi, ACTU 371 (King Saud University), Chapter 2: Annuities, Continuous annuities: ∫ v^t dt with v^t = e^(t ln v), δ = ln(1 + i) (PDF pp.37-38), read 2027-01-02, sha256:8f8f11da08f1858aae9b2c613448d9def5a89335f820f838a18b6413e5a02fa4 — https://faculty.ksu.edu.sa/sites/default/files/__ACTU371_CH2MN_5.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Continuous Annuity.md
@@ -76,9 +77,14 @@ As $n \to \infty$, payments at a rate of 1 per year forever have present value
 
 When the rate of payment grows to $(1+g)^t$ at time $t$, the present value of the perpetuity is
 
-> $$\int_0^\infty (1+g)^t\,v^t\,dt = \frac{1}{\delta - \ln(1+g)}$$
+> $$
+> \begin{aligned}
+> & \int_0^\infty (1+g)^t\,v^t\,dt = \frac{1}{\delta - \ln(1+g)} \\
+> & \text{for } g < i
+> \end{aligned}
+> $$
 
-- $\ln(1+g) < \delta$. Otherwise the present value is infinite.
+- $g < i$ is the same as $\ln(1+g) < \delta$. Otherwise the present value is infinite.
 
 > [!example]- A perpetuity paid continuously at $\$500$ a year costs $\$10{,}000$. What is the annual effective rate? {Example}
 > - The price is $\frac{500}{\delta} = 10{,}000$, so $\delta = 0.05$.

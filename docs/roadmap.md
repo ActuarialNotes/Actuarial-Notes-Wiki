@@ -474,6 +474,12 @@ order below stands.
   the ones beside it.
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
+- **X: one click under every press, and no whooshes (the maintainer's request, built 2027-01-02).**
+  Every control plays the same click, a press that changes something adds its own sound as the
+  button comes back up, and every sliding-air sound but a page turning is gone; page moves are silent (`sound-design.md`, *The click and its
+  layer*). The session bell rings once, after the quiz is saved. Not built: a sound when a save or an
+  upload fails, and counting how often sound is turned off.
+
 - **G13: printed workbooks (proposed 2026-12-27; Exam P's and FM's files built the same day).** A coil-bound book of an
   exam's concepts, a spread each, with ruled notes at the foot, a formula sheet and distribution pages at the back, and in Exam FM's five questions a concept beside the notes, typeset from the vault by `npm run book`. Printed on
   demand by Lulu and sold first through its bookstore. Letter size; the same command makes every exam's
@@ -1973,6 +1979,9 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 
 ## Appendix B: Revision history
 
+- **2027-01-02, an added exam's cover flows on through (X20).** The maintainer's request: the art no
+  longer folds onto the header. Its bands carry on the way they came in, and the page is already in
+  place underneath. Style guide §14.6.
 - **2027-01-02, the quote guard (Phase R, step 2).** `publication_readiness.py --hold` fails a PR
   that takes a passage off a page when a ready exam's answerability record quotes it, lists the
   passages by page, and prints the commands that find them again. It holds P, FM and MAS-I. Exam 5 is next.

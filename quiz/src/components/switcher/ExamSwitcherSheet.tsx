@@ -17,15 +17,16 @@ import { SyllabusBar } from '@/components/today/TodayTiles'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { useExamProgress } from '@/contexts/examProgress'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
+import { useChangePlan } from '@/hooks/useChangePlan'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { daysLeftLabel, switchDestination, switcherRows, type SwitcherRow } from '@/lib/examFocus'
 import { isExamInDevelopment } from '@/lib/examStatus'
 import { computeExamReadiness } from '@/lib/readiness'
-import { loadStudyPlanConfig, saveStudyPlanConfig } from '@/lib/studyPlan'
 import { cn } from '@/lib/utils'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { wikiRoute } from '@/lib/wikiRoutes'
 import { useExamSwitcher } from '@/stores/examSwitcher'
+import { usePlanChange } from '@/stores/planChange'
 import { useYourPath } from '@/stores/yourPath'
 import { useExamCredits } from '@/hooks/useExamCredits'
 import { completedItems } from '@/lib/examCreditClaims'
@@ -70,7 +71,10 @@ export default function ExamSwitcherSheet() {
   const adding = useExamSwitcher(s => s.adding)
   const close = useExamSwitcher(s => s.close)
   const { exams, active, select, syllabi } = useExamInFocus()
-  const { targetDates, saveExamRows, updateTargetDate, updateStudyPlanConfig, progress } = useExamProgress()
+  const { targetDates, saveExamRows, progress } = useExamProgress()
+  const changePlan = useChangePlan()
+  /** "Regenerate your study plan?" has the screen: this sheet waits for the answer. */
+  const asking = usePlanChange(s => s.ask !== null)
   const { records } = useConceptMastery()
   const navigate = useNavigate()
   const location = useLocation()
@@ -147,6 +151,8 @@ export default function ExamSwitcherSheet() {
     if (!ok) setError(`${row.label} wasn't changed. Check your connection and try again.`)
   }
 
+  if (asking) return null
+
   if (view.kind === 'add') {
     return (
       <Popup onClose={close} labelledBy={titleId} aboveReader={forming}>
@@ -179,17 +185,12 @@ export default function ExamSwitcherSheet() {
           onBack={() => { setError(null); setView({ kind: 'list' }) }}
           onClose={close}
           onConfirm={async date => {
-            if (await updateTargetDate(exam.key, date)) {
-              // A ready date on or after the new exam date no longer means anything
-              // (the plan sheet's own exam-date row does the same).
-              const config = loadStudyPlanConfig(exam.key)
-              if (config.targetReadyDate && (!date || config.targetReadyDate >= date)) {
-                const cleared = { ...config, targetReadyDate: null }
-                saveStudyPlanConfig(exam.key, cleared)
-                void updateStudyPlanConfig(exam.key, cleared)
-              }
-              setView({ kind: 'list' })
-            } else setError("The date wasn't saved. Check your connection and try again.")
+            setError(null)
+            const outcome = await changePlan(exam.key, { examDate: date })
+            // The new plan forms over the page, in the sheet's place.
+            if (outcome === 'regenerated') close()
+            else if (outcome === 'failed') setError("The date wasn't saved. Check your connection and try again.")
+            else setView({ kind: 'list' })
           }}
         />
       </Popup>

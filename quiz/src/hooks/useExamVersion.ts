@@ -2,6 +2,7 @@ import { useCallback, useMemo } from 'react'
 import { create } from 'zustand'
 import { useAuth } from '@/hooks/useAuth'
 import { useExamProgress } from '@/contexts/examProgress'
+import type { PlanChangeOutcome } from '@/hooks/useChangePlan'
 import {
   getSittingsForExam,
   selectVersion,
@@ -35,11 +36,13 @@ const useVersionPicks = create<{
  * For a signed-in reader who is sitting the exam, choosing a version writes
  * their exam date (the last day of the window, the same date the study-plan
  * settings' sitting list sets), so the plan paces to the sitting the header
- * names. Anyone else's choice lasts for the visit.
+ * names. Anyone else's choice lasts for the visit. The menu passes what saves
+ * the date (`hooks/useChangePlan.ts`), which asks first when a plan is built on
+ * it: undone, the sitting isn't chosen either.
  */
 export function useExamVersion(progressKey: string) {
   const { user } = useAuth()
-  const { progress, targetDates, updateTargetDate } = useExamProgress()
+  const { progress, targetDates } = useExamProgress()
   const sittings = useMemo(() => getSittingsForExam(progressKey), [progressKey])
   const tracked = !!user && progress[progressKey] === 'in_progress'
   const recordDate = tracked ? targetDates[progressKey] : null
@@ -51,12 +54,15 @@ export function useExamVersion(progressKey: string) {
     [sittings, recordDate, pickedKey],
   )
 
-  const choose = useCallback((sitting: ExamSitting) => {
-    pick(progressKey, sittingKey(sitting))
+  const choose = useCallback(async (
+    sitting: ExamSitting,
+    saveDate: (date: string) => Promise<PlanChangeOutcome>,
+  ) => {
     if (tracked && !sittingContains(sitting, recordDate)) {
-      void updateTargetDate(progressKey, sitting.endDate ?? sitting.startDate)
+      if (await saveDate(sitting.endDate ?? sitting.startDate) === 'kept') return
     }
-  }, [pick, progressKey, tracked, recordDate, updateTargetDate])
+    pick(progressKey, sittingKey(sitting))
+  }, [pick, progressKey, tracked, recordDate])
 
   return { sittings, selected, choose }
 }

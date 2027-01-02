@@ -20,6 +20,8 @@ import { useXp } from '@/hooks/useXp'
 import { useEmailPrefs } from '@/hooks/useEmailPrefs'
 import { useExamSwitcher } from '@/stores/examSwitcher'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
+import { useChangePlan } from '@/hooks/useChangePlan'
+import { usePlanChange } from '@/stores/planChange'
 import { readLength, saveSessionLength } from '@/hooks/useTodaySession'
 import { useExamProgress } from '@/contexts/examProgress'
 import { isAnalyticsOptedOut, setAnalyticsOptOut } from '@/lib/analytics'
@@ -71,8 +73,10 @@ export default function Settings() {
   const { rows: proExtensions } = useProExtensions(user?.id ?? null)
   const emailPrefs = useEmailPrefs()
   const { changePassword, updateProfile, resetHistory, deleteAccount, accountState } = useSettings()
-  const { examRows, progress, targetDates, selectedTrack, updateTargetDate, saveExamRows } = useExamProgress()
+  const { examRows, progress, targetDates, selectedTrack, saveExamRows } = useExamProgress()
   const { exams } = useExamInFocus()
+  const changePlan = useChangePlan()
+  const askingPlan = usePlanChange(s => s.ask !== null)
   const openAddExam = useExamSwitcher(s => s.openAdd)
   const credits = useExamCredits()
   const showPath = useYourPath(s => s.show)
@@ -334,7 +338,8 @@ export default function Settings() {
         <ExamSettingsSheet
           label={openExam.examLabel}
           date={targetDates[examKey] ?? null}
-          onSaveDate={date => updateTargetDate(examKey, date)}
+          onSaveDate={examDate => changePlan(examKey, { examDate })}
+          suspended={askingPlan}
           onPassed={() => setExamStatus(examKey, 'completed')}
           onRemove={() => setExamStatus(examKey, 'not_started')}
           onClose={() => setExamKey(null)}

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { ChevronDown } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { OverlayPortal } from '@/components/ui/OverlayPortal'
+import { useChangePlan } from '@/hooks/useChangePlan'
 import { useExamVersion } from '@/hooks/useExamVersion'
 import {
   formatSittingDate,
@@ -40,6 +41,7 @@ export function ExamVersionMenu({
   layer?: string
 }) {
   const { sittings, selected, choose: chooseVersion } = useExamVersion(progressKey)
+  const changePlan = useChangePlan()
 
   const [open, setOpen] = useState(false)
   const [box, setBox] = useState<MenuPlacement | null>(null)
@@ -97,7 +99,7 @@ export function ExamVersionMenu({
 
   function choose(s: ExamSitting) {
     setOpen(false)
-    chooseVersion(s)
+    void chooseVersion(s, examDate => changePlan(progressKey, { examDate }))
   }
 
   const label = sittingVersionLabel(selected)

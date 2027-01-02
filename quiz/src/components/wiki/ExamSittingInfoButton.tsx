@@ -9,6 +9,7 @@ import { ExamLogo } from '@/components/ExamLogo'
 import { INFO_CLOSE, InfoSheet } from '@/components/ui/InfoSheet'
 import { GROUP_ACTION_ROW, PublisherChip } from '@/components/ui/infoRows'
 import { useExamVersion } from '@/hooks/useExamVersion'
+import { usePlanChange } from '@/stores/planChange'
 import { examAbout, sittingDetailsFor } from '@/data/examSittingDetails'
 import { sittingVersionLabel, type ExamSitting } from '@/data/examSittings'
 import { sittingTimeline } from '@/lib/sittingTimeline'
@@ -51,6 +52,8 @@ export function ExamSittingInfoButton({
 }) {
   const { selected } = useExamVersion(progressKey)
   const [open, setOpen] = useState(false)
+  // A new sitting can build the study plan again: this waits behind it.
+  const forming = usePlanChange(s => s.forming !== null)
   const triggerRef = useRef<HTMLButtonElement>(null)
 
   // The labelled button is named by the words on it, then the sitting.
@@ -80,7 +83,7 @@ export function ExamSittingInfoButton({
         {labelled ? <CalendarDays aria-hidden /> : <Info className="h-[18px] w-[18px]" aria-hidden />}
         <span aria-hidden>{labelled ? 'Dates and fees' : 'Info'}</span>
       </button>
-      {open && (
+      {open && !forming && (
         <ExamSittingInfoDialog
           progressKey={progressKey}
           wikiExamId={wikiExamId}

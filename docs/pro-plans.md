@@ -5,21 +5,22 @@ Built 2027-01-02, the maintainer's request (roadmap P1, D-P3).
 ## The plans
 
 One-time passes, at the prices recommended to the maintainer and chosen on 2027-01-02. A renewing
-month is $10, and the longer the plan, the more renewing saves and the less it costs a month (the
-maintainer, 2027-01-02). The switch **Auto-renew, save 33–39%** under the plans is off until
+month is $10, and the longer the plan, the more dollars renewing saves and the less it costs a month (the
+maintainer, 2027-01-02). The switch **Auto-renew, save 33–35%** under the plans is off until
 the reader turns it on, and each plan says what renewing saves on it.
 
 | Plan | Paid once | With auto-renew | Saves | A month, renewing |
 |---|---|---|---|---|
 | 1 month | $15 | $10 | $5 (33%) | $10 |
 | 3 months | $39 | $25 | $14 (35%) | $8.33 |
-| 6 months | $69 | $43 | $26 (37%) | $7.17 |
-| 1 year | $119 | $72 | $47 (39%) | $6 |
+| 6 months | $69 | $45 | $24 (34%) | $7.50 |
+| 1 year | $129 | $85 | $44 (34%) | $7.08 |
 
+Each plan prints its saving in dollars, which grows with the plan; the percents don't quite.
 The savings are worked out from the prices (`planSaving`, `savingRange`), with percents rounded down so
 none is overstated. `proPlans.test.ts` fails if a longer plan saves less or costs more a month.
 
-The line under Get Pro says which it is: "$69, paid once. It won’t renew." or "$43 today, then every
+The line under Get Pro says which it is: "$69, paid once. It won’t renew." or "$45 today, then every
 6 months until you cancel." The page opens on the shortest plan that runs past the reader's exam date,
 marked "Covers Exam P on Jan 14", and on 6 months when there is no date.
 

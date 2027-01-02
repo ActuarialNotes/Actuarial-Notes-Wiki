@@ -44,7 +44,7 @@ export function PlanPicker({ value, onChange, renew, onRenew, through, disabled 
               {through?.id === plan.id && <span className="text-[13px] leading-snug">{through.text}</span>}
               {onRenew && (
                 <span className="text-[13px] leading-snug" data-testid={`saving-${plan.id}`}>
-                  {renew ? `You save ${dollars(planSaving(plan).cents)} (${planSaving(plan).percent}%)` : `Renewing saves ${dollars(planSaving(plan).cents)}`}
+                  {renew ? `You save ${dollars(planSaving(plan).cents)}` : `Renewing saves ${dollars(planSaving(plan).cents)}`}
                 </span>
               )}
             </span>

@@ -90,7 +90,7 @@ One thing, one name. Use these exactly.
 | A concept's level, as a control | the level itself ("Level 2", "New"), which opens **Learning Progress** | Mastery, Progress |
 | The menu beside a concept's level | **More** (Add to Flashcards, Listen, Fact Check) | Actions, Options |
 | The three questions on a concept's page | **Comprehension Check**; **Check** on its button in the foot, "1 of 3" when it is part done; in it **Next**, **Finish**, **Take it again**; a page whose check is done is **Read** | Quiz, Reading check, Quick check, Completed, Done |
-| Finding where a new reader starts | **Find your starting point**; its result is **Start with Loans** (the objective, by its name) | Placement test, Assessment, Diagnostic, your level |
+| Finding where a new reader starts | **Placement quiz**; its card on Practice is **Take a placement quiz**, its result **Start with Loans** (the objective, by its name) | Placement test, Find your starting point, Assessment, Diagnostic, your level |
 | The concept after this one | **Next in General Probability** (the objective, by its name) | Up next, Continue |
 | The place for projects, tools and workflows | **Apply** (the page at `/apply`; its three cards **Projects**, **Tools**, **Workflows**, in that order). The fourth of the four places | Practice (that is quizzes), Lab, Workbench |
 | The Apply cards' counts | "1 in progress", "3 briefs"; "20 for Exam 5", "35 tools"; "2 saved" | active, ongoing, "20 tools for Exam 5", "0 for Exam 9" |
@@ -226,6 +226,10 @@ By screen: **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12
 **Learn** 2026-11-23 · **Sprints** 2026-12-29 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2027-01-02 · Practice, the placement quiz · The maintainer: it "should not just show on the page right
+  away"; it is a card, **Take a placement quiz** (their words), which opens the exam list. This replaces
+  "Find your starting point" and **Not Exam FM?** below. *Not yet reviewed:* "Two or three easy questions
+  find where you should start.", and on the list "Only Exam FM has one so far."
 - 2027-01-02 · Practice, the placement test · *The idea is the maintainer's; the flow was seen in a demo
   ("yes, build"), and these lines are not yet reviewed.* "Find your starting point", "Question 1 of 2
   or 3", **Not Exam FM?**, **I don’t know**, **Next**. The result: "Start with

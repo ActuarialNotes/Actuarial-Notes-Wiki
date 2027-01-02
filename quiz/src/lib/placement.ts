@@ -1,6 +1,7 @@
 // The placement test (roadmap L17): two or three easy questions that find which
-// learning objective a new reader should start on, in place of an exam list and
-// a quiz setup (pages/PracticeHome.tsx, components/practice/PlacementTest.tsx).
+// learning objective a new reader should start on. Called the placement quiz on
+// screen: a card on Practice (pages/PracticeHome.tsx) opens it in a popup
+// (components/practice/PlacementPopup.tsx).
 //
 // The objectives of a placed exam build on one another, so the test is a binary
 // search over them: it opens in the middle, a right answer moves later and a
@@ -51,8 +52,9 @@ export const PLACEMENT_EXAMS: Readonly<Record<string, PlacementExam>> = {
   },
 }
 
-/** The exam Practice offers a reader with no exams. */
-export const PLACEMENT_FRONT_DOOR = 'FM'
+export function hasPlacement(examKey: string): boolean {
+  return Object.prototype.hasOwnProperty.call(PLACEMENT_EXAMS, examKey)
+}
 
 /** On the `/quiz` address of the question a placement leads to: no concept list before it, and the exam date asked after it. */
 export const PLACEMENT_PARAM = 'placement'

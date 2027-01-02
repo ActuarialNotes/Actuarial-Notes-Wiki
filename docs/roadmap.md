@@ -1367,8 +1367,8 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
      displayed from that state. Merges L3, L5 and L6; the biggest lever.
   8. **L16, completion problems** (faded worked examples from the publisher's own steps)
      and **L17, a placement check** (a short diagnostic that seeds Level 1), M each.
-     **L17 is built for Exam FM (the maintainer's request, 2027-01-02),** as the first thing a
-     reader with no exams sees on Practice: two or three easy questions searching the learning
+     **L17 is built for Exam FM (the maintainer's request, 2027-01-02),** as a card on Practice
+     for a reader with no exams, which opens the exam list and then the quiz: two or three easy questions searching the learning
      objectives from the middle, then an exam question on the one found. It sets where a free
      session's Learn begins and seeds no level, since one easy question can be guessed. The
      exam date is asked on the results, then the account. Open: the other exams (each needs an

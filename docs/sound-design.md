@@ -825,11 +825,10 @@ simple on 2027-01-01: the first version had up to four instruments and two dozen
 | File | Role |
 | --- | --- |
 | `lib/examThemes.ts` | The score, as data: one line of notes each, a word a step. Pure and tested |
-| `lib/examThemeVoices.ts` | The instrument a theme is played on, and the candidates beside it |
 | `lib/examThemePlayer.ts` | Plays it once on `soundGraph()`, so the volume and the mute are the cues' own, in a hall of its own. Fetched, and the hall built, while the reader chooses |
 
-**A theme is one idea on one instrument.** Two to six strikes on the wooden bar, and the last one's
-octave under it. Nothing accompanies it but the hall. If a new tune needs a second line to make sense, it is the
+**A theme is one idea on one instrument.** Two to six notes on a kalimba. Nothing accompanies it
+but the hall. If a new tune needs a second line to make sense, it is the
 wrong tune.
 
 - **On the ladder, each exam has a tune that draws what it is about.** Exam P is a coin: high, low,
@@ -851,26 +850,29 @@ immersive). The tune stayed as simple as it was; what changed is the room around
   because it is heard once an exam; a cue heard forty times an hour may not (rule 6's room stays small).
 - **The hall follows the tune.** A note with another close behind it is sent almost dry, so a run is
   heard as it is played; a note left alone is given to the hall, which fills the quiet after it; the
-  last note gets all of it (`wet` on each note of `themeNotes`). The hall's return also steps back by
-  half as each note is struck and comes up behind it, and its top end opens from 2.2 to 6.5 kHz once
+  last note gets the most, half of itself (`wet` on each note of `themeNotes`). The hall's return also steps back by
+  half as each note is struck and comes up behind it, and its top end opens from 2.2 to 3.8 kHz once
   the tune has landed.
-- **The last note echoes once**, from the far side, darker, into the hall.
-- **Each note stands where its bar would**, low to the left and high to the right, no further than a
+- **The last note echoes once**, quietly, from the far side, darker.
+- **Each note stands where its tine would**, low to the left and high to the right, no further than a
   third of the way out (`pan`), so a phone's one speaker loses nothing that matters.
-- **The bar resonates**: under each strike, a second tone five cents off that swells in after it, the
-  tube under a marimba bar. And no two plays are alike: each strike is up to 4 ms early or late and
-  4% harder or softer.
+- **No two plays are alike**: each note is up to 4 ms early or late and 4% harder or softer.
 
-**Candidate instruments** (2027-01-02, the maintainer choosing by ear). The app plays the marimba.
-Eight more are in `lib/examThemeVoices.ts`, each matched to its loudness within 1 dB on rendered
-audio: a felt piano, a harp (a Karplus-Strong string, `pluckedString`), a vibraphone and a kalimba;
-and four synthesizers, a chip's pulse, FM keys, a synth pluck and a blip. Once one is chosen, set
-`THEME_INSTRUMENT` and delete the others.
+**The instrument is a kalimba**, the maintainer's choice by ear on 2027-01-02 from nine built for the
+purpose (five imitations, four synthesizers; the other eight were deleted). A steel tine on a wooden
+box: overtones far off the harmonic series and gone in a tenth of a second, the box answering an
+octave below, and the thumb. It is drawn in `examThemePlayer.ts` and is the themes' alone.
 
-**Measured, not heard.** Rendered through the engine in Chromium: every theme peaks 3 to 10 dB under
-`complete` (A-weighted, loudest tenth of a second), around the level of `correct`. The hall carries
-2 to 5 dB less energy than the notes, nearly all of it after the tune has landed, and the theme is
-audible for about 3 s where the notes alone last 2. Folded to one speaker a theme loses at most 2 dB.
+**The ending is kept light** (the same day: on the maintainer's phone the last note's reverb was too
+strong, and the speaker broke up). The last note had been given the whole hall, a loud echo and an
+octave under it, all at once. Now it gets half the hall, a quiet echo and no low note; the hall's
+return is a third lower and opens to 3.8 kHz, not 6.5; and nothing of a theme plays under 200 Hz,
+which a phone can't sound and is only shaken by. Don't add to the ending without a phone in hand.
+
+**Measured, not heard.** Rendered through the engine in Chromium: every theme peaks 2 to 8 dB under
+`complete` (A-weighted, loudest tenth of a second), around the level of `correct`, and never above
+0.14 of full scale. The hall after the last note is 16 to 20 dB under the notes, 8 dB less than
+before it was lightened.
 
 **When it plays.** Once, as the exam is added, motion or not. It fades when the reader picks a button
 on the cover. It is silent with the sound off, under a voice (`audioClaimed`), and while the browser

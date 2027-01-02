@@ -18,13 +18,12 @@ describe('the exam themes', () => {
     expect(Object.keys(EXAM_THEMES).sort()).toEqual(Object.keys(EXAM_HUES).sort())
   })
 
-  it('stays simple: two to six strikes, one instrument and the one low note it lands on', () => {
+  it('stays simple: two to six strikes, and nothing added under the tune', () => {
     for (const [key, theme] of themes) {
       const strikes = words(key).filter(w => w !== '.')
       expect(strikes.length, key).toBeGreaterThanOrEqual(2)
       expect(strikes.length, key).toBeLessThanOrEqual(6)
-      const notes = themeNotes(theme)
-      expect(notes.filter(n => n.voice !== 'marimba').map(n => n.voice), key).toEqual(['bass'])
+      expect(themeNotes(theme).length, key).toBe(strikes.join('+').split('+').length)
     }
   })
 
@@ -51,15 +50,15 @@ describe('the exam themes', () => {
     }
   })
 
-  it('gives the hall the notes left alone, and all of the last one', () => {
+  it('gives the hall the notes left alone, and the most of the last one, but never all of it', () => {
     for (const [key, theme] of themes) {
-      const bars = themeNotes(theme).filter(n => n.voice === 'marimba')
-      const last = bars.filter(n => n.last)
+      const notes = themeNotes(theme)
+      const last = notes.filter(n => n.last)
       expect(last.length, key).toBeGreaterThan(0)
-      for (const note of last) expect(note.wet, key).toBe(1)
-      for (const note of bars.filter(n => !n.last)) {
+      for (const note of last) expect(note.wet, key).toBeLessThanOrEqual(0.5)
+      for (const note of notes.filter(n => !n.last)) {
         expect(note.wet, key).toBeGreaterThan(0.1)
-        expect(note.wet, key).toBeLessThanOrEqual(0.6)
+        expect(note.wet, key).toBeLessThan(last[0].wet)
       }
     }
     // Exam 5's three run together and stay dry; the note before each gap is wetter.
@@ -68,9 +67,18 @@ describe('the exam themes', () => {
     expect(c.wet).toBeGreaterThan(d.wet)
   })
 
+  it('ends no harder than a phone can play: the last note is the strongest by little', () => {
+    for (const [key, theme] of themes) {
+      const notes = themeNotes(theme)
+      const strength = (at: number) => Math.hypot(...notes.filter(n => n.at === at).map(n => n.gain))
+      const landing = strength(themeLanding(theme))
+      for (const note of notes) expect(landing / strength(note.at), key).toBeLessThan(1.25)
+    }
+  })
+
   it('stands low notes to the left and high ones to the right, never far out', () => {
     for (const [key, theme] of themes) {
-      const bars = themeNotes(theme).filter(n => n.voice === 'marimba')
+      const bars = themeNotes(theme)
       for (const note of bars) expect(Math.abs(note.pan), key).toBeLessThanOrEqual(0.35)
       for (const a of bars) for (const b of bars) if (a.freq < b.freq) expect(a.pan, key).toBeLessThan(b.pan)
     }

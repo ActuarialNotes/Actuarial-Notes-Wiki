@@ -1,7 +1,7 @@
 // A short theme for each exam, played once as the exam is added, while its
 // cover draws in (docs/sound-design.md, "The exam themes").
 //
-// Simple on purpose: two to six strikes on one wooden bar, one idea each, so a
+// Simple on purpose: two to six notes on a kalimba, one idea each, so a
 // tune can be hummed after one hearing. An exam on the ladder has a tune of its
 // own that draws what the exam is about. The exams off it share one by series,
 // the way they share a colour (`EXAM_SERIES`, examColors.ts): where each later
@@ -9,7 +9,6 @@
 //
 // This module is the score, as data; `examThemePlayer.ts` plays it.
 
-import type { MusicNote } from './battleMusic'
 import { EXAM_SERIES } from './examColors'
 import { roomImpulse, type RoomShape } from './soundEngine'
 
@@ -117,7 +116,7 @@ export const EXAM_THEMES: Readonly<Record<string, ExamTheme>> = {
 
 /** How long the last note rings, in seconds. */
 export const THEME_RING = 1.5
-/** How long a note before it rings, in seconds: wood goes on sounding under the next. */
+/** How long a note before it rings, in seconds: a tine goes on sounding under the next. */
 const NOTE_RING = 0.8
 
 /** When the last note is struck, in seconds: the moment the theme lands. */
@@ -126,7 +125,14 @@ export function themeLanding(theme: ExamTheme): number {
 }
 
 /** A note of a theme, and where it stands: the stage is `examThemePlayer.ts`'s. */
-export interface ThemeNote extends MusicNote {
+export interface ThemeNote {
+  /** Seconds from the start, and how long it rings. */
+  at: number
+  dur: number
+  /** Hz. */
+  freq: number
+  /** Level, 0 to 1. */
+  gain: number
   /** Left to right, -1 to 1: low notes sit a little left and high ones a little right, as on the instrument. */
   pan: number
   /** How much of it is sent to the hall, 0 to 1. */
@@ -135,40 +141,44 @@ export interface ThemeNote extends MusicNote {
   last: boolean
 }
 
-/** How far to either side the bar reaches. Narrow: a phone held upright has one speaker. */
+/** How far to either side the notes reach. Narrow: a phone held upright has one speaker. */
 const WIDTH = 0.35
 /** The least of a note the hall hears, and how much more for each second of quiet after it. */
-const WET_FLOOR = 0.16
-const WET_PER_SECOND = 0.9
-const WET_CEILING = 0.6
+const WET_FLOOR = 0.14
+const WET_PER_SECOND = 0.7
+const WET_CEILING = 0.42
+/**
+ * The last note's share. The most of any, but not all of it: sent whole, with
+ * the hall open under it, the ending was the loudest and densest moment of the
+ * theme and broke up on a phone's speaker (the maintainer, 2027-01-02).
+ */
+const WET_LAST = 0.5
 
 /**
  * The theme as notes, with times and lengths in seconds. The last note is
- * struck hardest, with its own octave under it for warmth: the one thing in a
- * theme that isn't the tune.
+ * struck a little harder and rings longer; nothing else is added to the tune.
  *
  * **The hall follows the tune.** A note with another close behind it stays dry,
  * so a run is heard as clearly as it is played; a note left alone is given to
- * the hall, which fills the quiet after it; and the last note gets all of it.
+ * the hall, which fills the quiet after it; and the last note gets the most.
  */
 export function themeNotes(theme: ExamTheme): ThemeNote[] {
   const words = theme.tune.split(' ')
   return words.flatMap((word, i): ThemeNote[] => {
     if (word === '.') return []
     const last = i === words.length - 1
-    const at = i * theme.step
-    const dur = last ? THEME_RING : NOTE_RING
     let quiet = 1
     while (words[i + quiet] === '.') quiet++
-    const wet = last ? 1 : Math.min(WET_CEILING, WET_FLOOR + WET_PER_SECOND * (quiet - 1) * theme.step)
     const degrees = word.split('+').map(degree)
-    const gain = (last ? 1 : 0.72) / Math.sqrt(degrees.length)
-    const pan = (d: number) => (d / (SCALE.length - 1) - 0.5) * 2 * WIDTH
-    const freq = (d: number) => 440 * 2 ** (SEMITONES_FROM_A4[d] / 12)
-    return [
-      ...degrees.map((d): ThemeNote => ({ voice: 'marimba', at, dur, freq: freq(d), gain, pan: pan(d), wet, last })),
-      ...(last ? [{ voice: 'bass', at, dur, freq: freq(degrees[0]) / 2, gain: 0.3, pan: 0, wet: 0.4, last } as const] : []),
-    ]
+    return degrees.map(d => ({
+      at: i * theme.step,
+      dur: last ? THEME_RING : NOTE_RING,
+      freq: 440 * 2 ** (SEMITONES_FROM_A4[d] / 12),
+      gain: (last ? 0.85 : 0.72) / Math.sqrt(degrees.length),
+      pan: (d / (SCALE.length - 1) - 0.5) * 2 * WIDTH,
+      wet: last ? WET_LAST : Math.min(WET_CEILING, WET_FLOOR + WET_PER_SECOND * (quiet - 1) * theme.step),
+      last,
+    }))
   })
 }
 

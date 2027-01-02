@@ -5,26 +5,31 @@
 // The tune is a few notes; this is the place they are played in
 // (docs/sound-design.md, "The exam themes"). Each note stands where its bar
 // would, low to the left. A hall answers, and it follows the tune: it steps
-// back as each note is struck, fills the quiet between notes, and opens up
-// under the last one, whose echo crosses to the far side and goes into it.
+// back as each note is struck, fills the quiet between notes, and opens a
+// little under the last one, whose echo crosses quietly to the far side.
+//
+// The ending is kept light on purpose. A phone's speaker breaks up when a lot
+// arrives at once, and low notes move it furthest, so nothing plays under
+// `FLOOR_HZ` and the hall is never louder at the end than the note itself.
 
 import { audioClaimed } from './audioFocus'
-import { EXAM_THEMES, HALL_SECONDS, THEME_RING, hallImpulse, themeLanding, themeNotes } from './examThemes'
-import { THEME_INSTRUMENT, playThemeNote, type ThemeInstrument } from './examThemeVoices'
+import { EXAM_THEMES, HALL_SECONDS, THEME_RING, hallImpulse, themeLanding, themeNotes, type ThemeNote } from './examThemes'
 import { getSoundSettings, soundGraph, subscribeSound } from './soundEngine'
 
 /** The theme's bus: under the bell that ends a session. */
-const THEME_LEVEL = 0.15
+const THEME_LEVEL = 0.2
 /** The hall's return, against the notes themselves. */
-const HALL_LEVEL = 0.9
+const HALL_LEVEL = 0.6
 /** The hall gives nothing back under this (Hz), so the low note stays clear. */
-const HALL_FLOOR_HZ = 240
+const HALL_FLOOR_HZ = 320
+/** Nothing of a theme plays under this (Hz): a phone can't sound it, and is only shaken by it. */
+const FLOOR_HZ = 200
 /** How far the hall steps back as a note is struck, and how fast it returns (seconds). */
 const DUCK = 0.5
 const DUCK_RETURN = 0.14
 /** The hall's top end: closed while the tune plays, open once it has landed (Hz). */
 const HALL_CLOSED_HZ = 2200
-const HALL_OPEN_HZ = 6500
+const HALL_OPEN_HZ = 3800
 const FADE_SECONDS = 0.25
 
 let stopPlaying: (() => void) | null = null
@@ -60,15 +65,55 @@ function gainNode(audio: AudioContext, value: number, to: AudioNode): GainNode {
   return node
 }
 
+const SILENT = 0.0001
+
+/** One partial of a note: a sine that is struck and dies away. */
+function partial(audio: AudioContext, to: AudioNode, freq: number, t: number, level: number, attack: number, seconds: number) {
+  const gain = audio.createGain()
+  gain.gain.setValueAtTime(SILENT, t)
+  gain.gain.linearRampToValueAtTime(Math.max(SILENT, level), t + attack)
+  gain.gain.exponentialRampToValueAtTime(SILENT, t + seconds)
+  gain.connect(to)
+  const osc = audio.createOscillator()
+  osc.frequency.value = freq
+  osc.connect(gain)
+  osc.start(t)
+  osc.stop(t + seconds + 0.05)
+}
+
+/**
+ * A kalimba (the maintainer's choice of nine instruments, 2027-01-02): a steel
+ * tine on a wooden box. The tine's overtones are far off the harmonic series
+ * and gone in a tenth of a second; the box answers an octave below, briefly;
+ * and the thumb is a few milliseconds of noise.
+ */
+function kalimba(audio: AudioContext, noise: AudioBuffer, to: AudioNode, note: ThemeNote, t: number, level: number) {
+  partial(audio, to, note.freq, t, level, 0.003, note.dur)
+  partial(audio, to, note.freq * 5.9, t, level * 0.16, 0.002, 0.09)
+  partial(audio, to, note.freq * 13.8, t, level * 0.05, 0.001, 0.03)
+  partial(audio, to, note.freq / 2, t, level * 0.2, 0.006, 0.25)
+  const thumb = audio.createBufferSource()
+  thumb.buffer = noise
+  const band = audio.createBiquadFilter()
+  band.type = 'bandpass'
+  band.frequency.value = 2200
+  const gain = audio.createGain()
+  gain.gain.setValueAtTime(SILENT, t)
+  gain.gain.linearRampToValueAtTime(level * 0.25, t + 0.002)
+  gain.gain.exponentialRampToValueAtTime(SILENT, t + 0.012)
+  thumb.connect(band)
+  band.connect(gain)
+  gain.connect(to)
+  thumb.start(t, Math.random() * Math.max(0, noise.duration - 0.1))
+  thumb.stop(t + 0.03)
+}
+
 /**
  * Play the exam's theme. Silent with the sound off, and under a voice (the
- * podcast, a class). The options are for choosing by ear: `space: false` plays
- * the notes alone, and `instrument` plays them on another candidate.
+ * podcast, a class). `space: false` plays the notes alone, for hearing what
+ * the hall adds.
  */
-export function playExamTheme(
-  examKey: string,
-  { space = true, instrument = THEME_INSTRUMENT }: { space?: boolean; instrument?: ThemeInstrument } = {},
-) {
+export function playExamTheme(examKey: string, { space = true }: { space?: boolean } = {}) {
   stopExamTheme()
   const theme = EXAM_THEMES[examKey]
   if (!theme || audioClaimed()) return
@@ -77,7 +122,12 @@ export function playExamTheme(
   if (!graph || graph.audio.state !== 'running') return
   const { audio, noise, out } = graph
   try {
-    const master = gainNode(audio, THEME_LEVEL, out)
+    const floor = audio.createBiquadFilter()
+    floor.type = 'highpass'
+    floor.frequency.value = FLOOR_HZ
+    floor.Q.value = Math.SQRT1_2
+    floor.connect(out)
+    const master = gainNode(audio, THEME_LEVEL, floor)
     const start = audio.currentTime + 0.03
     const landing = start + themeLanding(theme)
     const notes = themeNotes(theme)
@@ -92,13 +142,13 @@ export function playExamTheme(
         top.frequency.setValueAtTime(HALL_CLOSED_HZ, start)
         top.frequency.setTargetAtTime(HALL_OPEN_HZ, landing, 0.25)
         top.connect(back)
-        const floor = audio.createBiquadFilter()
-        floor.type = 'highpass'
-        floor.frequency.value = HALL_FLOOR_HZ
-        floor.connect(top)
+        const hallFloor = audio.createBiquadFilter()
+        hallFloor.type = 'highpass'
+        hallFloor.frequency.value = HALL_FLOOR_HZ
+        hallFloor.connect(top)
         const room = audio.createConvolver()
         room.buffer = hallBuffer(audio)
-        room.connect(floor)
+        room.connect(hallFloor)
         hallIn = room
         // It steps back under each strike and comes up again behind it.
         for (const at of new Set(notes.map(n => n.at))) {
@@ -110,7 +160,7 @@ export function playExamTheme(
       }
     }
 
-    // The last note's echo: once, from the far side, darker, into the hall.
+    // The last note's echo: once, quietly, from the far side, darker, and a little of it into the hall.
     let echoIn: AudioNode | null = null
     if (hallIn) {
       const delay = audio.createDelay(1)
@@ -123,8 +173,8 @@ export function playExamTheme(
       const lastPan = notes.find(n => n.last)?.pan ?? 0
       side.pan.value = lastPan > 0 ? -0.6 : 0.6
       dark.connect(side)
-      side.connect(gainNode(audio, 0.16, master))
-      side.connect(gainNode(audio, 0.5, hallIn))
+      side.connect(gainNode(audio, 0.1, master))
+      side.connect(gainNode(audio, 0.2, hallIn))
       echoIn = delay
     }
 
@@ -135,16 +185,15 @@ export function playExamTheme(
       place.pan.value = space ? note.pan : 0
       place.connect(master)
       if (hallIn) place.connect(gainNode(audio, note.wet, hallIn))
-      if (echoIn && note.last && note.voice === 'marimba') place.connect(echoIn)
-      const struck = { ...note, gain: note.gain * (0.96 + Math.random() * 0.08) }
-      playThemeNote(instrument, { audio, noise, to: place }, struck, t)
+      if (echoIn && note.last) place.connect(echoIn)
+      kalimba(audio, noise, place, note, t, note.gain * (0.96 + Math.random() * 0.08))
     }
 
     const unsubscribe = subscribeSound(() => { if (!getSoundSettings().enabled) stopExamTheme() })
     const finish = () => {
       unsubscribe()
       if (stopPlaying === stop) stopPlaying = null
-      try { master.disconnect() } catch { /* already gone */ }
+      try { floor.disconnect() } catch { /* already gone */ }
     }
     const tail = hallIn ? HALL_SECONDS : 0
     const timer = setTimeout(finish, (themeLanding(theme) + THEME_RING + tail + 0.5) * 1000)

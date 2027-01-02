@@ -20,6 +20,9 @@ import {
   groupAnchors,
   groupIndex,
   edgesInView,
+  FLOW,
+  flowArrows,
+  linkWays,
   clearPane,
   fitBounds,
   layoutGraph,
@@ -147,6 +150,28 @@ describe('edges, the ring and what to learn next', () => {
     const { links, degree } = edgesInView([0, 1, 1, 2, 2, 3], 4, [0, 1, 2])
     expect(links).toEqual([0, 1, 1, 2])
     expect(Array.from(degree)).toEqual([1, 2, 1, 0])
+  })
+
+  it('keeps which way each link runs, and none for a stand-in', () => {
+    expect(edgesInView([0, 1, 1, 2, 2, 3], 4, [1, 2, 3], [1, 3], [1, 2, 3])).toMatchObject({ links: [1, 2, 2, 3, 1, 3], dir: [2, 3, 0] })
+  })
+
+  it('says how each neighbour is linked, from either end', () => {
+    const g = { links: [0, 1, 1, 2, 1, 3, 0, 3], dir: [1, 1, 3, 2] }
+    expect([...linkWays(g, 1)]).toEqual([[0, 'in'], [2, 'out'], [3, 'both']])
+    expect([...linkWays(g, 0)]).toEqual([[1, 'out'], [3, 'in']])
+  })
+
+  it('runs the arrows evenly along a line, from nothing at one end to nothing at the other', () => {
+    expect(flowArrows(FLOW.shortest - 1, 0.5)).toEqual([])
+    const at = flowArrows(FLOW.gap * 3, 0.5)
+    expect(at.filter((_, i) => i % 2 === 0)).toEqual([0.5, 1.5, 2.5].map(v => v * FLOW.gap))
+    expect(at.filter((_, i) => i % 2 === 1)).toEqual([1, 1, 1])
+    // A phase past the last place is the first place again: the loop has no jump.
+    expect(flowArrows(100, 0)[1]).toBe(0)
+    expect(flowArrows(100, 0.9999).at(-1)).toBeCloseTo(0, 2)
+    // A short line still has one arrow.
+    expect(flowArrows(20, 0.5)).toEqual([10, 1])
   })
 
   it('spaces the unlinked nodes round a ring in name order from the top', () => {

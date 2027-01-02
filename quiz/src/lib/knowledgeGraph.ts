@@ -421,19 +421,71 @@ export function nodesInView({ view, paths, adj, levels, picked, resources, quest
   return { nodes, faded, via }
 }
 
-/** The links with both ends in view, and how many each node has. */
-export function edgesInView(links: readonly number[], count: number, nodes: readonly number[], via: readonly number[] = []): { links: number[]; degree: Uint16Array } {
+/**
+ * The links with both ends in view, which way each runs (`dir` as the data gives
+ * it; 0 for a stand-in from `via`, which is no page's link), and how many each node has.
+ */
+export function edgesInView(
+  links: readonly number[],
+  count: number,
+  nodes: readonly number[],
+  via: readonly number[] = [],
+  dir: readonly number[] = [],
+): { links: number[]; dir: number[]; degree: Uint16Array } {
   const mask = new Uint8Array(count)
   for (const i of nodes) mask[i] = 1
   const out: number[] = []
+  const ways: number[] = []
   const degree = new Uint16Array(count)
   for (const pairs of [links, via]) {
     for (let k = 0; k < pairs.length; k += 2) {
       const a = pairs[k], b = pairs[k + 1]
-      if (a !== b && mask[a] && mask[b]) { out.push(a, b); degree[a]++; degree[b]++ }
+      if (a === b || !mask[a] || !mask[b]) continue
+      out.push(a, b)
+      ways.push(pairs === links ? dir[k / 2] ?? 0 : 0)
+      degree[a]++; degree[b]++
     }
   }
-  return { links: out, degree }
+  return { links: out, dir: ways, degree }
+}
+
+/** How a neighbour is linked to a node: the node's page links it, it links the node's page, or each links the other. */
+export type LinkWay = 'out' | 'in' | 'both'
+
+/** Each neighbour of `node`, and which way the link between them runs. */
+export function linkWays(data: Pick<KnowledgeGraphData, 'links' | 'dir'>, node: number): Map<number, LinkWay> {
+  const out = new Map<number, LinkWay>()
+  data.dir.forEach((d, e) => {
+    const a = data.links[2 * e], b = data.links[2 * e + 1]
+    if (a !== node && b !== node) return
+    out.set(a === node ? b : a, d === 3 ? 'both' : (d === 1) === (a === node) ? 'out' : 'in')
+  })
+  return out
+}
+
+// ─── The arrows flowing along the links ──────────────────────────────────────
+
+/** The arrows on a link: about how far apart, how long one takes to reach the next one's place, and where they grow and shrink. */
+export const FLOW = { gap: 46, seconds: 1.7, ease: 9, shortest: 12 } as const
+
+/**
+ * Where the arrows are along a line `length` pixels long, at `phase` (0 to 1) of
+ * the way from one arrow's place to the next: pairs `[distance, size, …]`, the
+ * size 0 to 1, growing from nothing as an arrow leaves one end and shrinking as
+ * it reaches the other. The phase is a share of the gap rather than a distance,
+ * so arrows don't jump about while the line changes length (a settle, a zoom).
+ */
+export function flowArrows(length: number, phase: number): number[] {
+  if (length < FLOW.shortest) return []
+  const n = Math.max(1, Math.round(length / FLOW.gap))
+  const gap = length / n
+  const ease = Math.min(FLOW.ease, length / 3)
+  const out: number[] = []
+  for (let i = 0; i < n; i++) {
+    const at = (i + phase) * gap
+    out.push(at, Math.min(1, at / ease, (length - at) / ease))
+  }
+  return out
 }
 
 /**

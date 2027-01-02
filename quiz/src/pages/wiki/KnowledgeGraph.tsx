@@ -13,7 +13,7 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
 import { Navigate, useSearchParams } from 'react-router-dom'
-import { ArrowLeft, Check, ChevronDown, ChevronLeft, ChevronRight, FileInput, Info, Layers, Link2, Maximize2, Minimize2, Minus, MoreHorizontal, Plus, Radar, Route, Search, Waypoints, X, Zap, type LucideIcon } from 'lucide-react'
+import { ArrowLeft, ArrowLeftRight, ArrowRight, Check, ChevronDown, ChevronLeft, ChevronRight, FileInput, Info, Layers, Link2, Maximize2, Minimize2, Minus, MoreHorizontal, Plus, Radar, Route, Search, Waypoints, X, Zap, type LucideIcon } from 'lucide-react'
 import graph from 'virtual:concept-graph'
 import { useBack, usePageLabel } from '@/hooks/useBack'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
@@ -52,6 +52,7 @@ import {
   graphGroups,
   groupIndex,
   isLearned,
+  linkWays,
   nodeKind,
   nodeName,
   nodeTitle,
@@ -64,6 +65,7 @@ import {
   readView,
   type GraphGroup,
   type GraphPlace,
+  type LinkWay,
 } from '@/lib/knowledgeGraph'
 import { CENTRALITY_LABEL, graphCentrality, type Centrality, isGap, readScope, relativeScores, scopeLabel, shortExam } from '@/lib/graphCentrality'
 import {
@@ -245,7 +247,7 @@ export default function KnowledgeGraph() {
     () => nodesInView({ view, paths: graph.paths, adj, levels, picked: pickedSets, resources: showResources, questions: showQuestions, questionOk, concepts: showConcepts }),
     [view, adj, levels, pickedSets, showResources, showQuestions, questionOk, showConcepts],
   )
-  const { links, degree } = useMemo(() => edgesInView(graph.links, graph.paths.length, nodes, via), [nodes, via])
+  const { links, dir, degree } = useMemo(() => edgesInView(graph.links, graph.paths.length, nodes, via, graph.dir), [nodes, via])
 
   const shown = useMemo(() => new Set(nodes), [nodes])
 
@@ -635,6 +637,7 @@ export default function KnowledgeGraph() {
           adj={adj}
           nodes={nodes}
           links={links}
+          dir={dir}
           degree={degree}
           faded={faded}
           levels={levels}
@@ -1238,6 +1241,13 @@ function LayerMark({ kind }: { kind: 'concept' | 'resource' | 'question' }) {
   return <span aria-hidden className="h-3.5 w-3.5 shrink-0 rounded-[3px] border-[1.5px] border-foreground" />
 }
 
+/** A picked concept's links, by which page refers to which. */
+const LINK_PARTS: { way: LinkWay; label: string; Icon: LucideIcon }[] = [
+  { way: 'out', label: 'Refers to', Icon: ArrowRight },
+  { way: 'in', label: 'Referred to by', Icon: ArrowLeft },
+  { way: 'both', label: 'Refer to each other', Icon: ArrowLeftRight },
+]
+
 /** The picked node, as one card at the foot of the map: its name, level and links, Read and Practice.
  *  Its links unfold into a list, and a row picked moves the map to that concept, so the reader can
  *  walk from concept to concept; the back arrow returns to the one before. */
@@ -1276,8 +1286,11 @@ function NodeCard({
       .sort((a, b) => nodeTitle(graph, a).localeCompare(nodeTitle(graph, b))),
     [adj, node, shown],
   )
+  // The list in three parts, by which page refers to which: what the arrows on the map show.
+  const ways = useMemo(() => linkWays(graph, node), [node])
+  const parts = LINK_PARTS.map(p => ({ ...p, rows: linked.filter(j => ways.get(j) === p.way) })).filter(p => p.rows.length > 0)
   const known = linked.filter(j => isLearned(levels[j])).length
-  const list = useRef<HTMLUListElement>(null)
+  const list = useRef<HTMLDivElement>(null)
   // A new concept's links start at the top of the list.
   useEffect(() => { list.current?.scrollTo({ top: 0 }) }, [node])
   const read = () => {
@@ -1334,24 +1347,35 @@ function NodeCard({
         </button>
       </div>
       {open && (
-        <ul
+        <div
           ref={list}
+          role="group"
           aria-label={`Linked to ${name}`}
           className="-mx-[18px] min-h-0 flex-1 overflow-y-auto overscroll-contain border-y border-border"
           style={{ maxHeight: '40dvh' }}
           data-testid="knowledge-graph-links-list"
         >
-          {linked.map(j => (
-            <li key={j}>
-              <button type="button" className={cn(ROW, 'px-[18px]')} onClick={() => onPick(j)} data-result>
-                <NodeMark node={j} levels={levels} today={today} />
-                <span className="min-w-0 flex-1 truncate">{nodeTitle(graph, j)}</span>
-                <span className="shrink-0 text-[13px] text-muted-foreground">{MASTERY_LABEL[levels[j]]}</span>
-                <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
-              </button>
-            </li>
+          {parts.map(({ way, label, Icon, rows }) => (
+            <section key={way} aria-label={label} data-testid={`knowledge-graph-links-${way}`}>
+              <h3 className="sticky top-0 z-10 flex items-center gap-2 bg-ground px-[18px] pb-1.5 pt-3 text-[13px] font-semibold">
+                <Icon className="h-4 w-4 shrink-0" aria-hidden />
+                {label}
+              </h3>
+              <ul>
+                {rows.map(j => (
+                  <li key={j}>
+                    <button type="button" className={cn(ROW, 'px-[18px]')} onClick={() => onPick(j)} data-result>
+                      <NodeMark node={j} levels={levels} today={today} />
+                      <span className="min-w-0 flex-1 truncate">{nodeTitle(graph, j)}</span>
+                      <span className="shrink-0 text-[13px] text-muted-foreground">{MASTERY_LABEL[levels[j]]}</span>
+                      <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))}
-        </ul>
+        </div>
       )}
       <div className="flex shrink-0 gap-2.5">
         <button

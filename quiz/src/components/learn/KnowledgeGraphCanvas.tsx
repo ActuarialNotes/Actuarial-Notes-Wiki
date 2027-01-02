@@ -12,6 +12,12 @@
 // (`settleStep`); a bigger one keeps them as they are. The camera refits while a
 // view settles, until the reader pans or zooms. Colours are read off the
 // theme's tokens, so light and dark both follow.
+//
+// Arrows flow along a hovered or selected node's links, from the page that
+// refers to the page referred to, in two lanes where each refers to the other.
+// With no node active there are none. The map itself is painted on two layers,
+// under and over the arrows, only when it changes, so a frame of the flow is
+// two copies and the arrows.
 
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef } from 'react'
 import type { MasteryState } from '@/lib/mastery'
@@ -20,6 +26,8 @@ import {
   COOLING,
   convexHull,
   fitBounds,
+  FLOW,
+  flowArrows,
   gatherGroups,
   groupLayout,
   groupPull,
@@ -40,6 +48,9 @@ import {
 
 /** A view this size or under settles live; a bigger one keeps the build's layout. */
 const LIVE_LIMIT = 700
+
+/** The active node's links and their arrows: one light grey that reads on both themes' grounds. */
+const ACTIVE_LINK = '#949494'
 
 /**
  * The map as the reader left it: where every node had settled, the camera and
@@ -75,6 +86,8 @@ interface Props {
   adj: readonly (readonly number[])[]
   nodes: readonly number[]
   links: readonly number[]
+  /** Which way each link runs (`edgesInView`), one entry a pair. */
+  dir: readonly number[]
   degree: Uint16Array
   faded: ReadonlySet<number>
   levels: readonly MasteryState[]
@@ -131,7 +144,7 @@ function readPalette(el: Element): Palette {
 const reduceMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
 export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(function KnowledgeGraphCanvas(
-  { data, adj, nodes, links, degree, faded, levels, today, selected, follow = null, onSelect, label, groups, groupOf, clustered, focusGroup, emphasis = null, route = null, clear },
+  { data, adj, nodes, links, dir, degree, faded, levels, today, selected, follow = null, onSelect, label, groups, groupOf, clustered, focusGroup, emphasis = null, route = null, clear },
   ref,
 ) {
   const wrapRef = useRef<HTMLDivElement>(null)
@@ -159,14 +172,19 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
     lastGroundTap: 0,
     dirty: true,
     palette: null as Palette | null,
+    /** The map without its arrows: what is drawn under them, and over them. */
+    under: null as HTMLCanvasElement | null,
+    over: null as HTMLCanvasElement | null,
+    /** The links with arrows, as `[from, to, lane, …]`; a link both ways is two, a lane each. */
+    flow: [] as number[],
     anchors: [] as [number, number][],
     /** The view laid out now (`viewSignature`), null before the first. */
     viewSig: null as string | null,
     /** The first fit after a restore is skipped: the camera is the one the reader left. */
     skipGroupFit: false,
-    props: { nodes, links, degree, faded, levels, today, selected, groups, groupOf, clustered, focusGroup, emphasis, route, clear },
+    props: { nodes, links, dir, degree, faded, levels, today, selected, groups, groupOf, clustered, focusGroup, emphasis, route, clear },
   })
-  live.current.props = { nodes, links, degree, faded, levels, today, selected, groups, groupOf, clustered, focusGroup, emphasis, route, clear }
+  live.current.props = { nodes, links, dir, degree, faded, levels, today, selected, groups, groupOf, clustered, focusGroup, emphasis, route, clear }
   live.current.follow = follow ?? -1
   live.current.dirty = true
   // Each node's links to pages, questions not counted: a concept is sized as a page, however many questions it has.
@@ -366,12 +384,14 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
         if (close) L.camTo = null
         L.dirty = true
       }
-      if (L.dirty) { draw(); L.dirty = false }
+      if (L.dirty) { draw(); L.dirty = false; present() }
+      // A reader who asked for less motion sees the arrows standing still.
+      else if (L.flow.length > 0 && !reduceMotion()) present()
       raf = requestAnimationFrame(frame)
     }
     raf = requestAnimationFrame(frame)
     return () => cancelAnimationFrame(raf)
-    // `draw` reads the ref alone.
+    // `draw` and `present` read the ref alone.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fit, placeRing])
 
@@ -401,14 +421,19 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
   function draw() {
     const L = live.current, canvas = canvasRef.current, s = L.sim
     if (!canvas || !s || !L.palette) return
-    const x = canvas.getContext('2d')
-    if (!x) return
+    for (const layer of ['under', 'over'] as const) {
+      const c = L[layer] ??= document.createElement('canvas')
+      if (c.width !== canvas.width || c.height !== canvas.height) { c.width = canvas.width; c.height = canvas.height }
+      const ctx = c.getContext('2d')
+      if (!ctx) return
+      ctx.setTransform(L.dpr, 0, 0, L.dpr, 0, 0)
+      ctx.clearRect(0, 0, L.width, L.height)
+    }
+    let x = L.under!.getContext('2d')!
     const P = L.palette, { k, tx, ty } = L.cam
-    const { nodes: V, links: E, faded: F, levels: lv, today: T, selected: sel, groups: G, groupOf: GO, clustered: C, focusGroup: FG, emphasis: EM } = L.props
+    const { nodes: V, links: E, dir: D, faded: F, levels: lv, today: T, selected: sel, groups: G, groupOf: GO, clustered: C, focusGroup: FG, emphasis: EM } = L.props
     const inOrder = EM ? EM.set : null
     const routeAt = new Map<number, number>(EM ? EM.top.map((i, n) => [i, n]) : [])
-    x.setTransform(L.dpr, 0, 0, L.dpr, 0, 0)
-    x.clearRect(0, 0, L.width, L.height)
     const focus = L.hover >= 0 ? L.hover : sel ?? -1
     const near = new Set<number>()
     if (focus >= 0) { near.add(focus); for (const j of adj[focus]) near.add(j) }
@@ -446,7 +471,8 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
     for (let e = 0; e < E.length; e += 2) { x.moveTo(sx(E[e]), sy(E[e])); x.lineTo(sx(E[e + 1]), sy(E[e + 1])) }
     x.stroke()
     if (focus >= 0) {
-      x.globalAlpha = 0.6; x.lineWidth = 1.4
+      // The same light grey as their arrows, so the two read as one line.
+      x.globalAlpha = 1; x.strokeStyle = ACTIVE_LINK; x.lineWidth = 1.4
       x.beginPath()
       const shown = new Set(V)
       for (const j of adj[focus]) if (shown.has(j)) { x.moveTo(sx(focus), sy(focus)); x.lineTo(sx(j), sy(j)) }
@@ -462,6 +488,19 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
       x.stroke()
     }
 
+    // The links with arrows, worked out here and drawn by `present` between the two layers.
+    L.flow = []
+    for (let e = 0; focus >= 0 && e < E.length; e += 2) {
+      const a = E[e], b = E[e + 1], d = D[e / 2]
+      if (!d || (a !== focus && b !== focus)) continue
+      const ax = sx(a), ay = sy(a), bx = sx(b), by = sy(b)
+      if (Math.max(ax, bx) < 0 || Math.max(ay, by) < 0 || Math.min(ax, bx) > L.width || Math.min(ay, by) > L.height) continue
+      const lane = d === 3 ? 1 : 0
+      if (d & 1) L.flow.push(a, b, lane)
+      if (d & 2) L.flow.push(b, a, lane)
+    }
+
+    x = L.over!.getContext('2d')!
     for (const i of V) {
       const cx = sx(i), cy = sy(i)
       if (cx < -30 || cy < -30 || cx > L.width + 30 || cy > L.height + 30) continue
@@ -572,6 +611,53 @@ export const KnowledgeGraphCanvas = forwardRef<KnowledgeGraphHandle, Props>(func
     }
     if (routeFirst) nameRegions()
     x.globalAlpha = 1
+  }
+
+  /** Put the map on screen: the layer under the arrows, the arrows where they are now, the layer over them. */
+  function present() {
+    const L = live.current, canvas = canvasRef.current, s = L.sim
+    const x = canvas?.getContext('2d')
+    if (!canvas || !x || !s || !L.palette || !L.under || !L.over || canvas.width === 0 || canvas.height === 0) return
+    x.setTransform(1, 0, 0, 1, 0, 0)
+    x.clearRect(0, 0, canvas.width, canvas.height)
+    x.drawImage(L.under, 0, 0)
+    if (L.flow.length > 0) {
+      const { k, tx, ty } = L.cam
+      const size = 5
+      const time = reduceMotion() ? 0.5 : performance.now() / 1000 / FLOW.seconds
+      // From a node's middle to the edge of its square along (ux, uy), and clear of an outline round it.
+      const edge = (i: number, ux: number, uy: number) =>
+        Math.max(2.5, radiusOf(i) * k * 0.9) / Math.max(Math.abs(ux), Math.abs(uy)) + (i === L.props.selected ? 8 : 4)
+      x.setTransform(L.dpr, 0, 0, L.dpr, 0, 0)
+      x.fillStyle = ACTIVE_LINK
+      x.beginPath()
+      for (let f = 0; f < L.flow.length; f += 3) {
+        const a = L.flow[f], b = L.flow[f + 1]
+        const ax = s.x[a] * k + tx, ay = s.y[a] * k + ty
+        const dx = s.x[b] * k + tx - ax, dy = s.y[b] * k + ty - ay
+        const d = Math.hypot(dx, dy)
+        if (d === 0) continue
+        const ux = dx / d, uy = dy / d
+        // Two lanes keep to the right of the line, each in its own direction.
+        const side = L.flow[f + 2] * size * 0.95
+        const from = edge(a, ux, uy)
+        // Each link at its own point in the flow, so the map doesn't pulse as one.
+        const phase = reduceMotion() ? time : (time + (a * 0.618 + b * 0.382)) % 1
+        const at = flowArrows(d - from - edge(b, ux, uy), phase)
+        for (let n = 0; n < at.length; n += 2) {
+          const px = ax + ux * (from + at[n]) - uy * side, py = ay + uy * (from + at[n]) + ux * side
+          if (px < -8 || py < -8 || px > L.width + 8 || py > L.height + 8) continue
+          const h = size * at[n + 1], w = h * 0.75
+          x.moveTo(px + ux * h, py + uy * h)
+          x.lineTo(px - ux * h - uy * w, py - uy * h + ux * w)
+          x.lineTo(px - ux * h + uy * w, py - uy * h - ux * w)
+          x.closePath()
+        }
+      }
+      x.fill()
+      x.setTransform(1, 0, 0, 1, 0, 0)
+    }
+    x.drawImage(L.over, 0, 0)
   }
 
   // Pointer: drag the ground to pan, drag a node to pull it, tap a node to select it, wheel to zoom.

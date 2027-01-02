@@ -22,6 +22,11 @@ the neighbour rows, Next to learn) and a phone's zoom buttons are gone.
   (`nodeRadius`).
 - **An edge is a wiki link** between two pages, in either direction, drawn once. Edges are faint at
   rest.
+- **Arrows flow along the active concept's links** (2027-01-02), from the page that refers to the page
+  referred to, the way the learning order's popup draws them. Where each refers to the other there are
+  two lanes, one each way. Arrows and line are one light grey (`ACTIVE_LINK`), so they blend in (the
+  maintainer's choice). Only a concept hovered or picked has them: at rest the map is plain lines. `edgesInView` carries each link's direction and `flowArrows` places the arrows. A
+  reader who asked for less motion sees them standing still.
 - **Names.** At rest the most-linked concepts in view are named (up to 8), so a phone, which has
   no hover, never shows a field of blank squares. With a node hovered or picked, it and its
   neighbours are named (up to 16). A name that would run into one already drawn is left out.
@@ -220,7 +225,8 @@ adds nothing to the back arrow's trail (`walk` in `pages/wiki/KnowledgeGraph.tsx
 a tap on the ground, or the card's close, clears the pick.
 
 "34 linked, 12 learned" is a button (2026-12-19): it unfolds the linked concepts as rows in the card,
-A to Z, each with its level square and level. A row tapped picks that concept and centres the map on
+in up to three parts, **Refers to**, **Referred to by** and **Refer to each other** (2027-01-02,
+`linkWays`), A to Z in each, each with its level square and level. A row tapped picks that concept and centres the map on
 it, and the list stays open on the new concept's links, so the reader walks the graph from the list.
 Every move from one concept to another (a row, a tap on the map, Find) is kept as a trail, and a back
 arrow on the card returns along it; closing the card clears it.
@@ -239,7 +245,9 @@ at the top right.
 - **A view of 700 nodes or fewer settles live** from those positions (`settleStep`, reach 80,
   cooling until `ALPHA_MIN`), refitting while it settles unless the reader has panned or zoomed.
   Larger views, and a reader who asked for less motion, keep the build positions.
-- One `<canvas>` with devicePixelRatio scaling, colours read from the theme's variables and re-read
+- An active concept's arrows move every frame, so the map is painted on two offscreen layers, under and over them
+  (`draw`), only when it changes; a frame of the flow copies the two and draws the arrows (`present`).
+- One `<canvas>` on screen with devicePixelRatio scaling, colours read from the theme's variables and re-read
   when the theme changes. The fit uses the 2nd–98th percentile of positions, so one stray node
   doesn't shrink the map.
 - Pan by dragging the ground, zoom by wheel, pinch and (wide screens) the buttons, drag a node to

@@ -2,16 +2,17 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-19
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:9399c78a09a19bc75027bc28520ffaeac7edef686715d9237ab15b194a8c1134
+  content_hash: sha256:30c8a6717986efbf5a4ee19e1148de74e64c6f0c4e2bcf7d290fa90996dd5cbc
   sources:
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Conditional Expected Value, var(Y|X) = E(Y^2|X) - [E(Y|X)]^2; var(Y) = E[var(Y|X)] + var[E(Y|X)]; E(Y) = E[E(Y|X)]; mixtures E(X_N) = sum p_n mu_n; random sums E(Y_N|N) = N mu, var(Y_N|N) = N sigma^2, var(Y_N) = E(N) sigma^2 + var(N) mu^2, HTML fetched 2026-12-19, sha256:23e328f9ee55e32522905aba62841f2920eef0d32fb68d7fbb1f4e0b0eaf62f6 — https://www.randomservices.org/random/expect/Conditional.html"
-    - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (probabilitycourse.com), §5.1.3 Conditioning and Independence, conditional expectation E[X|Y=y] with the conditional PMF, HTML fetched 2026-12-19, sha256:150b7cd11102c665a7cf5bf0086fdcb1aae0fd06d5630615b454ef04d9135b79 — https://www.probabilitycourse.com/chapter5/5_1_3_conditioning_independence.php"
+    - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (probabilitycourse.com), §5.1.3 Conditioning and Independence, conditional expectation E[X|Y=y] with the conditional PMF, HTML fetched 2027-01-02, sha256:be6e99e9f80de9d5667b47fd5fe9f10e6474345b96e03b50f578e7869d11fd42 — https://www.probabilitycourse.com/chapter5/5_1_3_conditioning_independence.php"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), The Poisson Distribution, E(N) = var(N) = a, HTML fetched 2026-12-19, sha256:cf3d0aacfdb40291bb729d32f6f7692b39e4c4a13a1e09f86ef8826bef61f688 — https://www.randomservices.org/random/poisson/Poisson.html"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), The Exponential Distribution, E(X) = 1/r, var(X) = 1/r^2, HTML fetched 2026-12-19, sha256:db0eebaa01377dfc5e07ca838f9ae6c3b06b9653e6d10032de301cb07c4aad63 — https://www.randomservices.org/random/poisson/Exponential.html"
     - "Frees et al., Loss Data Analytics (OpenActTexts), Ch. 5 Aggregate Loss Models, §5.3 S_N = X_1 + ... + X_N; compound Poisson Var(S_N) = lambda E(X^2), HTML fetched 2026-12-19, sha256:09489050a45e6eb2ee0d96804458eb22c936a61716227e08ad0398b9cba870d4 — https://openacttexts.github.io/Loss-Data-Analytics/ChapAggLossModels.html"
     - "SOA Probability Exam (Exam P) syllabus, November 2026, Topic 3 Multivariate Random Variables (23-30%), objective and outcomes a-i, PDF p.4, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), 4.3 Variance, indicator variables: X^2 = X since X only takes values 0 and 1, so E(X^2) = E(X) = P(X = 1) = p and var(X) = p - p^2 = p(1-p), HTML fetched 2027-01-02, sha256:f0c1c5b0b4846e96d07f956599d1a428069c9402f2481a9e9ab3d6ca123f02bf — https://www.randomservices.org/random/expect/Variance.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Variance for Conditional and Marginal Distributions.md
@@ -32,10 +33,6 @@ verification:
 - $E[Y \mid X = x]$ and $E[Y^2 \mid X = x]$ are the mean and second moment of the conditional distribution.
 - They are calculated with the conditional probabilities $P(Y = y \mid X = x)$ in place of $P(Y = y)$.
 
-If $Y$ takes only the values 0 and 1, then $Y^2 = Y$. Its second moment, conditional or not, equals its mean:
-
-> $$E[Y^2] = E[Y] = P(Y = 1)$$
-
 > [!example]- A policyholder's numbers of auto claims $X$ and home claims $Y$ in a year have the joint probabilities below. What is $\text{Var}(Y \mid X = 1)$? {Example}
 > | $X$ \ $Y$ | 0 | 1 | 2 |
 > | --- | --- | --- | --- |
@@ -46,6 +43,16 @@ If $Y$ takes only the values 0 and 1, then $Y^2 = Y$. Its second moment, conditi
 > - $E[Y \mid X = 1]$ is $0.50 + 2(0.25) = 1.0$.
 > - $E[Y^2 \mid X = 1]$ is $0.50 + 4(0.25) = 1.5$.
 > - $\text{Var}(Y \mid X = 1)$ is $1.5 - 1.0^2 = 0.5$.
+
+## A random variable that is 0 or 1
+
+If $Y$ takes only the values 0 and 1, then $Y^2 = Y$. Its second moment, conditional or not, equals its mean:
+
+> $$E[Y^2] = E[Y] = P(Y = 1)$$
+
+> [!example]- A policy has a claim with probability 0.1. Let $Y$ be 1 if it has a claim and 0 if not. What is $\text{Var}(Y)$? {Example}
+> - $E[Y^2] = E[Y] = P(Y = 1) = 0.1$.
+> - $\text{Var}(Y)$ is $0.1 - 0.1^2 = 0.09$.
 
 ## The law of total expectation
 

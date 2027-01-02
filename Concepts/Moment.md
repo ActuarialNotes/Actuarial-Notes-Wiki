@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-28
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:8afa272e3cc31337ce49d7365a1f9d9b3d08b206cc7264a84975b11b9178eb01
+  content_hash: sha256:7b6f70b59e9a89a82162f2005ab52c95140dbbf4e6f2c2705b01e7f8f8ef2085
   sources:
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), 4.1 Definitions and Basic Properties of expected value, Extensions: moment about a of order n; raw and central moments; second central moment is the variance, sha256:3228c869ff2a03804690236fc072d1cf7bd9b040855c67156791b50e7d3cfba9 — https://www.randomservices.org/random/expect/Properties.html"
     - "Siegrist (randomservices.org), 4.4 Skewness and Kurtosis, skw(X) = E[((X-mu)/sigma)^3] = (E(X^3) - 3 mu E(X^2) + 2 mu^3)/sigma^3; exponential skw = 2, E(X^n) = n!/r^n; symmetric is unskewed, sha256:45d1ae0c75cf3412cbf7e56ea88b6715cbd7520b581ff1e2808468f3d5b534c2 — https://www.randomservices.org/random/expect/Skew.html"
@@ -13,10 +13,11 @@ verification:
     - "Mack, Measuring the Variability of Chain Ladder Reserve Estimates (CAS Forum, Spring 1994), lognormal fit: sigma^2 = ln(1 + s.e.^2/R^2), mu = ln R - sigma^2/2, 90th percentile, PDF pp.18-19 (printed 118-119), sha256:f20a3d7ff26247fb26839073418b918b9823e6908829f9ae8f889f636e1a9da5 — https://www.casact.org/sites/default/files/2021-03/7_Mack_1994.pdf"
     - "CAS Exam 7 Content Outline, Fall 2026, Mack-Chain Ladder reading, task A.3.2 moments and percentiles of unpaid claim distributions, PDF pp.2,4, sha256:e95df415e1a47597af75da3b67ebac19b46b7d188c2dc9bfc7f8704b48118c21 — https://www.casact.org/sites/default/files/2026-03/Exam_7_CO_2026_Fall.pdf"
     - "SOA Probability Exam syllabus, November 2026, Topic 2 Univariate Random Variables, learning outcomes a)-f), PDF p.3, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
-    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-12-19), Special Distributions > The Pareto Distribution, Moments: E(Z^n) = a/(a-n) for 0 < n < a, E(Z^n) = infinity for n >= a, sha256:2a199f9981591509d4e19a3350cf139c0dcfd448adbb65bcce0058b7c25a4d8b — https://www.randomservices.org/random/special/Pareto.html"
-    - "Wikipedia, Lomax distribution (HTML fetched 2026-12-19), Non-central moments: E[X^nu] exists only if alpha > nu; Relation to the Pareto distribution: Lomax is Pareto Type I shifted to start at 0, sha256:5cecdca8b205ce31ba599e93114773761cab38dd93ab6a501add3f826a796b80 — https://en.wikipedia.org/wiki/Lomax_distribution"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2027-01-02), Special Distributions > The Pareto Distribution, Moments: E(Z^n) = a/(a-n) for 0 < n < a, E(Z^n) = infinity for n >= a; details: the integral of a z^-(a+1-n) from 1 to infinity diverges if a+1-n <= 1 and is a/(a-n) if a+1-n > 1, sha256:2a199f9981591509d4e19a3350cf139c0dcfd448adbb65bcce0058b7c25a4d8b — https://www.randomservices.org/random/special/Pareto.html"
+    - "Wikipedia, Lomax distribution (HTML fetched 2027-01-02), Non-central moments: E[X^nu] exists only if alpha > nu; Relation to the Pareto distribution: Lomax is Pareto Type I shifted to start at 0, sha256:b9307dc43943a264789ea7e284da986670bbd31ad4b6fa212442351815099310 — https://en.wikipedia.org/wiki/Lomax_distribution"
     - "SOA Probability Exam (Exam P) syllabus, January 2027, Topic 2 (moments; beta, exponential, gamma, normal and uniform named, lognormal not) p.3; readings exclude moment generating functions at Wackerly 3.9 and Leemis 3.4 and 6.3, pp.5-7, sha256:252d07fc2b3be499bdee55caaf40f5bd610c2d9593bee2f0428b6614d4e14e2a — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-01-exam-p-syllabus.pdf"
     - "SOA Exam P sample questions, May 2026, full-text search: no moment generating function and no lognormal, sha256:91e8823b1b5b9ba903af0802641e2e58f3be315b24d41f218b39dc6f7e41bbe1 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/questions-solutions/2026-05-exam-p-sample-questions.pdf"
+    - "Dawkins, Paul's Online Math Notes (Lamar University), Calculus II, Improper Integrals, fact box 'Convergence of the Integral of 1/x^p': for a > 0 the integral from a to infinity converges if p > 1 and diverges if p <= 1, HTML fetched 2027-01-02, sha256:da87e7dfd2b78c7a7bacbe549f69fff72e6f6cb7f1f48561cfc7b20b5c88300a — https://tutorial.math.lamar.edu/Classes/CalcII/ImproperIntegrals.aspx"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Moment.md
@@ -78,9 +79,9 @@ A positive skewness means a long right tail. Every odd central moment of a symme
 
 ## Moments that do not exist
 
-A moment exists only when its sum or integral converges. An integral of $x^{-k}$ from 1 to $\infty$ converges only when
+A moment exists only when its sum or integral converges. The integral of $x^{-k}$ from 1 to $\infty$ converges only when $k > 1$, and its value is then
 
-> $$k > 1$$
+> $$\int_1^{\infty} x^{-k}\,dx = \frac{1}{k - 1}, \qquad k > 1$$
 
 A heavy-tailed [[Pareto Distribution|Pareto]] with shape $\alpha$ has $E[X^n]$ finite only for $n < \alpha$.
 

@@ -91,6 +91,15 @@ export function conceptFormulas(markdown: string): SheetFormula[] {
   return out
 }
 
+/**
+ * A concept whose page teaches another exam's use of the word, by the objective
+ * that names it: Inflation's formulas are a loss's, under a deductible and a
+ * limit. Exam FM means prices, whose formula is on Real Rate of Interest.
+ */
+const OTHER_EXAMS_FORMULAS: Record<string, readonly string[]> = {
+  'Time Value of Money': ['Inflation'],
+}
+
 /** The one line of the `verification:` block a key is on. Read without the YAML library: this runs over every page of an exam. */
 function verificationValue(markdown: string, key: string): string | null {
   if (!markdown.startsWith('---')) return null
@@ -115,6 +124,7 @@ export function buildFormulaSheet(
       const key = pill.name.toLowerCase()
       if (seen.has(key) || !isSyllabusConcept(pill.ref)) continue
       seen.add(key)
+      if (OTHER_EXAMS_FORMULAS[o.name]?.includes(pill.name)) continue
       const markdown = read(pill.name)
       if (!markdown) continue
       const formulas = conceptFormulas(markdown)
@@ -139,7 +149,9 @@ export function knowsConcept(state: MasteryState): boolean {
 /**
  * What a choice puts on the sheet. A formula written on two pages prints once,
  * under the first of them that is on *this* sheet, so hiding the concepts a
- * reader knows never hides a formula of one they don't.
+ * reader knows never hides a formula of one they don't. A mean and variance
+ * is printed whole: a repeat there stays beside a formula that isn't one, so
+ * no distribution is left with a variance and no mean.
  */
 export function pickSheet(
   sheet: Pick<FormulaSheet, 'objectives'>,
@@ -153,16 +165,17 @@ export function pickSheet(
       ...o,
       concepts: o.concepts
         .filter(c => show === 'all' || knowsConcept(levelOf(c.name)) === (show === 'know'))
-        .map(c => ({
-          ...c,
-          formulas: c.formulas.filter(f => {
-            if (length === 'main' && !f.main) return false
+        .map(c => {
+          const formulas = c.formulas.filter(f => length === 'all' || f.main)
+          const fresh = new Set(formulas.filter(f => {
             const key = f.tex.replace(/\s/g, '')
             if (seen.has(key)) return false
             seen.add(key)
             return true
-          }),
-        }))
+          }))
+          const whole = new Set([...fresh].map(f => f.section).filter(s => s !== '' && isMainSection(s)))
+          return { ...c, formulas: formulas.filter(f => fresh.has(f) || whole.has(f.section)) }
+        })
         .filter(c => c.formulas.length > 0),
     }))
     .filter(o => o.concepts.length > 0)

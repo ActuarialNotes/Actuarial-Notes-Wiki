@@ -10395,10 +10395,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Moment",
-      "quote": "An integral of $x^{-k}$ from 1 to $\\infty$ converges only when…A heavy-tailed [[Pareto Distribution|Pareto]] with shape $\\alpha$ has $E[X^n]$ finite only for $n < \\alpha$.",
-      "note": "Re-quoted: taught in the rewritten page's wording",
-      "date": "2026-11-13",
-      "run": "claude/bold-gauss-49szop"
+      "quote": "The integral of $x^{-k}$ from 1 to $\\infty$ converges only when $k > 1$",
+      "note": "Re-quoted after the condition moved from the box into the sentence",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
      }
     },
     {

@@ -2,15 +2,15 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-28
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:6e032ac9132af50b898bcc1b35fda6781f1ddc6ec43d628d16c5cc898c9840d4
+  content_hash: sha256:bd84aa1bd0003642e692773e023b273f4acdd5483a7a911cf1da98de741cf331
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., GNU FDL), Def. 6.3, Thm 6.6 V = E(X^2) - mu^2, Thm 6.9, PDF pp.265-268 (printed 257-260), sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Siegrist (randomservices.org), 4.3 Variance, var and sd definitions; var(X)=0 iff constant; var(a+bX) = b^2 var(X), sha256:f0c1c5b0b4846e96d07f956599d1a428069c9402f2481a9e9ab3d6ca123f02bf — https://www.randomservices.org/random/expect/Variance.html"
     - "Siegrist (randomservices.org), 4.5 Covariance and Correlation, var(X+Y) = var X + var Y + 2 cov; independent implies uncorrelated, sha256:23ef4758146296b9865ca3f82f0e849934a667dcc8643afaa28147ad146feef7 — https://www.randomservices.org/random/expect/Covariance.html"
     - "Siegrist (randomservices.org), 4.7 Conditional Expected Value, var(Y) = E[var(Y|X)] + var[E(Y|X)], sha256:23e328f9ee55e32522905aba62841f2920eef0d32fb68d7fbb1f4e0b0eaf62f6 — https://www.randomservices.org/random/expect/Conditional.html"
-    - "Pishro-Nik, Introduction to Probability (probabilitycourse.com), 4.2.1 Uniform Distribution, uniform EX^2 = (a^2+ab+b^2)/3, Var = (b-a)^2/12, sha256:70d3cb92566364ebd351232d5d4cfab6fe10c11a3b08e09d736fee9f03e699a1 — https://www.probabilitycourse.com/chapter4/4_2_1_uniform.php"
+    - "Pishro-Nik, Introduction to Probability (probabilitycourse.com), 4.2.1 Uniform Distribution, uniform EX^2 = (a^2+ab+b^2)/3, Var = (b-a)^2/12, HTML fetched 2027-01-02, sha256:e091bb8ec149643ec1666583419273b817ad406ae7f35f602c015e09e6cf1e92 — https://www.probabilitycourse.com/chapter4/4_2_1_uniform.php"
     - "SOA Probability Exam syllabus, November 2026, Topic 2 Univariate Random Variables, learning outcomes a)-f), PDF p.3, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
   open_findings: 0
   open_critical: 0
@@ -55,10 +55,6 @@ Expanding the square gives the variance from the first two [[Moment|moments]] of
 
 Rearranged, the second moment is the variance plus the square of the mean.
 
-For $X$ [[Uniform Continuous Distribution|uniform]] on $(a, b)$, the second moment is
-
-> $$E[X^2] = \frac{a^2 + ab + b^2}{3}$$
-
 > [!example]- A loss $X$ is uniform on $(0, 1000)$. What is $\text{Var}(X)$? {Example}
 > - The density is $f(x) = \frac{1}{1000}$ on $(0, 1000)$, and the mean is $E[X] = 500$.
 > - The second moment and the variance are
@@ -74,6 +70,16 @@ For $X$ [[Uniform Continuous Distribution|uniform]] on $(a, b)$, the second mome
 
 > [!trap] Confusing $E[X^2]$ with $(E[X])^2$
 > The second moment and the square of the mean are different numbers. For a claim of 0, 100 or 500 with probabilities 0.5, 0.3 and 0.2, they are 53,000 and 16,900. Using $E[X^2]$ alone as the variance, or forgetting to square the mean, gives a wrong answer that is usually among the options.
+
+## Second moment of a uniform distribution
+
+For $X$ [[Uniform Continuous Distribution|uniform]] on $(a, b)$, the second moment is
+
+> $$E[X^2] = \frac{a^2 + ab + b^2}{3}$$
+
+> [!example]- A loss $X$ is uniform on $(100, 400)$. What is $E[X^2]$? {Example}
+> - The numerator is $100^2 + 100 \times 400 + 400^2 = 210{,}000$.
+> - $E[X^2]$ is $210{,}000 / 3 = 70{,}000$.
 
 ## Variance of $aX + b$
 

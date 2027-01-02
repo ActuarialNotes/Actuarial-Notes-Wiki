@@ -16,7 +16,7 @@
 // Kept out of `lib/jobs.ts`, which Apply's home reads, so it rides only in the
 // Jobs chunk. Pure but for the two storage wrappers at the foot.
 
-import { AREA_LABEL, JOB_EXAMS, LEVEL_LABEL, NO_FILTER, filterJobs, isRemote, postedLabel, readJobFilter, tagPieces, type JobArea, type JobFilter, type JobLevel, type JobPosting, type JobTags, type TagPiece } from './jobs'
+import { AREA_LABEL, JOB_EXAMS, LEVEL_LABEL, NO_FILTER, filterJobs, isRemote, postedLabel, readJobFilter, type JobArea, type JobFilter, type JobLevel, type JobPosting } from './jobs'
 import { foldText } from './appSearch'
 
 /** The exam a posting names (`JOB_EXAMS`' id) for an exam progress key: `CAS-5` → `5`, `FM` → `FM`. */
@@ -227,16 +227,6 @@ export function splitNearby<T>(rows: readonly T[], km: (row: T) => number | null
   const far: T[] = []
   for (const row of rows) (isNearby(km(row)) ? near : far).push(row)
   return { near, far }
-}
-
-/**
- * A row's tags beside its fit line: the exam the fit line names as the one to
- * go is left out of the tags, so the row says it once.
- */
-export function rowTags(tags: JobTags, fit: JobFit | null): TagPiece[] {
-  const pieces = tagPieces(tags)
-  const missing = fit?.kind === 'next' && fit.missing ? JOB_EXAMS[fit.missing]?.label ?? null : null
-  return missing ? pieces.filter(p => p.text !== missing) : pieces
 }
 
 /** A row's posted day without the word: "Dec 28", "Today", "Yesterday". */

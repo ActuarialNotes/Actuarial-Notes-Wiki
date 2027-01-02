@@ -328,6 +328,21 @@ export const COVER_MOVES: Readonly<Record<CoverMotif, CoverMove>> = {
   stream: 'sweep', chevron: 'sweep', curtain: 'drop', crest: 'rise', survival: 'sweep', saddle: 'grow',
 }
 
+/**
+ * Where a band goes as its cover leaves: on, the way it was already moving, and
+ * further than it came. What grew grows past the screen, what turned in turns on
+ * (`--cover-turn`, set on the art). Distances are on the art's square. The moves
+ * in are `cover-draw-*` in index.css: change a direction there and here.
+ */
+export const COVER_ONWARD: Readonly<Record<CoverMove, string>> = {
+  rise: 'translateY(-360px)',
+  sweep: 'translateX(420px)',
+  drop: 'translateY(360px)',
+  grow: 'scale(1.7)',
+  spin: 'rotate(calc(var(--cover-turn, 1) * 48deg)) scale(1.4)',
+  open: 'rotate(calc(var(--cover-turn, 1) * -40deg))',
+}
+
 /** The motif a name gets when nothing chooses one for it. The same name always gets the same one. */
 export function coverMotifFor(seed: string): CoverMotif {
   return COVER_MOTIFS[Math.floor(random(`motif:${seed}`)() * COVER_MOTIFS.length)]

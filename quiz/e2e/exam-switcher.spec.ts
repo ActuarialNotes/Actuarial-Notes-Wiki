@@ -479,7 +479,7 @@ test('an added exam\'s cover holds the screen until the reader picks, then leave
       const art = document.querySelector('.exam-added .cover-draw')
       if (!art) return
       // The bands start to go: from here what is underneath can be seen.
-      if (art.getAnimations({ subtree: true }).some(a => a.playbackRate < 0)) {
+      if (art.getAnimations({ subtree: true }).some(a => !(a instanceof CSSAnimation))) {
         const exam = document.querySelector('[data-testid="today-exam"]')
         const box = exam?.getBoundingClientRect()
         seen.push(`${exam?.getAttribute('aria-label')} ${box?.left},${box?.top} ${document.querySelectorAll('[aria-modal="true"]').length}`)

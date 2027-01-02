@@ -1,9 +1,9 @@
 // An exam has been added: its cover art draws itself over the whole screen
 // with the exam's logo and name, and holds there with two buttons (style guide
 // §14.6): a study plan, which is Pro's and is drawn but can't be pressed
-// without it, or staying where the reader is. Either way it leaves as it came,
-// played backwards: the buttons, the name and the logo go, then the bands from
-// the last to the first, and what is underneath is already in its place.
+// without it, or staying where the reader is. Either way it flows
+// on through: the words and then the bands, first in and first out, keep going
+// the way they were moving, and what is underneath is already in its place.
 //
 // What the buttons lead to is `AddExamFlow`'s, through `stores/examAdded.ts`.
 // Escape and the browser's Back stay. A tap on the art does nothing, so the
@@ -16,14 +16,17 @@ import { Button } from '@/components/ui/button'
 import { COVER_GROUND, CoverArt } from '@/components/ui/Cover'
 import { OverlayPortal } from '@/components/ui/OverlayPortal'
 import { useSubscription } from '@/hooks/useSubscription'
+import { COVER_ONWARD, type CoverMove } from '@/lib/coverArt'
 import { examCoverHue, examCoverMotif } from '@/lib/examCover'
 import { cn } from '@/lib/utils'
 import { motionAllowed } from '@/lib/viewTransition'
 import { useExamAdded } from '@/stores/examAdded'
 
-/** How much faster than it arrived each part leaves. The words go as soon as a button is pressed. */
-const WORDS_OUT_RATE = 2.8
-const ART_OUT_RATE = 1.6
+/** The way out of the art, first band to last, and of one band within it. */
+const ART_OUT_MS = 620
+const BAND_OUT_MS = 380
+/** The mirror of the ease the bands arrive on: they settled, and now they gather speed. */
+const ONWARD_EASING = 'cubic-bezier(0.8, 0, 0.8, 0.3)'
 
 /** The longest the art waits for what is underneath to be drawn, and the popup to have closed. */
 const READY_MS = 500
@@ -32,24 +35,35 @@ const QUIET_FRAME_MS = 34
 
 const popupOpen = () => document.querySelector('[aria-modal="true"]:not(.exam-added)') !== null
 
-const endOf = (a: Animation) => Number(a.effect?.getComputedTiming().endTime ?? 0)
-
 /**
- * Plays a set of entrance animations backwards as one, from wherever they have
- * got to, so the last to arrive is the first to leave. Returns how long it takes.
+ * Carries an element on and out. Only where it ends is given, so it starts from
+ * wherever its arrival has got to, and a choice made early doesn't make it jump.
  */
-function playBack(animations: Animation[], rate: number): number {
-  const end = Math.max(0, ...animations.map(endOf))
-  const running = animations.filter(a => a.playState === 'running').map(a => Number(a.currentTime ?? 0))
-  const from = running.length > 0 ? Math.max(1, ...running) : end
-  for (const a of animations) {
-    // They end at different times: padded to one end, they share a clock.
-    a.effect?.updateTiming({ endDelay: end - endOf(a) })
-    a.playbackRate = -rate
-    a.currentTime = from
-    a.play()
-  }
-  return from / rate
+function onward(el: Element, to: Keyframe, duration: number, delay = 0) {
+  el.animate([{ ...to, opacity: 0 }], { duration, delay, easing: ONWARD_EASING, fill: 'forwards' })
+}
+
+/** The words rose into place, and rise on. */
+function wordsOnward(words: HTMLElement | null) {
+  const parts = ['.exam-added-logo', '.exam-added-name', '.exam-added-foot']
+  parts.forEach((part, i) => {
+    const el = words?.querySelector(part)
+    if (el) onward(el, { transform: 'translateY(-36px)' }, 200, i * 30)
+  })
+  const shade = words?.querySelector('.exam-added-shade')
+  if (shade) onward(shade, {}, 260)
+}
+
+/** The bands follow one another out, in the order they came in. */
+function artOnward(art: HTMLElement | null) {
+  const svg = art?.querySelector<SVGElement>('.cover-draw')
+  const paths = Array.from(svg?.querySelectorAll('path') ?? [])
+  const lines = paths.pop()
+  // The fine lines lie along the bands' edges, so they go before the bands part.
+  if (lines) onward(lines, {}, 160)
+  const transform = COVER_ONWARD[(svg?.dataset.draw ?? 'rise') as CoverMove]
+  const step = (ART_OUT_MS - BAND_OUT_MS) / Math.max(1, paths.length - 1)
+  paths.forEach((band, i) => onward(band, { transform }, BAND_OUT_MS, i * step))
 }
 
 export default function ExamAddedCover() {
@@ -63,8 +77,6 @@ export default function ExamAddedCover() {
   const groundRef = useRef<HTMLDivElement>(null)
   const artRef = useRef<HTMLDivElement>(null)
   const wordsRef = useRef<HTMLDivElement>(null)
-  /** The entrance, kept from the start: an animation that has ended is no longer listed by the browser. */
-  const entrance = useRef<{ art: Animation[]; words: Animation[] }>({ art: [], words: [] })
   const titleId = useId()
   const { isPro, loading } = useSubscription()
 
@@ -104,15 +116,9 @@ export default function ExamAddedCover() {
   }, [exam, leaving, shown, choose])
 
   useLayoutEffect(() => {
-    if (!exam) return
-    const of = (el: HTMLElement | null) => el?.getAnimations?.({ subtree: true }) ?? []
-    entrance.current = { art: of(artRef.current), words: of(wordsRef.current) }
-  }, [exam])
-
-  useLayoutEffect(() => {
     if (!leaving) return
     const moves = motionAllowed()
-    if (moves) playBack(entrance.current.words, WORDS_OUT_RATE)
+    if (moves) wordsOnward(wordsRef.current)
     let frame = 0
     let last: number | null = null
     let quiet = 0
@@ -133,8 +139,8 @@ export default function ExamAddedCover() {
         done()
         return
       }
-      const duration = playBack(entrance.current.art, ART_OUT_RATE) || 260
-      ground.animate([{ opacity: 1 }, { opacity: 0 }], { duration, easing: 'ease-in-out', fill: 'forwards' }).onfinish = done
+      artOnward(artRef.current)
+      ground.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ART_OUT_MS, easing: 'ease-in-out', fill: 'forwards' }).onfinish = done
     }
     frame = requestAnimationFrame(wait)
     return () => {

@@ -528,7 +528,7 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   2025, the Actuaries Institute (Australia) keeps its own for members, and the Institute of
   Actuaries of India posts SP7, SP8 and SA3 papers and solutions openly. D35 kept India's papers
   out of Exam 6I's bank because they follow another syllabus; as India's own exams they would follow
-  their own. Nobody has checked what the Joint Board publishes for the EA exams. Proposed, in order:
+  their own. Proposed, in order:
   - **The three bodies' exams reach ready first** (Phase R, then Phase 2). A fourth body adds pages
     under the *In Development* tag while 82 of 84 are short of ready.
   - **A body is tested before any work starts** on four things, each read on its own site: a
@@ -542,7 +542,13 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   - **The app takes a fourth name**: `GuideBody` in `lib/bodyFilter.ts` is a fixed list of three,
     and a body needs its colours, logo and progress keys (`.claude/rules/exam-catalogue.md`).
 
-  Not done: no body's syllabus or terms have been read, so none is chosen. Open decision: D65.
+  **Researched 2027-01-02 (the maintainer's request):** `docs/actuarial-bodies.md` is a database of every
+  actuarial body found, how its members qualify, every exam it sets, and the four tests read for each
+  (`scripts/actuarial_bodies.json`, `actuarial_bodies.py`). No body's terms allow reuse without asking.
+  Proposed order: the US Joint Board's Enrolled Actuary exams (EA-1 is waived for FM, FAM and ALTAM, so our
+  banks can be borrowed; 18 open papers), then India, then South Africa. The IFoA's terms bar commercial
+  use, scraping and AI services. Proposed next: ask the first three for written permission. Open
+  decision: D65.
 
 - **A19: what can be typed in, and bringing data in (the maintainer's request, proposed and built
   2026-12-28).** "It's difficult to distinguish what can be edited vs what is displayed / calculated."
@@ -1812,7 +1818,7 @@ Where a default is given, sessions build with it until the decision is made.
 | D64 | Whether the **cover look** goes further than Workflows and Today | `style-guide.md` §14.7 | X20 steps 4–5 | ✅ settled 2026-12-29 by the maintainer, before the two weeks were up: **the look through the whole app**, reading text kept black on paper, filled cards allowed everywhere |
 | D66 | The DISC pages that write a rule or an idea as algebra: replace the formula with words, a list or a table? | content plan §6 | C21 | Replace it, unless a served question computes it |
 | D67 | Extend the *What it is for* card past Exam P's 12 pages? | content plan §6 | C21 | P only |
-| D65 | Add a fourth examining body, and when: after the three bodies' exams are ready, or pages in development sooner? | §3.4 C25 | C25 | Not started. The three bodies' exams come first |
+| D65 | Add a fourth examining body, and when: after the three bodies' exams are ready, or pages in development sooner? And ask the US Joint Board, India and South Africa for permission now? | `actuarial-bodies.md` | C25 | Not started. The three bodies' exams come first |
 | D31 | Re-run `check-answerable --ids` after a page edit closes an item? | content plan §6 | C20 | ✅ settled 2026-10-30 by the maintainer: **no**; `resolve` proves the item closed in code. A question is re-run only when its own text changes |
 
 ### 6.2 Settled: don't re-open without a new reason
@@ -1872,6 +1878,7 @@ Every planning document in the repo, what it is for, and how healthy it is. A do
 | Document | Role | Covers | State | Last touched |
 |---|---|---|---|---|
 | `docs/roadmap.md` | **This file**: governance, priorities, status | Everything | Active | 2026-11-01 |
+| `docs/actuarial-bodies.md` | Database: every actuarial body in the world and its exams, and which could be covered next | C25 (§3.4) | Read 2027-01-02. Waits on D65 | 2027-01-02 |
 | `docs/workflows-redesign.md` | Build plan: Workflows as a list of steps, links made from the input, the Formula tool | A13, A14 | Built, every phase. Formula and picking a number held | 2026-12-28 |
 | `docs/workflows-data-first.md` | Review: creating a workflow and connecting data, 100 changes and the ten to do first | A21 | Seven of the ten to do first built, and item 51 of an eighth; the rest proposed | 2026-12-30 |
 | `docs/design-review.md` | Review: the whole app against the Laws of UX, and a redesign proposal (mock-ups in `design-review-mockups.html`) | X11 (§3.4) | Active. Phase 0 built | 2026-11-15 |

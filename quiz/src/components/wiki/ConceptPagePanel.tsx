@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
 import { Headphones, Loader2, X } from 'lucide-react'
-import { fetchWikiFile } from '@/lib/github'
+import { useAfterFirstFrame } from '@/hooks/useAfterFirstFrame'
+import { bundledWikiFile, fetchWikiFile } from '@/lib/github'
 import { entryRefToRepoPath, type WikiEntryRef } from '@/lib/wikiRoutes'
 import { readerRef } from '@/lib/readerRef'
 import { installWikiBundle } from '@/lib/wikiBundle'
@@ -62,6 +63,8 @@ export interface ConceptPagePanelProps {
   entry: WikiEntryRef
   /** True while the popup fills the viewport — drops the page's extra chrome. */
   focusMode: boolean
+  /** The popup is opening with this page: it slides up first, and the article is drawn on the way. */
+  arriving?: boolean
   /** Called when a link on this page is followed, to stack the target on top. */
   onOpenLink: (ref: WikiEntryRef) => void
   /** The page is a reading that was linked as a concept: `ref` is what to open. */
@@ -92,12 +95,26 @@ export interface ConceptPagePanelProps {
   onResourceMeta?: (meta: ResourceMeta | null) => void
 }
 
+/**
+ * The page's figures. A resource page's first embed is its cover, and the
+ * cover is already the jacket on the metadata card — it is not one of the
+ * page's figures. Reading the images off the same cover-stripped markdown the
+ * article renders keeps the banner, its pager and the gallery walk agreeing
+ * with what's actually on the page (a book with nothing but a jacket then has
+ * no figure banner at all, rather than a "Show figure" strip that reveals the
+ * cover a second time).
+ */
+function pageImages(raw: string, kind: WikiEntryRef['kind']) {
+  return extractImages(kind === 'resource' ? preprocessResourceMarkdown(raw) : raw)
+}
+
 const HEADER_BUTTON = 'inline-flex items-center justify-center h-10 w-10 rounded-lg shrink-0 transition-colors'
 const HEADER_BUTTON_IDLE = 'text-muted-foreground hover:text-foreground hover:bg-accent'
 
 export function ConceptPagePanel({
   entry,
   focusMode,
+  arriving = false,
   onOpenLink,
   onResolved,
   onOpenPdf,
@@ -108,10 +125,14 @@ export function ConceptPagePanel({
   onGalleryOpenChange,
   onResourceMeta,
 }: ConceptPagePanelProps) {
-  const [content, setContent] = useState<string | null>(null)
-  const [status, setStatus] = useState<'idle' | 'loading' | 'error'>('idle')
-  const [images, setImages] = useState<Array<{ src: string; alt: string; caption: string }>>([])
+  // A page the app holds is drawn on the first frame: Next turns from one
+  // concept to the next with no blank pane between them.
+  const [content, setContent] = useState<string | null>(() => bundledWikiFile(entryRefToRepoPath(entry)) ?? null)
+  const [status, setStatus] = useState<'idle' | 'loading' | 'error'>(content === null ? 'loading' : 'idle')
+  const images = useMemo(() => (content === null ? [] : pageImages(content, entry.kind)), [content, entry.kind])
   const [showGallery, setShowGallery] = useState(false)
+  const sheetUp = useAfterFirstFrame(arriving)
+  const drawn = content !== null && sheetUp
   // How often the past papers tested the concept: a row of More (components/learn/PastPapers.tsx).
   const pastPapers = usePastPapers(entry.kind === 'concept' && content !== null ? entry.name : null)
   const [galleryIndex, setGalleryIndex] = useState(0)
@@ -124,7 +145,6 @@ export function ConceptPagePanel({
   // once per page rather than on every step of the walk.
   useEffect(() => {
     let cancelled = false
-    setStatus('loading')
     fetchWikiFile(entryRefToRepoPath(entry))
       .catch(async (error: unknown) => {
         // Not where the link said, or GitHub is out of reach: the app's own
@@ -139,27 +159,17 @@ export function ConceptPagePanel({
       })
       .then(raw => {
         if (cancelled || raw === null) return
-        // A resource page's first embed is its cover, and the cover is already
-        // the jacket on the metadata card — it is not one of the page's
-        // figures. Reading the images off the same cover-stripped markdown the
-        // article renders keeps the banner, its pager and the gallery walk
-        // agreeing with what's actually on the page (a book with nothing but a
-        // jacket then has no figure banner at all, rather than a "Show figure"
-        // strip that reveals the cover a second time).
-        const imgs = extractImages(
-          entry.kind === 'resource' ? preprocessResourceMarkdown(raw) : raw,
-        )
         setContent(raw)
-        setImages(imgs)
         setStatus('idle')
         // Stepping with the gallery open: reopen it here, or tell the walk this
         // page had nothing to show so it can carry on in the same direction.
         if (gallerySeek !== 0) {
-          if (imgs.length > 0) {
+          const hasImages = pageImages(raw, entry.kind).length > 0
+          if (hasImages) {
             setGalleryIndex(0)
             setShowGallery(true)
           }
-          onGallerySeekResolved?.(imgs.length > 0)
+          onGallerySeekResolved?.(hasImages)
         }
       })
       .catch(() => {
@@ -176,7 +186,7 @@ export function ConceptPagePanel({
   // bar. The restore waits for the article to be laid out — before that the body
   // has nothing to scroll through. See lib/pageScrollMemory.ts.
   useEffect(() => {
-    if (content === null) return
+    if (!drawn) return
     // A link to a heading (`[[Page#Heading]]`) opens the page at its top, holds
     // there a moment so the reader sees what page this is, then scrolls down to
     // the heading. A reader who scrolls first keeps their own place.
@@ -219,7 +229,7 @@ export function ConceptPagePanel({
     }))
     return () => cancelAnimationFrame(frame)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [content === null])
+  }, [drawn])
 
   useEffect(() => {
     onGalleryOpenChange?.(showGallery)
@@ -382,7 +392,7 @@ export function ConceptPagePanel({
             Couldn't load <span className="font-medium">{entry.name}</span>.
           </div>
         )}
-        {content !== null && (
+        {drawn && (
           listenView ? (
             <ListenView markdown={content} recordingFor={entry.kind === 'concept' ? entry.name : undefined} spotlight={entry.kind === 'concept'} />
           ) : (

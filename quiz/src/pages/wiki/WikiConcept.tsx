@@ -11,7 +11,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams, useSearchParams, useNavigate } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, Headphones, Loader2 } from 'lucide-react'
-import { fetchWikiFile } from '@/lib/github'
+import { bundledWikiFile, fetchWikiFile } from '@/lib/github'
 import { resourceRepoPath } from '@/lib/resourceFolders'
 import { examDisplayName, examIdFromFile, fromSlug, wikiRoute } from '@/lib/wikiRoutes'
 import { extractWikiLinksFromText } from '@/lib/wikiExtract'
@@ -75,8 +75,12 @@ export default function WikiConcept() {
 
   const { setPageRefs, setExamId, setGround, setHeaderBack } = useWikiPage()
   const { syllabi } = useWikiSyllabus()
-  const [content, setContent] = useState<string | null>(null)
-  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
+  // The app's own copy is drawn on the first frame; a page it doesn't hold is fetched.
+  const held = useMemo(() => bundledWikiFile(`Concepts/${conceptName}.md`) ?? null, [conceptName])
+  const [fetched, setFetched] = useState<{ name: string; raw: string | null } | null>(null)
+  const arrived = fetched?.name === conceptName ? fetched : null
+  const content = held ?? arrived?.raw ?? null
+  const status = content !== null ? 'ready' : arrived ? 'error' : 'loading'
   const [listen, setListen] = useState(false)
   useWikiPageHead('concept', conceptName, status === 'error')
   usePageLabel(conceptName)
@@ -98,14 +102,11 @@ export default function WikiConcept() {
 
   useEffect(() => {
     let cancelled = false
-    setStatus('loading')
-    setContent(null)
     setListen(false)
+    if (held !== null) return
     fetchWikiFile(`Concepts/${conceptName}.md`)
       .then(raw => {
-        if (cancelled) return
-        setContent(raw)
-        setStatus('ready')
+        if (!cancelled) setFetched({ name: conceptName, raw })
       })
       .catch(async () => {
         // A syllabus reading reached at a concept URL — an old link from
@@ -114,10 +115,10 @@ export default function WikiConcept() {
         const isResource = await fetchWikiFile(resource).then(() => true, () => false)
         if (cancelled) return
         if (isResource) navigate(wikiRoute({ kind: 'resource', name: conceptName }), { replace: true })
-        else setStatus('error')
+        else setFetched({ name: conceptName, raw: null })
       })
     return () => { cancelled = true }
-  }, [conceptName, navigate])
+  }, [conceptName, held, navigate])
 
   // The exam's own page, for what comes next in the objective.
   const [examPage, setExamPage] = useState<{ file: string; markdown: string } | null>(null)
@@ -192,7 +193,8 @@ export default function WikiConcept() {
 
   return (
     <div className="calculator-page flex w-full max-w-2xl flex-col text-foreground" data-testid="concept-page">
-      <div className="-mx-2 -mt-3 flex items-center gap-1">
+      {/* As tall as its buttons before they are drawn, so the title doesn't drop when they are. */}
+      <div className="-mx-2 -mt-3 flex min-h-11 items-center gap-1">
         <Link
           to={back.to}
           state={RESTORE_SCROLL}

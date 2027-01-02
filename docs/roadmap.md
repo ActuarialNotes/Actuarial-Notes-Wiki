@@ -1972,7 +1972,8 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 
 - **2027-01-01, the exam themes made simple (X20).** The maintainer's request: two to six strikes
   on one wooden bar, where each had been up to four instruments. A series shares one tune, a note higher
-  for each exam. The same day, a hall of their own that follows the tune. `sound-design.md`, "The exam themes".
+  for each exam. The same day, a hall of their own that follows the tune; on 2027-01-02, eight candidate
+  instruments beside the marimba, for the maintainer to choose from. `sound-design.md`, "The exam themes".
 - **2027-01-01, an added exam's cover holds and offers a study plan (X20).** The maintainer's
   request: **Generate study plan** (shown but not pressable without Pro) and **Stay here**. Pro's
   two plan questions moved after it. Style guide §14.6.

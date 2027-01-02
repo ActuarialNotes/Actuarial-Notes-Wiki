@@ -9,8 +9,8 @@
 // under the last one, whose echo crosses to the far side and goes into it.
 
 import { audioClaimed } from './audioFocus'
-import { EXAM_THEMES, HALL_SECONDS, THEME_RING, hallImpulse, themeLanding, themeNotes, type ThemeNote } from './examThemes'
-import { playNote } from './musicVoices'
+import { EXAM_THEMES, HALL_SECONDS, THEME_RING, hallImpulse, themeLanding, themeNotes } from './examThemes'
+import { THEME_INSTRUMENT, playThemeNote, type ThemeInstrument } from './examThemeVoices'
 import { getSoundSettings, soundGraph, subscribeSound } from './soundEngine'
 
 /** The theme's bus: under the bell that ends a session. */
@@ -60,27 +60,15 @@ function gainNode(audio: AudioContext, value: number, to: AudioNode): GainNode {
   return node
 }
 
-/** The bar's own resonance: under each struck note, the tube below it answering, a few cents off, so the note moves. */
-function resonate(audio: AudioContext, to: AudioNode, note: ThemeNote, t: number) {
-  const osc = audio.createOscillator()
-  osc.frequency.value = note.freq
-  osc.detune.value = 5
-  const gain = audio.createGain()
-  gain.gain.setValueAtTime(0.0001, t)
-  gain.gain.linearRampToValueAtTime(note.gain * 0.22, t + 0.04)
-  gain.gain.exponentialRampToValueAtTime(0.0001, t + note.dur * 1.15)
-  osc.connect(gain)
-  gain.connect(to)
-  osc.start(t)
-  osc.stop(t + note.dur * 1.15 + 0.05)
-}
-
 /**
  * Play the exam's theme. Silent with the sound off, and under a voice (the
- * podcast, a class). `space: false` plays the notes alone, for hearing what
- * the hall adds.
+ * podcast, a class). The options are for choosing by ear: `space: false` plays
+ * the notes alone, and `instrument` plays them on another candidate.
  */
-export function playExamTheme(examKey: string, space = true) {
+export function playExamTheme(
+  examKey: string,
+  { space = true, instrument = THEME_INSTRUMENT }: { space?: boolean; instrument?: ThemeInstrument } = {},
+) {
   stopExamTheme()
   const theme = EXAM_THEMES[examKey]
   if (!theme || audioClaimed()) return
@@ -149,8 +137,7 @@ export function playExamTheme(examKey: string, space = true) {
       if (hallIn) place.connect(gainNode(audio, note.wet, hallIn))
       if (echoIn && note.last && note.voice === 'marimba') place.connect(echoIn)
       const struck = { ...note, gain: note.gain * (0.96 + Math.random() * 0.08) }
-      playNote({ audio, noise, bus: place }, struck, t, 1)
-      if (note.voice === 'marimba') resonate(audio, place, struck, t)
+      playThemeNote(instrument, { audio, noise, to: place }, struck, t)
     }
 
     const unsubscribe = subscribeSound(() => { if (!getSoundSettings().enabled) stopExamTheme() })

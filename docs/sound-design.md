@@ -825,6 +825,7 @@ simple on 2027-01-01: the first version had up to four instruments and two dozen
 | File | Role |
 | --- | --- |
 | `lib/examThemes.ts` | The score, as data: one line of notes each, a word a step. Pure and tested |
+| `lib/examThemeVoices.ts` | The instrument a theme is played on, and the candidates beside it |
 | `lib/examThemePlayer.ts` | Plays it once on `soundGraph()`, so the volume and the mute are the cues' own, in a hall of its own. Fetched, and the hall built, while the reader chooses |
 
 **A theme is one idea on one instrument.** Two to six strikes on the wooden bar, and the last one's
@@ -859,6 +860,12 @@ immersive). The tune stayed as simple as it was; what changed is the room around
 - **The bar resonates**: under each strike, a second tone five cents off that swells in after it, the
   tube under a marimba bar. And no two plays are alike: each strike is up to 4 ms early or late and
   4% harder or softer.
+
+**Candidate instruments** (2027-01-02, the maintainer choosing by ear). The app plays the marimba.
+Eight more are in `lib/examThemeVoices.ts`, each matched to its loudness within 1 dB on rendered
+audio: a felt piano, a harp (a Karplus-Strong string, `pluckedString`), a vibraphone and a kalimba;
+and four synthesizers, a chip's pulse, FM keys, a synth pluck and a blip. Once one is chosen, set
+`THEME_INSTRUMENT` and delete the others.
 
 **Measured, not heard.** Rendered through the engine in Chromium: every theme peaks 3 to 10 dB under
 `complete` (A-weighted, loudest tenth of a second), around the level of `correct`. The hall carries

@@ -9,6 +9,8 @@
 // rewinding toward the present.
 
 import { addDays, daysBetween, todayISO, type StudyPlan } from '@/lib/studyPlan'
+import type { WikiExamSyllabus } from '@/lib/wikiParser'
+import type { WikiEntryRef } from '@/lib/wikiRoutes'
 
 export interface PlanFormingDay {
   date: string                  // YYYY-MM-DD
@@ -173,6 +175,51 @@ export function summarizeFormingDays(days: PlanFormingDay[]): PlanFormingSummary
  */
 export function peakDailyLoad(days: PlanFormingDay[]): number {
   return days.reduce((max, d) => Math.max(max, d.concepts.length), 0)
+}
+
+/** Every concept on a syllabus, once each, in its order: the reader's full walk. */
+export function syllabusConceptRefs(syllabus: Pick<WikiExamSyllabus, 'topics'>): WikiEntryRef[] {
+  const byKey = new Map<string, WikiEntryRef>()
+  for (const topic of syllabus.topics) {
+    for (const { name } of topic.concepts) {
+      const key = name.toLowerCase()
+      if (!byKey.has(key)) byKey.set(key, { kind: 'concept', name })
+    }
+  }
+  return [...byKey.values()]
+}
+
+/** What a day does with a concept: teach it for the first time, or come back to it. */
+export type PlanDayKind = 'learn' | 'review'
+
+/**
+ * Why each of a day's concepts is there, keyed by lower-cased name, by Today's
+ * own rule (`planDayView`): an introduction is Learn, anything else Review. A
+ * concept with no assignment that day (one already worked on today, which
+ * generation keeps at the top of today's list) has no entry.
+ */
+export function planDayKinds(plan: Pick<StudyPlan, 'assignments' | 'status'>, day: string): Map<string, PlanDayKind> {
+  const kinds = new Map<string, PlanDayKind>()
+  for (const a of plan.assignments) {
+    const key = a.conceptName.toLowerCase()
+    if (a.scheduledDate !== day || kinds.has(key)) continue
+    kinds.set(key, a.initialState === 'new' && plan.status !== 'review_mode' ? 'learn' : 'review')
+  }
+  return kinds
+}
+
+/**
+ * Which day an arrow key moves the plan calendar to, or null for a key it
+ * doesn't use. Weeks are columns, so up and down are a day and left and right a week.
+ */
+export function calendarKeyMove(key: string, index: number, count: number): number | null {
+  const step = { ArrowUp: -1, ArrowDown: 1, ArrowLeft: -7, ArrowRight: 7 }[key]
+  if (step === undefined) {
+    if (key === 'Home') return 0
+    return key === 'End' ? count - 1 : null
+  }
+  const next = index + step
+  return next >= 0 && next < count ? next : index
 }
 
 /**

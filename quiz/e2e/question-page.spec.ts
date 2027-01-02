@@ -84,4 +84,36 @@ test.describe('question page', () => {
     await expect(page.getByTestId('exam-date-ask')).toHaveCount(0)
     expect((await events(page)).some(([name]) => name === 'question_page_answered')).toBe(false)
   })
+
+  // An answer counts toward the exam its question is filed under, so a quiz
+  // that mixed exams would level up one the reader isn't studying.
+  test("a concept's quiz stays on the question's exam", async ({ page }) => {
+    await page.goto('/wiki/question/inv201-2025nov-q1')
+    await page.getByRole('button', { name: 'Show solution' }).click()
+    const practice = page.getByRole('link', { name: /^Practice / })
+    await expect(practice).toHaveAttribute('href', /[?&]exam=Exam\+INV-201(&|$)/)
+    await practice.click()
+    await expect.poll(() => page.evaluate(() => {
+      const ids = Object.values(localStorage).join(' ')
+      return { inv: /inv201-/.test(ids), other: /cia-|altam-|fm-/.test(ids) }
+    }), { timeout: 30_000 }).toEqual({ inv: true, other: false })
+  })
+
+  test("a concept's Practice opens on the exam it is read for", async ({ page }) => {
+    await page.goto('/wiki/concept/Option+Greeks?from=inv-201')
+    const practice = page.getByTestId('practice-button')
+    await expect(practice).toHaveAttribute('href', /[?&]exam=Exam\+INV-201(&|$)/, { timeout: 30_000 })
+    // The count beside the button is that exam's, and so is everything it draws.
+    const count = Number((await practice.textContent())!.match(/\d+/)![0])
+    await practice.click()
+    const start = page.getByTestId('practice-search-start')
+    await expect(start).toBeVisible({ timeout: 30_000 })
+    const add = start.getByRole('button', { name: 'One question more' })
+    for (let i = 3; i < count; i++) await add.click()
+    await start.getByRole('button', { name: `Practice all ${count}` }).click()
+    await expect(page).toHaveURL(/\/quiz\?/)
+    const ids = await page.evaluate(() => JSON.parse(sessionStorage.getItem('actuarial_selected_ids') ?? '[]') as string[])
+    expect(ids).toHaveLength(count)
+    expect(ids.filter(id => !id.startsWith('inv201-'))).toEqual([])
+  })
 })

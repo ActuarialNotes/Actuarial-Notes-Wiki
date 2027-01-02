@@ -312,7 +312,7 @@ export function QuestionPractice({ question, next, stepper, concepts, examPage, 
   // answered (or its solution shown), then the next question, or the
   // concept's quiz where there is no next. With a next, the concept's quiz is
   // a row under the solution rather than a second button in the foot.
-  const practiceTo = concept ? conceptQuizUrl(concept) : null
+  const practiceTo = concept ? conceptQuizUrl(concept, question.exam) : null
   return (
     <>
       <div className="space-y-4">

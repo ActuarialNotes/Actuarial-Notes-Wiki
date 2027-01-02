@@ -1,24 +1,25 @@
-// The placement test (lib/placement.ts, roadmap L17): what Practice opens on
-// for a reader with no exams. It is a question from the first frame, with no
-// intro: two or three easy ones, then where to start and the exam question that
-// starts there. No answer is marked as it goes: this finds a starting point,
-// and a verdict on each would make it a quiz.
+// The placement quiz (lib/placement.ts, roadmap L17), opened from its card on
+// Practice: choose the exam on the list Add an exam uses, answer two or three
+// easy questions, then see where to start and the exam question that starts
+// there. No answer is marked as it goes: this finds a starting point, and a
+// verdict on each would make it an ordinary quiz.
 //
 // Lazy from Practice's home, which is in the first paint.
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { ChevronLeft } from 'lucide-react'
 import rawQuestions from 'virtual:placement-questions'
 import { ExamLogo } from '@/components/ExamLogo'
 import { MarkdownText } from '@/components/MarkdownText'
+import { AddExamList, CloseButton, type ExamOffer } from '@/components/switcher/AddExamFlow'
 import { Button } from '@/components/ui/button'
-import { OutlineCard, OUTLINE_ROW_RULE } from '@/components/ui/OutlineCard'
-import { StickyFoot } from '@/components/ui/StickyFoot'
+import { OUTLINE_ROW_RULE } from '@/components/ui/OutlineCard'
+import { Popup, PopupFoot } from '@/components/ui/Popup'
 import { trackPlacementAnswered, trackPlacementFinished, trackPlacementShown } from '@/lib/analytics'
-import { PLACEMENT_EXAMS, loadPlacement, placementLength, placementQuizUrl, readPlacement, savePlacement } from '@/lib/placement'
+import { PLACEMENT_EXAMS, hasPlacement, loadPlacement, placementLength, placementQuizUrl, readPlacement, savePlacement } from '@/lib/placement'
 import { parseQuestion } from '@/lib/questionParser'
 import { cn } from '@/lib/utils'
-import { useExamSwitcher } from '@/stores/examSwitcher'
 
 const FOCUS_RING = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground'
 const TEXT_BUTTON = cn('flex min-h-11 items-center rounded-md px-1 text-[15px] font-semibold underline-offset-4 hover:underline', FOCUS_RING)
@@ -31,10 +32,33 @@ function standing(index: number, start: number, seen: ReadonlyMap<number, boolea
   return index < start ? 'Probably fine' : 'Later'
 }
 
-export default function PlacementTest({ examKey }: { examKey: string }) {
+const OFFER: ExamOffer = {
+  title: 'Placement quiz',
+  note: `Only ${Object.keys(PLACEMENT_EXAMS).map(key => `Exam ${key}`).join(' and ')} has one so far.`,
+  available: hasPlacement,
+}
+
+/** The card's popup: the exam list, then that exam's quiz. */
+export default function PlacementPopup({ onClose }: { onClose: () => void }) {
+  const titleId = useId()
+  const [examKey, setExamKey] = useState<string | null>(null)
+  return (
+    <Popup onClose={onClose} labelledBy={titleId}>
+      {examKey === null
+        ? <AddExamList offer={OFFER} onPick={exam => setExamKey(exam.key)} onClose={onClose} titleId={titleId} />
+        : <PlacementTest examKey={examKey} onBack={() => setExamKey(null)} onClose={onClose} titleId={titleId} />}
+    </Popup>
+  )
+}
+
+function PlacementTest({ examKey, onBack, onClose, titleId }: {
+  examKey: string
+  onBack: () => void
+  onClose: () => void
+  titleId: string
+}) {
   const exam = PLACEMENT_EXAMS[examKey]
   const navigate = useNavigate()
-  const openAddExam = useExamSwitcher(s => s.openAdd)
   const [answers, setAnswers] = useState(() => loadPlacement(examKey).answers)
   const [picked, setPicked] = useState<string | null>(null)
   const questions = useMemo(
@@ -56,17 +80,15 @@ export default function PlacementTest({ examKey }: { examKey: string }) {
     trackPlacementShown({ exam: examKey })
   }, [question, answers.length, examKey])
 
-  // A new question, or the result, is read from its own start.
+  // Each question, and the result, is read from its own start.
   const headingRef = useRef<HTMLHeadingElement>(null)
-  const moved = useRef(false)
   useEffect(() => {
-    if (!moved.current) return
-    headingRef.current?.focus({ preventScroll: true })
-    window.scrollTo(0, 0)
+    const heading = headingRef.current
+    heading?.focus({ preventScroll: true })
+    heading?.closest('[role="dialog"]')?.scrollTo(0, 0)
   }, [answers.length])
 
   function keep(next: boolean[]) {
-    moved.current = true
     setPicked(null)
     setAnswers(next)
     savePlacement(examKey, { answers: next })
@@ -87,16 +109,30 @@ export default function PlacementTest({ examKey }: { examKey: string }) {
     navigate(placementQuizUrl(exam, at))
   }
 
+  const topRow = (
+    <div className="flex items-center gap-3">
+      <button
+        type="button"
+        onClick={onBack}
+        aria-label="Back to the exams"
+        className={cn('-ml-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-full', FOCUS_RING)}
+      >
+        <ChevronLeft className="h-[22px] w-[22px]" strokeWidth={2.5} aria-hidden="true" />
+      </button>
+      <ExamLogo examKey={examKey} size="md" />
+      <span className="truncate text-[17px] font-semibold">Exam {examKey}</span>
+      <CloseButton onClose={onClose} />
+    </div>
+  )
+
   if (start !== null) {
     const objective = exam.steps[start]?.objective
     return (
-      <OutlineCard className="flex flex-col gap-4 p-5" data-testid="placement-result">
-        <div className="flex items-start gap-3">
-          <ExamLogo examKey={examKey} size="md" />
-          <h2 ref={headingRef} tabIndex={-1} className="min-w-0 flex-1 text-title font-bold leading-tight outline-none">
-            {objective ? `Start with ${objective}` : 'Start with a mix'}
-          </h2>
-        </div>
+      <div className="flex flex-col gap-4" data-testid="placement-result">
+        {topRow}
+        <h2 id={titleId} ref={headingRef} tabIndex={-1} className="text-title font-bold leading-tight outline-none">
+          {objective ? `Start with ${objective}` : 'Start with a mix'}
+        </h2>
         <ul>
           {exam.steps.map((step, i) => (
             <li key={step.objective} className={cn('flex min-h-11 items-center gap-4 py-2.5 text-[15px]', OUTLINE_ROW_RULE, i === start && 'font-bold')}>
@@ -106,16 +142,18 @@ export default function PlacementTest({ examKey }: { examKey: string }) {
           ))}
         </ul>
         <p className="text-[15px]">This is only where you start. It doesn’t change your levels.</p>
-        <Button size="main" className="w-full" onClick={() => begin(start)} data-testid="placement-first">
-          First question
-        </Button>
         <div className="flex flex-wrap justify-between gap-x-4">
           {start > 0 && (
             <button type="button" className={TEXT_BUTTON} onClick={() => begin(0)}>Start from the beginning</button>
           )}
           <button type="button" className={TEXT_BUTTON} onClick={() => keep([])}>Take it again</button>
         </div>
-      </OutlineCard>
+        <PopupFoot>
+          <Button size="main" className="w-full" onClick={() => begin(start)} data-testid="placement-first">
+            First question
+          </Button>
+        </PopupFoot>
+      </div>
     )
   }
 
@@ -124,16 +162,11 @@ export default function PlacementTest({ examKey }: { examKey: string }) {
   const options = [...question.options, { key: UNSURE, text: 'I don’t know' }]
 
   return (
-    <OutlineCard className="flex flex-col gap-4 p-5 pb-2" data-testid="placement-test" data-question={question.id}>
-      <div className="flex items-start gap-3">
-        <ExamLogo examKey={examKey} size="md" />
-        <div className="min-w-0 flex-1">
-          <h2 ref={headingRef} tabIndex={-1} className="text-lg font-bold leading-tight outline-none">Find your starting point</h2>
-          <div className="-my-1.5 flex flex-wrap items-center justify-between gap-x-3">
-            <p className="text-[15px] tabular-nums">Question {answers.length + 1} of {min === max ? max : `${min} or ${max}`}</p>
-            <button type="button" className={cn(TEXT_BUTTON, '-mr-1')} onClick={() => openAddExam()}>Not Exam {examKey}?</button>
-          </div>
-        </div>
+    <div className="flex flex-col gap-4" data-testid="placement-test" data-question={question.id}>
+      {topRow}
+      <div>
+        <h2 id={titleId} ref={headingRef} tabIndex={-1} className="text-lg font-bold leading-tight outline-none">Placement quiz</h2>
+        <p className="text-[15px] tabular-nums">Question {answers.length + 1} of {min === max ? max : `${min} or ${max}`}</p>
       </div>
       <div key={question.id} className="flex flex-col gap-4">
         <MarkdownText className="text-[17px] leading-snug">{question.stem}</MarkdownText>
@@ -160,12 +193,11 @@ export default function PlacementTest({ examKey }: { examKey: string }) {
           ))}
         </div>
       </div>
-      {/* Held above the place bar: on a phone the last option would push it off. */}
-      <StickyFoot className="-mx-5 border-t-0 [--material:var(--surface)]">
+      <PopupFoot>
         <Button size="main" className="w-full" disabled={picked === null} onClick={next} data-testid="placement-next">
           Next
         </Button>
-      </StickyFoot>
-    </OutlineCard>
+      </PopupFoot>
+    </div>
   )
 }

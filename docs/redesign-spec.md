@@ -445,7 +445,8 @@ parsers are untouched.
 - Each **learning objective** is a card: name, the reader's percentage, its share of the
   exam. Folded, it shows its concepts as level squares.
 - Opened, it shows the syllabus's own numbered sentences, unchanged (they are transcribed).
-  Under each sentence its concepts are **pills**, each a level square and the concept's name;
+  Under each sentence its concepts are **pills**, each the concept's name and then its level square
+  (the read mark, once earned, is before the name: the maintainer, 2027-01-02);
   a concept in today's session has an outline in the text colour. A pill opens the concept.
   This replaces the paragraph of underlined links, and the weight bar under each objective
   row that read as progress.

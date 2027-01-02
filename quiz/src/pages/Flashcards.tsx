@@ -70,7 +70,7 @@ import { usePracticeOverlay } from '@/stores/practiceOverlay'
 import { PRACTICE_HEADER_BUTTON, PracticeTopRow } from '@/components/practice/PracticeHeader'
 import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { LevelSquare } from '@/components/LevelSquare'
-import { useConceptQuestionCount } from '@/hooks/usePractice'
+import { useConceptPractice } from '@/hooks/usePractice'
 import { trackFlashcardReviewed } from '@/lib/analytics'
 import { playPress, playSound, resetSoundCombo } from '@/lib/soundEngine'
 import { usePageKeyboard } from '@/hooks/useKeyboard'
@@ -866,7 +866,7 @@ function FlashcardsDeck() {
   // Practice, a row of More: a quiz on the card's concept, when the bank has
   // questions on it, opened over the page.
   const practiceConcept = activeCard?.kind === 'concept' ? activeCard.name : null
-  const practiceCount = useConceptQuestionCount(practiceConcept)
+  const practiceOn = useConceptPractice(practiceConcept)
   const openPractice = usePracticeOverlay(st => st.open)
 
   // Shuffle is a switch: on draws a fresh order, off goes back to the order
@@ -1464,7 +1464,7 @@ function FlashcardsDeck() {
           onBackFirst={() => setGlobalFlip(v => !v)}
           backParts={reverseCardModes}
           onBackPart={part => setReverseCardModes(prev => toggleBackPart(prev, part))}
-          onPractice={practiceConcept && practiceCount ? () => openPractice(practiceConcept) : undefined}
+          onPractice={practiceConcept && practiceOn?.count ? () => openPractice(practiceConcept, practiceOn.exam) : undefined}
           completedCount={isToday ? todayGotN : completedCount}
           onClearCompleted={isToday ? undefined : handleClearCompleted}
           onStudyAgain={handleStudyAgain}

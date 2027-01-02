@@ -189,7 +189,10 @@ var ORDER_ABOUT = {
   inDegree: { label: "Foundations", what: "Starts with what most other pages assume you know." },
   reachEfficiency: { label: "Quick wins", what: "Starts with small topics that lead to much of the map." }
 };
-function learningOrder({ set, toLearn, adj, pos, scores }) {
+function learningOrder(input) {
+  return orderPicks(input).map((p) => p.node);
+}
+function orderPicks({ set, toLearn, adj, pos, scores }) {
   const todo = [...new Set(set)].filter(toLearn);
   const inTodo = new Set(todo);
   const unmet = /* @__PURE__ */ new Map();
@@ -212,9 +215,11 @@ function learningOrder({ set, toLearn, adj, pos, scores }) {
       if (scores[v2] > scores[best] || scores[v2] === scores[best] && pos[v2] < pos[best]) at = k;
     }
     const v = ready[at];
+    const pick = { node: v, ready: ready.length, tied: ready.some((w, k) => k !== at && scores[w] === scores[v]) };
+    if (ready.length === 2) pick.other = ready[1 - at];
     ready[at] = ready[ready.length - 1];
     ready.pop();
-    order.push(v);
+    order.push(pick);
     for (const w of after.get(v) ?? []) {
       const left = unmet.get(w) - 1;
       unmet.set(w, left);

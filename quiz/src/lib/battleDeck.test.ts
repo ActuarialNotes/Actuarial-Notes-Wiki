@@ -102,7 +102,7 @@ describe('the results', () => {
   })
 
   it('opens Practice as the quiz builder’s concept launch', () => {
-    expect(practicePath('Bayes Theorem')).toBe('/quiz?concept=Bayes+Theorem&mode=quiz&reveal=during&from=home&links=1')
+    expect(practicePath('Bayes Theorem', 'Probability')).toBe('/quiz?concept=Bayes+Theorem&mode=quiz&reveal=during&from=home&links=1&exam=Probability')
   })
 
   it('names a round as its card prints it', () => {

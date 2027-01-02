@@ -1301,8 +1301,8 @@ Every move in them is the smear cut (§9.1): the sheet, the trace (`--paper-ease
 
 Built with Phase D (`docs/redesign-spec.md` §7), in `components/learn/`:
 
-- **The concept pill** (`ObjectiveCard.tsx`): a 40px outlined pill holding a level square
-  (`sm`) and the concept's name. The outline is the line colour, and 2px in the text colour for
+- **The concept pill** (`ObjectiveCard.tsx`): a 40px outlined pill holding the concept's name, then
+  its level square (`sm`); a concept whose page is read has the read mark before the name. The outline is the line colour, and 2px in the text colour for
   a concept in today's session. The pill of the concept open in the reader is filled with the
   text colour.
 - **The level button** (`ConceptLevelButton.tsx`): the square and the level's name in an
@@ -1311,7 +1311,7 @@ Built with Phase D (`docs/redesign-spec.md` §7), in `components/learn/`:
   and 52px in the reader's foot, with a count set lighter beside its label.
 - **The read mark** (`ReadMark.tsx`): a disc filled with the correct answer's green, its tick in
   the ground colour, for a concept whose Comprehension Check the reader got right. Right answers
-  earn it, so it takes their green. After the concept's name on its own page (24px; never in the reader's header), on its pill (18px), in the
+  earn it, so it takes their green. After the concept's name on its own page (24px; never in the reader's header), before it on its pill (18px), in the
   foot (28px) and at the end of the check (80px).
 - **A labelled header button** (`LABELLED_HEADER_BUTTON` in `ExamSyllabusButton.tsx`): 44px,
   outlined in the text colour, an icon and its words.

@@ -90,7 +90,7 @@ One thing, one name. Use these exactly.
 | A concept's level, as a control | the level itself ("Level 2", "New"), which opens **Learning Progress** | Mastery, Progress |
 | The menu beside a concept's level | **More** (Add to Flashcards, Listen, Fact Check) | Actions, Options |
 | The three questions on a concept's page | **Comprehension Check**; **Check** on its button in the foot, "1 of 3" when it is part done; in it **Next**, **Finish**, **Take it again**; a page whose check is done is **Read** | Quiz, Reading check, Quick check, Completed, Done |
-| Finding where a new reader starts | **Find your starting point**; its result is **Start with Loans** (the objective, by its name) | Placement test, Assessment, Diagnostic, your level |
+| Finding where a new reader starts | **Placement quiz**; its card on Practice is **Take a placement quiz**, its result **Start with Loans** (the objective, by its name) | Placement test, Find your starting point, Assessment, Diagnostic, your level |
 | The concept after this one | **Next in General Probability** (the objective, by its name) | Up next, Continue |
 | The place for projects, tools and workflows | **Apply** (the page at `/apply`; its three cards **Projects**, **Tools**, **Workflows**, in that order). The fourth of the four places | Practice (that is quizzes), Lab, Workbench |
 | The Apply cards' counts | "1 in progress", "3 briefs"; "20 for Exam 5", "35 tools"; "2 saved" | active, ongoing, "20 tools for Exam 5", "0 for Exam 9" |
@@ -114,6 +114,7 @@ One thing, one name. Use these exactly.
 | An objective's weight | "23–30% of the exam", as the syllabus prints it | weight, weighting |
 | Adding an exam from its page | **Add exam** | Track, Start, Enrol |
 | The daily plan | **Today's Study Plan** as a title, tile or button; "today's study plan" mid-sentence. It is Pro's: it chooses what each day's session learns and reviews | Today's plan, Custom Study Plan, Study Plan |
+| Every day of the plan and its concepts | **Plan calendar** (a row in Your plan); a day's concepts are marked **Learn** or **Review** | Schedule, Heatmap, Full plan, Timeline |
 | The daily podcast, when selling it | **Podcast** ("Listen to Your Study Plan as a Podcast"); in the app, the button reads **Listen to today's plan** | audio summary, episode feed |
 | The day of the exam | **exam date** everywhere, the Upgrade page included ("Pace your study plan to your exam date") | exam day, sitting |
 | Pro's offer on Today | **Pace my plan to Jan 14** (the reader's own exam date) | Unlock your plan, Go Pro |
@@ -135,6 +136,7 @@ One thing, one name. Use these exactly.
 | Fact Check verdicts | **Fact checked** / **Not fact checked**; a problem is an **issue** | Verified, finding |
 | Exam status | **Not started**, **In progress**, **Passed**; **In Development** ("Syllabus outline only. No practice questions yet."); **Beta** ("Questions and pages are still being added and checked.") | Completed, In Progress, Not Started |
 | Ninety seconds of one-step calculations | **Sprints**, each a card by its title ("Basic maths", "Counting", **Mixed**); Start sprint, Go again, Sprint my slowest 3; **Formula** / **Keypad** switch what the foot shows; a right answer's popup says **Correct**; a **skill** is **automatic**; 90 seconds or No clock | Drills, speed round, mental math mode, fluent, mastered |
+| The learning order's three scores | **Reach**, **Links**, **References**; the score worked out from them has its pathway's name (**Recommended path**, **Foundations**, **Quick wins**) | Linked from, In-degree, Torque, KPI |
 | Concept levels | **New**, **Level 1**, **Level 2**, **Level 3**, **Forgotten**; "levelled up" | L1, mastered, Decayed, Cleared |
 | The coverage figure, everywhere including the Help guide's slide | **Syllabus** | Exam Readiness, Projected readiness, Study Guide |
 | A credential's requirements | **track** | path |
@@ -221,11 +223,65 @@ stands until they decide.
 
 Rule numbers in entries before 2026-12-26 are those of an older, longer `docs/writing-style.md`.
 
-By screen: **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12-24 · **Levels, before a quiz and results** 2026-12-22 · **Notifications** 2026-12-18 · **About** 2026-12-24, 2026-12-13 · **Today, exam outcome** 2026-12-13 · **Gem Shop** 2026-11-30 · **Upgrade page** 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-31,
+By screen: **Knowledge graph** 2027-01-02 · **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12-24 · **Levels, before a quiz and results** 2026-12-22 · **Notifications** 2026-12-18 · **About** 2026-12-24, 2026-12-13 · **Today, exam outcome** 2026-12-13 · **Gem Shop** 2026-11-30 · **Upgrade page** 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-31,
 2026-10-24, 2026-10-23 · **Today** 2026-11-23, 2026-11-02 · **The session** 2026-11-23 ·
 **Learn** 2026-11-23 · **Sprints** 2026-12-29 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2027-01-02 · Knowledge graph, the learning order popup's picture · *The maintainer asked for a graphic
+  under the first paragraph: two concepts joined by a line, linked to two others, and how each score is
+  counted. The lines are not yet reviewed.* "An arrow points to the page that’s referenced."; "From A, you
+  get to B in one link, and to C and D in two. That’s all the others, so A’s reach is 100%."; "Count the
+  lines. A has 1 and B has 3."; "Count the arrows pointing in. A has 1 and B has 2."
+  → Show how a figure is counted on a case small enough to count, before the real figures.
+- 2027-01-02 · Knowledge graph, the learning order popup in the maintainer's words · *The maintainer wrote
+  the title and the three sentences below, asked for one name for each score, for all three on every pathway
+  with the used ones marked, and asked "Why is Event 3rd if its score is highest?"* **Learning order**; "In
+  the knowledge graph, concepts are connected by a line if one is referenced in the other. That basic
+  information is used to determine which concepts are the most important."; "The links between concepts can be
+  used to calculate 3 scores."; "Then we look at which concepts you’ve already learned to figure out which
+  page you should read next." *Not yet reviewed:* **Reach**, "How much of the map is within two links. More
+  reach connects you to more topics."; **Links**, "How many pages it’s connected to. We divide by this, so
+  lots of links alone don’t give a high score."; **References**, "How many pages refer to it. Those pages
+  usually assume you know it."; "Not used in Foundations."; "If you haven’t learned either of two linked
+  concepts, you read the one that’s earlier in the syllabus first."; "It scores higher than Set and Sample
+  Space, but you need Sample Space first."
+  → Explain from the ground up, in the order things happen, starting with what the reader can see (a line on
+  the map). A popup that explains a feature can be titled with the feature's name. Give a score one name and
+  a short line saying what it is; this replaces "not with a term and a caption" below. Where a figure on
+  screen seems to contradict the order, answer that on its own row.
+- 2027-01-02 · Knowledge graph, the learning order popup rebuilt · *The maintainer: "I still don't
+  understand the overall page … How did it decide which concepts I should learn next?" Asked for the top 3
+  concepts with each figure worked out, why each figure counts, and an icon for each. The new lines are not
+  yet reviewed.* "You learn the highest-scoring concept you’re ready for"; "You’re ready for a concept once
+  you’ve learned every linked concept on this list that comes earlier in the syllabus."; **Why these 3 come
+  first**: "You need Set first. After that, it scores higher than Policy Information, the only other one
+  you’re ready for."; **How Recommended path scores them**: "We start with this. The more of the map a
+  concept is close to, the more topics it connects you to.", "We divide by this, so a concept can’t score
+  well just by having lots of links.", "We multiply by this. Those pages usually assume you know it, so it
+  helps to learn it before them."
+  → Clear sentences don't rescue a page that answers the wrong question. Start from what the reader asked
+  by pressing the button, and explain a decision with real cases: what was picked, over what, and why.
+- 2027-01-02 · Knowledge graph, how the learning order is worked out · *The maintainer asked for the copy
+  to be held to the guidelines and the failures written down. The maintainer called that day's first rewrite
+  "Better"; the entry above replaces it.* What was wrong: the title named the topic ("How the order is worked out") where an info popup's title is the
+  answer; "ready" was explained by itself ("when nothing linked to it is still ahead of it"); the subject
+  was "the one", "a concept" or "a score", never the reader; "Reach", "Links" and "Linked from" were new
+  words, each needing a caption; the working spelled the rows out again; and three lines weren't needed.
+  Two claims didn't hold: the order isn't read "off the links" (the syllabus settles each linked pair),
+  and "many pages rely on it" sat under a concept with 1 page linking to it. "Quick to learn" was a guess
+  from a low link count. Now: "You learn linked concepts in syllabus order", "The lines on the map show
+  which concepts are linked. When several could come next, we pick the one with the highest score.",
+  then **Set’s score**: **Share of the map within two links**, **Linked pages**, **Pages that link to it**,
+  **Score** ("21% ÷ 2 × 1"), and "The highest scores go to concepts that lead to a lot of the map and that
+  other pages link to."
+  → Explain a formula by naming each figure for what it counts, not with a term and a caption. Read a
+  general claim beside the example the screen shows with it. A measure says what it counts, not what we
+  hope it means.
+- 2027-01-02 · Practice, the placement quiz · The maintainer: it "should not just show on the page right
+  away"; it is a card, **Take a placement quiz** (their words), which opens the exam list. This replaces
+  "Find your starting point" and **Not Exam FM?** below. *Not yet reviewed:* "Two or three easy questions
+  find where you should start.", and on the list "Only Exam FM has one so far."
 - 2027-01-02 · Practice, the placement test · *The idea is the maintainer's; the flow was seen in a demo
   ("yes, build"), and these lines are not yet reviewed.* "Find your starting point", "Question 1 of 2
   or 3", **Not Exam FM?**, **I don’t know**, **Next**. The result: "Start with

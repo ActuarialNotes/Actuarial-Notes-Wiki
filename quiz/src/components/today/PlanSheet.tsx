@@ -1,12 +1,13 @@
 // "Your plan" (docs/study-plan-generation.md, "Changing the plan"): every
 // setting a paid plan is built from, each on its row, opened from Today's
 // Edit plan. The exam date, ready date and order each open the step of Add an
-// exam that asks it (PlanStepSheet below); Study vacation opens its sheet; Refresh builds today's plan again
+// exam that asks it (PlanStepSheet below); Plan calendar shows every day of the
+// plan and its concepts (PlanCalendarSheet); Study vacation opens its sheet; Refresh builds today's plan again
 // from the reader's levels as they are now, with the same settings, and Today
 // plays the plan forming in the sheet's place (PlanRefreshSheet below).
 
 import { useId } from 'react'
-import { CalendarDays, Flag, ListOrdered, Palmtree, RefreshCw } from 'lucide-react'
+import { CalendarDays, CalendarRange, Flag, ListOrdered, Palmtree, RefreshCw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Popup, PopupFoot, PopupTitle } from '@/components/ui/Popup'
 import { Row } from '@/components/you/rows'
@@ -17,6 +18,7 @@ import { ExamDateStep, ReadyDateStep, StrategyStep, type ExamChoice } from '@/co
 import { RestAdvice } from '@/components/today/RestAdvice'
 import type { StudyPlan, StudyPlanConfig, TargetStrengthLevel } from '@/lib/studyPlan'
 import { STRATEGY_LABEL } from '@/lib/studyPlanOrder'
+import type { WikiEntryRef } from '@/lib/wikiRoutes'
 import { nextVacationDay, vacationSummary, vacationTester } from '@/lib/studyVacation'
 
 /** How long a run of study days goes before the sheet suggests a day off. */
@@ -46,6 +48,7 @@ export function PlanSheet({
   examDate,
   readyDate,
   today,
+  onCalendar,
   onExamDate,
   onReadyDate,
   onOrder,
@@ -59,6 +62,8 @@ export function PlanSheet({
   /** The date the plan is built to (StudyPlan.effectiveReadyDate), when there is a plan. */
   readyDate: string | null
   today: string
+  /** Opens the plan calendar; absent until there is a plan to show. */
+  onCalendar?: () => void
   onExamDate: () => void
   onReadyDate: () => void
   onOrder: () => void
@@ -79,6 +84,12 @@ export function PlanSheet({
         <PopupTitle id={titleId}>Your plan</PopupTitle>
         <p className="text-[15px]">{examLabel}</p>
       </div>
+
+      {onCalendar && (
+        <div className={ROW_CARD}>
+          <Row leading={<RowTile><CalendarRange strokeWidth={2.25} /></RowTile>} label="Plan calendar" onClick={onCalendar} testId="plan-calendar" />
+        </div>
+      )}
 
       <div className={ROW_CARD}>
         <Row leading={<RowTile><CalendarDays strokeWidth={2.25} /></RowTile>} label="Exam date" value={examDate ? shortDate(examDate) : 'Not set'} onClick={onExamDate} testId="plan-exam-date" />
@@ -138,19 +149,40 @@ export function PlanSheet({
  * rebuilt plan arrives.
  */
 export function PlanRefreshSheet({
-  plan, examDate, examKey, examName, onDone,
+  plan, examDate, examKey, examName, conceptRefs, onDone,
 }: {
   plan: StudyPlan | null
   examDate: string | null
   examKey: string
   examName: string
+  /** Every concept on the syllabus, for the reader. */
+  conceptRefs: WikiEntryRef[]
   onDone: () => void
 }) {
   return (
-    <Popup onClose={onDone} label="Your study plan" full>
+    <Popup onClose={onDone} label="Your study plan" full aboveReader>
       {plan
-        ? <PlanForming plan={plan} examDate={examDate} examKey={examKey} examName={examName} onDone={onDone} />
+        ? <PlanForming plan={plan} examDate={examDate} examKey={examKey} examName={examName} conceptRefs={conceptRefs} onDone={onDone} />
         : <div className="flex min-h-[320px] flex-1" data-testid="plan-forming" aria-busy="true" />}
+    </Popup>
+  )
+}
+
+/** The plan calendar: today's plan as it stands, opened from Your plan and left by its Back. */
+export function PlanCalendarSheet({
+  plan, examDate, examKey, examName, conceptRefs, onBack, onClose,
+}: {
+  plan: StudyPlan
+  examDate: string | null
+  examKey: string
+  examName: string
+  conceptRefs: WikiEntryRef[]
+  onBack: () => void
+  onClose: () => void
+}) {
+  return (
+    <Popup onClose={onClose} label="Your study plan" full aboveReader back={{ label: 'Your plan', onBack }}>
+      <PlanForming settled plan={plan} examDate={examDate} examKey={examKey} examName={examName} conceptRefs={conceptRefs} onDone={onClose} />
     </Popup>
   )
 }

@@ -1,9 +1,17 @@
 import { test, expect, type Page } from './test'
 
-// The placement test (lib/placement.ts): Practice, for a reader with no exams,
-// opens on an easy Exam FM question, finds where to start, and goes straight to
-// an exam question there. The exam date is asked after it, then the account.
+// The placement quiz (lib/placement.ts): a card on Practice, for a reader with
+// no exams, opens the exam list; Exam FM's two or three easy questions find
+// where to start and lead to an exam question there. The exam date is asked after it, then the account.
 const KEYS: Record<string, string> = { 'fm-cq-010': 'A', 'fm-cq-082': 'D', 'fm-cq-135': 'C', 'fm-cq-175': 'A', 'fm-cq-238': 'B' }
+
+/** From the card on Practice, through the exam list, to Exam FM's quiz. */
+async function openQuiz(page: Page) {
+  await page.getByTestId('practice-placement-open').click()
+  const list = page.getByTestId('choose-exam')
+  await list.getByRole('button', { name: 'SOA', exact: true }).click()
+  await list.getByRole('button', { name: /^Exam FM/ }).click()
+}
 
 async function answer(page: Page, id: string, right: boolean) {
   const card = page.getByTestId('placement-test')
@@ -33,17 +41,43 @@ test.describe('placement test', () => {
   test('on a phone, Next is in reach and each step opens at the top', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 667 })
     await page.goto('/')
+    await openQuiz(page)
     await expect(page.getByTestId('placement-next')).toBeInViewport({ ratio: 1 })
     await answer(page, 'fm-cq-135', false)
     await answer(page, 'fm-cq-082', false)
     await answer(page, 'fm-cq-010', false)
     await expect(page.getByRole('heading', { name: 'Start with Time Value of Money' })).toBeInViewport({ ratio: 1 })
-    expect(await page.evaluate(() => window.scrollY)).toBe(0)
+    expect(await page.getByRole('dialog').evaluate(el => el.scrollTop)).toBe(0)
     await expect(page.getByRole('button', { name: 'Start from the beginning' })).toHaveCount(0)
+  })
+
+  test('Practice shows the card, and only Exam FM can be chosen', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.getByTestId('practice-placement')).toBeVisible()
+    await expect(page.getByTestId('practice-add-exam')).toBeVisible()
+    await expect(page.getByTestId('placement-test')).toHaveCount(0)
+    await page.getByTestId('practice-placement-open').click()
+    const list = page.getByTestId('choose-exam')
+    for (const body of ['CAS', 'SOA']) {
+      await list.getByRole('button', { name: body, exact: true }).click()
+      await expect(list.getByRole('button', { name: /^Exam FM/ })).toBeEnabled()
+      await expect(list.getByRole('button', { name: /^Exam P\b/ })).toBeDisabled()
+    }
+    // The CIA's list has no Exam FM: the popup never opens on it.
+    await list.getByRole('button', { name: 'CIA', exact: true }).click()
+    await expect(list.getByRole('button', { name: /^Exam FM/ })).toHaveCount(0)
+    await page.keyboard.press('Escape')
+    await page.getByTestId('practice-placement-open').click()
+    await list.getByRole('button', { name: /^Exam FM/ }).click()
+    await page.getByRole('button', { name: 'Back to the exams' }).click()
+    await expect(list).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('dialog')).toHaveCount(0)
   })
 
   test('finds a start, opens a question there, then asks the date before the account', async ({ page }) => {
     await page.goto('/')
+    await openQuiz(page)
     await expect(page.getByText('Question 1 of 2 or 3')).toBeVisible()
     await answer(page, 'fm-cq-135', true)
     await answer(page, 'fm-cq-238', false)
@@ -58,6 +92,7 @@ test.describe('placement test', () => {
 
     // Kept in the browser, and no level moved.
     await page.reload()
+    await openQuiz(page)
     await expect(result.getByRole('heading', { name: 'Start with Bonds' })).toBeVisible()
 
     await sitFirst(page, 'B')
@@ -74,7 +109,7 @@ test.describe('placement test', () => {
     // The exam is theirs: Practice opens on it, and the test is gone.
     await page.goto('/')
     await expect(page.getByTestId('practice-quiz')).toBeVisible()
-    await expect(page.getByTestId('placement-test')).toHaveCount(0)
+    await expect(page.getByTestId('practice-placement')).toHaveCount(0)
 
     // Today's Learn begins on the objective it found.
     await page.goto('/dashboard')
@@ -99,6 +134,7 @@ test.describe('placement test', () => {
 
   test('"Not sure yet" adds the exam with no date', async ({ page }) => {
     await page.goto('/')
+    await openQuiz(page)
     await answer(page, 'fm-cq-135', true)
     await answer(page, 'fm-cq-238', true)
     await expect(page.getByRole('heading', { name: 'Start with a mix' })).toBeVisible()
@@ -106,19 +142,17 @@ test.describe('placement test', () => {
     await page.getByTestId('exam-date-ask').getByRole('button', { name: 'Not sure yet' }).click()
     await expect(page.getByRole('dialog', { name: 'Save your progress' })).toBeVisible()
     await page.goto('/')
-    await expect(page.getByTestId('practice-exam')).toHaveAccessibleName('Switch exam, Exam FM')
+    await expect(page.getByTestId('practice-exam')).toHaveAttribute('aria-label', 'Switch exam, Exam FM')
   })
 
-  test('can be taken again, left for the beginning, or left for another exam', async ({ page }) => {
+  test('can be taken again or left for the beginning', async ({ page }) => {
     await page.goto('/')
+    await openQuiz(page)
     await answer(page, 'fm-cq-135', false)
     await answer(page, 'fm-cq-082', true)
     await expect(page.getByRole('heading', { name: 'Start with Loans' })).toBeVisible()
     await page.getByRole('button', { name: 'Take it again' }).click()
     await expect(page.getByTestId('placement-test')).toHaveAttribute('data-question', 'fm-cq-135')
-    await page.getByRole('button', { name: 'Not Exam FM?' }).click()
-    await expect(page.getByTestId('add-exam').getByRole('heading', { name: 'Add an exam' })).toBeVisible()
-    await page.keyboard.press('Escape')
     await answer(page, 'fm-cq-135', false)
     await answer(page, 'fm-cq-082', true)
     await page.getByRole('button', { name: 'Start from the beginning' }).click()

@@ -23,19 +23,21 @@ export default function PracticeOverlay({ target, onClose }: { target: PracticeT
   const starting = useMemo(() => new Set(target.concepts.map(conceptLabel)), [target.concepts])
   // It opens on the banks the button was for: a paper's, an exam's, or those of
   // the exams that test a concept. Every bank is several megabytes, so the rest
-  // come only once the reader's filters look past that.
-  const [widened, setWidened] = useState(false)
+  // come only once the reader's filters look past that: one concept's first
+  // from the other exams that test it.
+  const [widened, setWidened] = useState<'concept' | 'all' | null>(null)
   const near = useScopedQuestions(
     questionIds ? { ids: questionIds } : exam ? { exam } : { concept: target.concepts[0] },
   )
-  const whole = useScopedQuestions(widened ? 'all' : null)
+  const whole = useScopedQuestions(widened === 'concept' ? { concept: target.concepts[0] } : widened)
   const { questions, error } = whole.questions.length > 0 ? whole : near
   const onFacets = useCallback((facets: Record<string, string[]>) => {
     if (questionIds) return
-    const past = exam
-      ? facets.exam.length !== 1 || facets.exam[0] !== exam
-      : facets.concept.length === 0 || facets.concept.some(c => !starting.has(c))
-    if (past) setWidened(true)
+    const pastExam = !exam || facets.exam.length !== 1 || facets.exam[0] !== exam
+    const pastConcepts = facets.concept.length === 0 || facets.concept.some(c => !starting.has(c))
+    if (!pastExam) return
+    if (pastConcepts || starting.size !== 1) setWidened('all')
+    else if (exam) setWidened(was => was ?? 'concept')
   }, [questionIds, exam, starting])
   const listed = useMemo(() => {
     if (!questionIds) return questions

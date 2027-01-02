@@ -480,6 +480,13 @@ test('with Pro, an added exam\'s cover leads to the ready date and the order, th
   await expect(forming).toContainText('Ready by Wed, Jan 13')
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('actuarial_study_plan_config_v1_P') ?? 'null')))
     .toMatchObject({ targetReadyDate: '2027-01-13', targetStrengthLevel: 'strong_key' })
+  // The plan drawn, a concept of the day picked opens over it; closing it leaves the plan.
+  const concept = forming.getByTestId('plan-day').getByRole('listitem').getByRole('button').first()
+  await concept.click()
+  await expect(page.locator('.concept-popup-aside')).toBeVisible({ timeout: 30_000 })
+  await expect(concept).toBeInViewport()
+  await page.keyboard.press('Escape')
+  await expect(page.locator('.concept-popup-aside')).toHaveCount(0)
   await forming.getByRole('button', { name: 'Go to Today' }).click()
   await expect(page.getByTestId('today-exam')).toHaveAccessibleName('Switch exam, Exam P', { timeout: 30_000 })
 })

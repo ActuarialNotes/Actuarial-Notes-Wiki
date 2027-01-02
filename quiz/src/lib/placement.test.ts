@@ -6,7 +6,7 @@ import { filterQuestions } from './parser'
 import { parseQuestion } from './questionParser'
 import { wikiExamIdToProgressKey } from './wikiParser'
 import {
-  PLACEMENT_EXAMS, PLACEMENT_FRONT_DOOR, fromStart, loadPlacement, parsePlacements, placedObjective, placementFirstQuestion, placementLength,
+  PLACEMENT_EXAMS, fromStart, hasPlacement, loadPlacement, parsePlacements, placedObjective, placementFirstQuestion, placementLength,
   placementQuizUrl, readPlacement, savePlacement,
 } from './placement'
 
@@ -50,7 +50,8 @@ describe('the search', () => {
 
 describe('the exams', () => {
   it('has a test for the exam Practice opens on', () => {
-    expect(PLACEMENT_EXAMS[PLACEMENT_FRONT_DOOR]).toBeDefined()
+    expect(hasPlacement('FM')).toBe(true)
+    expect(hasPlacement('P')).toBe(false)
   })
 
   for (const [key, exam] of Object.entries(PLACEMENT_EXAMS)) {

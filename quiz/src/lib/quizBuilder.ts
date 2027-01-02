@@ -323,6 +323,12 @@ export function conceptsFilter(topic: string, concepts: readonly string[]): Ques
   }
 }
 
+/** A concept's questions in the exam on screen, or every exam's when it has none on the concept. */
+export function conceptFilter(questions: Question[], concept: string, topic: string): QuestionFilter {
+  const inExam = { concept, exam: topic }
+  return topic && filterQuestions(questions, inExam).length > 0 ? inExam : { concept }
+}
+
 /**
  * The questions the current configuration covers before the difficulty
  * choice — what the menu's per-level counts are read from, and (filtered by
@@ -349,7 +355,7 @@ export function builderPool(input: {
     const paper = filterQuestions(questions, papersFilter(topic, sitting))
     return mode === 'mock-exam' && !sitting ? paperFormatsOnly(paper, topic) : paper
   }
-  if (concept) return filterQuestions(questions, { concept })
+  if (concept) return filterQuestions(questions, conceptFilter(questions, concept, topic))
   if (todaysPlanPool) return todaysPlanPool
   if (!topic) return []
   const pool = filterQuestions(questions, conceptsFilter(topic, concepts))
@@ -590,8 +596,8 @@ export type QuizLaunch =
   | { kind: 'plan'; count: number }
   /** A shuffled draw, stored the same way. */
   | { kind: 'draw'; count: number }
-  /** One concept (from the dashboard or a search); `count` only when it cuts the pool. */
-  | { kind: 'concept'; concept: string; levels: string | null; count?: number }
+  /** One concept, in one exam's bank where `exam` names it; `count` only when it cuts the pool. */
+  | { kind: 'concept'; concept: string; exam?: string; levels: string | null; count?: number }
   /** The source's filter plus the format's size. */
   | {
       kind: 'exam'
@@ -626,6 +632,7 @@ export function quizLaunchUrl(launch: QuizLaunch, s: LaunchSettings): string {
       params = new URLSearchParams({
         concept: launch.concept, mode: s.mode, reveal: s.reveal, from: 'home', links: s.links,
       })
+      if (launch.exam) params.set('exam', launch.exam)
       if (launch.levels) params.set('levels', launch.levels)
       if (s.timed) params.set('timed', '1')
       if (launch.count !== undefined) params.set('count', String(launch.count))

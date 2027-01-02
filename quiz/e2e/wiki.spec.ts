@@ -455,7 +455,7 @@ test.describe('learn', () => {
     await expect(page.getByTestId('concept-next')).toContainText(/Next in General Probability/)
     const practice = page.getByTestId('practice-button')
     await expect(practice).toContainText(/Practice\s*\d+ questions/, { timeout: 30_000 })
-    await expect(practice).toHaveAttribute('href', '/search?tab=questions&concept=Conditional+Probability')
+    await expect(practice).toHaveAttribute('href', '/search?tab=questions&concept=Conditional+Probability&exam=Probability')
     await expect(practice).toBeInViewport()
 
     // Back, for a reader who landed here, is up to the exam, with the concept
@@ -585,7 +585,7 @@ test.describe('learn', () => {
     await page.keyboard.press('Escape')
     await expect(reader.getByRole('button', { name: 'Previous' })).toBeVisible()
     await expect(reader.getByRole('link', { name: 'Practice', exact: true }))
-      .toHaveAttribute('href', '/search?tab=questions&concept=Conditional+Probability', { timeout: 30_000 })
+      .toHaveAttribute('href', '/search?tab=questions&concept=Conditional+Probability&exam=Probability', { timeout: 30_000 })
 
     // Practice opens the concept's questions over the page, three to start.
     const url = page.url()

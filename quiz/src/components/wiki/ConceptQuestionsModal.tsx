@@ -37,6 +37,8 @@ function linkMatchesConcept(link: string, conceptName: string): boolean {
 
 interface ConceptQuestionsModalProps {
   conceptName: string
+  /** The bank label the Exam filter starts on (`useConceptPractice`). */
+  exam?: string | null
   onClose: () => void
   /** Called (in addition to onClose) when the user actually starts a quiz from here —
    *  lets callers that nest this modal inside another dialog
@@ -44,7 +46,7 @@ interface ConceptQuestionsModalProps {
   onQuizStart?: () => void
 }
 
-export function ConceptQuestionsModal({ conceptName, onClose, onQuizStart }: ConceptQuestionsModalProps) {
+export function ConceptQuestionsModal({ conceptName, exam, onClose, onQuizStart }: ConceptQuestionsModalProps) {
   const { byQuestionId: attemptsByQuestionId, tracked: attemptsTracked } = useQuestionAttempts()
   // The Attempts filter reads the history; a signed-out reader has none.
   const attemptLookup = attemptsTracked ? attemptsByQuestionId : undefined
@@ -52,7 +54,7 @@ export function ConceptQuestionsModal({ conceptName, onClose, onQuizStart }: Con
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set())
-  const [facets, setFacets] = useState<FacetSelection>(emptyFacets)
+  const [facets, setFacets] = useState<FacetSelection>(() => (exam ? toggleFacet(emptyFacets(), 'exam', exam) : emptyFacets()))
 
   useEffect(() => {
     let cancelled = false

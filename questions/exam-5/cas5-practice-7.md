@@ -10,13 +10,15 @@ wiki_link:
   - Concepts/Chain+Ladder+Method
 points: 2.25
 verification:
-  status: unverified
+  status: disputed
   confidence: null
-  last_checked: null
-  last_checked_by: null
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
   content_hash: sha256:c8880cbbb633d721eaf2bde8e6b83032d87a5547e46e00c8af71beb42037af1f
-  sources: []
-  open_findings: 0
+  sources:
+    - "CAS Exam 5 sample items and solutions (September 2025), sheets Item 7, Answer Item 7, Item 8 and Answer Item 8, sha256:969057c808ad614cef7d6f1efa97f8949cdc7b1cd027daa008cd2eb981b634da — https://www.casact.org/sites/default/files/2025-09/Exam_5_Prep_Booklet_2025.xlsx"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (3rd version, July 2010), Ch. 12, pp. 265-269, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+  open_findings: 1
   open_critical: 0
   log: .verify/questions/exam-5/cas5-practice-7.md
 ---

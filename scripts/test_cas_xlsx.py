@@ -31,6 +31,12 @@ class Body(unittest.TestCase):
     def rec(self) -> dict:
         return {"id": "x-1", "stem": {(1, 1): "A case."}, "parts": [], "points": 1.0, "lead": {(1, 1): "It is 4."}, "answers": [], "note": {}}
 
+    def test_the_ask_of_a_question_with_no_lettered_parts_is_kept(self):
+        rec = {"id": "x", "stem": {}, "lead": {}, "note": {}, "points": None, "parts": [], "answers": []}
+        tag = {"pieces": {"": {"ask": [{"text": "Calculate the premium."}], "answer": [{"text": "551,823"}]}}}
+        body, _ = K.body_of(rec, tag)
+        self.assertLess(body.index("Calculate the premium."), body.index("551,823"))
+
     def test_a_note_stands_after_the_answer_it_is_about(self):
         body, _ = K.body_of(self.rec(), {"notes": {"": "It is 5."}})
         self.assertLess(body.index("It is 4."), body.index("[!warning] Errors in this answer"))

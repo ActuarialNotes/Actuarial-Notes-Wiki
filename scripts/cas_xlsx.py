@@ -466,6 +466,8 @@ def body_of(rec: dict, tag: dict | None = None) -> tuple[str, float | None]:
         if p["label"]:
             pt = W.points(p["points"])
             out += [f"## Part {p['label']}" + (f" ({pt} point{'' if pt == '1' else 's'})" if pt else ""), built(own[p["label"]]["ask"]) if "ask" in own.get(p["label"], {}) else render(p["cells"])]
+        elif "ask" in own.get("", {}):
+            out.append(built(own[""]["ask"]))
         answer = answered(given[p["label"]]["cells"]) if p["label"] in given else ""
         if "answer" in own.get(p["label"], {}):
             answer = built(own[p["label"]]["answer"])

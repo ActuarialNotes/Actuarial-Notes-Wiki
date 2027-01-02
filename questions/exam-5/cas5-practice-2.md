@@ -12,12 +12,14 @@ wiki_link:
   - Concepts/Expense+Ratio
 points: 2.25
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
   content_hash: sha256:52511bebe86716a17b385531332e48b35242dcb9e884e8ee6727c2b4d205f71d
-  sources: []
+  sources:
+    - "CAS Exam 5 sample items and solutions (September 2025), sheets Item 2, Answer Item 2, Item 3 and Answer Item 3, sha256:969057c808ad614cef7d6f1efa97f8949cdc7b1cd027daa008cd2eb981b634da — https://www.casact.org/sites/default/files/2025-09/Exam_5_Prep_Booklet_2025.xlsx"
+    - "Werner & Modlin, Basic Ratemaking (5th ed., May 2016), Ch. 7, pp. 130-133, sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-5/cas5-practice-2.md

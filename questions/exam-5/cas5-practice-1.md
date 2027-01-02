@@ -10,12 +10,14 @@ wiki_link:
 answer: "D"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
   content_hash: sha256:a4a0908df23720bdfbaa01fdd976cc672ff6f1e935f9f06d3f90d526f23f9bc9
-  sources: []
+  sources:
+    - "CAS Exam 5 sample items and solutions (September 2025), sheets Item 1 and Answer Item 1, sha256:969057c808ad614cef7d6f1efa97f8949cdc7b1cd027daa008cd2eb981b634da — https://www.casact.org/sites/default/files/2025-09/Exam_5_Prep_Booklet_2025.xlsx"
+    - "Werner & Modlin, Basic Ratemaking (5th ed., May 2016), Ch. 4, pp. 49-50, sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-5/cas5-practice-1.md

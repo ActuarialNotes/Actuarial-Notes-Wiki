@@ -993,11 +993,21 @@
     {
      "list": "items",
      "of": [
-      "A Q28 say",
-      "A Q30 say",
-      "A Q29 say",
-      "A Q32 say",
-      "A Q31 say"
+      {
+       "text": "Expected Claims Technique"
+      },
+      {
+       "text": "Reported Development Technique"
+      },
+      {
+       "text": "Reported Bornhuetter-Ferguson"
+      },
+      {
+       "text": "Paid Chain Ladder"
+      },
+      {
+       "text": "Paid Bornhuetter-Ferguson"
+      }
      ]
     },
     {
@@ -1007,7 +1017,7 @@
      "list": "options",
      "of": [
       {
-       "text": "1 (low)"
+       "text": "1 (lowest)"
       },
       {
        "text": "2"
@@ -1019,7 +1029,7 @@
        "text": "4"
       },
       {
-       "text": "5 (high)"
+       "text": "5 (highest)"
       }
      ]
     }

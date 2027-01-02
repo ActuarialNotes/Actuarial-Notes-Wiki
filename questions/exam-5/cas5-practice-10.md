@@ -12,12 +12,14 @@ wiki_link:
 answer: "B, C, E"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
   content_hash: sha256:5926e6589e668b23bc7d2b2e64278494113cb959a5e894162a1b2044604c929e
-  sources: []
+  sources:
+    - "CAS Exam 5 sample items and solutions (September 2025), sheets Item 10 and Answer Item 10, sha256:969057c808ad614cef7d6f1efa97f8949cdc7b1cd027daa008cd2eb981b634da — https://www.casact.org/sites/default/files/2025-09/Exam_5_Prep_Booklet_2025.xlsx"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (3rd version, July 2010), Ch. 8, p. 131, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-5/cas5-practice-10.md

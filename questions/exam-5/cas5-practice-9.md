@@ -12,12 +12,14 @@ wiki_link:
 answer: "1A 2C 3B 4E 5D"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
-  content_hash: sha256:62a4ee000bc4ea2109e76b295d5f02c4bb1d221101371f59597401aacc6924cb
-  sources: []
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:7226628099fcabe5fe0be30303989b33af66ff24c5267a75a189257ad720d45f
+  sources:
+    - "CAS Exam 5 sample items and solutions (September 2025), sheets Item 9 (with its picture) and Answer Item 9, sha256:969057c808ad614cef7d6f1efa97f8949cdc7b1cd027daa008cd2eb981b634da — https://www.casact.org/sites/default/files/2025-09/Exam_5_Prep_Booklet_2025.xlsx"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (3rd version, July 2010), Ch. 9, pp. 152-153, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-5/cas5-practice-9.md
@@ -35,19 +37,19 @@ Order the following estimates for accident year 2024 ultimate claims from low (1
 
 ## Items
 
-1. Expected Claim Technique
-2. Reported Dev Technique
-3. Reported B-F
-4. Paid Dev Technique.
-5. Paid B-F
+1. Expected Claims Technique
+2. Reported Development Technique
+3. Reported Bornhuetter-Ferguson
+4. Paid Chain Ladder
+5. Paid Bornhuetter-Ferguson
 
 ## Matches
 
-- A) 1 (low)
+- A) 1 (lowest)
 - B) 2
 - C) 3
 - D) 4
-- E) 5 (high)
+- E) 5 (highest)
 
 ## Explanation
 

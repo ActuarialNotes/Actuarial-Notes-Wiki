@@ -55,7 +55,10 @@ _Measured again **2027-01-02** against `main` @ `5ce3754c` with the commands in 
 > G8: `check-answerable` ran on the 37 questions new or reworded ($1.92) and `--relocate` on the rest ($1.61), which placed
 > 100 lost quotes. Passages were written from the readings onto *Classification Ratemaking*, *Frequency-Severity Method*,
 > *Changing Conditions* and *Exposure Base* and checked by another agent (run `2027-01-02T08:25Z/4786`). All 375 served
-> questions are answerable. **Left: G7, the 8 CAS practice items, whose check is on hold (§3.5).** Next in step 5's order: FAM.
+> questions are answerable. The maintainer
+> then lifted the hold on Exam 5's 8 CAS practice items (run `2027-01-02T14:22Z/2e98`): 7 are verified, after the question
+> sentences that `cas5-practice-4` and `-5` had lost were restored. **Left: G7, `cas5-practice-7`**, disputed because the CAS's
+> second solution uses another technique than the one its question names. Next in step 5's order: FAM.
 >
 > **MAS-I was chosen first:** 19 lost quotes, 154 pages, and MAS-II and SRM use its pages. The
 > rules of the Oct campaigns still hold (§1.2), and a page edit re-finds its quotes in the same PR
@@ -285,7 +288,7 @@ Adopted during the DISC, MAS-I and Exam 7 campaigns (Appendix A), and binding on
 | P | ready | 0 / 68 | 0 | 808 / 808 | 0 | 8 / 8 |
 | FM | ready | 0 / 90 | 0 | 460 / 460 | 0 | 8 / 8 |
 | MAS-I | ready | 0 / 176 | 0 | 289 / 289 | 0 | 8 / 8 |
-| Exam 5 | beta | 0 / 141 | 0 | 367 / 375 | 0 | 7 / 8 |
+| Exam 5 | beta | 0 / 141 | 0 | 374 / 375 | 0 | 7 / 8 |
 | SRM | beta | 25 / 41 | 0 | 77 / 77 | 206 | 5 / 8 |
 | DISC-DA | beta | 35 / 42 | 0 | 70 / 70 | 80 | 5 / 8 |
 | DISC-RM | beta | 59 / 65 | 0 | 144 / 144 | 74 | 5 / 8 |
@@ -886,7 +889,7 @@ From `docs/syllabus-pipeline-review.md` §5 (packages 1–3 and 9 are done) and 
   samples and practice items, Exam 6C's Fall 2012 paper, the 23 FSA courses' curated sets (1,315) and
   sittings to July 2026 (451), and the CIA's papers, 140 of whose questions have no published answer. All are fact
   checked but **70 CAS questions**: Exam 6C's 48, and the practice items of Exams 5 (8), 7 (3), 8 (5) and 9 (6).
-  That check is **on hold** at the maintainer's request (26 Dec); for Exams 5, 7 and 9 it stands between them and G7.
+  That check is **on hold** at the maintainer's request (26 Dec), lifted for Exam 5's 8 on 2027-01-02 and still on for the other 62; for Exams 7 and 9 it stands between them and G7.
   **What else could be converted** was searched for on 26 Dec (that doc's Step 6), nothing converted yet: the CIA's
   March 2026 Capstone (8 questions), 21 papers of the exams MAS-I replaced (S, ST, LC and 3L, up to 575), Exam 5's
   Spring 2018 make-up (26), five integrative questions, and Exam PA's tasks. **Next:** Spring 2017 Exam S as MAS-I's pilot,

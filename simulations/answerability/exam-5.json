@@ -53464,14 +53464,14 @@
   },
   "cas5-practice-4": {
    "path": "questions/exam-5/cas5-practice-4.md",
-   "run": "answerability-20270102-exam-5",
-   "input_hash": "sha256:f1ed1481183d0ebfd63bfae3654bad946f506fc0e983095c776fe4a3b5a5048f",
-   "verdict": "answerable",
+   "run": "answerability-20270102-exam-5-practice",
+   "input_hash": "sha256:592f9cef5947a184ddcd065cfa8fbf902a120be3daa2bd107dc39a91b8cd0d34",
+   "verdict": "gap",
    "requirements": [
     {
      "id": "r1",
      "kind": "procedure",
-     "statement": "The Berquist-Sherman case outstanding adjustment restates historical average case outstanding by de-trending the latest diagonal's average case outstanding at each maturity back to earlier accident years using the annual severity trend.",
+     "statement": "The Berquist-Sherman case outstanding adjustment restates historical average case outstanding by de-trending the latest diagonal value at each maturity by the annual severity trend back to each earlier accident year.",
      "concept": "Berquist-Sherman Adjustment",
      "status": "tagged",
      "places": [
@@ -53488,13 +53488,13 @@
     {
      "id": "r2",
      "kind": "formula",
-     "statement": "Adjusted reported losses equal paid losses plus the adjusted average case outstanding times the number of open claims.",
+     "statement": "Adjusted reported loss equals paid loss plus the adjusted average case outstanding multiplied by the open claim count.",
      "concept": "Berquist-Sherman Adjustment",
      "status": "tagged",
      "places": [
       {
        "page": "Berquist-Sherman Method",
-       "quote": "\\text{Adjusted Reported Claims} = \\text{Paid Claims} + \\text{Adjusted Average Case} \\times \\text{Open Claim Counts}"
+       "quote": "$$\\text{Adjusted Reported Claims} = \\text{Paid Claims} + \\text{Adjusted Average Case} \\times \\text{Open Claim Counts}$$"
       },
       {
        "page": "Case Adequacy",
@@ -53505,80 +53505,54 @@
     {
      "id": "r3",
      "kind": "procedure",
-     "statement": "In the chain ladder method, age-to-age factors are ratios of losses at successive maturities, selected (for example as a recent-year average) and multiplied cumulatively to give age-to-ultimate development factors.",
-     "concept": "Chain Ladder Method",
+     "statement": "In the chain ladder method, age-to-age factors are ratios of losses at successive maturities, and a factor is selected for each age from an average such as the latest-three-year or weighted average.",
+     "concept": "Loss Development Method",
      "status": "linked",
      "places": [
       {
-       "page": "Chain Ladder Method",
-       "quote": "The CDF at age $n$ is the product of the selected factors from age $n$ onward and the [[Tail Factor|tail factor]], which covers development beyond the last age of the triangle:"
+       "page": "Loss Development",
+       "quote": "$f_{k \\to k+1}$ is the selected [[Age to Age Factor|age-to-age factor]] from age $k$ to the next age, the losses at the later age divided by the losses at the earlier age."
       },
       {
-       "page": "Age to Age Factor",
-       "quote": "An **Age-to-Age Factor**, also called a link ratio or report-to-report factor, is the ratio of a cohort's cumulative value at one age to its value at the previous age."
+       "page": "Chain Ladder Method",
+       "quote": "One factor is selected for each age from the column of observed factors, usually an average (simple, volume-weighted, latest years, or excluding the high and low)."
       }
      ]
     },
     {
      "id": "r4",
      "kind": "formula",
-     "statement": "The Bornhuetter-Ferguson ultimate loss equals reported losses plus expected ultimate losses times the unreported proportion, 1 - 1/CDF.",
-     "concept": "Bornhuetter-Ferguson Method",
-     "status": "tagged",
+     "statement": "The cumulative development factor to ultimate for an age is the product of the selected age-to-age factors from that age onward, including any tail factor.",
+     "concept": "Loss Development Method",
+     "status": "linked",
      "places": [
       {
-       "page": "Bornhuetter-Ferguson Method",
-       "quote": "\\text{Ultimate Claims} = \\text{Reported Claims} + \\text{Expected Claims} \\times \\left(1 - \\frac{1}{\\text{CDF}}\\right)"
+       "page": "Loss Development",
+       "quote": "$$\\text{CDF}_{n \\to \\text{ult}} = \\prod_{k \\ge n} f_{k \\to k+1} \\times \\text{Tail}$$"
+      },
+      {
+       "page": "Cumulative Development Factor",
+       "quote": "$$\\text{CDF}_{n \\to \\text{ult}} = \\left(\\prod_{k \\ge n} f_{k \\to k+1}\\right) \\times \\text{Tail}$$"
       }
      ]
     },
     {
      "id": "r5",
      "kind": "formula",
-     "statement": "Under the exposure-based projection method, the average fixed expense per exposure is fixed expense dollars divided by exposures, using earned exposures for expenses incurred throughout the policy term and written exposures for expenses incurred at policy inception.",
-     "concept": "Exposure-Based Projection Method",
+     "statement": "Bornhuetter-Ferguson ultimate loss equals actual reported loss plus expected ultimate loss multiplied by the unreported percentage, 1 - 1/CDF.",
+     "concept": "Bornhuetter-Ferguson Method",
      "status": "tagged",
      "places": [
       {
-       "page": "Expense Provisions",
-       "quote": "$\\text{Exposures}$ are written exposures for expenses incurred at the onset of the policy and earned exposures for expenses incurred throughout it."
-      },
-      {
-       "page": "Fixed Expenses",
-       "quote": "$\\text{Exposures}$ are written exposures for expenses incurred at the onset of the policy and earned exposures for expenses incurred throughout it."
+       "page": "Bornhuetter-Ferguson Method",
+       "quote": "$$\\text{Ultimate Claims} = \\text{Reported Claims} + \\text{Expected Claims} \\times \\left(1 - \\frac{1}{\\text{CDF}}\\right)$$"
       }
      ]
     },
     {
      "id": "r6",
-     "kind": "formula",
-     "statement": "The variable expense ratio is variable expense dollars divided by premium, using written premium for expenses incurred at policy inception such as commissions and taxes, licenses and fees.",
-     "concept": "Variable Expense Ratio",
-     "status": "tagged",
-     "places": [
-      {
-       "page": "Expense Provisions",
-       "quote": "$\\text{Premium}$ is the [[Written Premium|written premium]] of the same year for expenses incurred at the onset of the policy: commissions and brokerage, other acquisition, and taxes, licenses and fees."
-      }
-     ]
-    },
-    {
-     "id": "r7",
      "kind": "procedure",
-     "statement": "Fixed expenses are trended from the average date they were incurred in the historical period to the average date they will be incurred in the forecast period, which is the average written date for inception expenses and the average earned date for expenses incurred throughout the term.",
-     "concept": "Expense Trending",
-     "status": "tagged",
-     "places": [
-      {
-       "page": "Expense Provisions",
-       "quote": "Expenses incurred at the onset of the policy are trended between average written dates, and expenses incurred throughout it between average earned dates."
-      }
-     ]
-    },
-    {
-     "id": "r8",
-     "kind": "procedure",
-     "statement": "Premium and losses are trended from the average earned date of each historical year to the average earned date of policies written while the future rates are in effect.",
+     "statement": "Premium and losses are trended over a period running from the average date earned in the experience period to the average date earned in the forecast period, which for annual policies and rates in effect for one year is one year after the rates take effect.",
      "concept": "Trend Period",
      "status": "tagged",
      "places": [
@@ -53589,58 +53563,109 @@
      ]
     },
     {
-     "id": "r9",
+     "id": "r7",
      "kind": "formula",
-     "statement": "The annual loss pure premium trend combines frequency and severity trends as (1 + frequency trend)(1 + severity trend) - 1.",
+     "statement": "Projected earned premium equals historical on-level earned premium multiplied by (1 + annual premium trend) raised to the trend period.",
+     "concept": "Premium Trend",
+     "status": "missing",
+     "places": [],
+     "resolution": {
+      "kind": "taught",
+      "page": "Premium Trend",
+      "quote": "The trended on-level premium is $5{,}000{,}000 \\times 1.0609 = \\$5{,}304{,}500$.",
+      "note": "The page gives the premium trend factor, (1 + trend) to the power of the trend period, and multiplies the on-level premium by it in this example.",
+      "date": "2027-01-02",
+      "run": "2027-01-02-exam-5"
+     }
+    },
+    {
+     "id": "r8",
+     "kind": "formula",
+     "statement": "The loss trend factor combines frequency and severity trends as [(1 + frequency trend)(1 + severity trend)] raised to the trend period.",
      "concept": "Loss Trend",
      "status": "tagged",
      "places": [
       {
        "page": "Loss Trend",
-       "quote": "1 + t_{PP} = (1 + t_{\\text{freq}})(1 + t_{\\text{sev}})"
+       "quote": "$$1 + t_{PP} = (1 + t_{\\text{freq}})(1 + t_{\\text{sev}})$$"
+      }
+     ]
+    },
+    {
+     "id": "r9",
+     "kind": "procedure",
+     "statement": "A multiplicative ULAE factor is applied to trended ultimate loss and ALAE to obtain ultimate loss and all LAE.",
+     "concept": "Loss Adjustment Expense",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Overall Rate Level Indication",
+       "quote": "**LAE** is included with the losses: [[Allocated Loss Adjustment Expense|ALAE]] with them, and [[Unallocated Loss Adjustment Expenses ULAE|ULAE]] as a percentage load, multiplying the loss and ALAE by $1 + \\text{ULAE ratio}$."
       }
      ]
     },
     {
      "id": "r10",
      "kind": "procedure",
-     "statement": "Loss adjustment expenses not already included are loaded by multiplying projected ultimate loss and ALAE by the ULAE factor.",
-     "concept": "Unallocated Loss Adjustment Expense",
+     "statement": "Under the exposure-based projection method, the historical fixed expense per exposure is fixed expense dollars divided by exposures, using written exposures for expenses incurred at policy inception and earned exposures for expenses incurred throughout the policy term.",
+     "concept": "Exposure-Based Expense Projection Method",
      "status": "tagged",
      "places": [
       {
-       "page": "Overall Rate Level Indication",
-       "quote": "[[Unallocated Loss Adjustment Expenses ULAE|ULAE]] as a percentage load, multiplying the loss and ALAE by $1 + \\text{ULAE ratio}$."
+       "page": "Expense Provisions",
+       "quote": "$$F = \\frac{\\text{Fixed Expenses}}{\\text{Exposures}}$$ … - $\\text{Exposures}$ are written exposures for expenses incurred at the onset of the policy and earned exposures for expenses incurred throughout it."
       }
      ]
     },
     {
      "id": "r11",
-     "kind": "formula",
-     "statement": "The fixed expense ratio is the projected average fixed expense per exposure divided by the projected average premium per exposure.",
-     "concept": "Fixed Expense Ratio",
+     "kind": "procedure",
+     "statement": "Fixed expenses are trended from the average date incurred in the historical period to the average date incurred in the forecast period, using average written dates for expenses incurred at inception and average earned dates for expenses incurred over the policy term.",
+     "concept": "Fixed Expense Trend",
      "status": "tagged",
      "places": [
       {
        "page": "Expense Provisions",
-       "quote": "- $F\\%$ is the fixed expense ratio, the sum over categories of each selected ratio times its percentage assumed fixed."
-      },
-      {
-       "page": "Fixed Expenses",
-       "quote": "In the premium-based projection method, fixed expenses are divided by premium instead, which gives a fixed expense ratio."
+       "quote": "Expenses incurred at the onset of the policy are trended between average written dates, and expenses incurred throughout it between average earned dates."
       }
      ]
     },
     {
      "id": "r12",
      "kind": "formula",
-     "statement": "The loss ratio method's indicated rate change equals (projected loss and LAE ratio + fixed expense ratio) / (1 - variable expense ratio - profit provision) - 1.",
+     "statement": "The fixed expense ratio equals the projected fixed expense per exposure divided by the projected average premium per exposure.",
+     "concept": "Fixed Expense Ratio",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Expense Provisions",
+       "quote": "A loss ratio indication needs the fixed expense as a ratio, so $F$ is then divided by the projected average premium."
+      }
+     ]
+    },
+    {
+     "id": "r13",
+     "kind": "formula",
+     "statement": "The variable expense ratio is historical variable expense divided by premium, using written premium for expenses incurred at policy inception and earned premium for expenses incurred throughout the term.",
+     "concept": "Variable Expense Ratio",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Expense Provisions",
+       "quote": "$$\\text{Expense Ratio} = \\frac{\\text{Expenses}}{\\text{Premium}}$$ … - $\\text{Premium}$ is the [[Written Premium|written premium]] of the same year for expenses incurred at the onset of the policy: commissions and brokerage, other acquisition, and taxes, licenses and fees."
+      }
+     ]
+    },
+    {
+     "id": "r14",
+     "kind": "formula",
+     "statement": "The loss ratio method indicated rate change equals (projected loss and LAE ratio + fixed expense ratio) divided by (1 - variable expense ratio - profit provision), minus 1.",
      "concept": "Loss Ratio Method",
      "status": "tagged",
      "places": [
       {
        "page": "Overall Rate Level Indication",
-       "quote": "\\text{Indicated Change} = \\frac{\\text{Projected Loss \\& LAE Ratio} + F\\%}{1 - V - Q_T} - 1"
+       "quote": "$$\\text{Indicated Change} = \\frac{\\text{Projected Loss \\& LAE Ratio} + F\\%}{1 - V - Q_T} - 1$$"
       }
      ]
     }
@@ -53648,61 +53673,27 @@
   },
   "cas5-practice-5": {
    "path": "questions/exam-5/cas5-practice-5.md",
-   "run": "answerability-20270102-exam-5",
-   "input_hash": "sha256:994843eff427328b8c82e78113232949320c8c91a60577f8b1fd2e2413b16880",
+   "run": "answerability-20270102-exam-5-practice",
+   "input_hash": "sha256:b4c9a907d2d25c98b883605f7cacdf4ab5b3b803e4a0bcf834934537d55eaf83",
    "verdict": "answerable",
    "requirements": [
     {
      "id": "r1",
      "kind": "formula",
-     "statement": "Under the square root rule, partial credibility is Z = min(1, sqrt(n / n_F)), where n is the observed exposure or claim volume and n_F is the full credibility standard.",
-     "concept": "Classical Credibility",
-     "status": "tagged",
+     "statement": "Expected losses for the experience period equal the expected loss ratio underlying the manual rates multiplied by the experience-period manual premium.",
+     "concept": "Experience Rating",
+     "status": "syllabus",
      "places": [
       {
-       "page": "Credibility",
-       "quote": "$$Z = \\min\\left(\\sqrt{\\frac{n}{n_F}},\\; 1\\right)$$"
-      },
-      {
-       "page": "Partial Credibility",
-       "quote": "$$Z = \\min\\left(\\sqrt{\\frac{n}{n_F}},\\; 1\\right)$$"
+       "page": "Expected Loss Method",
+       "quote": "$$\\text{Ultimate Claims} = \\text{Expected Claim Ratio} \\times \\text{Earned Premium}$$"
       }
      ]
     },
     {
      "id": "r2",
-     "kind": "formula",
-     "statement": "The experience rating modification is M = Z × (actual experience / expected experience) + (1 − Z), so the credibility complement is a ratio of 1.",
-     "concept": "Experience Rating",
-     "status": "tagged",
-     "places": [
-      {
-       "page": "Experience Rating",
-       "quote": "$$M = Z \\times \\frac{A}{E} + (1 - Z)$$"
-      },
-      {
-       "page": "Individual Risk Rating",
-       "quote": "$$M = Z\\,\\frac{A}{E} + (1 - Z)$$"
-      }
-     ]
-    },
-    {
-     "id": "r3",
      "kind": "procedure",
-     "statement": "In experience rating, expected losses for the experience period are the expected loss and ALAE ratio underlying manual rates multiplied by the manual premium for that period.",
-     "concept": "Experience Rating",
-     "status": "tagged",
-     "places": [
-      {
-       "page": "Experience Rating",
-       "quote": "**Basic limits expected losses.** For each experience year and sub-line (premises/operations and products), the company expected loss ratio times the annual basic limits company premium, including ALAE."
-      }
-     ]
-    },
-    {
-     "id": "r4",
-     "kind": "procedure",
-     "statement": "Historical losses are trended by multiplying by (1 + annual trend rate) raised to the number of years between the historical period and the future policy period.",
+     "statement": "Historical losses used in experience rating are trended to the cost level of the future policy period by multiplying by (1 + annual trend rate) raised to the trend period.",
      "concept": "Loss Trend",
      "status": "syllabus",
      "places": [
@@ -53717,9 +53708,9 @@
      ]
     },
     {
-     "id": "r5",
+     "id": "r3",
      "kind": "procedure",
-     "statement": "The trend period runs from the average accident date of each historical policy year to the average accident date of the future policy period being rated.",
+     "statement": "The trend period runs from the average accident date of the historical policy period to the average accident date of the future policy period, which for a policy year of annual policies written evenly or renewing on one date depends on the policy effective date and term.",
      "concept": "Trend Period",
      "status": "syllabus",
      "places": [
@@ -53728,25 +53719,68 @@
        "quote": "$n$ the **trend period**, measured from the average date of loss in the experience period to the average date of loss in the forecast period."
       },
       {
+       "page": "Policy Year",
+       "quote": "Each policy is exposed for a year from its written date, so the average accident date is one year after the start of the policy year, 1/1 of the next year."
+      },
+      {
        "page": "Trend",
-       "quote": "The trend period runs from the average date of historical losses to the average date of future losses:"
+       "quote": "For annual policies written over one year, the average accident date of the forecast period is one year after the effective date."
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "kind": "formula",
+     "statement": "The experience ratio is the insured's actual (trended, ultimate) loss and ALAE divided by the expected loss and ALAE.",
+     "concept": "Experience Rating",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Experience Rating",
+       "quote": "$A$ is the insured's actual losses over the experience period and $E$ the losses expected for a risk of its size and class."
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "kind": "formula",
+     "statement": "Under the square root rule, partial credibility is Z = min(1, sqrt(n / n_F)), where n is the observed exposure or claim volume and n_F is the full credibility standard.",
+     "concept": "Limited Fluctuation Credibility",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Credibility",
+       "quote": "$$Z = \\min\\left(\\sqrt{\\frac{n}{n_F}},\\; 1\\right)$$"
+      },
+      {
+       "page": "Partial Credibility",
+       "quote": "$$Z = \\min\\left(\\sqrt{\\frac{n}{n_F}},\\; 1\\right)$$"
       }
      ]
     },
     {
      "id": "r6",
      "kind": "formula",
-     "statement": "The experience-rated premium is the manual premium for the rating period multiplied by the experience modification factor.",
+     "statement": "The experience modification factor is the credibility-weighted average of the experience ratio and unity, M = Z × (experience ratio) + (1 − Z).",
+     "concept": "Experience Rating",
+     "status": "tagged",
+     "places": [
+      {
+       "page": "Experience Rating",
+       "quote": "$$M = Z \\times \\frac{A}{E} + (1 - Z)$$"
+      }
+     ]
+    },
+    {
+     "id": "r7",
+     "kind": "formula",
+     "statement": "The experience-rated premium equals the manual premium for the upcoming policy period multiplied by the experience modification factor.",
      "concept": "Experience Rating",
      "status": "tagged",
      "places": [
       {
        "page": "Experience Rating",
        "quote": "$$\\text{Modified Premium} = \\text{Manual Premium} \\times M$$"
-      },
-      {
-       "page": "Individual Risk Rating",
-       "quote": "$$\\text{Standard Premium} = \\text{Manual Premium} \\times M$$"
       }
      ]
     }
@@ -53911,8 +53945,8 @@
   },
   "cas5-practice-9": {
    "path": "questions/exam-5/cas5-practice-9.md",
-   "run": "answerability-20270102-exam-5",
-   "input_hash": "sha256:11e21be62845516b30a842279b463cc2052a41833a3f52115c3de0617f5cd9fc",
+   "run": "answerability-20270102-exam-5-practice",
+   "input_hash": "sha256:abad7e8a9c82376ed6d57590be485e23f5d9e61ec5c6313861efa3f97dac289c",
    "verdict": "answerable",
    "requirements": [
     {
@@ -53931,7 +53965,7 @@
     {
      "id": "r2",
      "kind": "formula",
-     "statement": "The reported development technique estimates ultimate claims as reported claims divided by the cumulative percent reported, which is the same as multiplying by the reported cumulative development factor.",
+     "statement": "The development (chain ladder) technique estimates ultimate claims as reported or paid claims to date multiplied by the cumulative development factor, which is the same as dividing them by the cumulative percent reported or paid.",
      "concept": "Development Technique",
      "status": "tagged",
      "places": [
@@ -53941,50 +53975,20 @@
       },
       {
        "page": "Cumulative Development Factor",
-       "quote": "The reporting pattern also gives the reported claims to date as the ultimate claims divided by the CDF."
+       "quote": "$$\\text{Ultimate Claims} = C_{\\text{AY},\\,n} \\times \\text{CDF}_{n \\to \\text{ult}}$$"
       }
      ]
     },
     {
      "id": "r3",
      "kind": "formula",
-     "statement": "The paid development technique estimates ultimate claims as paid claims divided by the cumulative percent paid, which is the same as multiplying by the paid cumulative development factor.",
-     "concept": "Development Technique",
-     "status": "tagged",
-     "places": [
-      {
-       "page": "Chain Ladder Method",
-       "quote": "For the paid development technique, paid claims and the paid CDF take their places."
-      },
-      {
-       "page": "Cumulative Development Factor",
-       "quote": "The percentage unreported is $1 - 1/\\text{CDF}_{n \\to \\text{ult}}$, and the same reciprocal of a paid CDF is the percentage paid."
-      }
-     ]
-    },
-    {
-     "id": "r4",
-     "kind": "formula",
-     "statement": "The reported Bornhuetter-Ferguson estimate of ultimate claims is actual reported claims plus expected claims multiplied by the percent unreported.",
+     "statement": "The Bornhuetter-Ferguson technique estimates ultimate claims as actual reported (or paid) claims plus expected claims multiplied by the percent unreported (or unpaid).",
      "concept": "Bornhuetter-Ferguson Technique",
      "status": "tagged",
      "places": [
       {
        "page": "Bornhuetter-Ferguson Method",
        "quote": "$$\\text{Ultimate Claims} = \\text{Reported Claims} + \\text{Expected Claims} \\times \\left(1 - \\frac{1}{\\text{CDF}}\\right)$$"
-      }
-     ]
-    },
-    {
-     "id": "r5",
-     "kind": "formula",
-     "statement": "The paid Bornhuetter-Ferguson estimate of ultimate claims is actual paid claims plus expected claims multiplied by the percent unpaid.",
-     "concept": "Bornhuetter-Ferguson Technique",
-     "status": "tagged",
-     "places": [
-      {
-       "page": "Bornhuetter-Ferguson Method",
-       "quote": "The paid Bornhuetter-Ferguson method adds the expected unpaid claims to the paid claims, with the paid CDF, and uses the same expected claims."
       }
      ]
     }

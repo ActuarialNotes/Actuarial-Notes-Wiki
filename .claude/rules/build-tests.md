@@ -33,6 +33,8 @@ modules that read directly from the repo root:
   with the exam alone), by lower-case exam label: a few bytes, so Practice's home shows the count
   without the question bank's chunk. `lib/questionCounts.test.ts` holds it to the bank
 - `virtual:formula-counts` — how many formulas each exam's formula sheet holds (`docs/formula-sheet.md`)
+- `virtual:concept-figures` — each concept's generated figure, by lower-cased name
+  (`lib/conceptFigureIndex.ts`); imported lazily
 - `virtual:wiki-content` — the syllabus pages, `Concepts/`, every folder under `Resources/` (resource
   pages in any folder are indexed as documents; `installWikiBundle` in `lib/wikiBundle.ts`
   registers where each lives — `lib/resourceFolders.ts`, `resourceRepoPath`)

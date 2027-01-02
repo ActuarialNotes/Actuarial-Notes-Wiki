@@ -146,6 +146,12 @@ declare module 'virtual:formula-counts' {
   export default counts
 }
 
+declare module 'virtual:concept-figures' {
+  /** Each concept's generated figure, by its lower-cased name; a concept with none is absent (lib/conceptFigureIndex.ts). */
+  const figures: import('./lib/conceptFigureIndex').ConceptFigureIndex
+  export default figures
+}
+
 declare module 'virtual:fact-check-coverage' {
   /** Every content file's fact-check status, counted by kind (lib/factCheckCoverage.ts). */
   const rows: import('./lib/factCheckCoverage').CoverageRow[]

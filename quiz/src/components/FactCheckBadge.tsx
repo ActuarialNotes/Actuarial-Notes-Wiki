@@ -115,17 +115,20 @@ function FactCheckSheet({
   // A source from the "Checked against" shelf is read over this sheet, and the
   // reader binds Esc itself — so the sheet hands the key over while a document
   // is up, or one press closed the document *and* the record behind it.
+  // Heard on the document and stopped there, so the press that closes the record
+  // never reaches the concept popup under it, which listens on the window.
   const readingPdf = useIsReadingPdf()
   useEffect(() => {
     if (readingPdf) return
     function onKey(e: KeyboardEvent) {
       if (e.key === 'Escape') {
         e.preventDefault()
+        e.stopPropagation()
         onClose()
       }
     }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
   }, [onClose, readingPdf])
 
   const badge = factCheckBadge(verification)

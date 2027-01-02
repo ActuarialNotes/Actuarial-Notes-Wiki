@@ -11,7 +11,7 @@ import { useFactCheckMarksSwitch } from '@/stores/factCheckMarks'
  * Fact Check on the page (`lib/factCheckMarks.ts`): the strip over a page's
  * article while its text is marked — what green, yellow and red mean here,
  * the sentence for the mark last tapped, the ⓘ that opens the full record
- * (the Fact Check panel the more menu used to open), and the way to turn the
+ * again (the more menu's Fact Check row opens it as the marks go on), and the way to turn the
  * marks off. On a page it sits at the foot of what the reader can see, so the
  * sentence for a tap is beside the thumb that tapped; in the concept popup it
  * is a row under the header. The host places the strip, marks the element

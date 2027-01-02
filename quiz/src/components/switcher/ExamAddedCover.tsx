@@ -1,7 +1,8 @@
 // An exam has been added: its cover art draws itself over the whole screen
 // with the exam's logo and name, and holds there with two buttons (style guide
-// §14.6): a study plan, which is Pro's and is drawn but can't be pressed
-// without it, or staying where the reader is. Either way it flows
+// §14.6): a study plan, which is Pro's, or staying where the reader is.
+// Without Pro the first opens what the plan does and the way to get Pro over
+// the cover (StudyPlanOffer.tsx), and closing that comes back here. Either way it flows
 // on through: the words and then the bands, first in and first out, keep going
 // the way they were moving, and what is underneath is already in its place.
 //
@@ -9,15 +10,19 @@
 // Escape and the browser's Back stay. A tap on the art does nothing, so the
 // offer isn't lost to a stray one.
 
-import { useId, useLayoutEffect, useRef } from 'react'
+import { useId, useLayoutEffect, useRef, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { ExamLogo } from '@/components/ExamLogo'
 import { ProBadge } from '@/components/ProBadge'
+import { StudyPlanOffer } from '@/components/switcher/StudyPlanOffer'
 import { Button } from '@/components/ui/button'
 import { COVER_GROUND, CoverArt } from '@/components/ui/Cover'
 import { OverlayPortal } from '@/components/ui/OverlayPortal'
 import { useSubscription } from '@/hooks/useSubscription'
 import { COVER_ONWARD, type CoverMove } from '@/lib/coverArt'
 import { examCoverHue, examCoverMotif } from '@/lib/examCover'
+import { upgradePath } from '@/lib/upgradeBenefits'
+import { stateWithUnder, UPGRADE_PATH } from '@/lib/upgradeOver'
 import { cn } from '@/lib/utils'
 import { motionAllowed } from '@/lib/viewTransition'
 import { useExamAdded } from '@/stores/examAdded'
@@ -79,6 +84,20 @@ export default function ExamAddedCover() {
   const wordsRef = useRef<HTMLDivElement>(null)
   const titleId = useId()
   const { isPro, loading } = useSubscription()
+  const navigate = useNavigate()
+  const location = useLocation()
+  // The exam whose plan is being offered, so the offer never outlives its cover.
+  const [offerFor, setOfferFor] = useState<string | null>(null)
+  const offering = exam !== null && offerFor === exam.key && !leaving && !isPro
+  const offeringRef = useRef(offering)
+  offeringRef.current = offering
+
+  // Signed in, the reader comes back to Upgrade on the plan, over the page they were on. The address
+  // changes first: the flow then sees the page has moved, and goes nowhere else.
+  function signIn() {
+    navigate('/auth', { state: { from: upgradePath('plan'), fromState: stateWithUnder(location, UPGRADE_PATH, null) } })
+    choose('stay')
+  }
 
   // Before the first paint: a key pressed as the cover appears is its, and not the popup's under it.
   useLayoutEffect(() => {
@@ -89,19 +108,25 @@ export default function ExamAddedCover() {
     root?.focus()
 
     // Ahead of the popup's own keys, which would close it or move focus about under the art.
+    // The offer over the art has them while it is open, and Escape closes it alone.
     function onKeyDown(e: KeyboardEvent) {
+      const scope = offeringRef.current
+        ? document.querySelector('[data-testid="study-plan-offer"]')?.closest<HTMLElement>('[role="dialog"]')
+        : root
       if (e.key === 'Escape') {
         e.preventDefault()
         e.stopPropagation()
-        if (!e.repeat) choose('stay')
+        if (e.repeat) return
+        if (offeringRef.current) setOfferFor(null)
+        else choose('stay')
       } else if (e.key === 'Tab') {
         e.preventDefault()
         e.stopPropagation()
-        const stops = Array.from(root?.querySelectorAll<HTMLElement>('button:not([disabled])') ?? [])
+        const stops = Array.from(scope?.querySelectorAll<HTMLElement>('button:not([disabled])') ?? [])
         const at = stops.indexOf(document.activeElement as HTMLElement)
         const next = e.shiftKey ? (at <= 0 ? stops.length - 1 : at - 1) : (at + 1) % stops.length
         stops[next]?.focus()
-      } else if ((e.key === 'Enter' || e.key === ' ') && (e.repeat || !root?.contains(document.activeElement))) {
+      } else if ((e.key === 'Enter' || e.key === ' ') && (e.repeat || !scope?.contains(document.activeElement))) {
         e.preventDefault()
         e.stopPropagation()
       }
@@ -185,12 +210,13 @@ export default function ExamAddedCover() {
           <div className="exam-added-foot relative flex flex-col items-center gap-2.5 px-5 pb-[max(1.75rem,env(safe-area-inset-bottom))] pt-16">
             <Button
               size="main"
-              className="w-full max-w-sm disabled:bg-neutral-300 disabled:text-black disabled:opacity-100 dark:disabled:bg-neutral-700 dark:disabled:text-white"
-              disabled={!isPro}
-              onClick={() => choose('plan')}
+              className="w-full max-w-sm"
+              disabled={loading}
+              aria-haspopup={isPro ? undefined : 'dialog'}
+              onClick={() => (isPro ? choose('plan') : setOfferFor(exam.key))}
             >
               Generate study plan
-              {!isPro && !loading && <ProBadge />}
+              {!isPro && !loading && <ProBadge className="bg-primary-foreground text-primary" />}
             </Button>
             <Button
               variant="edge"
@@ -203,6 +229,7 @@ export default function ExamAddedCover() {
           </div>
         </div>
       </div>
+      {offering && <StudyPlanOffer examKey={exam.key} onClose={() => setOfferFor(null)} onSignIn={signIn} />}
     </OverlayPortal>
   )
 }

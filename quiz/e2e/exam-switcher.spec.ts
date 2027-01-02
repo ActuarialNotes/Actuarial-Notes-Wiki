@@ -523,13 +523,11 @@ test('an added exam\'s cover holds the screen until the reader picks, then leave
   await expect(page.getByRole('dialog', { name: 'Exam P is added' })).toBeVisible()
   expect(await cover.evaluate(el => [el.clientWidth, el.clientHeight])).toEqual([390, 844])
 
-  // Without Pro the study plan is shown, and can't be pressed.
-  const plan = cover.getByRole('button', { name: 'Generate study plan Pro' })
-  await expect(plan).toBeVisible()
-  await expect(plan).toBeDisabled()
+  await expect(cover.getByRole('button', { name: 'Generate study plan Pro' })).toBeEnabled()
   // A tap on the art leaves it up; Tab stays between its buttons.
   await page.mouse.click(195, 120)
   await page.waitForTimeout(1500)
+  await page.keyboard.press('Tab')
   await page.keyboard.press('Tab')
   await expect(cover.getByRole('button', { name: 'Stay here' })).toBeFocused()
   // While the art leaves, the page under it is already Today on the new exam, and stays where it is.
@@ -556,6 +554,53 @@ test('an added exam\'s cover holds the screen until the reader picks, then leave
   expect(new Set(seen).size).toBe(1)
   expect(seen[0]).toMatch(/^Switch exam, Exam P .* 1$/)
   await expect(page.getByTestId('today-exam')).toHaveAccessibleName('Switch exam, Exam P', { timeout: 30_000 })
+})
+
+test('without Pro, Generate study plan opens what the plan does over the cover', async ({ page }) => {
+  await page.goto('/dashboard')
+  await page.getByTestId('today-add-exam').click({ timeout: 30_000 })
+  await page.getByTestId('add-exam').getByRole('button', { name: /^Exam P\b/ }).click()
+  await page.getByRole('button', { name: 'Add Exam P' }).click()
+  const cover = page.getByTestId('exam-added-cover')
+  const plan = cover.getByRole('button', { name: 'Generate study plan Pro' })
+  await plan.click({ timeout: 30_000 })
+
+  const offer = page.getByRole('dialog', { name: 'Pace your Exam P study plan to your exam date.' })
+  await expect(offer).toBeVisible()
+  await expect(offer).toContainText('$10')
+  await expect(page).toHaveURL(/\/dashboard$/)
+  // Tab stays in the offer, and Escape closes it alone: the cover still holds.
+  for (let i = 0; i < 12; i++) await page.keyboard.press('Tab')
+  expect(await offer.evaluate(el => el.contains(document.activeElement))).toBe(true)
+  await page.keyboard.press('Escape')
+  await expect(offer).toHaveCount(0)
+  await expect(cover).toBeVisible()
+  await expect(plan).toBeFocused()
+
+  // A visitor signs in first, and the cover and the popup under it are gone.
+  await plan.click()
+  await offer.getByRole('button', { name: 'Sign in to get Pro' }).click()
+  await expect(page).toHaveURL(/\/auth/)
+  await expect(cover).toHaveCount(0)
+  await expect(page.locator('[aria-modal="true"]')).toHaveCount(0)
+})
+
+test('signed in without Pro, the study plan offer opens checkout', async ({ page }) => {
+  await signIn(page)
+  let asked = 0
+  await page.route('**/functions/v1/stripe-create-checkout', route => {
+    asked++
+    return route.fulfill({ status: 500, json: { error: 'config' } })
+  })
+  await page.goto('/dashboard')
+  await page.getByTestId('today-add-exam').click({ timeout: 30_000 })
+  await page.getByTestId('add-exam').getByRole('button', { name: /^Exam P\b/ }).click()
+  await page.getByRole('button', { name: 'Add Exam P' }).click()
+  await page.getByTestId('exam-added-cover').getByRole('button', { name: 'Generate study plan Pro' }).click({ timeout: 30_000 })
+  const offer = page.getByTestId('study-plan-offer')
+  await offer.getByRole('button', { name: 'Get Pro' }).click()
+  await expect(offer.getByRole('alert')).toContainText('Checkout didn’t open.')
+  expect(asked).toBe(1)
 })
 
 // Counts the notes the app starts from the moment the exam is added: the theme's, or none.

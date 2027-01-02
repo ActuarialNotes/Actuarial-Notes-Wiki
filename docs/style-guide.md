@@ -1844,7 +1844,7 @@ takes its classes from `components/today/todayLook.ts`, so the screen is one loo
   design is shaped (§14.1: Exam P's horizon rises, Exam FM's sheet sweeps in), with the exam's
   logo, its name and *is added*, and **holds** (the maintainer, 2027-01-01) until the reader picks
   one of two buttons at its foot: **Generate study plan**, filled, which goes on to the plan's own
-  questions and is drawn with the Pro tag but can't be pressed without Pro; or **Stay here**,
+  questions, or without Pro (drawn with the Pro tag) opens the study plan's offer over the cover; or **Stay here**,
   outlined, which goes back to the page. The buttons arrive last and can't be pressed before they
   do, because they land where *Add Exam P* was. **It flows on
   through** (the maintainer, 2027-01-02): nothing turns back. The logo, the name and the buttons rise
@@ -1853,7 +1853,10 @@ takes its classes from `components/today/todayLook.ts`, so the screen is one loo
   what turned turns on. The ground clears with them (0.62s), and the page is already in its place
   underneath, header and all. Nothing travels to the header; the fold onto the page's cover that did
   is gone. It is the same over the plan's questions and on every page and width. Escape
-  and the browser's Back stay; a tap on the art does nothing. A reader who asked for less motion gets
+  and the browser's Back stay; a tap on the art does nothing. **The offer** (the maintainer,
+  2027-01-02; `switcher/StudyPlanOffer.tsx`, a `Popup` on `z-[130]`) is three facts about the plan,
+  the plan drawn for the exam just added, the price and **Get Pro**, which goes straight to checkout
+  (`GetProFoot`, the Upgrade page's own foot). Closing it, or Escape, comes back to the cover. A reader who asked for less motion gets
   the same screen, still.
   The exam's theme plays as the art draws in (`sound-design.md`, "The exam themes").
   The date card on a question page and on Today (`ExamDateAsk`) doesn't play it: the reader

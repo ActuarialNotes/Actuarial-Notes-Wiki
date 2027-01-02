@@ -70,7 +70,7 @@ One thing, one name. Use these exactly.
 | The day's work on Today | the **session** ("today's session", "your daily session"); free for every account | Today's Study Plan (that is Pro's plan, which paces the session to the exam date) |
 | The one exam every place opens on | the **exam in focus** in docs and code; on screen it is never named: the control shows the exam ("Exam P") and the sheet is **Your exams** | active exam, current exam, selected exam |
 | Taking an exam on | **Add an exam** (the screen and the row), **Add Exam P** (the button for one exam); an exam on the list is **Added** | Track, Follow, Enrol, Start studying |
-| An exam just added, over its cover | **Exam P is added**, with **Generate study plan** (Pro's; shown with the Pro tag and disabled without it) and **Stay here** | Continue, Go to Today, Create plan, Not now |
+| An exam just added, over its cover | **Exam P is added**, with **Generate study plan** (Pro's; without it, shown with the Pro tag and opens the plan's offer) and **Stay here** | Continue, Go to Today, Create plan, Not now |
 | Before adding a Beta exam | **This exam is in Beta**, with **I understand** (the maintainer's words) | Accept, Agree, Got it, Continue |
 | The date question | **When is your exam?**, with **Another date** and **Not sure yet** | Target date, Sitting, Exam window (as the question) |
 | Every exam, on Resources and the Store | **All exams**, beside the exam's own name on one switch | Everything, Any exam, All |
@@ -307,6 +307,12 @@ By screen: **Send feedback** 2027-01-02 · **Knowledge graph** 2027-01-02 · **E
   Dec 28"), and "Saved 0" and "Applied 0" are "Saved" and "Applied". The sort's accessible name is
   "Sorted by Nearest. Change the order".
   → A heading says a fact once for its rows; a row doesn't repeat it.
+- 2027-01-02 · The study plan's offer, over an added exam's cover · *The maintainer asked for an "overlay
+  in place with details about study plan in pro, with button to get pro"; the lines are not yet reviewed.*
+  The headline and lead are the Upgrade page's for the plan. Under them: "It is rebuilt every morning,
+  so a missed day moves into the days left.", "Go in syllabus order, or start with the topics worth the
+  most marks.", "Listen to each day’s concepts as one short podcast episode." The foot: "$10 a month",
+  **Get Pro**. → This replaces the locked button of 2027-01-01.
 - 2027-01-01 · An added exam's cover · *The maintainer asked for a "generate plan" primary button, "if
   not [Pro] still show but can't click", and "stay here" as the secondary.* **Generate study plan**,
   **Stay here**, under "Exam P is added". The plan's last question ends on **Generate study plan**

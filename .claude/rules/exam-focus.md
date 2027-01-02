@@ -35,7 +35,7 @@ paths:
   full ladder) and which sittings "When is your exam?" offers (`offeredSittings`: rows of
   `data/examSittings.ts`, never made up; a sitting held over a window then asks which day,
   `windowWeeks` in `lib/planSetup.ts`). The exam is then added and its cover holds the screen with **Generate study plan** (Pro's;
-  drawn but disabled without it) and **Stay here**. Generate goes on to the plan's own questions —
+  without it, it opens `StudyPlanOffer` over the cover) and **Stay here**. Generate goes on to the plan's own questions —
   **When do you want to be ready?** (the day before, 1 week or 2 weeks before, or another date)
   and **How do you want to study?** (Recommended path, syllabus order or heaviest topics first) — saves them as the
   exam's study-plan config, builds the plan Today will show and plays it forming, from the ready
@@ -77,7 +77,8 @@ paths:
   waits for it. The
   way out carries each band on the way it came in (`COVER_ONWARD`, `lib/coverArt.ts`), so a new
   direction in the `cover-draw-*` keyframes is changed there too. It waits for the page underneath to be drawn and the popup closed. It holds in every spec that adds an
-  exam, motion or not: press *Stay here*. The exam's theme starts beside
+  exam, motion or not: press *Stay here*. Its key handler runs ahead of every popup's, so it also
+  keeps Tab and Escape for the offer open over it (`StudyPlanOffer.tsx`). The exam's theme starts beside
   it (`lib/examThemePlayer.ts`, `docs/sound-design.md`) and fades when they pick.
 
 - `bodyFilter.ts` — the **SOA / CAS / CIA picker**: which body's exams a list shows, one stored

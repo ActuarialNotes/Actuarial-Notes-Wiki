@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useLocation, useNavigationType } from 'react-router-dom'
-import { followUpsHeld, holdFollowUps, msSinceSound, playSound, unlockSound } from '@/lib/soundEngine'
-import { pressActivates, resolveInteractionSound, routeCue, type InteractionTarget } from '@/lib/soundInteractions'
+import { followUpsHeld, holdFollowUps, msSinceSound, playSound, prepareSound, setSecondBeat, unlockSound } from '@/lib/soundEngine'
+import { pressActivates, pressCues, releaseDelay, routeCue, type InteractionTarget } from '@/lib/soundInteractions'
 import { effectiveAction, paperMove } from '@/lib/viewTransition'
 import { OVERLAY_SELECTOR } from '@/lib/overlaySound'
 
@@ -159,15 +159,22 @@ function describe(target: HTMLElement | null, pressed?: EventTarget | null): Int
 export default function SoundEffects() {
   const location = useLocation()
 
+  // The noise and the room are worked out while the page is idle, so the first
+  // press and the first right answer don't wait for them.
+  useEffect(() => prepareSound(), [])
+
   useEffect(() => {
     // A touch press in flight: where it started and what it landed on. Only one
     // is tracked — a second finger during a press isn't a press of its own.
     let pending: { id: number; x: number; y: number; target: HTMLElement; area: Element; node: EventTarget | null } | null = null
     let clickEchoUntil = 0
+    // A sounded mouse button that is down, until it comes back up.
+    let held: { at: number; viaLabel: boolean; target: HTMLElement; area: Element; node: EventTarget | null } | null = null
 
-    function sound(target: HTMLElement | null, pressed?: EventTarget | null) {
-      const event = resolveInteractionSound(describe(target, pressed))
-      if (event) playSound(event)
+    function sound(target: HTMLElement | null, pressed?: EventTarget | null, strike?: 'clickUp') {
+      const cues = pressCues(describe(target, pressed), strike)
+      for (const cue of cues) playSound(cue)
+      const event = cues[cues.length - 1] ?? null
       // Removing something is the moment: the menu or sheet it closes and the
       // page it leaves don't need a cue of their own.
       if (event === 'discard') holdFollowUps(MOMENT_COVERS_MS)
@@ -183,13 +190,15 @@ export default function SoundEffects() {
       if (e.button !== 0 && e.pointerType === 'mouse') return
       const { el: target, viaLabel } = findTarget(e.target)
 
-      // A mouse press is a press: there is nothing else a button-down on a
-      // control can turn into, so the cue lands the instant it happens, which
-      // is what makes it feel like a physical button.
+      // A mouse button going down is heard the instant it happens, which is
+      // what makes it feel like a physical button. What the press does is
+      // heard when it does it: with the button coming back up.
       if (e.pointerType === 'mouse') {
         pending = null
-        // A label's press comes back as a click on its control: heard once.
-        if (sound(target, e.target) && viaLabel) clickEchoUntil = performance.now() + CLICK_ECHO_MS
+        held = null
+        if (!target || pressCues(describe(target, e.target)).length === 0) return
+        playSound('clickDown')
+        held = { at: performance.now(), viaLabel, target, area: viaLabel ? (e.target as Element).closest('label') ?? target : target, node: e.target }
         return
       }
 
@@ -202,6 +211,20 @@ export default function SoundEffects() {
     }
 
     function onPointerUp(e: PointerEvent) {
+      // The up beat, wherever the pointer has got to: a button held and let go
+      // elsewhere still comes up.
+      if (e.pointerType === 'mouse') {
+        if (!held || e.button !== 0) return
+        const { at, viaLabel, target, area, node } = held
+        held = null
+        setSecondBeat(releaseDelay(performance.now() - at))
+        const over = document.elementFromPoint(e.clientX, e.clientY)
+        // Let go elsewhere, it did nothing: the button alone.
+        if (!(over && area.contains(over)) || !sound(target, node, 'clickUp')) playSound('clickUp')
+        // A label's press comes back as a click on its control: heard once.
+        else if (viaLabel) clickEchoUntil = performance.now() + CLICK_ECHO_MS
+        return
+      }
       const press = pending
       pending = null
       if (!press || press.id !== e.pointerId) return
@@ -232,13 +255,14 @@ export default function SoundEffects() {
       sound(findTarget(e.target).el, e.target)
     }
 
+    // Every key, not the first alone: a tab put away is suspended again.
     function onKeyDown() { unlockSound() }
 
     document.addEventListener('pointerdown', onPointerDown, true)
     document.addEventListener('pointerup', onPointerUp, true)
     document.addEventListener('pointercancel', onPointerCancel, true)
     document.addEventListener('click', onClick, true)
-    document.addEventListener('keydown', onKeyDown, { capture: true, once: true })
+    document.addEventListener('keydown', onKeyDown, true)
     return () => {
       document.removeEventListener('pointerdown', onPointerDown, true)
       document.removeEventListener('pointerup', onPointerUp, true)
@@ -249,14 +273,13 @@ export default function SoundEffects() {
   }, [])
 
   // A route change is a bigger movement than the link press that caused it, so
-  // it gets its own soft whoosh. The very first route is silent — nothing has
+  // it is an event of its own, silent since the whooshes went (the soundtrack
+  // hears it). The very first route is silent — nothing has
   // moved yet, and playing here would try to open an AudioContext before the
   // page has seen a gesture.
   //
-  // Except behind a launch: pressing "Start Quiz" navigates, and `navigate` is
-  // itself a rising sweep, so it lands inside `begin`'s run-up and smears the
-  // count-in that cue is built around. When something bigger is already sounding
-  // the movement it caused doesn't need announcing too.
+  // Except behind a launch: pressing "Start Quiz" navigates, and the movement
+  // it caused doesn't need announcing over `begin`.
   //
   // Which cue is the page move's own shape (`paperMove`): a sheet laid over is
   // `navigate`, Back lifting it off is `back`, and a move between the four

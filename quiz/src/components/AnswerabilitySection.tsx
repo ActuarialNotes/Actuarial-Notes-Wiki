@@ -235,7 +235,7 @@ function RequirementRow({ req, reach, asChecked = false }: {
         onClick={() => canOpen && setOpen((v) => !v)}
         aria-expanded={canOpen ? open : undefined}
         disabled={!canOpen}
-        data-sound={canOpen ? 'tap' : 'none'}
+        data-sound={canOpen ? 'click' : 'none'}
         className={cn('block w-full px-3 py-2.5 text-left transition-colors enabled:hover:bg-foreground/10', ROW_FOCUS)}
       >
         {/* The pill rides the concept's line, so the statement gets the full width. */}

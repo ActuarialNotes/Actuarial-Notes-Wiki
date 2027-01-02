@@ -17,7 +17,7 @@ import { GROUND, OUTLINE_CARD, OUTLINE_ROW_RULE } from '@/components/ui/OutlineC
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
-/** The Start Quiz count-in (`begin`) is let finish before the first card lands. */
+/** The Start Quiz note (`begin`) is let ring before the first card lands. */
 const AFTER_BEGIN_MS = 650
 
 interface Props {
@@ -47,7 +47,7 @@ export function PreQuizConcepts({ concepts, planConcepts, questionCount, onStart
   const isInPlan = (name: string) => planConcepts?.has(name.toLowerCase()) ?? false
 
   // The quiz's questions dealt onto the desk, one card (`conceptDeal`) each, so
-  // what is heard is how many questions are coming, once the count-in that
+  // what is heard is how many questions are coming, once the note that
   // brought the reader here has finished. A long quiz deals faster, not longer
   // (`drawSchedule`).
   useEffect(() => {

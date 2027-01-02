@@ -14,7 +14,6 @@ import { PART_KIND_LABEL, type TutorItem } from '@/lib/tutor/items'
 import { conceptNotes } from '@/lib/tutor/examinerNotes'
 import { REASON_LABEL, REASON_LINE, formatMinutes } from '@/lib/tutor/copy'
 import type { StepReason } from '@/lib/tutor/scheduler'
-import { FIX_LEAD_MS } from '@/lib/soundConfig'
 
 // The practice card (docs/tutor.md §5.3): the quiz's own furniture, so a part
 // looks the same wherever it is answered. Write it, say how sure you are —
@@ -65,12 +64,11 @@ export function TutorPractice({ item, concept, reason, conceptItems, onGraded, o
   useEffect(() => () => record.current(), [])
 
   // The right-answer chime; a miss stays silent (docs/sound-design.md). A Full
-  // pressed by hand rings the answer in red pen first (SelfGradeButtons'
-  // `gradeFull`), so the chime waits for the pen to lift, as after `fix`.
-  function mark(g: SelfGrade, pressed = false) {
+  // pressed by hand has its own mark (SelfGradeButtons' `gradeFull`), and the
+  // chime lands with it.
+  function mark(g: SelfGrade) {
     if (g === 'correct' && grade !== 'correct') {
-      if (pressed) window.setTimeout(() => play('correct'), FIX_LEAD_MS)
-      else play('correct')
+      play('correct')
     }
     setGrade(g)
   }
@@ -191,7 +189,7 @@ export function TutorPractice({ item, concept, reason, conceptItems, onGraded, o
           {!choosing && (
             <SelfGradeButtons
               value={grade}
-              onChange={g => mark(g, true)}
+              onChange={mark}
               prompt={grade ? 'Marked. You can change it until you go on.' : 'Mark it against the sample answer'}
             />
           )}

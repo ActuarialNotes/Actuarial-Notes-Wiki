@@ -951,7 +951,7 @@ function ItemPopup({
           disabled={main.disabled}
           onClick={main.onClick}
           data-testid={'testId' in main ? main.testId : undefined}
-          data-sound={state === 'affordable' ? 'none' : undefined}
+          data-sound={state === 'affordable' ? 'click' : undefined}
         >
           {main.label}
         </Button>

@@ -148,6 +148,26 @@ export function resolveInteractionSound(target: InteractionTarget | null): Sound
 }
 
 /**
+ * What a press plays: the one click, and the layer that says what the press
+ * did. Check is the click and the stamp; Flag is the click and the tab pressed
+ * on; a plain button is the click by itself. A mouse passes `clickUp`: its
+ * button has already been heard going down, and the layer lands as it comes up.
+ */
+export function pressCues(target: InteractionTarget | null, strike: 'click' | 'clickUp' = 'click'): SoundEvent[] {
+  const cue = resolveInteractionSound(target)
+  if (!cue) return []
+  return cue === 'click' ? [strike] : [strike, cue]
+}
+
+/** The shortest a button is heard held: a trackpad's tap goes down and up in the same instant. */
+export const MIN_HOLD_MS = 60
+
+/** How long after a mouse button is let go its up beat plays, having been held for `heldMs`. */
+export function releaseDelay(heldMs: number): number {
+  return Math.max(0, MIN_HOLD_MS - heldMs)
+}
+
+/**
  * How far a finger may travel between press and release and still count as a
  * tap rather than a drag. Roughly the touch slop the platforms themselves use
  * (~8dp on Android); big enough that a still finger's jitter doesn't read as a

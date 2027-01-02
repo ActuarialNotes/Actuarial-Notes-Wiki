@@ -77,7 +77,7 @@ export function SessionMoreMenu({
           label={flagged ? 'Remove flag' : 'Flag question'}
           aria-pressed={flagged}
           // The flag's own cue (a tab pressed on, or peeled off) is played by the page.
-          data-sound="none"
+          data-sound="click"
           onClick={then(onFlag)}
         />
         <Row icon={<Info className={icon} />} label="Question info" onClick={then(onInfo)} />

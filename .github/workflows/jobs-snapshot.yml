@@ -50,7 +50,8 @@ jobs:
           # None on the first day.
           gh release download jobs-feed --pattern jobs-feed.json --dir previous || true
 
-      - name: Read every source
+      - name: Read the sources
+        id: read
         env:
           ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
           ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
@@ -59,3 +60,12 @@ jobs:
 
       - name: Publish the list
         run: gh release upload jobs-feed jobs-feed.json --clobber
+
+      # After the list is up: what could be read is published, and the run still fails where it will be seen.
+      - name: Fail when most sources of one kind could not be read
+        if: steps.read.outputs.alert != ''
+        env:
+          ALERT: ${{ steps.read.outputs.alert }}
+        run: |
+          echo "::error::$ALERT"
+          exit 1

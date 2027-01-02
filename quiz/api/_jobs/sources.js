@@ -741,10 +741,10 @@ async function get(fetchFn, url, ms) {
 }
 
 // Workday serves every employer from the same hosts and counts them together: one request starts every
-// quarter second across all of them, and a 429 stops them all for as long as it asks (a minute at most)
+// second across all of them, and a 429 stops them all for as long as it asks (a minute at most)
 // before that address is tried again.
 let nextAt = 0
-const WORKDAY_GAP = 250
+const WORKDAY_GAP = 1000
 const sleep = ms => new Promise(go => setTimeout(go, ms))
 async function getWorkday(fetchFn, url, left, gap = WORKDAY_GAP) {
   for (let attempt = 0; ; attempt++) {
@@ -756,7 +756,7 @@ async function getWorkday(fetchFn, url, left, gap = WORKDAY_GAP) {
     }
     try { return await get(fetchFn, url, Math.min(left(), 20000)) } catch (e) {
       if (attempt === 2 || (e.status !== 429 && !(e.status >= 500))) throw e
-      if (e.status === 429) nextAt = Math.max(nextAt, Date.now() + gap * 40 * (attempt + 1), Date.now() + Math.min(60, Number(e.retryAfter) || 0) * 1000)
+      if (e.status === 429) nextAt = Math.max(nextAt, Date.now() + gap * 10 * (attempt + 1), Date.now() + Math.min(60, Number(e.retryAfter) || 0) * 1000)
     }
   }
 }
@@ -835,15 +835,19 @@ export async function readSource(source, { fetchFn = fetch, deadline = Date.now(
     if (source.kind === 'workday') {
       const maps = robotsSitemaps(await getWorkday(fetchFn, `https://${source.tenant}.myworkdayjobs.com/robots.txt`, left, source.gap))
       const urls = new Set(), jobs = [], failed = [], lost = []
+      let why = 'out of time'
       let partial = await each(maps, 4, deadline, async map => {
-        for (const u of sitemapJobUrls(await getWorkday(fetchFn, map, left, source.gap), { job: '/job/', titled: true })) urls.add(u)
+        try {
+          for (const u of sitemapJobUrls(await getWorkday(fetchFn, map, left, source.gap), { job: '/job/', titled: true })) urls.add(u)
+        } catch (e) { why = e?.message ?? why; throw e }
       }, lost)
       for (const u of known) urls.add(u)
       partial = await each([...urls], 4, deadline, async url => {
         const job = parseWorkdayPage(await getWorkday(fetchFn, url, left, source.gap), url, source)
         if (job) jobs.push(job)
       }, failed) || partial
-      return { jobs, ok: maps.length === 0 || lost.length < maps.length, partial, failed }
+      const ok = maps.length === 0 || lost.length < maps.length
+      return { jobs, ok, partial, failed, ...(ok ? {} : { error: why }) }
     }
     if (source.kind === 'oracle') {
       const api = `https://${source.host}/hcmRestApi/resources/latest`

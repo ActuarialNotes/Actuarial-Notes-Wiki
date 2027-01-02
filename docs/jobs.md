@@ -19,7 +19,7 @@ A deployment empties that cache, so the first reader after one waits the read ou
 loading mark for up to 38.
 
 Widened 2026-12-21, from about 90 postings to about 570 (the day's count), by reading employers'
-own careers sites; widened again 2026-12-22 to 888 from 211 sources, by reading employers on Workday
+own careers sites; widened again 2026-12-22 to 211 sources (888 postings in the first full read, 628 to 670 in the daily one), by reading employers on Workday
 and Oracle Recruiting and more careers sites.
 
 ### The daily list
@@ -33,6 +33,15 @@ a deployment. `/api/jobs-feed` hands it on (`freshSnapshot` in `api/_jobs/snapsh
 - **What couldn't be read is kept, for a week** (`keptPostings`): the postings of a source that was
   down, ran out of time or refused a page stay from the day before, until seven days after the
   source was last read. A posting whose source was read and no longer lists it is closed, and goes.
+- **Workday is read a fifth a day** (since 2027-01-02, `workdayTurn`): 26 of its 126 employers, those
+  asked longest ago first, three at a time and one request a second. Workday counts every employer's
+  requests together: asked for all of them at once, from 2026-12-22 to 2027-01-01, it refused or ran out
+  of time on over a hundred of them every day, and the list held 628 to 670 postings. An employer waiting its turn
+  keeps its postings (`resting`), and they are kept twelve days rather than seven, so one missed turn
+  doesn't empty it. A closed posting can therefore stay up to five days, or longer where a turn is missed.
+- **A broken kind of source fails the run** (`brokenKinds`): when over half of the sources asked of one
+  kind (Workday, sitemaps…, five or more of them) couldn't be read, the list is published and the run
+  then fails, so GitHub shows it in red and says which.
 - **A bad day publishes nothing.** With under half of the day before's postings the run fails and
   the last list stays up. After three days without a new one the app reads live.
 - **The run's summary** counts each source's postings and names, with the reason, each one that couldn't be read.
@@ -48,7 +57,7 @@ To run it here: `node scripts/jobs-snapshot.mjs --out jobs-feed.json` in `quiz/`
 | Employers' Lever boards (Perr&Knight, Protective, Arcadia, Lyra Health) | Public postings API (`parseLever`) | Lever names no employer: the board's name is given |
 | Employers' careers sites (Intact, Allianz, Munich Re, Marsh McLennan, WTW, QBE, Pacific Life, MassMutual, New York Life, TIAA, Thrivent, Assurant, UnitedHealth Group, HCSC, Elevance, Cigna, CVS Health, Humana, Excellus, BCBS Minnesota, CareSource, ChenMed, Isio, Addactis, Wakam) | The sitemap the site publishes for search engines (an index is followed down two levels), only the addresses that say actuarial work (`titled`), then each page's schema.org `JobPosting` | `kind: 'sitemap'` with an `employer` |
 | Careers sites on SAP SuccessFactors (Swiss Re, Hannover Re, PartnerRe, Odyssey, Wawanesa, ICBC, MAPFRE, Farmers, Erie, Lincoln Financial, Aflac, Gjensidige, Discovery, EY) | The same sitemap, then the page's meta tags (`parseRmkPage`): these pages carry no `JobPosting` | `kind: 'rmk'` |
-| Employers on Workday (some 125: Travelers, The Hartford, CNA, Everest, Prudential Financial, Aviva, PwC, Swiss Life, Manulife, Sun Life…) | The sitemaps the employer's `robots.txt` names, then each actuarial page's `JobPosting` (`parseWorkdayPage`) | `kind: 'workday'`, `daily`. A sitemap lists only the newest hundred or so postings, so the addresses known the day before are asked again. One request starts every quarter second across all of them, and a 429 stops them all |
+| Employers on Workday (some 125: Travelers, The Hartford, CNA, Everest, Prudential Financial, Aviva, PwC, Swiss Life, Manulife, Sun Life…) | The sitemaps the employer's `robots.txt` names, then each actuarial page's `JobPosting` (`parseWorkdayPage`) | `kind: 'workday'`, `daily`. A sitemap lists only the newest hundred or so postings, so the addresses known the day before are asked again. One request starts every second across all of them, and a 429 stops them all |
 | Employers on Oracle Recruiting (Chubb, SCOR, EXL, GuideWell, BCBS Michigan, Blue Shield of California, Standard Life, Great Eastern…) | The careers site's own public search, then each posting's description for tags (`parseOracle`) | `kind: 'oracle'` |
 | Recruiters (DW Simpson, IPS Group, Eames Consulting, HFG, Oliver James, Star Actuarial) | Sitemap, then each posting's `JobPosting` | Rows say "Through DW Simpson": a recruiter's page never names the client |
 | Adzuna | Its search API, by country, titles only, at most 63 calls a day of the free key's 2,500 a month | `daily`. **Only where the workflow holds a key** (the repository secrets `ADZUNA_APP_ID`, `ADZUNA_APP_KEY`); without one it is skipped and is no part of the answer. Its link is Adzuna's own, as its terms ask |

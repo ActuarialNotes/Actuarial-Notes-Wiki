@@ -1844,6 +1844,7 @@ takes its classes from `components/today/todayLook.ts`, so the screen is one loo
   art that fills the screen (the maintainer, 2026-12-29). On a wide screen, over the plan's questions,
   or on any other page the exam was added from, it fades. Escape and the browser's Back stay; a
   tap on the art does nothing. A reader who asked for less motion gets the same screen, still.
+  The exam's theme plays as the art draws in (`sound-design.md`, "The exam themes").
   The date card on a question page and on Today (`ExamDateAsk`) doesn't play it: the reader
   is in the middle of something.
 - **Red and green exams.** On Exam 9 the step tiles and the days studied are red, on the same

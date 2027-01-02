@@ -1,6 +1,6 @@
 ---
 paths:
-  - "quiz/src/lib/{sound,overlaySound,loadingSound,musicVoices,audioFocus,guide}*"
+  - "quiz/src/lib/{sound,overlaySound,loadingSound,examTheme,musicVoices,audioFocus,guide}*"
   - "quiz/src/components/{Sound,OverlaySound,LoadingSound,GuideVoice}*"
 ---
 
@@ -49,3 +49,9 @@ paths:
   "none"`, `Popup`'s `sound` prop): don't add `useSoundOnMount('open')` to a new popup. Nothing
   plays for a wrong answer — that's deliberate and pinned by a test. See
   `docs/sound-design.md`.
+
+- **An added exam plays its theme** (`lib/examThemes.ts`, played by `lib/examThemePlayer.ts`; the doc's
+  "The exam themes"). Keep them simple: two to six notes on a kalimba, nothing under them. The richness is the
+  hall they ring in (`HALL`), which follows the tune; it is the themes' alone, and the cues' room stays small. Keep the ending light: a phone's speaker
+  breaks up when the last note, its hall and an echo all arrive together. An
+  exam promoted to beta needs a tune in `LADDER`, or its series' first exam one in `SERIES_TUNES`.

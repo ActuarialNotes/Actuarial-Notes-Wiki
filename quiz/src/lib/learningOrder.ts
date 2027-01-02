@@ -26,43 +26,47 @@ export const ORDER_ABOUT: Record<OrderMetric, { label: string; what: string }> =
   reachEfficiency: { label: 'Quick wins', what: 'Starts with small topics that lead to much of the map.' },
 }
 
-/** What a figure in the score counts; the popup gives each its own icon. */
-export type ScoreFactKind = 'reach' | 'links' | 'from' | 'score'
+/** The three scores read off the links, and the pathway's own, worked out from them. */
+export type ScoreFactKind = 'reach' | 'links' | 'references' | 'pathway'
 
-/** One figure the scores are worked out from: what it counts, why it is counted, and each concept's own. */
-export interface ScoreFact { kind: ScoreFactKind; label: string; why?: string; values: string[]; score?: boolean }
+/** One row of the popup's table: a score by its one name, what it means, and each concept's own. */
+export interface ScoreFact { kind: ScoreFactKind; label: string; what: string; values: string[]; used: boolean }
+
+/** What each pathway works its score out from, as the popup writes it. */
+const FORMULA: Record<OrderMetric, string> = {
+  torque: 'Reach \u00f7 Links \u00d7 References',
+  inDegree: 'The same as References',
+  reachEfficiency: 'Reach \u00f7 Links',
+}
 
 /**
- * How several concepts' scores on a measure are worked out, a row a figure and
- * the score last, one value a concept (lib/graphCentrality.ts). Each `why` says
- * what the figure does to the score and nothing it doesn't measure: a page with
- * few links is barely shorter than one with many, so none calls it quick to learn.
- * Reach is printed to the nearest percent, so the working can differ from the
- * score in its last digit.
+ * Several concepts' scores, one value a concept (lib/graphCentrality.ts): all
+ * three for every pathway, `used` where the pathway counts it, and the
+ * pathway's own score last. None calls a concept quick to learn: a page with few
+ * links is barely shorter than one with many. Reach is printed to the nearest
+ * percent, so the working can differ from the score in its last digit.
  */
 export function scoreFacts(metric: OrderMetric, c: Centrality, nodes: readonly number[]): ScoreFact[] {
   const whole = (scores: Float64Array) => nodes.map(i => String(Math.round(scores[i])))
-  const reach: ScoreFact = {
-    kind: 'reach', label: 'Share of the map within two links',
-    why: 'We start with this. The more of the map a concept is close to, the more topics it connects you to.',
-    values: nodes.map(i => `${Math.round(c.reach[i] * 100)}%`),
-  }
-  const links: ScoreFact = {
-    kind: 'links', label: 'Linked pages',
-    why: 'We divide by this, so a concept can\u2019t score well just by having lots of links.',
-    values: whole(c.size),
-  }
-  const from: ScoreFact = {
-    kind: 'from', label: 'Pages that link to it',
-    why: 'Those pages usually assume you know it, so it helps to learn it before them.',
-    values: whole(c.inDegree),
-  }
-  const score: ScoreFact = { kind: 'score', label: 'Score', values: nodes.map(i => formatScore(metric, c[metric][i])), score: true }
-  switch (metric) {
-    case 'inDegree': return [from, score]
-    case 'reachEfficiency': return [reach, links, score]
-    case 'torque': return [reach, links, { ...from, why: `We multiply by this. ${from.why}` }, score]
-  }
+  const spread = metric !== 'inDegree'
+  return [
+    {
+      kind: 'reach', label: 'Reach', used: spread,
+      what: 'How much of the map is within two links. More reach connects you to more topics.',
+      values: nodes.map(i => `${Math.round(c.reach[i] * 100)}%`),
+    },
+    {
+      kind: 'links', label: 'Links', used: spread,
+      what: `How many pages it\u2019s connected to.${spread ? ' We divide by this, so lots of links alone don\u2019t give a high score.' : ''}`,
+      values: whole(c.size),
+    },
+    {
+      kind: 'references', label: 'References', used: metric !== 'reachEfficiency',
+      what: 'How many pages refer to it. Those pages usually assume you know it.',
+      values: whole(c.inDegree),
+    },
+    { kind: 'pathway', label: ORDER_ABOUT[metric].label, used: true, what: FORMULA[metric], values: nodes.map(i => formatScore(metric, c[metric][i])) },
+  ]
 }
 
 /** The measure an address names (`?analyze=inDegree`), else none; any other value opens on the first. */
@@ -254,20 +258,21 @@ export function orderReason({ node, rank, adj, pos, learned, nameOf }: ReasonInp
 }
 
 /**
- * Why a concept was picked when it was, as the popup says it: the concepts
- * ahead of it that it had to wait for, then what it won on among those free to
- * go next, naming the other one where there were only two.
+ * Why a concept sits where it does, as the popup says it. One that scores higher
+ * than a concept shown ahead of it (`beats`) says what it waits for, since that
+ * is the question its score raises. Any other says what it won on among those
+ * free to go next, naming the other one where there were only two.
  */
-export function pickReason(pick: OrderPick, first: readonly string[], nameOf: (node: number) => string): string {
+export function pickReason(pick: OrderPick, first: readonly string[], beats: readonly string[], nameOf: (node: number) => string): string {
+  const list = (names: readonly string[]) => names.length > 2 ? nameList(names) : names.join(' and ')
+  if (beats.length > 0 && first.length > 0) return `It scores higher than ${list(beats)}, but you need ${list(first)} first.`
   const others = pick.other === undefined ? `the ${pick.ready} you\u2019re ready for` : `${nameOf(pick.other)}, the only other one you\u2019re ready for`
   const won = pick.ready === 1
     ? 'it\u2019s the only one you\u2019re ready for.'
     : pick.tied
       ? `it ties ${pick.other === undefined ? 'for the highest score of' : 'with'} ${others}, and the syllabus lists it first.`
       : `it ${pick.other === undefined ? 'has the highest score of' : 'scores higher than'} ${others}.`
-  if (first.length === 0) return won[0].toUpperCase() + won.slice(1)
-  const names = first.length > 2 ? nameList(first) : first.join(' and ')
-  return `You need ${names} first. After that, ${won}`
+  return first.length > 0 ? `You need ${list(first)} first. After that, ${won}` : won[0].toUpperCase() + won.slice(1)
 }
 
 /** The concepts ahead of one in the order that it had to wait for, in syllabus order. */

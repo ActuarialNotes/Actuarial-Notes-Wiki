@@ -104,15 +104,19 @@ needed first. A row picks its concept on the map, and closing the concept's card
 back. The list shows 24 rows at a time.
 
 **How the order is worked out** (2026-12-26). An info button beside the card's count opens a popup
-(`OrderAbout`, rebuilt 2027-01-02) that explains the order with its first three concepts. Its title is
-the rule and its one sentence says what *ready* means. **Why these 3 come first** gives each concept's
-reason (`pickReason`): the linked concepts it waited for, then what it won on among those free to go next
-(`orderPicks` keeps how many there were, and the other one where there were two). Without that, a low
-score at the top looks wrong: on Exam P, Set (0.10) comes before Sample Space (0.44) because Sample Space
-waits for it. **How Recommended path scores them** is a table of the figures (`scoreFacts`): a column a
-concept, under its number, and a row a figure with its icon (`FACT_ICON`) and why it counts. A reason
-claims only what the figure does. "Few links means quick to learn" is not one: across the vault, pages
-with more links are barely longer (rank correlation 0.21).
+(`OrderAbout`, rebuilt 2027-01-02 in the maintainer's own words and order): what a line on the map is,
+the three scores read off the lines, then what the reader has learned. The first three concepts are its
+example.
+
+- **The scores** (`scoreFacts`), a column a concept: **Reach**, **Links** and **References**, all three for
+  every pathway. One the pathway counts has a filled icon; one it doesn't is grey and says "Not used in
+  Foundations". The filled last row is the pathway's own score, named by the pathway, with its formula.
+- **Why each sits where it does** (`pickReason`). On Exam P, Event scores highest of the three and is third,
+  because it is linked to Sample Space, which the syllabus lists earlier. So a concept that scores higher
+  than one ahead of it says what it waits for; any other says what it won on among those free to go next
+  (`orderPicks`).
+- A score's line claims only what it counts. "Few links means quick to learn" is not claimed: across the
+  vault, pages with more links are barely longer (rank correlation 0.21).
 
 **The card's size.** On a phone it is a sheet like the Jobs list's (`hooks/useStopSheet.ts`,
 2026-12-24): edge to edge at the foot of the map, dragged by its head or its list, and resting at

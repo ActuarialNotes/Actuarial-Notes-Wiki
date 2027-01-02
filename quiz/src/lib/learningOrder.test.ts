@@ -151,20 +151,22 @@ describe('scoreFacts', () => {
     for (const m of ORDER_METRICS) {
       const facts = scoreFacts(m, c, [0, 3])
       const last = facts[facts.length - 1]
-      expect(last.score).toBe(true)
+      expect(last.kind).toBe('pathway')
       expect(last.values).toEqual([formatScore(m, c[m][0]), formatScore(m, c[m][3])])
-      expect(facts.filter(f => f.score)).toHaveLength(1)
+      expect(facts.map(f => f.kind)).toEqual(['reach', 'links', 'references', 'pathway'])
     }
   })
 
-  it('prints the figures each score is worked out from, and why each counts', () => {
+  it('shows all three scores for every pathway, and marks the ones it uses', () => {
     // 0 has 3 links, all of them in, and every other page within two links; 3 has 2, none in.
     const facts = scoreFacts('torque', c, [0, 3])
     expect(facts.map(f => [f.kind, ...f.values])).toEqual([
-      ['reach', '100%', '100%'], ['links', '3', '2'], ['from', '3', '0'], ['score', '1.00', '0.00'],
+      ['reach', '100%', '100%'], ['links', '3', '2'], ['references', '3', '0'], ['pathway', '1.00', '0.00'],
     ])
-    expect(facts.filter(f => !f.score).every(f => f.why)).toBe(true)
-    expect(scoreFacts('inDegree', c, [0]).map(f => f.kind)).toEqual(['from', 'score'])
+    const used = (m: typeof ORDER_METRICS[number]) => scoreFacts(m, c, [0]).filter(f => f.used).map(f => f.kind)
+    expect(used('torque')).toEqual(['reach', 'links', 'references', 'pathway'])
+    expect(used('inDegree')).toEqual(['references', 'pathway'])
+    expect(used('reachEfficiency')).toEqual(['reach', 'links', 'pathway'])
   })
 })
 
@@ -186,12 +188,16 @@ describe('orderPicks', () => {
 describe('pickReason', () => {
   const pick = { node: 1, ready: 12, tied: false }
   it('says what a concept won on, and what it waited for', () => {
-    const say = (p: Partial<typeof pick> & { other?: number }, first: string[] = []) => pickReason({ ...pick, ...p }, first, () => 'Policy Information')
+    const say = (p: Partial<typeof pick> & { other?: number }, first: string[] = []) => pickReason({ ...pick, ...p }, first, [], () => 'Policy Information')
     expect(say({})).toBe('It has the highest score of the 12 you\u2019re ready for.')
     expect(say({ ready: 2, other: 9 }, ['Set'])).toBe('You need Set first. After that, it scores higher than Policy Information, the only other one you\u2019re ready for.')
     expect(say({ ready: 1 }, ['Set', 'Event'])).toBe('You need Set and Event first. After that, it\u2019s the only one you\u2019re ready for.')
     expect(say({ tied: true })).toBe('It ties for the highest score of the 12 you\u2019re ready for, and the syllabus lists it first.')
     expect(say({ ready: 2, other: 9, tied: true })).toBe('It ties with Policy Information, the only other one you\u2019re ready for, and the syllabus lists it first.')
+  })
+
+  it('says what a concept waits for when it scores higher than one ahead of it', () => {
+    expect(pickReason(pick, ['Sample Space'], ['Set', 'Sample Space'], String)).toBe('It scores higher than Set and Sample Space, but you need Sample Space first.')
   })
 
   it('names only the linked concepts ahead of it that the syllabus lists earlier', () => {

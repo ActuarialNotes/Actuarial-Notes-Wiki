@@ -13,7 +13,7 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
 import { Navigate, useSearchParams } from 'react-router-dom'
-import { ArrowLeft, Check, ChevronDown, ChevronLeft, ChevronRight, FileInput, Gauge, Info, Layers, Link2, Maximize2, Minimize2, Minus, MoreHorizontal, Plus, Radar, Route, Search, Waypoints, X, Zap, type LucideIcon } from 'lucide-react'
+import { ArrowLeft, Check, ChevronDown, ChevronLeft, ChevronRight, FileInput, Info, Layers, Link2, Maximize2, Minimize2, Minus, MoreHorizontal, Plus, Radar, Route, Search, Waypoints, X, Zap, type LucideIcon } from 'lucide-react'
 import graph from 'virtual:concept-graph'
 import { useBack, usePageLabel } from '@/hooks/useBack'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
@@ -109,7 +109,7 @@ const ROUTE_TOP = 12
 /** How many rows of the order the card lists at a time. */
 const ORDER_PAGE = 24
 const ORDER_ICON: Record<OrderMetric, LucideIcon> = { torque: Route, inDegree: Layers, reachEfficiency: Zap }
-const FACT_ICON: Record<ScoreFactKind, LucideIcon> = { reach: Radar, links: Link2, from: FileInput, score: Gauge }
+const FACT_ICON: Partial<Record<ScoreFactKind, LucideIcon>> = { reach: Radar, links: Link2, references: FileInput }
 /** How many concepts the info popup explains the order with. */
 const EXAMPLES = 3
 const TOP_BUTTON = 'flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground hover:bg-foreground/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
@@ -307,13 +307,19 @@ export default function KnowledgeGraph() {
     const picks = orderPicks({ set, toLearn, adj, pos: syllabusPos, scores })
     const list = picks.map(p => p.node)
     const rank = new Map(list.map((v, n) => [v, n]))
+    const nameAt = (i: number) => nodeName(graph.paths[i])
     let linkCount = 0
     for (let k = 0; k < links.length; k += 2) if (inPool.has(links[k]) && inPool.has(links[k + 1])) linkCount++
     return {
       list,
       rank,
       // Why each of the first few was picked, for the popup.
-      why: picks.slice(0, EXAMPLES).map(p => pickReason(p, waitedFor(p.node, rank, adj, syllabusPos).map(i => nodeName(graph.paths[i])), i => nodeName(graph.paths[i]))),
+      why: picks.slice(0, EXAMPLES).map((p, n) => pickReason(
+        p,
+        waitedFor(p.node, rank, adj, syllabusPos).map(nameAt),
+        list.slice(0, n).filter(i => scores[i] < scores[p.node]).map(nameAt),
+        nameAt,
+      )),
       set: new Set(set),
       missing,
       added: new Set(adding ? missing : []),
@@ -905,7 +911,6 @@ function OrderPanel({
         </div>
         {about && (
           <OrderAbout
-            metric={metric}
             picks={order.slice(0, EXAMPLES).map((i, n) => ({ name: nodeName(graph.paths[i]), why: why[n] }))}
             facts={centrality ? scoreFacts(metric, centrality, order.slice(0, EXAMPLES)) : []}
             onClose={() => setAbout(false)}
@@ -1035,11 +1040,11 @@ function OrderPanel({
   )
 }
 
-/** How the order is worked out, from the card's info button: the rule is the title, then why each of
- *  the first three concepts was picked (`pickReason`) and the figures their scores are worked out
- *  from, side by side, each with why it counts (`scoreFacts`). The numbers are the map's own. */
-function OrderAbout({ metric, picks, facts, onClose }: {
-  metric: OrderMetric
+/** The info button's popup, in the maintainer's own words and order (2027-01-02): what a line on the
+ *  map is, the three scores read off the lines, then what you have learned. The first three concepts
+ *  are its example. All three scores are shown for every pathway (`scoreFacts`): one the pathway
+ *  counts has a filled icon, one it doesn't is grey and says so. */
+function OrderAbout({ picks, facts, onClose }: {
   picks: readonly { name: string; why: string }[]
   facts: readonly ScoreFact[]
   onClose: () => void
@@ -1047,64 +1052,73 @@ function OrderAbout({ metric, picks, facts, onClose }: {
   return (
     <Popup onClose={onClose} labelledBy="knowledge-graph-order-about-title">
       <div className="flex items-start gap-3" data-testid="knowledge-graph-order-about">
-        <PopupTitle id="knowledge-graph-order-about-title" className="min-w-0 flex-1">You learn the highest-scoring concept you’re ready for</PopupTitle>
+        <PopupTitle id="knowledge-graph-order-about-title" className="min-w-0 flex-1">Learning order</PopupTitle>
         <button type="button" onClick={onClose} aria-label="Close" data-sound="click" className={cn(INFO_CLOSE, '-mt-2')}>
           <X className="h-5 w-5" />
         </button>
       </div>
       <p className="text-[15px] leading-relaxed">
-        You’re ready for a concept once you’ve learned every linked concept on this list that comes earlier in the syllabus.
+        In the knowledge graph, concepts are connected by a line if one is referenced in the other. That basic information is used to determine which concepts are the most important.
+      </p>
+      <p className="text-[15px] leading-relaxed">The links between concepts can be used to calculate 3 scores.</p>
+      {picks.length > 0 && (
+        <div className="overflow-hidden rounded-[18px] border border-border">
+          <table className="w-full table-fixed text-[15px]" aria-label="Scores" data-testid="knowledge-graph-order-scores">
+            <colgroup><col />{picks.map(p => <col key={p.name} className="w-[20%]" />)}</colgroup>
+            <thead>
+              <tr>
+                <td />
+                {picks.map((p, n) => (
+                  <th key={p.name} scope="col" className="px-0.5 pb-1 pt-3 align-top text-[12px] font-semibold leading-tight [overflow-wrap:anywhere]">
+                    <span className="mb-1 flex justify-center" aria-hidden><PickNumber n={n + 1} /></span>
+                    {p.name}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            {facts.map(f => {
+              const FactIcon = FACT_ICON[f.kind]
+              const own = f.kind === 'pathway'
+              return (
+                <tbody
+                  key={f.kind}
+                  data-used={f.used}
+                  className={cn('border-t border-border', own && 'bg-pick text-pick-foreground', !f.used && 'text-muted-foreground')}
+                >
+                  <tr className={cn(f.used && 'font-semibold')}>
+                    <th scope="row" className="pb-1 pl-3 pt-3 text-left font-[inherit]">
+                      <span className="flex items-center gap-1.5">
+                        {FactIcon && (
+                          <span className={cn('flex h-6 w-6 shrink-0 items-center justify-center rounded-md', f.used ? 'bg-pick text-pick-foreground' : 'border border-border')}>
+                            <FactIcon className="h-4 w-4" aria-hidden />
+                          </span>
+                        )}
+                        <span className="min-w-0 leading-tight">{f.label}</span>
+                      </span>
+                    </th>
+                    {f.values.map((v, n) => <td key={n} className="pb-1 pt-3 text-center tabular-nums">{v}</td>)}
+                  </tr>
+                  <tr>
+                    <td colSpan={f.values.length + 1} className={cn('pb-3 pr-3.5 text-[13px] leading-relaxed', own ? 'pl-3' : 'pl-[42px]')}>
+                      {!f.used && <span className="font-semibold">Not used in {facts[facts.length - 1].label}. </span>}
+                      {f.what}
+                    </td>
+                  </tr>
+                </tbody>
+              )
+            })}
+          </table>
+        </div>
+      )}
+      <p className="text-[15px] leading-relaxed">
+        Then we look at which concepts you’ve already learned to figure out which page you should read next. If you haven’t learned either of two linked concepts, you read the one that’s earlier in the syllabus first.
       </p>
       {picks.length > 0 && (
-        <>
-          <Group label={picks.length === 1 ? 'Why this one is next' : `Why these ${picks.length} come first`}>
-            {picks.map((p, n) => (
-              <GroupRow key={p.name} marker={<PickNumber n={n + 1} />} label={<span className="font-semibold">{p.name}</span>} detail={p.why} />
-            ))}
-          </Group>
-          <section className="space-y-2">
-            <h3 className="text-[13px] font-semibold" id="knowledge-graph-order-scores">How {ORDER_ABOUT[metric].label} scores them</h3>
-            <div className="overflow-hidden rounded-[18px] border border-border">
-              <table className="w-full table-fixed text-[15px]" aria-labelledby="knowledge-graph-order-scores" data-testid="knowledge-graph-order-scores">
-                <colgroup><col />{picks.map(p => <col key={p.name} className="w-[50px]" />)}<col className="w-2" /></colgroup>
-                <thead>
-                  <tr>
-                    <td />
-                    {picks.map((p, n) => (
-                      <th key={p.name} scope="col" className="pt-3 align-bottom font-normal">
-                        <span className="sr-only">{p.name}</span>
-                        <span className="flex justify-center" aria-hidden><PickNumber n={n + 1} /></span>
-                      </th>
-                    ))}
-                    <td />
-                  </tr>
-                </thead>
-                {facts.map(f => {
-                  const FactIcon = FACT_ICON[f.kind]
-                  return (
-                    <tbody key={f.kind} className={cn('border-border [&:not(:nth-of-type(1))]:border-t', f.score && 'bg-pick font-semibold text-pick-foreground')}>
-                      <tr>
-                        <th scope="row" className={cn('pl-3.5 pr-1 pt-3 text-left', f.why ? 'pb-1' : 'pb-3', f.score ? 'font-semibold' : 'font-normal')}>
-                          <span className="flex items-center gap-2.5">
-                            <FactIcon className="h-[18px] w-[18px] shrink-0" aria-hidden />
-                            <span className="min-w-0 leading-snug">{f.label}</span>
-                          </span>
-                        </th>
-                        {f.values.map((v, n) => <td key={n} className={cn('pt-3 text-center tabular-nums', f.why ? 'pb-1' : 'pb-3')}>{v}</td>)}
-                        <td />
-                      </tr>
-                      {f.why && (
-                        <tr>
-                          <td colSpan={f.values.length + 2} className="pb-3 pl-[42px] pr-3.5 text-[13px] leading-relaxed">{f.why}</td>
-                        </tr>
-                      )}
-                    </tbody>
-                  )
-                })}
-              </table>
-            </div>
-          </section>
-        </>
+        <Group>
+          {picks.map((p, n) => (
+            <GroupRow key={p.name} marker={<PickNumber n={n + 1} />} label={<span className="font-semibold">{p.name}</span>} detail={p.why} />
+          ))}
+        </Group>
       )}
     </Popup>
   )

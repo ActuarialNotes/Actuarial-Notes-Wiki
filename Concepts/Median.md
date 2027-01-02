@@ -2,15 +2,16 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-19
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:eb7cadf61972aaec1e14cf15678e4945a33d43a2c5386a2a43f6465ae577951f
+  content_hash: sha256:0179c67637ce672475dbd37ef46cafcb5e9dcf6b24c9b816933a97c837857794
   sources:
     - "Siegrist (randomservices.org), 3.6 Distribution and Quantile Functions, quantile of order p; a quantile of order 1/2 is a median; F^{-1}(p) = min{x: F(x) >= p}, sha256:50c869a04cf2c1fdbb4816de5a7a594436951d2e00cadfa069d12a10d6bd7173 — https://www.randomservices.org/random/dist/CDF.html"
     - "NIST/SEMATECH e-Handbook of Statistical Methods, 1.3.5.1 Measures of Location, sample median (middle value, average of the two middle values for even N), sha256:a379d57df05f68449da82aa6115e08f349ba7ddfe1be3dcd3ea87f43471ad9a0 — https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm"
     - "SOA Exam C tables (Loss Models Appendix A excerpts), A.3.3.1 Exponential F(x) = 1 - e^{-x/θ}, E[X ∧ x] = θ(1 - e^{-x/θ}), PDF p.11, sha256:cefc3286baa0150b6520455e76104589f1187622212efe05a600926d0bf14e0f — https://www.soa.org/globalassets/assets/files/edu/edu-2009-fall-exam-c-table.pdf"
     - "Siegrist (randomservices.org), 3.7 Transformations of Random Variables, distribution of r(X) for strictly increasing r, sha256:827bba81a7f85933f2ba982a09155f5277f5ec19838e2ffe70ac0563a56aca69 — https://www.randomservices.org/random/dist/Transformations.html"
     - "SOA Probability Exam syllabus, November 2026, Topic 2 Univariate Random Variables, learning outcomes a)-f), PDF p.3, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), 3.6 Distribution and Quantile Functions: quantile of order p has P(X < x) ≤ p ≤ P(X ≤ x); F⁻¹(p) = min{x : F(x) ≥ p}; order 1/2 is a median, read 2027-01-02, sha256:50c869a04cf2c1fdbb4816de5a7a594436951d2e00cadfa069d12a10d6bd7173 — https://www.randomservices.org/random/dist/CDF.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Median.md
@@ -35,9 +36,9 @@ For a symmetric distribution, such as the [[Normal Distribution|normal]] or the 
 
 ## The median of a discrete distribution
 
-When no value has $F = 0.5$ exactly, the median is the smallest $m$ at which the CDF reaches one half:
+When no value has $F = 0.5$ exactly, the median is the smallest value at which the CDF reaches one half:
 
-> $$F(m) \geq 0.5$$
+> $$m = \min\{x : F(x) \geq 0.5\}$$
 
 > [!example]- A policy's claim count $N$ is 0, 1, 2 or 3 with probabilities 0.35, 0.25, 0.20 and 0.20. What is the median? {Example}
 > - Accumulating the probabilities gives $F(0) = 0.35$ and $F(1) = 0.60$.
@@ -48,7 +49,12 @@ When no value has $F = 0.5$ exactly, the median is the smallest $m$ at which the
 
 If $g$ is a non-decreasing function, the value of $g$ at the median of $X$ is the median of $g(X)$:
 
-> $$\text{median of } g(X) = g(m)$$
+> $$
+> \begin{aligned}
+> & \text{median of } g(X) = g(m) \\
+> & \text{for non-decreasing } g
+> \end{aligned}
+> $$
 
 A deductible $d$ and a limit $u$ are both non-decreasing, so the median payment is $\max(m - d, 0)$ under a deductible and $\min(m, u)$ under a limit.
 

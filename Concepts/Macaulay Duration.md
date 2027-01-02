@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:9aa33f4ed95b7fdbb5c875c3fb420ed2d9b3c8d93381613343e92cbc30044765
+  content_hash: sha256:a08443836dc6002e11177c466d19d1df2e544881edde45d79d8ce77a68db710c
   sources:
     - "SOA study note FM-24-17, Alps, Using Duration and Convexity to Approximate Change in Present Value (2017), PDF pp.5-6, (3.1), (3.3), (3.5), (3.7), sha256:530436d4707ecadba3a7bef6e1a9661b8d9e9bb173486edfb6924bc4a4992040 — https://www.soa.org/globalassets/assets/Files/Edu/2017/fm-duration-convexity-present-value.pdf"
     - "SOA, Notation and terminology used for Exam FM, p.2, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
@@ -16,6 +16,7 @@ verification:
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2011), §54, modified duration = vd, Examples 54.5-54.7 ((Ia)_n/a_n, perpetuity (Ia)_inf/a_inf), PDF pp.471-472, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://web.archive.org/web/20110515191344/http://faculty.atu.edu/mfinan/actuarieshall/mainf.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2011), §54 Problem 54.7 (perpetuity-immediate vs perpetuity-due duration), PDF p.476, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://web.archive.org/web/20110515191344/http://faculty.atu.edu/mfinan/actuarieshall/mainf.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2011), §26 Varying Annuity-Immediate, eq. (26.5) (Ia)_n = (ä_n - n v^n)/i, PDF p.235, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://web.archive.org/web/20110515191344/http://faculty.atu.edu/mfinan/actuarieshall/mainf.pdf"
+    - "SOA Exam FM Sample Solutions, Q50: ä_14|0.038 = 11.1107 in half years, 5.5554 years (PDF p.15), read 2027-01-02, sha256:076a1d2dc907b35831c761e49bd4f2541cbaa513f63ad9e635c68c70aec195f5 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Macaulay Duration.md
@@ -95,9 +96,10 @@ For bonds with the same term and yield, a higher coupon rate puts more weight on
 
 A bond bought at par has a coupon equal to the interest on its redemption value, $Fr = Ci$, and a price equal to $C$. Its Macaulay duration, in coupon periods, is then
 
-> $$D_{\text{mac}} = \ddot{a}_{\overline{n}\vert i}$$
+> $$D_{\text{mac}} = \ddot{a}_{\overline{n}\vert i} \quad \text{in coupon periods}$$
 
 - $\ddot{a}_{\overline{n}\vert i}$ is the present value of an [[Annuity Due|annuity-due]] of 1 a period for $n$ periods.
+- Dividing by the number of coupons a year gives the duration in years.
 
 > [!example]- A 6-year bond with 4% annual coupons is bought at par. What is its Macaulay duration? {Example}
 > - At par the yield equals the coupon rate, so $i = 0.04$.

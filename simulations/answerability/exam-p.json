@@ -2787,7 +2787,15 @@
        "page": "Uniform Continuous Distribution",
        "quote": "For $\\text{Unif}(0, 10)$, $P(X > 8 \\mid X > 5) = 2/5$, but $P(X > 3) = 7/10$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Conditional Probability",
+      "quote": "$$P(X > b \\mid X > a) = \\frac{P(X > b)}{P(X > a)} \\quad \\text{for } b \\ge a$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     },
     {
      "id": "r4",
@@ -5835,7 +5843,15 @@
        "page": "Independent and Identically Distributed",
        "quote": "The maximum is at or below \\$5,000 only if all five claims are, and independence with a common $F$ turns that into a power:"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Order Statistics",
+      "quote": "the CDF of the maximum is … P(X_{(n)} \\le x) = F_1(x)\\,F_2(x) \\cdots F_n(x)",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     },
     {
      "id": "r3",
@@ -6108,11 +6124,11 @@
      ],
      "resolution": {
       "kind": "taught",
-      "page": "Probabilities for Linear Combinations",
-      "quote": "independent Poisson variables sum to a Poisson with the means added",
-      "note": "passage on Probabilities for Linear Combinations (syllabus page): independent Poissons sum to a Poisson with the means added; the check's miss",
-      "date": "2026-10-30",
-      "run": "g8-exam-p-2026-10-30"
+      "page": "Poisson Distribution",
+      "quote": "If $X_1$ and $X_2$ are independent Poisson counts with means $\\lambda_1$ and $\\lambda_2$, their sum is a Poisson count whose mean is the sum of theirs: … $$X_1 + X_2 \\sim \\text{Poisson}(\\lambda_1 + \\lambda_2)$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
      }
     },
     {
@@ -10980,11 +10996,11 @@
      ],
      "resolution": {
       "kind": "taught",
-      "page": "Probabilities for Linear Combinations",
-      "quote": "independent Poisson variables sum to a Poisson with the means added",
-      "note": "passage on Probabilities for Linear Combinations (syllabus page): independent Poissons sum to a Poisson with the means added; the check's miss",
-      "date": "2026-10-30",
-      "run": "g8-exam-p-2026-10-30"
+      "page": "Poisson Distribution",
+      "quote": "If $X_1$ and $X_2$ are independent Poisson counts with means $\\lambda_1$ and $\\lambda_2$, their sum is a Poisson count whose mean is the sum of theirs: … $$X_1 + X_2 \\sim \\text{Poisson}(\\lambda_1 + \\lambda_2)$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
      }
     },
     {
@@ -11557,7 +11573,15 @@
        "page": "Poisson Superposition",
        "quote": "The merged process inherits independent increments, and a sum of independent Poisson counts is Poisson with the summed mean."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Poisson Distribution",
+      "quote": "If $X_1$ and $X_2$ are independent Poisson counts with means $\\lambda_1$ and $\\lambda_2$, their sum is a Poisson count whose mean is the sum of theirs: … $$X_1 + X_2 \\sim \\text{Poisson}(\\lambda_1 + \\lambda_2)$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     },
     {
      "id": "r2",
@@ -13467,7 +13491,15 @@
        "page": "Mode",
        "quote": "**Endpoint peak:** a density that only decreases, such as the [[Exponential Distribution|exponential]], has its mode at the left end of the support. Calculus finds no critical point there, so always check the endpoints."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Mode",
+      "quote": "Any other mode is a point where the density stops rising, which solves … $$f'(x) = 0 \\quad \\text{or an endpoint or corner}$$",
+      "note": "Same rule, re-quoted after corners were added",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     },
     {
      "id": "r3",
@@ -14793,11 +14825,11 @@
      ],
      "resolution": {
       "kind": "taught",
-      "page": "Probabilities for Linear Combinations",
-      "quote": "independent Poisson variables sum to a Poisson with the means added",
-      "note": "passage on Probabilities for Linear Combinations (syllabus page): independent Poissons sum to a Poisson with the means added; the check's miss",
-      "date": "2026-10-30",
-      "run": "g8-exam-p-2026-10-30"
+      "page": "Poisson Distribution",
+      "quote": "If $X_1$ and $X_2$ are independent Poisson counts with means $\\lambda_1$ and $\\lambda_2$, their sum is a Poisson count whose mean is the sum of theirs: … $$X_1 + X_2 \\sim \\text{Poisson}(\\lambda_1 + \\lambda_2)$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
      }
     },
     {
@@ -24749,7 +24781,15 @@
        "page": "Order Statistics",
        "quote": "$$P\\bigl(X_{(n)} \\le x\\bigr) = F_1(x)\\,F_2(x)\\cdots F_n(x)$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Cumulative Distribution Function (CDF)",
+      "quote": "their largest value is at most $x$ only when every one of them is. So the CDF of the largest value is … P(\\max(X_1, \\ldots, X_n) \\leq x) = F(x)^n",
+      "note": "Same rule, re-quoted after i.i.d. was linked",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     },
     {
      "id": "r3",
@@ -26918,11 +26958,11 @@
      ],
      "resolution": {
       "kind": "taught",
-      "page": "Probabilities for Linear Combinations",
-      "quote": "independent Poisson variables sum to a Poisson with the means added",
-      "note": "passage on Probabilities for Linear Combinations (syllabus page): independent Poissons sum to a Poisson with the means added; the check's miss",
-      "date": "2026-10-30",
-      "run": "g8-exam-p-2026-10-30"
+      "page": "Poisson Distribution",
+      "quote": "If $X_1$ and $X_2$ are independent Poisson counts with means $\\lambda_1$ and $\\lambda_2$, their sum is a Poisson count whose mean is the sum of theirs: … $$X_1 + X_2 \\sim \\text{Poisson}(\\lambda_1 + \\lambda_2)$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
      }
     },
     {
@@ -27053,11 +27093,11 @@
      ],
      "resolution": {
       "kind": "taught",
-      "page": "Probabilities for Linear Combinations",
-      "quote": "independent Poisson variables sum to a Poisson with the means added",
-      "note": "passage on Probabilities for Linear Combinations (syllabus page): independent Poissons sum to a Poisson with the means added; the check's miss",
-      "date": "2026-10-30",
-      "run": "g8-exam-p-2026-10-30"
+      "page": "Poisson Distribution",
+      "quote": "If $X_1$ and $X_2$ are independent Poisson counts with means $\\lambda_1$ and $\\lambda_2$, their sum is a Poisson count whose mean is the sum of theirs: … $$X_1 + X_2 \\sim \\text{Poisson}(\\lambda_1 + \\lambda_2)$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
      }
     },
     {
@@ -29103,7 +29143,15 @@
        "page": "Poisson Superposition",
        "quote": "a sum of independent Poisson counts is Poisson with the summed mean."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Poisson Distribution",
+      "quote": "If $X_1$ and $X_2$ are independent Poisson counts with means $\\lambda_1$ and $\\lambda_2$, their sum is a Poisson count whose mean is the sum of theirs: … $$X_1 + X_2 \\sim \\text{Poisson}(\\lambda_1 + \\lambda_2)$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     },
     {
      "id": "r2",
@@ -31871,10 +31919,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Conditional Probability",
-      "quote": "When conditioning on $X \\ge a$ and asking for $X \\le b$ with $a < b$, the intersection of the two events is the interval $a \\le X \\le b$, so for a continuous $X$ the conditional probability is $(F(b) - F(a))/(1 - F(a))$.",
-      "note": "written from Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (probabilitycourse.com), §5.2.3 Conditioning and Independence (F_{X|A}(x)=(F_X(x)-F_X(a))/(F_X(b)-F_X(a)) for A={a<X<b}, b possibly ∞; endpoints immaterial for continuous X) — https://www.probabilitycourse.com/chapter5/5_2_3_conditioning_independence.php; checked in the w1 fact check",
-      "date": "2026-10-30",
-      "run": "g8-exam-p-2026-10-30/w1"
+      "quote": "$$P(X > b \\mid X > a) = \\frac{P(X > b)}{P(X > a)} \\quad \\text{for } b \\ge a$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
      }
     },
     {
@@ -32953,7 +33001,15 @@
        "page": "Conditional Probability",
        "quote": "Let $A = \\{X > 700\\}$ and $B = \\{X > 400\\}$. Since $A \\subseteq B$, we have $A \\cap B = A$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Conditional Probability",
+      "quote": "If every outcome of $E$ is also in $F$, $E \\subseteq F$, then $E \\cap F = E$, and … $$P(E \\mid F) = \\frac{P(E)}{P(F)} \\quad \\text{if } E \\subseteq F$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     }
    ],
    "relocated": "relocate-20261113-p"
@@ -33904,7 +33960,15 @@
        "page": "Mode",
        "quote": "**Interior peak (continuous):** solve $f'(x) = 0$ and confirm it is a maximum."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Mode",
+      "quote": "Any other mode is a point where the density stops rising, which solves … $$f'(x) = 0 \\quad \\text{or an endpoint or corner}$$",
+      "note": "Same rule, re-quoted after corners were added",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     },
     {
      "id": "r3",
@@ -35945,7 +36009,15 @@
        "page": "Poisson Superposition",
        "quote": "a sum of independent Poisson counts is Poisson with the summed mean."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Poisson Distribution",
+      "quote": "If $X_1$ and $X_2$ are independent Poisson counts with means $\\lambda_1$ and $\\lambda_2$, their sum is a Poisson count whose mean is the sum of theirs: … $$X_1 + X_2 \\sim \\text{Poisson}(\\lambda_1 + \\lambda_2)$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     },
     {
      "id": "r2",
@@ -36950,11 +37022,11 @@
      ],
      "resolution": {
       "kind": "taught",
-      "page": "Independent and Identically Distributed",
-      "quote": "Poisson$(\\lambda)$ terms to a Poisson$(n\\lambda)$",
-      "note": "passage on Independent and Identically Distributed (syllabus page): n i.i.d. Poisson(λ) periods sum to Poisson(nλ) — the per-period mean times the number of independent periods (stem's periods are whole, independent units); the check's miss",
-      "date": "2026-10-30",
-      "run": "g8-exam-p-2026-10-30"
+      "page": "Poisson Distribution",
+      "quote": "$$X_1 + X_2 \\sim \\text{Poisson}(\\lambda_1 + \\lambda_2)$$ … A count over $t$ units of time, at a rate of $\\lambda$ per unit, is Poisson with mean $\\lambda t$.",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
      }
     },
     {
@@ -42748,7 +42820,15 @@
        "page": "Conditional Probability",
        "quote": "Since $A \\subseteq B$, we have $A \\cap B = A$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Conditional Probability",
+      "quote": "If every outcome of $E$ is also in $F$, $E \\subseteq F$, then $E \\cap F = E$, and … $$P(E \\mid F) = \\frac{P(E)}{P(F)} \\quad \\text{if } E \\subseteq F$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     },
     {
      "id": "r4",
@@ -42875,7 +42955,15 @@
        "page": "Conditional Probability",
        "quote": "Since $A \\subseteq B$, we have $A \\cap B = A$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Conditional Probability",
+      "quote": "If every outcome of $E$ is also in $F$, $E \\subseteq F$, then $E \\cap F = E$, and … $$P(E \\mid F) = \\frac{P(E)}{P(F)} \\quad \\text{if } E \\subseteq F$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     }
    ],
    "relocated": "relocate-20261113-p"
@@ -46874,11 +46962,11 @@
      ],
      "resolution": {
       "kind": "taught",
-      "page": "Probabilities for Linear Combinations",
-      "quote": "independent Poisson variables sum to a Poisson with the means added",
-      "note": "passage on Probabilities for Linear Combinations (syllabus page): independent Poissons sum to a Poisson with the means added; the check's miss",
-      "date": "2026-10-30",
-      "run": "g8-exam-p-2026-10-30"
+      "page": "Poisson Distribution",
+      "quote": "If $X_1$ and $X_2$ are independent Poisson counts with means $\\lambda_1$ and $\\lambda_2$, their sum is a Poisson count whose mean is the sum of theirs: … $$X_1 + X_2 \\sim \\text{Poisson}(\\lambda_1 + \\lambda_2)$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
      }
     },
     {
@@ -49418,11 +49506,11 @@
      ],
      "resolution": {
       "kind": "taught",
-      "page": "Probabilities for Linear Combinations",
-      "quote": "independent Poisson variables sum to a Poisson with the means added",
-      "note": "passage on Probabilities for Linear Combinations (syllabus page): independent Poissons sum to a Poisson with the means added; the check's miss",
-      "date": "2026-10-30",
-      "run": "g8-exam-p-2026-10-30"
+      "page": "Poisson Distribution",
+      "quote": "If $X_1$ and $X_2$ are independent Poisson counts with means $\\lambda_1$ and $\\lambda_2$, their sum is a Poisson count whose mean is the sum of theirs: … $$X_1 + X_2 \\sim \\text{Poisson}(\\lambda_1 + \\lambda_2)$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
      }
     },
     {
@@ -53055,7 +53143,15 @@
        "page": "Conditional Probability",
        "quote": "$$P(A \\mid B) = \\frac{P(X > 700)}{P(X > 400)} = \\frac{300/1000}{600/1000} = \\frac{300}{600} = 0.5$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Conditional Probability",
+      "quote": "If every outcome of $E$ is also in $F$, $E \\subseteq F$, then $E \\cap F = E$, and … $$P(E \\mid F) = \\frac{P(E)}{P(F)} \\quad \\text{if } E \\subseteq F$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     },
     {
      "id": "r4",
@@ -53677,11 +53773,11 @@
      ],
      "resolution": {
       "kind": "taught",
-      "page": "Probabilities for Linear Combinations",
-      "quote": "independent Poisson variables sum to a Poisson with the means added",
-      "note": "passage on Probabilities for Linear Combinations (syllabus page): independent Poissons sum to a Poisson with the means added; the check's miss",
-      "date": "2026-10-30",
-      "run": "g8-exam-p-2026-10-30"
+      "page": "Poisson Distribution",
+      "quote": "If $X_1$ and $X_2$ are independent Poisson counts with means $\\lambda_1$ and $\\lambda_2$, their sum is a Poisson count whose mean is the sum of theirs: … $$X_1 + X_2 \\sim \\text{Poisson}(\\lambda_1 + \\lambda_2)$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
      }
     },
     {
@@ -54833,11 +54929,11 @@
      ],
      "resolution": {
       "kind": "taught",
-      "page": "Probabilities for Linear Combinations",
-      "quote": "independent Poisson variables sum to a Poisson with the means added",
-      "note": "passage on Probabilities for Linear Combinations (syllabus page): independent Poissons sum to a Poisson with the means added; the check's miss",
-      "date": "2026-10-30",
-      "run": "g8-exam-p-2026-10-30"
+      "page": "Poisson Distribution",
+      "quote": "If $X_1$ and $X_2$ are independent Poisson counts with means $\\lambda_1$ and $\\lambda_2$, their sum is a Poisson count whose mean is the sum of theirs: … $$X_1 + X_2 \\sim \\text{Poisson}(\\lambda_1 + \\lambda_2)$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
      }
     },
     {
@@ -56784,11 +56880,11 @@
      ],
      "resolution": {
       "kind": "taught",
-      "page": "Probabilities for Linear Combinations",
-      "quote": "independent Poisson variables sum to a Poisson with the means added",
-      "note": "passage on Probabilities for Linear Combinations (syllabus page): independent Poissons sum to a Poisson with the means added; the check's miss",
-      "date": "2026-10-30",
-      "run": "g8-exam-p-2026-10-30"
+      "page": "Poisson Distribution",
+      "quote": "If $X_1$ and $X_2$ are independent Poisson counts with means $\\lambda_1$ and $\\lambda_2$, their sum is a Poisson count whose mean is the sum of theirs: … $$X_1 + X_2 \\sim \\text{Poisson}(\\lambda_1 + \\lambda_2)$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
      }
     },
     {
@@ -58203,7 +58299,15 @@
        "page": "Conditional Probability",
        "quote": "$$P(A \\mid B) = \\frac{P(X > 700)}{P(X > 400)} = \\frac{300/1000}{600/1000} = \\frac{300}{600} = 0.5$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Conditional Probability",
+      "quote": "$$P(X > b \\mid X > a) = \\frac{P(X > b)}{P(X > a)} \\quad \\text{for } b \\ge a$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     },
     {
      "id": "r5",
@@ -58308,11 +58412,11 @@
      ],
      "resolution": {
       "kind": "taught",
-      "page": "Independent and Identically Distributed",
-      "quote": "Poisson$(\\lambda)$ terms to a Poisson$(n\\lambda)$",
-      "note": "passage on Independent and Identically Distributed (syllabus page): n i.i.d. Poisson(λ) periods sum to Poisson(nλ) — the per-period mean times the number of independent periods (stem's periods are whole, independent units); the check's miss",
-      "date": "2026-10-30",
-      "run": "g8-exam-p-2026-10-30"
+      "page": "Poisson Distribution",
+      "quote": "If $X_1$ and $X_2$ are independent Poisson counts with means $\\lambda_1$ and $\\lambda_2$, their sum is a Poisson count whose mean is the sum of theirs: … $$X_1 + X_2 \\sim \\text{Poisson}(\\lambda_1 + \\lambda_2)$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
      }
     },
     {
@@ -61784,7 +61888,15 @@
        "page": "Order Statistics",
        "quote": "$$P\\bigl(X_{(n)} \\le x\\bigr) = F_1(x)\\,F_2(x)\\cdots F_n(x)$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Order Statistics",
+      "quote": "the CDF of the maximum is … P(X_{(n)} \\le x) = F_1(x)\\,F_2(x) \\cdots F_n(x)",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     },
     {
      "id": "r2",
@@ -62780,11 +62892,11 @@
      ],
      "resolution": {
       "kind": "taught",
-      "page": "Axioms of Probability",
-      "quote": "Add if no overlap. If events are [[Concepts/Mutually Exclusive Events]], the probability of \"one or the other\" is the sum of their individual probabilities.",
-      "note": "passage on Axioms of Probability: 'at least k' is the disjoint union of the values k..n, so its probability is the sum of their pmf values; the check's miss",
-      "date": "2026-10-30",
-      "run": "g8-exam-p-2026-10-30"
+      "page": "Negative Binomial Distribution",
+      "quote": "= \\sum_{j=r}^{n} \\binom{n}{j}p^j(1-p)^{n-j}",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
      }
     }
    ],
@@ -62814,11 +62926,11 @@
      ],
      "resolution": {
       "kind": "taught",
-      "page": "Probabilities for Linear Combinations",
-      "quote": "independent Poisson variables sum to a Poisson with the means added",
-      "note": "passage on Probabilities for Linear Combinations (syllabus page): independent Poissons sum to a Poisson with the means added; the check's miss",
-      "date": "2026-10-30",
-      "run": "g8-exam-p-2026-10-30"
+      "page": "Poisson Distribution",
+      "quote": "If $X_1$ and $X_2$ are independent Poisson counts with means $\\lambda_1$ and $\\lambda_2$, their sum is a Poisson count whose mean is the sum of theirs: … $$X_1 + X_2 \\sim \\text{Poisson}(\\lambda_1 + \\lambda_2)$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
      }
     },
     {
@@ -64502,7 +64614,15 @@
        "page": "Conditional Probability",
        "quote": "If every outcome of $E$ is also in $F$, $E \\subseteq F$, then $E \\cap F = E$, and … $$P(E \\mid F) = \\frac{P(E)}{P(F)}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Conditional Probability",
+      "quote": "If every outcome of $E$ is also in $F$, $E \\subseteq F$, then $E \\cap F = E$, and … $$P(E \\mid F) = \\frac{P(E)}{P(F)} \\quad \\text{if } E \\subseteq F$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     },
     {
      "id": "r5",
@@ -65815,7 +65935,15 @@
        "page": "Geometric Progression",
        "quote": "When $-1 < x < 1$, the sum of all the terms is … $$\\frac{P}{1 - x}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Progression",
+      "quote": "When $-1 < x < 1$, the sum of all the terms is … $$\\frac{P}{1 - x} \\quad \\text{for } |x| < 1$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     }
    ]
   },
@@ -67504,7 +67632,15 @@
        "page": "Geometric Progression",
        "quote": "When $-1 < x < 1$, the sum of all the terms is … $$\\frac{P}{1 - x}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Geometric Progression",
+      "quote": "When $-1 < x < 1$, the sum of all the terms is … $$\\frac{P}{1 - x} \\quad \\text{for } |x| < 1$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     },
     {
      "id": "r3",
@@ -70937,7 +71073,15 @@
        "page": "Discrete Random Variable",
        "quote": "$P(S \\ge 2) = 0.14 + 0.04 = 0.18$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Negative Binomial Distribution",
+      "quote": "= \\sum_{j=r}^{n} \\binom{n}{j}p^j(1-p)^{n-j}",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     },
     {
      "id": "r4",
@@ -74290,7 +74434,15 @@
        "page": "Future Lifetime Random Variable",
        "quote": "$$\\mathring{e}_x = E[T_x] = \\int_0^{\\infty} {}_tp_x\\,dt$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Expected Value",
+      "quote": "$$E[X] = \\int_0^{\\infty} \\big[1 - F(x)\\big]\\,dx \\quad \\text{for } X \\ge 0$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     },
     {
      "id": "r4",

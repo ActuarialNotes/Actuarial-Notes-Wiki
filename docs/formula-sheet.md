@@ -31,6 +31,8 @@ callout (an example, a trap) is not a formula box.
 - **A condition has to be in the heading.** The sheet prints a formula and its `##` heading, not the
   sentence before it. A formula that holds only in one case gets a section named for the case
   (*Macaulay duration of a bond bought at par*), or carries the condition in its box.
+  In a box, a condition with an equals sign (*for g = i*) goes on its own line of an `aligned`: after a
+  `\quad` it is read as a second formula and dropped as a repeat.
 - **Another exam's formulas stay off** where a page teaches a different use of the word:
   Inflation on Exam FM (`isAnotherExams`, which the printed book uses too).
 - **A page with a critical issue open** (docs/verification.md) is left off, and the sheet names it.

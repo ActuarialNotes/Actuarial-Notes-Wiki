@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-19
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:10dd4e77092326377ae0685cf0d55bd535187c99684edd62104d786b3134ea9e
+  content_hash: sha256:8bc49cd5d40574050307ebd6ad5cf17b69905ea1f19ae1658e5b3828b0bd711f
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., GNU FDL), §2.2 Def. 2.2 and Thm 2.1 F(x) = integral of f, F' = f; density value not a probability (f(3/4)=3/2), PDF pp.68-69 (printed 60-61), sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Siegrist (randomservices.org), 3.2 Continuous Distributions, PDF: f >= 0, integrates to 1, P(A) = integral over A; countable sets have probability 0, sha256:a6b8f96ad2620d57282798c6fc697c4a604cbd64cdd2407b61e97864aeccc4df — https://www.randomservices.org/random/dist/Continuous.html"
@@ -12,6 +12,7 @@ verification:
     - "Siegrist (randomservices.org), 4.9 Expected Value as an Integral, E(X) = integral_0^inf P(X > x) dx for X >= 0, sha256:13db7b0f6f791843abcef65cf16e1214b8e745e3f9eeac74e01cc96fa3a032bc — https://www.randomservices.org/random/expect/Integral.html"
     - "Pishro-Nik, Introduction to Probability (probabilitycourse.com), 4.3.1 Mixed Random Variables, mixed random variable from a continuous one, point mass as jump, sha256:fde8acad09aa842a59a0f86b6677eb145d1a1053d489f66fe70efc3b5d706900 — https://www.probabilitycourse.com/chapter4/4_3_1_mixed.php"
     - "SOA Probability Exam syllabus, November 2026, Topic 2 Univariate Random Variables, learning outcomes a)-f), PDF p.3, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), 4.9 Expected Value as an Integral: X nonnegative ⇒ E(X) = ∫₀^∞ P(X > x) dx, read 2027-01-02, sha256:13db7b0f6f791843abcef65cf16e1214b8e745e3f9eeac74e01cc96fa3a032bc — https://www.randomservices.org/random/expect/Integral.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Continuous Random Variable.md
@@ -61,7 +62,7 @@ The [[Expected Value|expected value]] of a function $g(X)$ weights $g(x)$ by the
 
 For $X \ge 0$, the mean is also the integral of the survival function:
 
-> $$E[X] = \int_0^{\infty} \big(1 - F(x)\big)\,dx$$
+> $$E[X] = \int_0^{\infty} \big(1 - F(x)\big)\,dx \quad \text{for } X \ge 0$$
 
 > [!example]- For the claim size $X$ with density $0.02(10 - x)$ on $(0, 10)$, what is $E[X]$? {Example}
 > - Integrating $x$ against the density gives the mean:

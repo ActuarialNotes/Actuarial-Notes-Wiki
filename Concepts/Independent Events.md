@@ -2,14 +2,15 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-19
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:68eb626d3f1ce4d10d508bf52797a6380e27fca104335cf0625fb8236c4a1c0e
+  content_hash: sha256:90666e5b88e56f1e628af55232955ced81a8845bdf27d868bbcd8ede10f15d89
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §4.1 conditional probability P(F|E)=P(F∩E)/P(E) for P(E)>0 (pp.133-134, PDF pp.141-142); Def. 4.1, Thm 4.1 P(E∩F)=P(E)P(F), Ex. 4.7-4.9, Def. 4.2 mutual independence over every subset and over any mix of events and complements, Exercise 7 (two tosses: heads first, heads second, tosses match — pairwise independent but not independent) (pp.139-141, 151, PDF pp.147-149, 159), read 2026-12-19, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Ch.1 §5 Independence: P(A∩B)=P(A)P(B), equivalent to P(A|B)=P(A) when both positive; disjoint events with positive probability are dependent; complements of independent events independent; collection independent if product holds for every finite subcollection, stronger than pairwise; reliability: series p1p2…pn, parallel 1−(1−p1)…(1−pn), read 2026-12-19, sha256:5f47788c1c3a1a7a6b7b916b9d339bb59184c723dc6d2ccd05fd1a11639054c9 — https://www.randomservices.org/random/prob/Independence.html"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Ch.1 §3 Probability Measures: Kolmogorov axioms (a)-(c), countable additivity finite or countably infinite; discrete case P(A)=Σf(x), Σf=1; complement, difference and proper difference rules, increasing property and P(A)≤1; Boole and Bonferroni inequalities, two-event bounds; partition rule; inclusion-exclusion for two, three and n events, general Bonferroni inequalities for truncated sums, read 2026-12-19, sha256:381bc53d4a8e0bf0259a5ce1093eb2d759a56e205c38c362ddb3b1a03879c7e6 — https://www.randomservices.org/random/prob/Probability.html"
     - "SOA, Probability Exam (Exam P) syllabus, November 2026, Topic 1 General Probability, learning outcomes a-g (PDF p.2), read 2026-12-19, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Ch.1 §5 Independence, Reliability: series p1p2⋯pn, parallel 1 − (1 − p1)⋯(1 − pn), read 2027-01-02, sha256:5f47788c1c3a1a7a6b7b916b9d339bb59184c723dc6d2ccd05fd1a11639054c9 — https://www.randomservices.org/random/prob/Independence.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Independent Events.md
@@ -92,11 +93,16 @@ If each of $n$ independent events has probability $p$, none of them occurs with 
 
 A system built from independent components works with a probability, its **reliability**, that is a product. If component $i$ works with probability $r_i$, a series system works only if every component works:
 
-> $$r_1\,r_2 \cdots r_n$$
+> $$\text{Series: } r_1\,r_2 \cdots r_n$$
 
 A parallel system fails only if every component fails, so it works with probability
 
-> $$1 - (1 - r_1)(1 - r_2) \cdots (1 - r_n)$$
+> $$
+> \begin{aligned}
+> & \text{Parallel:} \\
+> & 1 - (1 - r_1)(1 - r_2) \cdots (1 - r_n)
+> \end{aligned}
+> $$
 
 > [!example]- Three independent components each work with probability 0.9. What is the reliability of the three in series, and in parallel? {Example}
 > - In series, all three must work: $0.9^3 = 0.729$.

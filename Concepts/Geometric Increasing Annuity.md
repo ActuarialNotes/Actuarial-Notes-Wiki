@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: medium
-  last_checked: 2026-12-11
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a95f3ecf817356b0c1e4b86acd916f18ad927054d0d6c489cfa074e52b77c1b3
+  content_hash: sha256:e394acb4e8b5cedf93e912339227405a1ab30ddfc45244cf318ed9254fedfc85
   sources:
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.238-239, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://web.archive.org/web/20110515191344/http://faculty.atu.edu/mfinan/actuarieshall/mainf.pdf"
     - "SOA Exam FM Sample Solutions (rev. Aug 2026), Q 443, solutions PDF pp.115-116, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
@@ -14,6 +14,7 @@ verification:
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, §26 geometric progression, PDF p.238-239, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://web.archive.org/web/20110515191344/http://faculty.atu.edu/mfinan/actuarieshall/mainf.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, §27 Varying Annuity-Due, PDF p.249, 251, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://web.archive.org/web/20110515191344/http://faculty.atu.edu/mfinan/actuarieshall/mainf.pdf"
     - "SOA, Notation and terminology used for Exam FM, p.1-2, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
+    - "Alghamdi, ACTU 371 (King Saud University), Chapter 2: Annuities, Annuities with Terms in Geometric Progression: present values for g ≠ i and g = i, annuity-due, future value, perpetuity for i > g (PDF pp.97-99), read 2027-01-02, sha256:8f8f11da08f1858aae9b2c613448d9def5a89335f820f838a18b6413e5a02fa4 — https://faculty.ksu.edu.sa/sites/default/files/__ACTU371_CH2MN_5.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Geometric Increasing Annuity.md
@@ -25,7 +26,7 @@ A **Geometric Increasing Annuity** is an annuity whose payments grow by the same
 
 If the first payment is made at the end of the first period, the present value of $n$ payments at an effective rate $i \ne g$ per period is
 
-> $$\text{PV} = P\,\frac{1 - \left(\frac{1+g}{1+i}\right)^n}{i - g}$$
+> $$\text{PV} = P\,\frac{1 - \left(\frac{1+g}{1+i}\right)^n}{i - g} \quad \text{for } g \ne i$$
 
 - The formula holds when $g > i$ as well, with the numerator and denominator both negative.
 
@@ -40,7 +41,12 @@ The present value is the sum $P v + P(1+g)v^2 + \cdots + P(1+g)^{n-1}v^n$, a geo
 
 When $g = i$, every payment discounts to $Pv$, so the present value of $n$ payments is
 
-> $$\text{PV} = \frac{nP}{1+i}$$
+> $$
+> \begin{aligned}
+> & \text{PV} = \frac{nP}{1+i} \\
+> & \text{for } g = i
+> \end{aligned}
+> $$
 
 > [!example]- At 4%, what are 10 annual payments worth if they start at $\$5{,}000$ at the end of year 1 and grow 4% a year? {Example}
 > - Each payment discounts to $5{,}000/1.04$.
@@ -60,9 +66,16 @@ Payments that fall by $r$ each period have $g = -r$, and each payment is $(1-r)$
 
 The [[Accumulated Value|accumulated value]] at the last payment, time $n$, is $(1+i)^n$ times the present value. For $i \ne g$ it is
 
-> $$\text{AV} = P\,\frac{(1+i)^n - (1+g)^n}{i - g}$$
+> $$\text{AV} = P\,\frac{(1+i)^n - (1+g)^n}{i - g} \quad \text{for } g \ne i$$
 
-- When $g = i$, the accumulated value is $nP(1+i)^{n-1}$.
+When $g = i$, the accumulated value is
+
+> $$
+> \begin{aligned}
+> & \text{AV} = nP(1+i)^{n-1} \\
+> & \text{for } g = i
+> \end{aligned}
+> $$
 
 > [!example]- Yearly deposits start at $\$1{,}000$ at time 1 and grow 4% a year. At 6%, what are 10 deposits worth at the last one? {Example}
 > - $(1.06)^{10} = 1.790848$ and $(1.04)^{10} = 1.480244$.
@@ -72,7 +85,12 @@ The [[Accumulated Value|accumulated value]] at the last payment, time $n$, is $(
 
 When the first payment is made now, each payment is one period earlier than in the annuity-immediate, so the present value is
 
-> $$\text{PV} = P\,(1+i)\,\frac{1 - \left(\frac{1+g}{1+i}\right)^n}{i - g}$$
+> $$
+> \begin{aligned}
+> & \text{PV} = P\,(1+i)\,\frac{1 - \left(\frac{1+g}{1+i}\right)^n}{i - g} \\
+> & \text{for } g \ne i
+> \end{aligned}
+> $$
 
 > [!example]- If the pension's first $\$20{,}000$ is paid today, what are the 20 payments worth at 7%? {Example}
 > - Each payment is one year earlier, so the present value is $1.07$ times $266{,}633.27$.
@@ -98,7 +116,7 @@ Because $(1+g)v = \frac{1+g}{1+i}$, payments growing at rate $g$ and discounted 
 
 When the payments go on forever and $g < i$, the present value one period before the first payment is
 
-> $$\text{PV} = \frac{P}{i - g}$$
+> $$\text{PV} = \frac{P}{i - g} \quad \text{for } g < i$$
 
 - When payments fall by $r$ each period, the present value is $\frac{P}{i + r}$.
 - When $g \ge i$, the payments' present values do not shrink, and the perpetuity has no finite value.

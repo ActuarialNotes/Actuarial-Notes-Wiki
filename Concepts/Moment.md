@@ -4,7 +4,7 @@ verification:
   confidence: high
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:7b6f70b59e9a89a82162f2005ab52c95140dbbf4e6f2c2705b01e7f8f8ef2085
+  content_hash: sha256:8fab31409d578230d91b6246042db1608670dd6cf16508f731862f56455c93fe
   sources:
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), 4.1 Definitions and Basic Properties of expected value, Extensions: moment about a of order n; raw and central moments; second central moment is the variance, sha256:3228c869ff2a03804690236fc072d1cf7bd9b040855c67156791b50e7d3cfba9 — https://www.randomservices.org/random/expect/Properties.html"
     - "Siegrist (randomservices.org), 4.4 Skewness and Kurtosis, skw(X) = E[((X-mu)/sigma)^3] = (E(X^3) - 3 mu E(X^2) + 2 mu^3)/sigma^3; exponential skw = 2, E(X^n) = n!/r^n; symmetric is unskewed, sha256:45d1ae0c75cf3412cbf7e56ea88b6715cbd7520b581ff1e2808468f3d5b534c2 — https://www.randomservices.org/random/expect/Skew.html"
@@ -18,6 +18,7 @@ verification:
     - "SOA Probability Exam (Exam P) syllabus, January 2027, Topic 2 (moments; beta, exponential, gamma, normal and uniform named, lognormal not) p.3; readings exclude moment generating functions at Wackerly 3.9 and Leemis 3.4 and 6.3, pp.5-7, sha256:252d07fc2b3be499bdee55caaf40f5bd610c2d9593bee2f0428b6614d4e14e2a — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-01-exam-p-syllabus.pdf"
     - "SOA Exam P sample questions, May 2026, full-text search: no moment generating function and no lognormal, sha256:91e8823b1b5b9ba903af0802641e2e58f3be315b24d41f218b39dc6f7e41bbe1 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/questions-solutions/2026-05-exam-p-sample-questions.pdf"
     - "Dawkins, Paul's Online Math Notes (Lamar University), Calculus II, Improper Integrals, fact box 'Convergence of the Integral of 1/x^p': for a > 0 the integral from a to infinity converges if p > 1 and diverges if p <= 1, HTML fetched 2027-01-02, sha256:da87e7dfd2b78c7a7bacbe549f69fff72e6f6cb7f1f48561cfc7b20b5c88300a — https://tutorial.math.lamar.edu/Classes/CalcII/ImproperIntegrals.aspx"
+    - "Dawkins, Calculus II (tutorial.math.lamar.edu), Improper Integrals: ∫ₐ^∞ 1/x^p dx, a > 0, converges for p > 1 and diverges for p ≤ 1, read 2027-01-02, sha256:da87e7dfd2b78c7a7bacbe549f69fff72e6f6cb7f1f48561cfc7b20b5c88300a — https://tutorial.math.lamar.edu/Classes/CalcII/ImproperIntegrals.aspx"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Moment.md
@@ -79,9 +80,9 @@ A positive skewness means a long right tail. Every odd central moment of a symme
 
 ## Moments that do not exist
 
-A moment exists only when its sum or integral converges. The integral of $x^{-k}$ from 1 to $\infty$ converges only when $k > 1$, and its value is then
+A moment exists only when its sum or integral converges. The integral of $x^{-k}$ from 1 to $\infty$ converges only when $k > 1$, and its value is
 
-> $$\int_1^{\infty} x^{-k}\,dx = \frac{1}{k - 1}, \qquad k > 1$$
+> $$\int_1^{\infty} x^{-k}\,dx = \begin{cases} \frac{1}{k - 1} & k > 1 \\ \infty & k \le 1 \end{cases}$$
 
 A heavy-tailed [[Pareto Distribution|Pareto]] with shape $\alpha$ has $E[X^n]$ finite only for $n < \alpha$.
 

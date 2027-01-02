@@ -3800,7 +3800,15 @@
        "page": "Order Statistics",
        "quote": "$$P\\bigl(X_{(n)} \\le x\\bigr) = F_1(x)\\,F_2(x)\\cdots F_n(x)$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Order Statistics",
+      "quote": "the CDF of the maximum is … P(X_{(n)} \\le x) = F_1(x)\\,F_2(x) \\cdots F_n(x)",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     },
     {
      "id": "r4",
@@ -13008,10 +13016,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Order Statistics",
-      "quote": "So the expected k-th order statistic of n i.i.d. exponentials is the sum of the mean gaps, each gap's mean being the individual mean divided by the number still surviving.",
-      "note": "written from Sheffield, MIT OCW 18.440 Lecture 20 slide 15, https://ocw.mit.edu/courses/18-440-probability-and-random-variables-spring-2014/9c364e256bcc2b34ba6dd73025e8bcb2_MIT18_440S14_Lecture20.pdf, and Wikipedia Order statistic (Rényi representation); checked by 2026-10-30T21:37Z/a2ck",
-      "date": "2026-10-30",
-      "run": "g8-exam-mas-i-2026-10-30"
+      "quote": "For $n$ i.i.d. lifetimes with mean $\\theta$, the gaps between failures are independent, with means $\\frac{\\theta}{n}$, $\\frac{\\theta}{n-1}$ and so on, so … E[X_{(k)}] = \\theta\\left(\\frac{1}{n} + \\cdots + \\frac{1}{n-k+1}\\right)",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
      }
     },
     {
@@ -13067,7 +13075,15 @@
        "page": "Independent and Identically Distributed",
        "quote": "the maximum has $P(X_{(n)} \\le x) = F(x)^n$ and the minimum has $P(X_{(1)} > x) = [1 - F(x)]^n$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Order Statistics",
+      "quote": "the CDF of the maximum is … P(X_{(n)} \\le x) = F_1(x)\\,F_2(x) \\cdots F_n(x)",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     },
     {
      "id": "r2",
@@ -18879,7 +18895,15 @@
        "page": "Future Lifetime Random Variable",
        "quote": "$$\\mathring{e}_x = E[T_x] = \\int_0^{\\infty} {}_tp_x\\,dt$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Expected Value",
+      "quote": "$$E[X] = \\int_0^{\\infty} \\big[1 - F(x)\\big]\\,dx \\quad \\text{for } X \\ge 0$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     }
    ],
    "relocated": "relocate-20261113-mas-i"
@@ -19821,7 +19845,15 @@
        "page": "Poisson Superposition",
        "quote": "The merged process inherits independent increments, and a sum of independent Poisson counts is Poisson with the summed mean."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Poisson Distribution",
+      "quote": "If $X_1$ and $X_2$ are independent Poisson counts with means $\\lambda_1$ and $\\lambda_2$, their sum is a Poisson count whose mean is the sum of theirs: … $$X_1 + X_2 \\sim \\text{Poisson}(\\lambda_1 + \\lambda_2)$$",
+      "note": "Same rule, re-quoted after its condition moved into the formula box",
+      "date": "2027-01-02",
+      "run": "riskmas-formula-sheets"
+     }
     },
     {
      "id": "r4",

@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: medium
-  last_checked: 2026-12-28
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:ff3e2d439941cdd0cf83e45c911b1d175aa71d63626198e46ad1a6c0f2725f65
+  content_hash: sha256:7a48dbffa86573b18d8ac12b084a7d1674908ee09df975b8f6ce37b8616c9ea0
   sources:
     - "SOA Probability Exam (Exam P) syllabus, January 2027, Topic 2 outcomes e and f: amount an insurance company pays given deductibles, coinsurance percentages, benefit limits and inflation; moments of the loss and payment random variables (PDF p.3); 'Risk and Insurance' concepts expected (PDF pp.1, 7), sha256:252d07fc2b3be499bdee55caaf40f5bd610c2d9593bee2f0428b6614d4e14e2a — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-01-exam-p-syllabus.pdf"
     - "Anderson & Brown, Risk and Insurance (SOA study note P-21-05), policyholder or designated beneficiary, premiums (PDF pp.2-3); losses reasonably independent, stores in one area against fire (PDF p.6); §VI coinsurance, deductibles: 500 deductible, 2000 loss pays 1500, reasons incl. expense, premium savings, incentive to prevent losses (PDF p.7); benefit limits: upper bound on how much the insurer will pay for any loss; health policy 80% of the lesser of 5000 and cost, 6000 -> 4000; maximum claim payment 12,500 (PDF pp.8-9), sha256:1cb44e7f9ee240a9a0597a89dbf3a055ab70d07a8739132c75440051ee655922 — https://www.soa.org/globalassets/assets/files/edu/P-21-05.pdf"
@@ -15,6 +15,7 @@ verification:
     - "Valdez, STT 456 Policy Values slides (MSU, 2015), future loss random variable L_t = PVFB_t - PVFP_t; policy value tV = E[L_t] (PDF p.6), sha256:3ace4861349a3e83d119f5e4b1490970d1fc3dc70409fc2213e0584b1c255a5f — https://users.math.msu.edu/users/valdezea/stt456s15/STT456Weeks2to4-S2015.pdf"
     - "Hartman, Stat 344 Chapter 6 slides (BYU), equivalence principle: EPV of benefits equals EPV of premiums (PDF pp.5-7), sha256:b7bfa80a3eaef1aa9c7b1418eb85c4e8a534c63b059ef057b1495587668cbfe8 — https://hartman.byu.edu/docs/344Files/Stat344_Chapter6.pdf"
     - "SOA Probability Exam (Exam P) syllabus, November 2026, Topic 2 outcome: amount an insurer pays given policy information incl. deductibles, coinsurance percentages, benefit limits, inflation (PDF p.3); Topic 3 Multivariate Random Variables outcomes (PDF p.4), sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
+    - "Frees et al., Loss Data Analytics (open text), §3.4.1 F_{Y^L}(y) = F_X(y + d) under a deductible; §3.4.3 Y^L = α(X − d) above the deductible, read 2027-01-02, sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Loss Random Variable.md
@@ -76,9 +77,14 @@ It is also the area under the survival function above the deductible:
 
 A question about the payment becomes a question about the loss. Under a deductible $d$ and a coinsurance percentage $\alpha$, the payment exceeds $t$ exactly when the loss exceeds $d + t/\alpha$:
 
-> $$P(Y > t) = P\!\left(X > d + \frac{t}{\alpha}\right)$$
+> $$
+> \begin{aligned}
+> & P\big(\alpha(X - d)_+ > t\big) = P\!\left(X > d + \frac{t}{\alpha}\right) \\
+> & \text{for } t \ge 0
+> \end{aligned}
+> $$
 
-- $Y = \alpha(X - d)_+$ is the payment.
+- $\alpha(X - d)_+$ is the payment, with no limit on it.
 
 > [!example]- What is the probability that the payment on a loss exceeds 1,500? {Example}
 > Losses are exponential with mean 2,000. A policy has a deductible of 250 and pays 75% of the excess.

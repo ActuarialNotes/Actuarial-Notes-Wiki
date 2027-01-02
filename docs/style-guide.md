@@ -1309,6 +1309,10 @@ Built with Phase D (`docs/redesign-spec.md` §7), in `components/learn/`:
   outlined control; it opens Learning Progress.
 - **The Practice button** (`PracticeButton.tsx`): the screen's filled action, 58px on a page
   and 52px in the reader's foot, with a count set lighter beside its label.
+- **The read mark** (`ReadMark.tsx`): a disc filled with the correct answer's green, its tick in
+  the ground colour, for a concept whose Comprehension Check the reader got right. Right answers
+  earn it, so it takes their green. After the concept's name on its own page (24px; never in the reader's header), on its pill (18px), in the
+  foot (28px) and at the end of the check (80px).
 - **A labelled header button** (`LABELLED_HEADER_BUTTON` in `ExamSyllabusButton.tsx`): 44px,
   outlined in the text colour, an icon and its words.
 - **Example and trap cards** (`MarkdownCallout.tsx`) are outlines on every surface: the
@@ -1482,7 +1486,8 @@ rest scrolls, so it is never a scroll away (2026-12-14). Two pieces, one shape:
   `StartPopup` is the same shape.
 
 What goes in it: the filled button, then at most one outlined one under it (a source sheet's
-Cancel). Nothing else but a line of 13–15px text that belongs to the button
+Cancel). A concept is the one exception: its **Check** is outlined and to the left of Practice, on
+the same line, and shrinks to the read mark once the page is read. Nothing else but a line of 13–15px text that belongs to the button
 (the Analytics "…first" line).
 
 Where it is used: the concept page, a tool's page and the exam page (**Practice**: on the exam

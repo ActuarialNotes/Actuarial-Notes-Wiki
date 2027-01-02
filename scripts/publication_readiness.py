@@ -70,12 +70,14 @@ Usage:
 `--hold` is the promise kept (docs/content-plan.md, Phase 1). An exam marked
 `ready` has passed every gate once; the structural gates (G2 written, G3
 specific, G6 questions) are a fact about the vault's pages, links and bank, so a
-PR that breaks one on a ready exam fails. The fact-check gates (G1, G4, G5, G7)
-and G8 — which an exam promoted before G8 existed has never been held to, and
-which a reworded question re-opens until the model check is run on it again —
-move with every edit — any edit makes a file `stale` (P4), and the record is
-repaired, not authored, in CI — so they are printed as warnings, the re-check a
-ready exam is now owed. A beta exam below the development → beta bar (G2, G3,
+PR that breaks one on a ready exam fails. So is one part of G8, the **quote
+guard**: a passage the answerability record quotes for a ready exam that is no
+longer on its page fails the PR, which re-finds it (`answerability_lib.py
+relocate`, then `resolve`) or puts it back. The rest of G8 (a reworded question
+waits for the model check, which CI can't run) and the fact-check gates (G1, G4,
+G5, G7) move with every edit — any edit makes a file `stale` (P4), and the record
+is repaired, not authored, in CI — so they are printed as warnings, the re-check
+a ready exam is now owed. A beta exam below the development → beta bar (G2, G3,
 G6) is a warning too: it is the worklist, not a regression.
 
 The beta bar is held the same way. An exam that was in development at `--base` and
@@ -108,6 +110,7 @@ import verify_lib as V  # noqa: E402
 REPO_ROOT = Path(VL.REPO_ROOT)
 STUB_WORDS = 100        # find_concept_gaps.STUB_WORDS
 BETA_QUESTIONS = 3      # B3: points to Level 3, at one a question (quiz/src/lib/masteryCredit.ts)
+QUOTES_SHOWN = 10       # the quote guard: lost passages listed per page
 MAX_ITEMS = 2           # G3: more renamed links than this to one concept page is a catch-all
 
 GATES = ("page", "written", "specific", "checked", "sources", "questions", "bank", "answerable")
@@ -599,13 +602,43 @@ def detail(r: dict) -> str:
     return "\n".join(out)
 
 
+def lost_quotes(r: dict) -> list[str]:
+    """The quote guard's error for one ready exam, as at most one message: each passage its answerability
+    record quotes that no page holds any more, by the page it was on, and how to close it."""
+    gone = [i for i in (r.get("answerability") or {}).get("open") or [] if i["state"] == "gone"]
+    if not gone:
+        return []
+    by: dict[str, list[dict]] = defaultdict(list)
+    for item in gone:
+        by[item["lost"][0]["page"]].append(item)
+    out = [f"{r['exam']} is ready but {len(gone)} passage(s) its questions rely on are no longer on their page:"]
+    for page, items in sorted(by.items()):
+        out.append(f"  {page}")
+        for item in items[:QUOTES_SHOWN]:
+            quote = " ".join(item["lost"][0]["quote"].split())
+            out.append(f"    {item['item']}: “{quote[:160]}{'…' if len(quote) > 160 else ''}”")
+        if len(items) > QUOTES_SHOWN:
+            out.append(f"    and {len(items) - QUOTES_SHOWN} more")
+    cli = "python3 scripts/answerability_lib.py"
+    out += ["  Put the passage back, or find it again in this PR:",
+            f"    {cli} relocate --exam {r['wiki_id']} --apply   # records the safe ones, lists the rest",
+            f"    {cli} resolve --exam {r['wiki_id']} --item <item> --page <page> --quote <passage> --note <why>"]
+    return ["\n".join(out)]
+
+
 def hold(results: list[dict]) -> tuple[list[str], list[str]]:
-    """Errors (a ready exam failing a structural gate) and warnings, for `--hold`."""
+    """Errors (a ready exam failing a structural gate, or the quote guard) and warnings, for `--hold`."""
     errors: list[str] = []
     warnings: list[str] = []
     for r in results:
         failing = [g for g in GATES if r["failing"][g]]
         if r["status"] == "ready":
+            lost = lost_quotes(r)
+            errors += lost
+            a = r.get("answerability") or {}
+            if lost and not (a["not_checked"] or a["changed"] or a["errors"]
+                             or any(i["state"] != "gone" for i in a["open"])):
+                failing.remove("answerable")    # the error says all of it
             for g in failing:
                 (errors if g in STRUCTURAL else warnings).append(
                     f"{r['exam']} is ready but fails {GATE_LABELS[g]} (--exam {r['wiki_id']} lists the items)")
@@ -623,7 +656,8 @@ def main() -> int:
     ap.add_argument("--check", metavar="EXAM", help="exit 1 unless EXAM passes every gate")
     ap.add_argument("--json", metavar="PATH", help="write the full assessment as JSON")
     ap.add_argument("--hold", action="store_true",
-                    help="exit 1 if a ready exam fails a structural gate (G2, G3, G6); warn on the rest")
+                    help="exit 1 if a ready exam fails a structural gate (G2, G3, G6) or has lost a passage its "
+                         "answerability record quotes; warn on the rest")
     ap.add_argument("--base", metavar="REF",
                     help="with --hold: an exam in development at this git ref and not now must pass the beta bar")
     ap.add_argument("--beta", metavar="EXAM", nargs="?", const="all",

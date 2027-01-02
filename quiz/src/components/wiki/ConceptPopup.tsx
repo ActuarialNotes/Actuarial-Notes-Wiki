@@ -23,6 +23,7 @@ import { CheckMark } from '@/components/CheckMark'
 import { cn } from '@/lib/utils'
 import { INK_MENU, INK_MENU_ICON, inkChevron, inkMenuItem, inkTrigger } from '@/components/ui/ink'
 import { PracticeButton } from '@/components/learn/PracticeButton'
+import { useComprehensionCheck } from '@/hooks/useComprehensionCheck'
 import { ResourceCopyAction } from '@/components/wiki/ResourceMetaCard'
 import type { ResourceMeta } from '@/lib/resourceMeta'
 import { useConceptQuestionCount } from '@/hooks/usePractice'
@@ -194,6 +195,8 @@ export function ConceptPopup({ fallback = false, noPractice = false }: {
       if (readingPdf) return
       // A concept's practice open over the popup has the keys too.
       if (usePracticeOverlay.getState().target) return
+      // So does its Comprehension Check.
+      if (checkOpenRef.current) return
       // Esc unwinds one layer at a time: the page just opened, then focus mode,
       // then the popup — so a link followed by mistake costs one key, not the
       // whole reading position.
@@ -288,6 +291,16 @@ export function ConceptPopup({ fallback = false, noPractice = false }: {
   // The concept the foot's Practice is about: the open page, when it is one.
   const practiceConcept = open && !noPractice && activePage?.kind === 'concept' ? activePage.name : null
   const practiceCount = useConceptQuestionCount(practiceConcept)
+  // Beside it, the concept's Comprehension Check. The quiz's reader has it too:
+  // it opens over the page and leaves nothing.
+  const check = useComprehensionCheck(open && activePage?.kind === 'concept' ? activePage.name : null, {
+    size: 'foot',
+    practice: practiceConcept && practiceCount ? close => (
+      <PracticeButton to={conceptPracticeUrl(practiceConcept)} concept={practiceConcept} onClick={close}>Practice</PracticeButton>
+    ) : null,
+  })
+  const checkOpenRef = useRef(false)
+  checkOpenRef.current = check.open
 
   if (!open || !current || !activePage) return null
 
@@ -437,7 +450,7 @@ export function ConceptPopup({ fallback = false, noPractice = false }: {
       size="foot"
       to={conceptPracticeUrl(practiceConcept)}
       concept={practiceConcept}
-      className="w-full"
+      className={cn('w-full', check.button && 'flex-1 px-3 max-[359px]:[&>svg]:hidden')}
     >
       Practice
     </PracticeButton>
@@ -448,7 +461,7 @@ export function ConceptPopup({ fallback = false, noPractice = false }: {
   const copyAction = !practice && resourceMeta && activePage.kind === 'resource' ? (
     <ResourceCopyAction meta={resourceMeta} onReadPdf={openPdfFrom(pageIndex)} main />
   ) : null
-  const footAction = practice ?? copyAction
+  const footAction = check.button ? <>{check.button}{practice}</> : practice ?? copyAction
 
   return (
     <aside
@@ -551,7 +564,8 @@ export function ConceptPopup({ fallback = false, noPractice = false }: {
           {showFooterPicker && footAction && (
             <div className="flex shrink-0 justify-center pt-1">{picker}</div>
           )}
-          {/* The foot (docs/redesign-spec.md §4.2): Previous, Practice this, Next. A
+          {check.sheet}
+          {/* The foot (docs/redesign-spec.md §4.2): Previous, Check, Practice, Next. A
               concept ends the same way here as on its own page; a resource puts its
               Read PDF or Get a copy there. */}
           <div className="flex shrink-0 items-center gap-2.5 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
@@ -566,7 +580,7 @@ export function ConceptPopup({ fallback = false, noPractice = false }: {
             >
               <ChevronLeft className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
             </button>
-            <div className="flex min-w-0 flex-1 justify-center">
+            <div className="flex min-w-0 flex-1 justify-center gap-2.5">
               {footAction ?? (showFooterPicker ? picker : null)}
             </div>
             <button

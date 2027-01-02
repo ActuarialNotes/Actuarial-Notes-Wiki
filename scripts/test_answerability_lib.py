@@ -181,7 +181,18 @@ class GateTests(unittest.TestCase):
 
     def test_a_deleted_passage_reopens_its_item(self):
         (self.v.root / "Concepts/Buhlmann Credibility.md").write_text("Rewritten.\n", encoding="utf-8")
+        r = self.assess()
+        self.assertIn(("t-1:r2", "gone"), {(i["item"], i["state"]) for i in r["open"]})
+        item = next(i for i in r["open"] if i["state"] == "gone")
+        self.assertEqual(item["lost"], [{"page": "Buhlmann Credibility", "quote": "is the ratio EPV / VHM"}])
+        self.assertTrue(any("(was on Buhlmann Credibility)" in line for line in al.describe(r)))
+
+    def test_a_deleted_page_loses_its_passages_and_a_second_place_keeps_the_item(self):
+        (self.v.root / "Concepts/Buhlmann Credibility.md").unlink()
         self.assertIn(("t-1:r2", "gone"), {(i["item"], i["state"]) for i in self.assess()["open"]})
+        self.record["questions"]["t-1"]["requirements"][1]["places"].append(
+            {"page": "Loss Ratio", "quote": "incurred losses divided by earned premium"})
+        self.assertNotIn("t-1:r2", {i["item"] for i in self.assess()["open"]})
 
     def test_a_dropped_link_takes_the_page_out_of_reach(self):
         (self.v.root / "Concepts/Credibility Weight.md").write_text(PAGE, encoding="utf-8")

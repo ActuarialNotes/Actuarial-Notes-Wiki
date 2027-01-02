@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
-  NO_FILTER, choicesIn, companyCounts, countryWithoutPostings, filterCounts, filterJobs, regionCounts, regionName, regionOf, filterLabel, groupPlaces, hostOf, jobCities, jobsIn, parseJobsFeed, parseTags, postedLabel, postingFrom,
+  NO_FILTER, applyPlace, choicesIn, companyCounts, countryWithoutPostings, filterCounts, filterJobs, regionCounts, regionName, regionOf, filterLabel, groupPlaces, hostOf, jobCities, jobsIn, parseJobsFeed, parseTags, postedLabel, postingFrom,
   placeCountries, placesCountry, postingsCount, remoteJobs, readJobFilter, servesCountry, tagGroups, tagPieces, unplacedJobs, visiblePlaces, writeJobFilter,
   type JobPlace, type JobPosting,
 } from './jobs'
@@ -80,6 +80,20 @@ describe('groupPlaces', () => {
   })
 })
 
+
+describe('applyPlace', () => {
+  const at = (url: string, employer: string | null) => applyPlace({ url, employer })
+  it('names the host while it fits the button', () => {
+    expect(at('https://careers.ey.com/job/1', 'EY')).toBe('careers.ey.com')
+    expect(at('https://www.eamesconsulting.com/jobs/1', null)).toBe('eamesconsulting.com')
+  })
+  it('says whose site it is when the host is too long', () => {
+    expect(at('https://fa-errt-saasfaprod1.fa.ocs.oraclecloud.com/x', 'SCOR')).toBe('SCOR’s site')
+    expect(at('https://travelers.wd5.myworkdayjobs.com/x', 'Travelers')).toBe('Travelers’ site')
+    expect(at('https://careers.bluecrossmn.com/x', 'Blue Cross and Blue Shield of Minnesota')).toBe('the company’s site')
+    expect(at('https://a-very-long-recruiter-host.example.com/x', null)).toBe('the posting’s site')
+  })
+})
 
 describe('hostOf', () => {
   it('names the host', () => expect(hostOf('https://www.dwsimpson.com/jobs')).toBe('dwsimpson.com'))

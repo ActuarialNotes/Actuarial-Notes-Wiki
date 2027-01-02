@@ -288,7 +288,7 @@ foot, the search is a button at the top right, and the reader's city is chosen a
 - A row opens the **posting** in the list's place (`?job=<id>`, so Back closes it and it can be
   shared): the logo and title (no city photo: that is the city's, on the globe), its facts as one
   outlined list (where, level, practice area, exams, credentials, posted), *Make a resume for this
-  job*, and the way out as the one filled button at the foot, **Apply on <host>**. After it is
+  job*, and the way out as the one filled button at the foot, **Apply on <host>** (a host too long for the button is said as whose site it is, "Apply on SCOR’s site": `applyPlace`). After it is
   pressed the foot asks **Did you apply?**: Yes puts the posting under Applied, Not yet saves it.
   Nothing on the page is more than the feed keeps. **Neither a row nor a posting says how many exams
   the reader has to go** (the Your exams card and the fit line, removed 2027-01-02: the count was

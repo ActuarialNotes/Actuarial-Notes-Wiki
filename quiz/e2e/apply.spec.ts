@@ -349,6 +349,21 @@ test.describe('apply', () => {
     await expect(page).not.toHaveURL(/area=/)
   })
 
+  test('Jobs fits the way out of a posting to its button', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 })
+    const long = { ...JOBS_FEED.jobs[2], id: 'long', employer: 'SCOR', url: 'https://fa-errt-saasfaprod1.fa.ocs.oraclecloud.com/job/1' }
+    const longer = { ...long, id: 'longer', employer: 'Blue Cross and Blue Shield of Minnesota' }
+    await page.route('**/api/jobs-feed', route => route.fulfill({ json: { ...JOBS_FEED, jobs: [long, longer] } }))
+    for (const [id, words] of [['long', 'Apply on SCOR’s site'], ['longer', 'Apply on the company’s site']]) {
+      await page.goto(`/apply/jobs?job=${id}`)
+      const label = page.getByTestId('job-posting-link').locator('span')
+      await expect(label).toHaveText(words)
+      expect(await label.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+      // The address itself is still said in full above it.
+      await expect(page.getByTestId('job-detail')).toContainText('fa-errt-saasfaprod1.fa.ocs.oraclecloud.com')
+    }
+  })
+
   test('Jobs counts a posting with no city as remote', async ({ page }) => {
     const country = { id: 'f', title: 'Director, Actuary', employer: 'Pie Insurance', source: 'greenhouse', url: 'https://boards.greenhouse.io/pie/6', posted: '2026-12-18', location: 'United States', places: [], remote: false, tags: { level: 'experienced', area: 'pc' } }
     await page.route('**/api/jobs-feed', route => route.fulfill({ json: { ...JOBS_FEED, jobs: [...JOBS_FEED.jobs, country] } }))

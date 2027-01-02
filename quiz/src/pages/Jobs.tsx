@@ -56,7 +56,7 @@ import { EXAM_BODIES } from '@/lib/questionPublisher'
 import { wikiRoute } from '@/lib/wikiRoutes'
 import { cityPhoto, photoCredit, postingLogo, type JobCityPhoto } from '@/lib/jobMedia'
 import {
-  AREA_LABEL, LEVEL_LABEL, choicesIn, companyCounts, filterCounts, filterJobs, filterLabel, groupPlaces, hostOf, isRemote, jobCities, jobsIn,
+  AREA_LABEL, LEVEL_LABEL, applyPlace, choicesIn, companyCounts, filterCounts, filterJobs, filterLabel, groupPlaces, hostOf, isRemote, jobCities, jobsIn,
   placeCountries, placesCountry, postedLabel, placeInRegion, regionCounts, postingFrom, postingsCount, readJobFilter, tagGroups, visiblePlaces, writeJobFilter, countryWithoutPostings, remoteJobs,
   type JobArea, type JobFilter, type JobLevel, type JobPosting, type JobSource, type TagKind, type TagPiece,
 } from '@/lib/jobs'
@@ -717,6 +717,7 @@ function PostingDetail({ job, sources, status, gone, backLabel, onBack, onSave, 
   const asks = gone ? [] : tagGroups(job.tags)
   const posted = postedLabel(job.posted, now).replace(/^Posted /, '')
   const host = hostOf(job.url)
+  const place = applyPlace(job)
   return (
     <div className="flex min-h-0 flex-1 flex-col" data-testid="job-detail">
       <div className="flex shrink-0 items-center justify-between px-2 pt-1">
@@ -774,11 +775,11 @@ function PostingDetail({ job, sources, status, gone, backLabel, onBack, onSave, 
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => { if (status !== 'applied') setAsk(true) }}
-          className={buttonVariants({ size: 'main', className: 'w-full gap-2' })}
+          className={cn(buttonVariants({ size: 'main' }), 'w-full gap-2 px-4')}
           data-testid="job-posting-link"
         >
-          {status === 'applied' ? `Open on ${host}` : `Apply on ${host}`}
-          <ExternalLink className="h-4 w-4" aria-hidden />
+          <span className="min-w-0 truncate">{status === 'applied' ? `Open on ${place}` : `Apply on ${place}`}</span>
+          <ExternalLink className="h-4 w-4 shrink-0" aria-hidden />
         </a>
       </div>
     </div>

@@ -340,6 +340,22 @@ export function postingFrom(job: Pick<JobPosting, 'employer' | 'source'>, source
   return name ? `Through ${name}` : ''
 }
 
+/** The most characters a posting's button has room for after "Apply on", on the narrowest phone. */
+const APPLY_ROOM = 19
+
+/**
+ * Where a posting's button goes, short enough to fit it: the host, or, when
+ * that is too long (an employer's page on Oracle or Workday), whose site it is.
+ * "careers.ey.com", "SCOR’s site", "the company’s site".
+ */
+export function applyPlace(job: Pick<JobPosting, 'employer' | 'url'>): string {
+  const host = hostOf(job.url)
+  if (host.length <= APPLY_ROOM) return host
+  if (!job.employer) return 'the posting’s site'
+  const own = `${job.employer}${/s$/i.test(job.employer) ? '’' : '’s'} site`
+  return own.length <= APPLY_ROOM ? own : 'the company’s site'
+}
+
 /**
  * The Jobs count once the postings are in: every posting, the same number the
  * filter's Show button gives, then the cities the map marks and how many are

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { ChevronDown, ChevronLeft, ChevronRight, Loader2, X } from 'lucide-react'
 import { useBack } from '@/hooks/useBack'
@@ -39,6 +39,7 @@ import { planBonusClaimed } from '@/lib/planBonus'
 import { useSubscription } from '@/hooks/useSubscription'
 import { PracticeExamDebrief } from '@/components/session/PracticeExamDebrief'
 import { GuestSavePrompt } from '@/components/GuestSavePrompt'
+import { PLACEMENT_PARAM } from '@/lib/placement'
 import { markGuestSavePromptAsked, readGuestSavePromptAsked, shouldAskGuestToSave } from '@/lib/guestSavePrompt'
 import { ANSWER_LABEL, type AnswerState } from '@/lib/answerState'
 import { MASTERY_LABEL } from '@/lib/masteryBadge'
@@ -85,6 +86,9 @@ import { QUIZ_HISTORY_PATH } from '@/lib/quizHistory'
 import { FIX_PARAM } from '@/lib/sessionSteps'
 import { markConceptReturn, practisedConceptOn, sessionStore } from '@/lib/conceptReturn'
 import { PRACTISE_PARAM } from '@/lib/masteryCredit'
+
+// Lazy, so the add-exam code stays out of the results' chunk.
+const ExamDateAsk = lazy(() => import('@/components/question/ExamDateAsk'))
 
 // Shared "quiz these exact questions" seam (same key RecentMistakesCard and
 // MasteryAnalyticsCard write) — keeps the retry URL small for a long miss list.
@@ -236,6 +240,10 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
   const [celebrationsDone, setCelebrationsDone] = useState(false)
   // Your concepts has played (or has nothing to play): the syllabus counts next.
   const [conceptsPlayed, setConceptsPlayed] = useState(false)
+  // After a placement test's question: the exam date first, then the account.
+  const placed = !past && searchParams.get(PLACEMENT_PARAM) === '1'
+  const [dateAsked, setDateAsked] = useState(false)
+  const onDateAsked = useCallback(() => setDateAsked(true), [])
   const [guestSaveAsked, setGuestSaveAsked] = useState(() => readGuestSavePromptAsked())
 
   useEffect(() => {
@@ -442,6 +450,7 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
   const showLevelUpCeremony = hasCeremony && !levelUpsDone
   const celebrationsReady = !hasCeremony || levelUpsDone
   const showGuestSavePrompt = !past && !unscored && celebrationsReady && celebrationsDone
+    && (!placed || !syllabus || dateAsked)
     && shouldAskGuestToSave({
       authLoading,
       signedIn: !!user,
@@ -632,6 +641,12 @@ export default function Review({ past }: { past?: PastResultsView } = {}) {
             ))}
         </ul>
       </section>
+
+      {placed && syllabus && (
+        <Suspense fallback={null}>
+          <ExamDateAsk page={syllabus} surface="placement" onDone={onDateAsked} />
+        </Suspense>
+      )}
 
       {/* A Practice Exam's debrief: the estimated grade, and each section's points and time. */}
       {session.mode === 'mock-exam' && !subscriptionLoading && (

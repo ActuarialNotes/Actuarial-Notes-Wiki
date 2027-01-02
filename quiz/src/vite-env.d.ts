@@ -202,6 +202,12 @@ declare module 'virtual:comprehension-checks' {
   export default checks
 }
 
+declare module 'virtual:placement-questions' {
+  /** An exam's progress key → its placement test's question files (lib/placement.ts). */
+  const questions: Record<string, string[]>
+  export default questions
+}
+
 declare module 'virtual:comprehension-questions' {
   /** A concept's lowercased name → the folder that holds its questions. */
   export const index: Record<string, string>

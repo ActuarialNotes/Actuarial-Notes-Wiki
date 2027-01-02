@@ -22,7 +22,7 @@ paths:
   concept once per objective under the first line that names it, the set `parseExamSyllabus`
   counts (`examPage.test.ts` holds every exam page to it) — with `components/learn/ObjectiveCard.tsx`
   (one open at a time; its **Practice** is the page's held foot), the labelled **Official syllabus**
-  and **Dates and fees** buttons (the sitting picker is in that panel), and foot rows for
+  and **Dates and fees** buttons (the sitting picker is in that panel) with the **Formula sheet** button under them, and foot rows for
   Readings (the Source Material shelf), the page's other notes and Fact Check; **About the exam** is a row above the objectives. **A pill opens the
   concept in the concept popup**, over the exam page, never by navigating; the open concept's
   pill is filled and the walk opens the objective that holds it. The popup's foot is Previous,

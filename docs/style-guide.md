@@ -1893,9 +1893,11 @@ black and at full contrast; filled cards are fine everywhere.*
   pinned to its top edge, so a taller cover shows the same picture and more of it.
 - **An exam's page opens on its cover too** (`pages/wiki/WikiExam.tsx`): the top
   row (on a phone), the title, the subject and size lines, the syllabus bar and the Official syllabus and
-  Dates and fees buttons (glass, `.cover-actions`) are all over the picture, in that exam's own
+  Dates and fees buttons, with the Formula sheet's full-width button in the same style under them
+  (glass, `.cover-actions`), are all over the picture, in that exam's own
   colour and design. It is the same cover grown taller, so coming from another place it stays
   put and shows more of the picture, and from Study Guides it grows down into it (`open`, §9.1).
+  Down the page there are two gaps: 20px between groups, 10px inside one (the buttons, the cards).
 - **The Quiz screen opens the same way** (`components/practice/QuizCover.tsx`, 2026-12-29, the
   maintainer's request): the Beta line, then the cover with the top row, *Quiz*, the number of
   questions and a glass **Question bank** button, which was the Info tool in the top row and cut

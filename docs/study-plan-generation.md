@@ -53,9 +53,26 @@ Each is drawn by `PlanStepSheet` (`components/today/PlanSheet.tsx`), the steps o
 `components/switcher/AddExamFlow.tsx` with a Save button; Back returns to Your plan. Today's
 exam-date button opens the same date step. Below the rows, **Refresh plan** builds the plan
 again with the same settings, from the reader's levels as they are now (`regenerate` in
-`hooks/useStudyPlan.ts`: every cache skipped). Refreshing, or saving any setting, then plays
-the rebuilt plan forming (`PlanRefreshSheet`, the `PlanForming` screen Add an exam ends on).
+`hooks/useStudyPlan.ts`: every cache skipped), then plays the rebuilt plan forming
+(`PlanRefreshSheet`, the `PlanForming` screen Add an exam ends on).
 Concepts already levelled up today stay at the top of today's list, as on any rebuild.
+
+### Asked before it is saved
+
+Changing a setting a paid plan is built from opens **Regenerate your study plan?**
+(`components/switcher/PlanChangeSheet.tsx`), which lists each setting that would change, the old
+value and the new one. **Regenerate study plan** saves the change, builds the plan and plays it
+forming; **Undo change** saves nothing, and so does closing the popup. Nothing is written before the
+answer, so undoing leaves the plan, its line and today's concepts exactly as they were. Saving the
+same answer again asks nothing.
+
+Every screen that changes one goes through `hooks/useChangePlan.ts`: Your plan's four rows and the
+exam-date button on Today, **Change date** in the exam switcher, the exam's sheet in Settings, and the
+sitting menu in an exam page's *Dates and fees*. A new screen that changes one must use it too. The
+rules are `lib/planChange.ts` (pure, tested); the popups are mounted once, by `PlanChangeHost`. A new
+exam date that overtakes the ready date clears it, and the popup lists that as well. Not asked: a
+reader without Pro, who has no plan to regenerate; a first date given to Today's *When is your
+exam?* card; and Add an exam, which builds its plan at the end of its own steps.
 
 ### The plan calendar
 

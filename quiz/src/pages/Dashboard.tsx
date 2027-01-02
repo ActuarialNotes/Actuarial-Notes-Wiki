@@ -49,6 +49,9 @@ import { useDailyPlanBonus } from '@/hooks/useDailyPlanBonus'
 import { useIsMobile } from '@/hooks/useIsMobile'
 import { useProgress } from '@/hooks/useProgress'
 import { useReadinessDelta } from '@/hooks/useReadinessDelta'
+import { useChangePlan } from '@/hooks/useChangePlan'
+import { usePlanChange } from '@/stores/planChange'
+import type { PlanEdit } from '@/lib/planChange'
 import { useStudyPlan } from '@/hooks/useStudyPlan'
 import { useSubscription } from '@/hooks/useSubscription'
 import { useTodayAnsweredQuestions } from '@/hooks/useTodayAnsweredQuestions'
@@ -120,7 +123,9 @@ export default function Dashboard() {
   const location = useLocation()
   const { user, loading: authLoading } = useAuth()
   const { sessions } = useProgress()
-  const { targetDates, progress: examProgress, updateTargetDate, examRows, saveExamRows } = useExamProgress()
+  const { targetDates, progress: examProgress, examRows, saveExamRows } = useExamProgress()
+  const changePlan = useChangePlan()
+  const askingPlan = usePlanChange(st => st.ask !== null)
   const { records: masteryRecords, loading: masteryLoading, refresh: refreshMastery } = useConceptMastery()
   const { isPro, loading: subscriptionLoading, refresh: refreshSubscription } = useSubscription()
   const exam = useExamInFocus()
@@ -254,7 +259,7 @@ export default function Dashboard() {
   }, [exams])
 
   // ── The plan, the record, the session ─────────────────────────────────────
-  const { plan: computedPlan, config: planConfig, loading: planLoading, updateConfig: updatePlanConfig, regenerate: regeneratePlan } =
+  const { plan: computedPlan, config: planConfig, loading: planLoading, regenerate: regeneratePlan } =
     useStudyPlan(activeSyllabus, masteryRecords, targetDate, masteryLoading)
   // Pacing to the exam date is what Pro buys (R1). A free reader has a session
   // every day and no plan behind it.
@@ -462,14 +467,19 @@ export default function Dashboard() {
     setPlanStepError(null)
     setPlanStep({ step: step === 'ready' && !targetDate ? 'date' : step, fromSheet })
   }
-  // A setting saved: the plan is built again and, for a paid plan, plays forming.
-  const rebuildPlan = () => {
-    setPlanStep(null)
-    regeneratePlan()
-    if (plan) {
-      setRefreshedFrom(computedPlan)
-      setPlanPanel('refresh')
+  // A setting chosen: a reader with a plan is asked first (useChangePlan), and
+  // the plan step or sheet underneath waits for the answer. Undone, it goes back
+  // to where the setting was opened from.
+  const changeSetting = async (edit: PlanEdit, fromSheet: boolean) => {
+    if (!activeKey) return
+    setPlanStepError(null)
+    const outcome = await changePlan(activeKey, edit)
+    if (outcome === 'failed') {
+      setPlanStepError("The date wasn't saved. Check your connection and try again.")
+      return
     }
+    setPlanStep(null)
+    setPlanPanel(outcome === 'kept' && fromSheet ? 'plan' : null)
   }
 
   // ── Study vacation: the days a paid plan keeps free ───────────────────────
@@ -936,7 +946,7 @@ export default function Dashboard() {
         onClose={() => setLengthOpen(false)}
       />
     )}
-    {planStep && activeSyllabus && activeKey && (
+    {!askingPlan && planStep && activeSyllabus && activeKey && (
       <PlanStepSheet
         step={planStep.step}
         exam={{ examId: activeSyllabus.examId, key: activeKey, name: activeSyllabus.examLabel }}
@@ -945,22 +955,12 @@ export default function Dashboard() {
         error={planStepError}
         onBack={planStep.fromSheet ? () => { setPlanStep(null); setPlanPanel('plan') } : undefined}
         onClose={() => setPlanStep(null)}
-        onExamDate={async date => {
-          if (!await updateTargetDate(activeKey, date)) {
-            setPlanStepError("The date wasn't saved. Check your connection and try again.")
-            return
-          }
-          // A ready date on or after the new exam date no longer means anything.
-          if (planConfig.targetReadyDate && (!date || planConfig.targetReadyDate >= date)) {
-            updatePlanConfig({ targetReadyDate: null })
-          }
-          rebuildPlan()
-        }}
-        onReadyDate={date => { updatePlanConfig({ targetReadyDate: date }); rebuildPlan() }}
-        onOrder={order => { updatePlanConfig({ targetStrengthLevel: order }); rebuildPlan() }}
+        onExamDate={examDate => changeSetting({ examDate }, planStep.fromSheet)}
+        onReadyDate={date => void changeSetting({ config: { targetReadyDate: date } }, planStep.fromSheet)}
+        onOrder={order => void changeSetting({ config: { targetStrengthLevel: order } }, planStep.fromSheet)}
       />
     )}
-    {planPanel === 'plan' && activeSyllabus && (
+    {!askingPlan && planPanel === 'plan' && activeSyllabus && (
       <PlanSheet
         examLabel={activeSyllabus.examLabel}
         config={planConfig}
@@ -997,12 +997,12 @@ export default function Dashboard() {
         onDone={() => { closePopup(); setPlanPanel(null) }}
       />
     )}
-    {planPanel === 'vacation' && (
+    {!askingPlan && planPanel === 'vacation' && (
       <VacationSheet
         config={planConfig}
         today={today}
         lastDay={targetDate ?? addDays(today, 365)}
-        onSave={next => { updatePlanConfig(next); regeneratePlan() }}
+        onSave={next => void changeSetting({ config: next }, true)}
         onClose={() => setPlanPanel('plan')}
       />
     )}

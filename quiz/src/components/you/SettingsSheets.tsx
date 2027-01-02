@@ -4,6 +4,7 @@
 import { useId, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from 'react'
 import { Copy, Download, SunMoon } from 'lucide-react'
 import { useSoundEffects } from '@/hooks/useSoundEffects'
+import type { PlanChangeOutcome } from '@/hooks/useChangePlan'
 import { SKILL_ASSET, connectorUrl } from '@/lib/aiConnector'
 import { EXAM_ID_TO_LABEL, RESETTABLE_EXAMS } from '@/lib/examIds'
 import { fetchExportResponses, responsesToCsv, buildExportFilename, downloadCsv, exportScopeSlug } from '@/lib/exportData'
@@ -57,14 +58,16 @@ const scopeLabel = (scope: string) => (scope === 'all' ? 'all exams' : EXAM_ID_T
 
 /** One of the reader's exams: its date, and the two ways it leaves the list. */
 export function ExamSettingsSheet({
-  label, date, onSaveDate, onPassed, onRemove, onClose,
+  label, date, onSaveDate, onPassed, onRemove, onClose, suspended,
 }: {
   label: string
   date: string | null
-  onSaveDate: (date: string | null) => Promise<boolean>
+  onSaveDate: (date: string | null) => Promise<PlanChangeOutcome>
   onPassed: () => Promise<boolean>
   onRemove: () => Promise<boolean>
   onClose: () => void
+  /** "Regenerate your study plan?" is open over the sheet. */
+  suspended?: boolean
 }) {
   const titleId = useId()
   const [value, setValue] = useState(date ?? '')
@@ -80,12 +83,22 @@ export function ExamSettingsSheet({
     else setFailed(true)
   }
 
+  const saveDate = async () => {
+    setBusy(true)
+    setFailed(false)
+    const outcome = await onSaveDate(value || null)
+    setBusy(false)
+    if (outcome === 'failed') setFailed(true)
+    else if (outcome === 'kept') setValue(date ?? '') // Undone: the field goes back too.
+    else onClose()
+  }
+
   return (
-    <Popup onClose={onClose} labelledBy={titleId}>
+    <Popup onClose={onClose} labelledBy={titleId} suspended={suspended}>
       <PopupTitle id={titleId}>{label}</PopupTitle>
       <form
         className="flex flex-col gap-[18px]"
-        onSubmit={(e: FormEvent) => { e.preventDefault(); void run(() => onSaveDate(value || null)) }}
+        onSubmit={(e: FormEvent) => { e.preventDefault(); void saveDate() }}
       >
         <Field label="Exam date">
           {id => <input id={id} type="date" value={value} onChange={e => setValue(e.target.value)} className={FIELD} />}

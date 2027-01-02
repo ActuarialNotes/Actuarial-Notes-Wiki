@@ -26,6 +26,7 @@ import ImageFocus from '@/components/ImageFocus'
 import PdfReaderHost from '@/components/PdfReaderHost'
 import { ConceptPopupHost } from '@/components/ConceptPopupHost'
 import { ExamSwitcherHost } from '@/components/switcher/ExamSwitcherHost'
+import { PlanChangeHost } from '@/components/switcher/PlanChangeHost'
 import { CreditCheckerHost } from '@/components/credits/CreditCheckerHost'
 import { YourPathHost } from '@/components/credits/YourPathHost'
 import { FeedbackHost } from '@/components/feedback/FeedbackHost'
@@ -829,6 +830,8 @@ export default function App({ initialSession }: { initialSession: Session | null
             {/* The concept reader, for a page that mounts none of its own. */}
             <ConceptPopupHost />
             <ErrorBoundary fallback={null}><ExamSwitcherHost /></ErrorBoundary>
+            {/* "Regenerate your study plan?", asked wherever a plan setting is changed. */}
+            <ErrorBoundary fallback={null}><PlanChangeHost /></ErrorBoundary>
             {/* The credit checker (roadmap L36), opened from wherever credit comes up. */}
             <ErrorBoundary fallback={null}><CreditCheckerHost /></ErrorBoundary>
             {/* Completed: what the reader has passed or holds by credit. */}

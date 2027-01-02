@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { ChevronDown } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { OverlayPortal } from '@/components/ui/OverlayPortal'
+import { useChangePlan } from '@/hooks/useChangePlan'
 import { useExamVersion } from '@/hooks/useExamVersion'
 import {
   formatSittingDate,
@@ -42,9 +43,11 @@ export function ExamVersionMenu({
   layer?: string
   /** The sitting the panel around it is showing, when that isn't the reader's own. */
   shown?: ExamSitting | null
+  /** A sitting was chosen. Not called when the reader undid the change to their study plan. */
   onChoose?: () => void
 }) {
   const { sittings, selected: version, choose: chooseVersion } = useExamVersion(progressKey)
+  const changePlan = useChangePlan()
   const selected = shown ?? version
 
   const [open, setOpen] = useState(false)
@@ -103,8 +106,8 @@ export function ExamVersionMenu({
 
   function choose(s: ExamSitting) {
     setOpen(false)
-    chooseVersion(s)
-    onChoose?.()
+    void chooseVersion(s, examDate => changePlan(progressKey, { examDate }))
+      .then(chosen => { if (chosen) onChoose?.() })
   }
 
   const label = sittingVersionLabel(selected)

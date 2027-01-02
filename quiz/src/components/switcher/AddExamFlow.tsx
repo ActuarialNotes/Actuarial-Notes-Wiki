@@ -541,8 +541,8 @@ export function StrategyStep({
 // ── The plan forming ─────────────────────────────────────────────────────────
 
 /** Builds the new exam's plan the way Today will, keeps it as today's, and plays it forming. */
-function PlanFormingStep({
-  exam, examDate, onDone, onStay, doneLabel, onForming,
+export function PlanFormingStep({
+  exam, examDate, onDone, onStay, doneLabel, onForming, offerVacation = true,
 }: {
   exam: ExamChoice
   examDate: string | null
@@ -551,6 +551,8 @@ function PlanFormingStep({
   doneLabel: string
   /** The plan is on screen: a concept opened from it needs the sheet above the reader. */
   onForming?: () => void
+  /** Offer days off once the plan is drawn. Off for a plan built again after a change. */
+  offerVacation?: boolean
 }) {
   const { syllabi } = useWikiSyllabus()
   const { records, loading } = useConceptMastery()
@@ -630,7 +632,7 @@ function PlanFormingStep({
         onDone={onDone}
         onStay={onStay}
         doneLabel={doneLabel}
-        onVacation={() => setVacationOpen(true)}
+        onVacation={offerVacation ? () => setVacationOpen(true) : undefined}
       />
       {vacationOpen && (
         <VacationSheet

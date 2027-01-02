@@ -13,6 +13,7 @@ import { PopupFoot } from '@/components/ui/Popup'
 import { useExamProgress } from '@/contexts/examProgress'
 import { TRACKS } from '@/data/tracks'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
+import { useConceptPopup } from '@/hooks/useConceptPopup'
 import { useLearningPath } from '@/hooks/useLearningPath'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
 import { BetaExamScreen } from '@/components/switcher/BetaExamScreen'
@@ -28,6 +29,7 @@ import {
 } from '@/lib/examFocus'
 import { isExamBeta } from '@/lib/examStatus'
 import { readTodayLevelUps } from '@/lib/dailyProgressStore'
+import { syllabusConceptRefs } from '@/lib/planForming'
 import { defaultReadyPreset, inWindow, isUsableReadyDate, readyOptions, windowWeeks, type ReadyPreset } from '@/lib/planSetup'
 import {
   addDays, generateStudyPlan, loadStudyPlanConfig, restartPlanLine, saveCachedStudyPlan, saveStudyPlanConfig, todayISO,
@@ -540,13 +542,15 @@ export function StrategyStep({
 
 /** Builds the new exam's plan the way Today will, keeps it as today's, and plays it forming. */
 function PlanFormingStep({
-  exam, examDate, onDone, onStay, doneLabel,
+  exam, examDate, onDone, onStay, doneLabel, onForming,
 }: {
   exam: ExamChoice
   examDate: string | null
   onDone: () => void
   onStay?: () => void
   doneLabel: string
+  /** The plan is on screen: a concept opened from it needs the sheet above the reader. */
+  onForming?: () => void
 }) {
   const { syllabi } = useWikiSyllabus()
   const { records, loading } = useConceptMastery()
@@ -556,6 +560,20 @@ function PlanFormingStep({
   const syllabus = syllabi.find(s => s.examId === exam.examId) ?? null
   const [onPath] = useState(() => loadStudyPlanConfig(exam.key).targetStrengthLevel === 'strong_path')
   const learning = useLearningPath(exam.examId, onPath)
+  const conceptRefs = useMemo(
+    () => (syllabus ? syllabusConceptRefs(syllabus) : []),
+    [syllabus],
+  )
+
+  // The sheet makes room for the reader, which closes with the plan.
+  const closeReader = useConceptPopup(s => s.close)
+  const onFormingRef = useRef(onForming)
+  onFormingRef.current = onForming
+  useEffect(() => {
+    closeReader()
+    onFormingRef.current?.()
+    return closeReader
+  }, [closeReader])
 
   // Study vacation, offered once the plan is drawn: saving it builds the plan
   // again and plays it forming once more.
@@ -608,6 +626,7 @@ function PlanFormingStep({
         examDate={examDate}
         examKey={exam.key}
         examName={exam.name}
+        conceptRefs={conceptRefs}
         onDone={onDone}
         onStay={onStay}
         doneLabel={doneLabel}
@@ -942,7 +961,7 @@ export function AddExamList({
  * so staying there shows the exam just added.
  */
 export function AddExamFlow({
-  initial = null, onBack, onClose, onDone, onLeave, onFocus, titleId, to = '/dashboard',
+  initial = null, onBack, onClose, onDone, onLeave, onFocus, onForming, titleId, to = '/dashboard',
 }: {
   initial?: ExamChoice | null
   to?: string
@@ -951,6 +970,8 @@ export function AddExamFlow({
   onDone?: () => void
   onLeave?: () => void
   onFocus?: (examId: string) => void
+  /** The flow has reached the plan, whose concepts open in the reader. */
+  onForming?: () => void
   titleId?: string
 }) {
   const navigate = useNavigate()
@@ -1042,6 +1063,7 @@ export function AddExamFlow({
         onDone={finish}
         onStay={elsewhere ? stay : undefined}
         doneLabel={to === QUIZ_SCREEN ? 'Go to Practice' : 'Go to Today'}
+        onForming={onForming}
       />
     )
   }

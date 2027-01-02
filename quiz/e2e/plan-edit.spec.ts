@@ -126,3 +126,43 @@ test('Recommended path shows its first concepts, and the plan is built on it', a
   expect(plan.config.targetStrengthLevel).toBe('strong_path')
   expect(plan.todaysConcepts[0]).toBe(first)
 })
+
+test('Your plan opens the plan calendar: a day lists its concepts, and a concept opens in the reader', async ({ page }) => {
+  await setUp(page, { restWeekdays: [0] })
+  await page.goto('/dashboard')
+  await page.getByTestId('today-edit-plan').click({ timeout: 30_000 })
+  await page.getByRole('dialog', { name: 'Your plan' }).getByTestId('plan-calendar').click()
+
+  // Drawn already: nothing to skip, and today is the day picked.
+  const calendar = page.getByRole('dialog', { name: 'Your study plan' })
+  const day = calendar.getByTestId('plan-day')
+  await expect(calendar.getByRole('button', { name: 'Skip' })).toHaveCount(0)
+  await expect(day.getByRole('heading')).toHaveText('Today')
+  await expect(calendar.getByRole('button', { name: 'Previous day' })).toBeDisabled()
+  await page.screenshot({ path: 'test-results/plan-calendar.png' })
+
+  await calendar.getByRole('button', { name: 'Next day' }).click()
+  await expect(day).toContainText('You have this day off.')
+  await calendar.locator('[data-plan-day="2026-11-12"]').click()
+  await expect(day.getByRole('heading')).toHaveText('Thu, Nov 12')
+  await page.keyboard.press('ArrowUp')
+  await expect(day.getByRole('heading')).toHaveText('Wed, Nov 11')
+
+  const concept = day.getByRole('listitem').getByRole('button').first()
+  await concept.click()
+  const reader = page.locator('.concept-popup-aside')
+  await expect(reader).toBeVisible({ timeout: 30_000 })
+  await expect(concept).toHaveAttribute('aria-current', 'true')
+  await expect(concept).toBeInViewport()
+  await page.waitForTimeout(900)
+  await page.screenshot({ path: 'test-results/plan-calendar-reading.png' })
+
+  // Escape closes the reader and leaves the calendar on its day.
+  await page.keyboard.press('Escape')
+  await expect(reader).toHaveCount(0)
+  await expect(day.getByRole('heading')).toHaveText('Wed, Nov 11')
+
+  await calendar.getByTestId('popup-back').click()
+  await expect(page.getByRole('dialog', { name: 'Your plan' })).toBeVisible()
+  await expect(calendar).toHaveCount(0)
+})

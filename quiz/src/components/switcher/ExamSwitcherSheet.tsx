@@ -103,6 +103,8 @@ export default function ExamSwitcherSheet() {
     const page = adding ? syllabi.find(s => s.examId === adding) : undefined
     return { kind: 'add', initial: page ? examChoiceFor(page) : null }
   })
+  /** Add an exam has reached its plan: the sheet then sits above the concept reader. */
+  const [forming, setForming] = useState(false)
   const [editing, setEditing] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -147,9 +149,10 @@ export default function ExamSwitcherSheet() {
 
   if (view.kind === 'add') {
     return (
-      <Popup onClose={close} labelledBy={titleId}>
+      <Popup onClose={close} labelledBy={titleId} aboveReader={forming}>
         <AddExamFlow
           titleId={titleId}
+          onForming={() => setForming(true)}
           initial={view.initial}
           onBack={adding ? close : exams.length > 0 ? () => setView({ kind: 'list' }) : undefined}
           onClose={close}

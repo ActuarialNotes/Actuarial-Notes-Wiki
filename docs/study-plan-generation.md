@@ -57,6 +57,19 @@ again with the same settings, from the reader's levels as they are now (`regener
 the rebuilt plan forming (`PlanRefreshSheet`, the `PlanForming` screen Add an exam ends on).
 Concepts already levelled up today stay at the top of today's list, as on any rebuild.
 
+### The plan calendar
+
+Once the plan has formed, its grid can be used (`components/switcher/PlanForming.tsx`): pressing
+a day, or stepping with the arrows beside its date, lists that day's concepts under the grid,
+each marked **Learn** or **Review** by the rule Today's week row uses (`planDayKinds` in
+`lib/planForming.ts`). A concept opens in the concept reader, which walks that day's concepts,
+and only the days holding the concept being read stay lit. A day off, or one with nothing booked,
+says so. The sheet sits above the reader (`Popup`'s `aboveReader`), and its buttons step aside
+while a concept is open.
+
+**Plan calendar**, the first row of Your plan, opens the same screen again at any time, already
+drawn (`PlanCalendarSheet`, `settled`), from today to the exam date; Back returns to Your plan.
+
 When the next 14 days hold no day off (`REST_NUDGE_DAYS`), the sheet says so under the rows.
 
 ### Study vacation

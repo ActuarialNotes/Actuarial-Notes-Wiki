@@ -114,6 +114,7 @@ One thing, one name. Use these exactly.
 | An objective's weight | "23–30% of the exam", as the syllabus prints it | weight, weighting |
 | Adding an exam from its page | **Add exam** | Track, Start, Enrol |
 | The daily plan | **Today's Study Plan** as a title, tile or button; "today's study plan" mid-sentence. It is Pro's: it chooses what each day's session learns and reviews | Today's plan, Custom Study Plan, Study Plan |
+| Every day of the plan and its concepts | **Plan calendar** (a row in Your plan); a day's concepts are marked **Learn** or **Review** | Schedule, Heatmap, Full plan, Timeline |
 | The daily podcast, when selling it | **Podcast** ("Listen to Your Study Plan as a Podcast"); in the app, the button reads **Listen to today's plan** | audio summary, episode feed |
 | The day of the exam | **exam date** everywhere, the Upgrade page included ("Pace your study plan to your exam date") | exam day, sitting |
 | Pro's offer on Today | **Pace my plan to Jan 14** (the reader's own exam date) | Unlock your plan, Go Pro |

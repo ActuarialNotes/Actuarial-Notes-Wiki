@@ -36,7 +36,8 @@ describe('generateCase', () => {
       for (const table of generated.tables) {
         const entry = projectCase.dictionary.find(d => d.file === table.file)!
         expect(table.columns).toEqual(entry.entries.map(e => e.column))
-        for (const row of table.rows) expect(row).toHaveLength(table.columns.length)
+        // One assertion a table: one a row took this past the 5-second limit on a busy machine.
+        expect(table.rows.filter(row => row.length !== table.columns.length)).toEqual([])
       }
     }
   })

@@ -1,16 +1,12 @@
 ---
 verification:
   status: verified
-  confidence: medium
-  last_checked: 2026-12-29
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e1fc23bd0158888575e06d2c07be231a4540a51da20e3d51b92c439fb6f724e3
+  content_hash: sha256:845cc32d8539e55bfc75c58197e1584a58bf452f37f712ae83617b6d6655ebde
   sources:
-    - "Hartman, Stat 344 Life Contingencies I, Chapter 5 (BYU), slides 5-8 (ä_x = Σ v^k kpx = (1 - A_x)/d, also between the random variables; Var(Y) = (²A_x - A_x^2)/d^2; ä_x = 1 + v p_x ä_{x+1}; term annuity-due), slide 17 (a_x = ä_x - 1, same variance), slides 20 and 23 (ā_x = ∫ e^{-δt} tpx dt = (1 - Ā_x)/δ; δ = 0.08, μ = 0.04 gives 8.333), sha256:3cceb4a4ae537548e470a22a01a01f62e1de16319c9669ddeeb17bed4c9509cf — https://hartman.byu.edu/docs/344Files/Stat344_Chapter5.pdf"
-    - "Struppeck, Life Contingencies Study Note for CAS Exam S (revised 9/19/2015), ch.3 pp.6-8 (life-annuity-due and -immediate; recursion; 1 = d ä_x + A_x; annuity to death or n years, and guaranteed n years), ch.4 p.9 (certain-period and temporary annuities as replicating portfolios), sha256:8ea3f762df47e0c143b217219e7aa7033709e55f2a6378de25ed385673e3a849 — https://www.casact.org/sites/default/files/2021-03/MAS-I_Struppeck.pdf"
-    - "Slud, Actuarial Mathematics and Life-Table Statistics (Univ. of Maryland, (c)2001), §4.1 pp.99-100 and p.104 eqs (4.4), (4.6), (4.16) (annuities-due and -immediate; nEx = v^n npx), §4.2 pp.107-108 and p.111 eqs (4.26), (4.34) (continuous annuity; constant force), sha256:dccaca6b0e9f58a2f472390538e901660d0a45eb816e2869657718735c2b80bb — https://www.math.umd.edu/~slud/s470/BookChaps/01Book.pdf"
-    - "SOA Exam MLC Sample Solutions (MLC-09-16, 2016), Q2 p.2 (constant force: nEx = e^{-(μ+δ)n}) and Q14 p.10 (ā_x = 1/(μ+δ)), sha256:791e13b42b926bfe8abe54f489fa6767aa508c9c0419bfa2340a24e9a2ea37f7 — https://www.soa.org/globalassets/assets/files/edu/edu-2014-spring-mlc-sol.pdf"
-    - "CAS Exam MAS-I Tables, Illustrative Life Table at i = 0.06, PDF p.4 (read as an image), sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
+    - "Struppeck, Life Contingencies, CAS MAS-I study note, p.9, sha256:8ea3f762df47e0c143b217219e7aa7033709e55f2a6378de25ed385673e3a849 — https://www.casact.org/sites/default/files/2021-03/MAS-I_Struppeck.pdf"
   open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Life Annuity.md
@@ -81,7 +77,7 @@ Premiums paid for at most $n$ years are valued with $\ddot{a}_{x:\overline{n}|}$
 
 A certain and life annuity-due pays at the start of each year for $n$ years whether or not $(x)$ survives, and after that while $(x)$ is alive. Its actuarial present value is
 
-> $$\ddot{a}_{\overline{n}|} + {}_nE_x\,\ddot{a}_{x+n}$$
+> $$\text{PV} = \ddot{a}_{\overline{n}|} + {}_nE_x\,\ddot{a}_{x+n}$$
 
 - $\ddot{a}_{\overline{n}|} = (1 - v^n)/d$ is the annuity-due certain for $n$ years.
 

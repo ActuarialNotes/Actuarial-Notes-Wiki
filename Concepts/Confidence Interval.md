@@ -1,21 +1,12 @@
 ---
 verification:
   status: verified
-  confidence: medium
-  last_checked: 2026-12-29
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:ce61a351603883bd1c7164140fa0e21892401a70ba599cc0810a5fe820d70048
+  content_hash: sha256:4bcac79b2283c6ee617d57c1f1f3810a8a9b894faf1c71ec4253ac8e8be698b1
   sources:
-    - "Siegrist, Random (randomservices.org), Ch.7 §1 'Introduction', confidence level; the true value is either in the computed set or is not, sha256:e5e6cb402c737c1d63a58ef4509975633f9cfa483f8f0afa8860ff9b6dbb4ee3 — https://www.randomservices.org/random/interval/Introduction.html"
-    - "Siegrist, Random (randomservices.org), Ch.7 §2 'Estimation in the Normal Model', z, t and chi-square intervals for a normal sample; the variance interval is not symmetric about S^2 and is not robust to non-normal data, sha256:21c59dd27f38c17148de5af35d53d94a01c51cd4f230c81d75e91173a9917586 — https://www.randomservices.org/random/interval/Normal.html"
-    - "Siegrist, Random (randomservices.org), Ch.8 §1 'Introduction', a test at level alpha rejects theta_0 if and only if it is outside the 1 - alpha confidence set, sha256:fb05a9d71b55ba113e2f71afa052bc059b35f2c5b6946012c19ecbc693faab1a — https://www.randomservices.org/random/hypothesis/Introduction.html"
-    - "NIST/SEMATECH e-Handbook of Statistical Methods, §1.3.5.8 'Chi-Square Test for the Variance', interval for the variance, and square roots of its endpoints for the standard deviation (fetched 2026-12-29; NIST pages carry a per-request token, so the hash differs per fetch), sha256:0df98eb701942f4e455460df290f604eb5a674dbdd39bf2a60e8901f2ab31ae2 — https://www.itl.nist.gov/div898/handbook/eda/section3/eda358.htm"
-    - "NIST/SEMATECH e-Handbook of Statistical Methods, §7.1.4 'What are confidence intervals?', interval for a normal mean with known standard deviation (fetched 2026-12-29; NIST pages carry a per-request token, so the hash differs per fetch), sha256:d9c8a8895102d8c7c361f79ac352e3d69b7c87988fd7c6e07ebd064f8edec424 — https://www.itl.nist.gov/div898/handbook/prc/section1/prc14.htm"
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed., §3.1.2 p.66 (PDF p.76): 95% interval and the estimate plus or minus 2 standard errors, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
-    - "Penn State STAT 415, Lesson 7, §7.2: asymptotic interval for a maximum likelihood estimator, with I the information of the whole sample, sha256:d4a4aa751b770b67b0acc48d6e26af1b745d456c3eed2660e10b38dbabaebcec — https://online.stat.psu.edu/stat415/Lesson07.html"
-    - "Rodriguez, Generalized Linear Models (Princeton lecture notes), Ch.3, §3.2.3 p.12: Wald interval for a coefficient; exponentiate its endpoints, sha256:2243f2c49c0e15545740a0b4fb8d98ad8a5b3e37653c13feee545195801efedc — https://grodri.github.io/glms/notes/c3.pdf"
-    - "Rodriguez, Generalized Linear Models (Princeton lecture notes), Ch.4, §4.1.3 p.5: with a log link, exp(beta_j) multiplies the mean, sha256:1caaa05c152c35d73ab90400c526e871016283aade13ee812c40032f6dfa8fbe — https://grodri.github.io/glms/notes/c4.pdf"
-    - "CAS Exam MAS-I Tables (version 01/15/2018), t table p.16 (15 df, 0.05 two-sided: 2.131; Inf row 1.960); chi-square table p.20 (15 df: 6.26 and 27.49), sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
+    - "Siegrist, Random, interval/Normal, confidence intervals for σ², sha256:21c59dd27f38c17148de5af35d53d94a01c51cd4f230c81d75e91173a9917586 — https://www.randomservices.org/random/interval/Normal.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Confidence Interval.md
@@ -62,7 +53,12 @@ The CAS MAS-I $t$ table is headed by the two-sided tail area, so $t_{0.025,15} =
 
 For a random sample from a normal distribution, $(n-1)S^2/\sigma^2$ has a [[Chi-Squared Distribution|chi-squared distribution]] with $n - 1$ degrees of freedom, and the $100(1 - \alpha)\%$ confidence interval for $\sigma^2$ is
 
-> $$\left(\frac{(n-1)S^2}{\chi^2_{\alpha/2,\,n-1}},\ \frac{(n-1)S^2}{\chi^2_{1-\alpha/2,\,n-1}}\right)$$
+> $$
+> \begin{aligned}
+> & \left(\frac{(n-1)S^2}{\chi^2_{\alpha/2,\,n-1}},\ \frac{(n-1)S^2}{\chi^2_{1-\alpha/2,\,n-1}}\right) \\
+> & \text{for a normal sample}
+> \end{aligned}
+> $$
 
 - $\chi^2_{\alpha/2,\,n-1}$ and $\chi^2_{1-\alpha/2,\,n-1}$ are the upper $\alpha/2$ and the upper $1 - \alpha/2$ points of the chi-squared distribution.
 

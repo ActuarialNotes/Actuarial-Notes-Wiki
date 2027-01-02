@@ -1,17 +1,12 @@
 ---
 verification:
   status: verified
-  confidence: medium
-  last_checked: 2026-12-29
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:65870d62959694ed91fa5b56f67461ab7f3b76c5d7ac19520be99baff5bb4d1c
+  content_hash: sha256:ed666d1596a353a6207adef0d0cc7435bfaf5fc831304b1be9aba52aeb7ddeab
   sources:
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning with Applications in R, 2nd ed. (Springer 2021, CAS-hosted copy), §3.2.2 forward and backward selection (PDF pp.88-89), §6 intro (PDF p.234), §6.1.1-6.1.3 (PDF pp.235-242), §6.2.2 (PDF pp.249, 255), §6.3.1-6.3.2 principal components and partial least squares (PDF pp.266, 268), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
-    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision), §5.3 (PDF p.57), §6.2.1-6.2.2 (PDF pp.74-77), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed.), Ch 9 criteria for rating variables (PDF pp.167-169), Ch 10 GLM diagnostics (PDF pp.191-193), Appendix F standard errors, consistency, statistical test and judgment (PDF pp.416-419), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
-    - "CAS Exam MAS-I Content Outline 2026, Domain C (PDF p.5) and reading list (PDF p.6), sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
-    - "CAS Exam MAS-I Tables (version 01/15/2018), AIC and BIC definitions p.2, sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
-    - "CAS Exam MAS-I Fall 2018, Q39, official exam paper (scan), PDF p.43, sha256:47ced888a314db1a5e29e28c0a52f989966b21a079b1c08634b73dc90e844296 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exammasi_fmasi-18.pdf"
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning (2nd ed., 2021), 2^p models, PDF p.88; 1 + p(p+1)/2, PDF p.237, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
   open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Variable Selection.md
@@ -30,13 +25,13 @@ Best subset selection fits a model for every subset of the $p$ predictors:
 
 Each predictor is either in or out of a model, so the number of models best subset selection fits is
 
-> $$2^p$$
+> $$\text{Models fitted} = 2^p$$
 
 ## Forward stepwise selection
 
 Forward stepwise selection starts with the null model, which has only an intercept. At each step it fits every model that adds one of the unused predictors to the current model, and it adds the predictor of the best of these models, the one with the smallest RSS or the largest $R^2$. Predictors already in the model stay in, so the models are nested, one of each size. Without a stopping rule the steps continue until all $p$ predictors are in the model, and the p-values of individual predictors play no part in the steps. The final model is chosen among the sizes as in best subset selection. Step $k$ fits $p - k$ models, for $k = 0, 1, \ldots, p - 1$, so with the null model the number of models forward stepwise selection fits is
 
-> $$1 + \frac{p(p+1)}{2}$$
+> $$\text{Models fitted} = 1 + \frac{p(p+1)}{2}$$
 
 Forward stepwise selection may miss the best model of a given size, because it must keep every predictor it has already added. Best subset selection searches every model, so the model it chooses has an AIC no higher than the model chosen by a stepwise method.
 

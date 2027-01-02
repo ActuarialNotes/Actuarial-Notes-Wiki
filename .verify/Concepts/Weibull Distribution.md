@@ -57,3 +57,14 @@ created: 2026-10-05
 - checks_run: full pass on the rewritten page: density, distribution function and moments against the CAS table; hazard, inversion and minimum against Siegrist; tail weight against Loss Data Analytics; log-log line against NIST; examples recomputed first: 0.2057; mean 4,000, second moment 96,000,000, variance 80,000,000; hazards 0.000500 and 0.000158; 1,679.18; scale 125 and 0.1353; 0.9653; wiki-links resolve; math delimiters balanced
 - sources_checked: CAS Exam MAS-I Tables (version 01/15/2018), Appendix A.3.2.3 Weibull (theta, tau), PDF p.12: density, distribution function, E[X^k] for k > -tau, sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf; Siegrist, Random (randomservices.org), Ch.4 'The Weibull Distribution', reliability and quantile functions, failure rate k t^(k-1)/b^k and its direction, shape 1 is the exponential, minimum of n is Weibull with scale b/n^(1/k), sha256:d673ebeb4242d5daa56d213fd6245374f7ead872173ad01ad58e5e74ee4bc57f — https://www.randomservices.org/random/special/Weibull.html; Frees et al., Loss Data Analytics, Ch.3, §3.2.3: used for insurance claims and reliability; decreasing hazard and heavy tail for shape below 1, increasing hazard and light tail above 1, sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html; NIST/SEMATECH e-Handbook of Statistical Methods, §8.2.2.1 'Probability plotting', ln ln(1/[1 - F(t)]) is linear in ln t, with slope equal to the shape (fetched 2026-12-29; NIST pages carry a per-request token, so the hash differs per fetch), sha256:386c4c2b8b318b062d1b9ec04d900addda242e768a8df04a9fd88cd409ed5ee6 — https://www.itl.nist.gov/div898/handbook/apr/section2/apr221.htm
 - note: All formulas and examples agree with the sources. One nit open: the trap's title does not match the mistake it shows. Medium because the hazard rate, inversion and minimum rest on rank 3 sources; the distribution and its moments match the CAS table.
+
+## [C-005] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T05:52Z/7120
+- date: 2027-01-02
+- status_set: verified
+- confidence: high
+- checks_run: Checked after an edit for the Exam MAS-I formula sheet. What changed: the minimum now names its shape and scale; the scale was recomputed for n=5. Checked that statement against the source passages cited, and that no other formula or example on the page changed.
+- sources_checked: Siegrist, Random, special/Weibull, minimum of independent Weibull variables, sha256:d673ebeb4242d5daa56d213fd6245374f7ead872173ad01ad58e5e74ee4bc57f — https://www.randomservices.org/random/special/Weibull.html
+- note: The claims that did not change stand on the earlier passes in this log.

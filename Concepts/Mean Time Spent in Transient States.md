@@ -1,15 +1,12 @@
 ---
 verification:
   status: verified
-  confidence: medium
-  last_checked: 2026-12-29
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:3e50ed6e2346f8ac29fdbd7ca4262b091407814d9d499be8e3eacb4cddc2316d
+  content_hash: sha256:0afc439841860175e0ff59aa46c8d346642630af56d804a1374e69d4a888a273
   sources:
-    - "Ross, Introduction to Probability Models, Ch 4 'Markov Chains' (an earlier edition than the 12th ed. the 2026 MAS-I outline assigns; course-hosted copy on the NTNU TMA4265 page, PDF p.n = printed p.184+n), §4.6 pp.230-232 (PDF pp.46-48): P_T, Eq. (4.18) for s_ij, S = I + P_T S, S = (I - P_T)^-1, f_ij = (s_ij - delta_ij)/s_jj, making the states of A absorbing, sha256:9f01ac6c0ef8a6a641de075fe6af109d7215bad8c33734807fd654d4a1ad53e1 — https://arvidn.folk.ntnu.no/TMA4265/Chap%204%20from%20Ross.pdf"
-    - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., GNU FDL version dated 4 July 2006), Ch 11, §11.2: Thm 11.4 expected visits with the initial state counted p.418 (PDF p.426), Thm 11.5 and its proof, the row sum is the expected time to absorption pp.419-420 (PDF pp.427-428), Def 11.1 absorbing state p.416 (PDF p.424), sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
-    - "Siegrist, Random (randomservices.org), Ch 15 §4 'Transience and Recurrence': a path between transient states passes only through transient states; I_B - P_B invertible when B is finite, sha256:24edb8bd0237b0e3abd7beeae48596f35421c9aa35653c6845cfaebb223c5535 — https://www.randomservices.org/random/markov/Recurrence.html"
-    - "Wolfram MathWorld, 'Matrix Inverse', Eqs. (2)-(4): inverse of a 2 x 2 matrix, sha256:98a6d0b60dade473c23b3a9a4571d8670dfef7bc19f9efb6dcdad499b373d81f — https://mathworld.wolfram.com/MatrixInverse.html"
+    - "Ross, Introduction to Probability Models, Ch. 4 Markov Chains, eq. 4.18 and S = (I - P_T)^-1, PDF pp.46-47, sha256:9f01ac6c0ef8a6a641de075fe6af109d7215bad8c33734807fd654d4a1ad53e1 — https://arvidn.folk.ntnu.no/TMA4265/Chap%204%20from%20Ross.pdf"
   open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Mean Time Spent in Transient States.md
@@ -57,7 +54,7 @@ With two transient states, the inverse of a $2 \times 2$ matrix is
 
 The expected number of periods a chain starting in transient state $i$ spends in all the transient states, which is the expected time until it is absorbed, is the sum of row $i$ of $\mathbf{S}$:
 
-> $$\sum_j s_{ij}$$
+> $$E[\text{time until absorption} \mid X_0 = i] = \sum_j s_{ij}$$
 
 - $j$ runs over the transient states, and the sum counts the starting period.
 

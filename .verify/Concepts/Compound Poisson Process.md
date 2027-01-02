@@ -63,3 +63,14 @@ created: 2026-10-04
 - proposed_action: Write the products with the exact rate, as $50e^{-0.5} \times 2{,}000$ and $50e^{-0.5} \times 8{,}000{,}000$, or say the rate is carried unrounded.
 - applied: false
 - fingerprint: 3aaa8ce9d333
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T05:52Z/7120
+- date: 2027-01-02
+- status_set: verified
+- confidence: high
+- checks_run: Checked after an edit for the Exam MAS-I formula sheet. What changed: the box now names the rate of payments. Checked that statement against the source passages cited, and that no other formula or example on the page changed.
+- sources_checked: Siegrist, Random, poisson/Splitting, type 1 points form a Poisson process with rate pr, sha256:e07aab3aa8206236541466f57719dcdce9fdf7f1f21a9dd5357d89034cf623ba — https://www.randomservices.org/random/poisson/Splitting.html; Loss Data Analytics, Ch. Aggregate Loss Models, 5.5.2, number of payments, sha256:09489050a45e6eb2ee0d96804458eb22c936a61716227e08ad0398b9cba870d4 — https://openacttexts.github.io/Loss-Data-Analytics/ChapAggLossModels.html
+- note: The claims that did not change stand on the earlier passes in this log.

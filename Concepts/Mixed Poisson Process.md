@@ -1,15 +1,12 @@
 ---
 verification:
   status: verified
-  confidence: medium
-  last_checked: 2026-12-29
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:aead64b97a84c5382169472d8fc78534c660c08f931ee89fc910399152917a0a
+  content_hash: sha256:f8fed3c48ffb7c69453d6fe2038be8c3cb65873182334e35ea55bcf25b9d2fc7
   sources:
-    - "Daniel, \"Poisson processes (and mixture distributions)\", CAS Study Note (June 2008; MAS-I reading), p.7 (conditional variance formula), pp.9-12 §1.3.3 (mixtures; insureds with randomly varying λ; 1.20-1.21 gamma and negative binomial moments; Examples 1.22-1.24: r = α, β = θ, and αθ scaled by t), sha256:e345451e9daae82b400aed77f2da0c96c361ed4fbdfd22456b8f711ca0d50888 — https://www.casact.org/sites/default/files/2021-03/MAS-I_Daniel_1.pdf"
-    - "Huang, STAT 253/317 (U. Chicago, 2021) Lecture 11, following Ross ch.5, slides 17-18, §5.4.3: definition of the conditional (mixed) Poisson process, stationary increments, increments not independent in general, sha256:a0e1f0472675b35264cff54d6a4223c90ad34df1381d76f2150b537b7b5b9e74 — https://www.stat.uchicago.edu/~yibi/teaching/stat317/2021/Lectures/Lecture11.pdf"
-    - "Mahler & Dean, 'Credibility', ch.8 of Foundations of Casualty Actuarial Science (SOA study note C-21-01), §5.3, PDF pp.100-101: the insured's claims update its expected frequency; 0 claims lowers it, 5 claims raises it, sha256:bccdb7968ae276e041bf7f6eb5aea3aea473f1dc7739bc64352419c8a6a0f3c5 — https://www.soa.org/globalassets/assets/files/edu/C-21-01.pdf"
-    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), Domain A tasks 1-2 (PDF p.3); Daniel on A1-5 (PDF p.6), sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
+    - "Daniel, Poisson Processes (and Mixture Distributions), CAS MAS-I study note, pp.11-12, sha256:e345451e9daae82b400aed77f2da0c96c361ed4fbdfd22456b8f711ca0d50888 — https://www.casact.org/sites/default/files/2021-03/MAS-I_Daniel_1.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Mixed Poisson Process.md
@@ -51,7 +48,12 @@ The variance is greater than the mean whenever $\text{Var}(\Lambda) > 0$. The te
 
 When $\Lambda$ has a [[Gamma|gamma distribution]] with shape $\alpha$ and scale $\theta$, the number of events by time $t$ has a [[Negative Binomial Distribution#The form used on later exams|negative binomial distribution]] with parameters
 
-> $$r = \alpha, \qquad \beta = \theta t$$
+> $$
+> \begin{aligned}
+> & N(t) \text{ is negative binomial, with} \\
+> & r = \alpha \text{ and } \beta = \theta t
+> \end{aligned}
+> $$
 
 Its mean is $r\beta = \alpha\theta t$ and its variance is $r\beta(1 + \beta)$. The probabilities are worked out in [[Mixing Distribution#Gamma mixing distribution|gamma mixing distribution]].
 

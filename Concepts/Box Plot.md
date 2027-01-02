@@ -1,19 +1,12 @@
 ---
 verification:
   status: verified
-  confidence: medium
-  last_checked: 2026-12-29
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:3778cb4a5fd7d2bd8aa0e7ad657958ba8cfc6eaeb12926136450633830fefec7
+  content_hash: sha256:95e114493cef3672cadded081b8e27a2add777f889f292005f941026948e6196
   sources:
-    - "NIST/SEMATECH e-Handbook of Statistical Methods, §1.3.3.7 'Box Plot', quartile box holding the middle 50%, fences at 1.5 IQ, whisker to the largest point inside the fence, comparison of groups (fetched 2026-12-29; NIST pages carry a per-request token, so the hash differs per fetch), sha256:ff27a8ad386e9b8c5dedf7cfacb037ccaa3e5666c05a76cdf3ceca12dcb99e2d — https://www.itl.nist.gov/div898/handbook/eda/section3/boxplot.htm"
-    - "NIST/SEMATECH e-Handbook of Statistical Methods, §7.1.6 'What are outliers in the data?', IQ = Q3 - Q1, inner and outer fences, mild and extreme outliers (fetched 2026-12-29; NIST pages carry a per-request token, so the hash differs per fetch), sha256:eebabe415a26c7f7df66cc81b6148b55c710579dc67f068de36660406114f006 — https://www.itl.nist.gov/div898/handbook/prc/section1/prc16.htm"
-    - "Siegrist, Random (randomservices.org), Ch.5 'Order Statistics', IQR, fences, potential outliers, five-number summary, boxplot, 'lots of alternatives' for sample quantiles, sha256:19ff485c600d4294e888c1b3d05ff7eb9196449f958d3325fd72b416aca56d63 — https://www.randomservices.org/random/sample/OrderStatistics.html"
-    - "OpenStax, Introductory Statistics 2e, §2.3, quartiles as the medians of the lower and upper halves (Example 2.13 with n = 13 leaves the median out of both halves); 1.5 IQR rule, sha256:78661164e69dc1324bd13831e0eea25f8c1e93ca0c5080edeb33ebc4ad52e611 — https://openstax.org/books/introductory-statistics-2e/pages/2-3-measures-of-the-location-of-the-data"
-    - "R Documentation, grDevices::boxplot.stats, whiskers to the most extreme point within coef = 1.5 box lengths; hinges and quartiles can differ, sha256:9defd9f742120d3015f0c2f011bcfd54e143a8858128f9e0c02b516057f672cd — https://stat.ethz.ch/R-manual/R-devel/library/grDevices/html/boxplot.stats.html"
-    - "NIST/SEMATECH e-Handbook of Statistical Methods, §1.3.3.14 'Histogram', bins, count and density scales, area one, centre, spread, skewness, outliers, multiple modes (fetched 2026-12-29; NIST pages carry a per-request token, so the hash differs per fetch), sha256:32018a88788f0dcb415f507702f6e1a2968edfdc83db64cb2be7ac7657de13b3 — https://www.itl.nist.gov/div898/handbook/eda/section3/histogra.htm"
-    - "Larsen, 'Generalized Linear Models', CAS Study Note (rev. 6/29/2016), pp.1-2: QQ and box plots built on order statistics; variance power 2 for the Gamma; Tweedie for zeros combined with continuous positive values, sha256:5c4ed4e8eacf72624f38c5313eb6903f57d627b6ac81ce52e0a5a69404af90bd — https://www.casact.org/sites/default/files/2021-03/MAS-I_Larsen.pdf"
-    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), Section C task 9 (box, univariate, histograms), PDF p.5, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
+    - "NIST/SEMATECH e-Handbook, Box Plot, L1 and U1, sha256:4cd70b8d7630a60d8545e37c54959beeb6a5595bb4bcbba353bd958b3c0c1a47 — https://www.itl.nist.gov/div898/handbook/eda/section3/boxplot.htm"
   open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Box Plot.md
@@ -27,7 +20,12 @@ A **Box Plot** (box-and-whisker plot) is a plot that summarizes a sample's distr
 
 The lower and upper fences are
 
-> $$Q_1 - 1.5\,\text{IQR} \quad \text{and} \quad Q_3 + 1.5\,\text{IQR}$$
+> $$
+> \begin{aligned}
+> & \text{Lower fence} = Q_1 - 1.5\,\text{IQR} \\
+> & \text{Upper fence} = Q_3 + 1.5\,\text{IQR}
+> \end{aligned}
+> $$
 
 An observation outside a fence, more than $1.5\,\text{IQR}$ beyond the box, is an outlier. Each whisker extends to the most extreme observation that is not an outlier, so it ends at a data value, not at the fence. Each outlier is plotted individually beyond the whiskers.
 

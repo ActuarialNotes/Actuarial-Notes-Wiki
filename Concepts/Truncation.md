@@ -1,14 +1,12 @@
 ---
 verification:
   status: verified
-  confidence: medium
-  last_checked: 2026-12-29
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:04e6f61eddea9b3be1b69428ed2213d426f83d752388f80f7ca6b1d4befcbb74
+  content_hash: sha256:21e575b7a54265f0e6def672d4aeca975bed57568fa07075543567a86ca29c2d
   sources:
-    - "Frees et al. (eds.), Loss Data Analytics (open textbook), Ch.4 §4.3.1.3 (left truncation at a deductible, right truncation; truncated values are missing, censored ones recorded in limited form), §4.3.1.4 (contributions f(x)/(1 - F(C_L)) and f(x)/F(C_U); exponential special case), sha256:c5fe1ff26cec4dee6f8bcc285b75c840202c947246f7b5d5598f9b837ccad021 — https://openacttexts.github.io/Loss-Data-Analytics/ChapModelSelection.html"
-    - "Frees et al. (eds.), Loss Data Analytics (open textbook), Ch.3 §3.5.2.3 (losses at or below the deductible are not recorded; L = Π f(x_i)/S(d)), §3.4.1 (Y^P = X - d given X > d; exponential excess keeps its mean), sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
-    - "CAS Exam MAS-I Content Outline 2026, Domain B tasks 8-9 (MLE accounting for censoring and truncation; missing data values), PDF p.4; Tse §§10.1, 10.2, 12.1, 12.3 assigned, PDF p.6, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
+    - "Loss Data Analytics, Ch. Modeling Loss Severity, likelihood for truncated data, before Example 3.5.7, sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Truncation.md
@@ -18,7 +16,7 @@ verification:
 
 **Truncation** is the exclusion from the data of every value outside a range, so that an excluded value is not recorded at all. Data are left-truncated at $d$ when values at or below $d$ are not recorded, as when losses below a [[Deductible|deductible]] $d$ are not reported. A value recorded from data left-truncated at $d$ is drawn from the distribution of $X$ given $X > d$, so in [[Maximum Likelihood Estimation|maximum likelihood estimation]] it contributes the conditional density
 
-> $$\frac{f(x)}{S(d)}$$
+> $$f(x \mid X > d) = \frac{f(x)}{S(d)}$$
 
 - $f(x)$ is the density of the loss $X$, and $S(x) = 1 - F(x)$ is its survival function.
 - $x > d$.

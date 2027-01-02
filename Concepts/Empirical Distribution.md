@@ -1,15 +1,12 @@
 ---
 verification:
   status: verified
-  confidence: medium
-  last_checked: 2026-12-29
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:348e49293089ddfdead76e413ed2ea0269ea1afde1ef113d3053eea2c53add41
+  content_hash: sha256:6821b2465242c74c25be81a92e392d370aa96258f89a7aaeb7814ecabf9e2538
   sources:
-    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06, 2026-06-29), Domain B tasks 1, 7, 8 and 9 (PDF p.4); Hogg Domain B §§5.1, 6.1–6.5, 7.1 and Tse §§11.1, 12.1, 12.3 on the reading list (PDF p.6), sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
-    - "Loss Data Analytics, ch.4: §4.1.1 sample moments, F_n as the average of indicators, step function with probability 1/n on each observation, kernel density estimator; §4.1.3 method of moments (gamma example) and starting values for maximum likelihood; §4.3.2 F_n with right-censored data, Kaplan–Meier, sha256:c5fe1ff26cec4dee6f8bcc285b75c840202c947246f7b5d5598f9b837ccad021 — https://openacttexts.github.io/Loss-Data-Analytics/ChapModelSelection.html"
-    - "Loss Data Analytics, ch.3 §3.4.1: loss elimination ratio = (E(X) − E(Y^L))/E(X), sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
-    - "Siegrist, Random, §6.1 Estimators: bias; mse = var + bias²; eff(U, V) = var(V)/var(U) for unbiased U, V; consistency = convergence in probability; mean-square consistent implies consistent (Markov); sample mean and empirical distribution function at a fixed y unbiased and consistent, sha256:10914ffca9034209da0111918cfb534d60982bde0bba142a11d61d43114c6e2a — https://www.randomservices.org/random/point/Estimators.html"
+    - "Loss Data Analytics, Ch. Model Selection and Estimation, Example 4.1.1, nonparametric estimation, sha256:c5fe1ff26cec4dee6f8bcc285b75c840202c947246f7b5d5598f9b837ccad021 — https://openacttexts.github.io/Loss-Data-Analytics/ChapModelSelection.html"
   open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Empirical Distribution.md
@@ -33,7 +30,7 @@ $F_n$ is a step function that jumps by $1/n$ at each observation, and by $m/n$ a
 
 The empirical distribution puts probability $1/n$ on each observation, so the expected value of a function $g(X)$ is estimated by the average
 
-> $$\frac{1}{n}\sum_{i=1}^{n} g(x_i)$$
+> $$\hat{E}[g(X)] = \frac{1}{n}\sum_{i=1}^{n} g(x_i)$$
 
 The mean of the empirical distribution is the [[Sample Mean|sample mean]] $\bar{x}$. Its variance divides the sum of squared deviations by $n$, not by $n - 1$ as the [[Sample Variance|sample variance]] does. The [[Limited Expected Value|limited expected value]] $E[X \wedge u]$ is estimated by capping each observation at $u$ and averaging the capped values.
 

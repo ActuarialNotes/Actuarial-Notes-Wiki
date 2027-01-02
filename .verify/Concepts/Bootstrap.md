@@ -83,3 +83,14 @@ created: 2026-10-05
 - checks_run: Standard error formula against eq (5.8); sampling n with replacement; probability of being left out; bagging and out-of-bag; no distributional assumption; parameter stability; ODP bootstrap resamples residuals. Examples recomputed before comparison: mean 10.4, squares 1.2, standard error 0.548; 0.3671 and 158.2 distinct claims. Links and figure resolve.
 - sources_checked: James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021, CAS-hosted copy), Ch 5 intro (PDF p.206); §5.2 eq (5.8) and Fig 5.11 (PDF pp.218-221); §5.3.4 (PDF p.227); Ex 5.4.2 (PDF p.228); §8.2.1 out-of-bag observations (PDF p.350), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf; Orloff & Bloom, MIT 18.05 Class 24 'Bootstrap confidence intervals', §§2-6, PDF pp.1-4 (unknown distribution; empirical distribution; resample of the same size with replacement), sha256:b3d7018c2214a25a7090228e8e0fa8e500922d6eb3fef4e52e5f08962e1dd948 — https://math.mit.edu/~dav/05.dir/class24-prep-a.pdf; Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision), bootstrapping for parameter stability, printed p.74 (PDF p.84), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf; Shapland, Using the ODP Bootstrap Model: A Practitioner's Guide, CAS Monograph 4 (2016), §3.2, PDF pp.19-20 (sampling with replacement from the residuals), sha256:51b072243c0fe839cd776d9dc77532c544e2d52e025a29610e1aaea2cff07abf — https://www.casact.org/sites/default/files/2021-03/7_Shapland.pdf
 - note: No issues. The core is in the MAS-I reading; the last section rests on CAS Monographs 4 and 5 and the MIT notes.
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T05:52Z/7120
+- date: 2027-01-02
+- status_set: verified
+- confidence: high
+- checks_run: Checked after an edit for the Exam MAS-I formula sheet. What changed: the probability is now named. Checked that statement against the source passages cited, and that no other formula or example on the page changed.
+- sources_checked: James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning (2nd ed., 2021), exercise 2(c), PDF p.228, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf
+- note: The claims that did not change stand on the earlier passes in this log.

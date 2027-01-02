@@ -1,15 +1,12 @@
 ---
 verification:
   status: verified
-  confidence: medium
-  last_checked: 2026-12-29
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e52071a5cfdfac8b026f76638372ca37cb9c85732734adc2958fc1b663ae94be
+  content_hash: sha256:c56ce84673c1a394efee7336c4fbe63b185d8a95526201ce3688bbea65440ca1
   sources:
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021; MAS-I reading), §3.3.3 item 5 'High Leverage Points', eq (3.37), 1/n <= h_i <= 1, average (p+1)/n, 'greatly exceeds (p+1)/n', printed pp.98-99 (PDF pp.108-109); §5.1.2 leave-one-out shortcut eq (5.2), printed p.202 (PDF p.211), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
-    - "Rodríguez, Lecture Notes on Generalized Linear Models (Princeton), Ch.2 Linear Models for Continuous Data, §2.2.1 eq (2.7) least squares estimate (PDF p.7); §2.9.1 H = X(X'X)^-1 X', yhat = Hy, r = (I-H)y, var(r_i) = (1-h_ii) sigma², simple-regression h_ii (PDF pp.49-50); §2.9.5 trace of H = number of parameters, more than twice the average leverage is high (PDF p.54); §2.9.6 Cook's distance combines residuals and leverages (PDF p.55), sha256:b9fae913696a54bb97a9a0f60cdddd8a5c72c9e9cf0451e503a0043d888edf1f — https://grodri.github.io/glms/notes/c2.pdf"
-    - "Margalit & Rabinoff, Interactive Linear Algebra (Georgia Tech), Orthogonal Projection, A(A'A)^-1 A' projects onto Col(A); the square of a projection matrix is itself, sha256:5f55c3eedb52811df75c7706a17fc29be54903cda310167a12acd631835425e2 — https://textbooks.math.gatech.edu/ila/projections.html"
-    - "Wikipedia, 'Projection matrix', Properties: the matrix of a linear model is symmetric and idempotent; trace = rank of X (secondary, for symmetry only), sha256:a348d9c3f47c5da8c05835c194778c073e910b0eecdf8c570ee2f30688f78460 — https://en.wikipedia.org/wiki/Projection_matrix"
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning (2nd ed., 2021), leverage for simple regression, PDF p.109; LOOCV shortcut, PDF p.211, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Hat Matrix.md
@@ -38,7 +35,12 @@ Each fitted value is therefore row $i$ of $\mathbf{H}$ multiplied entry by entry
 
 The leverage of observation $i$ is the diagonal entry $h_{ii}$ of $\mathbf{H}$. It measures how far the observation's predictor values are from those of the other observations, and so how strongly the observation can pull its own fitted value toward itself. In simple linear regression the leverage is
 
-> $$h_{ii} = \frac{1}{n} + \frac{(x_i - \bar{x})^2}{\sum_{j=1}^{n} (x_j - \bar{x})^2}$$
+> $$
+> \begin{aligned}
+> & h_{ii} = \frac{1}{n} + \frac{(x_i - \bar{x})^2}{\sum_{j=1}^{n} (x_j - \bar{x})^2} \\
+> & \text{for simple linear regression}
+> \end{aligned}
+> $$
 
 - $\bar{x}$ is the mean of the predictor values.
 
@@ -57,7 +59,12 @@ The leverage depends only on the predictor values, not on $y_i$. It lies between
 
 For a least squares fit, the error made in predicting observation $i$ from a fit without it is $e_i/(1 - h_{ii})$, so [[Cross-Validation|leave-one-out cross-validation]] needs only one fit. The leave-one-out estimate of the test mean squared error is
 
-> $$\text{CV}_{(n)} = \frac{1}{n}\sum_{i=1}^{n} \left(\frac{y_i - \hat{y}_i}{1 - h_{ii}}\right)^2$$
+> $$
+> \begin{aligned}
+> & \text{CV}_{(n)} = \frac{1}{n}\sum_{i=1}^{n} \left(\frac{y_i - \hat{y}_i}{1 - h_{ii}}\right)^2 \\
+> & \text{for a least squares fit}
+> \end{aligned}
+> $$
 
 > [!example]- What is the leave-one-out cross-validation estimate? {Example}
 > Rural claims of 2 and 4 and urban claims of 7 and 9 are fitted with an intercept and an urban indicator. Each fitted value is its group's mean and each leverage is $0.5$.

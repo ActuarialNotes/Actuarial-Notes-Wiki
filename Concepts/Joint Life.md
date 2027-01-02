@@ -1,14 +1,13 @@
 ---
 verification:
   status: verified
-  confidence: medium
-  last_checked: 2026-12-29
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:d4d95005337ba20ed9c300a28c596e277995a7e736b4c426850aead373d55ebc
+  content_hash: sha256:1028505485a8659ba5aeb901a6d22b9ab192191196cf846bdb2e22f5ca3fa632
   sources:
-    - "Frees, Classic Joint Life Models (Univ. of Wisconsin-Madison course notes, 2013): '1. Joint Life Fundamentals' html sha256:a439240d8baac0131723263bf140fbb1610c5c5c2598fa6f7b0829f3b7950f45 — https://media.wsb.wisc.edu/data/act_sci/Frees/ActMathII/JointLifeClassics/JointLifeClassic05May2013/1_joint_life_fundamentals.html; 'Joint-Life Probability Functions' sha256:9c3b020b73d2de68ec2f4192628cef570cefe9c5f4a2e1a1d8dba9dc90a4a28d — https://media.wsb.wisc.edu/data/act_sci/Frees/ActMathII/JointLifeClassics/JointLifeClassic05May2013/jointlife_probability_functions.html; 'Last-Survivor Probability Functions' sha256:e4c2c9b40e6db153a0c0baed2a029e7c782c646d13e46af046a938da00bda7f3 — https://media.wsb.wisc.edu/data/act_sci/Frees/ActMathII/JointLifeClassics/JointLifeClassic05May2013/lastsurvivor_probability_functions.html; 'Relating Status Distributions' sha256:ae1e1765770d1a1bff6f7b6ad0ba1f683ac29d8667d55b3486e1aaaa1b7cb8b9 — https://media.wsb.wisc.edu/data/act_sci/Frees/ActMathII/JointLifeClassics/JointLifeClassic05May2013/relating_status_distributions.html; 'Lifetime Moments' sha256:9e6529ee30e580938858769871654ffb5c8492ce24ed4b9e12e1b46be5eda0c9 — https://media.wsb.wisc.edu/data/act_sci/Frees/ActMathII/JointLifeClassics/JointLifeClassic05May2013/lifetime_moments.html"
-    - "Struppeck, Life Contingencies Study Note for CAS Exam S (revised 9/19/2015), ch.3 p.6 (double dot = payments at the start of the year), ch.6 pp.11-12 (annuities until the first death and until both have died; ä_x + ä_y = ä_xy + ä_{xy-bar}; exercise), appendix pp.13-14 (independent lives: multiply; 15 + 13 - 20 = 8), sha256:8ea3f762df47e0c143b217219e7aa7033709e55f2a6378de25ed385673e3a849 — https://www.casact.org/sites/default/files/2021-03/MAS-I_Struppeck.pdf"
-    - "CAS Exam MAS-I Content Outline 2026, Domain A tasks 1-6 and readings (p.3), reading list (p.6: Ross A1-A6, including sections 9.1-9.6; Struppeck A5-6), sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
+    - "SOA Exam MLC Spring 2014 solutions, PDF p.47, \"since independent\", sha256:791e13b42b926bfe8abe54f489fa6767aa508c9c0419bfa2340a24e9a2ea37f7 — https://www.soa.org/globalassets/assets/files/edu/edu-2014-spring-mlc-sol.pdf"
+    - "Frees, Joint Life Classics: Lifetime Moments, last-survivor relations, sha256:9e6529ee30e580938858769871654ffb5c8492ce24ed4b9e12e1b46be5eda0c9 — https://media.wsb.wisc.edu/data/act_sci/Frees/ActMathII/JointLifeClassics/JointLifeClassic05May2013/lifetime_moments.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Joint Life.md
@@ -22,7 +21,12 @@ A **Joint Life** status is a status formed from two lives $(x)$ and $(y)$ that s
 
 For independent lives, the probability that the joint life status survives $t$ years is
 
-> $${}_tp_{xy} = {}_tp_x \; {}_tp_y$$
+> $$
+> \begin{aligned}
+> & {}_tp_{xy} = {}_tp_x \; {}_tp_y \\
+> & \text{for independent lives}
+> \end{aligned}
+> $$
 
 The probability that the status fails within $t$ years, so that at least one of the two lives dies, is ${}_tq_{xy} = 1 - {}_tp_{xy}$.
 

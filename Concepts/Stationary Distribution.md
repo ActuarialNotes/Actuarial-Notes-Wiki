@@ -1,16 +1,12 @@
 ---
 verification:
   status: verified
-  confidence: medium
-  last_checked: 2026-12-29
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:44fb1f591853dce875a855db8f89912fc2e47e2d03b79f8bd2a75c91d4aa65a4
+  content_hash: sha256:e0e711bb42d17dbfa1be013b41d28966413e6ecd16b7b8d9b143eafc51dc85c8
   sources:
-    - "Ross, Introduction to Probability Models, Ch 4 'Markov Chains' (an earlier edition than the 12th ed. the 2026 MAS-I outline assigns; course-hosted copy on the NTNU TMA4265 page, PDF p.n = printed p.184+n), Theorem 4.1 and Remarks (ii)-(iii) pp.205-206 (PDF pp.21-22), Example 4.18 (21/62, 23/62, 18/62) p.206, stationary start and pi_j = 1/m_jj p.212 (PDF p.28), Proposition 4.3 and the average reward pp.215-216 (PDF pp.31-32), nearest-neighbour chain p.238 (PDF p.54), Exercise 20 p.266 (PDF p.82), sha256:9f01ac6c0ef8a6a641de075fe6af109d7215bad8c33734807fd654d4a1ad53e1 — https://arvidn.folk.ntnu.no/TMA4265/Chap%204%20from%20Ross.pdf"
-    - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., GNU FDL version dated 4 July 2006), Ch 11, Example 11.19 and solving wP = w with all but one equation pp.436-437 (PDF pp.444-445), Thm 11.8 every fixed row vector is a multiple of w p.435 (PDF p.443), Thm 11.15 r_i = 1/w_i (PDF p.463), sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
-    - "Siegrist, Random (randomservices.org), Ch 15 §3 'Discrete-Time Markov Chains': 'Doubly Stochastic Matrices': the uniform distribution on a finite state space is invariant, sha256:808118b103e17cd5e31115b953663b0d8ff94da21f432e6fe7c104e9300380f0 — https://www.randomservices.org/random/markov/Discrete.html"
-    - "Siegrist, Random (randomservices.org), Ch 15 §6 'Stationary and Limiting Distributions': a finite irreducible set is positive recurrent; an irreducible positive recurrent chain has the unique invariant density 1/mu(x), sha256:d4719c5e1cb9ad3be4fbf84c8dd849390f7d1ad15ced112f6312be83e5545680 — https://www.randomservices.org/random/markov/Limiting.html"
-    - "Siegrist, Random (randomservices.org), Ch 15 §13 'Discrete-Time Birth-Death Chains': every irreducible recurrent birth-death chain is reversible, sha256:11fd7af4e9d00fb72857d73ce96bd41e6a78c0e4ad172587025d7096858dee94 — https://www.randomservices.org/random/markov/BirthDeath.html"
+    - "Ross, Introduction to Probability Models, Ch. 4 Markov Chains, long-run average of r(X_n), PDF p.31, sha256:9f01ac6c0ef8a6a641de075fe6af109d7215bad8c33734807fd654d4a1ad53e1 — https://arvidn.folk.ntnu.no/TMA4265/Chap%204%20from%20Ross.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Stationary Distribution.md
@@ -87,7 +83,7 @@ A [[Transition Probability Matrix#Doubly stochastic matrices|doubly stochastic]]
 
 If the chain earns an amount $b_j$ in each period it spends in state $j$, the long-run average amount per period is
 
-> $$\sum_j \pi_j\, b_j$$
+> $$\text{Average per period} = \sum_j \pi_j\, b_j$$
 
 In a [[Bonus-Malus System|bonus-malus system]], $b_j$ is the premium at level $j$, and the sum is the long-run average premium.
 

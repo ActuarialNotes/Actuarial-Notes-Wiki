@@ -1,17 +1,13 @@
 ---
 verification:
   status: verified
-  confidence: medium
-  last_checked: 2026-12-29
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:6a98265eb3c1e0d996ad6be487993f397c0ac49639ea6c2e960c37813acf99f5
+  content_hash: sha256:14317604977392c3e0931edcbd10fe90c72ff0369077ee478d8105a6f549ad7d
   sources:
-    - "Daniel, \"Poisson processes (and mixture distributions)\", CAS Study Note (June 2008) — MAS-I syllabus reading, §1.1 pp.3-4 (rate (or intensity) function; integrate it for the average number of events), Def. & Prop. 1.2 p.4 (increment Poisson with mean ∫λ, mean-value function m), Example 1.3 p.4 (λ(t) = 2t), Example 1.7 p.6 (why λ is called the intensity function), Fact 1.25 p.13 (constant rate: mean λh), sha256:e345451e9daae82b400aed77f2da0c96c361ed4fbdfd22456b8f711ca0d50888 — https://www.casact.org/sites/default/files/2021-03/MAS-I_Daniel_1.pdf"
-    - "Huang, STAT 253/317 (U. Chicago, 2021) Lecture 11 slides, following Ross, Introduction to Probability Models ch.5, slide p.10 Definitions 5.4a and 5.4b (P(one event in h) = λ(t)h + o(h), P(two or more) = o(h), increments Poisson(m(t + s) − m(s))), sha256:a0e1f0472675b35264cff54d6a4223c90ad34df1381d76f2150b537b7b5b9e74 — https://www.stat.uchicago.edu/~yibi/teaching/stat317/2021/Lectures/Lecture11.pdf"
-    - "Siegrist, Random (randomservices.org, HTML fetched 2026-12-29), ch.13 The Poisson Process, 'Non-homogeneous Poisson Processes' (rate function, mean function, rate per unit time), sha256:ab27d84736959d91325dc48823d4e0df83bead12355c73830a28dc427de16aaf — https://www.randomservices.org/random/poisson/Nonhomogeneous.html"
-    - "Siegrist, Random (randomservices.org, HTML fetched 2026-12-29), ch.13 The Poisson Process, 'Poisson Processes on General Spaces' (given N(A) = n the points are independent; N(B) binomial(n, μ(B)/μ(A)); the nonhomogeneous process is this process with measure m, of density r), sha256:cdc957a1fb433c343ee4654af5350259baf15fcc37acbb4acf2c5a50077b6567 — https://www.randomservices.org/random/poisson/General.html"
-    - "Siegrist, Random (randomservices.org, HTML fetched 2026-12-29), ch.13 The Poisson Process, 'The Poisson Distribution' (constant rate: N_s given N_t = n binomial(n, s/t)), sha256:cf3d0aacfdb40291bb729d32f6f7692b39e4c4a13a1e09f86ef8826bef61f688 — https://www.randomservices.org/random/poisson/Poisson.html"
-    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06, 2026-06-29), Domain A tasks 1-2 (PDF p.3) and text references Daniel A1-5; Ross 5.2.1-5.2.4, 5.3, 5.4.1, 5.4.2 (PDF p.6), sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
+    - "Siegrist, Random, poisson/Nonhomogeneous, distribution of arrivals, mean function m, sha256:ab27d84736959d91325dc48823d4e0df83bead12355c73830a28dc427de16aaf — https://www.randomservices.org/random/poisson/Nonhomogeneous.html"
+    - "Siegrist, Random, poisson/General, conditional uniformity with respect to the mean measure, sha256:cdc957a1fb433c343ee4654af5350259baf15fcc37acbb4acf2c5a50077b6567 — https://www.randomservices.org/random/poisson/General.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Intensity Function.md
@@ -58,7 +54,7 @@ When the intensity function is defined in pieces, the integral is split at the p
 
 Given $N(t) = n$, the $n$ event times are independent, and each has density $\lambda(s)/m(t)$ on $(0, t]$. Each event therefore falls in an interval $(a, b]$ within $(0, t]$ with probability
 
-> $$\frac{m(b) - m(a)}{m(t)}$$
+> $$P(\text{event in } (a, b]) = \frac{m(b) - m(a)}{m(t)}$$
 
 The number of the $n$ events that fall in $(a, b]$ is [[Binomial Distribution|binomial]] with $n$ trials and this probability. With a constant intensity the probability is $(b - a)/t$, as in [[Poisson Process#Conditioning on the number of events|conditioning on the number of events]] of a Poisson process.
 

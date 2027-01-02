@@ -35,6 +35,11 @@ callout (an example, a trap) is not a formula box.
   `\quad` it is read as a second formula and dropped as a repeat.
 - **Another exam's formulas stay off** where a page teaches a different use of the word:
   Inflation on Exam FM (`isAnotherExams`, which the printed book uses too).
+  Where only some of a page's sections are another exam's, `ANOTHER_EXAMS_SECTIONS` names those
+  sections by objective and concept (2027-01-02): exposure curves and chain-ladder residuals are off
+  MAS-I, and the rest of each page stays on. The sheet on the exam those sections belong to keeps them.
+- **A formula says what it gives.** A bare expression (*e^β*) reads in its paragraph and not on a
+  sheet, so its box names the quantity: *Relativity =*.
 - **A page with a critical issue open** (docs/verification.md) is left off, and the sheet names it.
   The screen also says how many of its concept pages are fact checked.
 - An exam whose pages hold no formula has no button.
@@ -106,7 +111,7 @@ Print on this page gives the sheet alone. Three traps:
   page before printing. It is measured against the line it sits on (`.formula-print-run`), not
   its own box: that box is as wide as the formula, so a rounded pixel shrank it to nothing.
 
-Pages on US Letter, Main / All: Exam P 2 / 6, Exam FM 2 / 5, Exam 5 3 / 7, MAS-I 4 / 13.
+Pages on US Letter, Main / All: Exam P 2 / 6, Exam FM 2 / 5, Exam 5 3 / 7, MAS-I 4 / 12.
 
 ## Not built
 

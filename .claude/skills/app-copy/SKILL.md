@@ -224,6 +224,11 @@ By screen: **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12
 **Learn** 2026-11-23 · **Sprints** 2026-12-29 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2027-01-02 · Jobs, the list · *Not yet reviewed.* Under Nearest the list has two headings, "Near
+  Chicago" (the reader's city, by its name) and "Further away". A row's day is "Dec 28" (was "Posted
+  Dec 28"), and "Saved 0" and "Applied 0" are "Saved" and "Applied". The sort's accessible name is
+  "Sorted by Nearest. Change the order".
+  → A heading says a fact once for its rows; a row doesn't repeat it.
 - 2027-01-01 · An added exam's cover · *The maintainer asked for a "generate plan" primary button, "if
   not [Pro] still show but can't click", and "stay here" as the secondary.* **Generate study plan**,
   **Stay here**, under "Exam P is added". The plan's last question ends on **Generate study plan**

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { JobPosting, JobTags } from './jobs'
-import { recommendJobs, readerLevels, readerAreas, fitLine, fittingJobs, hasReaderExams, jobExamId, jobFit, matchJobs, newJobs, readJobList, readerExams, readyJobs, seenAfter, sortChoices, sortJobs, writeJobList, distanceLabel, isNearby, jobDistance, parseNear } from './jobsDiscover'
+import { recommendJobs, readerLevels, readerAreas, fitLine, fittingJobs, hasReaderExams, jobExamId, jobFit, matchJobs, newJobs, readJobList, readerExams, readyJobs, seenAfter, sortChoices, sortJobs, writeJobList, distanceLabel, isHere, isNearby, jobDistance, parseNear, postedShort, rowTags, splitNearby } from './jobsDiscover'
 
 const job = (id: string, tags: Partial<JobTags> = {}): JobPosting => ({
   id, title: id, employer: 'Acme', source: 'x', url: 'https://x.test', posted: null, location: null, places: [], remote: false,
@@ -109,7 +109,28 @@ describe('set for you', () => {
     expect(jobDistance(placed('r', {}), near)).toBeNull()
     expect(jobDistance({ ...placed('o', {}, [toronto]), remote: true }, near)).toBeNull()
     expect([distanceLabel(2), distanceLabel(42.4), distanceLabel(1234)]).toEqual(['Here', '42 km', '1,230 km'])
+    expect([isHere(0), isHere(4.9), isHere(5), isHere(null)]).toEqual([true, true, false, false])
     expect([isNearby(0), isNearby(6), isNearby(25), isNearby(26), isNearby(null)]).toEqual([true, true, true, false, false])
+  })
+
+  it('splits the list into the reader’s city and the rest, each in its order', () => {
+    const km = (n: number | null) => n
+    expect(splitNearby([3, 40, null, 25, 900], km)).toEqual({ near: [3, 25], far: [40, null, 900] })
+    expect(splitNearby([], km)).toEqual({ near: [], far: [] })
+  })
+
+  it('leaves the exam the fit line names out of a row’s tags', () => {
+    const tags: JobTags = { level: 'experienced', area: 'pc', exams: ['5'], designations: ['ACAS'] }
+    const texts = (fit: Parameters<typeof rowTags>[1]) => rowTags(tags, fit).map(p => p.text)
+    expect(texts(null)).toEqual(['Experienced', 'Property and casualty', 'Exam 5', 'ACAS'])
+    expect(texts({ kind: 'next', have: 0, of: 1, missing: '5', studyingMissing: false })).toEqual(['Experienced', 'Property and casualty', 'ACAS'])
+    expect(texts({ kind: 'ready', have: 1, of: 1, missing: null, studyingMissing: false })).toEqual(['Experienced', 'Property and casualty', 'Exam 5', 'ACAS'])
+  })
+
+  it('prints a row’s posted day without the word', () => {
+    const now = new Date(2026, 11, 30)
+    expect([postedShort('2026-12-28', now), postedShort('2026-12-30', now), postedShort('2026-12-29', now), postedShort('2025-11-02', now), postedShort(null, now)])
+      .toEqual(['Dec 28', 'Today', 'Yesterday', 'Nov 2, 2025', ''])
   })
 
   it('reads the city kept on the browser, an older record with a reach included', () => {

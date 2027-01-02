@@ -936,7 +936,7 @@ which a phone can't sound and is only shaken by. Don't add to the ending without
 `complete` (A-weighted, loudest tenth of a second), around the level of `correct`, and never above
 0.15 of full scale. The hall after the last note is 16 to 20 dB under the notes, 8 dB less than
 before it was lightened. At its crest the orchestra is 2 to 8 dB under the loudest
-of the tune (5 in the middle), and adds less than 1 dB to the whole.
+of the tune (5 in the middle), and moves the loudest tenth of a second by less than 2 dB.
 
 **When it plays.** Once, as the exam is added, motion or not. It fades when the reader picks a button
 on the cover. It is silent with the sound off, under a voice (`audioClaimed`), and while the browser

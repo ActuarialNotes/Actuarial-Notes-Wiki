@@ -88,10 +88,8 @@ export default function FormulaSheet() {
   const checked = pages.filter(c => c.checked).length
   const names = useMemo(() => pages.map(c => c.name), [pages])
 
-  // One objective open at a time, the first until the reader picks; none when
-  // they fold the open one.
-  const [openName, setOpenName] = useState<string | null | undefined>(undefined)
-  const showing = openName === null ? null : picked.find(o => o.name === openName)?.name ?? picked[0]?.name
+  // Every objective starts folded, and one is open at a time.
+  const [openName, setOpenName] = useState<string | null>(null)
 
   // The paper is typeset when it is first asked for: by the button, whose PDF
   // is read from it, or by the browser's own Print.
@@ -173,7 +171,7 @@ export default function FormulaSheet() {
 
             <div className="mt-4 flex flex-col gap-2.5">
               {picked.map(o => {
-                const open = o.name === showing
+                const open = o.name === openName
                 const Chevron = open ? ChevronUp : ChevronDown
                 return (
                   <section key={o.name} className={cn(OUTLINE_CARD, 'overflow-hidden')} data-formula-objective={o.name}>

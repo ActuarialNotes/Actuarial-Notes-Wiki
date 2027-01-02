@@ -179,7 +179,8 @@ and an Analytics summary in the right column.
 - Under the bar, a **level square for each concept that moved today** (added 2027-01-02): one that
   levelled up is drawn at its new level, one that only earned points part fills toward its next.
   In the order they were answered; a square names its concept when pointed at and opens it. Any
-  practice on the exam counts, not only the session's. Nothing is drawn before the first one
+  practice on the exam counts, not only the session's, for a concept the syllabus names; only a
+  concept in today's plan wears the exam's outline. Nothing is drawn before the first one
   (`conceptsMovedToday` in `lib/syllabusObjectives.ts`).
 - Up to three **steps**, in the order they are done: **Fix mistakes**, **Learn**, **Review**,
   each with an icon, its name and its count. Fix shows "3 of 15" when more misses are waiting

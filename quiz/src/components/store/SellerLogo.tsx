@@ -15,7 +15,11 @@ import { cn } from '@/lib/utils'
  * Branding, not information: the seller is named beside every tile, which is
  * why `LogoTile` hides it from assistive technology.
  */
-export function SellerLogo({ seller, size = 'sm', className }: { seller: Pick<StoreSeller, 'name' | 'short' | 'logo'>; size?: LogoTileSize; className?: string }) {
+export function SellerLogo({ seller, size = 'sm', className, monogramClassName }: {
+  seller: Pick<StoreSeller, 'name' | 'short' | 'logo'>; size?: LogoTileSize; className?: string
+  /** Classes for the monogram alone, drawn when there is no icon (Jobs: a soft tile in the exam's colour). */
+  monogramClassName?: string
+}) {
   const [failed, setFailed] = useState(false)
   const edge = logoTileEdge(size)
 
@@ -36,7 +40,7 @@ export function SellerLogo({ seller, size = 'sm', className }: { seller: Pick<St
 
   const fontSize = Math.round(edge * (seller.short.length > 3 ? 0.26 : seller.short.length > 2 ? 0.3 : 0.38))
   return (
-    <LogoTile size={size} className={cn('bg-muted font-extrabold tracking-tight text-muted-foreground', className)}>
+    <LogoTile size={size} className={cn('bg-muted font-extrabold tracking-tight text-muted-foreground', className, monogramClassName)}>
       <span style={{ fontSize, lineHeight: 1 }}>{seller.short}</span>
     </LogoTile>
   )

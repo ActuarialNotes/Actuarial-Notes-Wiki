@@ -22,14 +22,18 @@
 
 import { Fragment, useContext, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { ArrowDownUp, BadgeCheck, Bookmark, Home, Building2, ChevronDown, ChevronRight, ExternalLink, Globe2, LocateFixed, MapPin, Search, SlidersHorizontal, Star, X } from 'lucide-react'
+import { BadgeCheck, Bookmark, Home, Building2, ChevronDown, ChevronRight, ExternalLink, Globe2, LocateFixed, MapPin, Search, SlidersHorizontal, Star, X } from 'lucide-react'
 import { CommunityMap, type MapFocus, type MapSite } from '@/components/community/CommunityMap'
 import { ExamProgressContext } from '@/contexts/examProgress'
 import { HeaderBack } from '@/components/nav/Places'
 import { LoadingMark } from '@/components/LoadingMark'
 import { ListPanel, ListRow } from '@/components/ui/ListPanel'
 import { Popup, PopupFoot, PopupTitle } from '@/components/ui/Popup'
-import { INK_MENU_VALUE, inkChevron, inkChip, inkMenuItem } from '@/components/ui/ink'
+import { INK_MENU, INK_MENU_VALUE, inkChevron, inkChip, inkMenuItem, inkTrigger } from '@/components/ui/ink'
+import { COVER_GLASS } from '@/components/ui/Cover'
+import { OUTLINE_CARD, OUTLINE_TILE } from '@/components/ui/OutlineCard'
+import { useExamFamily } from '@/components/nav/PlaceCover'
+import { cn } from '@/lib/utils'
 import { CheckMark } from '@/components/CheckMark'
 import { Button } from '@/components/ui/button'
 import { buttonVariants } from '@/components/ui/buttonVariants'
@@ -58,8 +62,8 @@ import {
   type JobArea, type JobFilter, type JobLevel, type JobPosting, type JobSource,
 } from '@/lib/jobs'
 import {
-  SORT_LABEL, distanceLabel, fitLine, hasReaderExams, isNearby, jobDistance, jobFit, loadFilterChoice, loadJobsNear, loadSeenJobs, matchJobs, namesFilter,
-  newJobs, readJobList, readerExams, readyJobs, saveFilterChoice, saveJobsNear, saveSeenJobs, seenAfter, sortChoices, sortJobs, suggestedFilter, suggestionLine,
+  SORT_LABEL, distanceLabel, fitLine, hasReaderExams, isHere, isNearby, jobDistance, jobFit, loadFilterChoice, loadJobsNear, loadSeenJobs, matchJobs, namesFilter,
+  newJobs, postedShort, readJobList, readerExams, readyJobs, rowTags, splitNearby, saveFilterChoice, saveJobsNear, saveSeenJobs, seenAfter, sortChoices, sortJobs, suggestedFilter, suggestionLine,
   writeJobList, type JobFit, type JobListState, type JobSort, type JobTab, type JobsNear, type ReaderExams,
 } from '@/lib/jobsDiscover'
 import { RESUME_ENABLED } from '@/lib/featureFlags'
@@ -76,7 +80,10 @@ function bodyOf(examKey: string | null): string | null {
 /** A round button over the globe, the size and edge of the globe's own. */
 /** The same button while what it switches is on: solid in the pick. */
 const MAP_BUTTON_ON = 'inline-flex h-9 w-9 items-center justify-center rounded-full border-[1.5px] border-foreground bg-pick text-pick-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
-const MAP_BUTTON = 'inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-card shadow-[var(--shadow-card)] hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+const MAP_BUTTON = `${COVER_GLASS} inline-flex h-9 w-9 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring`
+
+/** An employer with no logo: its initials on a soft tile in the colour of the exam in focus (style guide §14.3). */
+const MONOGRAM = 'bg-family-tint text-family'
 
 /**
  * A city's photo as a card over its badge on the globe, edge to edge, the city
@@ -603,13 +610,13 @@ function PostingRow({ job, sources, now, isNew, fit, status, gone, distance, nea
   onOpen: () => void; onSave: () => void; onPoint: (on: boolean) => void
 }) {
   const from = postingFrom(job, sources)
-  const posted = postedLabel(job.posted, now)
-  const tags = gone ? '' : tagPieces(job.tags).map(p => p.text).join(' · ')
+  const posted = postedShort(job.posted, now)
+  const tags = gone ? '' : rowTags(job.tags, fit).map(p => p.text).join(' · ')
   const where = job.location ?? (job.places.length === 0 ? 'Remote' : null)
   const mark = status === 'applied' ? 'Applied' : gone ? 'No longer listed' : isNew ? 'New' : null
   return (
     <div
-      className={`relative flex items-start [&+&]:before:absolute [&+&]:before:left-4 [&+&]:before:right-0 [&+&]:before:top-0 [&+&]:before:h-px [&+&]:before:bg-border [&+&]:before:content-['']${nearby ? " bg-foreground/[0.07] after:absolute after:bottom-2 after:left-0 after:top-2 after:w-1 after:rounded-r-full after:bg-foreground after:content-['']" : ''}`}
+      className="relative flex items-start [&+&]:before:absolute [&+&]:before:left-[62px] [&+&]:before:right-0 [&+&]:before:top-0 [&+&]:before:h-px [&+&]:before:bg-border [&+&]:before:content-['']"
       data-testid="job-posting"
       data-nearby={nearby || undefined}
       onMouseEnter={() => onPoint(true)}
@@ -621,19 +628,20 @@ function PostingRow({ job, sources, now, isNew, fit, status, gone, distance, nea
         data-testid="job-open"
         className="flex min-w-0 flex-1 items-start gap-3 py-3 pl-4 pr-1 text-left hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
       >
-        <SellerLogo seller={postingLogo(job, from)} size="md" className="mt-0.5 shrink-0" />
+        <SellerLogo seller={postingLogo(job, from)} size="md" className="mt-0.5 shrink-0" monogramClassName={MONOGRAM} />
         <span className="min-w-0 flex-1">
-          <span className="block text-[17px] font-semibold leading-snug">{job.title}</span>
-          <span className="block text-[15px] leading-snug">{[from, where].filter(Boolean).join(' · ')}{distance && (nearby
-            ? <> <span className="ml-0.5 inline-block whitespace-nowrap rounded-full bg-foreground px-2 align-[1px] text-[13px] font-bold leading-5 text-background" data-testid="job-distance">{distance}</span></>
-            : <> · <span className="whitespace-nowrap font-semibold" data-testid="job-distance">{distance}</span></>)}</span>
-          {tags && <span className="mt-1 block text-sm leading-snug" data-testid="job-tags">{tags}</span>}
+          <span className="block text-body font-semibold leading-snug">{job.title}</span>
+          <span className="block text-subhead leading-snug">{[from, where].filter(Boolean).join(' · ')}{distance && <> · <span className="whitespace-nowrap font-semibold" data-testid="job-distance">{distance}</span></>}</span>
+          {(mark || tags || posted) && (
+            <span className="mt-0.5 block text-footnote leading-snug">
+              {mark && <span className="font-bold" data-testid={mark === 'New' ? 'job-new' : 'job-mark'}>{mark}</span>}
+              {mark && (tags || posted) && ' · '}
+              {tags && <span data-testid="job-tags">{tags}</span>}
+              {tags && posted && ' · '}
+              {posted}
+            </span>
+          )}
           {fit && <FitLine fit={fit} />}
-          <span className="mt-1 block text-sm font-medium">
-            {mark && <span className="font-bold" data-testid={mark === 'New' ? 'job-new' : 'job-mark'}>{mark}</span>}
-            {mark && posted && ' · '}
-            {posted}
-          </span>
         </span>
       </button>
       <button
@@ -647,6 +655,46 @@ function PostingRow({ job, sources, now, isNew, fit, status, gone, distance, nea
       >
         <Bookmark className="h-5 w-5" fill={status ? 'currentColor' : 'none'} aria-hidden />
       </button>
+    </div>
+  )
+}
+
+/** The list's order: the one chosen as a label with a chevron, which opens the others (style guide §7.0). */
+function SortMenu({ sort, sorts, onPick, onOpen }: { sort: JobSort; sorts: readonly JobSort[]; onPick: (sort: JobSort) => void; onOpen: () => void }) {
+  const [open, setOpen] = useState(false)
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!open) return
+    const onDown = (e: PointerEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false) }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    document.addEventListener('pointerdown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => { document.removeEventListener('pointerdown', onDown); document.removeEventListener('keydown', onKey) }
+  }, [open])
+  return (
+    <div ref={ref} className="relative shrink-0">
+      <button
+        type="button"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label={`Sorted by ${SORT_LABEL[sort]}. Change the order`}
+        onClick={() => { if (!open) onOpen(); setOpen(o => !o) }}
+        className={inkTrigger(open, 'rounded-full px-3 text-subhead font-bold')}
+        data-testid="jobs-sort"
+      >
+        {SORT_LABEL[sort]}
+        <ChevronDown className={inkChevron(open)} aria-hidden />
+      </button>
+      {open && (
+        <div role="menu" aria-label="Order" className={cn(INK_MENU, 'absolute right-0 top-full z-20 mt-1 w-48')} data-testid="jobs-sort-menu">
+          {sorts.map(s => (
+            <button key={s} type="button" role="menuitemradio" aria-checked={s === sort} onClick={() => { onPick(s); setOpen(false) }} className={inkMenuItem(s === sort)} data-testid={`jobs-sort-${s}`}>
+              <span className="min-w-0 flex-1">{SORT_LABEL[s]}</span>
+              <span className="flex w-5 shrink-0 justify-center">{s === sort && <CheckMark className="h-5 w-5" />}</span>
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   )
 }
@@ -732,7 +780,7 @@ function PostingDetail({ job, sources, exams, status, gone, backLabel, onBack, o
       {/* Children keep their height: a flex child with overflow-hidden (the facts card) would otherwise be squeezed to fit. */}
       <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain px-4 pb-4 [&>*]:shrink-0" data-sheet-scroll>
         <div className="flex items-start gap-3" data-testid="job-page">
-          <SellerLogo seller={postingLogo(job, from)} size="lg" className="shrink-0" />
+          <SellerLogo seller={postingLogo(job, from)} size="lg" className="shrink-0" monogramClassName={MONOGRAM} />
           <div className="flex min-w-0 flex-col gap-0.5">
             <h2 id="job-title" className="text-title font-bold leading-tight tracking-tight">{job.title}</h2>
             {from && <span className="text-[15px]">{from}</span>}
@@ -740,7 +788,7 @@ function PostingDetail({ job, sources, exams, status, gone, backLabel, onBack, o
         </div>
         {gone && <p className="text-[15px] font-semibold" data-testid="job-gone">No longer listed. It may have been filled or taken down; the link may still open.</p>}
         {fit && <YourExams job={job} fit={fit} exams={exams} />}
-        <dl className="flex flex-col divide-y divide-border overflow-hidden rounded-[18px] border border-border">
+        <dl className={cn(OUTLINE_TILE, 'flex flex-col divide-y divide-border overflow-hidden')}>
           {job.location && <Fact label="Where">{job.location}</Fact>}
           {!gone && <Fact label="Level">{LEVEL_LABEL[job.tags.level]}</Fact>}
           {area && <Fact label="Practice area">{area}</Fact>}
@@ -749,7 +797,7 @@ function PostingDetail({ job, sources, exams, status, gone, backLabel, onBack, o
           {!gone && job.tags.french && <Fact label="Language">French</Fact>}
           {posted && <Fact label="Posted">{posted}</Fact>}
         </dl>
-        <p className="px-1 text-sm">The full posting, with how to apply, is on {host}.</p>
+        <p className="px-1 text-footnote">The full posting, with how to apply, is on {host}.</p>
         {(RESUME_ENABLED || status === 'applied') && (
           <ListPanel>
             {RESUME_ENABLED && <ListRow title="Make a resume for this job" to={`/apply/jobs/resume?job=${encodeURIComponent(job.id)}`} data-testid="job-resume" />}
@@ -757,7 +805,7 @@ function PostingDetail({ job, sources, exams, status, gone, backLabel, onBack, o
           </ListPanel>
         )}
       </div>
-      <div className="flex shrink-0 flex-col gap-2 border-t border-border bg-background px-4 pb-4 pt-3">
+      <div className="flex shrink-0 flex-col gap-2 border-t border-border bg-ground px-4 pb-4 pt-3">
         {ask && status !== 'applied' && (
           <div className="flex items-center justify-between gap-2 surface-card rounded-[18px] py-2 pl-4 pr-2" data-testid="job-ask" role="group" aria-label="Did you apply?">
             <span className="text-[15px] font-bold">Did you apply?</span>
@@ -787,6 +835,7 @@ const TAB_LABEL: Readonly<Record<JobTab, string>> = { all: 'All', saved: 'Saved'
 
 export default function Jobs() {
   const back = useBack({ to: '/apply', label: 'Apply' })
+  const family = useExamFamily()
   const { activeKey } = useExamInFocus()
   const feed = useJobsFeed()
   const wide = useWide()
@@ -945,7 +994,6 @@ export default function Jobs() {
   // The order: Nearest with a city, else For you with exams, else Newest.
   const sorts = sortChoices(withExams, !!near)
   const sort: JobSort = list.sort && sorts.includes(list.sort) ? list.sort : sorts[0]
-  const nextSort = () => setList({ sort: sorts[(sorts.indexOf(sort) + 1) % sorts.length] })
 
   // The rows: All is the scope's postings in order; Saved and Applied are the reader's, newest change first, filters aside.
   const scoped = scope ? jobsIn(shown, scope) : shown
@@ -1030,7 +1078,31 @@ export default function Jobs() {
     : feed.status === 'unavailable' ? 'The postings can’t be read right now.' : ''
   const backLabel = list.tab !== 'all' ? TAB_LABEL[list.tab] : scope ? scope.split(',')[0] : 'Jobs'
 
-  const chip = (on: boolean) => inkChip(on, 'h-10 gap-1.5 whitespace-nowrap')
+  // A chip of the list's head: outlined at rest, solid in the pick when on.
+  const chip = (on: boolean) => inkChip(on, cn('h-10 gap-1.5 whitespace-nowrap', !on && 'border border-border text-foreground'))
+  // A tab: a word at rest, solid when it is the list shown.
+  const tabClass = (on: boolean) => inkChip(on, cn('h-10 px-3.5 text-subhead font-bold', !on && 'text-foreground'))
+  // Under Nearest the list is two groups: the reader's city and the towns beside it, then the rest.
+  const groups = list.tab === 'all' && !scope && near && sort === 'near' ? splitNearby(paged.shown, r => kmOf(r.job)) : null
+  // Under a group's heading a row leaves out "Here": the heading has said it.
+  const postingRow = ({ job, gone }: { job: JobPosting; gone: boolean }) => (
+    <PostingRow
+      key={job.id}
+      job={job}
+      sources={feed.sources}
+      now={now}
+      isNew={freshIds.has(job.id)}
+      fit={gone ? null : jobFit(job, exams)}
+      status={savedStatus(saved, job.id)}
+      gone={gone}
+      distance={groups && isHere(kmOf(job)) ? null : distanceOf(job)}
+      nearby={isNearby(kmOf(job))}
+      onOpen={() => showJob(job)}
+      onSave={() => toggleSaved(job)}
+      onPoint={on => { if (wide) setPointed(on ? job.places[0]?.label ?? null : null) }}
+    />
+  )
+  const rowCard = cn(OUTLINE_CARD, 'overflow-hidden')
 
   const panel = (
     <aside
@@ -1070,63 +1142,58 @@ export default function Jobs() {
         />
       ) : (
         <>
-          <div className={`flex shrink-0 flex-col gap-3 px-4 pb-3 ${wide ? 'pt-5' : 'pt-1'}`} data-sheet-head>
-            {feed.jobs.length > 0 && !hqTab && (
-              <div className="flex gap-2 overflow-x-auto [scrollbar-width:none]">
-                {(remote.length > 0 || list.remote) && (
-                  <button type="button" className={chip(list.remote)} aria-pressed={list.remote} onClick={() => { setList({ remote: !list.remote }); toTop() }} data-testid="jobs-remote">
-                    <Home className="h-4 w-4" aria-hidden />
-                    Remote <span className="tabular-nums">{remote.length}</span>
-                  </button>
-                )}
-                <button type="button" className={chip(filtered)} onClick={() => setOpen('filter')} data-testid="jobs-filter" aria-haspopup="dialog">
-                  <SlidersHorizontal className="h-4 w-4" aria-hidden />
-                  {filterLabel(filter)}
+          <div className={`flex shrink-0 flex-col gap-2.5 px-3 pb-3 ${wide ? 'pt-4' : 'pt-1'}`} data-sheet-head>
+            <div className="-mx-1 flex min-w-0 gap-1 overflow-x-auto px-1 [scrollbar-width:none]" role="group" aria-label="Which list">
+              {(['all', 'saved', 'applied'] as const).map(tab => (
+                <button
+                  key={tab}
+                  type="button"
+                  aria-pressed={!hqTab && list.tab === tab}
+                  onClick={() => { setParams(p => jobsTab(p, tab), { replace: true }); toTop() }}
+                  className={tabClass(!hqTab && list.tab === tab)}
+                  data-testid={`jobs-tab-${tab}`}
+                >
+                  {TAB_LABEL[tab]}{(tab === 'all' || tabCount[tab] > 0) && <> <span className="tabular-nums">{tabCount[tab]}</span></>}
                 </button>
-              </div>
-            )}
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex min-w-0 gap-4 overflow-x-auto [scrollbar-width:none]" role="group" aria-label="Which list">
-                {(['all', 'saved', 'applied'] as const).map(tab => (
-                  <button
-                    key={tab}
-                    type="button"
-                    aria-pressed={!hqTab && list.tab === tab}
-                    onClick={() => { setParams(p => jobsTab(p, tab), { replace: true }); toTop() }}
-                    className={`h-10 whitespace-nowrap border-b-[2.5px] text-[15px] font-bold ${!hqTab && list.tab === tab ? 'border-foreground' : 'border-transparent'}`}
-                    data-testid={`jobs-tab-${tab}`}
-                  >
-                    {TAB_LABEL[tab]} <span className="tabular-nums">{tabCount[tab]}</span>
-                  </button>
-                ))}
-                {hqOn && (
-                  <button
-                    type="button"
-                    aria-pressed={hqTab}
-                    onClick={() => { setParams(p => writeHqLayer(p, 'list'), { replace: true }); toTop() }}
-                    className={`h-10 whitespace-nowrap border-b-[2.5px] text-[15px] font-bold ${hqTab ? 'border-foreground' : 'border-transparent'}`}
-                    data-testid="jobs-tab-hq"
-                  >
-                    Head offices{hqs ? <> <span className="tabular-nums">{hqs.length}</span></> : null}
-                  </button>
-                )}
-              </div>
-              {!hqTab && list.tab === 'all' && sorts.length > 1 && (
-                <button type="button" onClick={nextSort} className="inline-flex h-10 items-center gap-1.5 rounded-full px-2 text-sm font-semibold hover:bg-foreground/5" data-testid="jobs-sort" aria-label={`Sorted by ${SORT_LABEL[sort]}. Sort by ${SORT_LABEL[sorts[(sorts.indexOf(sort) + 1) % sorts.length]]}`}>
-                  <ArrowDownUp className="h-4 w-4" aria-hidden />
-                  {SORT_LABEL[sort]}
+              ))}
+              {hqOn && (
+                <button
+                  type="button"
+                  aria-pressed={hqTab}
+                  onClick={() => { setParams(p => writeHqLayer(p, 'list'), { replace: true }); toTop() }}
+                  className={tabClass(hqTab)}
+                  data-testid="jobs-tab-hq"
+                >
+                  Head offices{hqs ? <> <span className="tabular-nums">{hqs.length}</span></> : null}
                 </button>
               )}
             </div>
+            {feed.jobs.length > 0 && !hqTab && (
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex min-w-0 gap-2 overflow-x-auto [scrollbar-width:none]">
+                  {(remote.length > 0 || list.remote) && (
+                    <button type="button" className={chip(list.remote)} aria-pressed={list.remote} onClick={() => { setList({ remote: !list.remote }); toTop() }} data-testid="jobs-remote">
+                      <Home className="h-4 w-4" aria-hidden />
+                      Remote <span className="tabular-nums">{remote.length}</span>
+                    </button>
+                  )}
+                  <button type="button" className={chip(filtered)} onClick={() => setOpen('filter')} data-testid="jobs-filter" aria-haspopup="dialog">
+                    <SlidersHorizontal className="h-4 w-4" aria-hidden />
+                    {filterLabel(filter)}
+                  </button>
+                </div>
+                {list.tab === 'all' && sorts.length > 1 && <SortMenu sort={sort} sorts={sorts} onPick={s => { setList({ sort: s }); toTop() }} onOpen={showList} />}
+              </div>
+            )}
           </div>
-          <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain border-t border-border" data-sheet-scroll data-testid="jobs-list">
+          <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain" data-sheet-scroll data-testid="jobs-list">
             {hqTab ? <HeadOfficesList hqs={hqs} near={near} jobCounts={hqJobCounts} onPick={pickHq} onSearch={() => setSheet('full')} /> : <>
             {list.tab === 'all' && scope && (
-              <div className="flex flex-col gap-2 px-4 pt-3" data-testid="jobs-scope">
+              <div className="flex flex-col gap-2 px-4 pb-2 pt-1" data-testid="jobs-scope">
                 <div className="flex items-center justify-between gap-2">
                   <div className="min-w-0">
-                    <h2 className="truncate text-[20px] font-bold tracking-tight">{scope}</h2>
-                    <p className="text-sm">{scoped.length} {scoped.length === 1 ? 'actuarial job' : 'actuarial jobs'}</p>
+                    <h2 className="truncate text-title font-bold">{scope}</h2>
+                    <p className="text-footnote">{scoped.length} {scoped.length === 1 ? 'actuarial job' : 'actuarial jobs'}</p>
                   </div>
                   <button type="button" onClick={clearScope} className={chip(false)} data-testid="jobs-scope-clear">Every city</button>
                 </div>
@@ -1137,7 +1204,7 @@ export default function Jobs() {
             {feed.status === 'ready' && gap && list.tab === 'all' && !scope && (
               <button
                 type="button"
-                className="flex w-full items-center justify-between gap-2 border-b border-border px-4 py-3 text-left text-[15px] font-semibold hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                className={cn(OUTLINE_TILE, 'mx-3 mb-3 flex w-[calc(100%-1.5rem)] items-center justify-between gap-2 px-4 py-3 text-left text-subhead font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring')}
                 onClick={() => setOpen('places')}
                 data-testid="jobs-country-gap"
                 aria-haspopup="dialog"
@@ -1147,24 +1214,21 @@ export default function Jobs() {
               </button>
             )}
             {rows.length > 0 && (
-              <div className="py-1" data-testid="jobs-rows">
-                {paged.shown.map(({ job, gone }) => (
-                  <PostingRow
-                    key={job.id}
-                    job={job}
-                    sources={feed.sources}
-                    now={now}
-                    isNew={freshIds.has(job.id)}
-                    fit={gone ? null : jobFit(job, exams)}
-                    status={savedStatus(saved, job.id)}
-                    gone={gone}
-                    distance={distanceOf(job)}
-                    nearby={isNearby(kmOf(job))}
-                    onOpen={() => showJob(job)}
-                    onSave={() => toggleSaved(job)}
-                    onPoint={on => { if (wide) setPointed(on ? job.places[0]?.label ?? null : null) }}
-                  />
-                ))}
+              <div className="flex flex-col gap-2 px-3" data-testid="jobs-rows">
+                {groups && groups.near.length > 0 ? (
+                  <>
+                    <h2 className="px-1 text-subhead font-bold" data-testid="jobs-group-near">Near {near!.label.split(',')[0]}</h2>
+                    <div className={rowCard}>{groups.near.map(postingRow)}</div>
+                    {groups.far.length > 0 && (
+                      <>
+                        <h2 className="px-1 pt-2 text-subhead font-bold" data-testid="jobs-group-far">Further away</h2>
+                        <div className={rowCard}>{groups.far.map(postingRow)}</div>
+                      </>
+                    )}
+                  </>
+                ) : (
+                  <div className={rowCard}>{paged.shown.map(postingRow)}</div>
+                )}
                 <ShowMore nextSize={paged.nextSize} remaining={paged.remaining} noun="jobs" onShowMore={paged.showMore} auto />
               </div>
             )}
@@ -1176,7 +1240,7 @@ export default function Jobs() {
                   : 'No jobs match. Try another filter, or search for something else.'}
               </p>
             )}
-            <div className="flex flex-col gap-2 px-4 pb-6 pt-3">
+            <div className="flex flex-col gap-2 px-3 pb-6 pt-3">
               <ListPanel>
                 <ListRow
                   title={scopeCountry ? `More places that list jobs in ${copyCountry(scopeCountry).name}` : 'Where else to look'}
@@ -1196,8 +1260,8 @@ export default function Jobs() {
   return (
     <div
       ref={frameRef}
-      className="fixed inset-x-0 top-0 flex bg-ground lg:left-[var(--sidebar-width,0px)]"
-      style={{ bottom: 'var(--place-bar-height, 0px)' }}
+      className={cn('fixed inset-x-0 top-0 flex bg-ground lg:left-[var(--sidebar-width,0px)]', family.className)}
+      style={{ ...family.style, bottom: 'var(--place-bar-height, 0px)' }}
       data-testid="jobs-map"
     >
       {/* On a phone the globe is the whole screen, under the sheet; what floats over its foot stands on the sheet's edge (`--sheet-foot`). */}
@@ -1220,6 +1284,7 @@ export default function Jobs() {
           foot={foot}
           controlsClassName="bottom-[calc(var(--sheet-foot,0px)+10px)]"
           backClassName={wide ? undefined : 'left-5 top-[calc(max(12px,env(safe-area-inset-top))+48px)] h-10 text-[15px]'}
+          glass
           className="h-full rounded-none border-0 sm:h-full"
         />
 
@@ -1227,12 +1292,12 @@ export default function Jobs() {
         <div className={`pointer-events-none absolute left-0 top-0 flex flex-col items-start gap-1 px-5 ${focus && wide ? 'pt-[max(56px,calc(env(safe-area-inset-top)+44px))]' : 'pt-[max(12px,env(safe-area-inset-top))]'}`}>
           <div ref={titleRef} className={`pointer-events-auto flex items-center gap-1 ${searchOpen && !(focus && wide) ? 'invisible' : ''}`}>
             <HeaderBack back={back} testId="jobs-back" />
-            <h1 className="text-display font-bold tracking-tight">Jobs</h1>
+            <h1 className="text-figure font-bold leading-none">Jobs</h1>
           </div>
           <button
             type="button"
             onClick={() => setOpen('city')}
-            className={`pointer-events-auto inline-flex h-10 max-w-[70vw] items-center gap-2 rounded-full border border-border bg-card shadow-[var(--shadow-card)] pl-3 pr-2.5 text-[15px] font-bold hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${focus && !wide ? 'invisible' : ''}`}
+            className={cn(COVER_GLASS, 'pointer-events-auto inline-flex h-10 max-w-[70vw] items-center gap-2 rounded-full pl-3 pr-2.5 text-subhead font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', focus && !wide && 'invisible')}
             data-testid="jobs-city"
             aria-haspopup="dialog"
             aria-label={near ? `Your city: ${near.label}. Change it` : 'Choose your city'}

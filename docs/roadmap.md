@@ -610,7 +610,9 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
      Notifications, Resume, Jobs, a project's brief, About, Community's city card and the exam
      switcher draw the filled surface; menus take the sheet's edge; the Store and Tools open on a
      cover on a phone; a tool's page is one filled card; Settings' rows have icons; the Quiz screen
-     has the study guide's cover, growing out of Practice's, and Start at its foot. Open: Data
+     has the study guide's cover, growing out of Practice's, and Start at its foot. **Jobs,
+     2027-01-02:** the globe stands for its cover, and its postings are filled cards grouped by
+     distance (`jobs.md`, *The cover look*). Open: Data
      Sources' cover; folding `FilledCard` and `todayLook.ts` into the one surface; one layout
      for back and title and one for a picked tab (`redesign-consistency-review.md` §4.3, §4.4);
      the feedback and results screens, Classes and Team projects have not been looked at.

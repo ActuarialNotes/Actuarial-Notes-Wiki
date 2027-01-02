@@ -6,7 +6,7 @@ description: Write the three basic comprehension questions for a concept in Actu
 # Concept comprehension questions
 
 Three questions per concept that a reader who has just read the concept page gets right, and a
-reader who skipped it or skimmed it does not. The app asks them at the end of the concept's page
+reader who skipped it or skimmed it does not. The app asks them from **Check**, in the foot of the concept's page
 as its **Comprehension Check** (`quiz/src/lib/comprehensionQuestions.ts`): all three right marks
 the page read. They are kept apart from the question bank: no quiz draws one and no level moves. They are **not** exam questions: no multi-step
 calculation, no calculator, nothing the page doesn't say. Exam-style questions are

@@ -10,8 +10,9 @@
  *
  * A concept in today's study plan wears a second outline in the tint, set 2px
  * off the square: the exam in focus's colour on every screen
- * (`components/PlanTint.tsx`), or the page's own exam inside one. That outline is the only place the exam's colour
- * touches a square, so it reads as "today's plan" wherever it appears.
+ * (`components/PlanTint.tsx`), or the page's own exam inside one. Today's row of the
+ * concepts that moved today wears it on every square. That outline is the only place the exam's colour
+ * touches a square, so it reads as "today" wherever it appears.
  *
  * The shades carry no hue on purpose: on a redesigned screen green means a
  * correct answer and nothing else (`lib/answerState.ts`). `MasteryBadge` and

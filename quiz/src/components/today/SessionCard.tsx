@@ -207,6 +207,9 @@ export function SessionCard({
             current={moved.current}
             onConcept={moved.onConcept}
             size="lg"
+            outlined
+            // The outline sits 4px outside each square: in line with the bar, and clear of the next one.
+            className="gap-3 p-1"
           />
         </div>
       )}

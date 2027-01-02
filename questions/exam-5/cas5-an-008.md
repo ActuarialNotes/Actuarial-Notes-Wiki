@@ -11,12 +11,13 @@ wiki_link:
 answer: "3.5|1.1471|2,294,200"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
   content_hash: sha256:0748de4afaba473175f7f868c6fe9e0a7a246bd5dca60b89684386d60ba58704
-  sources: []
+  sources:
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.6, Loss Trend Periods, Ex. 6.15, p.113 (PDF p.125), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-5/cas5-an-008.md

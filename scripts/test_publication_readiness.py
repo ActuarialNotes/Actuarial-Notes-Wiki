@@ -105,8 +105,9 @@ class AssessTest(unittest.TestCase):
         numbered = {n for _, _, names, _ in pr.objective_lines(page, self.vault, exam["wiki_id"], self.tables) for n in names}
         every = set(pr.syllabus_concepts(page, self.vault, exam["wiki_id"], self.tables))
         self.assertTrue({"Insurer", "Risk"} <= every - numbered)
-        r = pr.assess(exam, self.vault, self.tables)
-        self.assertIn("Insurer", r["no_question"])
+        # With no bank, so the test holds however many questions Exam 5 has on them.
+        r = pr.assess(dict(exam, bank=None), self.vault, self.tables)
+        self.assertLessEqual({"Insurer", "Risk"}, set(r["no_question"]))
 
     def test_ready_exams_are_not_assessed_as_failing_the_written_gate(self):
         # Exam P and FM are `ready`: every link on their pages lands and no concept is a stub.

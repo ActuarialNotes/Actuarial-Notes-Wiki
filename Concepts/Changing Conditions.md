@@ -4,12 +4,13 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:bd359b1706b60549887949c4b43bb2b8cc467a83750b4399eb2df75ebb631b7d
+  content_hash: sha256:fef4877e3a9ecb4aba4049a3ede8532bd124dec86aed14738c86b870c2f00abf
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.4 pp.44-50 (PDF pp.50-56); Ch.5 pp.55-56 (PDF pp.61-62) incremental paid triangle by calendar period; Ch.7 pp.95-105 (PDF pp.101-111) assumptions, scenarios and product mix; Ch.8 pp.133, 137-138 (PDF pp.139, 143-144); Ch.9 pp.152, 158-160 (PDF pp.158, 164-166); Ch.10 pp.176, 178-179 (PDF pp.182, 184-185); Ch.11 pp.204, 209-210 (PDF pp.210, 215-216); Ch.13 pp.283-284, 292 (PDF pp.289-290, 298); Ch.14 pp.331-332 (PDF pp.337-338); Ch.15 p.349 (PDF p.355), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
     - "CAS Exam 5 Spring 2017 — sample answers and examiner's report, Q23 part a, pp.88-89, sha256:f42f48b0e1bec884aba2e4c0eca91ee2b95b3f5cc6fd7f02de78086899f9e0c6 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_sp17-5.pdf"
     - "CAS Exam 5 Fall 2015 — sample answers and examiner's report, Q22 part b, p.85, sha256:a3367c88f08abf0726c14d2034c8772c03594cbcf07494b93b35b6433dbca42c — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_f15-5.pdf"
     - "CAS Exam 5 Fall 2019, sample answers and examiner's report, Q23, pp.84-85, sha256:51609658f7f72676944585c38f8eb3bbb52fcdafc58070de5524051435100df0 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_f19-5.pdf"
+    - "CAS Exam 5 Spring 2019, sample answers and examiner's report, Q19, PDF p.79, sha256:528ef0f6936b8ab1fbd373dde3fb2b3d065aeb0cd04cc443b136c052195d79c6 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_sp19-5.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Changing Conditions.md
@@ -87,6 +88,18 @@ After a change in reinsurance terms, the actuary estimates ultimate claims on gr
 A legal change that lowers severity on open claims makes historical development factors too high, so the development technique overstates. The Bornhuetter-Ferguson technique uses the same reporting and payment patterns, so its percentage unreported is distorted too. A legal change that raises severity makes the development technique understate, and the technique recognizes the change only as it emerges in the claims.
 
 A change in severity that applies to payments made after a date is restated on the incremental paid triangle, since each incremental cell was paid in one calendar period. The incremental payments made before the date are restated to the new level, and the triangle is cumulated again before factors are selected.
+
+When the development factors or expected claims don't yet reflect such a change, and it applies to every payment after the valuation date, the unpaid claims are adjusted instead. The ultimate claims are
+
+> $$
+> \begin{aligned}
+> & \text{Ultimate Claims} = \text{Paid Claims} + f \times \text{Unpaid Claims} \\
+> & \text{for a change in all payments after the valuation date}
+> \end{aligned}
+> $$
+
+- $f$ is the adjustment factor, 1 plus the percentage change in the cost of payments.
+- $\text{Unpaid Claims}$ is the estimate before the change, case outstanding plus IBNR. The claims already paid are not adjusted.
 
 > [!example]- How are accident years $2022$ to $2025$ restated to the new legal environment? {Example}
 > A tort reform cuts the cost of claims by $20\%$ for accidents on or after $1/1/2025$.

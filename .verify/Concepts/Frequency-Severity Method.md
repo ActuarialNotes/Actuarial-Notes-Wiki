@@ -232,3 +232,14 @@ created: 2026-10-31
 - checks_run: The corrected sentence against Friedland p.212 (PDF p.218) on independence from case outstanding, and pp.206, 211 (PDF pp.212, 217) on ultimate counts projected from closed and reported claim counts. That sentence is the only change since the earlier pass in this run, 2027-01-02T03:47Z/4016, which checked the split text. Claims the tidy did not change stand on the pass of the same day, run 2027-01-02T03:00Z/6066, and were not re-checked here.
 - sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.11 pp.194-197, 199, 201-213, 240, 242 (PDF pp.200-203, 205, 207-219, 246, 248): the three approaches, disposal rate, tail severity, partial payments and footnote 67, large claims, when the techniques work; Exhibit IV Sheets 1 and 3, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf
 - note: The open minor issue is fixed and closed. No issues remain open.
+
+## [C-007] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T08:25Z/4786
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: The new paragraph: leaving the distorted year out of the frequency selection (all three sample answers to Spring 2013 Q19, PDF pp.57-59); its severity as an average per claim (second and third sample answers); the condition on the mix of claims (the first sample answer drops the year's severity because smaller claims may open faster; the third keeps it because all claims were slowed); Friedland's assumption of a consistent mix by claim type, p.201 (PDF p.207), and frequency and severity selection, pp.202-204 (PDF pp.208-210).
+- sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.11 pp.194-197, 199, 201-213, 240, 242 (PDF pp.200-203, 205, 207-219, 246, 248): the three approaches, disposal rate, tail severity, partial payments and footnote 67, large claims, when the techniques work; Exhibit IV Sheets 1 and 3, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf; CAS Exam 5 Spring 2013 (booklet, sample answers and examiner's report), Q19, PDF pp.22, 57-59, 81-82, sha256:1add471aee155bcdd788c85dcb8f858b2cb21d7aed01548442b1c79b20512f83 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_13-5.pdf
+- note: Check of the new paragraph only. No issues found. Friedland has no example of a temporary slowdown, so the paragraph rests on the CAS sample answers. The rest of the page stands on the earlier checks.

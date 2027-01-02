@@ -163,3 +163,14 @@ created: 2026-09-12
 - checks_run: Three criteria, the $200,000 and $100,000 home illustration, payroll's responsiveness, products in use against gross sales, and the three costs of changing a base read against Ch.4 pp.49-51. All eight rows of the table compared with Table 4.1. Self-insurer bases compared with Friedland's table on p.35. Indemnity tied to wages against Ch.6 p.101 and App. D p.D-2. Recomputed 4,000,000/100 x 2.50 = $100,000, and the 3% premium fall in the wage example.
 - sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.4 pp.49-51, 57-58, 61-62 (PDF pp.61-63, 69-70, 73-74); Ch.6 p.101 (PDF p.113); App. D p.D-2 (PDF p.395), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS), p.35 (PDF p.41), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/database/studynotes_friedland_estimating.pdf
 - note: No findings. Medium: the answer on replacing car-years with miles driven applies Werner & Modlin's criteria and is not their conclusion.
+
+## [C-007] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T08:25Z/4786
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: The new sentence against Werner & Modlin Ch.4 pp.49-50 (PDF pp.61-62), which asks for a base directly proportional to expected loss, and the CAS solution to sample item 1, which divides each policy's losses by each candidate base. Payroll gives 0.103 per $100 for all ten policies and is the answer; sales ranges from 0.340 to 4.523 per $1,000.
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.4 pp.49-51, 57-58, 61-62 (PDF pp.61-63, 69-70, 73-74); Ch.6 p.101 (PDF p.113); App. D p.D-2 (PDF p.395), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS), p.35 (PDF p.41), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/database/studynotes_friedland_estimating.pdf; CAS Exam 5 sample items and solutions (September 2025), Item 1 and its answer sheet, sha256:969057c808ad614cef7d6f1efa97f8949cdc7b1cd027daa008cd2eb981b634da — https://www.casact.org/sites/default/files/2025-09/Exam_5_Prep_Booklet_2025.xlsx
+- note: Check of the new sentence only. No issues found. Friedland and the other chapters of Werner & Modlin were not reopened.

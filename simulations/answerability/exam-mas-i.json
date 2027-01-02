@@ -25114,7 +25114,15 @@
        "page": "Model Validation",
        "quote": "Reading A/E the wrong way up: $\\text{A/E} > 1$ means actual exceeded expected, so for claims the model is light."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Model Fit",
+      "quote": "The actual-to-predicted ratio of a group is … $$\\text{Ratio} = \\frac{\\text{total actual losses}}{\\text{total predicted losses}}$$ … A ratio near 1 indicates a good fit in that group.",
+      "note": "Quoted again from Model Fit, which the question is tagged with, as the page reads now.",
+      "date": "2027-01-02",
+      "run": "2027-01-02-mas-i"
+     }
     },
     {
      "id": "r3",

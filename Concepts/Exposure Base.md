@@ -4,10 +4,11 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:0d270dab4129ae791dec4db55eae08b5c53770c43f7892ce34fa0b010dff7a5f
+  content_hash: sha256:71a1920816223e505acacf04246b8c88b9833e890ae06ccfc091dc094b7d53c4
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.4 pp.49-51, 57-58, 61-62 (PDF pp.61-63, 69-70, 73-74); Ch.6 p.101 (PDF p.113); App. D p.D-2 (PDF p.395), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS), p.35 (PDF p.41), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/database/studynotes_friedland_estimating.pdf"
+    - "CAS Exam 5 sample items and solutions (September 2025), Item 1 and its answer sheet, sha256:969057c808ad614cef7d6f1efa97f8949cdc7b1cd027daa008cd2eb981b634da — https://www.casact.org/sites/default/files/2025-09/Exam_5_Prep_Booklet_2025.xlsx"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Exposure Base.md
@@ -32,7 +33,7 @@ One unit of the base is an exposure. Exposure is counted per year of coverage, s
 
 A good exposure base meets three criteria:
 
-1. **Proportional to expected loss.** All else equal, a policy with two exposures should have twice the expected loss of a similar policy with one.
+1. **Proportional to expected loss.** All else equal, a policy with two exposures should have twice the expected loss of a similar policy with one. To compare candidate bases, the actuary divides the losses of each risk by its exposure: for a base proportional to losses, the ratio is about the same for every risk.
 2. **Practical.** The base is objective, and relatively easy and inexpensive to obtain and verify. An objective base also keeps policyholders and producers from manipulating it.
 3. **Consistent with historical precedence.** A change of base can cause large premium swings for individual insureds, requires a change in the rating algorithm and systems, and may force significant adjustments to the several years of data a ratemaking analysis uses.
 

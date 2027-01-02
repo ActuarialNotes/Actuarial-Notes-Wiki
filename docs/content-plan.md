@@ -17,9 +17,8 @@ _Measured again **2027-01-02** against `main` @ `5ce3754c` with the commands in 
 > and most of the others haven't. Each exam left in Phase R is now **tidied first and fact checked
 > after** (step 5), so its pages are checked once.
 >
-> **MAS-I is 7 / 8 today, and still marked `ready`.** One G8 item is out of reach: `masi-an-127:r2` is quoted
-> from *Model Validation*, which neither of the question's pages links. `--hold` only warns about this.
-> The fix is a link from *Holdout Sample* or *Model Fit*, or a retag, with its fact check.
+> **MAS-I is 8 / 8 again, later on 2027-01-02.** Its one item out of reach, `masi-an-127:r2`, was quoted again from
+> *Model Fit*, which the question is tagged with. No link or retag was needed.
 >
 > What stood between the other ten and `ready` on 2026-12-26, MAS-I included (§2.0 has today's figures):
 >
@@ -50,9 +49,13 @@ _Measured again **2027-01-02** against `main` @ `5ce3754c` with the commands in 
 > `2027-01-02T02:21Z/1a50` (49 on Werner & Modlin), `2027-01-02T03:00Z/6066` (72 on Friedland) and
 > `2027-01-02T03:25Z/bef6` (the last 7). Then 72 of its 143 pages were tidied to match P and FM (conditions in formula
 > boxes, no paragraph over 100 words) and checked again in run `2027-01-02T03:47Z/4016`. All are `verified`. The four runs
-> found and fixed 20 new majors, and 10 minor findings and 2 nits are open. Left: G6 (5 concepts), G7 (10 questions) and
-> G8 (87 lost quotes, 21 items out of reach, 29 questions to run). No page teaches `cas5-2013s-q19:r4`, that an
-> unusual year is left out when a frequency is selected: it needs a writer.
+> found and fixed 20 new majors, and 10 minor findings and 2 nits are open.
+> **Later the same day Exam 5 reached 7 / 8.** G6: eight of the vault's own questions (`cas5-an-010`–`017`) cover the five
+> concepts that had none. They and `cas5-an-008`–`009` were fact checked by another agent (run `2027-01-02T08:17Z/4bce`).
+> G8: `check-answerable` ran on the 37 questions new or reworded ($1.92) and `--relocate` on the rest ($1.61), which placed
+> 100 lost quotes. Passages were written from the readings onto *Classification Ratemaking*, *Frequency-Severity Method*,
+> *Changing Conditions* and *Exposure Base* and checked by another agent (run `2027-01-02T08:25Z/4786`). All 375 served
+> questions are answerable. **Left: G7, the 8 CAS practice items, whose check is on hold (§3.5).** Next in step 5's order: FAM.
 >
 > **MAS-I was chosen first:** 19 lost quotes, 154 pages, and MAS-II and SRM use its pages. The
 > rules of the Oct campaigns still hold (§1.2), and a page edit re-finds its quotes in the same PR
@@ -281,8 +284,8 @@ Adopted during the DISC, MAS-I and Exam 7 campaigns (Appendix A), and binding on
 |---|---|---:|---:|---|---:|---:|
 | P | ready | 0 / 68 | 0 | 808 / 808 | 0 | 8 / 8 |
 | FM | ready | 0 / 90 | 0 | 460 / 460 | 0 | 8 / 8 |
-| MAS-I | ready | 0 / 176 | 0 | 289 / 289 | 1 | 7 / 8 |
-| Exam 5 | beta | 0 / 141 | 5 | 357 / 367 | 108 | 5 / 8 |
+| MAS-I | ready | 0 / 176 | 0 | 289 / 289 | 0 | 8 / 8 |
+| Exam 5 | beta | 0 / 141 | 0 | 367 / 375 | 0 | 7 / 8 |
 | SRM | beta | 25 / 41 | 0 | 77 / 77 | 206 | 5 / 8 |
 | DISC-DA | beta | 35 / 42 | 0 | 70 / 70 | 80 | 5 / 8 |
 | DISC-RM | beta | 59 / 65 | 0 | 144 / 144 | 74 | 5 / 8 |
@@ -293,8 +296,8 @@ Adopted during the DISC, MAS-I and Exam 7 campaigns (Appendix A), and binding on
 | Exam 9 | beta | 53 / 65 | 5 | 101 / 107 | 174 | 4 / 8 |
 
 Counted once each, the nine need **342** concept pages checked again (340 `stale`, 2 `unverified`), down from
-624 on 26 December. The answerability column leaves out questions never checked or reworded since: 29 on
-Exam 5, 10 on MAS-II, 7 on Exam 9 and 6 on Exam 7. Of the other 47 beta exams, none passes G4 but RET-301 and
+624 on 26 December. The answerability column leaves out questions never checked or reworded since: 10 on
+MAS-II, 7 on Exam 9 and 6 on Exam 7. Of the other 47 beta exams, none passes G4 but RET-301 and
 F1RET.
 
 Across `Concepts/` (1,954 pages): 1,054 verified, 422 `stale`, 470 `unverified`, 8 `in_review`.

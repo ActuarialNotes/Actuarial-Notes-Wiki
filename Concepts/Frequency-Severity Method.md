@@ -4,9 +4,10 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b2b99b91bbfe074d17d46bfe3cf2889293bf0720f88ca5157d9df73adb25f4e4
+  content_hash: sha256:c8d090a70ea46775d7ba74642a22943ad7e2002b75f38d3614508b6099cedac8
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.11 pp.194-197, 199, 201-213, 240, 242 (PDF pp.200-203, 205, 207-219, 246, 248): the three approaches, disposal rate, tail severity, partial payments and footnote 67, large claims, when the techniques work; Exhibit IV Sheets 1 and 3, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "CAS Exam 5 Spring 2013 (booklet, sample answers and examiner's report), Q19, PDF pp.22, 57-59, 81-82, sha256:1add471aee155bcdd788c85dcb8f858b2cb21d7aed01548442b1c79b20512f83 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_13-5.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Frequency-Severity Method.md
@@ -53,6 +54,8 @@ Friedland's Approach #2 projects the most recent accident years, whose developme
 - $\text{Severity}$ is the selected ultimate severity, from the developed severities of earlier years trended to the year's cost level.
 
 Putting premium on the current rate level keeps rate changes out of the frequency, and dividing by an exposure keeps growth in the book out of it. Frequency and severity are selected at the latest year's level and moved back one year at a time. A severity moves back one year by dividing it by one year's severity trend factor. A frequency moves back by dividing it by one year's claim count trend factor and reversing one year of change in the exposure base, such as payroll inflation or a rate change.
+
+An accident year whose claim counts are distorted by an unusual event, such as a temporary slowdown in opening claims, is left out of the frequency selection, because its developed counts are not a reliable estimate of the ultimate. Its severity is an average per claim, so it can still be used if the event did not change the mix of claims.
 
 > [!example]- What are their ultimate claims? {Example}
 > At the AY 2024 level the selected frequency is 0.0500 claims per car-year and the selected severity is $\$20{,}000$. Claim count trend is $-1\%$ a year and severity trend is $+5\%$. AY 2024 has 12,000 car-years and AY 2023 has 11,500.

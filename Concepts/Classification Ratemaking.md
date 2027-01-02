@@ -4,11 +4,14 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:5ba5e155411c40856a607ca4ac7122e3869db3fd7d15b4e871f46996a8e8b371
+  content_hash: sha256:85f9dcf72e38e37f1c04a49dd6445f149a4ed4d0459415016bca0c83cafd39c5
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.9 pp.151-168 (PDF pp.163-180); Ch.10 pp.171-172 (PDF pp.183-184), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.9 pp.151-168 (PDF pp.163-180); Ch.10 pp.171-186 (PDF pp.183-198); App. F pp.F-1 to F-7 (PDF pp.415-421), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Actuarial Standards Board, ASOP No. 12, Risk Classification (for All Practice Areas), Doc. No. 132 (Dec. 2005), §3.2.1-3.2.7, §3.3.1-3.3.4 pp.3-5 (PDF pp.9-11); Appendix 1 p.8 (PDF p.14), sha256:7d4f2631a589bac24cf34b1f622e95aa7bfa979aaca96de27c651099c0b12dc7 — https://www.actuarialstandardsboard.org/wp-content/uploads/2014/02/asop012_132.pdf"
     - "CAS Statement of Principles Regarding Property and Casualty Insurance Ratemaking (adopted May 1988; reinstated May 2021), Principle 3, sha256:f240ea62dd033aac827c2073e56c0a4061d5c84531e5cf6be02d333a8f9f2140 — https://www.casact.org/sites/default/files/2021-05/Statement-Of-Principles-Ratemaking.pdf"
+    - "CAS Exam 5 Spring 2017, sample answers and examiner's report, Q8 part b, PDF pp.50-52, sha256:f42f48b0e1bec884aba2e4c0eca91ee2b95b3f5cc6fd7f02de78086899f9e0c6 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_sp17-5.pdf"
+    - "CAS Exam 5 Fall 2018, sample answers and examiner's report, Q9, PDF pp.52-53, sha256:9d723ebb63476a35af327f1ea3aae4ce090aae2e6591c3d2e0b11ab592cfaacf — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_f18-5.pdf"
+    - "CAS Exam 5 Fall 2014, sample answers and examiner's report, Q10 part b, PDF p.53, sha256:abffb72eed3ed01ca6b60fdafd8717a26af71d185c07a0eaf23ea739816e0bb7 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_f14-5.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Classification Ratemaking.md
@@ -104,6 +107,33 @@ A **univariate** (one-way) pure premium analysis attributes to a variable the ef
 > > - Each one-way relativity therefore contains part of the other variable's effect.
 > > - The one-way structure charges $1.80 \times 1.56 = 2.81$, against $1.55 \times 1.20 = 1.86$ from the GLM.
 > > - The univariate structure over-charges that cell by $51\%$, and, because the relativities are balanced back to the overall level, correspondingly under-charges adult drivers in new vehicles.
+
+## Evaluating a multivariate model
+
+A chi-square test on the drop in [[Deviance|deviance]] shows whether a rating variable improves a GLM. When the test's p-value is below the chosen level, such as 5%, the variable is [[Statistical Significance|statistically significant]], which supports including it. The actuary also checks that the variable's relativities are consistent from one year to the next.
+
+The model is then validated on a [[Holdout Sample|holdout sample]]. Records are ordered by predicted value and grouped into bands, and the predicted and actual results of each band are compared. An [[Overfitting|overfitted]] model replicates the historical data very well, including its noise, but it does not predict future outcomes reliably.
+
+[[Data Mining|Data mining]] techniques can support the GLM:
+
+- Classification and regression trees (CART) build a tree of if-then rules that shows how variables relate, and can identify [[Interaction|interactions]] to include in the GLM.
+- A [[Neural Network|neural network]] learns the structure of the data automatically, and can point to predictive variables missing from the GLM. Its results are harder to explain.
+
+A GLM is usually fitted to loss costs, or to frequency and severity separately, rather than to loss ratios, for four reasons:
+
+1. Modelling loss ratios requires premium at current rate level for each risk, which can be difficult in practice.
+2. An actuary has a prior expectation of frequency and severity patterns, while loss ratio patterns depend on the current rates.
+3. No distribution is commonly accepted for modelling loss ratios.
+4. A loss ratio model becomes obsolete when the rates or the rating structure change.
+
+## When multivariate methods are not used
+
+Univariate methods are simpler and more transparent than a GLM, though less accurate. Four conditions can discourage the use of multivariate methods:
+
+- **Regulation.** A regulator can require another method. California requires sequential analysis for voluntary private passenger automobile insurance. A rule that only prohibits certain variables does not prevent a multivariate analysis of the others.
+- **Insufficient data.** A multivariate model needs a suitable number of observations. In a new type of insurance market the data is often too limited, and large commercial policies each have unique characteristics.
+- **Limited resources.** The insurer may not have the systems or computing power, and the cost of upgrading may exceed the benefit.
+- **Little competition.** Competitors with better classification expose an insurer to adverse selection. In a monopoly or a market with limited competition, there is little pressure to adopt a multivariate method.
 
 ## Off-balance
 

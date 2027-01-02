@@ -197,3 +197,110 @@ created: 2026-09-12
 - checks_run: The formula broken over more lines, against Werner & Modlin Ch.9 pp.165-166 and Table 9.11 (PDF pp.177-178): the indicated relativity is the current relativity times the loss ratio over the total loss ratio, before column 8 divides it by the base level's. One times sign, one equals sign. Undoing the edit reproduces the content hash recorded at the earlier check of this run exactly, so no term, symbol or word changed beyond what is named here. Everything else stands on the earlier pass of this run (2027-01-02T03:47Z/4016) and, through it, on run 2027-01-02T02:21Z/1a50; it was not checked again.
 - sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.9 pp.151-168 (PDF pp.163-180); Ch.10 pp.171-172 (PDF pp.183-184), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Actuarial Standards Board, ASOP No. 12, Risk Classification (for All Practice Areas), Doc. No. 132 (Dec. 2005), §3.2.1-3.2.7, §3.3.1-3.3.4 pp.3-5 (PDF pp.9-11); Appendix 1 p.8 (PDF p.14), sha256:7d4f2631a589bac24cf34b1f622e95aa7bfa979aaca96de27c651099c0b12dc7 — https://www.actuarialstandardsboard.org/wp-content/uploads/2014/02/asop012_132.pdf; CAS Statement of Principles Regarding Property and Casualty Insurance Ratemaking (adopted May 1988; reinstated May 2021), Principle 3, sha256:f240ea62dd033aac827c2073e56c0a4061d5c84531e5cf6be02d333a8f9f2140 — https://www.casact.org/sites/default/files/2021-05/Statement-Of-Principles-Ratemaking.pdf
 - note: Re-check after a layout edit. Of the sources listed, only Werner & Modlin was reopened, at the pages named.
+
+## [F-005] Overfitted model's results on the holdout sample overstated
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T08:25Z/4786
+- date: 2027-01-02
+- severity: minor
+- status: open
+- locus: 'Evaluating a multivariate model', overfitting sentence
+- claim: An overfitted model replicates the historical data very well, including its noise, but its predictions do not track the actual results on the holdout sample.
+- evidence: Werner & Modlin Ch.10 p.182 (PDF p.194) says an over-fitted model 'will replicate the historical data very well (including the noise) but is not going to predict future outcomes reliably'. On the holdout sample it says only that considerable disparity 'may indicate that the model is over or under-fitting', so a poor match there does not single out overfitting.
+- source_rank: 2
+- proposed_action: Cut the sentence down to what the source says.
+- applied: true
+- fingerprint: 99fa39898664
+
+## [F-005/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T08:25Z/4786
+- date: 2027-01-02
+- resolves: F-005
+- status: resolved
+- note: Now reads 'An overfitted model replicates the historical data very well, including its noise, but it does not predict future outcomes reliably.'
+
+## [F-006] New territory, and too few risks in every new line, go beyond the source
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T08:25Z/4786
+- date: 2027-01-02
+- severity: minor
+- status: open
+- locus: 'When multivariate methods are not used', 'Insufficient data' bullet
+- claim: A multivariate model needs a suitable number of similar risks. A new line or territory has too few, and large commercial risks can differ too much from one another.
+- evidence: The CAS Spring 2017 Q8 sample answers (PDF pp.50-51) say that in 'a brand new type of insurance market, often data is too limited', and that large commercial policies are difficult 'due to the volume of data and unique characteristics of each policy'. They do not mention a new territory, and they say 'often'. Werner & Modlin Ch.10 p.177 (PDF p.189) asks for 'a suitable number of observations', not of similar risks.
+- source_rank: 1
+- proposed_action: Cut the sentence down to what the source says.
+- applied: true
+- fingerprint: cf289464b36a
+
+## [F-006/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T08:25Z/4786
+- date: 2027-01-02
+- resolves: F-006
+- status: resolved
+- note: Now reads 'A multivariate model needs a suitable number of observations. In a new type of insurance market the data is often too limited, and large commercial policies each have unique characteristics.'
+
+## [F-007] Lack of expertise is not in the source
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T08:25Z/4786
+- date: 2027-01-02
+- severity: minor
+- status: open
+- locus: 'When multivariate methods are not used', 'Limited resources' bullet
+- claim: The insurer may not have the data systems, computing power or expertise, or their cost may exceed the benefit.
+- evidence: The CAS Spring 2017 Q8 sample answer (PDF p.51) names 'Systems/computing power' and a cost/benefit that 'does not favor upgrading systems'. The Fall 2018 Q9 sample answer (PDF p.52) names computing power. Neither names expertise, and Werner & Modlin Ch.10 does not give it as a reason.
+- source_rank: 1
+- proposed_action: Cut the sentence down to what the source says.
+- applied: true
+- fingerprint: 4e854894634d
+
+## [F-007/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T08:25Z/4786
+- date: 2027-01-02
+- resolves: F-007
+- status: resolved
+- note: Now reads 'The insurer may not have the systems or computing power, and the cost of upgrading may exceed the benefit.'
+
+## [F-008] The condition for weak pressure is limited competition, not competitors' classification
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T08:25Z/4786
+- date: 2027-01-02
+- severity: minor
+- status: open
+- locus: 'When multivariate methods are not used', 'Little competition' bullet
+- claim: Where they have none, the pressure to adopt a multivariate method is weaker.
+- evidence: The CAS Spring 2017 Q8 sample answer (PDF p.51) gives the condition as a 'monopolistic or otherwise competitive limited environment', where 'there will be little competitive pressure'. The page gave a different one, that competitors have no better classification.
+- source_rank: 1
+- proposed_action: Cut the sentence down to what the source says.
+- applied: true
+- fingerprint: 7bc6e05e2ad9
+
+## [F-008/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T08:25Z/4786
+- date: 2027-01-02
+- resolves: F-008
+- status: resolved
+- note: Now reads 'In a monopoly or a market with limited competition, there is little pressure to adopt a multivariate method.'
+
+## [C-010] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T08:25Z/4786
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Every sentence of the two new sections: chi-square test, 5% level and consistency by year (Werner & Modlin pp.179-181, App. F pp.F-2 to F-5); holdout sample, bands and overfitting (pp.181-182, F-6 to F-7); CART and neural networks (pp.184-185; Fall 2014 Q10); four reasons against loss ratios (p.177; Fall 2018 Q9); univariate simplicity and accuracy (pp.175-176; Fall 2018 Q9); California's sequential analysis (pp.173-174); the four conditions and prohibited variables (Spring 2017 Q8); adverse selection (p.174).
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.9 pp.151-168 (PDF pp.163-180); Ch.10 pp.171-186 (PDF pp.183-198); App. F pp.F-1 to F-7 (PDF pp.415-421), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Actuarial Standards Board, ASOP No. 12, Risk Classification (for All Practice Areas), Doc. No. 132 (Dec. 2005), §3.2.1-3.2.7, §3.3.1-3.3.4 pp.3-5 (PDF pp.9-11); Appendix 1 p.8 (PDF p.14), sha256:7d4f2631a589bac24cf34b1f622e95aa7bfa979aaca96de27c651099c0b12dc7 — https://www.actuarialstandardsboard.org/wp-content/uploads/2014/02/asop012_132.pdf; CAS Statement of Principles Regarding Property and Casualty Insurance Ratemaking (adopted May 1988; reinstated May 2021), Principle 3, sha256:f240ea62dd033aac827c2073e56c0a4061d5c84531e5cf6be02d333a8f9f2140 — https://www.casact.org/sites/default/files/2021-05/Statement-Of-Principles-Ratemaking.pdf; CAS Exam 5 Spring 2017, sample answers and examiner's report, Q8 part b, PDF pp.50-52, sha256:f42f48b0e1bec884aba2e4c0eca91ee2b95b3f5cc6fd7f02de78086899f9e0c6 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_sp17-5.pdf; CAS Exam 5 Fall 2018, sample answers and examiner's report, Q9, PDF pp.52-53, sha256:9d723ebb63476a35af327f1ea3aae4ce090aae2e6591c3d2e0b11ab592cfaacf — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_f18-5.pdf; CAS Exam 5 Fall 2014, sample answers and examiner's report, Q10 part b, PDF p.53, sha256:abffb72eed3ed01ca6b60fdafd8717a26af71d185c07a0eaf23ea739816e0bb7 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_f14-5.pdf
+- note: Check of the two new sections only. Four minor issues found and fixed. The rest of the page stands on the earlier checks, and ASOP No. 12 and the Statement of Principles were not reopened.

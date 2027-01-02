@@ -85,7 +85,8 @@ quiz/                                             — the React app (this is whe
   table is in the skill's `references/vault-mechanics.md`: $S$, $s$, $E$/$F$, ${}_nP_k$,
   $\binom{n}{k}$). Every page is converted (2026-12-18; Probability, Combinatorics, Permutation are the
   models; Pure Premium, Loss Ratio and Exposure Base for an actuarial page), and the skill's
-  `shape_check.py` checks a page against the shape. `[!idea]` and
+  `shape_check.py` checks a page against the shape; `standard_check.py` lists what differs from
+  Exams P, FM and 5 (content plan §3.3c). `[!idea]` and
   `[!trap]` are **note cards** — always open, in the Examiner's report shape (`MarkdownCallout`,
   style guide §7.2b). Nothing callout-shaped goes above the bullets: the opening is read by
   Concept Craft's recipe reader (`pageOpening`, which skips a leading figure) and the SEO lead.

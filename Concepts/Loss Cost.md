@@ -1,14 +1,15 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-17
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e28f0469ba2ee9d1b86c38b6842361e91eed36d6a5cfcea2f2af2364c29777b0
+  content_hash: sha256:fdbc79900feac80e2d8ee916d7138862a9ea39f251377798d875bb7d291b8d07
   sources:
-    - "Bahnemann, Distributions for Actuaries, CAS Monograph 2 (2015), Ch.6, PDF pp.174-176, 181, sha256:d4d172f9646852ab018ae3f0df95e5fbdbfabda4db55d6d4596977ed2eaa3ef8 — https://www.casact.org/sites/default/files/2021-03/8_Bahnemann.pdf"
-    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision), §5.1.1, PDF pp.53-54, sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
-    - "Clark, Basics of Reinsurance Pricing (CAS Study Note, 2014), §1-2A, PDF pp.3-4, 13-16, 20, sha256:1c4429fee538cc8d90157c1849ca689a3a2173a2670fc57f212d866b493e2c63 — https://www.casact.org/sites/default/files/old/studynotes_clark_2014.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.1 p.8 (PDF p.20), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Bahnemann, Distributions for Actuaries, CAS Monograph 2 (2015), §5.5 pp.154-156 (PDF pp.166-168); §6.1 pp.162-164, 169 (PDF pp.174-176, 181), sha256:d4d172f9646852ab018ae3f0df95e5fbdbfabda4db55d6d4596977ed2eaa3ef8 — https://www.casact.org/sites/default/files/2021-03/8_Bahnemann.pdf"
+    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision), §2.3.1 p.8 (PDF p.18); §5.1.1 pp.43-44 (PDF pp.53-54), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
+    - "Clark, Basics of Reinsurance Pricing (CAS Study Note, 2014), §§1A, 1B, 2A, 2B, 5A, pp.3-5, 13-20, 34, 42-43 (same PDF pages), sha256:1c4429fee538cc8d90157c1849ca689a3a2173a2670fc57f212d866b493e2c63 — https://www.casact.org/sites/default/files/old/studynotes_clark_2014.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Loss Cost.md
@@ -51,15 +52,15 @@ A [[Generalized Linear Model|GLM]] estimates each [[Rating Class|class's]] loss 
 
 A [[Quota Share|quota share]] cedes a fixed share of every loss, so its loss cost is that share of the subject losses. A [[Surplus Share|surplus share]] cedes a different share of each risk, set by the line size. An [[Aggregate Excess of Loss|aggregate]] cover needs the whole aggregate loss distribution, not only its mean.
 
-An [[Excess of Loss|excess of loss]] layer gets its loss cost from **experience rating**, the *burning cost*: trended, developed layer losses over on-level subject premium. Each loss must also be trended *before* the retention is applied, because the layer trends faster than ground-up losses. It can also come from **exposure rating**, which applies [[Exposure Curves|exposure curves]] or ILFs to the risk profile. The two are credibility-weighted.
+An [[Excess of Loss|excess of loss]] layer gets its loss cost from **experience rating**, sometimes called a *burn cost* model: trended, developed layer losses over on-level subject premium. Each loss must also be trended *before* the retention is applied, because a fixed retention magnifies the effect of trend on the losses above it. It can also come from **exposure rating**, which applies [[Exposure Curves|exposure curves]] or ILFs to the risk profile. The two are credibility-weighted.
 
 > [!example]- What are the expected loss costs of these two contracts? {Example}
 > A cedant expects $\$20{,}000{,}000$ of subject premium at a $65\%$ loss ratio. It is considering a $25\%$ quota share, or a $\$500{,}000$ excess of $\$500{,}000$ per-risk layer. Five years of trended, developed layer losses total $\$5{,}400{,}000$ against $\$90{,}000{,}000$ of on-level subject premium.
 >
 > > [!answer]-
 > > - The quota share's loss cost is $0.25 \times 0.65 \times 20{,}000{,}000 = \$3{,}250{,}000$, the cedant's own $65\%$ loss ratio on $\$5{,}000{,}000$ of ceded premium.
-> > - The layer's burning cost is $5{,}400{,}000 / 90{,}000{,}000 = 6.0\%$ of subject premium.
+> > - The layer's experience rate is $5{,}400{,}000 / 90{,}000{,}000 = 6.0\%$ of subject premium.
 > > - The layer's loss cost is $0.060 \times 20{,}000{,}000 = \$1{,}200{,}000$.
-> > - Five years may hold only a handful of layer losses, so the burning cost is credibility-weighted against an exposure rate.
+> > - Five years may hold only a handful of layer losses, so the experience rate is credibility-weighted against an exposure rate.
 
 A [[Loss Corridors|loss corridor]] hands a band of ceded loss back to the cedant, which lowers the reinsurer's loss cost. [[Reinstatements|Reinstatement]] premiums, [[Sliding Scale Commissions|sliding-scale commissions]] and [[Profit Commission|profit commissions]] change what the reinsurer is paid as losses vary. Evaluating them takes the loss distribution, because the mean alone isn't enough.

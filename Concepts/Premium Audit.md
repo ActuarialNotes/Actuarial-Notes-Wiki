@@ -1,15 +1,17 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-10
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
   content_hash: sha256:ddeae3a334a682e8d78fc1b08885e0228282935d334250bd8afdedcd9815f4a1
   sources:
-    - "AF Group / Accident Fund, Premium Audit Process (web page, read 2026-10-10): estimate vs actual exposures and classifications, online/mail/phone/virtual/physical audits, audit noncompliance charge varies by state, sha256:bb3f82a60aebdb65467e3bf0144b0406cce6742e2713a6ea2c3df00b3f096259 — https://accidentfund.com/ph/premium-audit-process"
-    - "Fla. Admin. Code R. 69O-189.003(4)(b) and (f) (via Cornell LII), voluntary-market minimum audit requirements, records examined, classification audits, sha256:a361d22c0e135409ed917b6df625d654dda03db24afd8fbd17602e93d6fff80f — https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-69O-189-003"
-    - "IRMI glossary, 'premium audit', sha256:4d303e9e2670eb03ca6e5050b336726d99d40c4294ec4a273a9a9f79a6b79909 — https://www.irmi.com/term/insurance-definitions/premium-audit"
-  open_findings: 0
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.4 pp.51-52 (PDF pp.63-64); Ch.5 pp.65, 80-82 (PDF pp.77, 92-94); Ch.15 p.303 (PDF p.315), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "CAS Exam 5 Fall 2014, Q2, paper p.2 and sample answers (PDF pp.5, 35-36), sha256:abffb72eed3ed01ca6b60fdafd8717a26af71d185c07a0eaf23ea739816e0bb7 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_f14-5.pdf"
+    - "AF Group / Accident Fund, Premium Audit Process (web page), sha256:62e0bcf0863087a69b06915a4434b4674964aae6f9ec0d2d899fa6175e31578b — https://accidentfund.com/ph/premium-audit-process"
+    - "Fla. Admin. Code R. 69O-189.003(4)(b) (via Cornell LII), voluntary market audit requirements, sha256:a361d22c0e135409ed917b6df625d654dda03db24afd8fbd17602e93d6fff80f — https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-69O-189-003"
+    - "IRMI glossary, 'premium audit', sha256:985c3c173e05bbe3d99f7bf39cc2d6d59b0c998b8a5beac03c8b4cf22243a179 — https://www.irmi.com/term/insurance-definitions/premium-audit"
+  open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Premium Audit.md
 ---

@@ -1185,10 +1185,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Large Deductible Policy",
-      "quote": "The total expected loss is then the expected loss excess of the deductible plus the aggregate charge times the expected limited loss.",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "With either of the first two, the total expected loss is the expected loss excess of the deductible plus the aggregate charge times the expected limited loss.",
+      "note": "Re-quoted from the page as corrected in fact-check run 2027-01-02T03:25Z/bef6",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:25Z/bef6"
      }
     }
    ]
@@ -6893,10 +6893,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Retrospective Rating",
-      "quote": "The expense ratio $e$ reflects the premium discount, so in a retrospective plan the premium discount is implicit in the basic premium rather than a separate step.",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "The expense ratio $e$ includes loss adjustment expenses, excludes premium-based taxes and assessments, and reflects the premium discount, so in a retrospective plan the premium discount is implicit in the basic premium rather than a separate step.",
+      "note": "Re-quoted from the page as corrected in fact-check run 2027-01-02T03:25Z/bef6",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:25Z/bef6"
      }
     }
    ]

@@ -133,8 +133,8 @@ export const EXAM_STATUS_LABEL: Record<ExamStatus, string | null> = {
 
 /**
  * What a status means, point by point: the Quiz screen's status line unfolds
- * them and the study guide's Beta sheet lists them (`BetaExamInfo`),
- * which draws each one's icon by its `id`.
+ * them and the study guide's Beta sheet and the screen before a Beta exam is added list
+ * them (`BetaExamDetails`), which draws each one's icon by its `id`.
  */
 export const EXAM_STATUS_POINTS = {
   beta: [

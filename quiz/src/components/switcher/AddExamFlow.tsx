@@ -15,6 +15,7 @@ import { TRACKS } from '@/data/tracks'
 import { useConceptMastery } from '@/hooks/useConceptMastery'
 import { useLearningPath } from '@/hooks/useLearningPath'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
+import { BetaExamScreen } from '@/components/switcher/BetaExamScreen'
 import { PlanForming } from '@/components/switcher/PlanForming'
 import { EXAM_ROW, EXAM_ROW_INSET, ExamCards, ExamRowText } from '@/components/switcher/SeriesList'
 import { ROW_CARD } from '@/components/ui/OutlineCard'
@@ -25,6 +26,7 @@ import {
   addExamBody, addExamSections, daysAwayLabel, groupRegionalExams, isUsableExamDate, offeredSittings, regionLabel,
   variantForPage, type AddExamRow, type ExamPage, type RegionalExamGroup,
 } from '@/lib/examFocus'
+import { isExamBeta } from '@/lib/examStatus'
 import { readTodayLevelUps } from '@/lib/dailyProgressStore'
 import { defaultReadyPreset, inWindow, isUsableReadyDate, readyOptions, windowWeeks, type ReadyPreset } from '@/lib/planSetup'
 import {
@@ -894,7 +896,8 @@ export function AddExamList({
 }
 
 /**
- * The whole flow: pick an exam and say when it is. It is added, and its cover
+ * The whole flow: pick an exam and say when it is. A Beta exam first says what
+ * Beta means (BetaExamScreen.tsx) and waits for I understand. It is added, and its cover
  * holds the screen (ExamAddedCover.tsx) until the reader generates a study
  * plan, which asks the plan's own questions, or stays. `initial` starts on the date for an exam already chosen (the page the
  * reader is visiting). `to` is where the plan ends instead of Today:
@@ -925,13 +928,37 @@ export function AddExamFlow({
     import('@/lib/examThemePlayer').then(m => m.prepareExamTheme()).catch(() => {})
   }, [])
   const [picked, setPicked] = useState<ExamChoice | null>(initial)
+  // Whether the reader has pressed I understand for the exam picked.
+  const [understood, setUnderstood] = useState(false)
   const [step, setStep] = useState<'date' | 'ready' | 'strategy' | 'forming'>('date')
   const [date, setDate] = useState<string | null>(null)
   const [readyDate, setReadyDate] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
 
-  if (!picked) {
-    return <AddExamList onPick={exam => { setError(null); setStep('date'); setPicked(exam) }} onBack={onBack} onClose={onClose} onLeave={onLeave} titleId={titleId} />
+  const unpick = () => setPicked(null)
+  const betaBack = (initial ? onBack ?? onClose : unpick) ?? unpick
+  const betaScreen = picked && !understood && isExamBeta(picked.key, picked.examId) ? (
+    <BetaExamScreen
+      header={<StepHeader exam={picked} onBack={betaBack} onClose={onClose} />}
+      onBack={betaBack}
+      onUnderstand={() => setUnderstood(true)}
+    />
+  ) : null
+
+  // The list stays under the Beta screen, so Back finds it as it was left.
+  if (!picked || (betaScreen && !initial)) {
+    return (
+      <>
+        <AddExamList
+          onPick={exam => { setError(null); setStep('date'); setUnderstood(false); setPicked(exam) }}
+          onBack={onBack}
+          onClose={onClose}
+          onLeave={onLeave}
+          titleId={titleId}
+        />
+        {betaScreen}
+      </>
+    )
   }
 
   const finish = () => {
@@ -1014,16 +1041,19 @@ export function AddExamFlow({
   }
 
   return (
-    <ExamDateStep
-      exam={picked}
-      mode="add"
-      current={date ?? undefined}
-      error={error}
-      later={{ label: 'Set exam date later', onLater: () => add(picked, null) }}
-      onBack={initial ? onBack : () => setPicked(null)}
-      onClose={onClose}
-      onConfirm={d => add(picked, d)}
-    />
+    <>
+      <ExamDateStep
+        exam={picked}
+        mode="add"
+        current={date ?? undefined}
+        error={error}
+        later={{ label: 'Set exam date later', onLater: () => add(picked, null) }}
+        onBack={initial ? onBack : unpick}
+        onClose={onClose}
+        onConfirm={d => add(picked, d)}
+      />
+      {betaScreen}
+    </>
   )
 }
 

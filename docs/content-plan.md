@@ -10,9 +10,10 @@ roadmap review_
 > and 9) failed G4 and G8 and went back to `beta`. The concept pages rewritten in the short shape
 > since 2026-11-06 (§3.3a) were edited, so their fact checks went `stale` (P4), and the sentences
 > the answerability records quote were reworded off the pages. **Exam P** is ready again since
-> 2026-12-19 and **Exam FM** since 2026-12-26 (step 3), both 8 / 8.
+> 2026-12-19, **Exam FM** since 2026-12-26 (step 3) and **MAS-I** since 2027-01-02, all 8 / 8.
 >
-> What stands between the other ten and `ready`, measured 2026-12-26 (§2's tables are from 13 Dec):
+> What stood between the other ten and `ready`, MAS-I included, measured 2026-12-26 (§2's tables are
+> from 13 Dec):
 >
 > - **G4: 624 concept pages to fact check again**, counted once across the ten: 622 `stale`, 2
 >   `unverified`.
@@ -29,7 +30,12 @@ roadmap review_
 > checks left 86 findings open on those pages (8 major, 53 minor, 25 nits), most of them a condition the
 > rewrite into the standard shape dropped. The majors were fixed the same day, each by a writer and
 > checked by another agent: 73 are open now (48 minor, 25 nits), no major.
-> Left for MAS-I: G7 (6 questions) and G8 (17 questions to run, 18 quotes to re-find, 2 items out of reach).
+> **MAS-I is ready again since 2027-01-02.** G7: its last 6 questions were fact checked (run `2027-01-02T01:34Z/c0e9`).
+> G8: the 17 questions new or reworded since their check were run ($0.74), 19 lost quotes and 2 items out of
+> reach were quoted again from the pages as they read now, and of the run's 2 new items one was quoted from
+> *Moment* and one recorded as not required. No page was edited.
+>
+> **Next: the quote guard (step 2)**, which now protects three ready exams, then **Exam 5** (step 5's order).
 >
 > **MAS-I was chosen first:** 19 lost quotes, 154 pages, and MAS-II and SRM use its pages. The
 > rules of the Oct campaigns still hold (§1.2), and a page edit re-finds its quotes in the same PR
@@ -891,7 +897,7 @@ only by a decision in §6; a quote guard runs in CI (step 2); `verify_check.py` 
 | 1 | CI green: link or record plain "stakeholder(s)" on the 16 pages (`syllabus_plain.py record`, or a re-render), and give ATPA's `[[Train-test-validate Set]]` a page it lands on | `syllabus_lint.py`, the script tests | Both green on `main` |
 | 2 | **A quote guard.** Whether a quote is still on its page is a fact the vault shows, so `--hold` (or a check of the PR's changed pages) fails a PR that takes a quoted passage off a page a ready exam reaches, unless the PR re-finds it. Then a page can't lose its quotes unseen again | `answerability_lib.py` | In `content-validation.yml` |
 | 3 | **FM**: *Call Premium* synced and fact checked | `verify_record.py` | FM ready, 8 / 8 |
-| 4 | **The quotes.** `relocate` is done (468). The 1,281 items with a passage to review are read and `resolve`d, bank by bank, by an agent comparing the passage with the requirement's statement, not the old quote. The 787 with nothing close go to a **locator-only run**: `check-answerable` with each item's recorded requirement, asking only where the pages teach it (the locator, on Haiku), which lists nothing afresh (D31). That mode is to be built | `relocate`, `resolve`, `check-answerable` | 0 items gone |
+| 4 | **The quotes.** `relocate` is done (468). The 1,281 items with a passage to review are read and `resolve`d, bank by bank, by an agent comparing the passage with the requirement's statement, not the old quote. The 787 with nothing close go to a **locator-only run**: `check-answerable` with each item's recorded requirement, asking only where the pages teach it (the locator, on Haiku), which lists nothing afresh (D31). That mode is built: `check-answerable --relocate` | `relocate`, `resolve`, `check-answerable --relocate` | 0 items gone |
 | 5 | **The pages.** 703 stale pages checked again, by reading packet (`verify_route.py`), up the prerequisite chain: P, then MAS-I (whose pages also serve MAS-II, SRM and the ACIA Capstone), then Exam 5, FAM, the DISCs, SRM, MAS-II, Exams 7, 9 and 8. Most need a diff-only pass on wording; a diff since the last pass needs the bytes that were verified, which git holds (`verify_context.py` to show them: to be built) | `verify_route.py`, `verify_record.py` | G4 on all twelve |
 | 6 | **The rest of each exam**: G6's 1 to 3 concepts each (a vault-written question, checked by another agent), the 25 unverified MAS-I, MAS-II and Exam 5 questions checked and run through `check-answerable --ids`, the 32 reworded questions re-run, the 153 out-of-reach items retagged or linked, the DISCs' three Institutes pages re-checked | `question-writer`, `check-answerable --ids` | Each exam promoted, one PR each, citing `--check` |
 

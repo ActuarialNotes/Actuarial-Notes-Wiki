@@ -12,12 +12,13 @@ wiki_link:
 answer: "1250|0.2019"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
   content_hash: sha256:7b8f439360a9a2e4a7de0e0ee3893412ee78698a80a4cdfe2270f76b2ded722b
-  sources: []
+  sources:
+    - "Siegrist, Random, Maximum Likelihood, gamma with known shape k: the MLE of the scale is M/k, so the sample mean for k = 1, the exponential, sha256:f8c94e3de84f7a025fd32395169938f37e7fd7958d5a8be9d56b54ed307d6ffd — https://www.randomservices.org/random/point/Likelihood.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-mas-i/masi-an-180.md

@@ -6,6 +6,7 @@ import { useId, useMemo, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { Popup, PopupFoot, PopupTitle } from '@/components/ui/Popup'
+import { TickBox } from '@/components/ui/TickBox'
 import { inkChip } from '@/components/ui/ink'
 import { useAuth } from '@/hooks/useAuth'
 import { supabase } from '@/lib/supabase'
@@ -115,17 +116,21 @@ export default function FeedbackSheet({ onClose }: { onClose: () => void }) {
           className={cn(FIELD, 'h-auto resize-none')}
           data-testid="feedback-body"
         />
-        <label className="flex items-center gap-3 text-[15px]">
-          <input
-            type="checkbox"
-            checked={withPage}
-            onChange={e => setWithPage(e.target.checked)}
-            className="h-5 w-5 accent-foreground"
-          />
+        {/* A 44px target whose margins keep the form's 16px gaps to the box. */}
+        <button
+          type="button"
+          role="checkbox"
+          aria-checked={withPage}
+          data-sound="tick"
+          data-testid="feedback-with-page"
+          onClick={() => setWithPage(on => !on)}
+          className="!-mb-2.5 !mt-1.5 flex min-h-[44px] w-full items-center gap-3 rounded-lg text-left text-[15px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <TickBox state={withPage ? 'all' : 'none'} />
           <span className="min-w-0">
             Include this page <span className="break-all font-mono text-[13px]">{page}</span>
           </span>
-        </label>
+        </button>
         {!user && (
           <input
             type="email"

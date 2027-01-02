@@ -1,15 +1,12 @@
 ---
 verification:
   status: verified
-  confidence: medium
-  last_checked: 2026-12-29
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:f15262873a4c64ce69ab47fbb02d06e46b561b1e7bb15c4fc2c2057574bb4ae9
+  content_hash: sha256:12a26b150af3332e42a64e38b3461f6766f9db3f677fe6e7aa049d4ecb928e4d
   sources:
-    - "Ross, Introduction to Probability Models, Ch. 4 'Markov Chains' (course-hosted copy on the NTNU TMA4265 page; an earlier edition than the 2026 MAS-I outline lists), §4.7 Branching Processes pp.233-236: definition, state 0 and transience when P0 > 0, X_n as a sum of Z_i, E[X_n] = mu^n, conditional mean and variance, Eq. (4.19) variance, Eq. (4.20) extinction equation, pi_0 = 1 for mu <= 1, smallest positive solution for mu > 1, Exs. 4.28-4.30 (pi_0^n for n initial individuals), sha256:9f01ac6c0ef8a6a641de075fe6af109d7215bad8c33734807fd654d4a1ad53e1 — https://arvidn.folk.ntnu.no/TMA4265/Chap%204%20from%20Ross.pdf"
-    - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., GNU FDL), §10.2 pp.378-381 (PDF pp.386-389): probability of dying out by generation m, Eqs. (10.1)-(10.3), d = 1 always a root, Theorem 10.2, roots 1 and p0/p2 with at most two offspring, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
-    - "Siegrist, Random (randomservices.org), Ch. 15 §11 'Discrete-Time Branching Chains' (absorbing state 0; the case f(1) = 1; x initial particles are x independent copies; E(X_n) = m^n E(X_0); extinction q^x), sha256:3e58cfd2f74dd0bdc8d925ffe41e6017ab9851e6bc6ecc7e84bfc578c655ccdc — https://www.randomservices.org/random/markov/Branching.html"
-    - "CAS Exam MAS-I Fall 2018, Q11, official exam paper (scan), PDF p.15; Final Answer Key PDF p.50 (Q11 = A), sha256:47ced888a314db1a5e29e28c0a52f989966b21a079b1c08634b73dc90e844296 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exammasi_fmasi-18.pdf"
+    - "Ross, Introduction to Probability Models, Ch. 4 Markov Chains, PDF pp.51-52, Example 4.30, sha256:9f01ac6c0ef8a6a641de075fe6af109d7215bad8c33734807fd654d4a1ad53e1 — https://arvidn.folk.ntnu.no/TMA4265/Chap%204%20from%20Ross.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Branching Process.md
@@ -74,7 +71,12 @@ The mean follows from $E[X_n \mid X_{n-1}] = \mu X_{n-1}$, and the variance from
 
 The probability $\pi_0$ that the population eventually dies out is a solution of
 
-> $$\pi_0 = \sum_{j=0}^{\infty} \pi_0^{\,j}\, P_j$$
+> $$
+> \begin{aligned}
+> & \pi_0 = \sum_{j=0}^{\infty} \pi_0^{\,j}\, P_j \\
+> & \text{taking the smallest positive solution}
+> \end{aligned}
+> $$
 
 Given $X_1 = j$, the population dies out only if each of the $j$ independent family lines does, which has probability $\pi_0^{\,j}$. The value $1$ always solves the equation. If $\mu \le 1$, then $\pi_0 = 1$, excluding the case $P_1 = 1$ in which each individual exactly replaces itself. If $\mu > 1$, then $\pi_0$ is the smallest positive solution, and it is less than 1.
 
@@ -91,7 +93,7 @@ Given $X_1 = j$, the population dies out only if each of the $j$ independent fam
 
 The family lines descending from $k$ initial individuals are independent copies of the process, so the probability that the population eventually dies out is
 
-> $$\pi_0^{\,k}$$
+> $$P(\text{extinction} \mid X_0 = k) = \pi_0^{\,k}$$
 
 The mean and the variance of $X_n$ are $k$ times those for one initial individual.
 

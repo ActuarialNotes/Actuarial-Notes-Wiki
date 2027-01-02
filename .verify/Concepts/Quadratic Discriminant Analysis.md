@@ -24,3 +24,14 @@ created: 2026-10-05
 - checks_run: Full pass on the rewritten page. Discriminant function against eq. 4.28; one-predictor form derived from it (-1/2 ln sigma^2 = -ln sigma); posterior as exp(delta_k)/sum exp(delta_l) derived from Bayes' theorem (eq. 4.30 form) since delta_k is ln(pi_k f_k) less a common constant; p(p+1)/2 and Kp(p+1)/2 counts; bias-variance advice; naive Bayes as QDA with diagonal matrices. Recomputed before reading the answers: at 6.0, -7.412 and -4.708, difference 2.704, probability 0.937; boundary roots 6.463 and 9.287; at 8.5, 0.0546 with the ln sigma term and 0.1477 without; 55, 165 and 110 parameters. Links and the Bayes Theorem anchor resolve.
 - sources_checked: James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021, CAS-hosted copy; MAS-I reading), §4.4.3 eq. 4.28, printed pp.152-153 (PDF pp.162-163); §4.4.4 naive Bayes, eq. 4.30 and the diagonal-covariance remark, printed p.155 (PDF p.165), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf; CAS Exam MAS-I Content Outline 2026 (the copy served on 2026-12-29), James Ch. 4: sections 4.1 to 4.4, with the linear discriminant analysis portion of 4.4 not tested, PDF p.6, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf
 - note: No issues found.
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T05:52Z/7120
+- date: 2027-01-02
+- status_set: verified
+- confidence: high
+- checks_run: Checked after an edit for the Exam MAS-I formula sheet. What changed: the count now says it is the covariance parameters. Checked that statement against the source passages cited, and that no other formula or example on the page changed.
+- sources_checked: James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning (2nd ed., 2021), Kp(p+1)/2, PDF p.163, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf
+- note: The claims that did not change stand on the earlier passes in this log.

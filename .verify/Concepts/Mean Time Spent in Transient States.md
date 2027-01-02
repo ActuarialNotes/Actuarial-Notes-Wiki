@@ -39,3 +39,14 @@ created: 2026-10-05
 - checks_run: full pass on the rewritten page: every formula and condition compared with Ross §4.6 and Grinstead & Snell §11.2, the 2 x 2 inverse with MathWorld; examples recomputed in exact fractions before comparing: S = [[3,1],[2,4]], 4 months, f_OL = 1/4, row Low (20, 10), 30 years; wiki-links and their headings resolve; math delimiters balanced
 - sources_checked: Ross, Introduction to Probability Models, Ch 4 'Markov Chains' (an earlier edition than the 12th ed. the 2026 MAS-I outline assigns; course-hosted copy on the NTNU TMA4265 page, PDF p.n = printed p.184+n), §4.6 pp.230-232 (PDF pp.46-48): P_T, Eq. (4.18) for s_ij, S = I + P_T S, S = (I - P_T)^-1, f_ij = (s_ij - delta_ij)/s_jj, making the states of A absorbing, sha256:9f01ac6c0ef8a6a641de075fe6af109d7215bad8c33734807fd654d4a1ad53e1 — https://arvidn.folk.ntnu.no/TMA4265/Chap%204%20from%20Ross.pdf; Grinstead & Snell, Introduction to Probability (2nd rev. ed., GNU FDL version dated 4 July 2006), Ch 11, §11.2: Thm 11.4 expected visits with the initial state counted p.418 (PDF p.426), Thm 11.5 and its proof, the row sum is the expected time to absorption pp.419-420 (PDF pp.427-428), Def 11.1 absorbing state p.416 (PDF p.424), sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf; Siegrist, Random (randomservices.org), Ch 15 §4 'Transience and Recurrence': a path between transient states passes only through transient states; I_B - P_B invertible when B is finite, sha256:24edb8bd0237b0e3abd7beeae48596f35421c9aa35653c6845cfaebb223c5535 — https://www.randomservices.org/random/markov/Recurrence.html; Wolfram MathWorld, 'Matrix Inverse', Eqs. (2)-(4): inverse of a 2 x 2 matrix, sha256:98a6d0b60dade473c23b3a9a4571d8670dfef7bc19f9efb6dcdad499b373d81f — https://mathworld.wolfram.com/MatrixInverse.html
 - note: All formulas and all four examples agree with the sources. One minor issue open: the first-entry method needs the target to be reachable from every other state. Medium because the Ross chapter read is an earlier edition than the one on the outline and the other sources are rank 3.
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T05:52Z/7120
+- date: 2027-01-02
+- status_set: verified
+- confidence: high
+- checks_run: Checked after an edit for the Exam MAS-I formula sheet. What changed: the box now says what the row sum of S gives. Checked that statement against the source passages cited, and that no other formula or example on the page changed.
+- sources_checked: Ross, Introduction to Probability Models, Ch. 4 Markov Chains, eq. 4.18 and S = (I - P_T)^-1, PDF pp.46-47, sha256:9f01ac6c0ef8a6a641de075fe6af109d7215bad8c33734807fd654d4a1ad53e1 — https://arvidn.folk.ntnu.no/TMA4265/Chap%204%20from%20Ross.pdf
+- note: The claims that did not change stand on the earlier passes in this log.

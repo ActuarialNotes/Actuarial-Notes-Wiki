@@ -1,18 +1,12 @@
 ---
 verification:
   status: verified
-  confidence: medium
-  last_checked: 2026-12-29
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:d4ed1f46eeade812f5f43097114fc74bd40333663990d5c8beaab7cb1003e3b1
+  content_hash: sha256:78924cd51d0c768fa172598edd2a0fa884cf077a211c54f0d8ebf87fc5f3bcb3
   sources:
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021; MAS-I reading), §3.3.1 coefficients and p-values depend on the coding, use a joint test, printed p.86 (PDF p.96); §3.3.2 eqs (3.31)-(3.35), product term, slope beta1 + beta3 X2, hierarchical principle, qualitative by quantitative interaction, printed pp.87-90 (PDF pp.97-100), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
-    - "Rodríguez, Lecture Notes on Generalized Linear Models (Princeton), Ch.2 Linear Models for Continuous Data, §2.7 two-factor model with interactions, Table 2.20, (R-1)(C-1) interaction dummies as products, joint F test, PDF pp.40-41, sha256:b9fae913696a54bb97a9a0f60cdddd8a5c72c9e9cf0451e503a0043d888edf1f — https://grodri.github.io/glms/notes/c2.pdf"
-    - "Rodríguez, Lecture Notes on Generalized Linear Models (Princeton), App. B Generalized Linear Model Theory, §B.1.2 link function and linear predictor, PDF p.3; §B.3.2 comparing nested models by the difference of deviances, PDF pp.6-7, sha256:92bc67a6a2fc52a0ffa2babfd7a13e175b2babb52dd28f778d5e307cc65aa286 — https://grodri.github.io/glms/notes/a2.pdf"
-    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision), §6.2.1 nested models and the F test on the deviance, PDF pp.75-76, sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
-    - "Larsen, 'Generalized Linear Models', CAS Study Note (rev. 6/29/2016; MAS-I reading), canonical link table: identity, log, inverse, PDF p.3, sha256:5c4ed4e8eacf72624f38c5313eb6903f57d627b6ac81ce52e0a5a69404af90bd — https://www.casact.org/sites/default/files/2021-03/MAS-I_Larsen.pdf"
-    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), Domain C task 5, PDF p.5, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
-    - "Newsom, Psy 526/626 Multilevel Regression (Portland State), 'Multilevel Regression Equations with a Level-2 Predictor', p.1: substituting the slope equation gives gamma11 Z X, the cross-level interaction, sha256:4918eadc6c839ee478efc689f37d11597a0740da4c997839d5f63a7546d6cf7f — https://web.pdx.edu/~newsomj/mlrclass/ho_mlr%20equations.pdf"
+    - "Rodríguez, Lecture Notes on GLMs, Ch. 2, p.40, (R-1)(C-1) dummy variables, sha256:b9fae913696a54bb97a9a0f60cdddd8a5c72c9e9cf0451e503a0043d888edf1f — https://grodri.github.io/glms/notes/c2.pdf"
   open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Interaction.md
@@ -58,7 +52,7 @@ It is the amount the linear predictor of the combination exceeds the sum of the 
 
 An interaction between a categorical predictor with $k$ levels and one with $m$ levels is coded by the products of their indicator variables. The number of interaction coefficients is
 
-> $$(k - 1)(m - 1)$$
+> $$\text{Interaction coefficients} = (k - 1)(m - 1)$$
 
 The interaction coefficients are tested together, by comparing the models with and without them in a nested-model test based on the [[Deviance|deviance]]. Each coefficient on its own depends on which levels are the base levels. A model that includes an interaction also includes the main effects of both predictors, even when their coefficients are not significant.
 

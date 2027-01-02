@@ -1,14 +1,12 @@
 ---
 verification:
   status: verified
-  confidence: medium
-  last_checked: 2026-12-29
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:f8683b0fac60c90231da62715d8fa578c2dcc4a122bb89e7df2cb3c643730cd3
+  content_hash: sha256:3a1ff134e25adeed415a68529d3779928dcedb5280cdddbfa9c40c3b07b99e5b
   sources:
-    - "Frees et al. (eds.), Loss Data Analytics (open textbook), Ch.4 §4.3.1.2 (right-censored value min(X, C_U); left-censored max(X, C_L)), §4.3.1.1 (grouped data are interval-censored), §4.3.1.4 (contribution table: exact f(x), right 1 - F, left F(C_L), interval F(C_U) - F(C_L); exponential special case), sha256:c5fe1ff26cec4dee6f8bcc285b75c840202c947246f7b5d5598f9b837ccad021 — https://openacttexts.github.io/Loss-Data-Analytics/ChapModelSelection.html"
-    - "Frees et al. (eds.), Loss Data Analytics (open textbook), Ch.3 §3.5.2.2 (a loss at or above the policy limit is recorded at the limit; L = Π f(x_i) × S(u)^m), sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
-    - "CAS Exam MAS-I Content Outline 2026, Domain B tasks 8-9 (MLE accounting for censoring and truncation; missing data values), PDF p.4; Tse §§10.1, 10.2, 12.1, 12.3 assigned, PDF p.6, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
+    - "Loss Data Analytics, Ch. Modeling Loss Severity, likelihood for censored data, before Example 3.5.6, sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Censoring.md
@@ -37,7 +35,12 @@ An exact observation $x$ contributes its density $f(x)$. The likelihood is the p
 
 For exponential losses with mean $\theta$, $n$ losses observed exactly and $s$ losses right-censored at $u$, the maximum likelihood estimate is
 
-> $$\hat{\theta} = \frac{\sum_{i=1}^{n} x_i + s\,u}{n}$$
+> $$
+> \begin{aligned}
+> & \hat{\theta} = \frac{\sum_{i=1}^{n} x_i + s\,u}{n} \\
+> & n \text{ exact losses, } s \text{ censored at } u
+> \end{aligned}
+> $$
 
 - $x_1, \ldots, x_n$ are the exact observations.
 

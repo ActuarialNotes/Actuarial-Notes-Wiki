@@ -1,15 +1,12 @@
 ---
 verification:
   status: verified
-  confidence: medium
-  last_checked: 2026-12-29
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b257fbbfd9e01b25507aeef4d0f66f7c3235363dd4b8f1f9e55c4d0c1a01c72f
+  content_hash: sha256:f942528607fd4518845a5439bd1064830fdb25bbb67306d1d5f080eb30ab2955
   sources:
-    - "Ross, Introduction to Probability Models, Ch. 4 'Markov Chains' (course-hosted copy on the NTNU TMA4265 page; an earlier edition than the 2026 MAS-I outline lists), Ex. 4.6 p.187 (absorbing states 0 and N); §4.5.1 pp.217-219: transient states 1 to N-1, Eq. (4.14) for p != 1/2 and p = 1/2, limits as N goes to infinity, Ex. 4.24 two players; Ex. 4.27 p.232, sha256:9f01ac6c0ef8a6a641de075fe6af109d7215bad8c33734807fd654d4a1ad53e1 — https://arvidn.folk.ntnu.no/TMA4265/Chap%204%20from%20Ross.pdf"
-    - "Siegrist, Random (randomservices.org), Ch. 12 §10 'Timid Play' (probability of reaching the target for p != 1/2 and p = 1/2; play starts over from the current fortune), sha256:e0ac4e5bbd2287e7322092c87063ddb9afdea4bbeacf83ab9597df579d86459b — https://www.randomservices.org/random/games/Timid.html"
-    - "CAS Exam MAS-I Fall 2019, Q10, official exam paper (scan), PDF p.14; Final Answer Key PDF p.50 (Q10 = A), sha256:32e26dbc1bd463e053ea0f9116473551be6d1b2f35b6d3670a716ecb86a141bd — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exammasi_fmasi-19.pdf"
-    - "CAS Exam MAS-I Fall 2018, Q10, official exam paper (scan), PDF p.14; Final Answer Key PDF p.50 (Q10 = B), sha256:47ced888a314db1a5e29e28c0a52f989966b21a079b1c08634b73dc90e844296 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exammasi_fmasi-18.pdf"
+    - "Siegrist, Random, games/Timid, ruin probabilities for p ≠ 1/2 and p = 1/2, sha256:e0ac4e5bbd2287e7322092c87063ddb9afdea4bbeacf83ab9597df579d86459b — https://www.randomservices.org/random/games/Timid.html"
   open_findings: 0
   open_critical: 0
   log: ".verify/Concepts/Gambler's Ruin Problem.md"
@@ -19,7 +16,7 @@ The **Gambler's Ruin Problem** is the problem of finding the probability that a 
 
 If $p \ne \frac12$, the probability that a gambler starting with $i$ units reaches $N$ before $0$ is
 
-> $$P_i = \frac{1 - (q/p)^i}{1 - (q/p)^N}$$
+> $$P_i = \frac{1 - (q/p)^i}{1 - (q/p)^N} \quad \text{for } p \ne \tfrac12$$
 
 - $0 \le i \le N$.
 
@@ -41,7 +38,12 @@ The fortune reaches $0$ or $N$ with probability 1, because the states $1, \ldots
 
 If $p = \frac12$, the probability that a gambler starting with $i$ units reaches $N$ before $0$ is
 
-> $$P_i = \frac{i}{N}$$
+> $$
+> \begin{aligned}
+> & P_i = \frac{i}{N} \\
+> & \text{for } p = \tfrac12
+> \end{aligned}
+> $$
 
 The probability of ruin in a fair game is $1 - P_i = \frac{N - i}{N}$.
 
@@ -59,7 +61,12 @@ Plays already made affect the probability only through the current fortune, beca
 
 When two players start with $a$ and $b$ units and play until one has none, each round moves one unit from the loser to the winner. One player has no units exactly when the other holds all $a + b$ units. Following the first player's fortune, the probability that the first player ends with all the units is $P_i$ with
 
-> $$i = a, \qquad N = a + b$$
+> $$
+> \begin{aligned}
+> & i = a \text{ and } N = a + b \\
+> & \text{for starting fortunes } a \text{ and } b
+> \end{aligned}
+> $$
 
 - $p$ is the probability that the first player wins a round.
 
@@ -83,7 +90,7 @@ When two players start with $a$ and $b$ units and play until one has none, each 
 
 When the gambler plays until ruin with no target, $N \to \infty$. If $p > \frac12$, the probability of never being ruined is
 
-> $$\lim_{N \to \infty} P_i = 1 - (q/p)^i$$
+> $$\lim_{N \to \infty} P_i = 1 - (q/p)^i \quad \text{for } p > \tfrac12$$
 
 If $p \le \frac12$, the limit is 0, so a gambler in a fair or unfavourable game against unlimited funds is ruined with probability 1.
 

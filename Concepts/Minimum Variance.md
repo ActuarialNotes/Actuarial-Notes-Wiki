@@ -1,20 +1,12 @@
 ---
 verification:
   status: verified
-  confidence: medium
-  last_checked: 2026-12-29
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:77da7155ae342a14123a83a76e6d01d3307df2fb8b822a0e4c2ba34f6cc8d4b7
+  content_hash: sha256:22b3bc352ac028a6bde17e8cf1782a62656fcfaee4155543637b05bc20ce48dc
   sources:
-    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06, 2026-06-29), Domain B tasks 1, 2, 7, 8, 9 (p.4) and Hogg, McKean & Craig sections for Domain B (p.6), sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
-    - "Siegrist, Random: Estimators, §6.1: unbiased = E(U) = θ for all θ; mse = var + bias²; for unbiased estimators mse = variance, prefer the smaller variance; E(M) = μ, var(M) = σ²/n; W² and S² unbiased for σ², sha256:10914ffca9034209da0111918cfb534d60982bde0bba142a11d61d43114c6e2a — https://www.randomservices.org/random/point/Estimators.html"
-    - "Siegrist, Random: Maximum Likelihood, §6.3: likelihood of a random sample is the product of the densities; Poisson MLE = sample mean; uniform[0,h]: E(X_(n)) = nh/(n+1), (n+1)X_(n)/n unbiased, 2M unbiased; uniform[a,a+1]: any statistic in [X_(n)−1, X_(1)] is an MLE, sha256:f8c94e3de84f7a025fd32395169938f37e7fd7958d5a8be9d56b54ed307d6ffd — https://www.randomservices.org/random/point/Likelihood.html"
-    - "Siegrist, Random: Best Unbiased Estimators, §6.5: UMVUE definition; Cramér–Rao bound and its assumption; random-sample version; an unbiased estimator attaining the bound is a UMVUE; Poisson, normal, gamma (k = 1 exponential), uniform cases; best linear unbiased estimator has weights 1/n for equal variances, sha256:0d9765c5c7b5b8a54b29fc45c3a435d20e2a9200e027609658345087dedcd531 — https://www.randomservices.org/random/point/Unbiased.html"
-    - "Siegrist, Random: Sufficient, Complete and Ancillary Statistics, §6.6: definition by the conditional distribution; Fisher–Neyman factorization; MLE and posterior as functions of a sufficient statistic; Rao–Blackwell; completeness; Lehmann–Scheffé; Bernoulli, Poisson, normal, gamma, uniform cases; exponential families, sha256:4d7402f2a960ea2b4232e57e4ee5992ac29801b9269f300f17f8e83074d5a0e4 — https://www.randomservices.org/random/point/Sufficient.html"
-    - "Stanford STATS 200 (Autumn 2016), Lecture 15, Theorem 15.4 (pp.15-3–15-4): Var ≥ 1/(nI(θ)) for unbiased estimators under regularity assumptions, I(θ) per observation; efficient = attains the bound, sha256:7e9d32d62f5b6fe7374924822c86b27c81b36ee2b25ea596ca774f7678287247 — https://web.stanford.edu/class/archive/stats/stats200/stats200.1172/Lecture15.pdf"
-    - "Shao, UW–Madison Stat 609 Lecture 24: Completeness, slide 3 completeness; slide 6 X_(n) complete and sufficient for uniform(0,θ); slide 9 Theorem 6.2.25, exponential-family statistic sufficient always and complete when the parameter space contains an open set; slide 10 normal pair (ΣX_i, ΣX_i²) and one-to-one functions, sha256:ef589e88120335466f7658d99d2cbe5c2f05b6fcb0adf98b048a4e0e9c8f7cbd — https://pages.stat.wisc.edu/~shao/stat609/stat609-24.pdf"
-    - "Shao, UW–Madison Stat 610 Lecture 4: UMVUE, slide 12 Rao–Blackwell; slide 14 Lehmann–Scheffé (unique UMVUE; fails when T is only minimal sufficient) and UMVUE (1 + 1/n)X_(n) for uniform(0,θ), sha256:f8e06dc5bb3e44d43ec3393269095d1184ff72f25d51460e33c245964b189598 — https://pages.stat.wisc.edu/~shao/stat610/stat610-04.pdf"
-    - "Shao, UW–Madison Stat 610 Lecture 5: Functions of sufficient and complete statistics, slides 2–5: solving for an unbiased function of T, or conditioning any unbiased W on T; Poisson, normal (X̄ for μ, S² for σ²) examples, sha256:bd30cfa269419ed073032c8fe12b3919c8cf644ebfdd8efb440656066410e57c — https://pages.stat.wisc.edu/~shao/stat610/stat610-05.pdf"
+    - "Siegrist, Random, point/Unbiased, Cramér-Rao lower bound, sha256:0d9765c5c7b5b8a54b29fc45c3a435d20e2a9200e027609658345087dedcd531 — https://www.randomservices.org/random/point/Unbiased.html"
   open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Minimum Variance.md
@@ -40,7 +32,12 @@ The MVUE is also called the uniformly minimum variance unbiased estimator (UMVUE
 
 Under regularity conditions, the variance of every unbiased estimator of $\theta$ from a sample of size $n$ is at least the [[Cramér-Rao Lower Bound|Cramér–Rao lower bound]]:
 
-> $$\text{Var}(\hat{\theta}) \ge \frac{1}{nI(\theta)}$$
+> $$
+> \begin{aligned}
+> & \text{Var}(\hat{\theta}) \ge \frac{1}{nI(\theta)} \\
+> & \text{for unbiased } \hat{\theta}
+> \end{aligned}
+> $$
 
 - $I(\theta)$ is the [[Fisher Information|Fisher information]] in one observation.
 

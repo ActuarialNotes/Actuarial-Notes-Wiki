@@ -1,17 +1,13 @@
 ---
 verification:
   status: verified
-  confidence: medium
-  last_checked: 2026-12-29
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:2ea32c4f051bc7808a8301ee02ad565a4df9b41b3f1ef43f5fd114fa19a1d09b
+  content_hash: sha256:c72ae01775f8ef3e7ad2aecd0976dd490fcf859619fe9984a1e9e975b3b1cdef
   sources:
-    - "Daniel, Poisson processes (and mixture distributions), CAS Study Note (June 2008; MAS-I reading), Fact 1.15 p.9 (the sum of independent Poisson processes is Poisson with λ1 + λ2), §1.4.2 and Example 1.28 p.14 (the next event comes from N_1 with probability λ1/(λ1+λ2)), sha256:e345451e9daae82b400aed77f2da0c96c361ed4fbdfd22456b8f711ca0d50888 — https://www.casact.org/sites/default/files/2021-03/MAS-I_Daniel_1.pdf"
-    - "Huang, STAT 253/317 (U. Chicago, 2021) Lecture 11 slides, following Ross, Introduction to Probability Models ch.5, slides p.2 (superposition of k independent processes), p.7 (labels iid Bernoulli(p); P(nth A before mth B) = Σ_{k=n}^{n+m-1} C(n+m-1, k) p^k (1-p)^{n+m-1-k}), sha256:a0e1f0472675b35264cff54d6a4223c90ad34df1381d76f2150b537b7b5b9e74 — https://www.stat.uchicago.edu/~yibi/teaching/stat317/2021/Lectures/Lecture11.pdf"
-    - "Siegrist, Random (randomservices.org, HTML fetched 2026-12-29), ch.13 Thinning and Superposition: the combined process has the summed rate, sha256:e07aab3aa8206236541466f57719dcdce9fdf7f1f21a9dd5357d89034cf623ba — https://www.randomservices.org/random/poisson/Splitting.html"
-    - "Siegrist, Random (randomservices.org, HTML fetched 2026-12-29), ch.13 The Poisson Distribution: independent Poisson variables add to a Poisson with the summed parameter; M given M + N = n is binomial(n, a/(a+b)), sha256:cf3d0aacfdb40291bb729d32f6f7692b39e4c4a13a1e09f86ef8826bef61f688 — https://www.randomservices.org/random/poisson/Poisson.html"
-    - "Siegrist, Random (randomservices.org, HTML fetched 2026-12-29), ch.13 The Exponential Distribution: the first arrival is type i with probability r_i/Σr_j, sha256:db0eebaa01377dfc5e07ca838f9ae6c3b06b9653e6d10032de301cb07c4aad63 — https://www.randomservices.org/random/poisson/Exponential.html"
-    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06, 2026-06-29), Domain A tasks 1-2 PDF p.3; text references PDF p.6 (Daniel A1-5; Ross 5.2.1-5.2.4, 5.3, 5.4.1, 5.4.2), sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
+    - "Huang, STAT 317 Lecture 11, slide 7, sha256:a0e1f0472675b35264cff54d6a4223c90ad34df1381d76f2150b537b7b5b9e74 — https://www.stat.uchicago.edu/~yibi/teaching/stat317/2021/Lectures/Lecture11.pdf"
+    - "Siegrist, Random, poisson/Splitting, superposition, sha256:e07aab3aa8206236541466f57719dcdce9fdf7f1f21a9dd5357d89034cf623ba — https://www.randomservices.org/random/poisson/Splitting.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Poisson Superposition.md
@@ -55,7 +51,13 @@ When all $r$ processes have the same rate, each event comes from any one of them
 
 With two independent processes, let $p = \lambda_1/(\lambda_1 + \lambda_2)$. Process 1 reaches $n$ events before process 2 reaches $m$ events exactly when at least $n$ of the first $n + m - 1$ events of the combined process come from process 1. The probability of that is
 
-> $$\sum_{k=n}^{n+m-1} \binom{n+m-1}{k}\, p^{k}(1-p)^{n+m-1-k}$$
+> $$
+> \begin{aligned}
+> & P(n \text{ of process 1 before } m \text{ of process 2}) \\
+> & = \sum_{k=n}^{n+m-1} \binom{n+m-1}{k}\, p^{k}(1-p)^{n+m-1-k} \\
+> & \text{where } p = \frac{\lambda_1}{\lambda_1 + \lambda_2}
+> \end{aligned}
+> $$
 
 > [!example]- What is the probability that the second large property loss occurs before the second large casualty loss? {Example}
 > Large property losses arrive at a rate of 3 per year and large casualty losses at a rate of 1 per year, as independent Poisson processes.

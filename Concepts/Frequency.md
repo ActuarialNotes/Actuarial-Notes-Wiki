@@ -4,11 +4,10 @@ verification:
   confidence: high
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b4b4b179bfbc2679f8c29468a5684f57c3fb31054bcb7e6cc299dfc0bd815c2d
+  content_hash: sha256:b120ac83857d9ab7fd96e26178e82f9a96d2e322f52cd5a71ba57e89746c7d83
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 1 pp.7-8 (PDF pp.19-20), Ch. 6 pp.93-94 and 110 (PDF pp.105-106, 122), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf"
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, 2010), Ch. 11 pp.194-196 (PDF pp.200-202), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
-    - "Siegrist, Random, ch. 13 §4 The Poisson Distribution, 'Estimating the Rate': E(N_t/t) = r, var(N_t/t) = r/t, unbiased, sha256:cf3d0aacfdb40291bb729d32f6f7692b39e4c4a13a1e09f86ef8826bef61f688 — https://www.randomservices.org/random/poisson/Poisson.html"
+    - "Werner & Modlin, Basic Ratemaking (CAS), PDF p.19, sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Siegrist, Random, poisson/Poisson, mean and variance of a Poisson count, sha256:cf3d0aacfdb40291bb729d32f6f7692b39e4c4a13a1e09f86ef8826bef61f688 — https://www.randomservices.org/random/poisson/Poisson.html"
   open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Frequency.md
@@ -77,7 +76,12 @@ Suppose the number of claims on an exposure of $n$ units is Poisson with mean $\
 
 and variance
 
-> $$\text{Var}(F) = \frac{\lambda}{n}$$
+> $$
+> \begin{aligned}
+> & \text{Var}(F) = \frac{\lambda}{n} \\
+> & \text{for } n \text{ units of exposure}
+> \end{aligned}
+> $$
 
 - $N$ is the number of claims, with $E[N] = \text{Var}(N) = \lambda n$.
 

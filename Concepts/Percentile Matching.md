@@ -1,14 +1,12 @@
 ---
 verification:
   status: verified
-  confidence: medium
-  last_checked: 2026-12-29
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:21c65239f1aaf07f6e0cc767c44220107a59bcf0a02909bcd5a426b79a48e75d
+  content_hash: sha256:19eafa3b4019946f7b53eee9a3e7096c1ba3642ff0c3e8cd1d55ee2a3dfe2a99
   sources:
-    - "Frees et al., Loss Data Analytics (open text), ch.4 Model Selection and Estimation: §4.1.1.3 smoothed empirical quantile (1-h)X_(j) + hX_(j+1), j = floor((n+1)q), h = (n+1)q - j (Example 4.1.3); §4.1.3.1 moments not available when they do not exist, percentile matching as the alternative; §4.1.3.2 Example 4.1.10 Pareto quantile theta((1-q)^(-1/alpha) - 1), numerical routine required, no analytic solution; Example 4.1.11 loglogistic by ratio of the two equations, n = 11, q = 0.4 gives 0.2 X_(4) + 0.8 X_(5); estimates vary with percentiles chosen; MLE more efficient, moments/percentile matching easier to explain and give starting values, sha256:c5fe1ff26cec4dee6f8bcc285b75c840202c947246f7b5d5598f9b837ccad021 — https://openacttexts.github.io/Loss-Data-Analytics/ChapModelSelection.html"
-    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), reading list PDF p.6: Tse §12.1 assigned, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
-    - "Tse, Nonlife Actuarial Models (Cambridge UP, 2009), publisher preview, printed Contents (PDF pp.10-13): §12.1 Methods of moments and percentile matching (contents only), sha256:f6d009afdd1776907db090b41b72dd5a76d0b5ba3f0ee42e8b07279d5763b404 — https://api.pageplace.de/preview/DT0400.9780511630231_A24404031/preview-9780511630231_A24404031.pdf"
+    - "Loss Data Analytics, Ch. Model Selection and Estimation, smoothed empirical percentile; loglogistic percentile matching, sha256:c5fe1ff26cec4dee6f8bcc285b75c840202c947246f7b5d5598f9b837ccad021 — https://openacttexts.github.io/Loss-Data-Analytics/ChapModelSelection.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Percentile Matching.md
@@ -32,7 +30,13 @@ verification:
 
 For a sample of size $n$ with [[Order Statistics|order statistics]] $x_{(1)} \le \cdots \le x_{(n)}$, the smoothed empirical percentile at level $g$ is at position $(n+1)g$ in the ordered sample. When the position is not a whole number, it is found by linear interpolation:
 
-> $$\hat{\pi}_g = (1 - h)\,x_{(j)} + h\,x_{(j+1)}$$
+> $$
+> \begin{aligned}
+> & \hat{\pi}_g = (1 - h)\,x_{(j)} + h\,x_{(j+1)} \\
+> & \text{where } j = \lfloor (n+1)g \rfloor \\
+> & \text{and } h = (n+1)g - j
+> \end{aligned}
+> $$
 
 - $j$ is the integer part of $(n+1)g$.
 - $h = (n+1)g - j$ is the fractional part.
@@ -46,7 +50,12 @@ For a sample of size $n$ with [[Order Statistics|order statistics]] $x_{(1)} \le
 
 With two parameters, two percentile equations are solved together. When the distribution has a scale parameter $\theta$ and a shape parameter, dividing one equation by the other eliminates $\theta$. The shape parameter is found from the result, and $\theta$ from either equation. For the loglogistic distribution, $F(x) = \frac{(x/\theta)^\gamma}{1 + (x/\theta)^\gamma}$, each equation becomes
 
-> $$\left(\frac{\hat{\pi}_g}{\theta}\right)^{\gamma} = \frac{g}{1 - g}$$
+> $$
+> \begin{aligned}
+> & \left(\frac{\hat{\pi}_g}{\theta}\right)^{\gamma} = \frac{g}{1 - g} \\
+> & \text{for a loglogistic distribution}
+> \end{aligned}
+> $$
 
 > [!example]- What are the estimates of $\gamma$ and $\theta$? {Example}
 > Eleven losses are 54, 95, 140, 190, 230, 310, 380, 450, 620, 840 and 1,300. A loglogistic distribution is fitted by matching the 25th and 75th smoothed empirical percentiles.

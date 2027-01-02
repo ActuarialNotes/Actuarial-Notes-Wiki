@@ -59,3 +59,14 @@ created: 2026-10-04
 - checks_run: Full pass on the rewritten page. Definition and every likelihood contribution read against the contribution table in §4.3.1.4; exponential estimate against the special case with no truncation. Examples recomputed first: 9/2 = 4.5; 30,000/3 = 10,000; 30,000/5 = 6,000. Links and the figure checked.
 - sources_checked: Frees et al. (eds.), Loss Data Analytics (open textbook), Ch.4 §4.3.1.2 (right-censored value min(X, C_U); left-censored max(X, C_L)), §4.3.1.1 (grouped data are interval-censored), §4.3.1.4 (contribution table: exact f(x), right 1 - F, left F(C_L), interval F(C_U) - F(C_L); exponential special case), sha256:c5fe1ff26cec4dee6f8bcc285b75c840202c947246f7b5d5598f9b837ccad021 — https://openacttexts.github.io/Loss-Data-Analytics/ChapModelSelection.html; Frees et al. (eds.), Loss Data Analytics (open textbook), Ch.3 §3.5.2.2 (a loss at or above the policy limit is recorded at the limit; L = Π f(x_i) × S(u)^m), sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html; CAS Exam MAS-I Content Outline 2026, Domain B tasks 8-9 (MLE accounting for censoring and truncation; missing data values), PDF p.4; Tse §§10.1, 10.2, 12.1, 12.3 assigned, PDF p.6, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf
 - note: No errors found. The assigned text, Tse, is free only as a preview (contents and ch.1), so the claims rest on an open textbook: medium.
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T05:52Z/7120
+- date: 2027-01-02
+- status_set: verified
+- confidence: high
+- checks_run: Checked after an edit for the Exam MAS-I formula sheet. What changed: the estimate now defines its counts in the box; derived from the source likelihood with an exponential density. Checked that statement against the source passages cited, and that no other formula or example on the page changed.
+- sources_checked: Loss Data Analytics, Ch. Modeling Loss Severity, likelihood for censored data, before Example 3.5.6, sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html
+- note: The claims that did not change stand on the earlier passes in this log.

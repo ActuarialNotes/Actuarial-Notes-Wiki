@@ -2,12 +2,11 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-29
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:9b090fe52719f7c2a000ef54d17ac57d567f64fd1303c5e8f5f943ee14c03daa
+  content_hash: sha256:4c4e613e4522c9955ae2cffda8238448626bfea3c8f8cd2cb590728e3a2142ff
   sources:
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021, CAS-hosted copy; MAS-I reading), §4.4.3 eq. 4.28, printed pp.152-153 (PDF pp.162-163); §4.4.4 naive Bayes, eq. 4.30 and the diagonal-covariance remark, printed p.155 (PDF p.165), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
-    - "CAS Exam MAS-I Content Outline 2026 (the copy served on 2026-12-29), James Ch. 4: sections 4.1 to 4.4, with the linear discriminant analysis portion of 4.4 not tested, PDF p.6, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning (2nd ed., 2021), Kp(p+1)/2, PDF p.163, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Quadratic Discriminant Analysis.md
@@ -58,7 +57,7 @@ Because $\mathbf{x}$ enters $\delta_k$ quadratically, the boundary is a quadrati
 
 A covariance matrix for $p$ predictors has $p(p+1)/2$ distinct variances and covariances. QDA estimates one for each class, so the number of covariance parameters is
 
-> $$K\, \frac{p(p+1)}{2}$$
+> $$\text{Covariance parameters} = K\, \frac{p(p+1)}{2}$$
 
 QDA also estimates $p$ means for each class. Its flexibility lowers bias but raises variance, so it is preferred when the training set is large or the classes clearly differ in spread. With few observations in a class relative to $p$, a more restricted model usually has a lower test error ([[Bias-Variance Tradeoff|bias-variance tradeoff]]). [[Naive Bayes|Naive Bayes]] with normal densities is QDA with each $\boldsymbol\Sigma_k$ diagonal, so it estimates only $p$ variances for each class.
 

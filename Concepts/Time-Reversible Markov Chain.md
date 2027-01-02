@@ -1,16 +1,12 @@
 ---
 verification:
   status: verified
-  confidence: medium
-  last_checked: 2026-12-29
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:5535f79d2639d204f2836a55ade81a698c2b1bf4f7ba45a754c4071710051452
+  content_hash: sha256:2b918cd891e18d01bf98722e2cb3ecfba9bbd7d40736f9b13d6f981cc43d97af
   sources:
-    - "Ross, Introduction to Probability Models, Ch 4 'Markov Chains' (an earlier edition than the 12th ed. the 2026 MAS-I outline assigns; course-hosted copy on the NTNU TMA4265 page, PDF p.n = printed p.184+n), §4.8 pp.236-242 (PDF pp.52-58): Q_ij, time reversible when Q_ij = P_ij, Eq. (4.21) and its rate reading, Eq. (4.22) for the x_i, Example 4.31 nearest-neighbour chain, Eq. (4.25) and Theorem 4.2, sha256:9f01ac6c0ef8a6a641de075fe6af109d7215bad8c33734807fd654d4a1ad53e1 — https://arvidn.folk.ntnu.no/TMA4265/Chap%204%20from%20Ross.pdf"
-    - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., GNU FDL version dated 4 July 2006), Ch 11, §11.5 'Reversibility' p.463 (PDF p.471): reverse transition matrix w_j p_ji / w_i, and an ergodic chain is reversible if and only if w_i p_ij = w_j p_ji, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
-    - "Siegrist, Random (randomservices.org), Ch 15 §7 'Time Reversal in Discrete-Time Chains': solving the reversibility condition is often easier than using invariance directly; Kolmogorov cycle condition for an irreducible positive recurrent chain; a finite chain with a symmetric matrix is reversible with a uniform invariant distribution, sha256:9aa4f030ec3b7f9225284b497d4fd8b4c114088e999509049b9bf829b7d4a62f — https://www.randomservices.org/random/markov/TimeReversal.html"
-    - "Siegrist, Random (randomservices.org), Ch 15 §13 'Discrete-Time Birth-Death Chains': every irreducible recurrent birth-death chain is reversible, sha256:11fd7af4e9d00fb72857d73ce96bd41e6a78c0e4ad172587025d7096858dee94 — https://www.randomservices.org/random/markov/BirthDeath.html"
-    - "Siegrist, Random (randomservices.org), Ch 15 §3 'Discrete-Time Markov Chains': a symmetric stochastic matrix is doubly stochastic, and the uniform distribution is invariant on a finite state space, sha256:808118b103e17cd5e31115b953663b0d8ff94da21f432e6fe7c104e9300380f0 — https://www.randomservices.org/random/markov/Discrete.html"
+    - "Ross, Introduction to Probability Models, Ch. 4 Markov Chains, PDF p.53, sha256:9f01ac6c0ef8a6a641de075fe6af109d7215bad8c33734807fd654d4a1ad53e1 — https://arvidn.folk.ntnu.no/TMA4265/Chap%204%20from%20Ross.pdf"
   open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Time-Reversible Markov Chain.md
@@ -25,7 +21,12 @@ A **Time-Reversible Markov Chain** is an ergodic [[Markov Chain]] whose states, 
 
 The chain is time reversible when $Q_{ij} = P_{ij}$ for every pair of states. This holds exactly when the long-run rate of transitions from $i$ to $j$, $\pi_i P_{ij}$, equals the long-run rate from $j$ to $i$ for every pair of states, which are the detailed balance equations
 
-> $$\pi_i P_{ij} = \pi_j P_{ji}$$
+> $$
+> \begin{aligned}
+> & \pi_i P_{ij} = \pi_j P_{ji} \\
+> & \text{for every pair of states } i, j
+> \end{aligned}
+> $$
 
 Every stationary distribution balances the total flow into and out of each state. A time-reversible chain balances the flow between each pair of states.
 

@@ -2,19 +2,11 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-29
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:430c4cd818c7c044c47f88d1e19830652472ed0b1b9c1ed63ffc74f36c9d92ed
+  content_hash: sha256:199a5f833924887641b21276cca24918094a8f3bf09d7f708aff420773ebb31d
   sources:
-    - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), Theorem 5.1 and Corollary 5.1, Corollary 5.2 with the simulation paragraph before it, Ch. 5 Exercise 21, Theorems 6.2 and 6.7, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
-    - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (probabilitycourse.com, HTML fetched 2026-12-29), §4.1.3 Functions of Continuous Random Variables (CDF method, method of transformations theorem for strictly monotonic differentiable g, Uniform(-1,1) squared example), sha256:a4278603ac06a5f1745fc58a8bf2c1d37384b0f3d8f4a3eed92f5e35b88c3fbb — https://www.probabilitycourse.com/chapter4/4_1_3_functions_continuous_var.php"
-    - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (probabilitycourse.com, HTML fetched 2026-12-29), §4.1.2 Expected Value and Variance (LOTUS, E[aX+b] = aEX + b, Var(aX+b) = a^2 Var(X) (4.4)), sha256:2a2a28fbfcdeefbdfa3ff315d9e72bc4858cf25eedb2bc28599e422f967a9d3c — https://www.probabilitycourse.com/chapter4/4_1_2_expected_val_variance.php"
-    - "SOA, Tables for Exam C (Fall 2009; Loss Models 3rd ed. Appendices A-B excerpts), A.3.3.1 Exponential (PDF p.11), sha256:cefc3286baa0150b6520455e76104589f1187622212efe05a600926d0bf14e0f — https://www.soa.org/globalassets/assets/files/edu/edu-2009-fall-exam-c-table.pdf"
-    - "Anderson & Brown, Risk and Insurance (SOA study note P-21-05, 2005), Deductibles, Benefit Limits and Inflation sections (PDF pp.7-9), sha256:1cb44e7f9ee240a9a0597a89dbf3a055ab70d07a8739132c75440051ee655922 — https://www.soa.org/globalassets/assets/files/edu/P-21-05.pdf"
-    - "SOA Probability Exam syllabus, November 2026, Topic 2 (univariate random variables) learning outcomes c), d), e) (PDF p.3), sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
-    - "Grinstead & Snell, Introduction to Probability (2006 GNU FDL version), Theorem 6.11 (expected value of a function, PDF p.278) and Example 7.4 (sum of two exponentials has density λ²ze^{-λz}, PDF pp.300-301), sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
-    - "Siegrist, Random, 'Transformations of Variables': distribution function method with the inequality reversed for a decreasing function; one-dimensional and multivariate change of variables formulas with |det(dx/dy)|, sha256:827bba81a7f85933f2ba982a09155f5277f5ec19838e2ffe70ac0563a56aca69 — https://www.randomservices.org/random/dist/Transformations.html"
-    - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes, §5.2.4 method of transformations for two variables: f_ZW = f_XY(h1, h2)|J|, J the Jacobian of the inverse (HTML fetched 2026-12-29), sha256:1ccc54e924420e56d995c6d338ef48a52ce9127e2d3f926316e3143d4fd80f4b — https://www.probabilitycourse.com/chapter5/5_2_4_functions.php"
+    - "Siegrist, Random, dist/Transformations, change of variables, strictly increasing or decreasing, sha256:827bba81a7f85933f2ba982a09155f5277f5ec19838e2ffe70ac0563a56aca69 — https://www.randomservices.org/random/dist/Transformations.html"
   open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Transformations of Random Variables.md
@@ -82,7 +74,12 @@ When $g$ has different forms on different intervals, such as $\max(X, c)$, the i
 
 When $g$ is strictly increasing or strictly decreasing on the values $X$ can take, differentiating the cdf of $Y$ gives its density directly:
 
-> $$f_Y(y) = f_X\bigl(g^{-1}(y)\bigr)\left|\frac{d}{dy}g^{-1}(y)\right|$$
+> $$
+> \begin{aligned}
+> & f_Y(y) = f_X\bigl(g^{-1}(y)\bigr)\left|\frac{d}{dy}g^{-1}(y)\right| \\
+> & \text{for strictly monotonic } g
+> \end{aligned}
+> $$
 
 - $g^{-1}$ is the inverse of $g$, so $X = g^{-1}(Y)$.
 - $f_X$ is the density of $X$.

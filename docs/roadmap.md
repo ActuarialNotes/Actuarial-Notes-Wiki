@@ -1987,6 +1987,9 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 
 ## Appendix B: Revision history
 
+- **2027-01-02, the cover holds still on a wide screen (X20).** The maintainer's request: between two
+  pages that open on a cover, the card stays put and takes the next one's size and picture, as a
+  phone's does, and every place's card starts at the same height. Style guide §14.7.
 - **2027-01-02, an added exam's cover flows on through (X20).** The maintainer's request: the art no
   longer folds onto the header. Its bands carry on the way they came in, and the page is already in
   place underneath. Style guide §14.6.

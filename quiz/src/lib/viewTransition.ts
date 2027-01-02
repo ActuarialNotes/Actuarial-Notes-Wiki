@@ -26,9 +26,15 @@
 //
 // Two pairs of pages are not two sheets: Practice and its Quiz screen, and
 // Study Guides and an exam's study guide
-// open on the same cover, short on the one and tall on the other, so on a phone
+// open on the same cover, short on the one and tall on the other, so
 // the cover opens downwards between them (`open`) and closes on the way back
 // (`shut`), and nothing moves sideways (`coverMove`).
+//
+// Between any two pages that open on a cover, the cover itself never slides: it
+// stays where it is and takes the next one's size and picture. On a phone that
+// is true of every page with one. On a wide screen the cover is a card in the
+// page's column, so it is held only when both pages have one (`coverHeld`), and
+// otherwise goes with its page.
 //
 // This module is pure: nothing here reaches for a global it isn't handed. The
 // document and window it needs are arguments (defaulted for callers in the
@@ -254,7 +260,7 @@ export function paperMove(
 /**
  * The move a `push` or `pop` between Study Guides and an exam's study guide, or
  * Practice and its Quiz screen, is drawn as where both open on a cover, or null for any other pair of pages.
- * Whether the covers are there (a phone) is for `startViewTransition` to see.
+ * Whether the covers are there is for `startViewTransition` to see.
  */
 export function coverMove(from: string, to: string, move: PaperMove): 'open' | 'shut' | null {
   const a = normalizePath(from)
@@ -264,6 +270,21 @@ export function coverMove(from: string, to: string, move: PaperMove): 'open' | '
   if (move === 'push' && under(a, b)) return 'open'
   if (move === 'pop' && under(b, a)) return 'shut'
   return null
+}
+
+// The pages that open on a place's cover (`PLACE_COVER`, components/ui/Cover.tsx).
+// Add a page here when it gets one.
+const COVER_PAGES = new Set(['/', '/practice/quiz', '/dashboard', '/apply', '/store', '/tools', '/wiki', '/wiki/resources'])
+
+/** Does the page at a path open on a cover? */
+export function opensOnCover(path: string): boolean {
+  const p = normalizePath(path)
+  return COVER_PAGES.has(p) || p.startsWith('/wiki/exam/')
+}
+
+/** Is the cover held still between two pages, rather than carried off with the one it is on? */
+export function coverHeld(from: string, to: string): boolean {
+  return opensOnCover(from) && opensOnCover(to)
 }
 
 /** Does a move lay down, uncover or slide a whole page (as opposed to a sheet within one)? */
@@ -305,6 +326,8 @@ interface StartOptions extends TransitionEnv {
   paper?: PaperMove
   /** Draw it as this instead when the page has a cover before the update and after it (`coverMove`). */
   cover?: 'open' | 'shut' | null
+  /** Hold the cover still on a wide screen too, both pages having one (`coverHeld`): `data-cover` on the root. */
+  held?: boolean
   /**
    * How far in from the left the page's sheet starts, in px — the width of
    * the sidebar beside it. The sheet is cut to it, so a sliding page never
@@ -328,9 +351,8 @@ export function sheetInset(doc: Document | null = globalThis.document ?? null): 
   return main ? main.getBoundingClientRect().left : 0
 }
 
-/** The foot of the page's cover on the screen, 0 when it is scrolled away, or null when the page has none. A wide screen's cover is a card on the page and moves with it, so it counts as none. */
+/** The foot of the page's cover on the screen, 0 when it is scrolled away, or null when the page has none. */
 export function coverFoot(doc: Document | null = globalThis.document ?? null): number | null {
-  if (doc?.defaultView?.matchMedia?.('(min-width: 1024px)').matches) return null
   const cover = doc?.querySelector?.('.paper-chrome-cover')
   return cover ? Math.max(0, cover.getBoundingClientRect().bottom) : null
 }
@@ -416,6 +438,8 @@ export function startViewTransition(update: () => void, options: StartOptions = 
     if (root) {
       if (paper) root.dataset.paper = paper
       else delete root.dataset.paper
+      if (options.held) root.dataset.cover = 'held'
+      else delete root.dataset.cover
       root.style?.setProperty('--paper-inset', `${Math.max(0, Math.round(options.inset ?? 0))}px`)
     }
     const transition = doc!.startViewTransition(() => {
@@ -436,14 +460,19 @@ export function startViewTransition(update: () => void, options: StartOptions = 
     const settle = () => {
       if (current !== transition) return
       current = null
-      if (root) delete root.dataset.paper
+      if (!root) return
+      delete root.dataset.paper
+      delete root.dataset.cover
     }
     // A transition the browser skips (another one started, the tab hid) still
     // applies the update; the rejections that says so are not errors to report.
     transition.ready?.catch(() => { /* skipped */ })
     transition.finished?.then(settle, settle)
   } catch {
-    if (root) delete root.dataset.paper
+    if (root) {
+      delete root.dataset.paper
+      delete root.dataset.cover
+    }
     plain()
   }
 }

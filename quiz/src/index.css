@@ -2061,7 +2061,7 @@ summary .katex-display,
      next / prev    a tab switch: the desk slides, both sheets together
      push           deeper into a tab: a sheet is laid over from the right
      pop            back up: the top sheet is swiped off to the right
-     open / shut    between Study Guides and an exam's page on a phone, and
+     open / shut    between Study Guides and an exam's page, and
                     Practice and its Quiz screen: the cover they share grows down, or back up
      turn / return  a sheet within a page flicked off the pile, or slid back
 
@@ -2165,7 +2165,9 @@ summary .katex-display,
 }
 ::view-transition-group(paper-cover) { z-index: 9; }
 /* Not on `open` and `shut`, where the cover itself is what moves (below). */
-:root:not([data-paper="open"], [data-paper="shut"])::view-transition-group(paper-cover) { animation: none; }
+@media (max-width: 1023.98px) {
+  :root:not([data-paper="open"], [data-paper="shut"])::view-transition-group(paper-cover) { animation: none; }
+}
 ::view-transition-old(paper-cover),
 ::view-transition-new(paper-cover) {
   animation-duration: 180ms;
@@ -2173,6 +2175,68 @@ summary .katex-display,
   animation-fill-mode: both;
   inline-size: 100%;
   block-size: auto;
+}
+
+/* On a wide screen the cover is a card in the page's column, and columns differ
+   in width and covers in height. Between two pages that both open on one
+   (`coverHeld`, lib/viewTransition.ts) it stays put all the same: the card goes
+   from its old box to its new one while the page moves under it. Three pieces:
+
+   - The card's box takes the browser's own group animation, on an even curve:
+     the smear cut's skipped middle would read as a jump on a card that hardly
+     travels.
+   - The pictures fill the box's width, so one exam's art lines up with itself at
+     every size. The new one lies solid underneath and the old one fades off it,
+     so the card is never see-through.
+   - What is on the cover keeps its size, held to the card's upper left corner,
+     and the old words are gone before the new ones show. */
+@media (min-width: 1024px) {
+  :root[data-cover="held"] {
+    --cover-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  /* The card's edge is drawn on the moving box (its outline, below), not in the
+     pictures, whose own edges would cross the card where the two differ in height. */
+  :root[data-cover="held"] .paper-chrome-cover { view-transition-name: paper-cover; border-color: transparent; }
+  :root[data-cover="held"] .paper-chrome-cover-body { view-transition-name: paper-cover-body; }
+  :root[data-cover="held"][data-paper]::view-transition-group(paper-cover),
+  :root[data-cover="held"][data-paper]::view-transition-group(paper-cover-body) {
+    animation-duration: var(--paper-duration);
+    animation-timing-function: var(--cover-ease);
+    animation-fill-mode: both;
+    overflow: clip;
+  }
+  :root[data-cover="held"][data-paper]::view-transition-group(paper-cover) {
+    border-radius: 22px;
+    background: #fff;
+    outline: 1px solid hsl(var(--border));
+    outline-offset: -1px;
+  }
+  :root.dark[data-cover="held"][data-paper]::view-transition-group(paper-cover) { background: #000; }
+  :root[data-cover="held"]::view-transition-group(paper-cover-body) { z-index: 9; }
+  :root[data-cover="held"]::view-transition-old(paper-cover),
+  :root[data-cover="held"]::view-transition-new(paper-cover) {
+    mix-blend-mode: normal;
+    animation-duration: var(--paper-duration);
+    animation-timing-function: var(--cover-ease);
+  }
+  :root[data-cover="held"]::view-transition-old(paper-cover) { z-index: 1; }
+  :root[data-cover="held"]::view-transition-new(paper-cover):not(:only-child) { animation: none; }
+  :root[data-cover="held"]::view-transition-old(paper-cover-body),
+  :root[data-cover="held"]::view-transition-new(paper-cover-body) {
+    inline-size: auto;
+    block-size: auto;
+    mix-blend-mode: normal;
+    animation-duration: var(--paper-duration);
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+  }
+  :root[data-cover="held"]::view-transition-old(paper-cover-body) { animation-name: paper-cover-fade-out; }
+  :root[data-cover="held"]::view-transition-new(paper-cover-body) { animation-name: paper-cover-fade-in; }
+}
+@supports (corner-shape: superellipse(1.5)) {
+  @media (min-width: 1024px) {
+    :root[data-cover="held"][data-paper]::view-transition-group(paper-cover) { corner-shape: superellipse(1.5); border-radius: 28px; }
+  }
 }
 
 ::view-transition-group(paper-profile),
@@ -2219,6 +2283,10 @@ summary .katex-display,
      for the rest of the move and then vanished with it. */
   animation-fill-mode: both;
 }
+
+/* The foot's blur is copied onto its group, where it outlasts the foot: a
+   blurred strip over the arriving page until the move ended. */
+::view-transition-group(paper-foot) { backdrop-filter: none; }
 
 /* The exam at the left can change width (another exam, or the app's name):
    draw each picture at its own size from the left rather than stretched to the
@@ -2299,7 +2367,7 @@ summary .katex-display,
 
 /* ── The cover opens ──
    Study Guides and an exam's page (and Practice and its Quiz screen) open on one cover, short on the first and
-   tall on the second, so between them on a phone nothing moves sideways: the
+   tall on the second, so between them nothing moves sideways: the
    cover grows down to its new height and the page moves down with its foot
    (`--paper-cover-travel`, measured in lib/viewTransition.ts). Back closes it
    the same way. The cover and its top row travel by the browser's own group

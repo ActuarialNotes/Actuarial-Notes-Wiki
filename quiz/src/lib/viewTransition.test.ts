@@ -9,6 +9,7 @@ import {
   canTransition,
   deskPlace,
   paperMove,
+  coverHeld,
   coverMove,
   isPageMove,
   sheetInset,
@@ -365,6 +366,20 @@ describe('coverMove', () => {
     expect(coverMove('/wiki/exam/A', '/wiki/exam/B', 'push')).toBeNull()
     expect(coverMove('/', '/wiki/exam/A', 'prev')).toBeNull()
     expect(coverMove('/wiki/concept/A', '/wiki', 'pop')).toBeNull()
+  })
+})
+
+describe('coverHeld', () => {
+  it('holds the cover between two pages that open on one', () => {
+    for (const [from, to] of [['/wiki', '/wiki/resources'], ['/', '/apply'], ['/dashboard', '/wiki/exam/A'], ['/wiki/exam/A', '/wiki/exam/B'], ['/apply', '/tools']]) {
+      expect(coverHeld(from!, to!), `${from} → ${to}`).toBe(true)
+      expect(coverHeld(to!, from!), `${to} → ${from}`).toBe(true)
+    }
+  })
+  it('lets it go with its page where the other has none', () => {
+    expect(coverHeld('/wiki', '/wiki/graph')).toBe(false)
+    expect(coverHeld('/wiki/concept/A', '/wiki')).toBe(false)
+    expect(coverHeld('/tools', '/tools/chain-ladder')).toBe(false)
   })
 })
 

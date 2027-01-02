@@ -48,9 +48,10 @@ paths:
   slides the desk (`next`/`prev`); a link deeper into a tab lays a sheet over the current
   one (`push`); Back — or a link *up* the tab — swipes the top sheet off (`pop`); and within a
   page a quiz's Next/Back flicks the question off the pile or slides it back
-  (`turn`/`return`). Between Study Guides and an exam's page, and Practice and its Quiz screen, on a phone the shared cover grows
+  (`turn`/`return`). Between Study Guides and an exam's page, and Practice and its Quiz screen, the shared cover grows
   down or folds up instead (`open`/`shut`, `coverMove`), which needs both pages to draw their
-  cover on their first frame. `paperMove` decides the move from two paths and the history action
+  cover on their first frame. On a wide screen the cover is held, resizing, between any two pages
+  in `COVER_PAGES` (`coverHeld`, `data-cover`): add a page there when it gets one. `paperMove` decides the move from two paths and the history action
   (`deskPlace` is the tab/depth table — add a new route there); `startViewTransition` writes
   it to `data-paper` on the root and `index.css` ("Paper on a desk") draws it. A change of
   *screen* the address doesn't show — the Quiz tab's exam list → one exam's builder, Quiz

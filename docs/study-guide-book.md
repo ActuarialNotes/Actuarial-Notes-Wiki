@@ -44,7 +44,8 @@ npm run book:box -- book-out/p book-out/fm         # the box's artwork, from the
   two problems to work out, printed without answers; the key is two facing pages at the back. The problems are ours
   (`quiz/src/data/workbookProblems.ts`): each answer is computed there from the question's figures, never typed, and all 180 were solved
   again from the cash flows by a second reader who hadn't seen the key. A concept too long to hold them gets a spread for its questions and
-  notes (six do). Another exam's book has them once every concept has questions; until then its notes run the full width, as Exam P's do.
+  notes (six do). Another exam's book has them once every concept has questions; until then its notes run the full width.
+  Exam P's concepts all have their comprehension questions since 2027-01-02, so its next build prints them and a key. It has no problems to work out yet.
 - **The formula sheet**, six pages in each: the formula boxes of the book's own concepts in syllabus order (`bookFormulas`, the app's
   sheet in `formula-sheet.md`), each with its concept's page and the main ones shaded. Its type is as large as an even number of pages holds.
 - **Check marks on the front cover and the box** say what is inside: `included` in the script, read off the book being built, so a

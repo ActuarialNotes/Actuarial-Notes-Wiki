@@ -553,13 +553,14 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   rest of the "add first" documents, then the second-wave topics (vehicles, energy, critical
   infrastructure, social cohesion).
 
-- **Comprehension Check (the maintainer's request, 2026-12-28; built for Exam FM the same day).**
+- **Comprehension Check (the maintainer's request, 2026-12-28; built for Exam FM the same day, and for
+  Exam P on 2027-01-02).**
   Three short, easy questions at the end of each concept's page that check the reader understood
   it; getting all three right marks the page read, with a tick on its title and on its pill on the
   exam page. The questions are `comprehension-questions/<exam-id>/`, apart from the question bank
   (no quiz draws one, no level moves), written by the `concept-comprehension-questions` skill; the
   read mark syncs through `user_read_concepts`. AI-written, outside Fact Check and awaiting the
-  maintainer's review. Open: the other exams (Exam P next), whether Today's Learn step should use
+  maintainer's review. Open: the other exams, whether Today's Learn step should use
   the read mark, and whether the questions join Fact Check.
 - **Updates** (Idea 94, `docs/updates.md`): built 2026-12-25. Weekly public posts at `/updates` on
   what changed in the app and which study notes were corrected, added and fact checked. Not public

@@ -62,9 +62,9 @@ function ConceptPill({
     : look.today ? 'border-2 border-tint' : 'border border-border'
   const body = (
     <>
-      <LevelSquare state={look.state} size="sm" decorative />
-      <span className="min-w-0 break-words">{pill.name}</span>
       {read && <ReadTick size="sm" />}
+      <span className="min-w-0 break-words">{pill.name}</span>
+      <LevelSquare state={look.state} size="sm" decorative />
     </>
   )
   if (look.missing) {

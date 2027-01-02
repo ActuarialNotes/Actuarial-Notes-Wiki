@@ -1,10 +1,13 @@
 // An objective's concepts as level squares that can be used: pointing at one
-// names its concept, and pressing it opens the concept in the reader. The
-// drawing is `LevelSquare`; this adds the button and the name.
+// shows its concept's figure and name, and pressing it opens the concept in the
+// reader. The drawing is `LevelSquare`; this adds the button and the name.
 
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { LevelSquare } from '@/components/LevelSquare'
 import { OverlayPortal } from '@/components/ui/OverlayPortal'
+import { useTheme } from '@/hooks/useTheme'
+import { conceptFigureSrc, hoverFigureSize, type ConceptFigureIndex } from '@/lib/conceptFigureIndex'
+import { themedFigureSrc } from '@/lib/figureTheme'
 import { levelSquareLabel, type LevelSquareSize } from '@/lib/levelSquare'
 import type { MasteryState } from '@/lib/mastery'
 import { cn } from '@/lib/utils'
@@ -19,6 +22,48 @@ interface Tip {
 /** Keep the name on screen: it is centred on the square until an edge is near. */
 const TIP_HALF = 120
 const TIP_MARGIN = 8
+/** The gap under the tip, its padding, the gap under the figure and a name of two lines. */
+const TIP_TEXT = 72
+/** Every generated figure is drawn 360 by 366 (scripts/figure_kit.py). */
+const FIGURE_ASPECT = 360 / 366
+
+/**
+ * The concept's name, with its figure above it. The tip is held by its bottom
+ * edge and the name is its last line, so the name is read in the same place
+ * whether or not there is a figure.
+ */
+function ConceptTip({ tip, figures }: { tip: Tip; figures: ConceptFigureIndex | null }) {
+  const { theme } = useTheme()
+  const [failed, setFailed] = useState<string | null>(null)
+  const src = figures && conceptFigureSrc(figures, tip.name)
+  const size = src && src !== failed ? hoverFigureSize(tip.y - TIP_TEXT - TIP_MARGIN) : 0
+  return (
+    <OverlayPortal>
+      <span
+        role="tooltip"
+        className="on-paper pointer-events-none fixed z-[90] flex max-w-[240px] -translate-x-1/2 -translate-y-full flex-col items-center gap-1.5 rounded-lg border-[1.5px] border-foreground bg-ground px-2.5 py-1.5 text-center text-sm font-medium text-foreground"
+        style={{
+          left: Math.min(Math.max(tip.x, TIP_HALF + TIP_MARGIN), window.innerWidth - TIP_HALF - TIP_MARGIN),
+          top: tip.y - 8,
+        }}
+      >
+        {src && size > 0 && (
+          <img
+            key={src}
+            src={themedFigureSrc(src, theme)}
+            alt=""
+            // Its size is set before it loads, so the tip doesn't jump. The clip
+            // takes off the card edge a figure draws: the tip has one already.
+            className="[clip-path:inset(2px_round_8px)]"
+            style={{ width: size * FIGURE_ASPECT, height: size }}
+            onError={() => setFailed(src)}
+          />
+        )}
+        <span>{tip.name}</span>
+      </span>
+    </OverlayPortal>
+  )
+}
 
 export function ConceptSquares({
   names, states, toward, label, today, current, onConcept, size = 'md', className,
@@ -38,6 +83,13 @@ export function ConceptSquares({
   className?: string
 }) {
   const [tip, setTip] = useState<Tip | null>(null)
+  const [figures, setFigures] = useState<ConceptFigureIndex | null>(null)
+  useEffect(() => {
+    let live = true
+    // Without the list the tip is the name alone.
+    import('virtual:concept-figures').then(m => { if (live) setFigures(m.default) }, () => {})
+    return () => { live = false }
+  }, [])
   const show = useCallback((el: HTMLElement, name: string) => {
     const r = el.getBoundingClientRect()
     setTip({ name, x: r.left + r.width / 2, y: r.top })
@@ -82,20 +134,7 @@ export function ConceptSquares({
           )
         })}
       </ul>
-      {tip && (
-        <OverlayPortal>
-          <span
-            role="tooltip"
-            className="pointer-events-none fixed z-[90] max-w-[240px] -translate-x-1/2 -translate-y-full rounded-lg border-[1.5px] border-foreground bg-ground px-2.5 py-1.5 text-center text-sm font-medium text-foreground"
-            style={{
-              left: Math.min(Math.max(tip.x, TIP_HALF + TIP_MARGIN), window.innerWidth - TIP_HALF - TIP_MARGIN),
-              top: tip.y - 8,
-            }}
-          >
-            {tip.name}
-          </span>
-        </OverlayPortal>
-      )}
+      {tip && <ConceptTip tip={tip} figures={figures} />}
     </>
   )
 }

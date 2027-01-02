@@ -276,7 +276,9 @@ label "ready" read as a forecast of passing.
 
 Built as an overlay on Today (`SyllabusOverlay`, changed 2026-11-23): the Syllabus tile, and
 the Syllabus heading on desktop, open it, and it ends in a link to the exam's study guide
-(§7.1). A square names its concept when pointed at and opens it in the concept popup.
+(§7.1). A square names its concept when pointed at, under the concept's figure where it has one
+(added 2027-01-02; the name is always the tip's last line, so it is read in the same place), and
+opens it in the concept popup.
 
 The Exam Readiness popup and `StudyGuideRadial` / `readinessRing.ts` have no place in this
 design. Remove them from Today; delete them only once nothing else draws them.

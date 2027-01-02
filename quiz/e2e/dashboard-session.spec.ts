@@ -280,6 +280,28 @@ test('on desktop a square names its concept when pointed at, and opens it', asyn
   await square.hover()
   await expect(page.getByRole('tooltip')).toHaveText(name!)
   await page.screenshot({ path: 'test-results/today-desktop.png' })
+
+  // A concept with a figure shows it above the name, and the name stays where
+  // it is without one: its distance from the square is the same.
+  const squares = page.getByRole('region', { name: 'Syllabus' }).locator('[data-concept-square]')
+  const tip = page.getByRole('tooltip')
+  const gaps = new Map<boolean, number>()
+  for (let i = 0; i < await squares.count() && gaps.size < 2; i++) {
+    await squares.nth(i).hover()
+    await expect(tip).toHaveText((await squares.nth(i).getAttribute('data-concept-square'))!)
+    await page.waitForTimeout(250) // the square's own growth on hover
+    const tipBox = (await tip.boundingBox())!
+    const textBox = (await tip.locator('span').boundingBox())!
+    const hasFigure = await tip.locator('img').count() > 0
+    if (hasFigure && !gaps.has(true)) {
+      expect((await tip.locator('img').boundingBox())!.y).toBeLessThan(textBox.y)
+      await page.screenshot({ path: 'test-results/today-square-figure.png' })
+    }
+    gaps.set(hasFigure, Math.round(tipBox.y + tipBox.height - textBox.y - textBox.height))
+  }
+  expect(gaps.has(true)).toBe(true)
+  expect(new Set(gaps.values()).size).toBe(1)
+
   await square.click()
   await expect(page.getByRole('tooltip')).toHaveCount(0)
   await expect(page.locator('.concept-popup-aside')).toContainText(name!, { timeout: 30_000 })

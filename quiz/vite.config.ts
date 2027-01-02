@@ -50,6 +50,7 @@ import { isSyllabusPage, parseExamMetadata, parseExamSyllabus } from './src/lib/
 import { askableSyllabus } from './src/lib/bankConcepts'
 import { buildPlanData } from './src/lib/planData'
 import { buildUnaskableConcepts } from './src/lib/bankConceptsBuild'
+import { buildConceptFigureIndex } from './src/lib/conceptFigureIndex'
 import { buildTeamMedia } from './src/lib/teamMedia'
 import { buildLearningPaths } from './src/lib/learningPathBuild'
 import { attachQuestions, buildKnowledgeGraph, layoutGraph, type GraphPage, type GraphQuestion } from './src/lib/knowledgeGraph'
@@ -755,6 +756,25 @@ function formulaCountsPlugin(): Plugin {
     load: async (id) => {
       if (id !== RESOLVED_ID) return
       return `export default ${JSON.stringify(await collectFormulaCounts())}`
+    },
+  }
+}
+
+// Which concepts have a generated figure, and its file: what Today's level
+// squares show above a concept's name when one is pointed at. Loaded lazily.
+function conceptFiguresPlugin(): Plugin {
+  const VIRTUAL_ID = 'virtual:concept-figures'
+  const RESOLVED_ID = '\0' + VIRTUAL_ID
+  return {
+    name: 'concept-figures',
+    resolveId: (id) => id === VIRTUAL_ID ? RESOLVED_ID : undefined,
+    load: async (id) => {
+      if (id !== RESOLVED_ID) return
+      const pages: [string, string][] = []
+      for (const name of (await readdir(path.join(REPO_ROOT, 'Concepts'))).sort()) {
+        if (name.endsWith('.md')) pages.push([name.slice(0, -3), await readFile(path.join(REPO_ROOT, 'Concepts', name), 'utf8')])
+      }
+      return `export default ${JSON.stringify(buildConceptFigureIndex(pages))}`
     },
   }
 }
@@ -1632,7 +1652,7 @@ function seoPagesPlugin(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), examPagesPlugin(), examSyllabiPlugin(), wikiContentPlugin(), storeBooksPlugin(), readingRoutesPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), calculatorKeysPlugin(), calculatorQuestionKeysPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionBanksPlugin(), questionCountsPlugin(), formulaCountsPlugin(), formulaPagesPlugin(), factCheckCoveragePlugin(), updatesPlugin(), unaskableConceptsPlugin(), studyPlanDataPlugin(), teamMediaPlugin(), knowledgeGraphPlugin(), learningPathsPlugin(), comprehensionChecksPlugin(), comprehensionQuestionsPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
+  plugins: [react(), examPagesPlugin(), examSyllabiPlugin(), wikiContentPlugin(), storeBooksPlugin(), readingRoutesPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), calculatorKeysPlugin(), calculatorQuestionKeysPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionBanksPlugin(), questionCountsPlugin(), formulaCountsPlugin(), formulaPagesPlugin(), conceptFiguresPlugin(), factCheckCoveragePlugin(), updatesPlugin(), unaskableConceptsPlugin(), studyPlanDataPlugin(), teamMediaPlugin(), knowledgeGraphPlugin(), learningPathsPlugin(), comprehensionChecksPlugin(), comprehensionQuestionsPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
   resolve: {
     alias: { '@': path.resolve(__dirname, 'src') },
   },

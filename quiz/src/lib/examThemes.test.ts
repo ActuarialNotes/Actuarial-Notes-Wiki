@@ -1,6 +1,7 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { EXAM_HUES, EXAM_SERIES } from './examColors'
-import { EXAM_THEMES, HALL, HALL_SECONDS, THEME_RING, hallImpulse, themeLanding, themeNotes } from './examThemes'
+import { EXAM_THEMES, HALL, HALL_SECONDS, SWELL_AFTER, SWELL_CREST, THEME_RING, hallImpulse, themeLanding, themeNotes, themeSwell } from './examThemes'
 import { ROOM } from './soundEngine'
 
 const themes = Object.entries(EXAM_THEMES)
@@ -18,7 +19,7 @@ describe('the exam themes', () => {
     expect(Object.keys(EXAM_THEMES).sort()).toEqual(Object.keys(EXAM_HUES).sort())
   })
 
-  it('stays simple: two to six strikes, and nothing added under the tune', () => {
+  it('stays simple: two to six strikes, and no note added to the tune', () => {
     for (const [key, theme] of themes) {
       const strikes = words(key).filter(w => w !== '.')
       expect(strikes.length, key).toBeGreaterThanOrEqual(2)
@@ -74,6 +75,22 @@ describe('the exam themes', () => {
       const landing = strength(themeLanding(theme))
       for (const note of notes) expect(landing / strength(note.at), key).toBeLessThan(1.25)
     }
+  })
+
+  it('swells to a crest behind the last note, never with it, on a chord that holds the note', () => {
+    for (const [key, theme] of themes) {
+      const { chord, from } = themeSwell(theme)
+      expect(from, key).toBeGreaterThanOrEqual(0)
+      // The crest, on the theme's own clock.
+      expect(SWELL_CREST - from - themeLanding(theme), key).toBeCloseTo(SWELL_AFTER, 5)
+      const landing = words(key).at(-1)!.split('+').at(-1)![0]
+      expect({ c: 'CEG', g: 'D', a: 'A' }[chord], key).toContain(landing)
+    }
+  })
+
+  it('crests where the recordings do', () => {
+    const script = readFileSync(new URL('../../../scripts/exam_swells.py', import.meta.url), 'utf8')
+    expect(Number(/^CREST = ([\d.]+)/m.exec(script)?.[1])).toBe(SWELL_CREST)
   })
 
   it('stands low notes to the left and high ones to the right, never far out', () => {

@@ -7,6 +7,9 @@
 // the way they share a colour (`EXAM_SERIES`, examColors.ts): where each later
 // exam is a shade brighter, its tune is the same one started a note higher.
 //
+// Under the tune an orchestra swells once: one held chord, chosen by the note
+// the tune lands on (`themeSwell`). It is a recording; the tune is not.
+//
 // This module is the score, as data; `examThemePlayer.ts` plays it.
 
 import { EXAM_SERIES } from './examColors'
@@ -156,7 +159,7 @@ const WET_LAST = 0.5
 
 /**
  * The theme as notes, with times and lengths in seconds. The last note is
- * struck a little harder and rings longer; nothing else is added to the tune.
+ * struck a little harder and rings longer.
  *
  * **The hall follows the tune.** A note with another close behind it stays dry,
  * so a run is heard as clearly as it is played; a note left alone is given to
@@ -180,6 +183,31 @@ export function themeNotes(theme: ExamTheme): ThemeNote[] {
       last,
     }))
   })
+}
+
+// ── The swell ───────────────────────────────────────────────────────────────
+
+/** The chords an orchestra can hold under a theme: one file each, `assets/exam-swells/`. */
+export type SwellChord = 'c' | 'g' | 'a'
+
+/** The chord under each note a theme can land on. The chords are written out in `scripts/exam_swells.py`. */
+const SWELL_UNDER: Readonly<Record<string, SwellChord>> = { C: 'c', D: 'g', E: 'c', G: 'c', A: 'a' }
+
+/** Seconds into each file at which its swell is loudest. `CREST` in `scripts/exam_swells.py`: change both. */
+export const SWELL_CREST = 1.3
+/**
+ * How long after the last note is struck the swell crests. Never together: the
+ * strings are still rising as the note lands and are loudest as it dies, so the
+ * ending is no harder for a phone's speaker than the note alone.
+ */
+export const SWELL_AFTER = 0.35
+
+/** The orchestra under a theme: its chord, and how far into the file to begin so that it crests on time. */
+export function themeSwell(theme: ExamTheme): { chord: SwellChord; from: number } {
+  const words = theme.tune.split(' ')
+  // Of two notes struck together, the upper one is the tune's.
+  const landing = words[words.length - 1].split('+').pop() ?? ''
+  return { chord: SWELL_UNDER[landing[0]], from: Math.max(0, SWELL_CREST - SWELL_AFTER - themeLanding(theme)) }
 }
 
 // ── The hall ────────────────────────────────────────────────────────────────

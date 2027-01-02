@@ -872,9 +872,10 @@ simple on 2027-01-01: the first version had up to four instruments and two dozen
 | --- | --- |
 | `lib/examThemes.ts` | The score, as data: one line of notes each, a word a step. Pure and tested |
 | `lib/examThemePlayer.ts` | Plays it once on `soundGraph()`, so the volume and the mute are the cues' own, in a hall of its own. Fetched, and the hall built, while the reader chooses |
+| `scripts/exam_swells.py` | Renders the orchestra's three chords into `quiz/src/assets/exam-swells/` |
 
-**A theme is one idea on one instrument.** Two to six notes on a kalimba. Nothing accompanies it
-but the hall. If a new tune needs a second line to make sense, it is the
+**A theme is one idea on one instrument.** Two to six notes on a kalimba. What accompanies it
+is the hall and one orchestral swell, the same for every exam but for its chord. If a new tune needs a second line to make sense, it is the
 wrong tune.
 
 - **On the ladder, each exam has a tune that draws what it is about.** Exam P is a coin: high, low,
@@ -909,6 +910,22 @@ purpose (five imitations, four synthesizers; the other eight were deleted). A st
 box: overtones far off the harmonic series and gone in a tenth of a second, the box answering an
 octave below, and the thumb. It is drawn in `examThemePlayer.ts` and is the themes' alone.
 
+**An orchestra swells behind it** (the maintainer's request, 2027-01-02). One chord, held once: cellos,
+then violas, violins and a horn, up from almost nothing and let go over two seconds. The tune stays in front.
+
+- **It is a recording.** Violin, viola and cello sections and a horn from VS Chamber Orchestra, Community
+  Edition (Versilian Studios, CC0), mixed by `scripts/exam_swells.py`. The synth strings in `musicVoices.ts`
+  are not used. As it rises, each part's loud recording takes over from its soft one, so it grows
+  brighter as well as louder. Never hand-edit the files: change the script and run it again.
+- **Three chords, chosen by the note the tune lands on** (`themeSwell`), in the key's five notes: C for a
+  landing on C, E or G; an open G for D; C with its A for A. A new tune needs nothing more.
+- **It crests 0.35 s after the last note, never with it** (`SWELL_AFTER`), as the note dies away. The
+  ending a phone broke up on was everything arriving at once. A theme that lands early starts partway
+  up the swell, so the crest is always on time.
+- **No cymbal.** A cymbal roll is a band of noise that swells, which rule 5 forbids.
+- **58 KB, and only the chord needed**, fetched once the exam is picked. If it hasn't arrived when the
+  theme starts, the tune plays alone; it never comes in late.
+
 **The ending is kept light** (the same day: on the maintainer's phone the last note's reverb was too
 strong, and the speaker broke up). The last note had been given the whole hall, a loud echo and an
 octave under it, all at once. Now it gets half the hall, a quiet echo and no low note; the hall's
@@ -917,8 +934,9 @@ which a phone can't sound and is only shaken by. Don't add to the ending without
 
 **Measured, not heard.** Rendered through the engine in Chromium: every theme peaks 2 to 8 dB under
 `complete` (A-weighted, loudest tenth of a second), around the level of `correct`, and never above
-0.14 of full scale. The hall after the last note is 16 to 20 dB under the notes, 8 dB less than
-before it was lightened.
+0.15 of full scale. The hall after the last note is 16 to 20 dB under the notes, 8 dB less than
+before it was lightened. At its crest the orchestra is 2 to 8 dB under the loudest
+of the tune (5 in the middle), and adds less than 1 dB to the whole.
 
 **When it plays.** Once, as the exam is added, motion or not. It fades when the reader picks a button
 on the cover. It is silent with the sound off, under a voice (`audioClaimed`), and while the browser

@@ -52,8 +52,8 @@ paths:
   objective's concepts as level squares, with the way to the exam's study guide) and
   `AnalyticsOverlay` (`components/today/AnalyticsScreen.tsx`, lazy, the drawing maths in
   `lib/todayAnalytics.ts`; Pro only; `/dashboard/analytics` redirects to Today and opens it). A
-  square (`components/today/ConceptSquares.tsx`) names its concept when pointed at and opens it in
-  the concept popup.
+  square (`components/today/ConceptSquares.tsx`) names its concept when pointed at, with its figure
+  above the name where it has one (`lib/conceptFigureIndex.ts`), and opens it in the concept popup.
 
 - `sessionDraw.ts` / `sessionIntro.ts` — **Start's quiz and its intro** (`docs/redesign-spec.md` §4.3, "Starting
   the session"): `drawSessionQuiz` (`sessionDraw.ts`, small enough for Today's card to size the

@@ -22,6 +22,13 @@ test.describe('comprehension check', () => {
     await question.locator('[data-option="A"]').click()
     await expect(check.getByText('Incorrect. The answer is C.')).toBeInViewport()
     await expect(check.getByText('Why not the others')).toBeVisible()
+    // Its fact-check record opens over the sheet, and Escape closes the record alone.
+    await check.getByRole('button', { name: /^Fact check:/ }).click()
+    const record = page.getByRole('dialog', { name: /^Fact check for fm-cq-001/ })
+    await expect(record).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(record).toHaveCount(0)
+    await expect(check).toBeVisible()
     await check.getByTestId('comprehension-next').click()
 
     await expect(question).toHaveAttribute('data-question', 'fm-cq-002')

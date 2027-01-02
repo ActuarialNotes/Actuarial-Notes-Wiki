@@ -10,6 +10,17 @@ wiki_link:
   - Concepts/Present+Value
 answer: "B"
 points: 1
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:6cbe5e39300f895d57cd4220c264e357b9e86c6bde6dd47adfaee1691a44ab64
+  sources:
+    - "STAT 3820 lecture notes, Chapter 1 Theory of Interest (Hong Kong Baptist University), §1.5, pp.17-18, including Example 3, sha256:ead9a83aa0e1a2e750636a3df944e55517263d65e62650ba5551b76fee7f4054 — https://www.math.hkbu.edu.hk/~hpeng/stat3820/Chapter_1.pdf"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-004.md
 ---
 
 A payment of \$1,000 is due in 3 years. What does its present value at a given interest rate represent?

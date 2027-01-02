@@ -10,6 +10,17 @@ wiki_link:
   - Concepts/Compound+Interest
 answer: "C"
 points: 1
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:b60c1ff71706f9dd7bfd9558076c518893d18937f34eacbe249dd74732d3150a
+  sources:
+    - "STAT 3820 lecture notes, Chapter 1 Theory of Interest (Hong Kong Baptist University), §1.4, Compound Interest, p.12, sha256:ead9a83aa0e1a2e750636a3df944e55517263d65e62650ba5551b76fee7f4054 — https://www.math.hkbu.edu.hk/~hpeng/stat3820/Chapter_1.pdf"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-019.md
 ---
 
 An account credits compound interest at the end of each year. What happens to the interest of year 1 during year 2?

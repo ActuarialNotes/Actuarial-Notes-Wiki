@@ -10,6 +10,18 @@ wiki_link:
   - Concepts/Callable+Bond
 answer: "B"
 points: 1
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:c3f62a10b830574a30351b729f48ef7b011d8c4df9da1c960e00c34dfc05a1b2
+  sources:
+    - "U.S. SEC, Investor.gov glossary, Callable or Redeemable Bonds, first two paragraphs, sha256:4f5dc89505ba89ad4da8bab0464e8d84bc702b590ade57fe7f5bc1b4bdf6131d — https://www.investor.gov/introduction-investing/investing-basics/glossary/callable-or-redeemable-bonds"
+    - "Hartman, Stat 274 Theory of Interest, Lecture 5: Bonds (Brigham Young University), definitions of bond terms, PDF p.3, sha256:de2549f317b673627e1aa6c895eabab46ef789bc91143118baf814b2706ffbfa — https://hartman.byu.edu/docs/274Files/Stat274_Lecture5.pdf"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-208.md
 ---
 
 What does the word callable say about a bond?

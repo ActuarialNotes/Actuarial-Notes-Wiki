@@ -1,0 +1,15 @@
+---
+target: comprehension-questions/exam-fm/fm-cq-250.md
+created: 2027-01-02
+---
+
+## [C-001] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:08Z/adea
+- date: 2027-01-02
+- status_set: verified
+- confidence: high
+- checks_run: answered D without seeing the key, matches; compared the definition against each investment; read every option's explanation
+- sources_checked: Hartman, Brigham Young University, Stat 274 Theory of Interest, Lecture 6, definition of the spot rate, p.3; forward rates, p.7, sha256:86520846eb3d579b9ea44776d458b03137e0df8f1ef478d99eb6b87b16218bbf — https://hartman.byu.edu/docs/274Files/Stat274_Lecture6.pdf
+- note: The 5-year spot rate is the yield on a 5-year zero-coupon bond bought today.

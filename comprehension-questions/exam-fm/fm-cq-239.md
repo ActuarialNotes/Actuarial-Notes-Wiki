@@ -10,6 +10,18 @@ wiki_link:
   - Concepts/Immunization
 answer: "D"
 points: 1
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:faaf45ca2b52e7195bfb8e60bdef005128ef51f6d754a1aec1c6a018cae36349
+  sources:
+    - "Hartman, Brigham Young University, Stat 274 Theory of Interest, Lecture 6, Redington conditions, p.42, sha256:86520846eb3d579b9ea44776d458b03137e0df8f1ef478d99eb6b87b16218bbf — https://hartman.byu.edu/docs/274Files/Stat274_Lecture6.pdf"
+    - "University of Texas at Austin, interest theory lecture 9.4, Immunization, Redington immunization, PDF p.10, sha256:305cc75e2334cc4eaebf707514ba0cfc08ef3aae50677dedb141725d1ee0952f — https://web.ma.utexas.edu/users/mcudina/Lecture9_4.pdf"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-239.md
 ---
 
 At the current rate, assets and liabilities have equal present values and equal durations. What do these two conditions together make zero?

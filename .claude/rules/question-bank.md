@@ -84,7 +84,7 @@ paths:
 - `.claude/skills/concept-comprehension-questions/` — the **comprehension questions** are not in
   the bank: three short, easy multiple-choice questions per concept that check the reader understood
   the concept's own page, in this file format under `comprehension-questions/<exam-id>/<prefix>-cq-<nnn>.md`.
-  No quiz draws one. See `learn.md` for the Comprehension Check that asks them.
+  No quiz draws one. They carry a `verification:` block like the bank's. See `learn.md` for the Comprehension Check that asks them.
 
 - `docs/pdf-question-pipeline.md` — the **PDF → question bank** pipeline behind the
   `soa-exam-converter` / `cas-exam-converter` skills: the four stages that turn an

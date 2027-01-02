@@ -10,6 +10,18 @@ wiki_link:
   - Concepts/Yield+Curve
 answer: "D"
 points: 1
+verification:
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:17cef7692840f9c0d2bd171b09120c2b3576835fa50defbc17d5c57c6a868ea2
+  sources:
+    - "Hartman, Brigham Young University, Stat 274 Theory of Interest, Lecture 6, valuing cash flows with spot rates, p.6 (the single rate that reproduces the price), sha256:86520846eb3d579b9ea44776d458b03137e0df8f1ef478d99eb6b87b16218bbf — https://hartman.byu.edu/docs/274Files/Stat274_Lecture6.pdf"
+    - "Texas Tech University, interest theory slides, chapter 7, yield rate, PDF pp.1-2, sha256:e998700257ca809bc2887e098ae74b65c3c76bb4c104da52332c3056dcdfe3df — https://www.math.ttu.edu/hongwei/Slide-ch-7s.pdf"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-225.md
 ---
 
 Each of three annual payments of 1,000 is discounted at the spot rate for its own time. A level yield rate of 4.06% gives the same total present value. What is the 4.06%?

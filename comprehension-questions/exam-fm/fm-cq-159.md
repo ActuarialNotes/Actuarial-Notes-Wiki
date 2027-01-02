@@ -10,6 +10,17 @@ wiki_link:
   - Concepts/Amortization
 answer: "A"
 points: 1
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:52ecdd470c295f5f9a01325c666fa7a142af3fdac526a9a8b90385615948d483
+  sources:
+    - "Cudina, Outstanding Loan Balances (University of Texas at Austin), extra payment and revised level payment, p.20, sha256:dcd4c81008c0b1744f79a12c6392b250a97eac21b2cd98be9fd4c098ed6180f5 — https://web.ma.utexas.edu/users/mcudina/Lecture3_6.pdf"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-159.md
 ---
 
 Partway through an amortized loan the borrower pays an extra amount, and the level payment is reset at the same rate. Which two things set the new payment?

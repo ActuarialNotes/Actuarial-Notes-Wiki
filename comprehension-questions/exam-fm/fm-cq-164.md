@@ -10,6 +10,17 @@ wiki_link:
   - Concepts/Payment+Period
 answer: "B"
 points: 1
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:1d0c94bd83945575026e3a705ae274e890a8ac742a15570901a7f3c5f308cffa
+  sources:
+    - "Hartman, Theory of Interest Lecture 3: Annuities (Brigham Young University), payment and interest periods that differ, slide 32, sha256:a1dd8de2e2620e96606c71bfd18bda5137526131344366e6d330e63da536f67a — https://hartman.byu.edu/docs/274Files/Stat274_Lecture3.pdf"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-164.md
 ---
 
 Payments are made at the end of every 5 years, and the effective annual rate is $i$. What is the effective rate for one payment period?

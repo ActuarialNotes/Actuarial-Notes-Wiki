@@ -10,6 +10,18 @@ wiki_link:
   - Concepts/Level+Payment+Annuity
 answer: "B"
 points: 1
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:e236bc3b3d8ffef6953fee3e8ccf916dcdd2e0cc6036f0aa4cb1129ce9db6b71
+  sources:
+    - "Alghamdi, ACTU 371 Financial Mathematics, Chapter 2: Annuities (King Saud University lecture slides), §2.2, each payment at time t is multiplied by v^t, PDF p.8, sha256:87879381a7eab372acc4b2be98e1ef0c0f4889f32caa6d379d4f40e71d053aeb — https://faculty.ksu.edu.sa/sites/default/files/__ACTU371_CH2MN_4.pdf"
+    - "Alps, Using Duration and Convexity to Approximate Change in Present Value (SOA study note FM-24-17), §2, formula (2.1), PDF p.4, sha256:530436d4707ecadba3a7bef6e1a9661b8d9e9bb173486edfb6924bc4a4992040 — https://www.soa.org/globalassets/assets/Files/Edu/2017/fm-duration-convexity-present-value.pdf"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-099.md
 ---
 
 A loan is repaid by $n$ level payments of $K$ at the end of each period, plus a lump sum $C$ paid with the last of them. At rate $i$ per period, what is the present value of the repayments?

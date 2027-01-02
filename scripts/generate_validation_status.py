@@ -49,6 +49,9 @@ def area_for(rel: str) -> str:
     if rel.startswith("questions/"):
         parts = rel.split("/")
         return f"Questions — {parts[1]}" if len(parts) > 2 else "Questions"
+    if rel.startswith("comprehension-questions/"):
+        parts = rel.split("/")
+        return f"Comprehension questions — {parts[1]}" if len(parts) > 2 else "Comprehension questions"
     if rel.startswith("Concepts/"):
         return "Concepts"
     if rel.startswith("Assumptions/"):

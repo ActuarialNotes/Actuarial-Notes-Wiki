@@ -160,6 +160,14 @@ away from laundering a give-up into a legitimate outcome.
 - `exam`, `topic`, `learning_objective`, `difficulty`, `wiki_link` are consistent
   with the ontology map (`scripts/ontology_map.py`).
 
+**Comprehension questions** (`comprehension-questions/<exam>/*.md`)
+
+- AI-written from the concept's page, with no official key. Answer each from its stem and options
+  before you read `answer:`, and recompute every number.
+- Check the key and every explanation line against the sources the concept's page cites, read
+  again in this run. The page itself is rank 4: agreeing with it proves nothing.
+- Exactly one option may be defensible. A missing condition that lets a second one in is a finding.
+
 **Concepts** (`Concepts/*.md`)
 
 - Every formula checked against a ranked source; note edition and notation

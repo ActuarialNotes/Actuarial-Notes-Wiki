@@ -10,6 +10,17 @@ wiki_link:
   - Concepts/Outstanding+Balance
 answer: "C"
 points: 1
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:5153f91c959dd58144201adaa50de7ac2e0cc4b5eaee77860bf744710c63ba3e
+  sources:
+    - "Hartman, Theory of Interest Lecture 4: Loans (Brigham Young University), loan terminology, slide 3, sha256:02c6d2aa2a893b8ae34152d5f06847c32f0f2db6fcb2f98bddca9e5c1b988369 — https://hartman.byu.edu/docs/274Files/Stat274_Lecture4.pdf"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-145.md
 ---
 
 A loan is repaid by annual payments. Which amount is $\text{OB}_3$?

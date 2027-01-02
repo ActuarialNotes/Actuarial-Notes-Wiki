@@ -10,6 +10,17 @@ wiki_link:
   - Concepts/Non-Callable+Bond
 answer: "C"
 points: 1
+verification:
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:5a2861f6aaa0bba37b4ddb073fd18c55a978d922743d7bab51fc8ca2a69ce022
+  sources:
+    - "Hartman, Stat 274 Theory of Interest, Lecture 5: Bonds (Brigham Young University), callable and noncallable bonds defined, PDF p.3, sha256:de2549f317b673627e1aa6c895eabab46ef789bc91143118baf814b2706ffbfa — https://hartman.byu.edu/docs/274Files/Stat274_Lecture5.pdf"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-211.md
 ---
 
 What does the buyer of a non-callable bond know at purchase that the buyer of a callable bond does not?

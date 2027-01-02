@@ -783,8 +783,8 @@ function formulaPagesPlugin(): Plugin {
 }
 
 // How much of the vault has been fact checked (lib/factCheckCoverage.ts): every
-// content file VERIFY covers — the root syllabus pages, questions/, Concepts/,
-// Resources/ and Assumptions/, as `verify_lib.iter_content_files` lists them —
+// content file VERIFY covers — the root syllabus pages, questions/,
+// comprehension-questions/, Concepts/, Resources/ and Assumptions/, as `verify_lib.iter_content_files` lists them —
 // counted by kind and status. A few hundred bytes, for About › How it's checked.
 async function collectFactCheckCoverage() {
   const files: { path: string; status: ReturnType<typeof verificationStatusOf> }[] = []
@@ -792,7 +792,7 @@ async function collectFactCheckCoverage() {
     if (!name.endsWith('.md') || !isSyllabusPage(name)) continue
     files.push({ path: name, status: verificationStatusOf(await readFile(path.join(REPO_ROOT, name), 'utf8')) })
   }
-  for (const dir of ['questions', 'Concepts', 'Resources', 'Assumptions']) {
+  for (const dir of ['questions', 'comprehension-questions', 'Concepts', 'Resources', 'Assumptions']) {
     const names = await readdir(path.join(REPO_ROOT, dir), { recursive: true }).catch(() => [] as string[])
     for (const name of names) {
       if (!name.endsWith('.md')) continue

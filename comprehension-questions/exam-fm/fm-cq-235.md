@@ -10,6 +10,18 @@ wiki_link:
   - Concepts/Cash+Flow+Matching
 answer: "A"
 points: 1
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:e28ca2572246d607840dfb03cedbb5b65f8a9e8a9b350f33eb0b5257ed572f38
+  sources:
+    - "Texas Tech University, interest theory slides, chapter 11, cash flow matching, PDF p.16, sha256:07ed0bcc80554b26c0f1e9aa45ac79393afeb8b50f12b3ee49801c2eaa63e1de — https://www.math.ttu.edu/hongwei/Slide-ch-11s.pdf"
+    - "Hartman, Brigham Young University, Stat 274 Theory of Interest, Lecture 6, cash flow matching, p.35, sha256:86520846eb3d579b9ea44776d458b03137e0df8f1ef478d99eb6b87b16218bbf — https://hartman.byu.edu/docs/274Files/Stat274_Lecture6.pdf"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-235.md
 ---
 
 A company owes \$2,000 in 1 year and \$3,000 in 2 years. Which assets cash flow match these liabilities?

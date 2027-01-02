@@ -10,6 +10,17 @@ wiki_link:
   - Concepts/Annuities
 answer: "C"
 points: 1
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:0ff787ff5adfb798488784aa67e0ac200c29007cff35a4bc4ae6dc7d0ad04e52
+  sources:
+    - "SOA, Notation and terminology used for Exam FM, Current Value, PDF p.1, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-080.md
 ---
 
 An annuity-immediate of 8 yearly payments is valued at time 3, just after the third payment. How are its payments treated?

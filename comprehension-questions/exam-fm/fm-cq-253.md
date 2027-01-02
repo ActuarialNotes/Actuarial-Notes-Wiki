@@ -10,6 +10,18 @@ wiki_link:
   - Concepts/Forward+Rate
 answer: "C"
 points: 1
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:c1a259efe8e16b900a84699099e20f09bd19c3ce55299e51b4ded1d4a70244f2
+  sources:
+    - "SOA, Notation and terminology used for Exam FM, forward rate, PDF p.2, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
+    - "Texas Tech University, interest theory slides, chapter 10, forward rates, PDF p.7, sha256:62cfb58919755c094a284edf46fd5811877407029dd70484f401b3574ae84392 — https://www.math.ttu.edu/hongwei/Slide-ch-10s.pdf"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-253.md
 ---
 
 The 3-year forward rate deferred 2 years is the rate that can be locked in today for which period?

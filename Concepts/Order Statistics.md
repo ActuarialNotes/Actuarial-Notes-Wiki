@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: medium
-  last_checked: 2026-12-28
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:5af120c79dd16350ded4ecdadb4460b17924ff9b634f162ef5a133233e881c96
+  content_hash: sha256:f178f95e80c2dc98a12c0c58ef5676e35636483b087ca930e5835e90d310b744
   sources:
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Random Samples, Order Statistics, CDFs of max and min; f_k(x) = n!/((k-1)!(n-k)!) F^(k-1) (1-F)^(n-k) f with the counting argument; uniform on (a, a+h): E(X_(k)) = a + hk/(n+1), HTML fetched 2026-12-19, sha256:19ff485c600d4294e888c1b3d05ff7eb9196449f958d3325fd72b416aca56d63 — https://www.randomservices.org/random/sample/OrderStatistics.html"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), The Exponential Distribution, minimum of independent exponentials is exponential with rate sum r_i; memoryless property, HTML fetched 2026-12-19, sha256:db0eebaa01377dfc5e07ca838f9ae6c3b06b9653e6d10032de301cb07c4aad63 — https://www.randomservices.org/random/poisson/Exponential.html"
@@ -14,6 +14,10 @@ verification:
     - "Applied Mathematics, University of Colorado Boulder, Order Statistics notes, joint cdf [F(y)]^n - [F(y)-F(x)]^n and joint pdf of the minimum and maximum pp.5-6; joint pdf of all order statistics; joint pdf of X_(i) and X_(j), sha256:5804982c2bdc5672424d18ece03c2a20d29d84c854efe17ed1f58c0abc5c679c — https://www.colorado.edu/amath/sites/default/files/attached-files/order_stats.pdf"
     - "Kozdron, University of Regina Statistics 351 Lecture 17, joint distribution of X_(1) and X_(n): P(X_(1) > x, X_(n) <= y) = product of P(x < X_k <= y) from independence alone, pp.1-2, sha256:9b4bcd8511f28d064bf6096a7174308d182f1cffc9cd3cfb1da256c42af7ec5c — https://uregina.ca/~kozdron/Teaching/Regina/351Fall15/Handouts/351lect17.pdf"
     - "SOA Probability Exam (Exam P) syllabus, January 2027, Topic 3 f): joint distribution of order statistics for a set of independent random variables, p.4, sha256:252d07fc2b3be499bdee55caaf40f5bd610c2d9593bee2f0428b6614d4e14e2a — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-01-exam-p-syllabus.pdf"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), 6.6 Order Statistics: f_{j,k}(x, y) for j < k and x < y; joint density n! f(x_1)⋯f(x_n) for x_1 < ⋯ < x_n, of a random sample, read 2027-01-02, sha256:19ff485c600d4294e888c1b3d05ff7eb9196449f958d3325fd72b416aca56d63 — https://www.randomservices.org/random/sample/OrderStatistics.html"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), 3.7 Transformations, Minimum and Maximum: independent variables, H(x) = F_1(x)⋯F_n(x), G(x) = 1 − Π[1 − F_i(x)], read 2027-01-02, sha256:827bba81a7f85933f2ba982a09155f5277f5ec19838e2ffe70ac0563a56aca69 — https://www.randomservices.org/random/dist/Transformations.html"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), 14.2: the minimum of independent exponentials with rates r_i is exponential with rate Σ r_i, read 2027-01-02, sha256:db0eebaa01377dfc5e07ca838f9ae6c3b06b9653e6d10032de301cb07c4aad63 — https://www.randomservices.org/random/poisson/Exponential.html"
+    - "Wikipedia, Order statistic, Order statistics sampled from an exponential distribution: X_(i) = (1/λ) Σ_{j≤i} Z_j/(n − j + 1), Z_j i.i.d. standard exponential (Rényi), read 2027-01-02, sha256:1513bfe2c38b78a2aad316eff1e63ed606f03404a0d8f7a982a2e5d4a28f764c — https://en.wikipedia.org/wiki/Order_statistic"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Order Statistics.md
@@ -34,11 +38,21 @@ verification:
 
 For [[Independent Random Variables|independent]] $X_1, \ldots, X_n$ with CDFs $F_1, \ldots, F_n$, the CDF of the maximum is
 
-> $$P(X_{(n)} \le x) = F_1(x)\,F_2(x) \cdots F_n(x)$$
+> $$
+> \begin{aligned}
+> & P(X_{(n)} \le x) = F_1(x)\,F_2(x) \cdots F_n(x) \\
+> & \text{for independent } X_i
+> \end{aligned}
+> $$
 
 The minimum is above $x$ with probability
 
-> $$P(X_{(1)} > x) = [1 - F_1(x)] \cdots [1 - F_n(x)]$$
+> $$
+> \begin{aligned}
+> & P(X_{(1)} > x) = [1 - F_1(x)] \cdots [1 - F_n(x)] \\
+> & \text{for independent } X_i
+> \end{aligned}
+> $$
 
 For an i.i.d. sample with CDF $F$, these are $[F(x)]^n$ and $[1 - F(x)]^n$. A system that fails when its first component fails has the minimum lifetime, and one that fails when its last component fails has the maximum.
 
@@ -105,21 +119,26 @@ When the observations are independent but have different CDFs, the product of th
 
 For an i.i.d. sample from a continuous distribution with density $f$, the joint density of all $n$ order statistics is
 
-> $$f(x_1, \ldots, x_n) = n!\,f(x_1) \cdots f(x_n)$$
+> $$
+> \begin{aligned}
+> & f(x_1, \ldots, x_n) = n!\,f(x_1) \cdots f(x_n) \\
+> & \text{for an i.i.d. sample, } x_1 < \cdots < x_n
+> \end{aligned}
+> $$
 
-- $x_1 < x_2 < \cdots < x_n$. Everywhere else the density is 0.
-
-The factor $n!$ counts the orders in which the observations could have given the same sorted values.
+Everywhere else the density is 0. The factor $n!$ counts the orders in which the observations could have given the same sorted values.
 
 For two of the order statistics, $X_{(j)}$ and $X_{(k)}$ with $j < k$, the joint density at $x < y$ is
 
 > $$
 > \begin{aligned}
-> & \frac{n!}{(j-1)!\,(k-j-1)!\,(n-k)!} \\
+> & f_{X_{(j)},\,X_{(k)}}(x, y) \\
+> & = \frac{n!}{(j-1)!\,(k-j-1)!\,(n-k)!} \\
 > & \quad \times [F(x)]^{j-1} \\
 > & \quad \times [F(y) - F(x)]^{k-j-1} \\
 > & \quad \times [1 - F(y)]^{n-k} \\
-> & \quad \times f(x)\,f(y)
+> & \quad \times f(x)\,f(y) \\
+> & \text{for an i.i.d. sample, } j < k,\ x < y
 > \end{aligned}
 > $$
 
@@ -137,13 +156,23 @@ For the minimum and the maximum, $j = 1$ and $k = n$, it is $n(n-1)[F(y) - F(x)]
 
 If $X_1, \ldots, X_n$ are independent [[Exponential Distribution|exponential]] random variables with rates $\lambda_1, \ldots, \lambda_n$, their minimum is exponential with rate $\lambda_1 + \cdots + \lambda_n$:
 
-> $$P(X_{(1)} > x) = e^{-(\lambda_1 + \cdots + \lambda_n)x}$$
+> $$
+> \begin{aligned}
+> & P(X_{(1)} > x) = e^{-(\lambda_1 + \cdots + \lambda_n)x} \\
+> & \text{for independent } X_i, \text{ with } \lambda_i = \frac{1}{\theta_i}
+> \end{aligned}
+> $$
 
-- The rate $\lambda_i$ is one over the mean of $X_i$.
+- $\theta_i$ is the mean of $X_i$.
 
 The exponential distribution is memoryless, so after the first failure the survivors start afresh. For $n$ i.i.d. lifetimes with mean $\theta$, the gaps between failures are independent, with means $\frac{\theta}{n}$, $\frac{\theta}{n-1}$ and so on, so
 
-> $$E[X_{(k)}] = \theta\left(\frac{1}{n} + \cdots + \frac{1}{n-k+1}\right)$$
+> $$
+> \begin{aligned}
+> & E[X_{(k)}] = \theta\left(\frac{1}{n} + \cdots + \frac{1}{n-k+1}\right) \\
+> & \text{for i.i.d. exponential } X_i \text{ with mean } \theta
+> \end{aligned}
+> $$
 
 > [!example]- What is the mean lifetime of the system? {Example}
 > A system fails as soon as either of two independent components fails. The lifetimes are exponential with means 10 and 15.

@@ -49,6 +49,9 @@ describe('formula sheets over the vault', () => {
 })
 
 it('writes the whole sheet for the static page, each concept linked', () => {
+  const fm = wholeSheet(read('Exam FM-2 (SOA).md')!, n => read(`Concepts/${n}.md`))
+  // Its page is about losses under a deductible and a limit, not prices.
+  expect(fm.objectives.flatMap(o => o.concepts.map(c => c.name))).not.toContain('Inflation')
   const md = sheetMarkdown(wholeSheet(read('Exam FM-2 (SOA).md')!, n => read(`Concepts/${n}.md`)))
   expect(md.match(/^\$\$$/gm)).toHaveLength(2 * formulaCounts['Exam FM-2 (SOA)']!)
   const html = markdownToHtml(staticMarkdown(md, route => route))

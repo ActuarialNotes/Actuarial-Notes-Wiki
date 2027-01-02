@@ -2,14 +2,15 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-19
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:67fb82ef2bf2f81cdd413a087cfcb5a0b0c67b775b84bef429d6d142612e14fa
+  content_hash: sha256:250b788bb9053056ba6a154724354bd80b24601df79a745ec1efbb4cacc38f62
   sources:
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-12-19), 6.4 The Central Limit Theorem: Y_n approximately normal with mean n mu and variance n sigma^2; continuity correction j - 1/2 for {j <= Y_n}; binomial standard score, sha256:ee6dc9f8e9feb14f19f96a0206c3289a4aedfc014f5e3dabf79422e1dc29f9e3 — https://www.randomservices.org/random/sample/CLT.html"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-12-19), 14.4 The Poisson Distribution: N approximately normal with mean a, SD sqrt(a); binomial normal approximation rule of thumb np and n(1-p) at least 5, sha256:cf3d0aacfdb40291bb729d32f6f7692b39e4c4a13a1e09f86ef8826bef61f688 — https://www.randomservices.org/random/poisson/Poisson.html"
     - "SOA, Exam P normal distribution table (rev. 4/29/21), standard normal table rows z = 1.2, 1.5 and the selected-percentile row (0.95 -> 1.6449) (PDF pp.1-2), sha256:5dbd8a242813fe585c3eb085d32617ff14bcaa0517ca547b263e7b03541a8bcb — https://www.soa.org/globalassets/assets/files/edu/2021/p-1-table-rev-4-29-21.pdf"
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), Thm 9.4 and Thm 9.6 Central Limit Theorem (PDF pp.351, 365), sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), 6.4 The Central Limit Theorem: for large n, Y_n is approximately normal with mean nμ and variance nσ², read 2027-01-02, sha256:ee6dc9f8e9feb14f19f96a0206c3289a4aedfc014f5e3dabf79422e1dc29f9e3 — https://www.randomservices.org/random/sample/CLT.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Normal Approximation.md
@@ -32,7 +33,7 @@ An upper-tail probability is $P(Z > z) = 1 - \Phi(z)$, which by symmetry equals 
 > > - The standardized value of 130,000 is $\frac{30{,}000}{20{,}000} = 1.5$.
 > > - The probability is $1 - \Phi(1.5) = 0.0668$.
 
-## The continuity correction
+## The continuity correction for a whole-number sum
 
 When $S_n$ takes only whole numbers, each whole number $k$ is spread over the interval from $k - 0.5$ to $k + 0.5$. The approximations for at least $k$ and at most $k$ are
 
@@ -80,9 +81,15 @@ The amount that the sum exceeds with probability $\alpha$ is approximately
 
 The excess over the mean allowed grows like $n$, while the standard deviation grows like $\sqrt{n}$. For the sum to exceed $(1 + k)$ times its mean with probability at most $\alpha$, the number of terms is
 
-> $$n \ge \left(\frac{z_{1-\alpha}\,\sigma}{k\,\mu}\right)^2$$
+> $$
+> \begin{aligned}
+> & n \ge \left(\frac{z_{1-\alpha}\,\sigma}{k\,\mu}\right)^2 \\
+> & \text{so that } P\big(S_n > (1 + k)\,n\mu\big) \lesssim \alpha
+> \end{aligned}
+> $$
 
-- $k$ is the allowed excess as a fraction of the mean.
+- $\lesssim$ means at most, by the normal approximation.
+- $k$ is the allowed excess as a fraction of the mean. It is the loading when each policy's premium is $(1 + k)\mu$.
 
 The number of terms is a whole number, so round up.
 

@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-28
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:7f274449c2ef6f84ee0f77d31b766d3a0c6e170f3106f80091e105414f2b9b94
+  content_hash: sha256:663b76853d4750ac85298972d9056427c18d20f608cd66c1340786eb4aa97664
   sources:
     - "SOA Probability Exam (Exam P) syllabus, January 2027, Topic 2 outcomes e and f: amount an insurance company pays given deductibles, coinsurance percentages, benefit limits and inflation; moments of the loss and payment random variables (PDF p.3); 'Risk and Insurance' concepts expected (PDF pp.1, 7), sha256:252d07fc2b3be499bdee55caaf40f5bd610c2d9593bee2f0428b6614d4e14e2a — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-01-exam-p-syllabus.pdf"
     - "Anderson & Brown, Risk and Insurance (SOA study note P-21-05), policyholder or designated beneficiary, premiums (PDF pp.2-3); losses reasonably independent, stores in one area against fire (PDF p.6); §VI coinsurance, deductibles: 500 deductible, 2000 loss pays 1500, reasons incl. expense, premium savings, incentive to prevent losses (PDF p.7); benefit limits: upper bound on how much the insurer will pay for any loss; health policy 80% of the lesser of 5000 and cost, 6000 -> 4000; maximum claim payment 12,500 (PDF pp.8-9), sha256:1cb44e7f9ee240a9a0597a89dbf3a055ab70d07a8739132c75440051ee655922 — https://www.soa.org/globalassets/assets/files/edu/P-21-05.pdf"
@@ -13,6 +13,7 @@ verification:
     - "SOA Exam P Sample Questions (2026-05 file, re-issued; sha256 differs from earlier log entries), Q50 'reimburses a loss up to a benefit limit of 10' (PDF p.23); deductible of 20, 100% of costs between 20 and 120, 50% above 120 (PDF p.40), sha256:91e8823b1b5b9ba903af0802641e2e58f3be315b24d41f218b39dc6f7e41bbe1 — https://www.soa.org/globalassets/assets/files/edu/2026/spring/questions-solutions/2026-05-exam-p-sample-questions.pdf"
     - "SOA Probability Exam (Exam P) syllabus, November 2026, Topic 2 outcome: amount an insurer pays given policy information incl. deductibles, coinsurance percentages, benefit limits, inflation (PDF p.3); Topic 3 Multivariate Random Variables outcomes (PDF p.4), sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
     - "SOA Exam FAM syllabus, October 2026, loss elimination ratio and the effect of inflation (PDF p.2); Topic 10 future loss random variables, equivalence principle, policy values (PDF p.7), sha256:90172025d8bd9d69e18e974fdee447963e54258e5f0e419aa3ef5b7d3e55a00e — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-10-fam-syllabus.pdf"
+    - "Frees et al., Loss Data Analytics (open text), §3.4.1 F_{Y^L}(y) = F_X(y + d), F_X(d) at 0; §3.4.3 payment constant at its maximum above the maximum covered loss, read 2027-01-02, sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Payment Random Variable.md
@@ -44,12 +45,11 @@ The deductible comes off first, the coinsurance percentage applies to the excess
 
 ## The distribution of the payment
 
-Below the cap, the payment is at most $y$ exactly when the loss is at most $d + y/\alpha$, so the payment's CDF is
+Below the cap, the payment is at most $y$ exactly when the loss is at most $d + y/\alpha$. Every payment is at most $u$, so the payment's CDF is
 
-> $$F_Y(y) = F_X\!\left(d + \frac{y}{\alpha}\right)$$
+> $$F_Y(y) = \begin{cases} F_X\!\left(d + \frac{y}{\alpha}\right) & 0 \le y < u \\ 1 & y \ge u \end{cases}$$
 
 - $F_X$ is the CDF of the loss.
-- $0 \le y < u$.
 
 The payment has a [[Mixture Distribution|mixed distribution]]: a point mass $F_X(d)$ at 0 from the losses below the deductible, a point mass $P(X > d + u/\alpha)$ at $u$ from the losses past the cap, and a continuous part between them. A point mass is the size of the CDF's jump at that value.
 

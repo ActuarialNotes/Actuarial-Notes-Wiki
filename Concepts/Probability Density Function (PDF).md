@@ -2,14 +2,15 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-28
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:4223ba4cfea549e36713c336fd2d544be4594e1c950f46b97e865c5b0a5d9052
+  content_hash: sha256:ef55dfa0eb7fa78fdfc25d899937f304682d4294b9944ec55d008abe86a6c3bf
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., GNU FDL), §2.2 densities, Def. 2.2, Thm 2.1 dF/dx = f, density not a probability, PDF pp.68-69 (printed 60-61), sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Siegrist (randomservices.org), 3.2 Continuous Distributions, PDF definition f >= 0, integral 1, P(A) = integral over A; single points probability 0, sha256:a6b8f96ad2620d57282798c6fc697c4a604cbd64cdd2407b61e97864aeccc4df — https://www.randomservices.org/random/dist/Continuous.html"
     - "Siegrist (randomservices.org), 3.6 Distribution and Quantile Functions, f(x) = F'(x) where f is continuous, sha256:50c869a04cf2c1fdbb4816de5a7a594436951d2e00cadfa069d12a10d6bd7173 — https://www.randomservices.org/random/dist/CDF.html"
     - "SOA Probability Exam syllabus, November 2026, Topic 2 Univariate Random Variables, learning outcomes a)-f), PDF p.3, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), 3.2 Continuous Distributions: f: S → [0, ∞) with ∫ f = 1 is a probability density function, read 2027-01-02, sha256:a6b8f96ad2620d57282798c6fc697c4a604cbd64cdd2407b61e97864aeccc4df — https://www.randomservices.org/random/dist/Continuous.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Probability Density Function (PDF).md
@@ -40,7 +41,11 @@ A single value has probability $P(X = x) = 0$, so including or excluding an endp
 
 ## Requirements of a density
 
-A function $f$ is a density when $f(x) \geq 0$ for every $x$ and the total area under it is
+A function $f$ is a density when it is never negative, so for every $x$
+
+> $$f(x) \geq 0$$
+
+and when the total area under it is
 
 > $$\int_{-\infty}^{\infty} f(x)\,dx = 1$$
 

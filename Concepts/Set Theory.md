@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-19
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:680e4d4b321e060ee4cc7411bd42eb50d0b2c97a631ac427e254f6391f5bcf7c
+  content_hash: sha256:f6dbe75fa30773a3c96a1b80cebc8340c41a9db364525fc7b450ca188d399400
   sources:
     - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (probabilitycourse.com), §1.2.0 Review of Set Theory: a set is a collection of elements, listed in braces, x∈A, set-builder {x : property}, read 2026-12-19, sha256:16006aecd4b44c82ef340626e5628b8687f9b2005deacf4d525c489c1ec53ecd — https://www.probabilitycourse.com/chapter1/1_2_0_review_set_theory.php"
     - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (probabilitycourse.com), §1.2.2 Set Operations: union, intersection, complement, difference A−B=A∩B^c, mutually exclusive = disjoint, partition, De Morgan's law, read 2026-12-19, sha256:f21652f4149e6fa0fcf85327cb70c6b407f645b4184c093697656d2bc56f953a — https://www.probabilitycourse.com/chapter1/1_2_2_set_operations.php"
@@ -13,6 +13,7 @@ verification:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §1.2 Def. 1.1 (sample space, outcomes, every subset an event), Def. 1.2 (P(E)=Σ m(ω)), Ex. 1.6-1.9, set operations with inclusive 'or' and Fig. 1.7, Thm 1.1 (P(E)≥0, P(Ω)=1, monotonicity, disjoint additivity, complement with proof), Thm 1.2, Thm 1.3, Cor. 1.1, Thm 1.4 with proof 'added twice … subtracted once' and A∩B=∅ reduction (pp.18-24, PDF pp.26-32), read 2026-12-19, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (probabilitycourse.com), §1.3.3 Finding Probabilities: complement rule, P(∅)=0, P(A)≤1, P(A−B)=P(A)−P(A∩B), inclusion-exclusion n=2, A⊂B ⇒ P(A)≤P(B), each proved from the axioms, read 2026-12-19, sha256:3db4c8fa361d352ef024f812ae63fdc781e28c56014fe18643c8d7e806126ab5 — https://www.probabilitycourse.com/chapter1/1_3_3_finding_probabilities.php"
     - "SOA, Probability Exam (Exam P) syllabus, November 2026, Topic 1 General Probability, learning outcomes a-g (PDF p.2), read 2026-12-19, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Ch.1 §3 Probability Measures: A ⊆ B ⇒ P(B ∖ A) = P(B) − P(A), the proper difference rule, read 2027-01-02, sha256:381bc53d4a8e0bf0259a5ce1093eb2d759a56e205c38c362ddb3b1a03879c7e6 — https://www.randomservices.org/random/prob/Probability.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Set Theory.md
@@ -75,7 +76,7 @@ An event $E$ and its complement $E^c$ are the simplest partition. Any other even
 
 If $F \subseteq E$, then $P(F) \le P(E)$. Since $E$ is the disjoint union of $F$ and $E \setminus F$, the probability of the outcomes in $E$ but not in $F$ is
 
-> $$P(E \setminus F) = P(E) - P(F)$$
+> $$P(E \setminus F) = P(E) - P(F) \quad \text{if } F \subseteq E$$
 
 - $E \setminus F$ is the set of outcomes in $E$ that are not in $F$.
 

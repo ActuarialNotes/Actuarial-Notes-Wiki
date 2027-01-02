@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: medium
-  last_checked: 2026-12-28
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:4a9c20b3e017158ccdbab5907cc8d670b848b77c23c40903f70ee3f06b3367e9
+  content_hash: sha256:01219ad159e07c4bd29e8fa44eafbdf27ea819ccf74885aa580da031bc247b73
   sources:
     - "SOA Probability Exam (Exam P) syllabus, January 2027, Topic 2 outcomes e and f: amount an insurance company pays given deductibles, coinsurance percentages, benefit limits and inflation; moments of the loss and payment random variables (PDF p.3); 'Risk and Insurance' concepts expected (PDF pp.1, 7), sha256:252d07fc2b3be499bdee55caaf40f5bd610c2d9593bee2f0428b6614d4e14e2a — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-01-exam-p-syllabus.pdf"
     - "Anderson & Brown, Risk and Insurance (SOA study note P-21-05), policyholder or designated beneficiary, premiums (PDF pp.2-3); losses reasonably independent, stores in one area against fire (PDF p.6); §VI coinsurance, deductibles: 500 deductible, 2000 loss pays 1500, reasons incl. expense, premium savings, incentive to prevent losses (PDF p.7); benefit limits: upper bound on how much the insurer will pay for any loss; health policy 80% of the lesser of 5000 and cost, 6000 -> 4000; maximum claim payment 12,500 (PDF pp.8-9), sha256:1cb44e7f9ee240a9a0597a89dbf3a055ab70d07a8739132c75440051ee655922 — https://www.soa.org/globalassets/assets/files/edu/P-21-05.pdf"
@@ -23,6 +23,7 @@ verification:
     - "NAIC, The U.S. National State-Based System of Insurance Financial Regulation (2013), statutory accounting, Risk-Based Capital, IRIS ratios (PDF pp.28, 36-38), surplus lines (PDF pp.43-44), sha256:77020d3a75a8043a1c773a26bb3b750c65274d68e764757c018e9e0099621e77 — https://casact.org/sites/default/files/2021-03/6U_NAIC_Solvency_Regulatory_Framework.pdf"
     - "CAS Exam 6C Content Outline, Fall 2026, balance sheet among the financial statements candidates use (PDF p.5); Odomirok chapters 1-5 excluding Part III, 25 and 27 (PDF p.12), sha256:551aa465ddf460ff368c54e86b062e1d76228ff23c23111d1b674d314a6c139b — https://www.casact.org/sites/default/files/2026-03/Exam_6C_CO_2026_Fall.pdf"
     - "CAS Exam 6U Content Outline, Spring 2027, balance sheet, capital and surplus (PDF p.5); Odomirok (PDF p.12), sha256:6995f76cfa66b096a1c183328f4411669ae2db43d2a8375a22ba28d46f8e00b0 — https://www.casact.org/sites/default/files/2026-12/Exam_6U_CO_2026_Spring.pdf"
+    - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), Thm 6.9 σ(A_n) = σ/√n for an independent trials process (PDF p.268), read 2027-01-02, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Insurer.md
@@ -30,7 +31,7 @@ verification:
 
 An **Insurer** is the party to an [[Insurance Policy|insurance policy]] that, in exchange for a [[Insurance Premium|premium]], takes on the obligation to pay the covered [[Claim|claims]] of its [[Policyholder|policyholders]]. An insurer can promise to pay because it pools many independent risks. For the average loss on $n$ independent policies, the standard deviation is
 
-> $$\text{SD}\!\left(\frac{S_n}{n}\right) = \frac{\sigma}{\sqrt{n}}$$
+> $$\text{SD}\!\left(\frac{S_n}{n}\right) = \frac{\sigma}{\sqrt{n}} \quad \text{for i.i.d. losses}$$
 
 - $S_n$ is the total loss on the $n$ policies.
 - $\sigma$ is the [[Standard Deviation|standard deviation]] of the loss on one policy.

@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-19
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:9fde842befe89af57f9b1dbc6f1b86cca8c85dc9a84c0c4e9512df69a0348949
+  content_hash: sha256:e01b69994c377e3ab43849a1a9e23ee86f2584786827834a7ebe80d773cf4a00
   sources:
     - "Siegrist (randomservices.org), 3.6 Distribution and Quantile Functions, quantile of order p; F^{-1}(p) = min{x: F(x) >= p}; ordinary inverse when F strictly increasing; quantile of order 1/2 is a median, sha256:50c869a04cf2c1fdbb4816de5a7a594436951d2e00cadfa069d12a10d6bd7173 — https://www.randomservices.org/random/dist/CDF.html"
     - "SOA Exam C tables (Loss Models Appendix A excerpts), A.3.3.1 Exponential VaR_p(X) = -θ ln(1-p), PDF p.11, sha256:cefc3286baa0150b6520455e76104589f1187622212efe05a600926d0bf14e0f — https://www.soa.org/globalassets/assets/files/edu/edu-2009-fall-exam-c-table.pdf"
@@ -13,6 +13,7 @@ verification:
     - "Siegrist (randomservices.org), 3.7 Transformations of Random Variables, distribution of r(X) for strictly increasing r, sha256:827bba81a7f85933f2ba982a09155f5277f5ec19838e2ffe70ac0563a56aca69 — https://www.randomservices.org/random/dist/Transformations.html"
     - "SOA Exam C tables (Loss Models Appendix A excerpts), Poisson p_k = e^{-λ} λ^k / k!, PDF p.14, sha256:cefc3286baa0150b6520455e76104589f1187622212efe05a600926d0bf14e0f — https://www.soa.org/globalassets/assets/files/edu/edu-2009-fall-exam-c-table.pdf"
     - "SOA Probability Exam syllabus, November 2026, Topic 2 Univariate Random Variables, learning outcomes a)-f), PDF p.3, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), 3.7 Transformations: r strictly increasing ⇒ P(r(X) ≤ y) = F[r⁻¹(y)], read 2027-01-02, sha256:827bba81a7f85933f2ba982a09155f5277f5ec19838e2ffe70ac0563a56aca69 — https://www.randomservices.org/random/dist/Transformations.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Percentile.md
@@ -79,7 +80,7 @@ When the CDF jumps, it may pass over $p$ without equalling it. The percentile is
 
 If $g$ is continuous and increasing, the $100p$th percentile of $g(X)$ is $g$ of the $100p$th percentile of $X$:
 
-> $$y_p = g(x_p)$$
+> $$y_p = g(x_p) \quad \text{for increasing } g$$
 
 Multiplying a loss by a positive constant multiplies every percentile by that constant. Under a deductible $d$, the payment percentile is $x_p - d$ when $x_p > d$, and 0 otherwise.
 

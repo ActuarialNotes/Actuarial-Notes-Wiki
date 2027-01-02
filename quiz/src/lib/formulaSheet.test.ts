@@ -56,6 +56,13 @@ describe('the sheet', () => {
       { name: 'Two', concepts: [{ name: 'B', formulas: [{ tex: 's  = 0' }] }] },
     ])
   })
+  it('keeps a mean that repeats beside a variance that does not, and drops one that repeats whole', () => {
+    const mv = (mean: string, variance: string) => page(`## Mean and variance\n\n> $$${mean}$$\n\n> $$${variance}$$`)
+    const pages: Record<string, string> = { D: mv('m = 1', 'v = 2'), C: mv('m = 1', 'v = 3'), E: mv('m = 1', 'v = 2') }
+    const s = buildFormulaSheet([{ name: 'One', weight: null, concepts: [pill('D'), pill('C'), pill('E')] }], n => pages[n])
+    const concepts = pickSheet(s, 'all', 'all', levels({}))[0]!.concepts
+    expect(concepts.map(c => [c.name, c.formulas.map(f => f.tex)])).toEqual([['D', ['m = 1', 'v = 2']], ['C', ['m = 1', 'v = 3']]])
+  })
   it('knows a concept from Level 2; Level 1 and Forgotten are not known yet', () => {
     for (const [state, known] of [['new', 0], ['level1', 0], ['forgotten', 0], ['level2', 1], ['level3', 1]] as const) {
       expect(pickSheet(sheet, 'know', 'all', levels({ A: state })).length).toBe(known)

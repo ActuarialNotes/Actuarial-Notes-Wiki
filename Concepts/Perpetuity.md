@@ -2,15 +2,16 @@
 verification:
   status: verified
   confidence: medium
-  last_checked: 2026-12-11
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:b94fbbeba96653fce7c3f168afa57718df77e1956805cc178d6f1a1a6a93068f
+  content_hash: sha256:d2b6b0a3421282880b1927bce8ff2a856c40cce6706bad8401074af1f5ac7b83
   sources:
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.176-177, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://web.archive.org/web/20110515191344/http://faculty.atu.edu/mfinan/actuarieshall/mainf.pdf"
     - "SOA Exam FM Sample Solutions (rev. Aug 2026), Q 4, solutions PDF p.4, sha256:ae4ec6082b43944a0c44cefaf02cdc24cf2e011dcd57366ea5f9cb32d3323f69 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
     - "SOA Financial Mathematics Exam syllabus, December 2026, p.3, sha256:b4189b65d60ab3c9250a8bf5ed48a28a8365c92ab7d673aba25d50ee339edb39 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-12-exam-fm-syllabus.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.144-147, 157-161, 168, 176-178, 184, 192, 210-213, 218-220, 228-232, 237-239, 268, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://web.archive.org/web/20110515191344/http://faculty.atu.edu/mfinan/actuarieshall/mainf.pdf"
     - "SOA, Notation and terminology used for Exam FM, p.1-2, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
+    - "Alghamdi, ACTU 371 (King Saud University), Chapter 2: Annuities, Perpetuity, annuity-immediate: 1/(i − g) for i > g; infinite if g ≥ i (PDF p.99), read 2027-01-02, sha256:8f8f11da08f1858aae9b2c613448d9def5a89335f820f838a18b6413e5a02fa4 — https://faculty.ksu.edu.sa/sites/default/files/__ACTU371_CH2MN_5.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Perpetuity.md
@@ -76,9 +77,9 @@ A perpetuity whose payments change is the limit of its annuity, valued the same 
 
 A perpetuity-immediate whose first payment is 1 and whose payments grow at the rate $g$ each period is a [[Geometric Increasing Perpetuity|geometric]] perpetuity, with present value
 
-> $$\text{PV} = \frac{1}{i - g}$$
+> $$\text{PV} = \frac{1}{i - g} \quad \text{for } g < i$$
 
-- $g < i$. When $g \ge i$ the present value is infinite.
+- When $g \ge i$ the present value is infinite.
 
 > [!example]- At $i = 8\%$, a stock pays a dividend of $\$5$ in one year, growing by $3\%$ a year forever. What is it worth? {Example}
 > - The dividends form a geometric perpetuity-immediate with first payment 5 and $g = 0.03$.

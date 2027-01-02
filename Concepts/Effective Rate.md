@@ -2,15 +2,17 @@
 verification:
   status: verified
   confidence: medium
-  last_checked: 2026-12-11
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:bc19fc035ffc2703f1746309848787212ce99035b786bca7565d33098797424a
+  content_hash: sha256:5e7858be42dcc032b0c8e77a878f77947651116f05357a39ac2d5a7848b16016
   sources:
     - "SOA, Notation and terminology used for Exam FM, p.1, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.57, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://web.archive.org/web/20110515191344/http://faculty.atu.edu/mfinan/actuarieshall/mainf.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.66-67, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://web.archive.org/web/20110515191344/http://faculty.atu.edu/mfinan/actuarieshall/mainf.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.22, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://web.archive.org/web/20110515191344/http://faculty.atu.edu/mfinan/actuarieshall/mainf.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.66, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://web.archive.org/web/20110515191344/http://faculty.atu.edu/mfinan/actuarieshall/mainf.pdf"
+    - "SOA, Notation and terminology used for Exam FM, v = 1/(1 + i) (p.1), read 2027-01-02, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
+    - "Wikipedia, Actuarial notation, (1 + i) = (1 + i^(m)/m)^m = (1 − d^(m)/m)^−m, read 2027-01-02, sha256:200b6d2015455b3abfe793578de554cc779beae5ccf775f9dbdd1006b081232d — https://en.wikipedia.org/wiki/Actuarial_notation"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Effective Rate.md
@@ -63,9 +65,14 @@ Over $k$ periods of $\frac{1}{m}$ of a year the effective rate is $\left(1 + i^{
 
 ## Effective rate from a discount factor
 
-The [[Discount Factor|discount factor]] for a year is $v = 1/(1+i)$, so $i = 1/v - 1$. If $v$ is the discount factor for $\frac{1}{m}$ of a year, the annual effective rate satisfies
+The [[Discount Factor|discount factor]] for a year is $v = 1/(1+i)$, so $i = 1/v - 1$. If $v_m$ is the discount factor for $\frac{1}{m}$ of a year, the annual effective rate satisfies
 
-> $$1 + i = v^{-m}$$
+> $$
+> \begin{aligned}
+> & 1 + i = v_m^{-m} \\
+> & \text{where } v_m \text{ is the factor for } \tfrac{1}{m} \text{ year}
+> \end{aligned}
+> $$
 
 > [!example]- The discount factor for one month is 0.995. What is the annual effective rate? {Example}
 > - $1 + i = 0.995^{-12} = 1.061996$.

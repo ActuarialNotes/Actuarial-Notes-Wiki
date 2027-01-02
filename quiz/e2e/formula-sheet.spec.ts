@@ -21,6 +21,18 @@ test('the study guide leads to its formula sheet, which opens on Main formulas',
   await expect(page.getByRole('radio', { name: 'Main formulas' })).toBeChecked()
   await expect(page.locator('[data-formula-objective]').first()).toHaveAttribute('data-formula-objective', 'General Probability')
 
+  // Every objective starts folded, and one is open at a time.
+  const objectives = page.locator('[data-formula-objective] > button')
+  const open = page.locator('[data-formula-objective] > button[aria-expanded="true"]')
+  await expect(open).toHaveCount(0)
+  await objectives.nth(0).click()
+  await expect(objectives.nth(0)).toHaveAttribute('aria-expanded', 'true')
+  await objectives.nth(1).click()
+  await expect(objectives.nth(1)).toHaveAttribute('aria-expanded', 'true')
+  await expect(open).toHaveCount(1)
+  await objectives.nth(1).click()
+  await expect(open).toHaveCount(0)
+
   // All formulas holds more, and is remembered.
   const all = page.getByRole('radio', { name: /^All, \d+ formulas/ })
   const main = Number((await all.getAttribute('aria-label'))!.match(/\d+/)![0])
@@ -62,6 +74,7 @@ test("Know and Don't know yet split at Level 2, and a concept opens in the reade
   })
   await page.goto('/wiki/formulas/Exam+P-1+(SOA)')
   await page.getByRole('radio', { name: /^Know,/ }).click()
+  await page.getByRole('button', { name: /^General Probability/ }).click()
   await expect(page.locator('[data-formula-concept]')).toHaveCount(1)
   await expect(page.locator('[data-formula-concept="Permutation"]')).toBeVisible()
   await page.getByRole('radio', { name: /^Don't know yet,/ }).click()

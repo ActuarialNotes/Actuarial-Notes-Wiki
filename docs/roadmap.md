@@ -1987,6 +1987,9 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 
 ## Appendix B: Revision history
 
+- **2027-01-02, the study plan as a calendar to use.** The maintainer's request: press a day of the
+  drawn plan for its concepts and a concept to read it, and open the plan again from Your plan
+  (**Plan calendar**). `study-plan-generation.md`, "The plan calendar".
 - **2027-01-02, the cover holds still on a wide screen (X20).** The maintainer's request: between two
   pages that open on a cover, the card stays put and takes the next one's size and picture, as a
   phone's does, and every place's card starts at the same height. Style guide §14.7.

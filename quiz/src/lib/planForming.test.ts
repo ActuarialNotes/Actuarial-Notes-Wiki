@@ -2,8 +2,10 @@ import { describe, it, expect } from 'vitest'
 import {
   buildFormingTimeline,
   buildPlanFormingDays,
+  calendarKeyMove,
   formingIndexAt,
   peakDailyLoad,
+  planDayKinds,
   planFormingStepMs,
   summarizeFormingDays,
   MAX_FORMING_DAYS,
@@ -307,5 +309,35 @@ describe('summarizeFormingDays / peakDailyLoad', () => {
     const days = buildPlanFormingDays({ plan: plan(), examDate: null, today: TODAY })
     expect(summarizeFormingDays(days)).toEqual({ studyDays: 0, concepts: 0 })
     expect(peakDailyLoad(days)).toBe(0)
+  })
+})
+
+describe('planDayKinds', () => {
+  const day = addDays(TODAY, 2)
+
+  it('calls an introduction Learn and anything else Review, for that day alone', () => {
+    const kinds = planDayKinds(plan({
+      assignments: [
+        assignment('Trend', day),
+        { ...assignment('Exposure', day), initialState: 'level1' },
+        assignment('Credibility', addDays(TODAY, 3)),
+      ],
+    }), day)
+    expect([...kinds]).toEqual([['trend', 'learn'], ['exposure', 'review']])
+  })
+
+  it('calls everything Review once the plan is only reviewing', () => {
+    expect(planDayKinds(plan({ status: 'review_mode', assignments: [assignment('Trend', day)] }), day).get('trend')).toBe('review')
+  })
+})
+
+describe('calendarKeyMove', () => {
+  it('moves a day up and down, a week across, and stops at the ends', () => {
+    expect(calendarKeyMove('ArrowDown', 3, 20)).toBe(4)
+    expect(calendarKeyMove('ArrowRight', 3, 20)).toBe(10)
+    expect(calendarKeyMove('ArrowLeft', 3, 20)).toBe(3)
+    expect(calendarKeyMove('ArrowRight', 18, 20)).toBe(18)
+    expect(calendarKeyMove('End', 3, 20)).toBe(19)
+    expect(calendarKeyMove('a', 3, 20)).toBeNull()
   })
 })

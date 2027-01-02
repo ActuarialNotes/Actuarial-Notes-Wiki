@@ -16,7 +16,7 @@ import { PlaceTopRow, TOP_ROW_EDGES } from '@/components/nav/Places'
 import { ScrollUpBar } from '@/components/wiki/ScrollUpBar'
 import { DayNoteCard, SessionCard } from '@/components/today/SessionCard'
 import { SessionLengthSheet } from '@/components/today/SessionLengthSheet'
-import { PlanRefreshSheet, PlanSheet, PlanStepSheet, type PlanStep } from '@/components/today/PlanSheet'
+import { PlanCalendarSheet, PlanRefreshSheet, PlanSheet, PlanStepSheet, type PlanStep } from '@/components/today/PlanSheet'
 import { VacationSheet } from '@/components/today/VacationSheet'
 import { VacationTodayCard } from '@/components/today/VacationTodayCard'
 import { SyllabusOverlay, SyllabusPanel, type SyllabusObjective } from '@/components/today/SyllabusPanel'
@@ -154,8 +154,8 @@ export default function Dashboard() {
   // A plan setting being changed, and whether Your plan opened it (Back returns there).
   const [planStep, setPlanStep] = useState<{ step: PlanStep; fromSheet: boolean } | null>(null)
   const [planStepError, setPlanStepError] = useState<string | null>(null)
-  /** The plan sheet, or the Study vacation sheet opened from it. */
-  const [planPanel, setPlanPanel] = useState<'plan' | 'vacation' | 'refresh' | null>(null)
+  /** The plan sheet, or the plan calendar or Study vacation sheet opened from it. */
+  const [planPanel, setPlanPanel] = useState<'plan' | 'calendar' | 'vacation' | 'refresh' | null>(null)
   // The plan on screen when Refresh was pressed: the forming plays once a newer one arrives.
   const [refreshedFrom, setRefreshedFrom] = useState<StudyPlan | null>(null)
   /** Today is a study vacation day and the reader chose to study anyway. */
@@ -967,6 +967,7 @@ export default function Dashboard() {
         examDate={targetDate}
         readyDate={computedPlan?.effectiveReadyDate ?? null}
         today={today}
+        onCalendar={plan ? () => setPlanPanel('calendar') : undefined}
         onExamDate={() => openPlanStep('date')}
         onReadyDate={() => openPlanStep('ready')}
         onOrder={() => openPlanStep('order')}
@@ -975,13 +976,25 @@ export default function Dashboard() {
         onClose={() => setPlanPanel(null)}
       />
     )}
+    {planPanel === 'calendar' && plan && activeSyllabus && activeKey && (
+      <PlanCalendarSheet
+        plan={plan}
+        examDate={targetDate}
+        examKey={activeKey}
+        examName={activeSyllabus.examLabel}
+        conceptRefs={session.conceptRefs}
+        onBack={() => { closePopup(); setPlanPanel('plan') }}
+        onClose={() => { closePopup(); setPlanPanel(null) }}
+      />
+    )}
     {planPanel === 'refresh' && activeSyllabus && activeKey && (
       <PlanRefreshSheet
         plan={!planLoading && computedPlan && computedPlan !== refreshedFrom ? computedPlan : null}
         examDate={targetDate}
         examKey={activeKey}
         examName={activeSyllabus.examLabel}
-        onDone={() => setPlanPanel(null)}
+        conceptRefs={session.conceptRefs}
+        onDone={() => { closePopup(); setPlanPanel(null) }}
       />
     )}
     {planPanel === 'vacation' && (

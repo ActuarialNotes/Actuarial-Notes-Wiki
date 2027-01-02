@@ -107,7 +107,7 @@ export default function FeedbackSheet({ onClose }: { onClose: () => void }) {
           onChange={e => setBody(e.target.value)}
           maxLength={FEEDBACK_MAX_LENGTH}
           placeholder={
-            kind === 'problem' ? 'What happened, and what did you expect?'
+            kind === 'problem' ? 'What happened?'
             : kind === 'idea' ? 'What would make the app better for you?'
             : 'What’s working for you?'
           }

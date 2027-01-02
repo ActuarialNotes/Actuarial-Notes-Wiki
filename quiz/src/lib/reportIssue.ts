@@ -72,7 +72,7 @@ export const REPORT_CATEGORIES: readonly ReportCategoryOption[] = [
     value: 'missing',
     label: "Something's missing",
     hint: 'A key idea, step or example is left out',
-    prompt: 'What did you expect to find here?',
+    prompt: "What's missing?",
     on: 'page',
   },
   {

@@ -18,7 +18,7 @@ import { useQuizExamScreen } from '@/hooks/useQuizExamScreen'
 import { track } from '@/lib/analytics'
 import { STREAK_ENABLED } from '@/lib/featureFlags'
 import { quizExamFor } from '@/lib/quizBuilder'
-import { playSound, resetSoundCombo } from '@/lib/soundEngine'
+import { playPress, playSound, resetSoundCombo } from '@/lib/soundEngine'
 import {
   answerSprint, bestLine, clockText, formatAnswer, isAutomatic, nextCalculation, rightCount,
   skillSeconds, slowestFirst, SPRINT_SECONDS, startSprint, STREAK_RIGHT, typedAnswer, typeKey, UNTIMED_COUNT,
@@ -141,7 +141,7 @@ function Session({ exam, set }: { exam: string; set: SprintSet }) {
     const marked = answerSprint(sprint, answer)
     const { skill, right } = marked.log[marked.log.length - 1]!
     const kept = { ...record, times: { ...record.times, [skill]: withAnswer(record.times[skill], right, spent.current) } }
-    playSound('check')
+    playPress('check')
     if (right) playSound('correct')
     else resetSoundCombo('correct')
     keep(kept)

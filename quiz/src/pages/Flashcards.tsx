@@ -72,7 +72,7 @@ import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { LevelSquare } from '@/components/LevelSquare'
 import { useConceptQuestionCount } from '@/hooks/usePractice'
 import { trackFlashcardReviewed } from '@/lib/analytics'
-import { playSound, resetSoundCombo } from '@/lib/soundEngine'
+import { playPress, playSound, resetSoundCombo } from '@/lib/soundEngine'
 import { usePageKeyboard } from '@/hooks/useKeyboard'
 import { KeyboardShortcutsHelp } from '@/components/KeyboardShortcutsHelp'
 import { NavProgressBar } from '@/components/NavProgressBar'
@@ -333,9 +333,9 @@ const FlashcardStudyArea = forwardRef<FlashcardStudyAreaHandle, {
   useEffect(() => { onFlippedChange?.(flipped) }, [flipped, onFlippedChange])
 
   function handleFlip() {
-    // Turning a card over is the paper flick, not a button press — the card
-    // itself carries data-sound="none" so this is the only cue.
-    playSound('page')
+    // The click and the paper flick. The card itself carries data-sound="none",
+    // so a key, a tap and a deck that turns its own card all sound here, once.
+    playPress('page')
     if (!flipped) {
       setFlipped(true)
       trackFlashcardReviewed({ concept: current.name, kind: current.kind })
@@ -719,8 +719,8 @@ function FlashcardsDeck() {
     'ArrowLeft': () => {
       setActiveIndex(i => Math.max(i - 1, 0))
     },
-    '1': () => { if (studyAreaRef.current?.isFlipped()) handleRate('again') },
-    '2': () => { if (studyAreaRef.current?.isFlipped()) handleRate('got') },
+    '1': () => { if (studyAreaRef.current?.isFlipped()) pressRate('again') },
+    '2': () => { if (studyAreaRef.current?.isFlipped()) pressRate('got') },
     's': () => { handleShuffle() },
     'f': () => { setFocusMode(v => !v) },
     '?': () => setShowShortcutsHelp(v => !v),
@@ -924,8 +924,8 @@ function FlashcardsDeck() {
       return
     }
     // "Got it" is a right answer like any other — and a run of them climbs in
-    // pitch. "Again" is not a mistake, so it keeps the plain press cue the
-    // delegated listener already gives it, but it does end the run.
+    // pitch. "Again" is not a mistake: its button slides the card back
+    // under the deck (`cardAgain`), and it does end the run.
     if (rating === 'got') playSound('correct')
     if (rating === 'again') {
       resetSoundCombo('correct')
@@ -948,6 +948,12 @@ function FlashcardsDeck() {
     } else {
       setActiveIndex(next)
     }
+  }
+
+  /** A rating key, which the press listener can't see: the click its button makes. */
+  function pressRate(rating: StudyRating) {
+    playPress(rating === 'again' ? 'cardAgain' : undefined)
+    handleRate(rating)
   }
 
   function handleRate(rating: StudyRating) {
@@ -1347,6 +1353,7 @@ function FlashcardsDeck() {
             <Button
               variant="edge"
               className="h-[52px] flex-1 gap-2 text-base"
+              data-sound="cardAgain"
               onClick={() => handleRate('again')}
               title="Keep this card in rotation (1)"
             >
@@ -1355,7 +1362,7 @@ function FlashcardsDeck() {
             <Button
               variant="edge"
               className="h-[52px] flex-1 gap-2 text-base"
-              data-sound="none"
+              data-sound="click"
               onClick={() => handleRate('got')}
               title="Mark complete and continue (2)"
             >

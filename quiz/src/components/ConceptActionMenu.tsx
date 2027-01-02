@@ -297,7 +297,7 @@ export function ConceptActionMenu({
             <button
               type="button"
               data-tour="add-flashcard"
-              data-sound="none"
+              data-sound="click"
               onClick={() => {
                 if (!hasCard(entry.name)) { playSound('addToDeck'); showAddedToDeck(1) }
                 addCard(entry)

@@ -2,10 +2,13 @@ import { describe, it, expect } from 'vitest'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import {
+  MIN_HOLD_MS,
   PRESS_SLOP_PX,
   isSoundEvent,
   zoomCue,
   pressActivates,
+  pressCues,
+  releaseDelay,
   resolveInteractionSound,
   routeCue,
   type InteractionTarget,
@@ -229,5 +232,34 @@ describe('every data-sound in the app', () => {
       }
     }
     expect(wrong).toEqual([])
+  })
+})
+
+describe('pressCues', () => {
+  it('puts the one click under every layer', () => {
+    for (const cue of ['check', 'press', 'begin', 'gradeFull', 'gradeNone', 'cardAgain', 'select', 'tick']) {
+      expect(pressCues(target({ tag: 'button', explicit: cue }))).toEqual(['click', cue])
+    }
+  })
+
+  it('puts the layer on the up beat of a mouse', () => {
+    expect(pressCues(target({ tag: 'button', explicit: 'check' }), 'clickUp')).toEqual(['clickUp', 'check'])
+    expect(pressCues(target({ tag: 'button' }), 'clickUp')).toEqual(['clickUp'])
+  })
+
+  it('keeps the two beats apart when the button is let go at once', () => {
+    expect(releaseDelay(0)).toBe(MIN_HOLD_MS)
+    expect(releaseDelay(MIN_HOLD_MS + 40)).toBe(0)
+  })
+
+  it('plays a plain button once, not twice', () => {
+    expect(pressCues(target({ tag: 'button' }))).toEqual(['click'])
+    expect(pressCues(target({ tag: 'button', explicit: 'click' }))).toEqual(['click'])
+  })
+
+  it('stays silent where the control says so, or is disabled', () => {
+    expect(pressCues(target({ tag: 'button', explicit: 'none' }))).toEqual([])
+    expect(pressCues(target({ tag: 'button', disabled: true }))).toEqual([])
+    expect(pressCues(null)).toEqual([])
   })
 })

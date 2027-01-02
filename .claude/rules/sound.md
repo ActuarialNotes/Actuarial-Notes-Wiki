@@ -6,10 +6,19 @@ paths:
 
 # Sound
 
+- **The maintainer's rules (2027-01-02).** *One click under everything*: every control plays the
+  same `click`, and a press that changes something adds its own cue on the click's **second beat** (`pressCues`). Never
+  three sounds in a row: every cue is one hit (`asOneHit`) unless it is named in `RUNS_ON`, and whatever
+  a handler plays waits for the button to come up (`setSecondBeat`). So a
+  recipe never contains the click, a control whose handler plays a cue carries `data-sound="click"`
+  (not `"none"`), and a page shortcut goes through `playPress(layer)`. *Physical, not digital*: a press is
+  noise (`tap`), with no sine but a thud and no band tighter than `TIGHTEST_Q`. *No whooshes*: no broad band
+  of noise that swells or slides, in any recipe but a page turning (`PAGE_TURNS`); page moves are silent. A mouse plays the click's two halves as the button
+  goes down and comes up (`clickDown`, `clickUp`). The rules are tested.
+
 - `docs/sound-design.md` — the **sound-effects system**, **the desk** (chosen 2026-11-29): every
-  cue is an object on the desk the app already draws — a wooden key for a click, a rubber stamp
-  for a committing press, a pencil tick for a ticked row and before a right answer's one wooden
-  note, a brass latch for a switch, paper for anything that moves, glass beads for gems and a
+  cue is an object on the desk the app already draws — a mouse button, down and up, for a click, a rubber stamp
+  for a committing press, a pencil tick for a ticked row, one wooden note for a right answer, a brass latch for a switch, a tap for anything that lands, glass beads for gems and a
   brass desk bell when a session ends (the only metal, and the only bright cues). The rules:
   quiet dry interface, silent mistakes, one key (every note and thud from C major's pentatonic),
   nothing playing the same twice, no ambience unless asked for, and every thud paired with something a phone
@@ -19,8 +28,7 @@ paths:
   listener that gives every control a press cue, **windows, menus and folds** (one observer,
   `components/OverlaySound.tsx` over `lib/overlaySound.ts`, hears every popup, sheet, menu and
   the reader arrive and leave — `open` / `close` / `dismiss`, `lift` / `lay` — so no surface wires
-  its own; a disclosure's `aria-expanded` folds and unfolds; a page move is `navigate`, `back` or
-  `slide` by its shape), **waiting** (one more observer, `components/LoadingSound.tsx` over
+  its own; a disclosure's `aria-expanded` folds and unfolds; a page move is silent), **waiting** (one more observer, `components/LoadingSound.tsx` over
   `lib/loadingSound.ts`: a wait long enough to show the loading mark is a drawer pulled out,
   `loading`, and pushed home when it ends, `loaded`; nothing in between), what stays silent by design, how to wire a new interaction, and Quiz
   Battle's own cues and music (unchanged by the desk). **The soundtrack** (2026-12-19, built but
@@ -38,7 +46,7 @@ paths:
   sound.
 
 - `soundConfig.ts` / `soundEngine.ts` / `soundInteractions.ts` — the sound system.
-  `soundConfig.ts` is the cue catalogue as plain data (tones, noise sweeps,
+  `soundConfig.ts` is the cue catalogue as plain data (tones, noise,
   envelopes) — edit sounds there; `soundEngine.ts` holds the single AudioContext,
   the synth (its pink noise, room impulse and soft-clip output curve are pure and
   tested in `soundEngine.test.ts`) and the enabled/volume store; `soundInteractions.ts` is the pure

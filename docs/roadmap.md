@@ -474,6 +474,12 @@ order below stands.
   the ones beside it.
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
+- **X: one click under every press, and no whooshes (the maintainer's request, built 2027-01-02).**
+  Every control plays the same click, a press that changes something adds its own sound as the
+  button comes back up, and every sliding-air sound but a page turning is gone; page moves are silent (`sound-design.md`, *The click and its
+  layer*). The session bell rings once, after the quiz is saved. Not built: a sound when a save or an
+  upload fails, and counting how often sound is turned off.
+
 - **G13: printed workbooks (proposed 2026-12-27; Exam P's and FM's files built the same day).** A coil-bound book of an
   exam's concepts, a spread each, with ruled notes at the foot, a formula sheet and distribution pages at the back, and in Exam FM's five questions a concept beside the notes, typeset from the vault by `npm run book`. Printed on
   demand by Lulu and sold first through its bookstore. Letter size; the same command makes every exam's

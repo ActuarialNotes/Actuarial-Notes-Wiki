@@ -69,7 +69,7 @@ function AddTile({
     <li className={cn(OUTLINE_TILE, 'flex min-h-[60px]')}>
       <button
         type="button"
-        data-sound="none"
+        data-sound="click"
         data-testid="add-card"
         data-in-deck={inDeck || undefined}
         data-done-today={doneToday || undefined}

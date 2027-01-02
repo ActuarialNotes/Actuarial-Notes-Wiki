@@ -92,12 +92,17 @@ export function conceptFormulas(markdown: string): SheetFormula[] {
 }
 
 /**
- * A concept whose page teaches another exam's use of the word, by the objective
- * that names it: Inflation's formulas are a loss's, under a deductible and a
- * limit. Exam FM means prices, whose formula is on Real Rate of Interest.
+ * A concept an exam's syllabus names whose page is written for another exam, by
+ * the objective that names it, and the page that teaches it for this one. The
+ * Inflation page is insurance claims; Exam FM's inflation is on Real Rate of
+ * Interest. The sheet and the printed book (lib/printBook.ts) both leave it out.
  */
-const OTHER_EXAMS_FORMULAS: Record<string, readonly string[]> = {
-  'Time Value of Money': ['Inflation'],
+const ANOTHER_EXAMS: Record<string, Record<string, string>> = {
+  'Time Value of Money': { Inflation: 'Real Rate of Interest' },
+}
+
+export function isAnotherExams(objective: string, concept: string): boolean {
+  return ANOTHER_EXAMS[objective]?.[concept] !== undefined
 }
 
 /** The one line of the `verification:` block a key is on. Read without the YAML library: this runs over every page of an exam. */
@@ -124,7 +129,7 @@ export function buildFormulaSheet(
       const key = pill.name.toLowerCase()
       if (seen.has(key) || !isSyllabusConcept(pill.ref)) continue
       seen.add(key)
-      if (OTHER_EXAMS_FORMULAS[o.name]?.includes(pill.name)) continue
+      if (isAnotherExams(o.name, pill.name)) continue
       const markdown = read(pill.name)
       if (!markdown) continue
       const formulas = conceptFormulas(markdown)

@@ -32,7 +32,7 @@ callout (an example, a trap) is not a formula box.
   sentence before it. A formula that holds only in one case gets a section named for the case
   (*Macaulay duration of a bond bought at par*), or carries the condition in its box.
 - **Another exam's formulas stay off** where a page teaches a different use of the word:
-  Inflation on Exam FM (`OTHER_EXAMS_FORMULAS`).
+  Inflation on Exam FM (`isAnotherExams`, which the printed book uses too).
 - **A page with a critical issue open** (docs/verification.md) is left off, and the sheet names it.
   The screen also says how many of its concept pages are fact checked.
 - An exam whose pages hold no formula has no row.

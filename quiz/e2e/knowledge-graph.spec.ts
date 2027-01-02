@@ -81,6 +81,8 @@ test.describe('knowledge graph', () => {
     await page.getByTestId('knowledge-graph-links').click()
     const list = page.getByTestId('knowledge-graph-links-list')
     await expect(list).toBeVisible()
+    // In parts, by which page refers to which, as the map's arrows show.
+    await expect(list.getByRole('heading', { level: 3 }).first()).toHaveText(/^(Refers to|Referred to by|Refer to each other)$/)
     const row = list.getByRole('button').first()
     const next = (await row.locator('span.truncate').textContent())!
     await row.click()

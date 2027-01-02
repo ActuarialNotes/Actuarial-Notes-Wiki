@@ -229,6 +229,9 @@ By screen: **Send feedback** 2027-01-02 · **Knowledge graph** 2027-01-02 · **E
 **Learn** 2026-11-23 · **Sprints** 2026-12-29 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2027-01-02 · Knowledge graph, a concept's links · *Not yet reviewed.* The list under "5 linked, 0 learned"
+  is in three parts: **Refers to**, **Referred to by**, **Refer to each other**.
+  → The popup's own word for a link ("refer"), not incoming, outgoing or backlinks.
 - 2027-01-02 · Send feedback, the message box · The maintainer: "'And what did you expect' sounds passive
   aggressive. 'What happened?' Is enough." *Not yet reviewed:* Report an issue's "What did you expect to
   find here?" became "What's missing?" for the same reason.

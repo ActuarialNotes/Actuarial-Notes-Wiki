@@ -141,7 +141,7 @@ export function ProfileSheet({
           aria-checked={adult}
           onClick={() => setAdult(a => !a)}
           data-testid="community-adult"
-          className="flex min-h-[52px] items-center gap-3 rounded-[18px] border-[1.5px] border-foreground px-4 text-left text-[15px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex min-h-[52px] items-center gap-3 rounded-[18px] surface-card px-4 text-left text-[15px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <span className={cn('flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px] border-[1.5px] border-foreground', adult && 'bg-foreground text-ground')}>
             {adult && <Check className="h-4 w-4" strokeWidth={3} aria-hidden />}
@@ -174,7 +174,7 @@ export function ProfileSheet({
         {live ? 'Your profile is live. Readers who are signed in can see it.' : 'Your profile is off. No one can see it until you go live.'}
       </p>
 
-      <div className="flex items-center gap-4 rounded-[22px] border border-border p-4" data-testid="community-profile-preview">
+      <div className="flex items-center gap-4 rounded-[22px] surface-card corner-card p-4" data-testid="community-profile-preview">
         <ReaderAvatar avatar={snapshot.avatar} size={64} />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-lg font-bold">{handle.trim() || 'Your handle'}</span>
@@ -201,7 +201,7 @@ export function ProfileSheet({
           spellCheck={false}
           placeholder="exam5_fox"
           data-testid="community-handle"
-          className="h-12 rounded-[14px] border-[1.5px] border-foreground bg-ground px-4 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="h-12 rounded-[18px] surface-card px-4 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           aria-describedby={`${handleId}-hint`}
         />
         <span id={`${handleId}-hint`} className="text-sm">

@@ -142,7 +142,8 @@ paths:
   (`objectiveGroups`: the exam page's numbered lines, read through `ObjectiveLine.names`) — each
   opened in place of the main view by `components/today/AnalyticsViews.tsx`; and the
   **registration deadline nudge** (`components/RegistrationNudge.tsx`, lazy, on the quiz builder, drawn as a `Notice` — `components/ui/Notice.tsx`, the one shape of every inline banner, style guide §13.11): within 14 days of the deadline `registrationStatus` reads off the transcribed
-  sittings tables, dismissed per sitting in localStorage. Pure and tested; flows in
+  sittings tables, dismissed per sitting in localStorage; its **Dates and fees** opens the study guide's
+  panel (`ExamSittingInfoDialog`) on the notice's sitting, without changing the reader's exam date. Pure and tested; flows in
   `e2e/accuracy.spec.ts`.
 
 - **Today's cover** (style guide §14.6, `TODAY_COVER_ENABLED`, on): on a phone the top row and

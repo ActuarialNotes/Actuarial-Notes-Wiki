@@ -5,7 +5,7 @@
 // reader is. Only the city is kept, never the location itself.
 
 import { useId, useMemo, useState } from 'react'
-import { LocateFixed } from 'lucide-react'
+import { LocateFixed, Search } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { ListPanel } from '@/components/ui/ListPanel'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
@@ -13,7 +13,10 @@ import { buttonVariants } from '@/components/ui/buttonVariants'
 import { foldText } from '@/lib/appSearch'
 import { nearestCity, RADIUS_OPTIONS, type Home } from '@/lib/community/places'
 import { SwitchRow } from '@/components/you/rows'
+import { countryFlag } from '@/lib/copyPlaces'
 import { cn } from '@/lib/utils'
+import { ROW_LINE } from './CommunityRows'
+import { MAP_SEARCH } from './MapScreen'
 
 export function CitySheet({
   cities,
@@ -75,15 +78,16 @@ export function CitySheet({
     <Popup onClose={onClose} labelledBy={titleId}>
       <PopupTitle id={titleId}>Your city</PopupTitle>
       <div className="flex flex-col gap-2.5">
-        <label className="block">
+        <label className="relative block">
           <span className="sr-only">Search cities</span>
+          <Search className="pointer-events-none absolute left-4 top-1/2 h-[18px] w-[18px] -translate-y-1/2" aria-hidden />
           <input
             type="search"
             value={query}
             onChange={e => setQuery(e.target.value)}
             placeholder="Search cities"
             data-testid="community-city-search"
-            className="h-12 w-full rounded-full border-[1.5px] border-border bg-ground px-4 text-base text-foreground placeholder:text-foreground/60 focus-visible:border-foreground focus-visible:outline-none"
+            className={MAP_SEARCH}
           />
         </label>
         {canLocate && (
@@ -95,7 +99,7 @@ export function CitySheet({
         {error && <p className="text-sm" role="status">{error}</p>}
       </div>
 
-      <div role="radiogroup" aria-label="How far" className="grid grid-cols-4 gap-1.5">
+      <div role="radiogroup" aria-label="How far" className="grid grid-cols-4 gap-1 rounded-full surface-card p-1">
         {RADIUS_OPTIONS.map(o => {
           const on = o.km === radiusKm
           return (
@@ -109,8 +113,8 @@ export function CitySheet({
                 onRadius(o.km)
               }}
               className={cn(
-                'h-10 whitespace-nowrap rounded-full border-[1.5px] px-1 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                on ? 'border-foreground bg-foreground text-ground' : 'border-border',
+                'h-10 whitespace-nowrap rounded-full px-1 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                on ? 'bg-pick text-pick-foreground' : 'hover:bg-foreground/5',
               )}
             >
               {o.label}
@@ -144,10 +148,11 @@ export function CitySheet({
                 className={cn(
                   'relative flex min-h-[52px] w-full items-center justify-between gap-3 px-4 text-left text-base font-semibold hover:bg-foreground/5',
                   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
-                  "before:pointer-events-none before:absolute before:left-4 before:right-0 before:top-0 before:h-px before:bg-border before:content-['']",
+                  ROW_LINE, 'before:left-4',
                 )}
               >
-                {c.label}
+                {c.country && <span aria-hidden className="w-5 shrink-0 text-center text-lg leading-none">{countryFlag(c.country)}</span>}
+                <span className="min-w-0 flex-1 truncate">{c.label}</span>
                 {on && <CheckMark className="h-5 w-5" label="Your city" />}
               </button>
             )

@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest'
 import { findCity, foldName, locate, parseAddress, parseLocation } from '../../api/_jobs/locate.js'
 import { READ_SOURCES, isActuarial, parseAdzuna, parseAshby, parseGreenhouse, parseJobPostingPage, parseLever, parseOracle, parseRmkPage, parseWorkdayPage, parseYmRss, readSource, robotsSitemaps, sitemapIndexUrls, sitemapJobUrls } from '../../api/_jobs/sources.js'
 import { assemble, cacheControl } from '../../api/jobs-feed.js'
-import { freshSnapshot, isSnapshot, keptPostings } from '../../api/_jobs/snapshot.js'
+import { brokenKinds, freshSnapshot, isSnapshot, keptPostings, workdayTurn } from '../../api/_jobs/snapshot.js'
 
 // The day the tests read a page on: a posting older than half a year is left out.
 const NOW = new Date('2026-12-21T12:00:00Z')
@@ -404,7 +404,33 @@ describe('the daily list', () => {
     expect(kept([{ source: { id: 'a' }, ok: false }], [job('a:1', 'a')])).toEqual([])
     // Down since the tenth: its postings go.
     expect(kept([{ source: { id: 'c' }, ok: false }])).toEqual([])
+    // On Workday the wait between turns is longer, and one waiting its turn keeps its postings.
+    expect(kept([{ source: { id: 'c', kind: 'workday' }, ok: true, resting: true }])).toEqual(['c:1'])
+    expect(kept([{ source: { id: 'c', kind: 'workday' }, ok: true }])).toEqual([])
     expect(keptPostings(null, [], [], now)).toEqual([])
+  })
+
+  it('asks a fifth of the employers on Workday a day, each in its turn, refused or not', () => {
+    const sources = [...Array.from({ length: 10 }, (_, i) => ({ id: `w${i}`, kind: 'workday' })), { id: 's', kind: 'sitemap' }]
+    const seen = new Map<string, number>()
+    let previous: object | null = null
+    for (let day = 1; day <= 5; day++) {
+      const turn = workdayTurn(sources as never, previous as never).map((s: { id: string }) => s.id)
+      expect(turn).toHaveLength(2)
+      for (const id of turn) seen.set(id, day)
+      // Never read, only asked.
+      previous = { sources: [...seen].map(([id, d]) => ({ id, ok: false, readAt: null, triedAt: `2026-12-0${d}` })) }
+    }
+    expect(seen.size).toBe(10)
+    const old = { sources: sources.map((s, i) => ({ id: s.id, readAt: i === 7 ? '2026-12-01' : '2026-12-09' })) }
+    expect(workdayTurn(sources as never, old as never)[0].id).toBe('w7')
+  })
+
+  it('says when most sources of one kind could not be read', () => {
+    const of = (kind: string, n: number, down: number, more = {}) => Array.from({ length: n }, (_, i) => ({ source: { id: `${kind}${i}`, kind }, ok: i >= down, ...more }))
+    expect(brokenKinds([...of('sitemap', 40, 3), ...of('workday', 6, 4)] as never)).toEqual([{ kind: 'workday', asked: 6, down: 4 }])
+    expect(brokenKinds([...of('workday', 6, 3), ...of('ashby', 1, 1)] as never)).toEqual([])
+    expect(brokenKinds(of('workday', 6, 6, { resting: true }) as never)).toEqual([])
   })
 
   it('is served while it is recent, and passed over when it is old, missing or not a list', async () => {

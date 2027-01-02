@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { agoLabel, commentsLabel, nextPostSort, parseFeed, parsePost, postMeta, postsForYou, postsInLastDay, postsInTopic, resolvePostSort, searchPosts, sortPosts } from './feed'
+import { agoLabel, commentsLabel, nextPostSort, parseFeed, parsePost, postDetails, postsForYou, postsInLastDay, postsInTopic, resolvePostSort, searchPosts, sortPosts } from './feed'
 
 const wire = (over: Record<string, unknown> = {}) => ({
   id: 'abc123',
@@ -124,15 +124,15 @@ describe('sortPosts and postsInLastDay', () => {
   })
 })
 
-describe('postMeta', () => {
+describe('postDetails', () => {
   const now = new Date('2026-10-18T14:00:00Z')
   it('says a post with no comments has no replies yet', () => {
     const post = parsePost(wire({ comments: 0 }))!
-    expect(postMeta(post, now, 'new')).toBe('u/someone · 2h · No replies yet · Exams')
+    expect(postDetails(post, now, 'new').map(d => d.text).join(' · ')).toBe('u/someone · 2h · No replies yet · Exams')
     expect(commentsLabel(1)).toBe('1 comment')
   })
   it('puts the score in when sorted by Top', () => {
     const post = parsePost(wire())!
-    expect(postMeta(post, now, 'top')).toBe('u/someone · 2h · 40 points · 12 comments · Exams')
+    expect(postDetails(post, now, 'top').map(d => d.text).join(' · ')).toBe('u/someone · 2h · 40 points · 12 comments · Exams')
   })
 })

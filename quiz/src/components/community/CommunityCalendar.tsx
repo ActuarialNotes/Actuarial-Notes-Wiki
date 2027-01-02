@@ -6,8 +6,8 @@
 // The logic is lib/community/calendarView.ts.
 
 import { useMemo, useState, type ReactNode } from 'react'
-import { CalendarPlus, ChevronLeft, ChevronRight } from 'lucide-react'
-import { EventRow } from '@/components/community/CommunityRows'
+import { CalendarPlus, ChevronLeft, ChevronRight, Download } from 'lucide-react'
+import { ActionRow, EventRow } from '@/components/community/CommunityRows'
 import { eventColour } from '@/lib/community/screen'
 import { ListPanel } from '@/components/ui/ListPanel'
 import { OUTLINE_CARD } from '@/components/ui/OutlineCard'
@@ -180,15 +180,13 @@ export function CommunityCalendar({
                 />
               )
             })}
-            <button
-              type="button"
+            <ActionRow
+              icon={CalendarPlus}
+              title={listed.length === 1 ? 'Add it to your calendar' : `Add these ${listed.length} to your calendar`}
               onClick={() => downloadIcs(listed, `${source.kind === 'mine' ? 'My actuarial events' : sourceName}, ${day ? dayLabel(day) : `from ${monthLabel(month)}`}`)}
-              data-testid="community-calendar-add"
-              className="relative flex min-h-[56px] w-full items-center gap-3 py-2 pl-4 pr-3 text-left text-base font-semibold hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring before:pointer-events-none before:absolute before:left-4 before:right-0 before:top-0 before:h-px before:bg-border before:content-['']"
-            >
-              <CalendarPlus className="h-[22px] w-[22px] shrink-0" strokeWidth={2} aria-hidden />
-              <span className="flex-1">{listed.length === 1 ? 'Add it to your calendar' : `Add these ${listed.length} to your calendar`}</span>
-            </button>
+              mark={<Download className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden />}
+              testId="community-calendar-add"
+            />
           </ListPanel>
         ) : (
           <div className="flex flex-col items-start gap-2">
@@ -252,7 +250,7 @@ function DayCell({
         mark === 'interested' && 'border-2 border-foreground',
         mark === 'event' && 'border-[1.5px] border-dashed border-foreground',
         !mark && 'hover:bg-foreground/5',
-        selected && 'ring-2 ring-foreground ring-offset-2 ring-offset-background',
+        selected && 'ring-2 ring-foreground ring-offset-2 ring-offset-card',
       )}
     >
       {n}

@@ -48,3 +48,14 @@ created: 2026-10-04
 - checks_run: definition, beta(theta), power, and the normal-mean beta formula against the sources (Siegrist's right-tailed power function, one minus it); examples recomputed first (1 - e^-1.5 = 0.7769; Phi(-0.855) = 0.196; Phi(-0.174) = 0.431); factors section; links and figure text checked
 - sources_checked: Siegrist, Random, ch.8 Hypothesis Testing §1 Introduction, type 2 error, 1 - Q(theta), trade-off with type 1 error, sha256:fb05a9d71b55ba113e2f71afa052bc059b35f2c5b6946012c19ecbc693faab1a — https://www.randomservices.org/random/hypothesis/Introduction.html; Siegrist, Random, ch.8 §2 Tests in the Normal Model, power function of the Z tests, effect of n and sigma, sha256:fd7bc50171fc51310f41e9132005b66cdbbd31bf507a70a0246394b05a379ab2 — https://www.randomservices.org/random/hypothesis/Normal.html; Penn State STAT 415, Lesson 10, §10.3, Ex. 10.6 critical value 106.58, Ex. 10.7 critical value 109.304 and effect of alpha, Ex. 10.8 effect of n, sha256:c5f223c1a3c5a2e6d52b58565b72fe663268e891d5fce901d6a4b6fb7e2138bb — https://online.stat.psu.edu/stat415/Lesson10.html; James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning with Applications in R, 2nd ed. (Springer 2021, CAS-hosted copy), Table 13.1 and §13.1.2 (PDF pp.565-566), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf; CAS Exam MAS-I Tables (version 01/15/2018), normal table p.3, z = 1.645 and 2.326, sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf
 - note: One rounding slip in the last example corrected (109.31 to 109.304). Nothing open. Medium because Hogg §§4.5-4.6, the assigned MAS-I reading, is not freely available and was not read.
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T05:52Z/7120
+- date: 2027-01-02
+- status_set: verified
+- confidence: high
+- checks_run: Checked after an edit for the Exam MAS-I formula sheet. What changed: the box now says the formula is for an upper-tailed test with known σ. Checked that statement against the source passages cited, and that no other formula or example on the page changed.
+- sources_checked: Siegrist, Random, hypothesis/Normal, power of the right-tailed test, σ known, sha256:fd7bc50171fc51310f41e9132005b66cdbbd31bf507a70a0246394b05a379ab2 — https://www.randomservices.org/random/hypothesis/Normal.html
+- note: The claims that did not change stand on the earlier passes in this log.

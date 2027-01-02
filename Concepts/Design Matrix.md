@@ -1,16 +1,12 @@
 ---
 verification:
   status: verified
-  confidence: medium
-  last_checked: 2026-12-29
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:f19d9233b121fbd8ca6c3f89decc539f1f710efa1c1b626d9db0b15d1d88fa57
+  content_hash: sha256:0830ace0717089b69e2957924e621c7feb363987794a13f97d620ec5bee4918b
   sources:
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning with Applications in R, 2nd ed. (Springer 2021; MAS-I reading), §3.3.1 dummy variables and the baseline level, printed pp.83-86 (PDF pp.93-96); other codings give equivalent fits, printed p.87 (PDF p.97); §3.3.2 interaction and squared terms, eqs (3.31)-(3.36), printed pp.87-92 (PDF pp.97-102), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
-    - "Rodríguez, G., Lecture Notes on Generalized Linear Models (Princeton WWS 509), Ch.2 'Linear Models for Continuous Data', §2.2.1 normal equations, (2.7), full column rank, packages omit redundant columns, PDF pp.6-7; §2.5.2 columns of the model matrix, PDF p.20, sha256:b9fae913696a54bb97a9a0f60cdddd8a5c72c9e9cf0451e503a0043d888edf1f — https://grodri.github.io/glms/notes/c2.pdf"
-    - "Rodríguez, G., Lecture Notes on Generalized Linear Models (Princeton WWS 509), App. B 'Generalized Linear Model Theory', §B.1.2 linear predictor x_i'beta, PDF p.3; §B.2 model matrix X, PDF p.5, sha256:92bc67a6a2fc52a0ffa2babfd7a13e175b2babb52dd28f778d5e307cc65aa286 — https://grodri.github.io/glms/notes/a2.pdf"
-    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision; rank 3 for MAS-I), §2.4.2 indicator columns, base level and the design matrix (Table 3), printed pp.12-14 (PDF pp.22-24); §2.9 aliasing and multicollinearity, printed pp.27-28 (PDF pp.37-38), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
-    - "R documentation, stats::coef: coefficients of an over-determined system are set to NA (see alias), sha256:666037be5361cffb5f3ef90b83dc7d029cff57198a3cd24f8852f8944351f86f — https://stat.ethz.ch/R-manual/R-devel/library/stats/html/coef.html"
+    - "Rodríguez, Lecture Notes on GLMs, Ch. 2, eq. 2.17, p.28, sha256:b9fae913696a54bb97a9a0f60cdddd8a5c72c9e9cf0451e503a0043d888edf1f — https://grodri.github.io/glms/notes/c2.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Design Matrix.md
@@ -62,7 +58,7 @@ The base level has no indicator, so its effect is absorbed into the intercept. T
 
 An [[Interaction|interaction]] between predictors $x_1$ and $x_2$ enters the design matrix as a column of their products, so the linear predictor contains the term
 
-> $$\beta_3\, x_1 x_2$$
+> $$\text{Interaction term} = \beta_3\, x_1 x_2$$
 
 - $\beta_3$ is the interaction coefficient.
 

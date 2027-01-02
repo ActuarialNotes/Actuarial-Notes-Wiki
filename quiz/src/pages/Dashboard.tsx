@@ -630,7 +630,7 @@ export default function Dashboard() {
       onFixMissed={session.fixMissed}
       reading={todayReading}
       reveal={reveal}
-      moved={{ concepts: movedToday, onConcept: openSyllabusConcept, current: readingConcept }}
+      moved={{ concepts: movedToday, planned: todayKeys, onConcept: openSyllabusConcept, current: readingConcept }}
       listen={podcast}
       week={weekForCard}
       pace={!isPro && !subscriptionLoading && !previewShown ? { to: upgradePath('plan'), dateLabel: shortDate } : undefined}

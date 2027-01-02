@@ -106,3 +106,14 @@ created: 2026-09-13
 - checks_run: Check of the edits made since the full pass earlier today: the report year sentence, the stability sentence and the deductible trap. Each changed sentence read against Friedland pp.42 and 194, Loss Data Analytics §9.2.1-9.2.3, Bahnemann §2.8 and §5.5, and Werner & Modlin pp.117-118. Bahnemann's Example 5.10 recomputed: 8,000 to 8,300 is 3.75% per claim above the deductible, and 16.6% per loss. The unchanged text was checked in the earlier pass.
 - sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 1 p.7 (PDF p.19), Ch. 6 pp.94-95 and 117-118 (PDF pp.106-107, 129-130), Ch. 11 pp.192-193 and 197 (PDF pp.204-205, 209), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf; Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, 2010), Ch. 3 p.42 (PDF p.48), Ch. 6 p.73 (PDF p.79), Ch. 11 pp.194-200 (PDF pp.200-206), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf; Bahnemann, Distributions for Actuaries (CAS Monograph 2), §2.8 eq. 2.67-2.69 and Example 2.15 (a fixed limit damps the trend), PDF p.81; §5.5 eq. 5.19 and Example 5.10 (10% trend on a Pareto loss raises the average claim excess of 5,000 by 3.75%), PDF pp.165-166, sha256:d4d172f9646852ab018ae3f0df95e5fbdbfabda4db55d6d4596977ed2eaa3ef8 — https://www.casact.org/sites/default/files/2021-03/8_Bahnemann.pdf; Frees et al., Loss Data Analytics (open text), Ch. 9 Credibility, §9.2.1 (full credibility for a Poisson frequency) and §9.2.3 eq. 9.6 (severity), sha256:35a840449990c8fda61687ebde4646508b6296ffac3daba18f0181eb2511fa36 — https://openacttexts.github.io/Loss-Data-Analytics/ChapCredibility.html
 - note: All three open findings are closed and none is open.
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T05:52Z/7120
+- date: 2027-01-02
+- status_set: verified
+- confidence: high
+- checks_run: Checked after an edit for the Exam MAS-I formula sheet. What changed: the box now names limited severity as the average of the capped losses. Checked that statement against the source passages cited, and that no other formula or example on the page changed.
+- sources_checked: Bahnemann, Distributions for Actuaries (CAS Monograph 2), PDF pp.53-54, limited severity and eq. 2.6, sha256:d4d172f9646852ab018ae3f0df95e5fbdbfabda4db55d6d4596977ed2eaa3ef8 — https://www.casact.org/sites/default/files/2021-03/8_Bahnemann.pdf
+- note: The claims that did not change stand on the earlier passes in this log.

@@ -33,7 +33,8 @@ const PHOTOS = data.photos as Record<string, PhotoRecord>
 const VENUES = data.venues as Record<string, string>
 const CITIES = data.cities as Record<string, string>
 
-function cityPhoto(loc: PlaceLocation): CommunityPhoto | null {
+/** A city's photo, whatever is there. */
+export function cityPhoto(loc: PlaceLocation): CommunityPhoto | null {
   const article = CITIES[`${loc.city}|${loc.country}`]
   return article ? { ...PHOTOS[article], shows: cityLabel(loc), of: 'city' } : null
 }
@@ -49,4 +50,9 @@ export function eventPhoto(event: CommunityEvent): CommunityPhoto | null {
 /** A group's photo: the city it meets in; none for a group online or with no city. */
 export function placePhoto(place: CommunityPlace): CommunityPhoto | null {
   return place.location ? cityPhoto(place.location) : null
+}
+
+/** The credit under a photo: "Photo: Tony Webster, CC BY 2.0". */
+export function photoCredit(photo: Pick<PhotoRecord, 'artist' | 'license'>): string {
+  return `Photo${photo.artist ? `: ${photo.artist}` : ''}, ${photo.license}`
 }

@@ -1,16 +1,12 @@
 ---
 verification:
   status: verified
-  confidence: medium
-  last_checked: 2026-12-29
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:c78baa1f358deeead93bbbf6b4bdeb19315c08c4261d48c6e0ed68bbb7491677
+  content_hash: sha256:ed5ff6ff916c5f85ed7947059b798ccda551f9fe7ebe2e3fc3322f7ed97bd926
   sources:
-    - "Siegrist, Random, ch.8 Hypothesis Testing §1 Introduction, type 2 error, 1 - Q(theta), trade-off with type 1 error, sha256:fb05a9d71b55ba113e2f71afa052bc059b35f2c5b6946012c19ecbc693faab1a — https://www.randomservices.org/random/hypothesis/Introduction.html"
-    - "Siegrist, Random, ch.8 §2 Tests in the Normal Model, power function of the Z tests, effect of n and sigma, sha256:fd7bc50171fc51310f41e9132005b66cdbbd31bf507a70a0246394b05a379ab2 — https://www.randomservices.org/random/hypothesis/Normal.html"
-    - "Penn State STAT 415, Lesson 10, §10.3, Ex. 10.6 critical value 106.58, Ex. 10.7 critical value 109.304 and effect of alpha, Ex. 10.8 effect of n, sha256:c5f223c1a3c5a2e6d52b58565b72fe663268e891d5fce901d6a4b6fb7e2138bb — https://online.stat.psu.edu/stat415/Lesson10.html"
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning with Applications in R, 2nd ed. (Springer 2021, CAS-hosted copy), Table 13.1 and §13.1.2 (PDF pp.565-566), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
-    - "CAS Exam MAS-I Tables (version 01/15/2018), normal table p.3, z = 1.645 and 2.326, sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
+    - "Siegrist, Random, hypothesis/Normal, power of the right-tailed test, σ known, sha256:fd7bc50171fc51310f41e9132005b66cdbbd31bf507a70a0246394b05a379ab2 — https://www.randomservices.org/random/hypothesis/Normal.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Type II Error.md
@@ -36,7 +32,12 @@ The probability $1 - \beta(\theta)$ is the [[Power of a Test|power]] of the test
 
 An upper-tailed test of $H_0: \mu = \mu_0$ at significance level $\alpha$, for a normal sample with known standard deviation $\sigma$, rejects $H_0$ when $\bar{X} > \mu_0 + z_\alpha \sigma / \sqrt{n}$. If the true mean is $\mu_1 > \mu_0$, the probability of a Type II error is
 
-> $$\beta = \Phi\left(z_\alpha - \frac{\mu_1 - \mu_0}{\sigma / \sqrt{n}}\right)$$
+> $$
+> \begin{aligned}
+> & \beta = \Phi\left(z_\alpha - \frac{\mu_1 - \mu_0}{\sigma / \sqrt{n}}\right) \\
+> & \text{for an upper-tailed test, } \mu_1 > \mu_0,\ \sigma \text{ known}
+> \end{aligned}
+> $$
 
 - $\Phi$ is the cdf of the standard normal distribution.
 - $z_\alpha$ is the upper $\alpha$ point of the standard normal distribution.

@@ -49,3 +49,14 @@ created: 2026-09-13
 - checks_run: The split paragraph on which claims are counted against Werner & Modlin pp.93-94. Definition against Werner & Modlin p.7 and Friedland p.194, pure premium against Werner & Modlin p.8. No wording changed. The same Werner & Modlin file was read at its current address. Read the edit and the whole page. Claims the edit did not touch rest on the earlier check (2026-12-29T11:49Z/b065) and were not checked again.
 - sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 1 pp.7-8 (PDF pp.19-20), Ch. 6 pp.93-94 and 110 (PDF pp.105-106, 122), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf; Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, 2010), Ch. 11 pp.194-196 (PDF pp.200-202), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf; Siegrist, Random, ch. 13 §4 The Poisson Distribution, 'Estimating the Rate': E(N_t/t) = r, var(N_t/t) = r/t, unbiased, sha256:cf3d0aacfdb40291bb729d32f6f7692b39e4c4a13a1e09f86ef8826bef61f688 — https://www.randomservices.org/random/poisson/Poisson.html
 - note: F-001 stays open. Werner & Modlin p.110, Friedland p.196 and Siegrist were not reopened. Checked after an edit that split paragraphs or moved a condition into a formula.
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T05:52Z/7120
+- date: 2027-01-02
+- status_set: verified
+- confidence: high
+- checks_run: Checked after an edit for the Exam MAS-I formula sheet. What changed: the variance box now says it is for n units of exposure (a mean of n Poisson counts, so variance λ/n). Checked that statement against the source passages cited, and that no other formula or example on the page changed.
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS), PDF p.19, sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Siegrist, Random, poisson/Poisson, mean and variance of a Poisson count, sha256:cf3d0aacfdb40291bb729d32f6f7692b39e4c4a13a1e09f86ef8826bef61f688 — https://www.randomservices.org/random/poisson/Poisson.html
+- note: The claims that did not change stand on the earlier passes in this log.

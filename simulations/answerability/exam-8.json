@@ -14808,6 +14808,16 @@
         "date": "2026-12-13",
         "run": "relocate-20261213"
        }
+      },
+      {
+       "page": "Pareto Distribution",
+       "quote": "E[X \\wedge u] = \\frac{\\theta}{\\alpha - 1}\\left[1 - \\left(\\frac{\\theta}{u + \\theta}\\right)^{\\alpha - 1}\\right]",
+       "relocated": {
+        "from": "$$E[X \\wedge u] = \\frac{\\theta}{\\alpha - 1}\\left[1 - \\left(\\frac{\\theta}{u + \\theta}\\right)^{\\alpha - 1}\\right]$$",
+        "similarity": 0.99,
+        "date": "2027-01-02",
+        "run": "mas-i-formula-sheet"
+       }
       }
      ]
     },

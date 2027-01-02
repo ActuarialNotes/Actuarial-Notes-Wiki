@@ -135,8 +135,8 @@ export function ReaderPopup({
               aria-checked={rule === r.n}
               onClick={() => setRule(r.n)}
               className={cn(
-                'flex min-h-[48px] items-center gap-3 rounded-[16px] border-[1.5px] px-4 text-left text-[15px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                rule === r.n ? 'border-foreground bg-foreground text-ground' : 'border-border',
+                'flex min-h-[48px] items-center gap-3 rounded-[18px] px-4 text-left text-[15px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                rule === r.n ? 'bg-pick text-pick-foreground' : 'surface-card',
               )}
             >
               {r.n < OTHER_RULE && <span className="w-4 shrink-0 tabular-nums">{r.n}</span>}
@@ -152,7 +152,7 @@ export function ReaderPopup({
             onChange={e => setNote(e.target.value)}
             maxLength={1000}
             rows={3}
-            className="rounded-[14px] border-[1.5px] border-foreground bg-ground px-4 py-3 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="rounded-[18px] surface-card px-4 py-3 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           />
         </label>
         {problem && <p role="alert" className="text-[15px] font-semibold">{problem}</p>}

@@ -99,6 +99,8 @@ The vault's rule applies here as everywhere else (roadmap §6.2).
 | The map's drawing | `components/community/CommunityMap.tsx` (canvas, d3-geo) |
 | Coastlines, lakes, borders; regions, rivers, towns | `data/communityMap.json` and `data/communityMapDetail.json`, written by `quiz/scripts/community-map.mjs` (never hand-edited) |
 | Page | `pages/Community.tsx` (lazy); rows, popups and the city sheet in `components/community/` |
+| The frame Community and Jobs share | `components/community/MapScreen.tsx` |
+| A detail's icon | `components/community/CommunityMeta.tsx`, `components/ui/Detail.tsx` |
 | Flow | `e2e/community.spec.ts` |
 
 **What a frame draws** (2026-12-22): the geography is some 55,000 points, and projecting all of them
@@ -114,33 +116,36 @@ Calendar, Media, Posts, and People off the row) with three, put the map behind a
 Following one list. The pure logic is `lib/community/hub.ts` (tested in `hub.test.ts`); the page is
 `pages/Community.tsx`.
 
-- **The top row** is its own: a back arrow (to You, or wherever the reader came from: `useBack`), the
-  title and the Preview tag.
-- **The map is the screen.** It sits under everything (`CommunityMap`, 46% of a phone's height,
-  sticky; the right of a wide screen, full height), and the tabs are a **sheet** with rounded top
-  corners laid over its foot that scrolls up over it. At the map's lower edge sit the reader's
-  sitting total ("38 on the Spring 2027 sitting") and **N online**, which scrolls the sheet to the
-  Online list (`MapEdge`).
+- **The map is the screen**, as on Jobs (2027-01-02, *The look* below): the globe is behind everything,
+  with the back arrow (to You, or wherever the reader came from: `useBack`), the title, the Preview
+  tag and the city's button on it, top left. The tabs and their list are a panel: beside the globe on
+  a wide screen, and on a phone a **sheet** over its foot that rests at three stops, peek, half and
+  full (`hooks/useStopSheet.ts`, `docs/jobs.md`). Nearby and Following open at half; the Feed, which
+  has nothing to do with the map, opens full, and leaving it goes back to half. The reader's sitting
+  total ("38 on the Spring 2027 sitting") is a line on the globe.
 - **Three tabs** (`HUB_TABS`): Nearby, Following (with how many things are followed), Feed. The tab
   rides the address (`?tab=`) and is remembered. An old tab still lands (`resolveHubTab`): events
   and groups on Nearby, calendar and people on Following, media and posts on the Feed. An old topic
   page (`/community/topic/<id>`) opens the Feed searched for the topic.
-- **Nearby** leads with the **layers** (`community-layers`): Events, Groups and, for a signed-in
-  reader with an exam, Your sitting, each a toggle that changes the map and the lists together
+- **Nearby** leads with one row of chips: the **layers** Events, Groups and, for a signed-in reader
+  with an exam, Your sitting, each a toggle that changes the map and the lists together
   (`?layers=`, `toggleLayer`: turning the last of events and groups off turns the other on, so the map
-  is never empty), and **Next 3 months** (`soon`, on by default, `withinMonths`). Then *Near <city>*:
-  its heading is the city button, and its line says *From your time zone · tap to change* while the
-  city is only guessed. Under it the sitting line, then **Events** and **Groups**, the groups ranked
+  is never empty); **Online N** (`?online=1`), which shows what is held online and nothing else; and
+  **Next 3 months** (`soon`, on by default, `withinMonths`). Then *Near <city>*, with how far it looks
+  as an underlined value (`reachWords`, "Within 250 km"; it opens the city popup) and *Guessed from
+  your time zone* while the city is only a guess. Under it **Events** and **Groups**, the groups ranked
   so the reader's own body comes first (`rankGroups`, `groupBody`: SOA, CAS or CIA, read from the
   name) and paged. Then **Online**, then *Events farther away* and *Groups everywhere else*, folded.
-- **The map and the list point at each other.** A mark tapped on the map narrows the lists to that
-  city (a chip, *Toronto ×*, to undo it), and the mark is ringed; a row pointed at rings its city on
+- **The map and the list point at each other.** A mark tapped on the map turns the globe to that
+  city and narrows the lists to it (`?at=`), under a heading with its name and **Every city** to go
+  back. The city's photo, where there is one, is a card over the globe (`CityPhotoCard`), as on
+  Jobs; its ✕ closes it and the mark tapped again brings it back. A row pointed at rings its city on
   the map (`selected`, `onPickMark` on `CommunityMap`).
 - **The city** is the one chosen, else the one kept on the account (`user_metadata.community_city`,
   `cityKey` / `cityFromKey`), else a guess from the browser's time zone (`cityFromTimeZone`: the
   zone's city if the catalogue has it). There is no location request until *Use my location* is
   tapped. Choosing a city saves it on the account, and moves the reader's count (below) with it.
-- **Following** opens on four tiles, Events, Groups, People and Feeds, each with its count
+- **Following** opens on four chips, Events, Groups, People and Feeds, each with its count
   (`followCounts`, `?kind=`). Events is a **List** or a **Month** (the calendar, below; `?view=month`);
   Groups the groups followed; People the readers followed (`community_followed_readers()`; a visitor
   is asked to sign in), with *Your profile*; Feeds the podcasts, channels and magazines followed. Every
@@ -176,6 +181,25 @@ Following one list. The pure logic is `lib/community/hub.ts` (tested in `hub.tes
 - **Signing up**: an event may carry `time`, `audience`, `cost`, `credits` and `registration`, each
   only where the organiser's page states it; the popup shows them under *Signing up*
   (`registrationStatus`: Opens, Open until, Closed).
+
+### The look
+
+The cover look (style guide §14.7), taken from Jobs on 2027-01-02. The two screens share their frame,
+`components/community/MapScreen.tsx`: where the globe and the panel lie, the tabs and chips, the
+sheet's handle, the city's button and the photo card. A change to one of those is made there, once.
+
+- **The globe stands for the cover**: a shade in the ground's colour under the title, and every button
+  on the map in a cover's glass (`CommunityMap`'s `glass`).
+- **Rows are filled cards** on the sheet's grey (`CommunityRows.tsx`). An event leads with its date and
+  a group without a logo with its kind's icon, each on a soft tile.
+- **Every detail is led by its kind's icon** (`CommunityMeta.tsx`, over `components/ui/Detail.tsx`,
+  which Jobs' `JobMeta` uses too): a pin for a city, a route for a distance, a camera for online, a
+  clock, a flag. The icons part the details, so no dots do. A new kind of detail gets its icon there.
+- **A popup** (`CommunityPopups.tsx`) opens on the photo with the place's name on it, then the title
+  with a round Copy link, the facts in one filled card, and what else can be done as rows. What the
+  reader does here (the reply and the calendar on an event, Follow on a group) is held at the foot.
+- **An event or a group opens as a popup**, where a Jobs posting opens in the list's place: it can be
+  opened from the Feed, from Following and from another popup, and it is laid over what opened it.
 
 ### Today's card
 
@@ -336,7 +360,7 @@ implied, and the caption names the city whenever the photo is of the city rather
 Every photo is the lead image of the place's own English Wikipedia article. It is kept only if the
 file is on Wikimedia Commons under a free licence (CC BY, CC BY-SA, CC0 or public domain), is copied
 into `quiz/public/community-photos/` (never hotlinked, 960 px wide, metadata stripped), and is
-credited under the photo with its author and licence, linked to its file page. The rule is the
+credited on the photo with its author and licence, linked to its file page. The rule is the
 catalogue's own: the photo, its author and its licence are read from Commons, never chosen by eye
 and labelled after the fact.
 

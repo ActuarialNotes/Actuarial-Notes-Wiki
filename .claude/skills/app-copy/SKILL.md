@@ -223,11 +223,15 @@ stands until they decide.
 
 Rule numbers in entries before 2026-12-26 are those of an older, longer `docs/writing-style.md`.
 
-By screen: **Knowledge graph** 2027-01-02 · **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12-24 · **Levels, before a quiz and results** 2026-12-22 · **Notifications** 2026-12-18 · **About** 2026-12-24, 2026-12-13 · **Today, exam outcome** 2026-12-13 · **Gem Shop** 2026-11-30 · **Upgrade page** 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-31,
+By screen: **Send feedback** 2027-01-02 · **Knowledge graph** 2027-01-02 · **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12-24 · **Levels, before a quiz and results** 2026-12-22 · **Notifications** 2026-12-18 · **About** 2026-12-24, 2026-12-13 · **Today, exam outcome** 2026-12-13 · **Gem Shop** 2026-11-30 · **Upgrade page** 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-31,
 2026-10-24, 2026-10-23 · **Today** 2026-11-23, 2026-11-02 · **The session** 2026-11-23 ·
 **Learn** 2026-11-23 · **Sprints** 2026-12-29 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2027-01-02 · Send feedback, the message box · The maintainer: "'And what did you expect' sounds passive
+  aggressive. 'What happened?' Is enough." *Not yet reviewed:* Report an issue's "What did you expect to
+  find here?" became "What's missing?" for the same reason.
+  → Ask someone reporting a problem one short question, and never what they expected.
 - 2027-01-02 · Knowledge graph, the learning order popup's picture · *The maintainer asked for a graphic
   under the first paragraph: two concepts joined by a line, linked to two others, and how each score is
   counted. The lines are not yet reviewed.* "An arrow points to the page that’s referenced."; "From A, you
@@ -292,6 +296,11 @@ By screen: **Knowledge graph** 2027-01-02 · **Everywhere** 2026-12-26, 2026-12-
 - 2027-01-02 · Today, the squares under the bar · *Not yet reviewed.* A level square for each concept
   that moved today has no caption. A screen reader hears "Concepts that levelled up or earned points
   today", then each concept's name and level.
+- 2027-01-02 · Community, drawn as Jobs is · *Not yet reviewed.* The city's button is the city alone,
+  "Toronto, ON" (was "Near Toronto, ON"); a guess is said under the list's heading, "Guessed from your
+  time zone" (was "From your time zone · tap to change"). The reach is a value, "Within 250 km" or "Any
+  distance". A city tapped has its name as the heading, "1 group" or "Nothing listed here" under it, and
+  **Every city**. A chip, **Online 146**. An event that is also online says "Or online".
 - 2027-01-02 · Jobs, the list · *Not yet reviewed.* Under Nearest the list has two headings, "Near
   Chicago" (the reader's city, by its name) and "Further away". A row's day is "Dec 28" (was "Posted
   Dec 28"), and "Saved 0" and "Applied 0" are "Saved" and "Applied". The sort's accessible name is

@@ -34,7 +34,7 @@ paths:
   Applied** (`?list=`, solid in the pick, a count on Saved and Applied only when there is one) and the sort, a label that opens Nearest / For you / Newest (`sortJobs`, `?sort=`). A row's bookmark
   saves it; a row opens the
   posting in the list's place (`?job=<id>`): its logo and title (`lib/jobMedia.ts`: `public/job-logos/`; the city photos,
-  `public/job-photos/` by `scripts/job-city-photos.mjs`, are a card over the city's badge on the globe only, `CityCard`),
+  `public/job-photos/` by `scripts/job-city-photos.mjs`, are a card over the city's badge on the globe only, `CityPhotoCard`; the frame is `components/community/MapScreen.tsx`, shared with Community),
   its facts (never how many exams the reader has to go: removed 2027-01-02, the count was not reliable), and **Apply on <host>** at the foot, after which it asks *Did you apply?*. **Saved and Applied
   are kept on the account** (`lib/jobsSaved.ts`, `hooks/useSavedJobs.ts`, `user_saved_jobs`: one row a
   posting, the later change winning, a removal kept as a record). Each row prints the
@@ -46,7 +46,7 @@ paths:
   deployment holds `ADZUNA_APP_ID` / `ADZUNA_APP_KEY` (`READ_SOURCES`), actuarial titles only, tagged by `api/_jobs/tags.js` off the title and
   description (the description is never kept or sent), deduplicated on employer and requisition, each
   placed by `api/_jobs/locate.js` in `api/_jobs/gazetteer.json` (US Census places + Natural Earth + GeoNames,
-  written by `scripts/jobs-gazetteer.mjs`; never hand-edit it). **The list is made once a day** (2026-12-22, 888 postings) by `.github/workflows/jobs-snapshot.yml` (`scripts/jobs-snapshot.mjs`), which puts `jobs-feed.json` on the `jobs-feed` release; the function hands it on (`api/_jobs/snapshot.js`) and reads the sources live only when the list is over three days old. Employers on Workday (`wd(…)`, read off the sitemaps their `robots.txt` names) and Adzuna are read by that job alone (`daily`); employers on Oracle Recruiting are `oracle(…)`. **Not read**: the CAS's and the
+  written by `scripts/jobs-gazetteer.mjs`; never hand-edit it). **The list is made once a day** (Workday's employers a fifth a day, `workdayTurn`; a kind of source mostly unread fails the run, `brokenKinds`) by `.github/workflows/jobs-snapshot.yml` (`scripts/jobs-snapshot.mjs`), which puts `jobs-feed.json` on the `jobs-feed` release; the function hands it on (`api/_jobs/snapshot.js`) and reads the sources live only when the list is over three days old. Employers on Workday (`wd(…)`, read off the sitemaps their `robots.txt` names) and Adzuna are read by that job alone (`daily`); employers on Oracle Recruiting are `oracle(…)`. **Not read**: the CAS's and the
   Academy's career centres (their terms bar it; `permission: false` until they agree), the CIA's
   board, job boards, and Workday's own search, which sits behind a bot check (never worked around: the searches
   are links under **Employers** in Where to look). One naming no city the gazetteer has (Remote,

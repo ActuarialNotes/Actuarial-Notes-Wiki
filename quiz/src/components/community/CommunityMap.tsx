@@ -1237,14 +1237,19 @@ function draw(ctx: CanvasRenderingContext2D, width: number, height: number, s: L
       // A card over the place names it.
       if (!s.carded) place(focus.label, p[0], p[1], here ? badgeWidth(here.count, badgeH) / 2 + 10 : 16, 700, 15)
       drawCounts(others)
-    } else if (p) place(focus.label, p[0], p[1], 16, 700, 15)
+    } else if (p) {
+      // The pinned city itself, where it is one of the marks: tapped, it brings its card back.
+      const own = marks.find(m => isAt(m, focus))
+      if (own) s.tips.push({ x: p[0], y: p[1], title: focus.label, sub: countLine(own.count, what), mark: own.label, at: focus })
+      if (!s.carded) place(focus.label, p[0], p[1], 16, 700, 15)
+    }
     // The rest of what is listed, as dots beside the pin, named where they fit.
     for (const m of counted ? NO_MARKS : marks) {
       if (isAt(m, focus)) continue
       if (!facing(m.lng, m.lat)) continue
       const q = projection([m.lng, m.lat])
       if (!q) continue
-      s.tips.push({ x: q[0], y: q[1], title: m.label, sub: countLine(m.count, what) })
+      s.tips.push({ x: q[0], y: q[1], title: m.label, sub: countLine(m.count, what), mark: m.label })
       taken.push({ x0: q[0] - 5, x1: q[0] + 5, y0: q[1] - 5, y1: q[1] + 5 })
       if (m.label === selected) ring(q[0], q[1])
       dot(q[0], q[1], mini ? 2.5 : 4, filledFor(m.label))

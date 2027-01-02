@@ -1110,6 +1110,16 @@
       {
        "page": "Percentile Matching",
        "quote": "For the loglogistic distribution, $F(x) = \\frac{(x/\\theta)^\\gamma}{1 + (x/\\theta)^\\gamma}$, each equation becomes … $$\\left(\\frac{\\hat{\\pi}_g}{\\theta}\\right)^{\\gamma} = \\frac{g}{1 - g}$$"
+      },
+      {
+       "page": "Percentile Matching",
+       "quote": "For the loglogistic distribution, $F(x) = \\frac{(x/\\theta)^\\gamma}{1 + (x/\\theta)^\\gamma}$, each equation becomes … \\left(\\frac{\\hat{\\pi}_g}{\\theta}\\right)^{\\gamma} = \\frac{g}{1 - g}",
+       "relocated": {
+        "from": "For the loglogistic distribution, $F(x) = \\frac{(x/\\theta)^\\gamma}{1 + (x/\\theta)^\\gamma}$, each equation becomes … $$\\left(\\frac{\\hat{\\pi}_g}{\\theta}\\right)^{\\gamma} = \\frac{g}{1 - g}$$",
+        "similarity": 0.99,
+        "date": "2027-01-02",
+        "run": "mas-i-formula-sheet"
+       }
       }
      ],
      "resolution": {
@@ -5246,6 +5256,16 @@
       {
        "page": "Log-Linear Model",
        "quote": "Expected counts are row total × column total ÷ $600$: $15$, $85$, $75$ and $425$."
+      },
+      {
+       "page": "Chi-Square Goodness-of-Fit Test",
+       "quote": "\\frac{(\\text{row } i \\text{ total})(\\text{column } j \\text{ total})}{n}",
+       "relocated": {
+        "from": "$$\\frac{(\\text{row } i \\text{ total})(\\text{column } j \\text{ total})}{n}$$",
+        "similarity": 0.99,
+        "date": "2027-01-02",
+        "run": "mas-i-formula-sheet"
+       }
       }
      ]
     },
@@ -6886,6 +6906,16 @@
       {
        "page": "Regression Spline",
        "quote": "| Piecewise cubic, no constraints | $4(K + 1)$ |"
+      },
+      {
+       "page": "Regression Spline",
+       "quote": "A piecewise polynomial of degree $d$ fits a separate polynomial in each of the $K + 1$ regions, with no constraints at the knots. Its fitted curve can jump at a knot, and its number of degrees of freedom is … (K + 1)(d + 1)",
+       "relocated": {
+        "from": "A piecewise polynomial of degree $d$ fits a separate polynomial in each of the $K + 1$ regions, with no constraints at the knots. Its fitted curve can jump at a knot, and its number of degrees of freedom is … $$(K + 1)(d + 1)$$",
+        "similarity": 0.99,
+        "date": "2027-01-02",
+        "run": "mas-i-formula-sheet"
+       }
       }
      ]
     },
@@ -6903,6 +6933,16 @@
       {
        "page": "Regression Spline",
        "quote": "| Degree-$d$ spline | $(d + 1)(K + 1) - dK = K + d + 1$ |"
+      },
+      {
+       "page": "Regression Spline",
+       "quote": "A spline of degree $d$ imposes $d$ continuity constraints at each knot, on the function and its first $d - 1$ derivatives. Each constraint removes one degree of freedom, so the number of degrees of freedom of a spline of degree $d$ with $K$ knots is … (K + 1)(d + 1) - dK = K + d + 1",
+       "relocated": {
+        "from": "A spline of degree $d$ imposes $d$ continuity constraints at each knot, on the function and its first $d - 1$ derivatives. Each constraint removes one degree of freedom, so the number of degrees of freedom of a spline of degree $d$ with $K$ knots is … $$(K + 1)(d + 1) - dK = K + d + 1$$",
+        "similarity": 0.99,
+        "date": "2027-01-02",
+        "run": "mas-i-formula-sheet"
+       }
       }
      ]
     },
@@ -6920,6 +6960,16 @@
       {
        "page": "Regression Spline",
        "quote": "A natural spline adds boundary constraints: the function must be linear below the smallest knot and above the largest."
+      },
+      {
+       "page": "Regression Spline",
+       "quote": "Counting the two boundary knots among the $K$ knots, the number of degrees of freedom of a natural cubic spline is … (K + 4) - 4 = K",
+       "relocated": {
+        "from": "Counting the two boundary knots among the $K$ knots, the number of degrees of freedom of a natural cubic spline is … $$(K + 4) - 4 = K$$",
+        "similarity": 0.99,
+        "date": "2027-01-02",
+        "run": "mas-i-formula-sheet"
+       }
       }
      ]
     },
@@ -6937,6 +6987,16 @@
       {
        "page": "Regression Spline",
        "quote": "Each constraint imposed at a knot frees up one degree of freedom."
+      },
+      {
+       "page": "Regression Spline",
+       "quote": "Each constraint removes one degree of freedom, so the number of degrees of freedom of a spline of degree $d$ with $K$ knots is … (K + 1)(d + 1) - dK = K + d + 1",
+       "relocated": {
+        "from": "Each constraint removes one degree of freedom, so the number of degrees of freedom of a spline of degree $d$ with $K$ knots is … $$(K + 1)(d + 1) - dK = K + d + 1$$",
+        "similarity": 0.99,
+        "date": "2027-01-02",
+        "run": "mas-i-formula-sheet"
+       }
       }
      ]
     }
@@ -7855,6 +7915,16 @@
       {
        "page": "Gambler's Ruin Problem",
        "quote": "$P_i = \\begin{cases} \\dfrac{1 - (q/p)^i}{1 - (q/p)^N} & p \\neq \\tfrac12 \\\\[10pt] \\dfrac{i}{N} & p = \\tfrac12 \\end{cases}$"
+      },
+      {
+       "page": "Gambler's Ruin Problem",
+       "quote": "P_i = \\frac{1 - (q/p)^i}{1 - (q/p)^N}",
+       "relocated": {
+        "from": "$$P_i = \\frac{1 - (q/p)^i}{1 - (q/p)^N}$$",
+        "similarity": 0.99,
+        "date": "2027-01-02",
+        "run": "mas-i-formula-sheet"
+       }
       }
      ]
     },
@@ -8444,6 +8514,16 @@
       {
        "page": "Kernel Density Estimation",
        "quote": "Its CDF rises linearly, $W(u) = \\frac{u + 1}{2}$ on $[-1, 1]$."
+      },
+      {
+       "page": "Kernel Density Estimation",
+       "quote": "For the rectangular kernel, $K_y(x)$ is 0 for $x < y - b$, 1 for $x > y + b$, and in between … K_y(x) = \\frac{x - (y - b)}{2b}",
+       "relocated": {
+        "from": "For the rectangular kernel, $K_y(x)$ is 0 for $x < y - b$, 1 for $x > y + b$, and in between … $$K_y(x) = \\frac{x - (y - b)}{2b}$$",
+        "similarity": 0.99,
+        "date": "2027-01-02",
+        "run": "mas-i-formula-sheet"
+       }
       }
      ]
     }
@@ -11576,6 +11656,16 @@
       {
        "page": "Gambler's Ruin Problem",
        "quote": "P_i = \\begin{cases} \\dfrac{1 - (q/p)^i}{1 - (q/p)^N} & p \\neq \\tfrac12 \\\\[10pt] \\dfrac{i}{N} & p = \\tfrac12 \\end{cases}"
+      },
+      {
+       "page": "Gambler's Ruin Problem",
+       "quote": "If $p = \\frac12$, the probability that a gambler starting with $i$ units reaches $N$ before $0$ is … P_i = \\frac{i}{N}",
+       "relocated": {
+        "from": "If $p = \\frac12$, the probability that a gambler starting with $i$ units reaches $N$ before $0$ is … $$P_i = \\frac{i}{N}$$",
+        "similarity": 0.99,
+        "date": "2027-01-02",
+        "run": "mas-i-formula-sheet"
+       }
       }
      ]
     },
@@ -12608,6 +12698,16 @@
       {
        "page": "Kernel Density Estimation",
        "quote": "each observation is spread evenly over $[y - b,\\ y + b]$ at height $\\frac{1}{2b}$, so $\\hat{f}(x)$ is the number of observations within $b$ of $x$, divided by $2bn$."
+      },
+      {
+       "page": "Kernel Density Estimation",
+       "quote": "k_y(x) = \\frac{1}{2b} … $y - b \\le x \\le y + b$, and $k_y(x) = 0$ outside this interval.",
+       "relocated": {
+        "from": "$$k_y(x) = \\frac{1}{2b}$$ … $y - b \\le x \\le y + b$, and $k_y(x) = 0$ outside this interval.",
+        "similarity": 0.99,
+        "date": "2027-01-02",
+        "run": "mas-i-formula-sheet"
+       }
       }
      ]
     },
@@ -12625,6 +12725,16 @@
       {
        "page": "Kernel Density Estimation",
        "quote": "a tent of height $\\frac{1}{b}$ over $[y - b,\\ y + b]$, so $k_y(x) = \\frac{b - |x - y|}{b^2}$."
+      },
+      {
+       "page": "Kernel Density Estimation",
+       "quote": "k_y(x) = \\frac{b - |x - y|}{b^2} … $y - b \\le x \\le y + b$, and $k_y(x) = 0$ outside this interval.",
+       "relocated": {
+        "from": "$$k_y(x) = \\frac{b - |x - y|}{b^2}$$ … $y - b \\le x \\le y + b$, and $k_y(x) = 0$ outside this interval.",
+        "similarity": 0.99,
+        "date": "2027-01-02",
+        "run": "mas-i-formula-sheet"
+       }
       }
      ]
     },
@@ -14687,6 +14797,16 @@
       {
        "page": "Regression Spline",
        "quote": "The degree-$d$ row applies the same count to any degree: $d + 1$ coefficients in each of the $K + 1$ regions, minus $d$ continuity constraints at each knot."
+      },
+      {
+       "page": "Regression Spline",
+       "quote": "A piecewise polynomial of degree $d$ fits a separate polynomial in each of the $K + 1$ regions, with no constraints at the knots. Its fitted curve can jump at a knot, and its number of degrees of freedom is … (K + 1)(d + 1)",
+       "relocated": {
+        "from": "A piecewise polynomial of degree $d$ fits a separate polynomial in each of the $K + 1$ regions, with no constraints at the knots. Its fitted curve can jump at a knot, and its number of degrees of freedom is … $$(K + 1)(d + 1)$$",
+        "similarity": 0.99,
+        "date": "2027-01-02",
+        "run": "mas-i-formula-sheet"
+       }
       }
      ]
     },
@@ -17860,6 +17980,16 @@
       {
        "page": "Power of a Test",
        "quote": "\\text{Power} = P(\\bar{X} > 5{,}131.6) = P\\!\\left(Z > \\frac{5{,}131.6 - 5{,}200}{80}\\right) = P(Z > -0.855) \\approx 0.804"
+      },
+      {
+       "page": "Power of a Test",
+       "quote": "1 - \\beta = 1 - \\Phi\\left(z_\\alpha - \\frac{\\mu_1 - \\mu_0}{\\sigma / \\sqrt{n}}\\right)",
+       "relocated": {
+        "from": "$$1 - \\beta = 1 - \\Phi\\left(z_\\alpha - \\frac{\\mu_1 - \\mu_0}{\\sigma / \\sqrt{n}}\\right)$$",
+        "similarity": 0.99,
+        "date": "2027-01-02",
+        "run": "mas-i-formula-sheet"
+       }
       }
      ]
     },
@@ -18036,6 +18166,16 @@
       {
        "page": "Power of a Test",
        "quote": "$$\\text{Power} = P(\\bar{X} > 5{,}131.6) = P\\!\\left(Z > \\frac{5{,}131.6 - 5{,}200}{80}\\right) = P(Z > -0.855) \\approx 0.804$$"
+      },
+      {
+       "page": "Power of a Test",
+       "quote": "If the true mean is $\\mu_1 > \\mu_0$, the power of the test is … 1 - \\beta = 1 - \\Phi\\left(z_\\alpha - \\frac{\\mu_1 - \\mu_0}{\\sigma / \\sqrt{n}}\\right)",
+       "relocated": {
+        "from": "If the true mean is $\\mu_1 > \\mu_0$, the power of the test is … $$1 - \\beta = 1 - \\Phi\\left(z_\\alpha - \\frac{\\mu_1 - \\mu_0}{\\sigma / \\sqrt{n}}\\right)$$",
+        "similarity": 0.99,
+        "date": "2027-01-02",
+        "run": "mas-i-formula-sheet"
+       }
       }
      ]
     },
@@ -18053,6 +18193,16 @@
       {
        "page": "Power of a Test",
        "quote": "$$n \\ge \\left(\\frac{(z_\\alpha + z_\\beta)\\,\\sigma}{\\mu_1 - \\mu_0}\\right)^{2} = \\left(\\frac{(1.645 + 1.282)(800)}{200}\\right)^{2} = (11.71)^2 \\approx 137.1$$"
+      },
+      {
+       "page": "Power of a Test",
+       "quote": "For the upper-tailed test of a mean to have significance level $\\alpha$ and a probability of a Type II error of at most $\\beta$ at $\\mu_1 > \\mu_0$, the sample size $n$ must satisfy … \\sqrt{n} \\ge \\frac{(z_\\alpha + z_\\beta)\\,\\sigma}{\\mu_1 - \\mu_0}",
+       "relocated": {
+        "from": "For the upper-tailed test of a mean to have significance level $\\alpha$ and a probability of a Type II error of at most $\\beta$ at $\\mu_1 > \\mu_0$, the sample size $n$ must satisfy … $$\\sqrt{n} \\ge \\frac{(z_\\alpha + z_\\beta)\\,\\sigma}{\\mu_1 - \\mu_0}$$",
+        "similarity": 0.99,
+        "date": "2027-01-02",
+        "run": "mas-i-formula-sheet"
+       }
       }
      ]
     },
@@ -18307,6 +18457,16 @@
       {
        "page": "Efficiency",
        "quote": "Relative efficiency compares two **unbiased** estimators (asymptotic relative efficiency, two asymptotically unbiased ones). If either is biased, compare their [[Mean Square Error|MSEs]] instead"
+      },
+      {
+       "page": "Efficiency",
+       "quote": "The efficiency of an unbiased estimator $\\hat{\\theta}_1$ relative to another unbiased estimator $\\hat{\\theta}_2$ of $\\theta$ is … \\frac{\\text{Var}(\\hat{\\theta}_2)}{\\text{Var}(\\hat{\\theta}_1)}",
+       "relocated": {
+        "from": "The efficiency of an unbiased estimator $\\hat{\\theta}_1$ relative to another unbiased estimator $\\hat{\\theta}_2$ of $\\theta$ is … $$\\frac{\\text{Var}(\\hat{\\theta}_2)}{\\text{Var}(\\hat{\\theta}_1)}$$",
+        "similarity": 0.99,
+        "date": "2027-01-02",
+        "run": "mas-i-formula-sheet"
+       }
       }
      ]
     },
@@ -20025,6 +20185,16 @@
       {
        "page": "Cramér-Rao Lower Bound",
        "quote": "$$\\text{Var}(T) \\ge \\frac{\\left[g'(\\theta)\\right]^2}{n\\,I(\\theta)}$$"
+      },
+      {
+       "page": "Cramér-Rao Lower Bound",
+       "quote": "\\text{Var}(T) \\ge \\frac{\\left[g'(\\theta)\\right]^2}{n\\,I(\\theta)}",
+       "relocated": {
+        "from": "$$\\text{Var}(T) \\ge \\frac{\\left[g'(\\theta)\\right]^2}{n\\,I(\\theta)}$$",
+        "similarity": 0.99,
+        "date": "2027-01-02",
+        "run": "mas-i-formula-sheet"
+       }
       }
      ]
     },
@@ -20159,6 +20329,16 @@
       {
        "page": "Efficiency",
        "quote": "so $1/\\big(nI(\\theta)\\big)$ is the [[Cramér-Rao Lower Bound|Cramér–Rao lower bound]] (CRLB) for a sample of size $n$"
+      },
+      {
+       "page": "Cramér-Rao Lower Bound",
+       "quote": "\\text{Var}(\\hat{\\theta}) \\ge \\frac{1}{n\\,I(\\theta)}",
+       "relocated": {
+        "from": "$$\\text{Var}(\\hat{\\theta}) \\ge \\frac{1}{n\\,I(\\theta)}$$",
+        "similarity": 0.99,
+        "date": "2027-01-02",
+        "run": "mas-i-formula-sheet"
+       }
       }
      ]
     },
@@ -25794,6 +25974,16 @@
       {
        "page": "Types of Plots",
        "quote": "$$x \\text{ is plotted as an outlier if } x < Q_1 - 1.5\\,\\text{IQR} \\text{ or } x > Q_3 + 1.5\\,\\text{IQR}$$"
+      },
+      {
+       "page": "Box Plot",
+       "quote": "Q_1 - 1.5\\,\\text{IQR} … Q_3 + 1.5\\,\\text{IQR}",
+       "relocated": {
+        "from": "$$Q_1 - 1.5\\,\\text{IQR} \\quad \\text{and} \\quad Q_3 + 1.5\\,\\text{IQR}$$",
+        "similarity": 0.99,
+        "date": "2027-01-02",
+        "run": "mas-i-formula-sheet"
+       }
       }
      ]
     },
@@ -25874,6 +26064,16 @@
       {
        "page": "Types of Plots",
        "quote": "The density height times the bin width, $0.00015 \\times 2{,}000 = 0.30$, is the share of claims in the first bin."
+      },
+      {
+       "page": "Histogram",
+       "quote": "On the density scale, the proportion of observations in a range of whole bins is the sum of the bars' areas. … n \\sum_{j} \\text{height}_j \\times w_j",
+       "relocated": {
+        "from": "On the density scale, the proportion of observations in a range of whole bins is the sum of the bars' areas. … $$n \\sum_{j} \\text{height}_j \\times w_j$$",
+        "similarity": 0.99,
+        "date": "2027-01-02",
+        "run": "mas-i-formula-sheet"
+       }
       }
      ]
     }
@@ -28407,6 +28607,16 @@
       {
        "page": "Multiple Comparisons",
        "quote": "\\bar{y}_i - \\bar{y}_j \\pm q_{\\alpha;\\,k,\\,N - k}\\;\\hat\\sigma\\sqrt{\\frac{1}{n}}"
+      },
+      {
+       "page": "Multiple Comparisons",
+       "quote": "\\bar{y}_i - \\bar{y}_j \\pm q_{\\alpha,\\,k,\\,N-k} \\sqrt{\\frac{\\hat{\\sigma}^2}{n}}",
+       "relocated": {
+        "from": "$$\\bar{y}_i - \\bar{y}_j \\pm q_{\\alpha,\\,k,\\,N-k} \\sqrt{\\frac{\\hat{\\sigma}^2}{n}}$$",
+        "similarity": 0.99,
+        "date": "2027-01-02",
+        "run": "mas-i-formula-sheet"
+       }
       }
      ]
     },
@@ -30093,6 +30303,16 @@
       {
        "page": "Regression Spline",
        "quote": "| Degree-$d$ spline | $(d + 1)(K + 1) - dK = K + d + 1$ |"
+      },
+      {
+       "page": "Regression Spline",
+       "quote": "(K + 1)(d + 1) - dK = K + d + 1",
+       "relocated": {
+        "from": "$$(K + 1)(d + 1) - dK = K + d + 1$$",
+        "similarity": 0.99,
+        "date": "2027-01-02",
+        "run": "mas-i-formula-sheet"
+       }
       }
      ]
     },

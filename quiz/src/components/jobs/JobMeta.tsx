@@ -7,6 +7,7 @@ import {
   Award, Briefcase, Building2, CalendarDays, CheckCircle2, CircleOff, FileText, Globe2, GraduationCap, Home, Languages, MapPin, Route, Signal, Sparkles, Umbrella,
   type LucideIcon,
 } from 'lucide-react'
+import { Detail, DETAIL_LINE } from '@/components/ui/Detail'
 import { cn } from '@/lib/utils'
 
 export type JobMetaKind =
@@ -40,13 +41,8 @@ export function JobMetaIcon({ kind, className }: { kind: JobMetaKind; className?
 
 /** One detail in a line of them: its icon and its words, kept together when the line wraps. */
 export function JobMeta({ kind, children, className, testId }: { kind: JobMetaKind; children: ReactNode; className?: string; testId?: string }) {
-  return (
-    <span className={cn('inline-flex min-w-0 max-w-full items-start gap-1', className)} data-meta={kind} data-testid={testId}>
-      <JobMetaIcon kind={kind} className="mt-[0.15em] h-3.5 w-3.5" />
-      <span className="min-w-0">{children}</span>
-    </span>
-  )
+  return <Detail icon={META_ICON[kind]} kind={kind} className={className} testId={testId}>{children}</Detail>
 }
 
 /** A line of details. The icons part them on screen. */
-export const JOB_META_LINE = 'flex flex-wrap items-start gap-x-3 gap-y-0.5'
+export const JOB_META_LINE = DETAIL_LINE

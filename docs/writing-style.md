@@ -21,7 +21,8 @@ below; question explanations and resource pages follow it until the maintainer s
 ## What it sounds like
 
 The maintainer chose these blind, each against the other wording of the same thing
-(2026-12-26), except the learning order's, which they wrote (2027-01-02).
+(2026-12-26), except the learning order's and the
+problem question, which they wrote (2027-01-02).
 
 | About | Chosen | Turned down |
 |---|---|---|
@@ -31,6 +32,7 @@ The maintainer chose these blind, each against the other wording of the same thi
 | Fact checked | "Fact checked" means we compared the page with the official exam material or the syllabus reading. You can look up the source yourself. | "Fact checked" means it was checked against a source you can look up: the official exam material first, then the syllabus reading. |
 | In Development | We're still writing the material for exams marked In Development. You can read the syllabus, but don't rely on the rest yet. | An exam marked In Development isn't ready to study from. You can read its syllabus, but many of its pages and questions are missing or haven't been checked. |
 | What the learning order is based on | In the knowledge graph, concepts are connected by a line if one is referenced in the other. That basic information is used to determine which concepts are the most important. | You’re ready for a concept once you’ve learned every linked concept on this list that comes earlier in the syllabus. |
+| Asking about a problem | What happened? | What happened, and what did you expect? |
 | **Credibility, on its concept page** | Credibility reflects how much predictive value the experience has, given its volume and stability. Its role in ratemaking is to make a rate change reflect the signal in the data rather than the noise in sparse or erratic data. | The more data you have, the more you can trust it. With only a few claims, one bad year can swing the result, so you give your data less weight and lean on the complement. |
 
 In the maintainer's own words, from earlier reviews: "Today's Exam 5 Study Plan is ready" (an

@@ -10,12 +10,13 @@
 // says which feed, found on which page, and when it was read.
 
 import { useDeferredValue, useEffect, useId, useRef, useState, type ReactNode } from 'react'
-import { Check, Copy, ExternalLink, Headphones, Newspaper, Pause, Play, Volume2, VolumeX } from 'lucide-react'
+import { Check, Copy, ExternalLink, Headphones, Newspaper, Pause, Play, Users, Volume2, VolumeX } from 'lucide-react'
 import { LoadingMark } from '@/components/LoadingMark'
 import { MultiSelectDropdown } from '@/components/MultiSelectDropdown'
 import { ShowMore } from '@/components/ShowMore'
 import { ListPanel } from '@/components/ui/ListPanel'
-import { Popup, PopupTitle } from '@/components/ui/Popup'
+import { OUTLINE_TILE } from '@/components/ui/OutlineCard'
+import { Popup, PopupFoot, PopupTitle } from '@/components/ui/Popup'
 import { buttonVariants } from '@/components/ui/buttonVariants'
 import { usePagedList } from '@/hooks/usePagedList'
 import { claimAudio, releaseAudio } from '@/lib/audioFocus'
@@ -28,7 +29,7 @@ import {
   fromSources,
   hostOf,
   mediaFilterOptions,
-  mediaMeta,
+  mediaDetails,
   mediaSourceOptions,
   mediaSourcesParam,
   readYoutubeInfo,
@@ -47,14 +48,13 @@ import type { MediaStatus } from '@/hooks/useCommunityMedia'
 import { kindColour } from '@/lib/community/screen'
 import { cn } from '@/lib/utils'
 import { FollowButton } from './CommunityPopups'
-import { Row, Tile } from './CommunityRows'
+import { CommunityMeta } from './CommunityMeta'
+import { ActionRow, Row, Tile } from './CommunityRows'
 
 /** "10:39": where an episode was left. */
 const clockLabel = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`
 
 const KIND_ICON: Record<MediaKind, typeof Play> = { episode: Headphones, video: Play, article: Newspaper }
-const OUT_LINK = cn(buttonVariants({ variant: 'edge', size: 'lg' }), 'w-full gap-2')
-const SECONDARY = cn(buttonVariants({ variant: 'edge', size: 'lg' }), 'w-full gap-2')
 
 /** A row's picture: the episode's artwork, the video's frame, else the kind's icon. A small mark says which kind. */
 function MediaThumb({ item }: { item: MediaItem }) {
@@ -68,8 +68,8 @@ function MediaThumb({ item }: { item: MediaItem }) {
   }
   return (
     <span aria-hidden className="relative h-12 w-12 shrink-0">
-      <img src={item.image} alt="" loading="lazy" decoding="async" width={48} height={48} className="h-12 w-12 rounded-[14px] border-[1.5px] border-border bg-foreground/5 object-cover" />
-      <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-[1.5px] border-ground bg-foreground text-ground">
+      <img src={item.image} alt="" loading="lazy" decoding="async" width={48} height={48} className="h-12 w-12 rounded-[14px] border border-border bg-foreground/5 object-cover" />
+      <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-[1.5px] border-card bg-foreground text-ground">
         <Icon className="h-3 w-3" strokeWidth={2.5} fill={item.kind === 'video' ? 'currentColor' : 'none'} />
       </span>
     </span>
@@ -77,7 +77,7 @@ function MediaThumb({ item }: { item: MediaItem }) {
 }
 
 export function MediaRow({ item, feed, now, onOpen }: { item: MediaItem; feed: MediaFeed | undefined; now: Date; onOpen: () => void }) {
-  return <Row testId="community-media" onClick={onOpen} leading={<MediaThumb item={item} />} title={item.title} meta={mediaMeta(item, feed, now)} />
+  return <Row testId="community-media" onClick={onOpen} leading={<MediaThumb item={item} />} title={item.title} meta={mediaDetails(item, feed, now).map(d => <CommunityMeta key={d.kind} kind={d.kind}>{d.text}</CommunityMeta>)} />
 }
 
 /**
@@ -152,7 +152,7 @@ function VideoEmbed({ item }: { item: MediaItem }) {
   const control =
     'flex h-10 items-center justify-center gap-1.5 rounded-full bg-black/60 text-white backdrop-blur-sm transition-colors hover:bg-black/75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white'
   return (
-    <div className="relative aspect-video w-full overflow-hidden rounded-[18px] border-[1.5px] border-foreground bg-black" data-testid="community-media-video">
+    <div className="relative aspect-video w-full overflow-hidden rounded-[18px] bg-black" data-testid="community-media-video">
       <iframe
         ref={frame}
         src={youtubeEmbedUrl(item.youtubeId, window.location.origin)}
@@ -214,7 +214,7 @@ function EpisodePlayer({ item, feed, onPlay }: { item: MediaItem; feed: MediaFee
   const at = loaded ? time : saved ?? 0
   const words = playing ? 'Playing · Open the player' : at > 0 ? `Resume from ${clockLabel(at)}` : 'Play episode'
   return (
-    <div className="flex flex-col gap-3 rounded-[18px] border-[1.5px] border-foreground p-3" data-testid="community-media-audio" data-audio={audio.url}>
+    <div className={cn(OUTLINE_TILE, 'flex flex-col gap-3 p-3')} data-testid="community-media-audio" data-audio={audio.url}>
       <div className="flex items-center gap-3">
         {item.image ? (
           <img src={item.image} alt="" width={64} height={64} className="h-16 w-16 shrink-0 rounded-[12px] border border-border object-cover" />
@@ -282,16 +282,14 @@ function Words({ item }: { item: MediaItem }) {
 function CopyFeed({ url }: { url: string }) {
   const [copied, setCopied] = useState(false)
   return (
-    <button
-      type="button"
-      className={SECONDARY}
+    <ActionRow
+      icon={copied ? Check : Copy}
+      title={copied ? 'Copied. Paste it into your podcast app' : 'Copy the feed for a podcast app'}
+      mark={null}
       onClick={() => {
         void navigator.clipboard?.writeText(url).then(() => setCopied(true), () => {})
       }}
-    >
-      {copied ? <Check className="h-4 w-4" strokeWidth={2.5} aria-hidden /> : <Copy className="h-4 w-4" strokeWidth={2.5} aria-hidden />}
-      {copied ? 'Copied. Paste it into your podcast app' : 'Copy the feed for a podcast app'}
-    </button>
+    />
   )
 }
 
@@ -339,17 +337,11 @@ export function MediaPopup({
       {item.kind === 'video' && <VideoEmbed item={item} />}
       {item.kind === 'episode' && <EpisodePlayer item={item} feed={feed} onPlay={onClose} />}
       <Words item={item} />
-      <a href={item.url} target="_blank" rel="noopener noreferrer" className={OUT_LINK}>
-        {OUT_WORDS[item.kind](item)}
-        <ExternalLink className="h-[18px] w-[18px]" strokeWidth={2.5} aria-hidden />
-      </a>
-      {feed?.kind === 'podcast' && feed.feedUrl && <CopyFeed url={feed.feedUrl} />}
-      {placeName && onOpenPlace && (
-        <button type="button" onClick={onOpenPlace} className={SECONDARY} data-testid="community-media-place">
-          About {placeName}
-        </button>
-      )}
-      {feed && onFollow && <FollowButton following={!!following} onToggle={onFollow} what={feed.title} filled />}
+      <ListPanel>
+        <ActionRow icon={KIND_ICON[item.kind]} title={OUT_WORDS[item.kind](item)} href={item.url} />
+        {feed?.kind === 'podcast' && feed.feedUrl && <CopyFeed url={feed.feedUrl} />}
+        {placeName && onOpenPlace && <ActionRow icon={Users} title={`About ${placeName}`} onClick={onOpenPlace} testId="community-media-place" />}
+      </ListPanel>
       {feed && (
         <p className="text-sm">
           From {feed.title}’s own feed, linked from{' '}
@@ -358,6 +350,12 @@ export function MediaPopup({
           </a>
           {asOf ? `, read ${agoLabel(asOf, now) === 'now' ? 'just now' : `${agoLabel(asOf, now)} ago`}.` : '.'} Copied from the feed without changes.
         </p>
+      )}
+      {feed && onFollow && (
+        <PopupFoot>
+          {/* An episode's own button is Play, so its Follow is outlined. */}
+          <FollowButton following={!!following} onToggle={onFollow} what={feed.title} filled={item.kind !== 'episode'} />
+        </PopupFoot>
       )}
     </Popup>
   )

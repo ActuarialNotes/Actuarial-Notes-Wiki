@@ -1,41 +1,48 @@
-// Community (docs/community.md): where actuaries gather, map first. One map
-// fills the screen (on a wide screen, the right of it) and a sheet over it
-// carries three tabs, one question each (lib/community/hub.ts):
+// Community (docs/community.md): where actuaries gather, on the globe Jobs
+// stands on (docs/community.md, "The look"; `components/community/MapScreen.tsx`
+// is what the two share). The map is the screen; the title and the reader's
+// city lie over it, and the list beside it on a wide screen, or in a sheet over
+// its foot on a phone (hooks/useStopSheet.ts), carries three tabs, one question
+// each (lib/community/hub.ts):
 //
 //   Nearby     what is near the reader's city: events, groups and the readers on
-//              their own exam and sitting, each a layer of the map and of the list
-//              under it. A city on the map narrows the list to it; a row pointed
-//              at rings its city.
-//   Following  everything the reader follows in one place, counted by kind
-//              (events, groups, people, feeds), each stopped in place; the events
-//              also as a month (components/community/CommunityCalendar.tsx).
-//   Feed       r/actuary's posts and the bodies' podcasts, videos and articles as
-//              one list, newest first, opening on the reader's own exams.
+//              their own exam and sitting, each a layer of the map and of the
+//              list. A city tapped on the map turns the map to it, with its
+//              photo, and narrows the list to it; a row pointed at rings its
+//              city. Online shows only what is held online.
+//   Following  everything followed in one list, by kind, each with the way to
+//              stop following it there.
+//   Feed       posts on r/actuary and the bodies' podcasts, videos and articles
+//              in one list, newest first, with one search and one filter.
 //
-// A row opens a popup (components/community/CommunityPopups.tsx); an event and
-// a group have addresses of their own (`/community/event/<id>`,
-// `/community/group/<id>`) that open the screen with the popup up. The city is
-// guessed from the browser's time zone until the reader chooses one, and a
-// chosen city is kept on the account. A screen of You, opened from the account
-// menu's Community row; Preview, approved accounts (lib/community/access.ts).
+// The city is the reader's choice, else a guess from the time zone, said as one.
+// The tab, the layers, the city, the kind and the search ride the address.
+// Every event and group has an address of its own, and rows open popups over
+// the screen. Preview, approved accounts (lib/community/access.ts).
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { CalendarDays, ChevronDown, ChevronLeft, ChevronRight, ExternalLink, List, MapPin, Search, ShieldCheck, UserRound, X } from 'lucide-react'
+import { CalendarDays, CalendarRange, ChevronRight, ExternalLink, List, MessagesSquare, Search, ShieldCheck, UserRound, Users, Video, X } from 'lucide-react'
 import { CitySheet } from '@/components/community/CitySheet'
 import { CommunityCalendar } from '@/components/community/CommunityCalendar'
 import { FacePile, ReaderAvatar } from '@/components/community/People'
 import { ProfileSheet, type ProfileSnapshot } from '@/components/community/ProfileSheet'
 import { ReaderPopup } from '@/components/community/ReaderPopup'
-import { CommunityMap } from '@/components/community/CommunityMap'
+import { CommunityMap, type MapFocus } from '@/components/community/CommunityMap'
 import { EventPopup, GroupPopup, PostPopup } from '@/components/community/CommunityPopups'
 import { GroupMedia, MediaPopup, MediaRow } from '@/components/community/Media'
-import { EventRow, GroupRow, KindDot, PostRow } from '@/components/community/CommunityRows'
+import { ActionRow, EventRow, GroupRow, KindDot, PostRow, ROW_LINE } from '@/components/community/CommunityRows'
+import { CityPhotoCard, MAP_BEHIND, MAP_FRAME, MAP_SEARCH, MapCityButton, SheetHandleButton, mapChip, mapPanel, mapTab } from '@/components/community/MapScreen'
+import { HeaderBack } from '@/components/nav/Places'
+import { useExamFamily } from '@/components/nav/PlaceCover'
 import { LoadingMark } from '@/components/LoadingMark'
 import { ShowMore } from '@/components/ShowMore'
+import { COVER_GLASS } from '@/components/ui/Cover'
+import { PARAMETER } from '@/components/ui/ink'
 import { Fold } from '@/components/ui/Fold'
 import { ListPanel } from '@/components/ui/ListPanel'
-import { GROUND } from '@/components/ui/OutlineCard'
+import { OUTLINE_CARD, OUTLINE_TILE, OUTLINE_TILE_PRESSABLE } from '@/components/ui/OutlineCard'
+import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { buttonVariants } from '@/components/ui/buttonVariants'
 import { COMMUNITY_EVENTS } from '@/data/communityEvents'
 import { COMMUNITY_PLACES } from '@/data/communityPlaces'
@@ -51,7 +58,9 @@ import { useBack, usePageLabel } from '@/hooks/useBack'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { usePagedList } from '@/hooks/usePagedList'
 import { usePageHead } from '@/hooks/usePageHead'
+import { useStopSheet } from '@/hooks/useStopSheet'
 import { useStreak } from '@/hooks/useStreak'
+import { useWide } from '@/hooks/useWide'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
 import { useExamProgress } from '@/contexts/examProgress'
 import { EXAM_ID_TO_LABEL } from '@/lib/examIds'
@@ -63,7 +72,8 @@ import { resolveRsvpFilter, resolveSource } from '@/lib/community/calendarView'
 import { FEED_SOURCES } from '@/lib/community/feed'
 import { mediaForPlace, placesWithMedia, type MediaFeed } from '@/lib/community/media'
 import { conceptNames, studyLinks } from '@/lib/community/studyLinks'
-import { crowdMarks, mapCities, mapMarks } from '@/lib/community/map'
+import { countLine, crowdMarks, mapCities, mapMarks } from '@/lib/community/map'
+import { cityPhoto, photoCredit } from '@/lib/community/photos'
 import {
   cityFromKey,
   cityFromTimeZone,
@@ -81,6 +91,7 @@ import {
   layersParam,
   onlineStrip,
   rankGroups,
+  reachWords,
   resolveFeedFilter,
   resolveFollowKind,
   resolveHubTab,
@@ -95,12 +106,12 @@ import {
   type HubTab,
   type Layers,
 } from '@/lib/community/hub'
-import { homeCities, localDay, PLACE_KIND_LABEL, RADIUS_OPTIONS, type Home } from '@/lib/community/places'
+import { homeCities, localDay, PLACE_KIND_LABEL, type Home, type PlaceLocation } from '@/lib/community/places'
 import { eventColour, eventLists, examTopics, groupLists, hostName, hostOf, nextMeeting, type Placed } from '@/lib/community/screen'
 import { isTopicId, topicById } from '@/lib/community/topics'
 import { quizExamFor } from '@/lib/quizBuilder'
-import { RESTORE_SCROLL } from '@/lib/routeScrollMemory'
 import type { PageHead } from '@/lib/seoHead'
+import type { SheetStop } from '@/lib/sheetDrag'
 import { supabase } from '@/lib/supabase'
 import { YOU_PATH } from '@/lib/you'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
@@ -116,6 +127,11 @@ const CITIES = homeCities(COMMUNITY_PLACES, COMMUNITY_EVENTS)
 const MAP_CITIES = mapCities(COMMUNITY_PLACES, COMMUNITY_EVENTS)
 const PLACE_BY_ID = new Map(COMMUNITY_PLACES.map(p => [p.id, p]))
 const EVENT_BY_ID = new Map(COMMUNITY_EVENTS.map(e => [e.id, e]))
+/** Where each city the map names is, by the city's name alone, which is what a mark carries. */
+const CITY_AT = new Map<string, PlaceLocation>()
+for (const loc of [...COMMUNITY_PLACES.map(p => p.location), ...COMMUNITY_EVENTS.map(e => (e.virtual ? null : e.location))]) {
+  if (loc && !CITY_AT.has(loc.city)) CITY_AT.set(loc.city, loc)
+}
 const REPLY_LABEL = Object.fromEntries(RSVPS.map(r => [r.value, r.label])) as Record<string, string>
 /** Presence blue: other readers, never a verdict (docs/community-makeover.md §2). */
 const PRESENCE = '#3b82f6'
@@ -205,6 +221,19 @@ export default function Community() {
     if (presence.cityKey && examKey && presence.cityKey !== cityKey(h)) void presence.set({ cityKey: cityKey(h), examKey, sitting })
   }
 
+  // ---------------------------------------------------------------- the sheet
+
+  // On a phone the list is a sheet over the globe's foot, at one of three stops, as in Jobs.
+  const wide = useWide()
+  const family = useExamFamily()
+  const [sheet, setSheet] = useState<SheetStop>(() => (resolveHubTab(params.get('tab'), store.tab) === 'feed' ? 'full' : 'half'))
+  const frameRef = useRef<HTMLDivElement>(null)
+  const panelRef = useRef<HTMLElement>(null)
+  const mapRef = useRef<HTMLDivElement>(null)
+  const titleRef = useRef<HTMLDivElement>(null)
+  const listRef = useRef<HTMLDivElement>(null)
+  const toTop = () => listRef.current?.scrollTo({ top: 0 })
+
   // ---------------------------------------------------------------- the address
 
   const oldTab = params.get('tab')
@@ -212,6 +241,7 @@ export default function Community() {
   const layers = resolveLayers(params.get('layers'), oldTab, store.layers)
   const soon = store.soon
   const at = params.get('at')
+  const onlineOnly = params.get('online') === '1' && !at
   const query = params.get('q') ?? ''
   const mine = useMemo(() => {
     const keys = focus.exams.map(s => wikiExamIdToProgressKey(s.examId))
@@ -231,15 +261,20 @@ export default function Community() {
   const chooseTab = (t: HubTab, extra: Record<string, string | null> = {}) => {
     store.setTab(t)
     set({ tab: t, kind: null, cal: null, rsvp: null, view: null, ...extra })
+    // Nothing of the Feed is on the globe, so it is read on a full sheet; coming back, the globe is seen again.
+    setSheet(now => (t === 'feed' ? 'full' : tab === 'feed' || now === 'peek' ? 'half' : now))
+    toTop()
   }
   const chooseLayers = (l: Layers) => {
     const p = layersParam(l)
     store.setLayers(p)
     set({ layers: p, tab: 'nearby' })
+    toTop()
   }
   const chooseFeedFilter = (f: string) => {
     store.setFeed(f)
     set({ feed: f, topic: null, media: null })
+    toTop()
   }
 
   // ---------------------------------------------------------------- what the screen holds
@@ -279,7 +314,6 @@ export default function Community() {
 
   // ---------------------------------------------------------------- the map
 
-  const sheetRef = useRef<HTMLDivElement>(null)
   const [hover, setHover] = useState<string | null>(null)
   const marks = useMemo(
     () =>
@@ -291,12 +325,28 @@ export default function Community() {
   )
   const crowdOnMap = useMemo(() => (layers.sitting ? crowdMarks(crowd.cities, MAP_CITIES) : []), [layers.sitting, crowd.cities])
   const what = layers.events && layers.groups ? 'both' : layers.events ? 'events' : 'groups'
-  // A city on the map narrows Nearby's lists to it; tapped again, it lets go.
+  // A city tapped on the map: the map turns to it, its photo comes up, and Nearby's lists are its own.
+  const [photoClosed, setPhotoClosed] = useState(false)
   const pickMark = (label: string) => {
     store.setTab('nearby')
-    set({ at: at === label ? null : label, tab: 'nearby', kind: null, view: null })
+    setPhotoClosed(false)
+    set({ at: label, online: null, tab: 'nearby', kind: null, view: null })
+    setSheet(now => (now === 'peek' ? 'half' : now))
+    toTop()
   }
-  const onlineCount = (layers.events ? withinMonths(events.online, today, months).length : 0) + (layers.groups ? groups.online.length : 0)
+  const leaveCity = () => {
+    set({ at: null })
+    toTop()
+  }
+  const atLoc = at && tab === 'nearby' ? CITY_AT.get(at) ?? null : null
+  const mapFocus = useMemo<MapFocus | null>(() => (atLoc ? { lat: atLoc.lat, lng: atLoc.lng, label: atLoc.city } : null), [atLoc])
+  const photo = atLoc && !photoClosed ? cityPhoto(atLoc) : null
+  const online = (layers.events ? withinMonths(events.online, today, months).length : 0) + (layers.groups ? groups.online.length : 0)
+  const foot = useStopSheet({
+    enabled: !wide, frame: frameRef, panel: panelRef, behind: mapRef, top: titleRef, stop: sheet, onStop: setSheet, content: tab,
+  })
+  // The list a tab was left at is another list's place: each opens at its top.
+  useLayoutEffect(() => { listRef.current?.scrollTo({ top: 0 }) }, [tab])
   const sittingName = examKey ? [examName(examKey), sittingLabel(sitting)].filter(Boolean).join(', ') : ''
 
   // ---------------------------------------------------------------- the reader's profile
@@ -373,145 +423,124 @@ export default function Community() {
     : under.kind === 'post' ? feed.posts.find(p => p.id === under.id)?.title
     : null
   const popupBack = under ? { label: underTitle ?? 'Back', onBack: () => setStack(s => s.slice(0, -1)) } : undefined
-  const reach = radiusKm == null ? 'anywhere' : `within ${RADIUS_OPTIONS.find(o => o.km === radiusKm)?.label ?? `${radiusKm.toLocaleString('en-CA')} km`}`
+  const homeCountry = home ? home.country ?? CITIES.find(c => c.label === home.label)?.country ?? null : null
+  const homeCity = home?.label.split(',')[0] ?? ''
+  const nearCount = nearEvents.length + nearGroups.length
 
-  return (
-    <div className={cn(GROUND, 'min-h-dvh lg:grid lg:grid-cols-[minmax(380px,460px)_1fr] lg:grid-rows-[auto_1fr]')} data-testid="community">
-      {/* The top row: the way back to You, the title, Preview. */}
-      <div className="flex items-center gap-2 pb-2 pl-2 pr-5 pt-3 lg:col-start-1 lg:row-start-1 lg:pt-6">
-        <Link
-          to={back.to}
-          state={RESTORE_SCROLL}
-          onClick={back.onLinkClick}
-          aria-label={`Back to ${back.label}`}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          <ChevronLeft className="h-[22px] w-[22px]" strokeWidth={2.5} aria-hidden="true" />
-        </Link>
-        <h1 className="min-w-0 flex-1 truncate text-title font-bold">Community</h1>
-        <span className="rounded-full border-[1.5px] border-border px-2 text-[13px] font-semibold leading-[22px]">Preview</span>
+  const head = (
+    <div className={cn('flex shrink-0 flex-col gap-2.5 px-3 pb-3', wide ? 'pt-4' : 'pt-1')} data-sheet-head>
+      <div role="tablist" aria-label="Show" className="-mx-1 flex min-w-0 gap-1 overflow-x-auto px-1 [scrollbar-width:none]">
+        {HUB_TABS.map(t => (
+          <button key={t.value} type="button" role="tab" aria-selected={t.value === tab} data-sound="tick" onClick={() => chooseTab(t.value)} className={mapTab(t.value === tab)}>
+            {t.label}
+            {t.value === 'following' && followsAnything(counts) && <span className="tabular-nums">{counts.events + counts.groups + counts.people + counts.feeds}</span>}
+          </button>
+        ))}
       </div>
+      {tab === 'nearby' && (
+        <ChipScroll label="On the map" role="group" testId="community-layers">
+          {(Object.keys(LAYER_LABEL) as (keyof Layers)[])
+            .filter(k => k !== 'sitting' || (signedIn && !!examKey))
+            .map(k => (
+              <button key={k} type="button" aria-pressed={layers[k]} onClick={() => chooseLayers(toggleLayer(layers, k))} className={mapChip(layers[k])} data-testid={`community-layer-${k}`}>
+                {k === 'sitting' ? <KindDot colour={PRESENCE} /> : k === 'events' ? <CalendarDays className="h-4 w-4" aria-hidden /> : <Users className="h-4 w-4" aria-hidden />}
+                {LAYER_LABEL[k]}
+              </button>
+            ))}
+          {(online > 0 || onlineOnly) && (
+            <button
+              type="button"
+              aria-pressed={onlineOnly}
+              onClick={() => {
+                set({ online: onlineOnly ? null : '1', at: null })
+                toTop()
+              }}
+              className={mapChip(onlineOnly)}
+              data-testid="community-online-only"
+            >
+              <Video className="h-4 w-4" aria-hidden />
+              Online <span className="tabular-nums">{online}</span>
+            </button>
+          )}
+          {layers.events && (
+            <button type="button" aria-pressed={soon} onClick={() => store.setSoon(!soon)} className={mapChip(soon)} data-testid="community-soon">
+              <CalendarRange className="h-4 w-4" aria-hidden />
+              Next {SOON_MONTHS} months
+            </button>
+          )}
+        </ChipScroll>
+      )}
+      {tab === 'following' && (
+        <ChipScroll label="Following" role="radiogroup" testId="community-follow-kinds" chosen={followKind}>
+          {FOLLOW_KINDS.map(k => (
+            <button
+              key={k.value}
+              type="button"
+              role="radio"
+              aria-checked={k.value === followKind}
+              onClick={() => {
+                set({ kind: k.value, view: null })
+                toTop()
+              }}
+              className={mapChip(k.value === followKind)}
+              data-testid={`community-follow-${k.value}`}
+            >
+              {k.label} <span className="tabular-nums">{counts[k.value]}</span>
+            </button>
+          ))}
+        </ChipScroll>
+      )}
+      {tab === 'feed' && <ChipRow label="Show" options={feedFilterOptions(mine)} value={feedFilter} onChoose={chooseFeedFilter} testId="community-feed-filter" />}
+    </div>
+  )
 
-      {/* The map: under the sheet on a phone, the right of the screen on a wide one. */}
-      <div className="sticky top-0 z-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-dvh lg:self-start">
-        <CommunityMap
-          cities={MAP_CITIES}
-          home={home}
-          radiusKm={radiusKm}
-          marks={marks}
-          what={what}
-          crowd={crowdOnMap}
-          selected={at ?? hover}
-          onPickMark={pickMark}
-          onPickCity={h => chooseHome(h)}
-          controlsClassName="bottom-9 lg:bottom-2.5"
-          className="h-[46dvh] rounded-none border-x-0 border-b-0 sm:h-[46dvh] lg:h-dvh lg:border-y-0 lg:border-l"
-        />
-        <MapEdge
-          sitting={layers.sitting && signedIn && examKey && crowd.total != null ? `${crowd.total} on ${sittingName}` : null}
-          online={tab === 'nearby' ? onlineCount : 0}
-          onOnline={() => {
-            if (at) set({ at: null })
-            window.setTimeout(() => document.getElementById('community-online')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50)
-          }}
-        />
-      </div>
-
-      {/* The sheet: pulled up over the map as the page scrolls. */}
-      <div
-        ref={sheetRef}
-        className="relative z-10 -mt-6 flex min-h-[60dvh] flex-col rounded-t-[28px] border-t border-border bg-ground shadow-[0_-8px_24px_rgba(0,0,0,0.06)] lg:col-start-1 lg:row-start-2 lg:mt-0 lg:rounded-none lg:border-0 lg:shadow-none"
-        data-testid="community-sheet"
-      >
-        <div className="sticky top-0 z-20 rounded-t-[28px] bg-ground lg:rounded-none">
-          <div className="mx-auto mt-2 h-1 w-10 rounded-full bg-border lg:hidden" aria-hidden />
-          <div role="tablist" aria-label="Show" className="flex gap-6 px-5 pt-1" data-pick-slide="none">
-            {HUB_TABS.map(t => {
-              const on = t.value === tab
-              return (
-                <button
-                  key={t.value}
-                  type="button"
-                  role="tab"
-                  aria-selected={on}
-                  data-sound="tick"
-                  onClick={() => chooseTab(t.value)}
-                  className={cn(
-                    'relative h-11 shrink-0 whitespace-nowrap text-[15px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
-                    "after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:rounded-full after:content-['']",
-                    on ? 'font-bold text-foreground after:bg-foreground' : 'font-semibold text-muted-foreground hover:text-foreground',
-                  )}
-                >
-                  {t.label}
-                  {t.value === 'following' && followsAnything(counts) && (
-                    <span className="ml-1.5 tabular-nums text-muted-foreground">{counts.events + counts.groups + counts.people + counts.feeds}</span>
-                  )}
-                </button>
-              )
-            })}
-          </div>
-          <div className="h-px bg-border" aria-hidden />
-        </div>
-
-        <div role="tabpanel" className="flex flex-col gap-6 px-5 pb-10 pt-4">
+  const panel = (
+    <aside ref={panelRef} aria-label="Community list" className={mapPanel(wide)} data-testid="community-sheet" data-sheet={wide ? undefined : sheet} data-no-swipe>
+      {!wide && <SheetHandleButton sheet={sheet} onPress={() => setSheet(s => (s === 'half' ? 'full' : 'half'))} testId="community-sheet-handle" />}
+      {head}
+      <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain" data-sheet-scroll data-testid="community-list">
+        <div role="tabpanel" className="flex flex-col gap-5 px-3 pb-6">
           {tab === 'nearby' && (
             <>
-              <div className="-mx-5 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="group" aria-label="On the map" data-no-swipe data-testid="community-layers">
-                {(Object.keys(LAYER_LABEL) as (keyof Layers)[])
-                  .filter(k => k !== 'sitting' || (signedIn && !!examKey))
-                  .map(k => (
-                    <Toggle key={k} on={layers[k]} onClick={() => chooseLayers(toggleLayer(layers, k))} dot={k === 'sitting' ? PRESENCE : undefined} testId={`community-layer-${k}`}>
-                      {LAYER_LABEL[k]}
-                    </Toggle>
-                  ))}
-                {layers.events && (
-                  <Toggle on={soon} onClick={() => store.setSoon(!soon)} testId="community-soon">
-                    Next {SOON_MONTHS} months
-                  </Toggle>
-                )}
-              </div>
-
-              {home ? (
-                <section className="flex flex-col gap-2" aria-label={`Near ${home.label}`}>
-                  <div className="flex items-end justify-between gap-3">
-                    <CityHeading
-                      title={`Near ${home.label}`}
-                      line={homeGuessed ? 'From your time zone · tap to change' : reach}
-                      onClick={() => setOpen({ kind: 'city' })}
-                    />
-                    {at && (
-                      <button
-                        type="button"
-                        onClick={() => set({ at: null })}
-                        data-testid="community-at"
-                        aria-label={`Showing ${at} only. Show every city`}
-                        className="mb-0.5 inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-foreground pl-3.5 pr-2.5 text-sm font-semibold text-ground"
-                      >
-                        {at}
-                        <X className="h-4 w-4" strokeWidth={2.5} aria-hidden />
+              {onlineOnly ? null : home || at ? (
+                <section className="flex flex-col gap-3" aria-label={at ? `In ${at}` : `Near ${home!.label}`}>
+                  <div className="flex items-center justify-between gap-3 px-1">
+                    <div className="min-w-0">
+                      <h2 className="truncate text-title font-bold leading-tight">{at ?? `Near ${homeCity}`}</h2>
+                      {at ? (
+                        <p className="text-footnote">{nearCount > 0 ? countLine(nearCount, nearEvents.length === 0 ? 'groups' : nearGroups.length === 0 ? 'events' : 'both') : 'Nothing listed here'}</p>
+                      ) : homeGuessed ? (
+                        <p className="text-footnote" data-testid="community-city-guessed">Guessed from your time zone</p>
+                      ) : null}
+                    </div>
+                    {at ? (
+                      <button type="button" onClick={leaveCity} className={mapChip(false)} data-testid="community-at-clear">Every city</button>
+                    ) : (
+                      <button type="button" onClick={() => setOpen({ kind: 'city' })} className={cn(PARAMETER, 'h-11 shrink-0 text-subhead')} data-testid="community-reach" aria-label={`${reachWords(radiusKm)}. Change how far`}>
+                        {reachWords(radiusKm)}
                       </button>
                     )}
                   </div>
-                  {layers.sitting && signedIn && examKey && (
+                  {layers.sitting && signedIn && examKey && !at && (
                     <SittingLine total={crowd.total} exam={sittingName} counted={!!presence.cityKey} onCount={() => setOpen({ kind: 'city' })} />
                   )}
-                  {layers.events && (
+                  {layers.events && (!at || nearEvents.length > 0) && (
                     <SubList
                       title="Events"
                       rows={nearEvents.map(eventRow)}
                       cities={nearEvents.map(n => n.item.location?.city ?? null)}
                       hovering={hovering}
-                      empty={at ? `No event in ${at}${soon ? ' in the next three months' : ''}.` : soon ? 'Nothing in person in the next three months within this distance.' : 'Nothing in person within this distance.'}
+                      empty={soon ? 'Nothing in person in the next three months within this distance.' : 'Nothing in person within this distance.'}
                     />
                   )}
-                  {layers.groups && (
+                  {layers.groups && (!at || nearGroups.length > 0) && (
                     <PagedGroups
                       title="Groups"
                       rows={nearGroups}
-                      pageKey={`community-near-${home.label}-${radiusKm}-${at ?? ''}`}
+                      pageKey={`community-near-${home?.label ?? ''}-${radiusKm}-${at ?? ''}`}
                       row={groupRow}
                       hovering={hovering}
-                      empty={at ? `No group meets in ${at}.` : 'No group within this distance. Tap the city to look farther.'}
+                      empty="No group within this distance. Change how far to look."
                     />
                   )}
                 </section>
@@ -520,21 +549,23 @@ export default function Community() {
               )}
 
               {(onlineEvents.length > 0 || onlineGroups.length > 0) && (
-                <section id="community-online" className="flex scroll-mt-16 flex-col gap-2" aria-label="Online">
-                  <h2 className="flex items-baseline justify-between gap-3 text-[17px] font-bold">
-                    Online
-                    <span className="text-[15px] font-semibold tabular-nums">{onlineEvents.length + onlineGroups.length}</span>
-                  </h2>
-                  {onlineEvents.length > 0 && <ListPanel>{onlineEvents.map(eventRow)}</ListPanel>}
-                  {onlineGroups.length > 0 && <PagedGroups rows={onlineGroups} pageKey="community-online-groups" row={groupRow} empty="" />}
+                <section className="flex flex-col gap-3" aria-label="Online">
+                  <h2 className="px-1 text-title font-bold leading-tight">Online</h2>
+                  {onlineEvents.length > 0 && (
+                    <div className="flex flex-col gap-2">
+                      <SubHeading title="Events" count={onlineEvents.length} />
+                      <ListPanel>{onlineEvents.map(eventRow)}</ListPanel>
+                    </div>
+                  )}
+                  {onlineGroups.length > 0 && <PagedGroups title="Groups" rows={onlineGroups} pageKey="community-online-groups" row={groupRow} empty="" />}
                 </section>
               )}
-              {fartherEvents.length > 0 && (
+              {!onlineOnly && fartherEvents.length > 0 && (
                 <FoldRow title={home ? 'Events farther away' : 'Events in person'} count={fartherEvents.length}>
                   <ListPanel>{fartherEvents.map(eventRow)}</ListPanel>
                 </FoldRow>
               )}
-              {layers.groups && !at && groups.elsewhere.length > 0 && (
+              {!onlineOnly && layers.groups && !at && groups.elsewhere.length > 0 && (
                 <FoldRow title={home ? 'Groups everywhere else' : 'Groups in person and national'} count={groups.elsewhere.length}>
                   <PagedGroups rows={rankGroups(groups.elsewhere, body)} pageKey="community-elsewhere" row={groupRow} empty="" />
                 </FoldRow>
@@ -544,28 +575,6 @@ export default function Community() {
 
           {tab === 'following' && (
             <>
-              <div role="radiogroup" aria-label="Following" className="grid grid-cols-4 gap-2" data-testid="community-follow-kinds">
-                {FOLLOW_KINDS.map(k => {
-                  const on = k.value === followKind
-                  return (
-                    <button
-                      key={k.value}
-                      type="button"
-                      role="radio"
-                      aria-checked={on}
-                      onClick={() => set({ kind: k.value, view: null })}
-                      data-testid={`community-follow-${k.value}`}
-                      className={cn(
-                        'flex flex-col items-start rounded-2xl border-[1.5px] px-3 py-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                        on ? 'border-foreground bg-foreground text-ground' : 'border-border hover:bg-foreground/5',
-                      )}
-                    >
-                      <span className="text-xl font-bold tabular-nums">{counts[k.value]}</span>
-                      <span className="text-sm font-semibold">{k.label}</span>
-                    </button>
-                  )
-                })}
-              </div>
               <FollowingList
                 kind={followKind}
                 view={followView}
@@ -607,10 +616,9 @@ export default function Community() {
                 }
               />
               {moderator && (
-                <Link to="/community/moderate" className={cn(buttonVariants({ variant: 'edge', size: 'lg' }), 'w-full gap-2')} data-testid="community-moderate-link">
-                  <ShieldCheck className="h-4 w-4" strokeWidth={2.5} aria-hidden />
-                  Reports and hidden profiles
-                </Link>
+                <ListPanel>
+                  <ActionRow icon={ShieldCheck} title="Reports and hidden profiles" onClick={() => navigate('/community/moderate')} testId="community-moderate-link" />
+                </ListPanel>
               )}
             </>
           )}
@@ -619,17 +627,17 @@ export default function Community() {
             <>
               <label className="relative block">
                 <span className="sr-only">Search the feed</span>
-                <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2" strokeWidth={2.5} aria-hidden />
+                <Search className="pointer-events-none absolute left-4 top-1/2 h-[18px] w-[18px] -translate-y-1/2" aria-hidden />
                 <input
                   type="search"
                   value={query}
                   onChange={e => set({ q: e.target.value || null })}
+                  onFocus={() => setSheet('full')}
                   placeholder="Search posts, episodes and videos"
                   data-testid="community-feed-search"
-                  className="h-12 w-full rounded-full border-[1.5px] border-border bg-ground pl-10 pr-4 text-base text-foreground placeholder:text-foreground/60 focus-visible:border-foreground focus-visible:outline-none"
+                  className={MAP_SEARCH}
                 />
               </label>
-              <ChipRow label="Show" options={feedFilterOptions(mine)} value={feedFilter} onChoose={chooseFeedFilter} testId="community-feed-filter" />
               <FeedList
                 entries={entries}
                 pageKey={`community-feed-${feedFilter}-${query}`}
@@ -641,14 +649,60 @@ export default function Community() {
                 feeds={media.feeds}
                 onOpen={e => setOpen(e.kind === 'post' ? { kind: 'post', id: e.post.id } : { kind: 'media', id: e.item.id })}
               />
-              <a href={FEED_SOURCES.reddit.home} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: 'edge', size: 'lg' }), 'w-full gap-2')}>
-                More on {FEED_SOURCES.reddit.name}
-                <ExternalLink className="h-4 w-4" strokeWidth={2.5} aria-hidden />
-              </a>
+              <ListPanel>
+                <ActionRow icon={MessagesSquare} title={`More on ${FEED_SOURCES.reddit.name}`} href={FEED_SOURCES.reddit.home} />
+              </ListPanel>
             </>
           )}
         </div>
       </div>
+    </aside>
+  )
+
+  return (
+    <div ref={frameRef} className={cn(MAP_FRAME, family.className)} style={{ ...family.style, bottom: 'var(--place-bar-height, 0px)' }} data-testid="community">
+      {/* On a phone the globe is the whole screen, under the sheet; what floats over its foot stands on the sheet's edge (`--sheet-foot`). */}
+      <div ref={mapRef} className={MAP_BEHIND}>
+        <CommunityMap
+          cities={MAP_CITIES}
+          home={home}
+          radiusKm={radiusKm}
+          marks={marks}
+          what={what}
+          crowd={crowdOnMap}
+          selected={at ?? hover}
+          onPickMark={pickMark}
+          onPickCity={h => chooseHome(h)}
+          focus={mapFocus}
+          onClearFocus={leaveCity}
+          card={photo && at ? { content: <CityPhotoCard key={at} photo={photo} credit={photoCredit(photo)} city={at} onClose={() => setPhotoClosed(true)} testId="community-city-photo" />, top: wide ? 16 : 106, maxWidth: wide ? 340 : 440 } : null}
+          foot={foot}
+          controlsClassName="bottom-[calc(var(--sheet-foot,0px)+10px)]"
+          backClassName={wide ? undefined : 'left-5 top-[calc(max(12px,env(safe-area-inset-top))+48px)] h-10 text-[15px]'}
+          glass
+          className="h-full rounded-none border-0 sm:h-full"
+        />
+
+        {/* Top left, over the globe: the way back and the title, then the reader's city. While the globe is on one city its own Back takes the city's place on a phone, and stands above the title on a wide screen. */}
+        <div className={cn('pointer-events-none absolute left-0 top-0 flex flex-col items-start gap-1 px-5', mapFocus && wide ? 'pt-[max(56px,calc(env(safe-area-inset-top)+44px))]' : 'pt-[max(12px,env(safe-area-inset-top))]')}>
+          <div ref={titleRef} className="pointer-events-auto flex items-center gap-1">
+            <HeaderBack back={back} restoreScroll testId="community-back" />
+            <h1 className="text-figure font-bold leading-none">Community</h1>
+            <span className={cn(COVER_GLASS, 'ml-1.5 rounded-full px-2 text-footnote font-semibold leading-[22px]')}>Preview</span>
+          </div>
+          <MapCityButton city={home?.label ?? null} country={homeCountry} onClick={() => setOpen({ kind: 'city' })} className={mapFocus && !wide ? 'invisible' : undefined} testId="community-city-button" />
+        </div>
+
+        {/* On the globe: how many readers are on the reader's own sitting, and what a blue dot is. */}
+        {layers.sitting && signedIn && examKey && crowd.total != null && (
+          <span className="pointer-events-none absolute bottom-[calc(var(--sheet-foot,0px)+12px)] left-4 flex items-center gap-1.5 whitespace-nowrap text-sm font-medium" data-testid="community-sitting-total">
+            <KindDot colour={PRESENCE} />
+            {crowd.total} on {sittingName}
+          </span>
+        )}
+      </div>
+
+      {panel}
 
       {open?.kind === 'city' && (
         <CitySheet
@@ -783,36 +837,10 @@ export default function Community() {
 
 // ---------------------------------------------------------------- pieces
 
-/** What sits on the map's lower edge: the readers on the sitting, and the way to what is online. */
-function MapEdge({ sitting, online, onOnline }: { sitting: string | null; online: number; onOnline: () => void }) {
-  if (!sitting && !online) return null
-  return (
-    <div className="pointer-events-none absolute bottom-9 left-2.5 flex flex-col items-start gap-2 lg:bottom-3" data-testid="community-map-edge">
-      {sitting && (
-        <span className="inline-flex h-9 items-center gap-2 rounded-full border-[1.5px] border-foreground bg-background px-3 text-sm font-bold" data-testid="community-sitting-total">
-          <KindDot colour={PRESENCE} />
-          {sitting}
-        </span>
-      )}
-      {online > 0 && (
-        <button
-          type="button"
-          onClick={onOnline}
-          data-testid="community-online-strip"
-          className="pointer-events-auto inline-flex h-9 items-center gap-1.5 rounded-full border-[1.5px] border-foreground bg-background px-3 text-sm font-bold hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          {online} online
-          <ChevronRight className="h-4 w-4" strokeWidth={2.5} aria-hidden />
-        </button>
-      )}
-    </div>
-  )
-}
-
 /** The readers on the reader's sitting, under the city: how many, or how to be counted. */
 function SittingLine({ total, exam, counted, onCount }: { total: number | null; exam: string; counted: boolean; onCount: () => void }) {
   return (
-    <div className="flex items-center gap-2.5 rounded-[18px] border border-border px-4 py-3 text-[15px]" data-testid="community-sitting-line">
+    <div className={cn(OUTLINE_TILE, 'flex items-center gap-2.5 px-4 py-3 text-subhead')} data-testid="community-sitting-line">
       <KindDot colour={PRESENCE} />
       <span className="min-w-0 flex-1">
         {total != null ? (
@@ -832,48 +860,9 @@ function SittingLine({ total, exam, counted, onCount }: { total: number | null; 
   )
 }
 
-/** A filter that is on or off, as a chip. */
-function Toggle({ on, onClick, dot, testId, children }: { on: boolean; onClick: () => void; dot?: string; testId: string; children: ReactNode }) {
-  return (
-    <button
-      type="button"
-      aria-pressed={on}
-      onClick={onClick}
-      data-testid={testId}
-      className={cn(
-        'inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border-[1.5px] px-3.5 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-        on ? 'border-foreground bg-foreground text-ground' : 'border-border',
-      )}
-    >
-      {dot && <KindDot colour={dot} />}
-      {children}
-    </button>
-  )
-}
-
-/** The Near heading as the city's button: the place, a chevron, and a line under it. */
-function CityHeading({ title, line, onClick }: { title: string; line: string; onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      data-testid="community-city-button"
-      aria-label={`${title}, ${line}. Change the city`}
-      className="group -ml-1 min-w-0 rounded-xl px-1 py-0.5 text-left hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-    >
-      <h2 className="flex min-w-0 items-center gap-1 text-[17px] font-bold">
-        <MapPin className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden />
-        <span className="truncate">{title}</span>
-        <ChevronDown className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden />
-      </h2>
-      <p className="text-[15px] font-semibold">{line}</p>
-    </button>
-  )
-}
-
 function SubHeading({ title, count }: { title: string; count: number }) {
   return (
-    <h3 className="mt-2 flex items-baseline justify-between text-[15px] font-bold">
+    <h3 className="flex items-baseline gap-1.5 px-1 text-subhead font-bold">
       {title}
       <span className="font-semibold tabular-nums">{count}</span>
     </h3>
@@ -935,7 +924,7 @@ function Followed({ label, onStop, leadingInset = false, children }: { label: st
     <div
       className={cn(
         'relative flex items-stretch [&>*:first-child]:min-w-0 [&>*:first-child]:flex-1 [&>*:first-child]:before:hidden',
-        "before:pointer-events-none before:absolute before:right-0 before:top-0 before:h-px before:bg-border before:content-['']",
+        ROW_LINE,
         leadingInset ? 'before:left-[76px]' : 'before:left-4',
       )}
     >
@@ -983,23 +972,18 @@ function FollowingList(props: {
   if (kind === 'events') {
     return (
       <section className="flex flex-col gap-3" aria-label="Events you follow">
-        <div role="radiogroup" aria-label="Show as" className="grid grid-cols-2 gap-1.5" data-testid="community-follow-view">
-          {(['list', 'month'] as const).map(v => (
-            <button
-              key={v}
-              type="button"
-              role="radio"
-              aria-checked={props.view === v}
-              onClick={() => props.onView(v)}
-              className={cn(
-                'inline-flex h-10 items-center justify-center gap-2 rounded-full border-[1.5px] text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                props.view === v ? 'border-foreground bg-foreground text-ground' : 'border-border',
-              )}
-            >
-              {v === 'list' ? <List className="h-4 w-4" strokeWidth={2.5} aria-hidden /> : <CalendarDays className="h-4 w-4" strokeWidth={2.5} aria-hidden />}
-              {v === 'list' ? 'List' : 'Month'}
-            </button>
-          ))}
+        <div data-testid="community-follow-view">
+          <SegmentedControl
+            label="Show as"
+            value={props.view}
+            onChange={props.onView}
+            size="md"
+            className="surface-card rounded-full p-1"
+            options={[
+              { value: 'list', label: <><List className="h-4 w-4" strokeWidth={2.5} aria-hidden />List</>, ariaLabel: 'List' },
+              { value: 'month', label: <><CalendarDays className="h-4 w-4" strokeWidth={2.5} aria-hidden />Month</>, ariaLabel: 'Month' },
+            ]}
+          />
         </div>
         {props.view === 'month' ? (
           props.month
@@ -1012,7 +996,7 @@ function FollowingList(props: {
                 </Followed>
               ))}
             </ListPanel>
-            <p className="text-sm leading-normal">The events you replied Going or Interested to, and the meetings of the groups you follow.</p>
+            <p className="px-1 text-footnote leading-normal">The events you replied Going or Interested to, and the meetings of the groups you follow.</p>
           </>
         ) : (
           <EmptyAction action="Find events nearby" onAction={props.onFindNearby}>
@@ -1065,8 +1049,8 @@ function FollowingList(props: {
                 >
                   <ReaderAvatar avatar={r.avatar} size={48} />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-base font-semibold">{r.handle}</span>
-                    <span className="block truncate text-sm font-medium">
+                    <span className="block truncate text-body font-semibold leading-snug">{r.handle}</span>
+                    <span className="block truncate text-footnote">
                       {[r.examKey ? examName(r.examKey) : null, sittingLabel(r.sitting), r.city].filter(Boolean).join(' · ') || 'Shows no details'}
                     </span>
                   </span>
@@ -1078,10 +1062,9 @@ function FollowingList(props: {
         ) : (
           <Empty>No one yet. Open a reader from the faces on an event or a group, and follow them from their profile.</Empty>
         )}
-        <button type="button" onClick={props.onProfile} className={cn(buttonVariants({ variant: 'edge', size: 'lg' }), 'w-full gap-2')} data-testid="community-own-profile">
-          <UserRound className="h-4 w-4" strokeWidth={2.5} aria-hidden />
-          {props.profileLive ? 'Your profile' : 'Set up your profile'}
-        </button>
+        <ListPanel>
+          <ActionRow icon={UserRound} title={props.profileLive ? 'Your profile' : 'Set up your profile'} onClick={props.onProfile} testId="community-own-profile" />
+        </ListPanel>
       </div>
     )
   }
@@ -1099,15 +1082,15 @@ function FollowingList(props: {
               className="relative flex w-full items-center gap-3 py-3 pl-4 pr-3 text-left hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
             >
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-base font-semibold">{f.title}</span>
-                <span className="block text-sm font-medium">{FEED_KIND_WORD[f.kind]}</span>
+                <span className="block truncate text-body font-semibold leading-snug">{f.title}</span>
+                <span className="block text-footnote">{FEED_KIND_WORD[f.kind]}</span>
               </span>
               <ExternalLink className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden />
             </a>
           </Followed>
         ))}
       </ListPanel>
-      <p className="text-sm leading-normal">Their new episodes, videos and articles are in the Feed under Your exams.</p>
+      <p className="px-1 text-footnote leading-normal">Their new episodes, videos and articles are in the Feed under Your exams.</p>
     </>
   ) : (
     <EmptyAction action="Find podcasts and videos" onAction={props.onFindFeeds}>
@@ -1170,10 +1153,10 @@ function FeedList({
 /** Asked where no city can be guessed and none has been chosen. */
 function AskCity({ onChoose }: { onChoose: () => void }) {
   return (
-    <section className="flex flex-col gap-3 surface-card corner-card rounded-[22px] p-5" data-testid="community-ask-city">
-      <h2 className="text-xl font-bold">Where are you?</h2>
+    <section className={cn(OUTLINE_CARD, 'flex flex-col gap-3 p-5')} data-testid="community-ask-city">
+      <h2 className="text-title font-bold leading-tight">Where are you?</h2>
       <p className="text-[15px] leading-normal">Events and groups are sorted by how far they are from your city. Choose one here, or tap a city on the globe.</p>
-      <button type="button" onClick={onChoose} data-testid="community-city-button" className={cn(buttonVariants({ size: 'main' }), 'w-full')}>
+      <button type="button" onClick={onChoose} data-testid="community-ask-city-choose" className={cn(buttonVariants({ size: 'main' }), 'w-full')}>
         Choose a city
       </button>
     </section>
@@ -1189,7 +1172,7 @@ function FoldRow({ title, count, children }: { title: string; count: number; chi
         type="button"
         aria-expanded={unfolded}
         onClick={() => setUnfolded(u => !u)}
-        className="flex h-[52px] w-full items-center justify-between rounded-[18px] border border-border px-4 text-base font-bold hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className={cn(OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, 'flex h-14 w-full items-center justify-between px-4 text-body font-semibold')}
       >
         {title}
         <span className="flex items-center gap-1.5 text-[15px] font-semibold tabular-nums">
@@ -1203,7 +1186,7 @@ function FoldRow({ title, count, children }: { title: string; count: number; chi
 }
 
 function Empty({ children }: { children: ReactNode }) {
-  return <p className="text-[15px] leading-normal">{children}</p>
+  return <p className="px-1 text-subhead leading-normal">{children}</p>
 }
 
 function EmptyAction({ action, onAction, children }: { action: string; onAction: () => void; children: ReactNode }) {
@@ -1217,20 +1200,8 @@ function EmptyAction({ action, onAction, children }: { action: string; onAction:
   )
 }
 
-/** A row of filter chips, one chosen, scrolling sideways on a phone. */
-function ChipRow<V extends string>({
-  label,
-  options,
-  value,
-  onChoose,
-  testId,
-}: {
-  label: string
-  options: readonly { value: V; label: string; count?: number; colour?: string }[]
-  value: V
-  onChoose: (v: V) => void
-  testId?: string
-}) {
+/** A row of chips that scrolls sideways when it is longer than the sheet, the chosen one brought into view. */
+function ChipScroll({ label, role, testId, chosen, children }: { label: string; role: 'group' | 'radiogroup'; testId?: string; chosen?: string; children: ReactNode }) {
   const row = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const on = row.current?.querySelector<HTMLElement>('[aria-checked="true"]')
@@ -1239,9 +1210,24 @@ function ChipRow<V extends string>({
     const a = on.getBoundingClientRect()
     const b = box.getBoundingClientRect()
     box.scrollLeft += a.left + a.width / 2 - (b.left + b.width / 2)
-  }, [value])
+  }, [chosen])
   return (
-    <div ref={row} role="radiogroup" aria-label={label} className="-mx-5 -mb-2 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" data-no-swipe data-testid={testId}>
+    <div ref={row} role={role} aria-label={label} className="-mx-3 flex gap-2 overflow-x-auto px-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" data-no-swipe data-testid={testId}>
+      {children}
+    </div>
+  )
+}
+
+/** Filter chips, one chosen. */
+function ChipRow<V extends string>({ label, options, value, onChoose, testId }: {
+  label: string
+  options: readonly { value: V; label: string; count?: number; colour?: string }[]
+  value: V
+  onChoose: (v: V) => void
+  testId?: string
+}) {
+  return (
+    <ChipScroll label={label} role="radiogroup" testId={testId} chosen={value}>
       {options.map(o => {
         const on = o.value === value
         return (
@@ -1251,17 +1237,14 @@ function ChipRow<V extends string>({
             role="radio"
             aria-checked={on}
             onClick={() => onChoose(o.value)}
-            className={cn(
-              'inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-full border-[1.5px] px-3.5 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-              on ? 'border-foreground bg-foreground text-ground' : 'border-border',
-            )}
+            className={mapChip(on)}
           >
-            {o.colour && <KindDot colour={o.colour} className="mr-1.5" />}
+            {o.colour && <KindDot colour={o.colour} />}
             {o.label}
-            {o.count !== undefined && <span className={cn('ml-1.5 tabular-nums', on ? 'opacity-70' : 'text-muted-foreground')}>{o.count}</span>}
+            {o.count !== undefined && <span className="tabular-nums">{o.count}</span>}
           </button>
         )
       })}
-    </div>
+    </ChipScroll>
   )
 }

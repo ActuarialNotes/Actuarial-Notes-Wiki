@@ -66,6 +66,10 @@ paths:
   Resources' and Add cards' this-exam / all switch. A reader with no exams sees one **Add an exam** row
   (`AddExamPanel`, opening the switcher) on Today, Study Guides and Practice, never the inline flow.
 
+- **A Beta exam is disclosed before it is added** (`BetaExamScreen.tsx`): picked in `AddExamFlow`,
+  from the list, a region or a visited page, it fills the screen with the Beta popup's own words
+  (`BetaExamDetails`) until **I understand** is pressed. Every spec that adds a Beta exam presses it.
+
 - **An added exam's cover fills the screen** (`ExamAddedCover.tsx`, style guide §14.6). `AddExamFlow`
   awaits `useExamAdded().play` after the exam is saved: it resolves with the reader's choice,
   `plan` or `stay`, and the flow changes what is underneath. The store resolves `stay` by itself if

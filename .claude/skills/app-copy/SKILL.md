@@ -71,6 +71,7 @@ One thing, one name. Use these exactly.
 | The one exam every place opens on | the **exam in focus** in docs and code; on screen it is never named: the control shows the exam ("Exam P") and the sheet is **Your exams** | active exam, current exam, selected exam |
 | Taking an exam on | **Add an exam** (the screen and the row), **Add Exam P** (the button for one exam); an exam on the list is **Added** | Track, Follow, Enrol, Start studying |
 | An exam just added, over its cover | **Exam P is added**, with **Generate study plan** (Pro's; shown with the Pro tag and disabled without it) and **Stay here** | Continue, Go to Today, Create plan, Not now |
+| Before adding a Beta exam | **This exam is in Beta**, with **I understand** (the maintainer's words) | Accept, Agree, Got it, Continue |
 | The date question | **When is your exam?**, with **Another date** and **Not sure yet** | Target date, Sitting, Exam window (as the question) |
 | Every exam, on Resources and the Store | **All exams**, beside the exam's own name on one switch | Everything, Any exam, All |
 | The sheet's Edit actions | **Change date**, **Mark as passed**, **Remove** | Delete, Complete, Archive |

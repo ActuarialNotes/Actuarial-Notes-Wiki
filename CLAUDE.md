@@ -38,6 +38,7 @@ Keystrokes/                     calculator keys for worked examples and question
 Media/                          images; Media/Figures is generated
 Updates/                        the weekly public posts
 .verify/  .syllabus/  .osfi/    fact-check logs; extracted syllabi; OSFI filings
+.routines/                      recurring work, one file each, and the log of runs (`/daily`)
 scripts/                        Python tools for the vault (tests: scripts/test_*.py)
 simulations/                    the simulated learner and the answerability check
 docs/                           design docs and plans; docs/roadmap.md is the one roadmap
@@ -149,6 +150,7 @@ Rules are in `.claude/rules/`, docs in `docs/` (named without `.md`). Bold is th
 | AI connector (MCP) and its skill | `ai-connector` | **ai-connector** |
 | SEO | `seo` | **seo** |
 | Calculator keys | `calculator` | **calculator** |
+| Routines and `/daily` | `routines` | **routines** |
 | Build, virtual modules, tests, env vars | `build-tests` | |
 | Feature flags, Research tab | `feature-flags` | **research-ai-disabled** |
 | Supabase, workflows in CI, deployment | `backend` | |

@@ -29,6 +29,9 @@ on:
       - 'scripts/**'
       - 'CLAUDE.md'
       - '.claude/rules/**'
+      - '.claude/commands/daily.md'
+      - '.routines/**'
+      - 'docs/routines.md'
       - '.github/workflows/verify-check.yml'
   push:
     branches: [main]
@@ -45,6 +48,9 @@ on:
       - 'scripts/**'
       - 'CLAUDE.md'
       - '.claude/rules/**'
+      - '.claude/commands/daily.md'
+      - '.routines/**'
+      - 'docs/routines.md'
       - '.github/workflows/verify-check.yml'
   workflow_dispatch:
 

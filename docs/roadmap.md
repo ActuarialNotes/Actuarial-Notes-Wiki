@@ -474,6 +474,13 @@ order below stands.
   the ones beside it.
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
+- **E14: routines, run by one daily prompt (the maintainer's request, built 2027-01-02).** "Create a
+  system for me to run a daily prompt that then launches the right routines." 41 recurring jobs, one file
+  each in `.routines/`, from every day to once a year and the exam calendar's own dates; `/daily` runs
+  what is due and reports (`routines.md`). The fact check's daily batch keeps D19: it runs because the
+  maintainer typed the prompt, not on a timer. Waiting on the maintainer: `USAGE_REPORT_CONFIG` on the
+  cloud environment, and whether the bug sweep's branch is merged or its scheduled task turned off.
+
 - **X: smooth folds, and no page that moves as it loads (the maintainer's request, built 2027-01-02).**
   "Opening learning objective collapse menus sometimes is glitchy." Everything that unfolds under a
   row now does it with one component, `components/ui/Fold.tsx` (`style-guide.md` §9.2); a question

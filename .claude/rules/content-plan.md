@@ -1,7 +1,7 @@
 ---
 paths:
   - ".syllabus/**"
-  - "scripts/{syllabus_*,publication_readiness,find_concept_gaps,answerability_lib,beta_requirements,vault_links}*"
+  - "scripts/{actuarial_bodies*,syllabus_*,publication_readiness,find_concept_gaps,answerability_lib,beta_requirements,vault_links}*"
   - "simulations/**"
   - "*SOA).md"
   - "*CAS).md"
@@ -79,3 +79,9 @@ paths:
   what is open, and `relocate --exam` re-finds the quotes a page edit reworded (no model; `--apply`
   records only the safe ones, beside the quote they replace). A page edit re-finds its quotes in
   the same PR (content plan §1.2 rule 13).
+
+- `docs/actuarial-bodies.md` — **the world's actuarial bodies and every exam they set** (roadmap C25),
+  built from `scripts/actuarial_bodies.json` by `scripts/actuarial_bodies.py build`. Change the JSON,
+  never the tables. Each body carries the four tests for covering it: open syllabus, open questions,
+  English, and terms that allow the use. No body beyond the SOA, CAS and CIA is covered, and none
+  starts before decision D65.

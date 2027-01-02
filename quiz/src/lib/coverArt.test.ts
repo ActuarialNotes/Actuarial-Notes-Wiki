@@ -1,11 +1,14 @@
 import { describe, it, expect } from 'vitest'
-import { COVER_ART_SIZE, COVER_MOTIFS, coverArt, coverMotifFor, isCoverMotif } from './coverArt'
+import { COVER_ART_SIZE, COVER_MOTIFS, COVER_MOVES, coverArt, coverMotifFor, isCoverMotif } from './coverArt'
 
 const numbers = (d: string) => d.match(/-?\d+(\.\d+)?/g)!.map(Number)
 
 describe('cover art', () => {
-  it('has ten motifs', () => {
-    expect(COVER_MOTIFS).toEqual(['squeeze', 'storm', 'weave', 'rings', 'dunes', 'fan', 'petals', 'horizon', 'cascade', 'bell'])
+  it('has twenty motifs', () => {
+    expect(COVER_MOTIFS).toEqual([
+      'squeeze', 'storm', 'weave', 'rings', 'dunes', 'fan', 'petals', 'horizon', 'cascade', 'bell',
+      'drift', 'orbit', 'nest', 'tumble', 'stream', 'chevron', 'curtain', 'crest', 'survival', 'saddle',
+    ])
     expect(isCoverMotif('bell')).toBe(true)
     expect(isCoverMotif('chart')).toBe(false)
   })
@@ -53,6 +56,19 @@ describe('cover art', () => {
     }
   })
 
+  it('leaves no hole in the middle of a design that grows from a point', () => {
+    // The ground showed through as a dot at the centre of the cover (a white one in the light theme).
+    for (const motif of ['rings', 'petals', 'orbit', 'tumble', 'nest'] as const) {
+      const first = numbers(coverArt('Exam P', motif, 221).lines.split('M')[1])
+      const xs = first.filter((_, i) => i % 2 === 0)
+      const ys = first.filter((_, i) => i % 2 === 1)
+      expect(Math.max(...xs) - Math.min(...xs)).toBeLessThan(1)
+      expect(Math.max(...ys) - Math.min(...ys)).toBeLessThan(1)
+    }
+    const starts = new Set(coverArt('Exam P', 'storm', 221).bands.map(band => band.d.match(/^M(-?[\d.]+ -?[\d.]+)/)![1]))
+    expect(starts.size).toBe(1)
+  })
+
   it('keeps every band within 26 degrees of the hue, round the wheel', () => {
     for (const hue of [0, 10, 221, 350]) {
       for (const band of coverArt('Exam 9', 'rings', hue).bands) {
@@ -61,6 +77,67 @@ describe('cover art', () => {
         expect(away).toBeLessThanOrEqual(26.05)
       }
     }
+  })
+
+  it('is light enough on white for black text over any band, at any hue', () => {
+    // `CoverArt` draws the bands at 60% in the light theme: mixed
+    // with white in sRGB, as the browser does it.
+    const channel = (v: number) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
+    for (let hue = 0; hue < 360; hue += 10) {
+      for (const band of coverArt('Exam P', 'horizon', hue).bands) {
+        const [h, sat, light] = numbers(band.fill)
+        const a = (sat / 100) * Math.min(light / 100, 1 - light / 100)
+        const rgb = [0, 8, 4].map(n => {
+          const k = (n + h / 30) % 12
+          return channel(0.4 + 0.6 * (light / 100 - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))))
+        })
+        expect(0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2] + 0.05).toBeGreaterThan(4.5 * 0.05)
+      }
+    }
+  })
+
+  it('gives every design a way of arriving, and uses all six', () => {
+    expect(Object.keys(COVER_MOVES).sort()).toEqual([...COVER_MOTIFS].sort())
+    expect([...new Set(Object.values(COVER_MOVES))].sort()).toEqual(['drop', 'grow', 'open', 'rise', 'spin', 'sweep'])
+    for (const motif of COVER_MOTIFS) {
+      const art = coverArt('Exam P', motif, 221)
+      expect(art.move).toBe(COVER_MOVES[motif])
+      expect([1, -1]).toContain(art.turn)
+    }
+  })
+
+  it('grows, turns and opens a design about a point of its own picture', () => {
+    for (const motif of COVER_MOTIFS) {
+      for (const seed of ['Exam P', 'Exam FM', 'Workflows', 'CAS-9', '']) {
+        const art = coverArt(seed, motif, 221)
+        if (art.move === 'grow' || art.move === 'spin') {
+          const [x, y] = art.origin
+          expect(x).toBeGreaterThan(0)
+          expect(x).toBeLessThan(COVER_ART_SIZE)
+          expect(y).toBeGreaterThan(0)
+          expect(y).toBeLessThan(COVER_ART_SIZE)
+        }
+        // What grows from a point starts at it: the first edge is that point.
+        if (['rings', 'petals', 'orbit', 'tumble', 'nest'].includes(motif)) {
+          const [x, y] = numbers(art.lines.split('M')[1])
+          expect(Math.abs(x - art.origin[0])).toBeLessThanOrEqual(1)
+          expect(Math.abs(y - art.origin[1])).toBeLessThanOrEqual(1)
+        }
+      }
+    }
+  })
+
+  it('opens the fan from the corner it is drawn from, turning the way that corner needs', () => {
+    const sides = new Set<number>()
+    for (let i = 0; i < 40; i++) {
+      const art = coverArt(`name ${i}`, 'fan', 221)
+      // Its first ray leaves the corner: the band starts within 80 of the origin.
+      const [x, y] = numbers(art.bands[0].d)
+      expect(Math.hypot(x - art.origin[0], y - art.origin[1])).toBeLessThan(80)
+      expect(art.turn).toBe(art.origin[0] < COVER_ART_SIZE / 2 ? 1 : -1)
+      sides.add(art.turn)
+    }
+    expect(sides.size).toBe(2)
   })
 
   it('picks a motif for a name, the same one each time, and uses them all', () => {

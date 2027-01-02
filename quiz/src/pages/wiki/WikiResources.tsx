@@ -5,7 +5,6 @@ import { useOwnPageSearch } from '@/stores/pageSearch'
 import { MultiSelectDropdown } from '@/components/MultiSelectDropdown'
 import { useWikiPage } from '@/hooks/useWikiPage'
 import { useBack } from '@/hooks/useBack'
-import { useIsMobile } from '@/hooks/useIsMobile'
 import { HeaderBack } from '@/components/nav/Places'
 import { PlaceCover } from '@/components/nav/PlaceCover'
 import { LEARN_HOME_ONLY } from '@/lib/navTrail'
@@ -106,21 +105,12 @@ function ResourceShelfCard({
 }
 
 /**
- * The page's top, as Study Guides': on a phone the cover, with the way back, the
- * exam and the title on it; on a wide screen the title, with the way back beside
- * it. The way back always leads to Study Guides, Learn's home.
+ * The page's top, as Study Guides': the cover, with the way back and the title on
+ * it, and the exam too on a phone. The way back always leads to Study Guides, Learn's home.
  */
 function ResourcesHeader() {
-  const phone = useIsMobile(1023)
   const back = useBack({ to: '/wiki', label: 'Study Guides' }, LEARN_HOME_ONLY)
-  const arrow = <HeaderBack back={back} restoreScroll testId="resources-back" />
-  if (phone) return <PlaceCover title="Resources" className="-mt-8" back={arrow} />
-  return (
-    <header className="flex items-center gap-1">
-      {arrow}
-      <h1 className="truncate text-display font-bold tracking-tight">Resources</h1>
-    </header>
-  )
+  return <PlaceCover title="Resources" className="max-lg:-mt-8" back={<HeaderBack back={back} restoreScroll testId="resources-back" />} />
 }
 
 /**

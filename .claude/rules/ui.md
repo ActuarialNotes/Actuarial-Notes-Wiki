@@ -65,8 +65,8 @@ paths:
   outline on paper, so use them and never ask which screen you are on; the names are from when
   they were outlines. `bg-ground` inside a card is a grey well. Text is black (white in dark)
   everywhere. The pieces: `components/ui/Cover.tsx` (the art is `lib/coverArt.ts`),
-  `components/nav/PlaceCover.tsx` (the short cover Practice, Learn's home and Apply open on, on
-  a phone; `useExamFamily()` gives a screen's root the exam in focus's colour),
+  `components/nav/PlaceCover.tsx` (the short cover Practice, Learn's home and Apply open on: edge to
+  edge on a phone, a card in the column on a wide screen; `useExamFamily()` gives a screen's root the exam in focus's colour),
   `lib/familyColor.ts` (`FAMILY`, `familyStyle(hue)`), `components/ui/IconTile.tsx` (solid on a
   place's card, soft on a row) and `components/ui/FilledCard.tsx` with
   `components/today/todayLook.ts` (Today's, the same surface). Workflows colours by practice

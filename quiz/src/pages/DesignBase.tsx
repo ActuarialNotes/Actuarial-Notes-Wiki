@@ -14,7 +14,7 @@ import { ExamLogo } from '@/components/ExamLogo'
 import { LevelSquare, LevelSquareKey, LevelSquares } from '@/components/LevelSquare'
 import { ProBadge } from '@/components/ProBadge'
 import { Button } from '@/components/ui/button'
-import { COVER_ACTION, COVER_GLASS, Cover, CoverArt, CoverStrip } from '@/components/ui/Cover'
+import { COVER_ACTION, COVER_GLASS, COVER_GROUND, Cover, CoverArt, CoverStrip } from '@/components/ui/Cover'
 import { FAMILY_CHIP, FILLED_CARD_PRESSABLE, FILLED_ROW, FilledCard, SHELF_GROUND } from '@/components/ui/FilledCard'
 import { IconTile } from '@/components/ui/IconTile'
 import { GROUND, OUTLINE_ROW_RULE, OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, OutlineCard } from '@/components/ui/OutlineCard'
@@ -355,7 +355,7 @@ export default function DesignBase() {
             <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
               {COVER_MOTIFS.map(motif => (
                 <li key={motif} className="flex flex-col gap-1.5">
-                  <span className="relative isolate block aspect-[4/3] overflow-hidden rounded-[18px] bg-black">
+                  <span className={cn(COVER_GROUND, 'relative isolate block aspect-[4/3] overflow-hidden rounded-[18px]')}>
                     <CoverArt seed="Exam P" motif={motif} hue={hue} />
                   </span>
                   <span className="text-sm font-medium">{motif}</span>

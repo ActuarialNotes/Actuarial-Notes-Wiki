@@ -23,6 +23,10 @@ paths:
   through `resolveHubTab`, every event and group has an address (`/community/event|group/<id>`),
   readers on a sitting are counted per city from 5 (`20261220_community_presence.sql`,
   `hooks/useCommunityPresence.ts`), the city is kept on the account (`user_metadata.community_city`).
+  **Since 2027-01-02 it is drawn as Jobs is** (`docs/community.md`, *The look*): the globe behind, the list a
+  panel or a three-stop sheet, filled rows, an icon a detail (`CommunityMeta.tsx`). The frame is shared with
+  Jobs in `components/community/MapScreen.tsx`, so a change there changes both: run both specs
+  (`e2e/community.spec.ts`, `e2e/apply.spec.ts`).
   Some of what follows describes the tabs before that and is kept for its parts. Where actuaries
   gather — r/actuary's newest posts, read live through the
   Arctic Shift archive by `quiz/api/community-feed.js` and shown as posted; upcoming meetings and

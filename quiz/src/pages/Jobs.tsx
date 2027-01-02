@@ -22,8 +22,9 @@
 
 import { Fragment, useContext, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { Bookmark, Home, Building2, ChevronDown, ChevronRight, ExternalLink, Globe2, LocateFixed, MapPin, Search, SlidersHorizontal, Star, X } from 'lucide-react'
+import { Bookmark, Home, Building2, ChevronDown, ChevronRight, ExternalLink, Globe2, LocateFixed, Search, SlidersHorizontal, Star, X } from 'lucide-react'
 import { CommunityMap, type MapFocus, type MapSite } from '@/components/community/CommunityMap'
+import { CityPhotoCard, MAP_BEHIND, MAP_FRAME, MapCityButton, SheetHandleButton, mapChip, mapPanel, mapTab } from '@/components/community/MapScreen'
 import { ExamProgressContext } from '@/contexts/examProgress'
 import { HeaderBack } from '@/components/nav/Places'
 import { JOB_META_LINE, JobMeta, JobMetaIcon, type JobMetaKind } from '@/components/jobs/JobMeta'
@@ -54,7 +55,7 @@ import { useSavedJobs, useSavedJobsSync } from '@/hooks/useSavedJobs'
 import { copyCountry, countryFlag } from '@/lib/copyPlaces'
 import { EXAM_BODIES } from '@/lib/questionPublisher'
 import { wikiRoute } from '@/lib/wikiRoutes'
-import { cityPhoto, photoCredit, postingLogo, type JobCityPhoto } from '@/lib/jobMedia'
+import { cityPhoto, photoCredit, postingLogo } from '@/lib/jobMedia'
 import {
   AREA_LABEL, LEVEL_LABEL, applyPlace, choicesIn, companyCounts, filterCounts, filterJobs, filterLabel, groupPlaces, hostOf, isRemote, jobCities, jobsIn,
   placeCountries, placesCountry, postedLabel, placeInRegion, regionCounts, postingFrom, postingsCount, readJobFilter, tagGroups, visiblePlaces, writeJobFilter, countryWithoutPostings, remoteJobs,
@@ -83,35 +84,6 @@ const MAP_BUTTON = `${COVER_GLASS} inline-flex h-9 w-9 items-center justify-cent
 
 /** An employer with no logo: its initials on a soft tile in the colour of the exam in focus (style guide §14.3). */
 const MONOGRAM = 'bg-family-tint text-family'
-
-/**
- * A city's photo as a card over its badge on the globe, edge to edge, the city
- * named on it and its credit linked to the file on Commons. The map is dragged
- * through it: only the credit and the close button take a touch.
- */
-function CityCard({ photo, city, onClose }: { photo: JobCityPhoto; city: string; onClose: () => void }) {
-  return (
-    <figure className="relative h-full w-full drop-shadow-[0_2px_10px_rgba(0,0,0,0.25)]" data-testid="jobs-city-photo">
-      <span aria-hidden className="absolute -bottom-[6px] left-[var(--card-tail,50%)] h-4 w-4 -translate-x-1/2 rotate-45 rounded-[3px] bg-black" />
-      <div className="relative h-full w-full overflow-hidden rounded-[20px] bg-black">
-        <img src={photo.src} width={photo.width} height={photo.height} alt="" loading="eager" decoding="async" className="h-full w-full object-cover" />
-        <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-black via-black/60 to-transparent px-4 pb-3 pt-12 text-white">
-          <span className="min-w-0 truncate text-[20px] font-bold leading-tight tracking-tight">{city}</span>
-          <a href={photo.file} target="_blank" rel="noopener noreferrer" className="pointer-events-auto line-clamp-2 max-w-[55%] shrink-0 text-right text-[11px] leading-tight text-white/80 underline-offset-2 hover:underline">{photoCredit(photo)}</a>
-        </figcaption>
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close the photo"
-          className="pointer-events-auto absolute right-0 top-0 grid h-11 w-11 place-items-center text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
-          data-testid="jobs-city-photo-close"
-        >
-          <span className="grid h-7 w-7 place-items-center rounded-full bg-black/60"><X className="h-4 w-4" strokeWidth={2.5} aria-hidden /></span>
-        </button>
-      </div>
-    </figure>
-  )
-}
 
 /** A row of the posting's facts: its icon, its label and its value. */
 function Fact({ kind, label, children }: { kind: JobMetaKind; label: string; children: ReactNode }) {
@@ -1033,10 +1005,6 @@ export default function Jobs() {
     : feed.status === 'unavailable' ? 'The postings can’t be read right now.' : ''
   const backLabel = list.tab !== 'all' ? TAB_LABEL[list.tab] : scope ? scope.split(',')[0] : 'Jobs'
 
-  // A chip of the list's head: outlined at rest, solid in the pick when on.
-  const chip = (on: boolean) => inkChip(on, cn('h-10 gap-1.5 whitespace-nowrap', !on && 'border border-border text-foreground'))
-  // A tab: a word at rest, solid when it is the list shown.
-  const tabClass = (on: boolean) => inkChip(on, cn('h-10 px-3.5 text-subhead font-bold', !on && 'text-foreground'))
   // Under Nearest the list is two groups: the reader's city and the towns beside it, then the rest.
   const groups = list.tab === 'all' && !scope && near && sort === 'near' ? splitNearby(paged.shown, r => kmOf(r.job)) : null
   // Under a group's heading a row leaves out "Here": the heading has said it.
@@ -1062,25 +1030,12 @@ export default function Jobs() {
     <aside
       ref={panelRef}
       aria-label="Jobs list"
-      className={wide
-        ? 'flex h-full w-[420px] shrink-0 flex-col border-l border-border bg-ground'
-        : 'absolute inset-x-0 bottom-0 z-10 flex flex-col overflow-hidden rounded-t-[22px] border-t border-border bg-ground shadow-[0_-8px_24px_rgba(0,0,0,0.08)]'}
+      className={mapPanel(wide)}
       data-testid="jobs-panel"
       data-sheet={wide ? undefined : sheet}
       data-no-swipe
     >
-      {!wide && (
-        <button
-          type="button"
-          onClick={() => setSheet(s => (s === 'half' ? 'full' : 'half'))}
-          data-sheet-handle
-          aria-label={sheet === 'full' ? 'Make the list shorter' : 'Make the list taller'}
-          className="flex h-6 w-full shrink-0 touch-none items-center justify-center"
-          data-testid="jobs-sheet-handle"
-        >
-          <span aria-hidden className="h-1.5 w-10 rounded-full bg-foreground/30" />
-        </button>
-      )}
+      {!wide && <SheetHandleButton sheet={sheet} onPress={() => setSheet(s => (s === 'half' ? 'full' : 'half'))} testId="jobs-sheet-handle" />}
       {openJob ? (
         <PostingDetail
           key={openJob.id}
@@ -1103,7 +1058,7 @@ export default function Jobs() {
                   type="button"
                   aria-pressed={!hqTab && list.tab === tab}
                   onClick={() => { setParams(p => jobsTab(p, tab), { replace: true }); toTop() }}
-                  className={tabClass(!hqTab && list.tab === tab)}
+                  className={mapTab(!hqTab && list.tab === tab)}
                   data-testid={`jobs-tab-${tab}`}
                 >
                   {TAB_LABEL[tab]}{(tab === 'all' || tabCount[tab] > 0) && <> <span className="tabular-nums">{tabCount[tab]}</span></>}
@@ -1114,7 +1069,7 @@ export default function Jobs() {
                   type="button"
                   aria-pressed={hqTab}
                   onClick={() => { setParams(p => writeHqLayer(p, 'list'), { replace: true }); toTop() }}
-                  className={tabClass(hqTab)}
+                  className={mapTab(hqTab)}
                   data-testid="jobs-tab-hq"
                 >
                   Head offices{hqs ? <> <span className="tabular-nums">{hqs.length}</span></> : null}
@@ -1125,12 +1080,12 @@ export default function Jobs() {
               <div className="flex items-center justify-between gap-2">
                 <div className="flex min-w-0 gap-2 overflow-x-auto [scrollbar-width:none]">
                   {(remote.length > 0 || list.remote) && (
-                    <button type="button" className={chip(list.remote)} aria-pressed={list.remote} onClick={() => { setList({ remote: !list.remote }); toTop() }} data-testid="jobs-remote">
+                    <button type="button" className={mapChip(list.remote)} aria-pressed={list.remote} onClick={() => { setList({ remote: !list.remote }); toTop() }} data-testid="jobs-remote">
                       <Home className="h-4 w-4" aria-hidden />
                       Remote <span className="tabular-nums">{remote.length}</span>
                     </button>
                   )}
-                  <button type="button" className={chip(filtered)} onClick={() => setOpen('filter')} data-testid="jobs-filter" aria-haspopup="dialog">
+                  <button type="button" className={mapChip(filtered)} onClick={() => setOpen('filter')} data-testid="jobs-filter" aria-haspopup="dialog">
                     <SlidersHorizontal className="h-4 w-4" aria-hidden />
                     {filterLabel(filter)}
                   </button>
@@ -1148,7 +1103,7 @@ export default function Jobs() {
                     <h2 className="truncate text-title font-bold">{scope}</h2>
                     <p className="text-footnote"><JobMeta kind="jobs">{scoped.length} {scoped.length === 1 ? 'actuarial job' : 'actuarial jobs'}</JobMeta></p>
                   </div>
-                  <button type="button" onClick={clearScope} className={chip(false)} data-testid="jobs-scope-clear">Every city</button>
+                  <button type="button" onClick={clearScope} className={mapChip(false)} data-testid="jobs-scope-clear">Every city</button>
                 </div>
               </div>
             )}
@@ -1213,12 +1168,12 @@ export default function Jobs() {
   return (
     <div
       ref={frameRef}
-      className={cn('fixed inset-x-0 top-0 flex bg-ground lg:left-[var(--sidebar-width,0px)]', family.className)}
+      className={cn(MAP_FRAME, family.className)}
       style={{ ...family.style, bottom: 'var(--place-bar-height, 0px)' }}
       data-testid="jobs-map"
     >
       {/* On a phone the globe is the whole screen, under the sheet; what floats over its foot stands on the sheet's edge (`--sheet-foot`). */}
-      <div ref={mapRef} className="absolute inset-0 lg:relative lg:inset-auto lg:min-w-0 lg:flex-1">
+      <div ref={mapRef} className={MAP_BEHIND}>
         <CommunityMap
           cities={cities}
           home={near ? { label: near.label, lat: near.lat, lng: near.lng } : null}
@@ -1227,7 +1182,7 @@ export default function Jobs() {
           onPickMark={pickCity}
           what="jobs"
           focus={focus}
-          card={photo && scope ? { content: <CityCard key={scope} photo={photo} city={scope} onClose={() => setPhotoClosed(true)} />, top: wide ? 16 : 106, maxWidth: wide ? 340 : 440 } : null}
+          card={photo && scope ? { content: <CityPhotoCard key={scope} photo={photo} credit={photoCredit(photo)} city={scope} testId="jobs-city-photo" onClose={() => setPhotoClosed(true)} />, top: wide ? 16 : 106, maxWidth: wide ? 340 : 440 } : null}
           onClearFocus={clearScope}
           onPickCity={home => pickCity(home.label)}
           selected={pointed ?? scope}
@@ -1247,20 +1202,7 @@ export default function Jobs() {
             <HeaderBack back={back} testId="jobs-back" />
             <h1 className="text-figure font-bold leading-none">Jobs</h1>
           </div>
-          <button
-            type="button"
-            onClick={() => setOpen('city')}
-            className={cn(COVER_GLASS, 'pointer-events-auto inline-flex h-10 max-w-[70vw] items-center gap-2 rounded-full pl-3 pr-2.5 text-subhead font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring', focus && !wide && 'invisible')}
-            data-testid="jobs-city"
-            aria-haspopup="dialog"
-            aria-label={near ? `Your city: ${near.label}. Change it` : 'Choose your city'}
-          >
-            {near && nearCountry
-              ? <span aria-hidden className="text-lg leading-none" data-testid="jobs-city-flag">{countryFlag(nearCountry)}</span>
-              : <MapPin className="h-[18px] w-[18px] shrink-0" aria-hidden />}
-            <span className="min-w-0 truncate">{near ? near.label : 'Choose your city'}</span>
-            <ChevronDown className="h-4 w-4 shrink-0" aria-hidden />
-          </button>
+          <MapCityButton city={near?.label ?? null} country={nearCountry} onClick={() => setOpen('city')} className={focus && !wide ? 'invisible' : undefined} testId="jobs-city" />
           {/* The count is not drawn (the tabs carry the numbers); a screen reader still hears it. */}
           <p className="sr-only" aria-live="polite" data-testid="jobs-count">{countLine}</p>
         </div>

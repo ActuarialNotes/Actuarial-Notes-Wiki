@@ -178,15 +178,19 @@ export function postsInLastDay(posts: readonly CommunityPost[], now: Date): numb
   return posts.filter(p => p.createdAt.getTime() >= since).length
 }
 
-/** "u/someone · 2h · 9 comments · Exams"; sorted by Top, the score before the comments. */
-export function postMeta(post: CommunityPost, now: Date, sort: PostSort): string {
+/** One detail of a row: what it is, which picks its icon, and its words. */
+export interface RowDetail<K extends string> {
+  kind: K
+  text: string
+}
+
+/** "u/someone", "2h", "9 comments", "Exams"; sorted by Top, the score before the comments. */
+export function postDetails(post: CommunityPost, now: Date, sort: PostSort): RowDetail<'author' | 'posted' | 'score' | 'comments' | 'flair'>[] {
   return [
-    post.author ? `u/${post.author}` : null,
-    agoLabel(post.createdAt, now),
-    sort === 'top' ? pointsLabel(post.score) : null,
-    commentsLabel(post.comments),
-    post.flair,
+    ...(post.author ? [{ kind: 'author' as const, text: `u/${post.author}` }] : []),
+    { kind: 'posted', text: agoLabel(post.createdAt, now) },
+    ...(sort === 'top' ? [{ kind: 'score' as const, text: pointsLabel(post.score) }] : []),
+    { kind: 'comments', text: commentsLabel(post.comments) },
+    ...(post.flair ? [{ kind: 'flair' as const, text: post.flair }] : []),
   ]
-    .filter(Boolean)
-    .join(' · ')
 }

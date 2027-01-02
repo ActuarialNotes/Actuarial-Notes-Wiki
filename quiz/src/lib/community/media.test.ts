@@ -9,7 +9,7 @@ import {
   resolveMediaSources,
   searchMedia,
   mediaForPlace,
-  mediaMeta,
+  mediaDetails,
   parseMedia,
   placesWithMedia,
   resolveMediaFilter,
@@ -117,7 +117,7 @@ describe('helpers', () => {
     expect(durationLabel(3723)).toBe('1 h 02 min')
   })
   it('writes a row’s line', () => {
-    expect(mediaMeta(m.items[1], m.feeds[0], new Date('2026-12-11T15:00:00Z'))).toBe('SOA Podcasts · 2d · 15 min')
+    expect(mediaDetails(m.items[1], m.feeds[0], new Date('2026-12-11T15:00:00Z')).map(d => d.text).join(' · ')).toBe('SOA Podcasts · 2d · 15 min')
   })
   it('embeds on the privacy-enhanced host', () => {
     expect(youtubeEmbedUrl('N4tGrUJPOuc')).toMatch(/^https:\/\/www\.youtube-nocookie\.com\/embed\/N4tGrUJPOuc\?/)

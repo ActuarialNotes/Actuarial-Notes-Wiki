@@ -34,7 +34,7 @@ paths:
   Applied** (`?list=`, solid in the pick, a count on Saved and Applied only when there is one) and the sort, a label that opens Nearest / For you / Newest (`sortJobs`, `?sort=`). A row's bookmark
   saves it; a row opens the
   posting in the list's place (`?job=<id>`): its logo and title (`lib/jobMedia.ts`: `public/job-logos/`; the city photos,
-  `public/job-photos/` by `scripts/job-city-photos.mjs`, are a card over the city's badge on the globe only, `CityCard`),
+  `public/job-photos/` by `scripts/job-city-photos.mjs`, are a card over the city's badge on the globe only, `CityPhotoCard`; the frame is `components/community/MapScreen.tsx`, shared with Community),
   its facts (never how many exams the reader has to go: removed 2027-01-02, the count was not reliable), and **Apply on <host>** at the foot, after which it asks *Did you apply?*. **Saved and Applied
   are kept on the account** (`lib/jobsSaved.ts`, `hooks/useSavedJobs.ts`, `user_saved_jobs`: one row a
   posting, the later change winning, a removal kept as a record). Each row prints the

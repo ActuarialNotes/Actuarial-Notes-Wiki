@@ -218,7 +218,11 @@ export function SyllabusOverlay({
 }
 
 /** The X at the head of an overlay on Today. */
-export function CloseButton({ onClose }: { onClose: () => void }) {
+export function CloseButton({ onClose, tonal }: {
+  onClose: () => void
+  /** The X on a grey disc, for a popup of filled cards (Analytics). */
+  tonal?: boolean
+}) {
   return (
     <button
       type="button"
@@ -226,7 +230,13 @@ export function CloseButton({ onClose }: { onClose: () => void }) {
       aria-label="Close"
       className="-mr-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
-      <X className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
+      {tonal ? (
+        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-foreground/10">
+          <X className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
+        </span>
+      ) : (
+        <X className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
+      )}
     </button>
   )
 }

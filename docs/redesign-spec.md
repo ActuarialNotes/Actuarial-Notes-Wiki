@@ -308,13 +308,21 @@ day, the slowest, repeat misses and written answers each start one question too.
 layout draws the same question, with an outlined button. Text gives way to marks: the change is an
 arrow, a section's figure sits at the end of its dots, and the pace is two figures on the line.
 
-- **7 days / 30 days / 90 days**, a full-width switch under the title.
+**Drawn as Health draws it (2027-01-02).** The overlay is the grey ground with filled cards, as
+style guide §13.1 has every screen that isn't read: the question, the answers, the sections, the
+pace and the foot rows each have one, with a heading over a card that needs it. The line of large
+red and green dots gave way to a chart, and a section's dots to one bar. Nothing it says changed.
+
+- **7 days / 30 days / 90 days**, a grey track under the question with a raised thumb that slides
+  to the choice (`SegmentedControl`'s `tray`).
 - **The headline:** "2 of 4 right" below the threshold, "62% right" at it, and every answer
-  as a green or red dot, oldest first (one bar past `DOT_LIMIT`, 40).
+  in a bar a day (three days a bar over 90), red missed over green right, under the dates it covers
+  (`components/today/AnswersCard.tsx`, `chartBars`). A finger slid along the bars, a pointer or the
+  arrow keys reads one day in place of the span.
 - **The meter**, below the threshold: "Answer 16 more to see how you're doing by section and
   whether you're on pace." One meter replaces each section's own "N more answers".
-- **By section**, in syllabus order: the exam's weight as the syllabus prints it, the section's
-  answers as dots, "7 of 12 right", the percentage at 8 answers of its own, and **Start here**
+- **By section**, in syllabus order: the share right as a green bar on a grey track, "7/12" or the
+  percentage at 8 answers of its own, "23–30% of the exam" under it, and **Start here**
   on the weaker section once every section is judged. A row opens its learning objectives.
 - **Pace:** "3:20 a question. The exam allows 5:00.", a line with the exam's pace as a dashed
   tick, and On pace or Slow (over 5%).

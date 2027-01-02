@@ -32,7 +32,7 @@ test.beforeEach(async ({ page }) => {
 test('Written answers shows the points kept by kind and command word, and a word opens the parts it lost', async ({ page }) => {
   await page.goto('/dashboard/analytics')
   const overlay = page.getByRole('dialog', { name: 'Analytics' })
-  await overlay.getByRole('group', { name: 'Days' }).getByRole('button', { name: '30 days', exact: true }).click({ timeout: 30_000 })
+  await overlay.getByRole('radiogroup', { name: 'Days' }).getByRole('radio', { name: '30 days', exact: true }).click({ timeout: 30_000 })
   // Written answers is a row at the foot of the main view.
   await overlay.getByRole('button', { name: 'Written answers' }).click()
   const section = overlay.getByTestId('written-answers')

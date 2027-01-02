@@ -13,6 +13,7 @@ import type { Question } from '@/lib/parser'
 import { quizLaunchUrl, storeSelectedIds } from '@/lib/quizBuilder'
 import { formatEstimate } from '@/lib/quizSetup'
 import { timeAllowanceSeconds } from '@/lib/quizTiming'
+import { cn } from '@/lib/utils'
 
 export function FocusQuestionCard({ focus, question, onConcept, onStart, quiet }: {
   focus: FocusQuestion
@@ -51,14 +52,14 @@ export function FocusQuestionCard({ focus, question, onConcept, onStart, quiet }
       </div>
       <p className="text-[17px] leading-normal">{focusReason(focus)}</p>
       <div className="flex items-center gap-2.5 pt-1">
-        <Button variant={quiet ? 'edge' : undefined} size={quiet ? undefined : 'main'} className={quiet ? undefined : 'flex-1'} onClick={start}>
+        <Button variant={quiet ? 'edge' : undefined} size={quiet ? undefined : 'main'} className={quiet ? undefined : 'h-[52px] flex-1 text-[17px]'} onClick={start}>
           Start
         </Button>
         {onConcept && (
           <Button
             variant="edge"
             size={quiet ? undefined : 'main'}
-            className="aspect-square shrink-0 px-0"
+            className={cn('aspect-square shrink-0 px-0', !quiet && 'h-[52px] border-0 bg-foreground/10 hover:bg-foreground/15')}
             aria-label={`Read ${focus.concept}`}
             title={`Read ${focus.concept}`}
             onClick={() => onConcept(focus.concept)}

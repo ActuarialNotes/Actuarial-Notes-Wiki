@@ -7,7 +7,7 @@
 
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 import {
   keptChange, lostParts, namedWords, writtenSummary,
   type GradeRecord, type GroupFilter, type GroupRow, type LostPart, type WrittenSummary,
@@ -20,10 +20,11 @@ import type { Question, SelfGrade } from '@/lib/parser'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { PopupFoot } from '@/components/ui/Popup'
-import { OutlineCard } from '@/components/ui/OutlineCard'
+import { OutlineCard, ROW_CARD } from '@/components/ui/OutlineCard'
 import { MarkdownText } from '@/components/MarkdownText'
+import { BackHeader } from './AnalyticsViews'
 
-const SECTION = 'flex flex-col gap-3.5 border-t border-border pt-6'
+const SECTION = 'flex flex-col gap-5'
 const DASH = '–'
 
 const GRADE_WORD: Record<SelfGrade, string> = { correct: 'Full', partial: 'Partial', incorrect: 'None' }
@@ -61,7 +62,7 @@ function GroupButton({ row, onOpen }: { row: GroupRow; onOpen: () => void }) {
         onClick={onOpen}
         disabled={row.attempts === 0}
         aria-label={rowLabel(row)}
-        className="grid w-full grid-cols-[minmax(0,1fr)_auto_44px_16px] items-center gap-x-3 py-1 text-left disabled:opacity-50"
+        className="grid w-full grid-cols-[minmax(0,1fr)_auto_44px_16px] items-center gap-x-3 py-3 text-left disabled:opacity-50"
       >
         <span className="flex min-w-0 flex-col">
           <span className="truncate text-[15px] font-semibold">{row.label}</span>
@@ -107,16 +108,16 @@ export function WrittenAnswersSection({ rows, questions, today, span, onOpen }: 
             {change ? `, ${change}` : ''}.
           </p>
           <div className="flex flex-col gap-2">
-            <h4 className="text-sm font-semibold">By kind of part</h4>
-            <ul className="flex flex-col gap-2.5">
+            <h4 className="px-1 text-lg font-bold">By kind of part</h4>
+            <ul className={ROW_CARD}>
               {summary.byKind.map(row => (
                 <GroupButton key={row.key} row={row} onOpen={() => onOpen({ kind: row.key as PartKind, label: row.label })} />
               ))}
             </ul>
           </div>
           <div className="flex flex-col gap-2">
-            <h4 className="text-sm font-semibold">By command word</h4>
-            <ul className="flex flex-col gap-2.5">
+            <h4 className="px-1 text-lg font-bold">By command word</h4>
+            <ul className={ROW_CARD}>
               {summary.byWord.map(row => (
                 <GroupButton key={row.key} row={row} onOpen={() => onOpen({ word: row.key, label: row.label })} />
               ))}
@@ -187,12 +188,7 @@ export function WrittenGroupView({ rows, questions, today, span, group, onBack, 
 
   return (
     <div data-testid="written-group" className="flex flex-col gap-5">
-      <div className="flex items-center gap-2">
-        <button type="button" onClick={onBack} aria-label="Back to Analytics" className="-ml-2 rounded-full p-2 hover:bg-muted">
-          <ChevronLeft aria-hidden="true" className="h-5 w-5" />
-        </button>
-        <h3 className="min-w-0 flex-1 text-xl font-bold">{group.label}</h3>
-      </div>
+      <BackHeader title={group.label} onBack={onBack} />
       <p className="text-[15px] leading-normal">
         {parts.length === 0
           ? `Every part here graded in the past ${span} days got full credit.`

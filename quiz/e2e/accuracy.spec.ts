@@ -94,10 +94,10 @@ test('Analytics opens over Today and reads the span: a fraction until 20 answers
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/dashboard/analytics')
   const overlay = page.getByRole('dialog', { name: 'Analytics' })
-  const days = overlay.getByRole('group', { name: 'Days' })
+  const days = overlay.getByRole('radiogroup', { name: 'Days' })
   await expect(days).toBeVisible({ timeout: 30_000 })
-  await days.getByRole('button', { name: '7 days', exact: true }).click()
-  await expect(days.getByRole('button', { name: '7 days', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await days.getByRole('radio', { name: '7 days', exact: true }).click()
+  await expect(days.getByRole('radio', { name: '7 days', exact: true })).toBeChecked()
   // Ten answers in the week: the fraction, and the way to the rest.
   const headline = overlay.getByTestId('analytics-headline')
   await expect(headline.getByText('7 of 10')).toBeVisible({ timeout: 30_000 })
@@ -105,11 +105,19 @@ test('Analytics opens over Today and reads the span: a fraction until 20 answers
   await expect(overlay.getByRole('heading', { name: 'Pace' })).toHaveCount(0)
 
   // Twenty in the month: the percentage, the sections and the pace.
-  await days.getByRole('button', { name: '30 days', exact: true }).click()
+  await days.getByRole('radio', { name: '30 days', exact: true }).click()
   await expect(headline.getByText('50%')).toBeVisible()
   await expect(overlay.getByTestId('analytics-gate')).toHaveCount(0)
   await expect(overlay.getByText('Exam 5:00 a question')).toBeVisible()
   await expect(overlay.getByRole('heading', { name: 'By section' })).toBeVisible()
+  // The arrow keys read one day off the chart; leaving it goes back to the span.
+  const chart = overlay.getByRole('slider', { name: 'Answers by day' })
+  await chart.focus()
+  await page.keyboard.press('ArrowLeft')
+  await expect(chart).toHaveAttribute('aria-valuetext', 'Fri, Oct 30: 4 of 5 right')
+  await expect(headline.getByText('4 of 5')).toBeVisible()
+  await chart.blur()
+  await expect(headline.getByText('50%')).toBeVisible()
   // The calendar is its own overlay now, opened from the debrief's circles.
   await expect(overlay.getByRole('heading', { name: 'Days practised' })).toHaveCount(0)
   await expect(page).toHaveURL(/\/dashboard$/)
@@ -124,9 +132,9 @@ test('Analytics leads with one question, and every figure opens what is behind i
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/dashboard/analytics')
   const overlay = page.getByRole('dialog', { name: 'Analytics' })
-  const days = overlay.getByRole('group', { name: 'Days' })
+  const days = overlay.getByRole('radiogroup', { name: 'Days' })
   await expect(days).toBeVisible({ timeout: 30_000 })
-  await days.getByRole('button', { name: '30 days', exact: true }).click()
+  await days.getByRole('radio', { name: '30 days', exact: true }).click()
 
   // One question leads, above the figures, which are all still here.
   const focus = overlay.getByTestId('focus-question')
@@ -145,6 +153,8 @@ test('Analytics leads with one question, and every figure opens what is behind i
   await overlay.getByRole('button', { name: /^Bonds/ }).click()
   const section = overlay.getByTestId('analytics-section')
   await expect(section.getByRole('heading', { name: 'Learning Objectives' })).toBeVisible()
+  // It opens at its top, however far down the row was.
+  await expect(section.getByRole('button', { name: 'Back to Analytics' })).toBeInViewport()
   await expect(section.getByRole('button', { name: /^Bonds: \d+ of \d+ right/ }).first()).toBeVisible()
   await expect(section.getByRole('button', { name: 'Practice 1 question' })).toBeVisible()
   await page.screenshot({ path: 'test-results/analytics-section.png', fullPage: true })

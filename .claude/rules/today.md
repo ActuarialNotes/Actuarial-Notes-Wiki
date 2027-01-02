@@ -119,6 +119,10 @@ paths:
   a week of decay. The delta is measured between the *rounded* scores so it always agrees with
   the number on screen. See `docs/exam-readiness.md`.
 
+- **Analytics' cards** are `OUTLINE_CARD` / `ROW_CARD` / `ListPanel`, never a hand-made outline. The
+  headline's chart is `components/today/AnswersCard.tsx` over `chartBars`, counted from the same rows
+  as the headline so the two agree. Today's tile keeps its dots (`AnswerMarks`).
+
 - `analyticsSummary.ts` — the Analytics figures' helpers (`dailyColumns`, `formatMarks`, accuracy
   by difficulty) that Today's Analytics overlay draws through `lib/todayAnalytics.ts`. Pure and tested.
 

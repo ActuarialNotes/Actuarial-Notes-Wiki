@@ -1,15 +1,12 @@
 ---
 verification:
   status: verified
-  confidence: medium
-  last_checked: 2026-12-29
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a75acd18251c2e3c446b3577d4b3d381d00dc5cfee2c7cb7130705c39a2bb728
+  content_hash: sha256:07e92789aa7fe900e37a3269f5db36e7424a350fc6980f697b45cb12d18da9d1
   sources:
-    - "Ross, Introduction to Probability Models, Ch. 4 'Markov Chains' (course-hosted copy on the NTNU TMA4265 page; an earlier edition than the 2026 MAS-I outline lists), Ex. 4.7 Bonus Malus system, next state s_i(k), Poisson a_k, P_ij as a sum over k, last column one minus the others, pp.188-189; Prop. 4.3 and Ex. 4.23, average annual premium = sum of pi_j times premium_j, pp.215-217, sha256:9f01ac6c0ef8a6a641de075fe6af109d7215bad8c33734807fd654d4a1ad53e1 — https://arvidn.folk.ntnu.no/TMA4265/Chap%204%20from%20Ross.pdf"
-    - "Niemiec, 'Bonus-Malus Systems as Markov Set-Chains', ASTIN Bulletin 37(1), 2007 (CAS-hosted), §1 p.53 (constant claim frequency gives a homogeneous Markov chain; BMS measures not necessarily monotonic in the claim frequency), sha256:5ca8e5a1c851ba2d6855f29319172d102e4eeee90c2ae1cd1d040b8ff4114fe8 — https://www.casact.org/sites/default/files/database/astin_vol37no1_53.pdf"
-    - "Lemaire & Zi, 'A Comparative Analysis of 30 Bonus-Malus Systems', ASTIN Bulletin 24(2), 1994 (CAS-hosted), p.287 (merit rating in automobile insurance; surcharges for claims, discounts for claim-free years), p.294 (response of the mean stationary premium to claim frequency), p.295 (hunger for bonus; optimal retention below which a claim is not reported), sha256:44976cd13085959f1c41c738cc06163b0999de01beb4411b2f6d5b33859ec181 — https://www.casact.org/sites/default/files/database/astin_vol24no2_287.pdf"
-    - "Charpentier, David & Elie, 'Optimal Claiming Strategies in Bonus Malus Systems and Implied Markov Chains', Risks 5(4):58, 2017, §1 p.1 (small accidents not reported), Table 1 p.2, §1.3 p.3 (report only when the loss exceeds the difference in expected future cost between the two starting classes), §2.1 p.4 (average stationary premium), sha256:7aca0a4b2950faa930301254577a315125779ee70accd96e61d57d66214ac764 — https://pdfs.semanticscholar.org/e029/9f4413e126653c375b792038ea8b6c8b21c1.pdf"
+    - "Ross, Introduction to Probability Models, Ch. 4 Markov Chains, long-run average of r(X_n), PDF p.31, sha256:9f01ac6c0ef8a6a641de075fe6af109d7215bad8c33734807fd654d4a1ad53e1 — https://arvidn.folk.ntnu.no/TMA4265/Chap%204%20from%20Ross.pdf"
   open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Bonus-Malus System.md
@@ -43,7 +40,7 @@ Each row of the [[Transition Probability Matrix|transition probability matrix]] 
 
 Over many years, the proportion of time a policyholder spends at level $j$ is its [[Stationary Distribution|stationary probability]] $\pi_j$. The long-run average premium is
 
-> $$\sum_j \pi_j\, b_j$$
+> $$\text{Long-run average premium} = \sum_j \pi_j\, b_j$$
 
 - $b_j$ is the premium at level $j$.
 

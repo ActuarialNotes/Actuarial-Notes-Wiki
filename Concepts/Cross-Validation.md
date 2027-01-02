@@ -1,17 +1,12 @@
 ---
 verification:
   status: verified
-  confidence: medium
-  last_checked: 2026-12-29
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:09668a60076ff3729171ccf636d422b6dbe430fbab41ab15bf2012f43d449bb5
+  content_hash: sha256:775b0b6c247bda1de8210b21bf5b16f7d2963944d5dea6941ceb37f601cb3996
   sources:
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning with Applications in R, 2nd ed. (Springer 2021; MAS-I reading), §5.1.1-5.1.4 printed pp.198-206 (PDF pp.207-215), eqs (5.1)-(5.3); §6.1.3 printed p.232 (PDF p.240); §6.5.1 lab printed p.271 (PDF p.279), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
-    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision; rank 3 for MAS-I), §4.3.4 Cross Validation, printed pp.41-42 (PDF pp.51-52); §6.4 Assessing Model Stability, printed p.74 (PDF p.84), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
-    - "Rodríguez, G., Lecture Notes on Generalized Linear Models (Princeton WWS 509), Ch.2 'Linear Models for Continuous Data', §2.9.1 h_ii is the i-th diagonal element of the hat matrix, PDF p.49, sha256:b9fae913696a54bb97a9a0f60cdddd8a5c72c9e9cf0451e503a0043d888edf1f — https://grodri.github.io/glms/notes/c2.pdf"
-    - "Couret & Venter, Using Multi-Dimensional Credibility to Estimate Class Frequency Vectors in Workers Compensation (ASTIN Bulletin 38(1), 2008), printed pp.78-80 (PDF pp.7-9): credibility estimators compared by the sum of squared prediction errors on held-out years, sha256:ce50d8a0fbc395621d29dd153836b0303a269d94697bb1932b5f334b47ebba18 — https://www.casact.org/sites/default/files/2021-03/8_Couret_Venter.pdf"
-    - "scikit-learn User Guide, 'Preprocessing data', Target Encoder: each fold is encoded with the encodings learnt on the other k-1 folds, to prevent target leakage, sha256:0d90381c7e5cb0f62efbc50d4f49000064a2be17c83057636721da8259176b73 — https://scikit-learn.org/stable/modules/preprocessing.html"
-    - "Tschalzev et al., 'TabPrep: Closing the Feature Engineering Gap in Tabular Benchmarks' (arXiv 2606.02384), 'Out-of-Fold Target Encoding' (the term), sha256:1e4c6e22be352b242e02ccafb96202413d71401313c03a1370b4f3fd89eb9e97 — https://arxiv.org/pdf/2606.02384"
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning (2nd ed., 2021), LOOCV shortcut, PDF p.211, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
   open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Cross-Validation.md
@@ -35,7 +30,12 @@ Leave-one-out cross-validation (LOOCV) fits the model $n$ times, each time to al
 
 The prediction for each observation must come from the fit that left it out. LOOCV involves no random split, so it gives the same estimate every time it is run on the same data. For a least squares linear regression, the $n$ fits are not needed, because the LOOCV estimate can be computed from the one fit to all the data:
 
-> $$\text{CV}_{(n)} = \frac{1}{n}\sum_{i=1}^{n}\left(\frac{y_i - \hat{y}_i}{1 - h_i}\right)^{2}$$
+> $$
+> \begin{aligned}
+> & \text{CV}_{(n)} = \frac{1}{n}\sum_{i=1}^{n}\left(\frac{y_i - \hat{y}_i}{1 - h_i}\right)^{2} \\
+> & \text{for a least squares fit}
+> \end{aligned}
+> $$
 
 - $\hat{y}_i$ is the fitted value of observation $i$ from the fit to all the data.
 - $h_i$ is the leverage of observation $i$, the $i$th diagonal element of the [[Hat Matrix|hat matrix]].

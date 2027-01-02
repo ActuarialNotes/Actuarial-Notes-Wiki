@@ -57,11 +57,12 @@ export function useExamVersion(progressKey: string) {
   const choose = useCallback(async (
     sitting: ExamSitting,
     saveDate: (date: string) => Promise<PlanChangeOutcome>,
-  ) => {
+  ): Promise<boolean> => {
     if (tracked && !sittingContains(sitting, recordDate)) {
-      if (await saveDate(sitting.endDate ?? sitting.startDate) === 'kept') return
+      if (await saveDate(sitting.endDate ?? sitting.startDate) === 'kept') return false
     }
     pick(progressKey, sittingKey(sitting))
+    return true
   }, [pick, progressKey, tracked, recordDate])
 
   return { sittings, selected, choose }

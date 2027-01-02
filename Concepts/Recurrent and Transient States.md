@@ -1,15 +1,13 @@
 ---
 verification:
   status: verified
-  confidence: medium
-  last_checked: 2026-12-29
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:fcc753ec9acccf8c6aa9fdded18ae3cc8c157fee8e21d0f5a4da67e8e97d4551
+  content_hash: sha256:444a060c3de9d98656fdcd507dc981d27f848b282d61008a3ee74ba4af5f81da
   sources:
-    - "Ross, Introduction to Probability Models, Ch 4 'Markov Chains' (an earlier edition than the 12th ed. the 2026 MAS-I outline assigns; course-hosted copy on the NTNU TMA4265 page, PDF p.n = printed p.184+n), §4.3 pp.193-197 (PDF pp.9-13): accessible, communicate, classes, irreducible, f_i, geometric number of periods with mean 1/(1 - f_i), Proposition 4.1, not all states of a finite chain transient, Corollary 4.2 and Remarks; §4.4 pp.204-206 (PDF pp.20-22): period, positive recurrent, ergodic, Theorem 4.1; Exercise 16 p.266 (PDF p.82) recurrent class is closed, sha256:9f01ac6c0ef8a6a641de075fe6af109d7215bad8c33734807fd654d4a1ad53e1 — https://arvidn.folk.ntnu.no/TMA4265/Chap%204%20from%20Ross.pdf"
-    - "Siegrist, Random (randomservices.org), Ch 15 §4 'Transience and Recurrence': a recurrent class is irreducible (closed); a finite closed set has a recurrent state; a finite irreducible set is a recurrent class; geometric number of visits, sha256:24edb8bd0237b0e3abd7beeae48596f35421c9aa35653c6845cfaebb223c5535 — https://www.randomservices.org/random/markov/Recurrence.html"
-    - "Siegrist, Random (randomservices.org), Ch 15 §5 'Periodicity': d(x) = gcd{n >= 1: P^n(x,x) > 0}, a class property, and P(x,x) > 0 gives an aperiodic class, sha256:6311c165cff1538b2b8da7ff2f5b6d243b86cb6f1e7cb423a2712c3a7689f9b3 — https://www.randomservices.org/random/markov/Periodicity.html"
-    - "Siegrist, Random (randomservices.org), Ch 15 §6 'Stationary and Limiting Distributions': a finite chain has no null recurrent states; mean return time finite = positive recurrent; ergodic chain; limit 1/mu(y), sha256:d4719c5e1cb9ad3be4fbf84c8dd849390f7d1ad15ced112f6312be83e5545680 — https://www.randomservices.org/random/markov/Limiting.html"
+    - "Ross, Introduction to Probability Models, Ch. 4 Markov Chains, PDF p.12, sha256:9f01ac6c0ef8a6a641de075fe6af109d7215bad8c33734807fd654d4a1ad53e1 — https://arvidn.folk.ntnu.no/TMA4265/Chap%204%20from%20Ross.pdf"
+    - "Siegrist, Random, markov/Recurrence, recurrence and the sum of P^n(x,x), sha256:24edb8bd0237b0e3abd7beeae48596f35421c9aa35653c6845cfaebb223c5535 — https://www.randomservices.org/random/markov/Recurrence.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Recurrent and Transient States.md
@@ -23,7 +21,12 @@ verification:
 
 State $i$ is recurrent if $f_i = 1$ and transient if $f_i < 1$. A recurrent state is visited infinitely often, and a transient state only finitely often. Equivalently, state $i$ is recurrent exactly when
 
-> $$\sum_{n=1}^{\infty} P_{ii}^{n} = \infty$$
+> $$
+> \begin{aligned}
+> & \sum_{n=1}^{\infty} P_{ii}^{n} = \infty \\
+> & \text{exactly when state } i \text{ is recurrent}
+> \end{aligned}
+> $$
 
 - $P_{ii}^{n}$ is the probability that a chain in state $i$ is in state $i$ again $n$ steps later.
 
@@ -40,7 +43,12 @@ State $i$ is recurrent if $f_i = 1$ and transient if $f_i < 1$. A recurrent stat
 
 State $j$ is accessible from state $i$ if $P_{ij}^{n} > 0$ for some $n \ge 0$. States $i$ and $j$ communicate when each is accessible from the other, that is, when
 
-> $$P_{ij}^{n} > 0 \text{ and } P_{ji}^{m} > 0$$
+> $$
+> \begin{aligned}
+> & P_{ij}^{n} > 0 \text{ and } P_{ji}^{m} > 0 \\
+> & \text{for some } n, m \ge 0
+> \end{aligned}
+> $$
 
 - $n \ge 0$ and $m \ge 0$ are some numbers of steps.
 - $P_{ii}^{0} = 1$, so every state communicates with itself.
@@ -78,7 +86,7 @@ Recurrence and transience are class properties: every state of a class is recurr
 
 Each return to state $i$ starts the chain afresh, so the number of periods a chain starting in state $i$ spends in $i$, counting the starting period, has a [[Geometric Distribution|geometric distribution]]. For a transient state its expected value is
 
-> $$\frac{1}{1 - f_i}$$
+> $$E[\text{periods in } i \mid X_0 = i] = \frac{1}{1 - f_i}$$
 
 The expected time in every transient state, from every transient starting state, is the [[Mean Time Spent in Transient States|mean time spent in transient states]].
 

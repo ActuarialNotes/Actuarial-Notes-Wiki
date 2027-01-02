@@ -1,18 +1,13 @@
 ---
 verification:
   status: verified
-  confidence: medium
-  last_checked: 2026-12-29
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:0e12ad899c8d027f52820819ed9167b92b74442dbd0d3f2ef6dfcaca8955e800
+  content_hash: sha256:418e9ba397c8654d2d483f43e41e8e5fcfee5c17ef63591922163e8f29ffbe77
   sources:
-    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06, 2026-06-29), Domain B tasks 1, 7, 8 and 9 (PDF p.4); Hogg Domain B §§5.1, 6.1–6.5, 7.1 and Tse §§11.1, 12.1, 12.3 on the reading list (PDF p.6), sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
-    - "Siegrist, Random, §6.1 Estimators: bias; mse = var + bias²; eff(U, V) = var(V)/var(U) for unbiased U, V; consistency = convergence in probability; mean-square consistent implies consistent (Markov); sample mean and empirical distribution function at a fixed y unbiased and consistent, sha256:10914ffca9034209da0111918cfb534d60982bde0bba142a11d61d43114c6e2a — https://www.randomservices.org/random/point/Estimators.html"
-    - "Siegrist, Random, §6.3 Maximum Likelihood: uniform on [0, h]: moments estimator 2M with var h²/(3n); MLE X_(n) with var nh²/((n+1)²(n+2)), consistent; (n+1)X_(n)/n unbiased with var h²/(n(n+2)); Pareto shape with known scale, second derivative −n/a², sha256:f8c94e3de84f7a025fd32395169938f37e7fd7958d5a8be9d56b54ed307d6ffd — https://www.randomservices.org/random/point/Likelihood.html"
-    - "Siegrist, Random, §6.5 Best Unbiased Estimators: Cramér–Rao bound (dλ/dθ)²/(n E[l²]) and its interchange assumption (support not depending on θ); an estimator attaining it is the UMVUE; Poisson θ/n and gamma b²/(nk) attained; normal var(S²) = 2σ⁴/(n−1); uniform [0, a]: the theorem does not apply, sha256:0d9765c5c7b5b8a54b29fc45c3a435d20e2a9200e027609658345087dedcd531 — https://www.randomservices.org/random/point/Unbiased.html"
-    - "Stanford STATS 200 (Autumn 2016), Lecture 14: consistency = convergence in probability; Theorem 14.1 (regularity conditions; MLE consistent, variance about 1/(nI(θ))); I(θ) = Var[score] = −E[second derivative]; Poisson I(λ) = 1/λ (Example 14.2), pp.14-1–14-2, sha256:bca5236cb18dfe151c931cf0087de47939ab0795ef1a232ed782929f7fa34d7d — https://web.stanford.edu/class/archive/stats/stats200/stats200.1172/Lecture14.pdf"
-    - "Stanford STATS 200 (Autumn 2016), Lecture 15: Theorem 15.4 (Var[T] ≥ 1/(nI(θ)) for unbiased T); relative efficiency = ratio of variances of two unbiased estimators; efficient = attains the bound; MLE asymptotically efficient; a biased estimator can beat the bound (footnote 1), pp.15-3–15-4, sha256:7e9d32d62f5b6fe7374924822c86b27c81b36ee2b25ea596ca774f7678287247 — https://web.stanford.edu/class/archive/stats/stats200/stats200.1172/Lecture15.pdf"
-    - "Wikipedia, 'Efficiency (statistics)' (fetched 2026-12-29): e(T) = (1/I(θ))/var(T); an efficient estimator is the MVUE but the MVUE need not be efficient; many biased estimators have smaller mean squared error than the best unbiased one; e(T1, T2) = var(T2)/var(T1), above 1 when T1 is preferable, sha256:e7b0989a6100095ac5d5db25805c1af8d376320ca92d28db10cb3c168028ccce — https://en.wikipedia.org/wiki/Efficiency_(statistics)"
+    - "Siegrist, Random, point/Estimators, relative efficiency var(V)/var(U), sha256:10914ffca9034209da0111918cfb534d60982bde0bba142a11d61d43114c6e2a — https://www.randomservices.org/random/point/Estimators.html"
+    - "Siegrist, Random, point/Unbiased, Cramér-Rao lower bound, sha256:0d9765c5c7b5b8a54b29fc45c3a435d20e2a9200e027609658345087dedcd531 — https://www.randomservices.org/random/point/Unbiased.html"
   open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Efficiency.md
@@ -22,7 +17,7 @@ verification:
 
 **Efficiency** is the comparison of [[Unbiasedness|unbiased]] estimators of the same parameter by their variances. The efficiency of an unbiased estimator $\hat{\theta}_1$ relative to another unbiased estimator $\hat{\theta}_2$ of $\theta$ is
 
-> $$\frac{\text{Var}(\hat{\theta}_2)}{\text{Var}(\hat{\theta}_1)}$$
+> $$\text{Efficiency of } \hat{\theta}_1 \text{ relative to } \hat{\theta}_2 = \frac{\text{Var}(\hat{\theta}_2)}{\text{Var}(\hat{\theta}_1)}$$
 
 A relative efficiency above 1 means that $\hat{\theta}_1$ has the smaller variance and is the more efficient estimator. Relative efficiency compares unbiased estimators only. Estimators with a [[Bias|bias]] are compared by their [[Mean Square Error#Comparing estimators by mean square error|mean square errors]].
 
@@ -36,7 +31,7 @@ A relative efficiency above 1 means that $\hat{\theta}_1$ has the smaller varian
 
 Under regularity conditions, no unbiased estimator of $\theta$ from a sample of size $n$ has a variance below the [[Cramér-Rao Lower Bound|Cramér–Rao lower bound]] $1/(nI(\theta))$. The efficiency of an unbiased estimator $\hat{\theta}$ is the ratio of the bound to its variance:
 
-> $$\frac{1/(nI(\theta))}{\text{Var}(\hat{\theta})}$$
+> $$\text{Efficiency} = \frac{1/(nI(\theta))}{\text{Var}(\hat{\theta})}$$
 
 - $I(\theta)$ is the [[Fisher Information|Fisher information]] in one observation.
 

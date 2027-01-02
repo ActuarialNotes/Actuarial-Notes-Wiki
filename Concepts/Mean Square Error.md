@@ -1,16 +1,13 @@
 ---
 verification:
   status: verified
-  confidence: medium
-  last_checked: 2026-12-29
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:56925b07cbc9200fe18747fdb93d52e32c51727d5fbb839e03705671aa1bb374
+  content_hash: sha256:0bb12dd66b2bba830e068405c26a9a7bba66aa61757fbc516917c60709342d73
   sources:
-    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), Domain B task 8 (PDF p.4, mean square error as an estimator criterion); James et al. Ch 2 on Domain C (PDF p.6), sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
-    - "Siegrist, Random, §6.1 Estimators, bias(U) = E(U) − θ, mse(U) = E[(U − θ)²] = var(U) + bias²(U), equal to the variance when unbiased; smaller-variance preference for unbiased estimators, sha256:10914ffca9034209da0111918cfb534d60982bde0bba142a11d61d43114c6e2a — https://www.randomservices.org/random/point/Estimators.html"
-    - "Siegrist, Random, §6.2 The Method of Moments, normal case: S² unbiased, T² (divisor n) has the smaller mean square error; mse(T²) = (2n − 1)σ⁴/n², sha256:43755b5bee6179fca8d7c1c964e7c6a9bb1a9de6f3916130100c69e666a3194e — https://www.randomservices.org/random/point/Moments.html"
-    - "Siegrist, Random, §6.5 Best Unbiased Estimators, normal case var(S²) = 2σ⁴/(n − 1), sha256:0d9765c5c7b5b8a54b29fc45c3a435d20e2a9200e027609658345087dedcd531 — https://www.randomservices.org/random/point/Unbiased.html"
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021; CAS-hosted copy; MAS-I reading), (2.1) PDF p.27; (2.5)-(2.6) training and test MSE PDF pp.40-41; (2.7) and 'can never lie below Var(ε)' PDF p.45, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "Siegrist, Random, point/Unbiased, var(S²) = 2σ⁴/(n-1) for a normal sample, sha256:0d9765c5c7b5b8a54b29fc45c3a435d20e2a9200e027609658345087dedcd531 — https://www.randomservices.org/random/point/Unbiased.html"
+    - "Siegrist, Random, point/Moments, bias and mean square error of T², sha256:43755b5bee6179fca8d7c1c964e7c6a9bb1a9de6f3916130100c69e666a3194e — https://www.randomservices.org/random/point/Moments.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Mean Square Error.md
@@ -40,11 +37,21 @@ Of two estimators of the same parameter, the one with the smaller mean square er
 
 For a normal sample of size $n$, the sample variance $S^2$ divides the sum of squared deviations by $n - 1$ and is unbiased. Its mean square error is
 
-> $$\text{MSE}(S^2) = \frac{2\sigma^4}{n-1}$$
+> $$
+> \begin{aligned}
+> & \text{MSE}(S^2) = \frac{2\sigma^4}{n-1} \\
+> & \text{for a normal sample}
+> \end{aligned}
+> $$
 
 The estimator $\hat{\sigma}^2$ that divides by $n$ has [[Bias#Bias of the variance estimator that divides by the sample size|bias]] $-\sigma^2/n$, and its mean square error is
 
-> $$\text{MSE}(\hat{\sigma}^2) = \frac{(2n-1)\sigma^4}{n^2}$$
+> $$
+> \begin{aligned}
+> & \text{MSE}(\hat{\sigma}^2) = \frac{(2n-1)\sigma^4}{n^2} \\
+> & \text{for a normal sample}
+> \end{aligned}
+> $$
 
 For every $n \ge 2$, the biased estimator $\hat{\sigma}^2$ has the smaller mean square error.
 

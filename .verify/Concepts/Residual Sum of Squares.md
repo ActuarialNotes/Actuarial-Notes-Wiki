@@ -74,3 +74,14 @@ created: 2026-10-04
 - checks_run: every formula and statement compared with the sources; all four examples recomputed before comparing (600; TSS 4.6667, RSS 0.1667, regression 4.5, line refitted; 22.4676 and 11,076.5; tree split 2 + 2 = 4); figure looked at, areas 400, 100, 100 match the first example; links and headings resolve
 - sources_checked: James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning with Applications in R, 2nd ed. (Springer 2021), §3.1.1 RSS and least squares, printed p.62 (PDF p.72); §3.1.3 eqs (3.15)-(3.17) RSE, TSS, R^2, TSS - RSS as the variability explained, printed pp.69-70 (PDF pp.79-80); §3.2.2 eq. (3.23) and E{RSS/(n-p-1)} = sigma^2, printed p.76 (PDF p.86); RSS falls when a variable is added, eq. (3.25), printed p.80 (PDF p.90); §8.1.1 eqs (8.1)-(8.3), printed pp.330-331 (PDF pp.338-339), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf; Siegrist, Random, §5.7 Sample Correlation and Regression, 'Sums of Squares': SST = SSR + SSE, r^2 = SSR/SST, degrees of freedom, sha256:1009a5a6a129ee5592aed6c2b914973ae82bb7e7685c477c4c205dbe47fd7072 — https://www.randomservices.org/random/sample/Covariance.html; CAS Exam MAS-I Content Outline 2026, Domain C task 4, ANOVA tables (p.5), sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf
 - note: All formulas and answers agree with the sources. One rounding nit is open. The Penn State page cited in October could not be fetched (certificate error); Siegrist replaces it for the split of the total sum of squares.
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T05:52Z/7120
+- date: 2027-01-02
+- status_set: verified
+- confidence: high
+- checks_run: Checked after an edit for the Exam MAS-I formula sheet. What changed: the decomposition now says least squares with an intercept, which is what makes the cross term zero. Checked that statement against the source passages cited, and that no other formula or example on the page changed.
+- sources_checked: Shedden, Regression Notes: Least Squares, residuals sum to zero and are orthogonal to x, slide 12, sha256:a5bd6e211288d845a8edd8e3c541920708ca811800460599c1484e7f9a6b2f7a — https://dept.stat.lsa.umich.edu/~kshedden/Courses/Regression_Notes/least-squares.pdf; James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning (2nd ed., 2021), eq. 3.17, PDF p.80, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf
+- note: The claims that did not change stand on the earlier passes in this log.

@@ -1,15 +1,12 @@
 ---
 verification:
   status: verified
-  confidence: medium
-  last_checked: 2026-12-29
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:d52e7fa23c53c5215912f9fa83f4fc68d8540273d62652e024fc4493764ab0a3
+  content_hash: sha256:1c28ecb40cfd53823074fb4c45633d0df25080fccea5cafdd8b42b3a86acb1f0
   sources:
-    - "CAS Exam MAS-I Tables (version 01/15/2018), Appendix A.3.2.3 Weibull (theta, tau), PDF p.12: density, distribution function, E[X^k] for k > -tau, sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
-    - "Siegrist, Random (randomservices.org), Ch.4 'The Weibull Distribution', reliability and quantile functions, failure rate k t^(k-1)/b^k and its direction, shape 1 is the exponential, minimum of n is Weibull with scale b/n^(1/k), sha256:d673ebeb4242d5daa56d213fd6245374f7ead872173ad01ad58e5e74ee4bc57f — https://www.randomservices.org/random/special/Weibull.html"
-    - "Frees et al., Loss Data Analytics, Ch.3, §3.2.3: used for insurance claims and reliability; decreasing hazard and heavy tail for shape below 1, increasing hazard and light tail above 1, sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
-    - "NIST/SEMATECH e-Handbook of Statistical Methods, §8.2.2.1 'Probability plotting', ln ln(1/[1 - F(t)]) is linear in ln t, with slope equal to the shape (fetched 2026-12-29; NIST pages carry a per-request token, so the hash differs per fetch), sha256:386c4c2b8b318b062d1b9ec04d900addda242e768a8df04a9fd88cd409ed5ee6 — https://www.itl.nist.gov/div898/handbook/apr/section2/apr221.htm"
+    - "Siegrist, Random, special/Weibull, minimum of independent Weibull variables, sha256:d673ebeb4242d5daa56d213fd6245374f7ead872173ad01ad58e5e74ee4bc57f — https://www.randomservices.org/random/special/Weibull.html"
   open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Weibull Distribution.md
@@ -82,7 +79,12 @@ To check a Weibull fit graphically, plot $\ln[-\ln S_n(x)]$ against $\ln x$, whe
 
 If $X_1, \ldots, X_n$ are independent and each is Weibull with parameters $\theta$ and $\tau$, then $P(\min X_i > x) = e^{-n(x/\theta)^{\tau}}$. The minimum is Weibull with shape $\tau$ and scale
 
-> $$\theta\,n^{-1/\tau}$$
+> $$
+> \begin{aligned}
+> & \min X_i \text{ is Weibull with shape } \tau \\
+> & \text{and scale } \theta\,n^{-1/\tau}
+> \end{aligned}
+> $$
 
 This is the lifetime of a [[System Reliability|series system]] of $n$ identical components. For exponential lifetimes ($\tau = 1$), the minimum of $n$ independent exponentials with rate $\lambda$ is exponential with rate $n\lambda$.
 

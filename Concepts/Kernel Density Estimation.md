@@ -1,16 +1,12 @@
 ---
 verification:
   status: verified
-  confidence: medium
-  last_checked: 2026-12-29
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e416750fd5bc10f5cda3354cba7296064cf510be266fb803bbe4b26d4ef16bbf
+  content_hash: sha256:640241c48f47196beb7972dbbee55059582cd9718ab4915f50589c4f975f87c3
   sources:
-    - "Frees et al., Loss Data Analytics (open text), Ch 4 'Model Selection and Estimation', §4.1.1.4 Density Estimators: eq. (4.2) f_n(x) = (1/2nb) sum I(x-b < X_i <= x+b), eq. (4.3) kernel estimator (1/nb) sum w((x-X_i)/b), Table 4.1 kernels (uniform 1/2 I(-1<x<=1), triangle (1-|x|) I(|x|<=1), Gaussian phi), kernel CDF estimator (1/n) sum W((x-X_i)/b) with uniform W, bandwidth bias-variance trade-off (Example 4.1.4), sha256:c5fe1ff26cec4dee6f8bcc285b75c840202c947246f7b5d5598f9b837ccad021 — https://openacttexts.github.io/Loss-Data-Analytics/ChapModelSelection.html"
-    - "CAS Exam MAS-I Spring 2019, Q20 — official exam paper (scan), PDF p.24; Final Answer Key PDF p.50 (Q20 = D), sha256:02debe7c986ee38d3f484b277d0dc4a08ec424d0bb3b868b4890e4edb9312274 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exammasi_spmasi-19.pdf"
-    - "Tse, Nonlife Actuarial Models (Cambridge UP, 2009), publisher preview, printed Contents p.x (PDF p.12): §11.1.2 Kernel estimation of probability density function p.306, sha256:f6d009afdd1776907db090b41b72dd5a76d0b5ba3f0ee42e8b07279d5763b404 — https://api.pageplace.de/preview/DT0400.9780511630231_A24404031/preview-9780511630231_A24404031.pdf"
-    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06), Tse Sections incl. 11.1 assigned (Domains B1-B4, B7-9), PDF p.6, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
-    - "SOA Exam C Sample Solutions, uniform kernel spreads each observation evenly over b units on each side (PDF p.93); triangular kernel worked example, Q3 (PDF p.2), sha256:de58b71716cce5fbbe82cd3b31d1533db67686a86cabe407844ae403534a9a4a — https://www.soa.org/globalassets/assets/files/edu/edu-exam-c-sample-sol.pdf"
+    - "Loss Data Analytics, Ch. Model Selection and Estimation, table of kernels, sha256:c5fe1ff26cec4dee6f8bcc285b75c840202c947246f7b5d5598f9b837ccad021 — https://openacttexts.github.io/Loss-Data-Analytics/ChapModelSelection.html"
   open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Kernel Density Estimation.md
@@ -26,7 +22,12 @@ The spread of each kernel is set by its bandwidth $b > 0$. A larger bandwidth gi
 
 The rectangular, or uniform, kernel spreads each observation evenly over the interval from $y - b$ to $y + b$:
 
-> $$k_y(x) = \frac{1}{2b}$$
+> $$
+> \begin{aligned}
+> & k_y(x) = \frac{1}{2b} \\
+> & \text{for } |x - y| \le b, \text{ and 0 elsewhere}
+> \end{aligned}
+> $$
 
 - $y - b \le x \le y + b$, and $k_y(x) = 0$ outside this interval.
 
@@ -41,7 +42,12 @@ An observation contributes $\frac{1}{2b}$ to the sum when it is within $b$ of $x
 
 The triangular kernel is a tent over the same interval, highest at $y$:
 
-> $$k_y(x) = \frac{b - |x - y|}{b^2}$$
+> $$
+> \begin{aligned}
+> & k_y(x) = \frac{b - |x - y|}{b^2} \\
+> & \text{for } |x - y| \le b, \text{ and 0 elsewhere}
+> \end{aligned}
+> $$
 
 - $y - b \le x \le y + b$, and $k_y(x) = 0$ outside this interval.
 
@@ -75,7 +81,12 @@ The kernel-smoothed estimate of the [[Cumulative Distribution Function (CDF)|cdf
 
 For the rectangular kernel, $K_y(x)$ is 0 for $x < y - b$, 1 for $x > y + b$, and in between
 
-> $$K_y(x) = \frac{x - (y - b)}{2b}$$
+> $$
+> \begin{aligned}
+> & K_y(x) = \frac{x - (y - b)}{2b} \\
+> & \text{for the rectangular kernel, } |x - y| \le b
+> \end{aligned}
+> $$
 
 > [!example]- Claim sizes, in thousands, are 2, 5, 6, 9 and 15. What is the kernel-smoothed estimate of $F(6.5)$ with a rectangular kernel of bandwidth 2? {Example}
 > - The claim of 2 lies wholly below 6.5, so $K_2(6.5) = 1$.

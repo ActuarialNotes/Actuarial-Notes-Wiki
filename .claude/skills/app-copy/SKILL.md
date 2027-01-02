@@ -224,11 +224,15 @@ stands until they decide.
 
 Rule numbers in entries before 2026-12-26 are those of an older, longer `docs/writing-style.md`.
 
-By screen: **Knowledge graph** 2027-01-02 · **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12-24 · **Levels, before a quiz and results** 2026-12-22 · **Notifications** 2026-12-18 · **About** 2026-12-24, 2026-12-13 · **Today, exam outcome** 2026-12-13 · **Gem Shop** 2026-11-30 · **Upgrade page** 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-31,
+By screen: **Send feedback** 2027-01-02 · **Knowledge graph** 2027-01-02 · **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12-24 · **Levels, before a quiz and results** 2026-12-22 · **Notifications** 2026-12-18 · **About** 2026-12-24, 2026-12-13 · **Today, exam outcome** 2026-12-13 · **Gem Shop** 2026-11-30 · **Upgrade page** 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-31,
 2026-10-24, 2026-10-23 · **Today** 2026-11-23, 2026-11-02 · **The session** 2026-11-23 ·
 **Learn** 2026-11-23 · **Sprints** 2026-12-29 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2027-01-02 · Send feedback, the message box · The maintainer: "'And what did you expect' sounds passive
+  aggressive. 'What happened?' Is enough." *Not yet reviewed:* Report an issue's "What did you expect to
+  find here?" became "What's missing?" for the same reason.
+  → Ask someone reporting a problem one short question, and never what they expected.
 - 2027-01-02 · Knowledge graph, the learning order popup's picture · *The maintainer asked for a graphic
   under the first paragraph: two concepts joined by a line, linked to two others, and how each score is
   counted. The lines are not yet reviewed.* "An arrow points to the page that’s referenced."; "From A, you

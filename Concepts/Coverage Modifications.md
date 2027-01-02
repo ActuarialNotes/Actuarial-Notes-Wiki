@@ -1,16 +1,13 @@
 ---
 verification:
   status: verified
-  confidence: medium
-  last_checked: 2026-12-29
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:0170b8dd4167fe1f8bbd3c2a3d6263f9a5a3f6d02d12580f0b5004ad300a6a4f
+  content_hash: sha256:e96dcaee4ba3c257f213bbbfd14ddeafc6b71be6c562f72ce1451ea1a72de8e2
   sources:
-    - "Frees et al. (eds.), Loss Data Analytics (open textbook), Ch.3 §3.4.1 (Y^L, Y^P = Y^L given X > d, E(Y^P) = E(Y^L)/S(d), franchise deductible), §3.4.2 (Y^L = (X ∧ u) - (X ∧ d)), §3.4.3 (coinsurance, maximum payment α(u - d), inflation formula), §3.3.2 (scale distributions), sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
-    - "Frees et al. (eds.), Loss Data Analytics (open textbook), Ch.5 §5.5.2 (P_NP(z) = P_NL(1 + v(z-1)); Poisson λv, negative binomial βv), §5.5.3 (E(S) counted per loss or per payment), sha256:09489050a45e6eb2ee0d96804458eb22c936a61716227e08ad0398b9cba870d4 — https://openacttexts.github.io/Loss-Data-Analytics/ChapAggLossModels.html"
-    - "CAS Exam MAS-I Tables, A.3.3.1 exponential limited expected value, PDF p.12; Appendix B binomial and negative binomial generating functions, PDF p.15, sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
-    - "SOA Exam FAM-S sample solutions (Oct 2024), Q33 (breakpoint where the insured share reaches the cap; banded sum), PDF p.16; Q60, PDF p.27, sha256:7b3f61d8c385f486f3dbc586cdaab035fe9c45a055710e8327d213c4d3e71b48 — https://www.soa.org/globalassets/assets/files/edu/2024/fall/solutions/2024-10-exam-fam-s-sample-solutions.pdf"
-    - "CAS Exam MAS-I Content Outline 2026, Tse §§2.2-2.5 assigned, PDF p.6, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
+    - "Loss Data Analytics, Ch. Aggregate Loss Models, 5.5.2, N^P given N^L, sha256:09489050a45e6eb2ee0d96804458eb22c936a61716227e08ad0398b9cba870d4 — https://openacttexts.github.io/Loss-Data-Analytics/ChapAggLossModels.html"
+    - "Bahnemann, Distributions for Actuaries (CAS Monograph 2), limited expected values, PDF p.58, sha256:d4d172f9646852ab018ae3f0df95e5fbdbfabda4db55d6d4596977ed2eaa3ef8 — https://www.casact.org/sites/default/files/2021-03/8_Bahnemann.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Coverage Modifications.md
@@ -53,7 +50,7 @@ The payment per loss is 0 for every loss at or below the deductible. The payment
 
 Each loss produces a payment with probability $S(d)$, independently of the other losses. If the number of losses is [[Poisson Distribution|Poisson]] with mean $\lambda$, then by [[Poisson Thinning|thinning]] the number of payments is Poisson with mean
 
-> $$\lambda\,S(d)$$
+> $$E[\text{number of payments}] = \lambda\,S(d)$$
 
 A negative binomial $\beta$ becomes $\beta\,S(d)$, and a binomial $q$ becomes $q\,S(d)$. Coinsurance and a limit change the amount of each payment but not the number of payments. The expected total payment is the same counted either way, $E[N^L]\,E[Y^L] = E[N^P]\,E[Y^P]$, where $N^L$ and $N^P$ are the numbers of losses and of payments.
 
@@ -104,7 +101,7 @@ For the payment per payment, divide by $S\big(\frac{d}{1+r}\big)$. A distributio
 
 A plan may pay a different share $\alpha_j$ of the losses in each band between $b_{j-1}$ and $b_j$. Its expected payment per loss is the sum over the bands:
 
-> $$\sum_j \alpha_j\left(E[X \wedge b_j] - E[X \wedge b_{j-1}]\right)$$
+> $$E[Y^L] = \sum_j \alpha_j\left(E[X \wedge b_j] - E[X \wedge b_{j-1}]\right)$$
 
 A threshold stated as an amount the insured has paid, such as an out-of-pocket maximum, is first converted into the ground-up loss at which the insured's cumulative share reaches it.
 

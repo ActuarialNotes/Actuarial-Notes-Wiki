@@ -105,6 +105,31 @@ export function isAnotherExams(objective: string, concept: string): boolean {
   return ANOTHER_EXAMS[objective]?.[concept] !== undefined
 }
 
+/**
+ * Sections of a page on an exam's syllabus that teach another exam's use of the
+ * concept, by objective and concept, as headed on the page. The sheet leaves
+ * their formulas out and keeps the rest of the page's.
+ */
+export const ANOTHER_EXAMS_SECTIONS: Record<string, Record<string, readonly string[]>> = {
+  'A. Probability Models (Stochastic Processes and Survival Models)': {
+    'Limited Expected Value': ['Increased limits factors'],
+    Severity: ['Severity development'],
+  },
+  'B. Statistics': {
+    Bias: ["Bias of a model's predictions for a group"],
+    'Chi-Square Goodness-of-Fit Test': ['Test for shifting risk parameters'],
+    'Parameter Estimation': ['Parameters of an unpaid claim distribution'],
+    'Severity Distribution': ['Exposure curves'],
+  },
+  'C. Extended Linear Models': {
+    AIC: ['AIC for a Bayesian model'],
+    'Model Output': ['Output of a linear mixed model', 'Output of a stochastic reserving model'],
+    'Model Selection': ['Testing a variance component', 'Choosing a copula'],
+    Residual: ['Residuals of a linear mixed model', 'Residuals of a time series model'],
+    'Residual Plot': ['Residuals of a chain-ladder model'],
+  },
+}
+
 /** The one line of the `verification:` block a key is on. Read without the YAML library: this runs over every page of an exam. */
 function verificationValue(markdown: string, key: string): string | null {
   if (!markdown.startsWith('---')) return null
@@ -132,7 +157,8 @@ export function buildFormulaSheet(
       if (isAnotherExams(o.name, pill.name)) continue
       const markdown = read(pill.name)
       if (!markdown) continue
-      const formulas = conceptFormulas(markdown)
+      const elsewhere = ANOTHER_EXAMS_SECTIONS[o.name]?.[pill.name] ?? []
+      const formulas = conceptFormulas(markdown).filter(f => !elsewhere.includes(f.section))
       if (formulas.length === 0) continue
       const status = verificationValue(markdown, 'status')
       if (status === 'disputed' || Number(verificationValue(markdown, 'open_critical') ?? 0) > 0) {

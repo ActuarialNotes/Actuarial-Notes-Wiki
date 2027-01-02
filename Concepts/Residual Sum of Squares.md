@@ -2,13 +2,12 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-29
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:95b19d184f5253a9a722cf6f130e9573b78cfacb2ae16b13143c07330526d459
+  content_hash: sha256:a440e1616ab11240ac2faa68e89268d3bd3289b287162a798513059afe007847
   sources:
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning with Applications in R, 2nd ed. (Springer 2021), §3.1.1 RSS and least squares, printed p.62 (PDF p.72); §3.1.3 eqs (3.15)-(3.17) RSE, TSS, R^2, TSS - RSS as the variability explained, printed pp.69-70 (PDF pp.79-80); §3.2.2 eq. (3.23) and E{RSS/(n-p-1)} = sigma^2, printed p.76 (PDF p.86); RSS falls when a variable is added, eq. (3.25), printed p.80 (PDF p.90); §8.1.1 eqs (8.1)-(8.3), printed pp.330-331 (PDF pp.338-339), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
-    - "Siegrist, Random, §5.7 Sample Correlation and Regression, 'Sums of Squares': SST = SSR + SSE, r^2 = SSR/SST, degrees of freedom, sha256:1009a5a6a129ee5592aed6c2b914973ae82bb7e7685c477c4c205dbe47fd7072 — https://www.randomservices.org/random/sample/Covariance.html"
-    - "CAS Exam MAS-I Content Outline 2026, Domain C task 4, ANOVA tables (p.5), sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
+    - "Shedden, Regression Notes: Least Squares, residuals sum to zero and are orthogonal to x, slide 12, sha256:a5bd6e211288d845a8edd8e3c541920708ca811800460599c1484e7f9a6b2f7a — https://dept.stat.lsa.umich.edu/~kshedden/Courses/Regression_Notes/least-squares.pdf"
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning (2nd ed., 2021), eq. 3.17, PDF p.80, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
   open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Residual Sum of Squares.md
@@ -38,7 +37,12 @@ The total sum of squares measures the variation of the response about its mean:
 
 The TSS depends only on the responses, so it does not change with the predictors in the model. A model with only an intercept has every fitted value equal to $\bar{y}$, so its RSS equals the TSS. For a least squares fit with an intercept, the total variation splits into the part the regression explains and the residual part:
 
-> $$\sum_{i=1}^{n} (y_i - \bar{y})^2 = \sum_{i=1}^{n} (\hat{y}_i - \bar{y})^2 + \sum_{i=1}^{n} (y_i - \hat{y}_i)^2$$
+> $$
+> \begin{aligned}
+> & \sum_{i=1}^{n} (y_i - \bar{y})^2 = \sum_{i=1}^{n} (\hat{y}_i - \bar{y})^2 + \sum_{i=1}^{n} (y_i - \hat{y}_i)^2 \\
+> & \text{for least squares with an intercept}
+> \end{aligned}
+> $$
 
 The regression sum of squares is therefore $\text{TSS} - \text{RSS}$, and [[R-Squared|$R^2$]] $= 1 - \text{RSS}/\text{TSS}$ is the share of the TSS the regression explains. The [[ANOVA|ANOVA table]] lays out this split.
 

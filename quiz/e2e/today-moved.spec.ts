@@ -18,21 +18,28 @@ test('a square for each concept that moved today, part filled when it only earne
     const key = Object.keys(localStorage).find(k => k.endsWith(`:${userId}:P`) && k.includes('session'))
     const stored = JSON.parse(localStorage.getItem(key!)!) as { learn: string[] }
     const at = new Date().toISOString()
-    const concepts = stored.learn.slice(0, 2)
+    // The last is on the syllabus but not in today's plan.
+    const concepts = [...stored.learn.slice(0, 2), 'Variance']
+    if (stored.learn.includes('Variance')) throw new Error('Variance is in the plan: pick another concept')
     localStorage.setItem('actuarial_local_mastery_v1', JSON.stringify(Object.fromEntries(concepts.map((name, i) => [`P::${name}`, {
-      user_id: userId, exam_id: 'P', concept_slug: name, state: i === 0 ? 'level1' : 'new',
+      user_id: userId, exam_id: 'P', concept_slug: name, state: i !== 1 ? 'level1' : 'new',
       correct_count: 1, incorrect_streak: 0, hard_correct_count: 0,
-      last_correct_at: at, last_attempted_at: at, points: i === 0 ? 1 : 0.5, level_up_at: i === 0 ? at : null,
+      last_correct_at: at, last_attempted_at: at, points: i !== 1 ? 1 : 0.5, level_up_at: i !== 1 ? at : null,
     }]))))
     return concepts
   }, USER_ID)
-  expect(names).toHaveLength(2)
+  expect(names).toHaveLength(3)
 
   await page.reload()
-  await expect(moved.getByRole('button')).toHaveCount(2, { timeout: 30_000 })
-  await expect(moved.getByRole('button', { name: `${names[0]}, Level 1`, exact: true })).toBeVisible()
-  const partly = moved.getByRole('button', { name: `${names[1]}, New, ½ point toward the next level`, exact: true })
+  await expect(moved.getByRole('button')).toHaveCount(3, { timeout: 30_000 })
+  await expect(moved.getByRole('button', { name: `${names[0]}, Level 1, in today's session`, exact: true })).toBeVisible()
+  const partly = moved.getByRole('button', { name: `${names[1]}, New, ½ point toward the next level, in today's session`, exact: true })
   await expect(partly.locator('[data-toward="0.5"]')).toBeVisible()
+  // Only the planned ones wear the exam's outline.
+  const unplanned = moved.getByRole('button', { name: 'Variance, Level 1', exact: true })
+  await expect(unplanned).toBeVisible()
+  await expect(unplanned.locator('.outline-tint')).toHaveCount(0)
+  await expect(moved.locator('.outline-tint')).toHaveCount(2)
   if (process.env.TODAY_SHOTS) {
     for (const theme of ['dark', 'light']) {
       await page.evaluate(t => document.documentElement.classList.toggle('dark', t === 'dark'), theme)

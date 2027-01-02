@@ -1,15 +1,12 @@
 ---
 verification:
   status: verified
-  confidence: medium
-  last_checked: 2026-12-29
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:981bf9650b214c79130e9dfbdaf903e20a574c09d50c654edb404a89c12bb84a
+  content_hash: sha256:f6d266ec7012977ec495099a1a91c8fb9c2fbe54c007b16911cd6e32ee970026
   sources:
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021, CAS-hosted copy; MAS-I reading), §6.2 eqs. 6.5-6.9, printed pp.237-246 (PDF pp.245-254: penalty, unpenalized intercept, limits in lambda, scaling, bias-variance, lasso selection, budget form, diamond and circle); §3.3.3 collinearity, printed pp.99-102 (PDF pp.109-112), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
-    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, 2nd ed. (CAS Monograph 5), §10.5 Elastic Net GLMs, eq. 27, printed pp.101-103 (PDF pp.111-113: deviance plus penalty, intercept not penalized, lambda by cross-validation), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
-    - "Hastie, Qian & Tay, 'An Introduction to glmnet' (CRAN vignette, October 26, 2026), PDF p.2 (elastic net penalty; correlated predictors) and PDF p.11 (cross-validation to select alpha), sha256:2537a9522750d9067bd386f4b67db92bde925e024cddbf987684ad1ca733640e — https://cran.r-project.org/web/packages/glmnet/vignettes/glmnet.pdf"
-    - "CAS Exam MAS-I Content Outline 2026 (the copy served on 2026-12-29), James Ch. 6 assigned, PDF p.6, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
+    - "glmnet vignette, elastic net penalty, p.2, sha256:2537a9522750d9067bd386f4b67db92bde925e024cddbf987684ad1ca733640e — https://cran.r-project.org/web/packages/glmnet/vignettes/glmnet.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Regularization.md
@@ -84,7 +81,7 @@ The tuning parameter $\lambda$ is chosen by [[Cross-Validation|cross-validation]
 
 The elastic net penalty is a weighted average of the lasso and ridge penalties. With a mixing weight $\alpha$ between 0 and 1, the elastic net minimizes the loss plus
 
-> $$\lambda \left[\alpha \sum_{j=1}^{p} \lvert\beta_j\rvert + \frac{1 - \alpha}{2} \sum_{j=1}^{p} \beta_j^{2}\right]$$
+> $$\text{Penalty} = \lambda \left[\alpha \sum_{j=1}^{p} \lvert\beta_j\rvert + \frac{1 - \alpha}{2} \sum_{j=1}^{p} \beta_j^{2}\right]$$
 
 - $\alpha = 1$ gives the lasso, and $\alpha = 0$ gives ridge regression with penalty $\lambda/2$.
 

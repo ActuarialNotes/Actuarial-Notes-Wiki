@@ -11,7 +11,7 @@ import { GROUP_ACTION_ROW, PublisherChip } from '@/components/ui/infoRows'
 import { useExamVersion } from '@/hooks/useExamVersion'
 import { usePlanChange } from '@/stores/planChange'
 import { examAbout, sittingDetailsFor } from '@/data/examSittingDetails'
-import { sittingVersionLabel, type ExamSitting } from '@/data/examSittings'
+import { sittingKey, sittingVersionLabel, type ExamSitting } from '@/data/examSittings'
 import { sittingTimeline } from '@/lib/sittingTimeline'
 import { SittingDates, SittingStatus } from '@/components/SittingTimeline'
 import { Group, GroupRow } from '@/components/ui/GroupedList'
@@ -52,8 +52,6 @@ export function ExamSittingInfoButton({
 }) {
   const { selected } = useExamVersion(progressKey)
   const [open, setOpen] = useState(false)
-  // A new sitting can build the study plan again: this waits behind it.
-  const forming = usePlanChange(s => s.forming !== null)
   const triggerRef = useRef<HTMLButtonElement>(null)
 
   // The labelled button is named by the words on it, then the sitting.
@@ -83,12 +81,11 @@ export function ExamSittingInfoButton({
         {labelled ? <CalendarDays aria-hidden /> : <Info className="h-[18px] w-[18px]" aria-hidden />}
         <span aria-hidden>{labelled ? 'Dates and fees' : 'Info'}</span>
       </button>
-      {open && !forming && (
+      {open && (
         <ExamSittingInfoDialog
           progressKey={progressKey}
           wikiExamId={wikiExamId}
           examLabel={examLabel}
-          sitting={selected}
           onClose={close}
         />
       )}
@@ -102,22 +99,34 @@ const FORMAT_LABEL: Record<ExamSitting['format'], string> = {
   Project: 'Remote project',
 }
 
-function ExamSittingInfoDialog({
+/** The **Dates and fees** panel itself, which the registration notice (`RegistrationNudge`) opens too. */
+export function ExamSittingInfoDialog({
   progressKey,
   wikiExamId,
   examLabel,
-  sitting,
+  opensOn,
   onClose,
 }: {
   progressKey: string
   wikiExamId: string
   examLabel: string
-  sitting: ExamSitting | null
+  /**
+   * The sitting to open on when it isn't the reader's own: a notice about one
+   * sitting opens on that one. Only shown, never recorded as their exam date;
+   * the menu's choice replaces it.
+   */
+  opensOn?: ExamSitting
   onClose: () => void
 }) {
+  const { sittings, selected } = useExamVersion(progressKey)
+  const [openingKey, setOpeningKey] = useState(opensOn ? sittingKey(opensOn) : null)
+  const sitting = sittings.find(s => sittingKey(s) === openingKey) ?? selected
+  // A new sitting can build the study plan again: the panel waits behind it.
+  const forming = usePlanChange(s => s.forming !== null)
   const closeRef = useRef<HTMLButtonElement>(null)
   useEffect(() => { closeRef.current?.focus() }, [])
   useEffect(() => {
+    if (forming) return
     function onKey(e: KeyboardEvent) {
       if (e.key !== 'Escape') return
       e.preventDefault()
@@ -125,7 +134,7 @@ function ExamSittingInfoDialog({
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [onClose])
+  }, [onClose, forming])
 
   const today = todayISO()
   const details = sitting ? sittingDetailsFor(progressKey, sitting) : null
@@ -147,6 +156,8 @@ function ExamSittingInfoDialog({
   const { shown: shownSources, hidden: hiddenSources } = sourceRows(sources, allSources)
   const facts = about ? aboutRows(about.facts) : []
 
+  if (forming) return null
+
   return (
     <InfoSheet onClose={onClose} labelledBy="exam-sitting-info-title">
           <header className="flex items-center gap-3">
@@ -161,7 +172,12 @@ function ExamSittingInfoDialog({
             </div>
             {/* Which sitting the panel describes, chosen here. */}
             <div className="shrink-0">
-              <ExamVersionMenu progressKey={progressKey} layer="z-[90]" />
+              <ExamVersionMenu
+                progressKey={progressKey}
+                layer="z-[90]"
+                shown={sitting}
+                onChoose={() => setOpeningKey(null)}
+              />
             </div>
             <button
               ref={closeRef}

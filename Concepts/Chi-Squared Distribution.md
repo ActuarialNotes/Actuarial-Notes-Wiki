@@ -1,19 +1,13 @@
 ---
 verification:
   status: verified
-  confidence: medium
-  last_checked: 2026-12-29
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:4f1a82fa6058ef4bd6e8e439882c190773038c6efb4adafa6f99a613a9533d43
+  content_hash: sha256:fbb7825bff6ef9bbafc03c7a403d9ee97c261a329d377c6b5696205104e83b6a
   sources:
-    - "Dobson & Barnett, An Introduction to Generalized Linear Models, 4th ed. (CRC 2018), publisher eBook preview, §1.4.2 items 1-3 and 7, printed pp.9-10 (PDF pp.26-27): sum of squares of n independent N(0,1); mean n, variance 2n; standardized normals (1.4); reproductive property, sha256:40ed0b2549113ee0bea29e41786886ce992ffa29251ad26fb1037385bb51611a — https://api.pageplace.de/preview/DT0400.9781351726221_A37406780/preview-9781351726221_A37406780.pdf"
-    - "CAS Exam MAS-I Tables (version 01/15/2018), 'Lower-tail areas for Chi-square distributions', PDF p.20, read by eye: df 9: 2.70, 19.02; df 19: 7.63, 8.91, 10.12; df 3: 0.35, 7.81, 9.35, 11.34, sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
-    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (Random), 'The Chi-Square Distribution', gamma with shape n/2 and scale 2; sum of independent chi-squares adds the degrees of freedom, sha256:f7b0f71fc588c1fe691b9de903b5aa28a70a68b8f4e659aa2adb6ca4abc831b3 — https://www.randomservices.org/random/special/ChiSquare.html"
-    - "Siegrist, Random, 'Special Properties of Normal Samples', (n-1)S^2/sigma^2 is chi-square with n-1 d.f.; n(M-mu)^2/sigma^2 = Z^2 is chi-square with 1 d.f., sha256:d9a62017ae3a8488aedac3eceedb15d8b68243ae60894104ab88564ace25ff79 — https://www.randomservices.org/random/sample/Normal.html"
-    - "Siegrist, Random, 'Tests in the Normal Model', Tests of the Standard Deviation: V = (n-1)S^2/sigma_0^2, one-sided rejection regions, matching confidence interval for the variance, sha256:fd7bc50171fc51310f41e9132005b66cdbbd31bf507a70a0246394b05a379ab2 — https://www.randomservices.org/random/hypothesis/Normal.html"
-    - "Siegrist, Random, Hypothesis Testing 'Introduction', P-value defined as the smallest significance level for which H0 is rejected, sha256:fb05a9d71b55ba113e2f71afa052bc059b35f2c5b6946012c19ecbc693faab1a — https://www.randomservices.org/random/hypothesis/Introduction.html"
-    - "Rodríguez, G., Lecture Notes on Generalized Linear Models (Princeton WWS 509), App. B §B.3.2, PDF pp.6-7, eqs. (B.11)-(B.13): likelihood ratio statistic for nested models = drop in deviance / phi, asymptotically chi-squared on p2 - p1 d.f., sha256:92bc67a6a2fc52a0ffa2babfd7a13e175b2babb52dd28f778d5e307cc65aa286 — https://grodri.github.io/glms/notes/a2.pdf"
-    - "CAS Exam MAS-I Content Outline 2026, PDF p.6: Hogg, McKean & Craig sections 4.5-4.7 and 8.3 assigned, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
+    - "NIST/SEMATECH e-Handbook, Chi-Square Test for the Variance, test statistic, sha256:e8b7030222de17aeb58f8f74abb88c0b1f05d11a2eb139eed87b6705c69285ec — https://www.itl.nist.gov/div898/handbook/eda/section3/eda358.htm"
+    - "Siegrist, Random, interval/Normal, V is chi-square with n-1 degrees of freedom for a normal sample, sha256:21c59dd27f38c17148de5af35d53d94a01c51cd4f230c81d75e91173a9917586 — https://www.randomservices.org/random/interval/Normal.html"
   open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Chi-Squared Distribution.md
@@ -61,7 +55,12 @@ The sample mean is normal with variance $\sigma^2/n$, so $n(\bar{X} - \mu)^2/\si
 
 To test $H_0: \sigma^2 = \sigma_0^2$ with a random sample of size $n$ from a normal distribution, the test statistic is
 
-> $$\frac{(n-1)S^2}{\sigma_0^2}$$
+> $$
+> \begin{aligned}
+> & \frac{(n-1)S^2}{\sigma_0^2} \sim \chi^2(n-1) \text{ under } H_0 \\
+> & \text{for a normal sample}
+> \end{aligned}
+> $$
 
 - $\sigma_0^2$ is the variance under $H_0$.
 

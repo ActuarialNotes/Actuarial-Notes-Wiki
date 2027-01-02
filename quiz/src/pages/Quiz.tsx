@@ -65,6 +65,7 @@ import { useQuestionAttempts } from '@/hooks/useQuestionAttempts'
 import { FIX_LEAD_MS } from '@/lib/soundConfig'
 import { useSimilarQuestion } from '@/hooks/useSimilarQuestion'
 import { cn } from '@/lib/utils'
+import { PLACEMENT_PARAM } from '@/lib/placement'
 import { QUIZ_SCREEN } from '@/lib/practiceHome'
 
 /** How long a finish's own cue (an envelope sealed, crumbs brushed) runs before the desk bell. */
@@ -358,8 +359,12 @@ export default function Quiz() {
   // Show the list only at the very start of the session (before any answer) so
   // it never interrupts a quiz already in progress, and only once mastery has
   // loaded so the New classification is accurate.
+  // The question a placement test leads to has no list: the reader has just
+  // pressed First question, and gets it.
+  const placed = searchParams.get(PLACEMENT_PARAM) === '1'
   const showConceptList =
     mode === 'quiz' &&
+    !placed &&
     !conceptListDismissed &&
     !masteryLoading &&
     status === 'active' &&
@@ -373,6 +378,7 @@ export default function Quiz() {
   // for the list — that swap is a jarring "flash the first question".
   const awaitingConceptListDecision =
     mode === 'quiz' &&
+    !placed &&
     !conceptListDismissed &&
     masteryLoading &&
     status === 'active' &&

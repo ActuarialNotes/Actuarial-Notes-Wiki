@@ -89,6 +89,7 @@ One thing, one name. Use these exactly.
 | A concept's level, as a control | the level itself ("Level 2", "New"), which opens **Learning Progress** | Mastery, Progress |
 | The menu beside a concept's level | **More** (Add to Flashcards, Listen, Fact Check) | Actions, Options |
 | The three questions on a concept's page | **Comprehension Check**; **Check** on its button in the foot, "1 of 3" when it is part done; in it **Next**, **Finish**, **Take it again**; a page whose check is done is **Read** | Quiz, Reading check, Quick check, Completed, Done |
+| Finding where a new reader starts | **Find your starting point**; its result is **Start with Loans** (the objective, by its name) | Placement test, Assessment, Diagnostic, your level |
 | The concept after this one | **Next in General Probability** (the objective, by its name) | Up next, Continue |
 | The place for projects, tools and workflows | **Apply** (the page at `/apply`; its three cards **Projects**, **Tools**, **Workflows**, in that order). The fourth of the four places | Practice (that is quizzes), Lab, Workbench |
 | The Apply cards' counts | "1 in progress", "3 briefs"; "20 for Exam 5", "35 tools"; "2 saved" | active, ongoing, "20 tools for Exam 5", "0 for Exam 9" |
@@ -224,6 +225,13 @@ By screen: **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12
 **Learn** 2026-11-23 · **Sprints** 2026-12-29 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2027-01-02 · Practice, the placement test · *The idea is the maintainer's; the flow was seen in a demo
+  ("yes, build"), and these lines are not yet reviewed.* "Find your starting point", "Question 1 of 2
+  or 3", **Not Exam FM?**, **I don’t know**, **Next**. The result: "Start with
+  Loans" ("Start with a mix" past the last), each objective **Answered right**, **Probably fine**,
+  **Start here** or **Later**, "This is only where you start. It doesn’t change your levels.",
+  **First question**, **Start from the beginning**, **Take it again**.
+  → It marks no answer right or wrong as it goes, and never says "test" to the reader.
 - 2027-01-02 · Today, the squares under the bar · *Not yet reviewed.* A level square for each concept
   that moved today has no caption. A screen reader hears "Concepts that levelled up or earned points
   today", then each concept's name and level.

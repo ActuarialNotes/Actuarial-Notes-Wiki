@@ -89,6 +89,14 @@ export interface AnalyticsEventMap {
   exam_date_set: { exam: string; surface: string; choice: string; days_away: number }
   exam_date_skipped: { exam: string; surface: string }
   /**
+   * The placement test (lib/placement.ts): its first question drawn, each
+   * answer, and where it ended. `number` counts from 1, `unsure` is "I don't
+   * know", `start` the learning objective found, or `mix`.
+   */
+  placement_shown: { exam: string }
+  placement_answered: { exam: string; question_id: string; number: number; is_correct: boolean; unsure: boolean }
+  placement_finished: { exam: string; start: string; questions: number }
+  /**
    * A sprint played to its end (docs/sprints.md), by its id: right of answered, how many
    * skills it drew from and how many of those are automatic after it.
    */
@@ -519,6 +527,18 @@ export function trackExamDateSet(params: AnalyticsEventMap['exam_date_set']) {
 
 export function trackExamDateSkipped(params: AnalyticsEventMap['exam_date_skipped']) {
   track('exam_date_skipped', params)
+}
+
+export function trackPlacementShown(params: AnalyticsEventMap['placement_shown']) {
+  track('placement_shown', params)
+}
+
+export function trackPlacementAnswered(params: AnalyticsEventMap['placement_answered']) {
+  track('placement_answered', params)
+}
+
+export function trackPlacementFinished(params: AnalyticsEventMap['placement_finished']) {
+  track('placement_finished', params)
 }
 
 export function trackQuizCompleted(params: AnalyticsEventMap['quiz_completed']) {

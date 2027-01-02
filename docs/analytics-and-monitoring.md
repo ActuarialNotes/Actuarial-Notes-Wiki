@@ -127,7 +127,8 @@ limits (`fitParams`: 100 characters; page params longer).
 | Gamification | `streak_extended`, `xp_earned`, `daily_goal_met`, `quest_completed`, `quest_claimed`, `daily_quests_cleared`, `league_joined`, `league_left` |
 | Money & accounts | `upgrade_clicked`, `plan_preview_shown` / `plan_preview_clicked` (the preview of Today's Study Plan on Today for a reader without Pro whose exam is within 60 days, and its button to Upgrade: `exam`, `days_left` — `lib/planPreview.ts`), `store_outbound_clicked` (product, seller, aisle — docs/store.md), `login`, `sign_up` |
 | Reliability | `exception` (from `errorMonitoring.ts`) |
-| The exam date (`lib/examDateAsk.ts`) | `exam_date_asked`, `exam_date_set`, `exam_date_skipped` (`exam`, `surface` — `question_page` today; `exam_date_set` adds `choice`, `sitting` or `other`, and `days_away`). Asked on a question page after the first answer there (`docs/seo.md`) |
+| The exam date (`lib/examDateAsk.ts`) | `exam_date_asked`, `exam_date_set`, `exam_date_skipped` (`exam`, `surface` — `question_page`, `today` or `placement`; `exam_date_set` adds `choice`, `sitting` or `other`, and `days_away`). Asked on a question page after the first answer there (`docs/seo.md`) |
+| The placement test (`lib/placement.ts`) | `placement_shown` (its first question drawn: `exam`), `placement_answered` (`exam`, `question_id`, `number` from 1, `is_correct`, `unsure` for "I don't know"), `placement_finished` (`exam`, `start` — the learning objective found, or `mix` — and `questions`). The exam question after it is an ordinary quiz, so `first_quiz` follows |
 | Activation funnel | `sign_up → first_quiz → first_correct → concept_collected → day2_return` |
 
 `search` comes from `hooks/useSearchTracking.ts`, mounted on every search box

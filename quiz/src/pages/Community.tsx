@@ -33,6 +33,7 @@ import { GroupMedia, MediaPopup, MediaRow } from '@/components/community/Media'
 import { EventRow, GroupRow, KindDot, PostRow } from '@/components/community/CommunityRows'
 import { LoadingMark } from '@/components/LoadingMark'
 import { ShowMore } from '@/components/ShowMore'
+import { Fold } from '@/components/ui/Fold'
 import { ListPanel } from '@/components/ui/ListPanel'
 import { GROUND } from '@/components/ui/OutlineCard'
 import { buttonVariants } from '@/components/ui/buttonVariants'
@@ -529,14 +530,14 @@ export default function Community() {
                 </section>
               )}
               {fartherEvents.length > 0 && (
-                <Fold title={home ? 'Events farther away' : 'Events in person'} count={fartherEvents.length}>
+                <FoldRow title={home ? 'Events farther away' : 'Events in person'} count={fartherEvents.length}>
                   <ListPanel>{fartherEvents.map(eventRow)}</ListPanel>
-                </Fold>
+                </FoldRow>
               )}
               {layers.groups && !at && groups.elsewhere.length > 0 && (
-                <Fold title={home ? 'Groups everywhere else' : 'Groups in person and national'} count={groups.elsewhere.length}>
+                <FoldRow title={home ? 'Groups everywhere else' : 'Groups in person and national'} count={groups.elsewhere.length}>
                   <PagedGroups rows={rankGroups(groups.elsewhere, body)} pageKey="community-elsewhere" row={groupRow} empty="" />
-                </Fold>
+                </FoldRow>
               )}
             </>
           )}
@@ -1180,10 +1181,10 @@ function AskCity({ onChoose }: { onChoose: () => void }) {
 }
 
 /** What is out of reach, folded under one row with its count. */
-function Fold({ title, count, children }: { title: string; count: number; children: ReactNode }) {
+function FoldRow({ title, count, children }: { title: string; count: number; children: ReactNode }) {
   const [unfolded, setUnfolded] = useState(false)
   return (
-    <section className="flex flex-col gap-2" aria-label={title}>
+    <section className="flex flex-col" aria-label={title}>
       <button
         type="button"
         aria-expanded={unfolded}
@@ -1196,7 +1197,7 @@ function Fold({ title, count, children }: { title: string; count: number; childr
           <ChevronRight className={cn('h-4 w-4 transition-transform', unfolded && 'rotate-90')} strokeWidth={2.5} aria-hidden />
         </span>
       </button>
-      {unfolded && children}
+      <Fold open={unfolded}><div className="pt-2">{children}</div></Fold>
     </section>
   )
 }

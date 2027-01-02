@@ -6,6 +6,7 @@ import { AskDialog } from '@/components/research/AskDialog'
 import { CompiledView } from '@/components/research/CompiledView'
 import { useProjectQuestions, useAskProjectQuestion, type ProjectQuestion } from '@/hooks/useProjectQuestions'
 import type { ResearchProject } from '@/hooks/useResearchProjects'
+import { Fold } from '@/components/ui/Fold'
 
 interface ProjectFaqProps {
   project: ResearchProject
@@ -35,7 +36,7 @@ function QuestionCard({ q }: { q: ProjectQuestion }) {
         <span className="min-w-0 flex-1 text-sm font-medium">{q.question}</span>
         <ChevronDown className={`mt-0.5 h-4 w-4 shrink-0 text-muted-foreground transition-transform ${expanded ? 'rotate-180' : ''}`} aria-hidden />
       </button>
-      {expanded && (
+      <Fold open={expanded}>
         <div className="space-y-3 border-t px-3 py-3">
           {q.synthesis && (
             <div className="rounded-md bg-primary/5 p-3">
@@ -56,7 +57,7 @@ function QuestionCard({ q }: { q: ProjectQuestion }) {
             </p>
           )}
         </div>
-      )}
+      </Fold>
     </li>
   )
 }

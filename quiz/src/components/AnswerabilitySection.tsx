@@ -35,6 +35,7 @@ import {
   type Label,
   type ReachNow,
 } from '@/lib/answerability'
+import { Fold } from '@/components/ui/Fold'
 
 /**
  * A question's **answerability** history in the Fact Check panel: whether the
@@ -174,7 +175,7 @@ function EventRow({ event }: { event: AnswerabilityEvent }) {
         />
       </button>
 
-      {open && (
+      <Fold open={open}>
         <div className="space-y-3 px-3 pb-4">
           {event.kind === 'check' ? (
             <>
@@ -197,7 +198,7 @@ function EventRow({ event }: { event: AnswerabilityEvent }) {
             </>
           )}
         </div>
-      )}
+      </Fold>
     </li>
   )
 }
@@ -251,12 +252,12 @@ function RequirementRow({ req, reach, asChecked = false }: {
         </span>
         <span className="mt-1 block break-words text-sm leading-relaxed">{req.statement}</span>
       </button>
-      {open && (
+      <Fold open={open}>
         <div className="space-y-2 border-t border-border px-3 py-2.5">
           {note && <p className="break-words text-sm leading-relaxed">{note}</p>}
           {places.map((p, i) => <Passage key={`${p.page}:${i}`} page={p.page} quote={p.quote} />)}
         </div>
-      )}
+      </Fold>
     </li>
   )
 }

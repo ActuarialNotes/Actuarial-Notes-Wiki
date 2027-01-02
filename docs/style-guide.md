@@ -894,8 +894,10 @@ Motion is defined as named keyframes in `index.css` and triggered by adding a cl
   by `lib/motion.ts` (`SMEAR_EASING` for `element.animate`, `smearAt` for a value a script
   steps), written into `index.css` as a `linear()` easing (a test holds the two together), and
   is Tailwind's default transition curve (`ease-paper` where a class names one). A browser
-  without `linear()` falls back to `cubic-bezier(0.25, 0.6, 0.3, 1)`. Three kinds of motion
-  keep their own curves: celebration pops (`cubic-bezier(0.34, 1.56, 0.64, 1)`), loops
+  without `linear()` falls back to `cubic-bezier(0.25, 0.6, 0.3, 1)`. Four kinds of motion
+  keep their own curves: a **fold** (§9.2, "Fold open, fold shut"), whose height pushes the
+  rest of the page, so the cut's skipped middle was a jump of up to two thousand pixels in one
+  frame, and which runs on that fallback curve; celebration pops (`cubic-bezier(0.34, 1.56, 0.64, 1)`), loops
   (pulses, breathing, confetti) and anything continuing a finger's speed (a sheet let go, a
   card thrown on a board, a gallery pan), along with the press under a finger, which has to
   answer at once.
@@ -998,7 +1000,7 @@ motion.
 |---|---|---|
 | **The pick slides** | When the chosen one of a set changes, its fill travels from the old choice to the new one. | Nothing: `components/PickSlide.tsx` (mounted once in `App`) reads `aria-current` / `aria-selected` / `aria-checked` / `aria-pressed`, so the rail, tabs, segmented switches and radio rows all have it. Opt a set out with `data-pick-slide="none"`. Rules in `lib/pickSlide.ts`. |
 | **A press answers at once** | A control gives a little under the finger (`scale: 0.975`). | Nothing: a global rule in `index.css` for buttons, links, tabs and radios. Mark a subtree `data-press="none"` where a control is dragged (the boards). |
-| **Fold open, fold shut** | Content unfolds as it appears and folds before it goes. | Wrap it in `.reveal` with one child; for the closing half use `hooks/usePresence.ts` and `data-leaving` (the objective cards). |
+| **Fold open, fold shut** | Content unfolds as it appears and folds before it goes. | `<Fold open={…}>` (`components/ui/Fold.tsx`) around what opens, and the same chevron turned, never swapped for another. It measures the content, moves only the part on screen (180–340ms by distance, `lib/fold.ts`), turns round from where it is when pressed half way, and unmounts what is shut. Keep the space above and below the content as padding **inside** the fold: a `gap` or `space-y` on its parent arrives all at once. In a list with one row open at a time, pass the press to `holdInPlace` (`lib/scrollAnchor.ts`) so the row stays under the finger while the one above it shuts. |
 | **Numbers count** | A figure counts to its new value. | `components/AnimatedNumber.tsx` (`lib/countTween.ts`), inside `tabular-nums`. A bar's fill takes `.bar-fill`. |
 | **A list rearranges** | After a filter, a search or a tab, the items that stay slide to their new places on the smear cut and new ones fade in. Every list a reader narrows does it: the one search and Practice's, the Resources shelf, an exam's readings, the Store, the Tools screen, Data Sources and All exams. | `hooks/useFlipList.ts` on the list, given a signature that changes with the filter (not with a row being opened), and `data-flip="<key>"` on each item, unique within the list (`lib/flipList.ts`). A section's heading can carry one too, so it moves with its rows; never put one on an item's ancestor, or it moves twice. |
 | **A sheet has weight** | A sheet let go keeps the speed it was thrown at, a resize carries a little further, and a pull past its tallest gives and springs back. | Nothing: `hooks/useDragToClose.ts` over `lib/sheetDrag.ts` (`settleMs`, `coastHeight`, `rubberBand`). |

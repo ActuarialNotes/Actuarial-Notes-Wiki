@@ -1,5 +1,6 @@
 import { useContext, useEffect, useState } from 'react'
 import { BookOpen, ChevronDown, ExternalLink, Info } from 'lucide-react'
+import { Fold } from '@/components/ui/Fold'
 import { cn } from '@/lib/utils'
 import { githubBlobUrl } from '@/lib/github'
 import { conceptLabel } from '@/lib/questionFilters'
@@ -277,12 +278,11 @@ function QuestionConcepts({
           aria-hidden
         />
       </button>
-      {open && (
-        <p className="px-4 pb-1 pl-6 pt-2 text-xs text-muted-foreground">
-          Level points a right answer gives each concept
-        </p>
-      )}
-      {open && links.map((link, i) => {
+      <Fold open={open}><div className="divide-y divide-border">
+      <p className="px-4 pb-1 pl-6 pt-2 text-xs text-muted-foreground">
+        Level points a right answer gives each concept
+      </p>
+      {links.map((link, i) => {
         const name = names[i]
         const credit = creditOf.get(link)
         const body = (
@@ -310,6 +310,7 @@ function QuestionConcepts({
           </button>
         )
       })}
+      </div></Fold>
     </>
   )
 }

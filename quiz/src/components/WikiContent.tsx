@@ -5,6 +5,7 @@ import { ChevronRight, Loader2, ExternalLink } from 'lucide-react'
 import { fetchWikiFile } from '@/lib/github'
 import { hrefToEntryRef, wikiRoute } from '@/lib/wikiRoutes'
 import { WikiArticle } from '@/components/wiki/WikiArticle'
+import { Fold } from '@/components/ui/Fold'
 
 interface WikiContentProps {
   link: string
@@ -69,7 +70,7 @@ export function WikiContent({ link }: WikiContentProps) {
         {status === 'loading' && <Loader2 className="h-3.5 w-3.5 animate-spin text-muted-foreground" />}
       </button>
 
-      {open && (
+      <Fold open={open}>
         <div className="px-4 py-3 text-sm">
           {status === 'loading' && (
             <p className="text-muted-foreground text-xs">Loading…</p>
@@ -103,7 +104,7 @@ export function WikiContent({ link }: WikiContentProps) {
             </>
           )}
         </div>
-      )}
+      </Fold>
     </div>
   )
 }

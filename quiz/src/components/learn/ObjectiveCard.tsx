@@ -8,11 +8,12 @@
 // that names it (`focusing`).
 
 import { AnimatedNumber } from '@/components/AnimatedNumber'
-import { ChevronDown, ChevronUp } from 'lucide-react'
-import { usePresence } from '@/hooks/usePresence'
+import { memo } from 'react'
+import { ChevronDown } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { LevelSquare, LevelSquares } from '@/components/LevelSquare'
 import { MarkdownText } from '@/components/MarkdownText'
+import { Fold } from '@/components/ui/Fold'
 import { OUTLINE_CARD } from '@/components/ui/OutlineCard'
 import type { ExamObjective, ObjectiveLine, ObjectivePill } from '@/lib/examPage'
 import type { MasteryState } from '@/lib/mastery'
@@ -101,7 +102,9 @@ function conceptHref(pill: ObjectivePill, from: string): string {
  * The open card's squares: the same row the folded card shows, each square a
  * way to its concept, the one in the reader ringed so the row follows the walk.
  * A shortcut for the pointer: the pills below are the same links, so the row
- * is read out as one summary and kept out of the tab order.
+ * is read out as one summary and kept out of the tab order. Each square sits
+ * exactly where the folded row's does (a 2px margin taken back on every side),
+ * so nothing moves as one row takes the other's place.
  */
 function OpenSquares({
   objective,
@@ -123,7 +126,7 @@ function OpenSquares({
     <div
       role="img"
       aria-label={levelSquaresSummary(figures.states, figures.today.size)}
-      className={cn('-mx-0.5 mt-3 flex flex-wrap transition-opacity', dim && FOCUS_DIM)}
+      className={cn('-mx-0.5 -mb-0.5 mt-2.5 flex flex-wrap transition-opacity', dim && FOCUS_DIM)}
     >
       {figures.names.map((name, i) => {
         const state = figures.states[i]!
@@ -216,8 +219,10 @@ function Line({
   )
 }
 
-export function ObjectiveCard({
+/** Memoised, as the page around it changes with every press; its props are kept the same between them. */
+export const ObjectiveCard = memo(function ObjectiveCard({
   objective,
+  index,
   figures,
   open,
   onToggle,
@@ -227,31 +232,31 @@ export function ObjectiveCard({
   focusing = false,
 }: {
   objective: ExamObjective
+  /** Which objective of the page it is: what `onToggle` is told. */
+  index: number
   /** A pill of this card is in the reader: all but it and its line dim. */
   focusing?: boolean
   /** The reader's standing on it; null while the syllabus is loading. */
   figures: SyllabusObjective | null
   open: boolean
-  onToggle: (e: React.MouseEvent<HTMLButtonElement>) => void
+  onToggle: (index: number, e: React.MouseEvent<HTMLButtonElement>) => void
   pillState: (name: string) => PillState
   from: string
   onOpenPill: (pill: ObjectivePill, e: React.MouseEvent<HTMLAnchorElement>) => void
 }) {
-  const Chevron = open ? ChevronUp : ChevronDown
-  // The lines stay for a moment after the card is closed, so it folds shut rather than snapping.
-  const { mounted, leaving } = usePresence(open, 200)
+  const toggle = (e: React.MouseEvent<HTMLButtonElement>) => onToggle(index, e)
   const focusLine = focusing
     ? objective.lines.findIndex(l => l.pills.some(p => pillState(p.name).active))
     : -1
   const dim = focusLine >= 0
   return (
     <section
-      className={cn(OUTLINE_CARD, 'flex flex-col px-5 pt-[18px]', mounted ? 'pb-5' : 'pb-[18px]')}
+      className={cn(OUTLINE_CARD, 'flex flex-col px-5 py-[18px]')}
       data-objective={objective.name}
     >
       <button
         type="button"
-        onClick={onToggle}
+        onClick={toggle}
         aria-expanded={open}
         className={cn(
           'flex flex-col gap-3 rounded-lg text-left transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-ground',
@@ -261,7 +266,7 @@ export function ObjectiveCard({
         <span className="flex w-full items-baseline gap-2.5">
           <span className="min-w-0 flex-1 text-[19px] font-bold leading-snug">{objective.name}</span>
           {figures && <span className="shrink-0 text-[17px] font-bold tabular-nums"><AnimatedNumber value={figures.pct} />%</span>}
-          <Chevron className="h-4 w-4 shrink-0 self-center" strokeWidth={2.5} aria-hidden="true" />
+          <ChevronDown className={cn('h-4 w-4 shrink-0 self-center transition-transform', open && 'rotate-180')} strokeWidth={2.5} aria-hidden="true" />
         </span>
         {!open && figures && figures.states.length > 0 && (
           <LevelSquares states={figures.states} today={figures.today} size="sm" className="gap-1" />
@@ -273,22 +278,20 @@ export function ObjectiveCard({
         <OpenSquares objective={objective} figures={figures} dim={dim} pillState={pillState} from={from} onOpen={onOpenPill} />
       )}
       {open && objective.weight && (
-        <button type="button" onClick={onToggle} tabIndex={-1} className={cn('mt-3 self-start text-left text-sm transition-opacity', dim && FOCUS_DIM)}>
+        <button type="button" onClick={toggle} tabIndex={-1} className={cn('mt-3 self-start text-left text-sm transition-opacity', dim && FOCUS_DIM)}>
           {objective.weight} of the exam
         </button>
       )}
 
-      {mounted && (
-        <div className="reveal min-w-0" data-leaving={leaving || undefined} {...(leaving ? { inert: '' } : {})}>
-        <div className="flex flex-col gap-[18px] pt-[18px]">
+      <Fold open={open}>
+        <div className="pb-0.5 pt-[18px]">
           <div className="flex flex-col gap-4 border-t border-border">
             {objective.lines.map((line, i) => (
               <Line key={i} line={line} first={i === 0} focus={dim ? i === focusLine : null} pillState={pillState} from={from} onOpen={onOpenPill} />
             ))}
           </div>
         </div>
-        </div>
-      )}
+      </Fold>
     </section>
   )
-}
+})

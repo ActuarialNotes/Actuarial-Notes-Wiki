@@ -3,6 +3,7 @@ import { ChevronDown } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { FACT_CHECK_TONE_CLASSES } from '@/lib/factCheckTone'
 import type { FactCheckTone } from '@/lib/verification'
+import { Fold } from '@/components/ui/Fold'
 
 /**
  * One part of a **Fact Check** record — Open, Fixed, Notes, Checked against — as
@@ -75,7 +76,7 @@ export function FactCheckSection({
           />
         </button>
       </h3>
-      {open && <div className="border-t border-border/60">{children}</div>}
+      <Fold open={open}><div className="border-t border-border/60">{children}</div></Fold>
     </section>
   )
 }

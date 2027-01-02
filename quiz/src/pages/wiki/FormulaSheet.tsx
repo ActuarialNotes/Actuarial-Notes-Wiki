@@ -7,7 +7,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Link, useParams } from 'react-router-dom'
-import { ChevronDown, ChevronUp } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import wikiBundle from 'virtual:wiki-content'
 import { FormulaPrintSheet } from '@/components/learn/FormulaPrintSheet'
 import { FormulaLabel, FormulaTex } from '@/components/learn/FormulaTex'
@@ -34,6 +34,8 @@ import { absoluteUrl } from '@/lib/seoHead'
 import { cn } from '@/lib/utils'
 import { installWikiBundle } from '@/lib/wikiBundle'
 import { fromSlug, shortExamName, wikiRoute } from '@/lib/wikiRoutes'
+import { Fold } from '@/components/ui/Fold'
+import { holdInPlace } from '@/lib/scrollAnchor'
 
 installWikiBundle(wikiBundle)
 
@@ -172,20 +174,19 @@ export default function FormulaSheet() {
             <div className="mt-4 flex flex-col gap-2.5">
               {picked.map(o => {
                 const open = o.name === openName
-                const Chevron = open ? ChevronUp : ChevronDown
                 return (
                   <section key={o.name} className={cn(OUTLINE_CARD, 'overflow-hidden')} data-formula-objective={o.name}>
-                    <button type="button" onClick={() => setOpenName(open ? null : o.name)} aria-expanded={open} className={cn('flex min-h-14 w-full items-center gap-3 px-4 py-3 text-left text-[17px] font-bold', FOCUS)}>
+                    <button type="button" onClick={e => { holdInPlace(e.currentTarget); setOpenName(open ? null : o.name) }} aria-expanded={open} className={cn('flex min-h-14 w-full items-center gap-3 px-4 py-3 text-left text-[17px] font-bold', FOCUS)}>
                       <span className="min-w-0 flex-1">
                         {o.name}
                         {o.weight && <span className="block text-subhead font-normal">{o.weight} of the exam</span>}
                       </span>
                       <span className="tabular-nums font-medium">{countFormulas([o])}</span>
-                      <Chevron className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+                      <ChevronDown className={cn('h-4 w-4 shrink-0 transition-transform', open && 'rotate-180')} strokeWidth={2.5} aria-hidden="true" />
                     </button>
                     {/* A folded objective still names its concepts to a search engine, which never unfolds one. */}
                     {!open && <ul hidden>{o.concepts.map(c => <li key={c.name}><Link to={wikiRoute({ kind: 'concept', name: c.name })}>{c.name}</Link></li>)}</ul>}
-                    {open && <div className="flex flex-col gap-2.5 px-2.5 pb-2.5">{o.concepts.map(c => (
+                    <Fold open={open}><div className="flex flex-col gap-2.5 px-2.5 pb-2.5">{o.concepts.map(c => (
                       <div key={c.name} className="rounded-[14px] bg-ground px-4 pb-3 pt-1.5" data-formula-concept={c.name} data-focus-title={c.name} data-math-scope>
                         <button
                           type="button"
@@ -202,7 +203,7 @@ export default function FormulaSheet() {
                           </div>
                         ))}
                       </div>
-                    ))}</div>}
+                    ))}</div></Fold>
                   </section>
                 )
               })}

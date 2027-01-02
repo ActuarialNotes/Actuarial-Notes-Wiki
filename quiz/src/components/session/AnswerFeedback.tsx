@@ -6,6 +6,7 @@ import { askLine, conceptName } from '@/lib/sessionResults'
 import { slugForLink } from '@/lib/conceptMatch'
 import { SolutionSteps } from '@/components/SolutionSteps'
 import { cn } from '@/lib/utils'
+import { Fold } from '@/components/ui/Fold'
 
 // The pieces of the feedback after an answer (docs/redesign-spec.md §5.2): the
 // question folded to one line, the reader's answer and the right one as two
@@ -44,8 +45,8 @@ export function FoldedQuestion({ question, children, folded, defaultOpen = false
         </span>
         <ChevronDown aria-hidden="true" strokeWidth={2.5} className={cn('h-4 w-4 shrink-0 transition-transform', open && 'rotate-180')} />
       </button>
-      {open && <div className="pb-2 pt-1">{children}</div>}
-      {!open && folded && <div className="mt-3.5">{folded}</div>}
+      <Fold open={open}><div className="pb-2 pt-1">{children}</div></Fold>
+      {folded && <Fold open={!open}><div className="pt-3.5">{folded}</div></Fold>}
     </div>
   )
 }

@@ -474,6 +474,15 @@ order below stands.
   the ones beside it.
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
+- **X: smooth folds, and no page that moves as it loads (the maintainer's request, built 2027-01-02).**
+  "Opening learning objective collapse menus sometimes is glitchy." Everything that unfolds under a
+  row now does it with one component, `components/ui/Fold.tsx` (`style-guide.md` §9.2); a question
+  bank is parsed a few milliseconds at a time, so it no longer stops a move half way; the concept
+  sheet rises before its article is typeset; and a concept page keeps its title and figure's place
+  while it loads. Not built: the native `<details>` rows (the Store, Classes, tool cards) still
+  open at once, a few lists' "Show more" too, and an exam page opened straight from its address
+  still moves down a little when its header arrives.
+
 - **X: one click under every press, and no whooshes (the maintainer's request, built 2027-01-02).**
   Every control plays the same click, a press that changes something adds its own sound as the
   button comes back up, and every sliding-air sound but a page turning is gone; page moves are silent (`sound-design.md`, *The click and its

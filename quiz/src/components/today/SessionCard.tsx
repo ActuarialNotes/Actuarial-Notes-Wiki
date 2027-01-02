@@ -37,6 +37,8 @@ import { cn } from '@/lib/utils'
 import type { MovedConcept } from '@/lib/syllabusObjectives'
 import { ConceptSquares } from './ConceptSquares'
 import { PaceMyPlanRow } from './TodayTiles'
+import { Fold } from '@/components/ui/Fold'
+import { holdInPlace } from '@/lib/scrollAnchor'
 
 const STEP_ICON: Record<SessionStepKind, LucideIcon> = {
   fix: RotateCcw,
@@ -432,11 +434,11 @@ function Step({
       {fixed || !canOpen ? (
         <div className={headClass}>{head}</div>
       ) : (
-        <button type="button" className={headClass} aria-expanded={open} onClick={onToggle}>
+        <button type="button" className={headClass} aria-expanded={open} onClick={e => { holdInPlace(e.currentTarget); onToggle() }}>
           {head}
         </button>
       )}
-      {open && canOpen && (
+      <Fold open={open && canOpen}>
         <ul className="pb-2">
           {rows.map(item => {
             const current = currentConcept !== null && item.concept!.toLowerCase() === currentConcept
@@ -470,7 +472,7 @@ function Step({
             )
           })}
         </ul>
-      )}
+      </Fold>
     </div>
   )
 }
@@ -512,11 +514,11 @@ function ReadStep({
       {fixed ? (
         <div className={headClass}>{head}</div>
       ) : (
-        <button type="button" className={headClass} aria-expanded={open} onClick={onToggle}>
+        <button type="button" className={headClass} aria-expanded={open} onClick={e => { holdInPlace(e.currentTarget); onToggle() }}>
           {head}
         </button>
       )}
-      {open && (
+      <Fold open={open}>
         <ul className="pb-2">
           {rows.map(row => (
             <li key={row.reading} className={cn('flex items-start gap-1 transition-opacity', dim && 'opacity-30')} data-reading={row.reading}>
@@ -551,7 +553,7 @@ function ReadStep({
             </li>
           ))}
         </ul>
-      )}
+      </Fold>
     </div>
   )
 }

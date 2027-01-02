@@ -15,6 +15,7 @@ import { QuestionInfoButton } from '@/components/QuestionInfoButton'
 import { ConceptPoints, FullQuestion, ROW_FOCUS, ROW_RULE } from '@/components/search/QuestionRow'
 import { ATTEMPT_DOT_LABEL, attemptDot } from '@/lib/oneSearch'
 import { questionPreview } from '@/lib/questionPreview'
+import { Fold } from '@/components/ui/Fold'
 import { cn } from '@/lib/utils'
 
 interface AttemptedQuestionsListProps {
@@ -60,12 +61,14 @@ function AttemptedRow({ question, summary, concepts }: { question: Question; sum
               <AnswerDot state={dot} decorative />
             </span>
           )}
-          <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
-            {!expanded && (
-              <span className="line-clamp-2 text-[16px] leading-[1.45]">
-                <MarkdownText inline>{preview}</MarkdownText>
+          <span className="flex min-w-0 flex-1 flex-col">
+            <Fold as="span" open={!expanded}>
+              <span className="block pb-[3px]">
+                <span className="line-clamp-2 text-[16px] leading-[1.45]">
+                  <MarkdownText inline>{preview}</MarkdownText>
+                </span>
               </span>
-            )}
+            </Fold>
             <span className="flex min-w-0 items-baseline gap-2 text-[14px] tabular-nums">
               <span className="min-w-0 truncate">{attemptLine(summary)}</span>
               {concepts && <ConceptPoints question={question} concepts={concepts} />}
@@ -82,7 +85,7 @@ function AttemptedRow({ question, summary, concepts }: { question: Question; sum
           className="mt-1 shrink-0 px-2 text-foreground sm:px-2"
         />
       </div>
-      {expanded && <FullQuestion question={question} />}
+      <Fold open={expanded}><FullQuestion question={question} /></Fold>
     </li>
   )
 }

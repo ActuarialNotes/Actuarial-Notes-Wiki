@@ -35,3 +35,14 @@ created: 2026-10-05
 - checks_run: Checked after an edit for the Exam MAS-I formula sheet. What changed: each formula now carries its condition on p; both were recomputed by iterating the chain for i=3, N=8. Checked that statement against the source passages cited, and that no other formula or example on the page changed.
 - sources_checked: Siegrist, Random, games/Timid, ruin probabilities for p ≠ 1/2 and p = 1/2, sha256:e0ac4e5bbd2287e7322092c87063ddb9afdea4bbeacf83ab9597df579d86459b — https://www.randomservices.org/random/games/Timid.html
 - note: The claims that did not change stand on the earlier passes in this log.
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T07:30Z/df29
+- date: 2027-01-02
+- status_set: verified
+- confidence: high
+- checks_run: Whole page. Both cases of the formula, the meaning of P_i now printed in the box, the absorbing and transient states, the two-player substitution and the limit against Ross; the formula also against Siegrist. Examples recomputed by iterating P_i = pP_(i+1) + qP_(i-1), without the closed form: 0.6398, ruin 0.6, 0.5278 and ruin 0.2963.
+- sources_checked: Ross, Introduction to Probability Models, §4.5.1 pp.217-219 (PDF pp.33-35), Eq. (4.14), limits as N grows, Ex. 4.24 two players, sha256:9f01ac6c0ef8a6a641de075fe6af109d7215bad8c33734807fd654d4a1ad53e1 — https://arvidn.folk.ntnu.no/TMA4265/Chap%204%20from%20Ross.pdf; Timid Play, probability of reaching the target for p ≠ 1/2 and p = 1/2, sha256:e0ac4e5bbd2287e7322092c87063ddb9afdea4bbeacf83ab9597df579d86459b — https://www.randomservices.org/random/games/Timid.html
+- note: No issues found. The box now says that P_i is the probability of reaching N before 0, as Ross defines it. Ross is a course-hosted chapter from an earlier edition than the one on the outline.

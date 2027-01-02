@@ -4,10 +4,11 @@ verification:
   confidence: high
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:0afc439841860175e0ff59aa46c8d346642630af56d804a1374e69d4a888a273
+  content_hash: sha256:e14bffdda81006cda5ec58ec2c4fbc528ee88da0c3d821afb17651b313b4c429
   sources:
-    - "Ross, Introduction to Probability Models, Ch. 4 Markov Chains, eq. 4.18 and S = (I - P_T)^-1, PDF pp.46-47, sha256:9f01ac6c0ef8a6a641de075fe6af109d7215bad8c33734807fd654d4a1ad53e1 — https://arvidn.folk.ntnu.no/TMA4265/Chap%204%20from%20Ross.pdf"
-  open_findings: 1
+    - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., GNU FDL), sec.11.2, Def. 11.1 PDF p.424, Theorems 11.4-11.5 PDF pp.426-427, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
+    - "Siegrist, Random (randomservices.org), Markov chains, Transience and Recurrence, Counting Variables and Potentials: R = I + G; H(x,y) = G(x,y)/[1 + G(y,y)] for transient y, sha256:24edb8bd0237b0e3abd7beeae48596f35421c9aa35653c6845cfaebb223c5535 — https://www.randomservices.org/random/markov/Recurrence.html"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Mean Time Spent in Transient States.md
 ---
@@ -64,7 +65,7 @@ The expected number of periods a chain starting in transient state $i$ spends in
 
 ## Expected time until the chain first enters a state
 
-To find the expected time until the chain first enters a state, or a set of states, make each of those states absorbing. The remaining states are then transient, and the row sums of $\mathbf{S}$ for the modified chain give the expected times.
+To find the expected time until the chain first enters a state, or a set of states, make each of those states absorbing. If the chain can reach one of them from every remaining state, the remaining states are then transient, and the row sums of $\mathbf{S}$ for the modified chain give the expected times.
 
 > [!example]- What is the expected number of years, counting this one, before the policyholder is first High? {Example}
 > Policyholders move each year among Low, Medium and High risk tiers. A policyholder is Low this year.

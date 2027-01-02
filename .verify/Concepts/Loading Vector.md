@@ -149,3 +149,14 @@ created: 2026-10-05
 - checks_run: whole page re-read; biplot bullet vs Fig. 12.1 caption; arrow-reading bullet vs Greenacre p.63 — restated to the cosine of the angle (F-004 applied); point-reading bullet vs ISLR pp.500, 503 (centring; Indiana near zero = average); earlier bullets re-checked against eqs. 12.2-12.4, footnote 2, p.509; example recomputed (‖φ1‖²=1.0008, φ1·φ2=0, z1=2.00); rule 10: no number from masii-2019s-q40
 - sources_checked: James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf, §12.2.1 eqs. (12.1)-(12.4), unit norm and 'arbitrarily large variance' p.500 (PDF 506), orthogonality, footnote 2, biplot and Fig. 12.1 caption (scores as points, loadings as arrows, Rape at (0.54, 0.17)) pp.501-502 (PDF 507-508), p.503 (PDF 509: Indiana near zero = approximately average; large positive PC1 scores = high crime), §12.2.4 sign flip p.509 (PDF 515); §6.3.1 p.256 (PDF 262); Greenacre, Biplots in Practice (Fundación BBVA 2010), ch.6 'Principal Component Analysis Biplots', p.63, sha256:21939dfc3106f33ec287d0a15dfa3f3e394908f52aca39e368487a9d917d3362 — https://www.fbbva.es/wp-content/uploads/2017/05/dat/greenacre_c06_2010.pdf
 - note: High: every claim is stated by ISLR (the MAS-II reading) or Greenacre's open biplot text; the example's numbers are the vault's own and recomputed. Only MAS-II links this page.
+
+## [C-006] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T07:30Z/df29
+- date: 2027-01-02
+- status_set: verified
+- confidence: high
+- checks_run: Both boxes against eqs. 12.1-12.4; examples recomputed (score 1.48; squared loadings 1.0002, dot product 0; sign flips); biplot reading against Fig. 12.1 and its text; cosine claim against Greenacre
+- sources_checked: James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §12.2.1 eqs. 12.1-12.4, footnote 2, Fig. 12.1, PDF pp.505-509; §12.2.4, PDF p.515, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf; Greenacre, Biplots in Practice (Fundación BBVA 2010), ch.6 (cosines of the angles between vectors approximate the correlations), sha256:21939dfc3106f33ec287d0a15dfa3f3e394908f52aca39e368487a9d917d3362 — https://www.fbbva.es/wp-content/uploads/2017/05/dat/greenacre_c06_2010.pdf
+- note: No change needed. The box relies on centred values, which the page states directly above it.

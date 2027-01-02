@@ -11156,11 +11156,7 @@
      "places": [
       {
        "page": "System Reliability",
-       "quote": "The system fails exactly when all the components of at least one minimal cut set fail."
-      },
-      {
-       "page": "System Reliability",
-       "quote": "a **minimal cut set** is a set whose failure alone makes it fail, again minimal."
+       "quote": "It fails exactly when all the components of at least one minimal cut set fail."
       }
      ]
     },
@@ -14237,7 +14233,7 @@
      "places": [
       {
        "page": "Prediction Interval",
-       "quote": "$$\\hat{y}_0 \\pm t_{0.025,\\,n-2}\\; s\\sqrt{\\frac{1}{n} + \\frac{(x_0 - \\bar{x})^2}{S_{xx}}}$$"
+       "quote": "& \\hat{y}_0 \\pm t_{0.025,\\,n-2}\\; s\\sqrt{\\frac{1}{n} + \\frac{(x_0 - \\bar{x})^2}{S_{xx}}} \\\\"
       }
      ],
      "resolution": {
@@ -14258,11 +14254,7 @@
      "places": [
       {
        "page": "Prediction Interval",
-       "quote": "$$\\hat{y}_0 \\pm t_{0.025,\\,n-2}\\; s\\sqrt{1 + \\frac{1}{n} + \\frac{(x_0 - \\bar{x})^2}{S_{xx}}}$$"
-      },
-      {
-       "page": "Prediction Interval",
-       "quote": "the interval is $\\hat{y}_0 \\pm t_{n-p-1}\\,s\\sqrt{1 + \\mathbf{x}_0^{\\top}(\\mathbf{X}^{\\top}\\mathbf{X})^{-1}\\mathbf{x}_0}$."
+       "quote": "& \\hat{y}_0 \\pm t_{0.025,\\,n-2}\\; s\\sqrt{1 + \\frac{1}{n} + \\frac{(x_0 - \\bar{x})^2}{S_{xx}}} \\\\"
       }
      ]
     },
@@ -17139,11 +17131,7 @@
      "places": [
       {
        "page": "Mean Time Spent in Transient States",
-       "quote": "To find the expected time until the chain first enters a state, or a set of states, make each of those states absorbing. The remaining states are then transient, and the row sums of $\\mathbf{S}$ for the modified chain give the expected times."
-      },
-      {
-       "page": "Mean Time Spent in Transient States",
-       "quote": "For the expected time until the chain first enters some set of states $A$, make every state of $A$ absorbing ($P_{ii} = 1$) and apply the same method to the modified chain."
+       "quote": "To find the expected time until the chain first enters a state, or a set of states, make each of those states absorbing. If the chain can reach one of them from every remaining state, the remaining states are then transient, and the row sums of $\\mathbf{S}$ for the modified chain give the expected times."
       }
      ]
     },
@@ -24346,6 +24334,10 @@
      "status": "tagged",
      "places": [
       {
+       "page": "ANOVA",
+       "quote": "Under $H_0$ and with normal errors, $F$ has an $F$ distribution with $q$ and $n - p - 1$ degrees of freedom."
+      },
+      {
        "page": "F-Distribution",
        "quote": "$$\\frac{(\\text{RSS}_0 - \\text{RSS})/q}{\\text{RSS}/(n - p - 1)}$$"
       },
@@ -26055,7 +26047,7 @@
      "places": [
       {
        "page": "Histogram",
-       "quote": "On the density scale, the proportion of observations in a range of whole bins is the sum of the bars' areas. … $$n \\sum_{j} \\text{height}_j \\times w_j$$"
+       "quote": "On the density scale, the proportion of observations in a range of whole bins is the sum of the bars' areas. … $$n \\sum_{j} w_j\\,\\text{height}_j$$"
       },
       {
        "page": "Histogram",
@@ -26067,7 +26059,7 @@
       },
       {
        "page": "Histogram",
-       "quote": "On the density scale, the proportion of observations in a range of whole bins is the sum of the bars' areas. … n \\sum_{j} \\text{height}_j \\times w_j",
+       "quote": "On the density scale, the proportion of observations in a range of whole bins is the sum of the bars' areas. … n \\sum_{j} w_j\\,\\text{height}_j",
        "relocated": {
         "from": "On the density scale, the proportion of observations in a range of whole bins is the sum of the bars' areas. … $$n \\sum_{j} \\text{height}_j \\times w_j$$",
         "similarity": 0.99,
@@ -26230,8 +26222,8 @@
      "resolution": {
       "kind": "taught",
       "page": "Histogram",
-      "quote": "A distribution that is roughly symmetric on the log scale, as a lognormal is, is strongly right-skewed on the original scale.",
-      "note": "states the requirement word for word",
+      "quote": "A distribution that is roughly symmetric on the log scale, as a lognormal is, is right-skewed on the original scale, and more strongly the more the logarithms vary.",
+      "note": "states the requirement, and that the skew is stronger the more the logarithms vary",
       "date": "2027-01-02",
       "run": "claude/sleepy-lovelace-iusx45"
      }

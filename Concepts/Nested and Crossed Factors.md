@@ -1,10 +1,10 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:d6303202b0e70c3b586db4acb0d0e9fc57aa5cab21d25194af064fde20871ca5
+  content_hash: sha256:b6b289abc301b5cf1ff8dc2bdcc2574cae326934b6df0b16ed97e3255da6ace9
   sources:
     - "Bates, Maechler, Bolker & Walker, Fitting Linear Mixed-Effects Models Using lme4, J. Stat. Softw. 67(1), 2015 (CC BY), Sections 1.1, 2.2 (Table 2), 3.4 (eqs. 30-41), 5.2 (anova refit with ML), pp.2-8, 16-17, 24-25, 34, sha256:a9ae8934fbe46ac4c3a6d333a75c2c815f9d2ed7725d7613ddce1d5a5244bbff — https://www.jstatsoft.org/index.php/jss/article/view/v067i01/946"
     - "Bolker et al., GLMM FAQ (author-hosted), Nested or crossed?; Testing hypotheses (boundary-conservative LRT), sha256:53ab8a0c586ae5893841de85a84585e1cb46e79852c7c349c9e5bedb5c63d231 — https://bbolker.github.io/mixedmodels-misc/glmmFAQ.html"
@@ -16,7 +16,12 @@ verification:
 
 **Nested and Crossed Factors** describe how two grouping factors in a [[Linear Mixed Model|linear mixed model]] relate to each other. Factor $B$ is **nested** in factor $A$ when every level of $B$ occurs within exactly one level of $A$, as with adjusters within claim offices. $A$ and $B$ are **crossed** when a level of one occurs with several levels of the other, as with territories observed in every accident year. For observation $t$ of adjuster $j$ in office $i$, the nested model is
 
-> $$Y_{tji} = \beta_0 + u_i + v_{j(i)} + \varepsilon_{tji}$$
+> $$
+> \begin{aligned}
+> & Y_{tji} = \beta_0 + u_i + v_{j(i)} + \varepsilon_{tji} \\
+> & \text{nested: office } u_i \text{, adjuster } v_{j(i)}
+> \end{aligned}
+> $$
 
 - $u_i \sim N(0, \sigma_u^2)$ is the office effect.
 - $v_{j(i)} \sim N(0, \sigma_v^2)$ is the effect of adjuster $j$ within office $i$.
@@ -24,7 +29,12 @@ verification:
 
 For observation $t$ of territory $i$ in year $j$, the crossed model is
 
-> $$Y_{tij} = \beta_0 + u_i + v_j + \varepsilon_{tij}$$
+> $$
+> \begin{aligned}
+> & Y_{tij} = \beta_0 + u_i + v_j + \varepsilon_{tij} \\
+> & \text{crossed: territory } u_i \text{, year } v_j
+> \end{aligned}
+> $$
 
 - $u_i \sim N(0, \sigma_u^2)$ is the territory effect and $v_j \sim N(0, \sigma_v^2)$ the year effect.
 
@@ -48,7 +58,12 @@ Two claims of the same adjuster share $u_i + v_{j(i)}$, and two claims of the sa
 
 > $$\rho_{\text{same adjuster}} = \frac{\sigma_u^2 + \sigma_v^2}{\sigma_u^2 + \sigma_v^2 + \sigma^2}$$
 
-> $$\rho_{\text{same office}} = \frac{\sigma_u^2}{\sigma_u^2 + \sigma_v^2 + \sigma^2}$$
+> $$
+> \begin{aligned}
+> & \rho_{\text{same office}} = \frac{\sigma_u^2}{\sigma_u^2 + \sigma_v^2 + \sigma^2} \\
+> & \text{for different adjusters}
+> \end{aligned}
+> $$
 
 Each is an [[Intraclass Correlation|intraclass correlation]]. Claims from different offices share no random effect, so their correlation is $0$. A prediction for a subject includes the random effect at every level of the nesting.
 
@@ -62,7 +77,15 @@ Each is an [[Intraclass Correlation|intraclass correlation]]. Claims from differ
 
 ## Correlation under crossing
 
-Two observations sharing only a territory have correlation $\sigma_u^2/(\sigma_u^2 + \sigma_v^2 + \sigma^2)$, and two sharing only a year have $\sigma_v^2/(\sigma_u^2 + \sigma_v^2 + \sigma^2)$. The crossed [[Covariance Structure|covariance structure]] is not block-diagonal by any one factor.
+Two observations that share only a territory, and two that share only a year, have correlations
+
+> $$\rho_{\text{same territory}} = \frac{\sigma_u^2}{\sigma_u^2 + \sigma_v^2 + \sigma^2}$$
+
+> $$\rho_{\text{same year}} = \frac{\sigma_v^2}{\sigma_u^2 + \sigma_v^2 + \sigma^2}$$
+
+- $\sigma_u^2$ is the variance of the territory effect and $\sigma_v^2$ that of the year effect.
+
+The crossed [[Covariance Structure|covariance structure]] is not block-diagonal by any one factor.
 
 > [!example]- What is the correlation of two observations sharing only a territory, and only a year? {Example}
 > A crossed model of territory loss ratios has territory variance $0.012$, accident-year variance $0.008$ and residual variance $0.020$.

@@ -120,3 +120,14 @@ created: 2026-10-18
 - checks_run: whole page against Goldburd §7.2-7.2.2: construction steps, equal-exposure buckets, holdout, the three criteria (accuracy, monotonicity with small reversals, vertical distance = lift), double lift chart; the new accuracy bullet against criterion 1 and the 'too extreme' gloss against Van Calster; example recomputed (1.42/0.68 = 2.09; 1.33 vs 1.42, about 7% under); rule 10 vs masii-an-019 (none of its quintile figures on the page)
 - sources_checked: Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed., §7.2 and §7.2.1 'Simple Quantile Plots' incl. the three criteria, printed pp.76-78 (PDF pp.86-88), §7.2.2, sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf; Van Calster, McLernon, van Smeden, Wynants & Steyerberg, 'Calibration: the Achilles heel of predictive analytics', BMC Medicine 17:230 (2019), open access, PMC6912996, sections on overfitting and the calibration slope ('estimated risks are too extreme, i.e., too high ... at high risk and too low ... at low risk'), Europe PMC full-text XML sha256:c31e3eb24e490682a92af5c5ff1b197579a09122c867354392e9edce63c1ffaf — https://bmcmedicine.biomedcentral.com/articles/10.1186/s12916-019-1466-7
 - note: Re-verified after the MAS-II G8 edit. F-004 (predictive accuracy is a comparison, not a pass/fail test) restated. 'Too extreme' is Van Calster's term from clinical calibration; its meaning on the page (over at the top, under at the bottom) is the paper's, and the consequence follows from Goldburd's criterion 1. Also linked from PCPA.
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T07:30Z/df29
+- date: 2027-01-02
+- status_set: verified
+- confidence: high
+- checks_run: the four steps and the three criteria against Goldburd §7.2.1; null model and the rewritten saturated model sentence against §6.1.1; both examples recomputed (2.09 and 7%; 1.93 and 1.56); no formulas on the page
+- sources_checked: Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision), §6.1.1 p.62; §7.1-7.2.2 pp.75-79, sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf
+- note: Corrected this run: the page said a saturated model separates the actual values completely. It now says so only for the data the model was fitted to, and that the model is of no use on new data.

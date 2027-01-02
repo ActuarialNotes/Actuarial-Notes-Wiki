@@ -149,3 +149,23 @@ created: 2026-10-18
 - checks_run: pairwise form (12.16)-(12.17) and identity (12.18) against ISLR; 'ordered pair' checked against the identity; worked example recomputed before reading it ((0,0),(2,0),(1,3): pairs 4,10,10 → 48/3 = 16; centroid (1,1): 2+2+4 = 8, ×2 = 16); Choosing-K bullet against ISLR pp.519-520, 531 and GraphPad; rest re-read
 - sources_checked: James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021, CAS-hosted copy), §12.4.1 eqs (12.15)-(12.18), Algorithm 12.2, pp.517-520 (PDF 523-526); §12.4.3 pp.530-531 (PDF 536-537), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf; GraphPad Prism Statistics Guide, K-means 'Tabular results', Within-cluster sum of squares, sha256:25fba4f68c7968816f2bb3f63f2b5d76cfbf7eea45061485c4e46a0d311ed764 — https://www.graphpad.com/guides/prism/latest/statistics/stat_kmeans_results_tabular_results.htm; Schwesinger, CPSC 558 lecture 'Clustering' (Kutztown University, Spring 2026), slide 12 'Choosing k', sha256:a0221d385bf130a18943c973c2213df48fa0e97d5296050aca322c78540cc728 — https://faculty.kutztown.edu/schwesin/spring2026/cpsc558/lectures/Clustering.pdf
 - note: Delta pass after the SRM G8 writer's edits (commit 54b25be3b): every added passage read against the source at its locator; unchanged content was verified against the same source bytes in the prior pass in this log, re-read on the page for consistency with the new passages; wiki-links and figure embeds resolve. Checked by a different agent from the writer. F-005 (nit) fixed. F-004 (minor, unsourced Lloyd's/spherical) remains open, hence medium.
+
+## [F-004/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T07:30Z/df29
+- date: 2027-01-02
+- resolves: F-004
+- status: resolved
+- note: The name Lloyd's algorithm and the silhouette score are no longer on the page. The elbow is listed as a method for choosing k, and 'Assumes spherical clusters' and 'Poor for: Different-sized clusters' are stated, in Schwesinger's CPSC 558 Clustering slides (Kutztown, https://faculty.kutztown.edu/schwesin/spring2026/cpsc558/lectures/Clustering.pdf). The scikit-learn User Guide §2.3 also gives 'even cluster size' as the use case and says inertia assumes convex and isotropic clusters (https://scikit-learn.org/stable/modules/clustering.html).
+
+## [C-005] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T07:30Z/df29
+- date: 2027-01-02
+- status_set: verified
+- confidence: high
+- checks_run: W(C_k) box against eq. 12.16, objective against 12.15/12.17, centroid form against 12.18 and numerically on random data; algorithm order against Algorithm 12.2; examples recomputed (48/3 = 16; 2 x 8 = 16; clusters {2} and {5, 9}; drops 60, 15, 3, 2)
+- sources_checked: James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §12.4.1 eqs. 12.15-12.18, Algorithm 12.2, PDF pp.523-527; §12.4.2-12.4.3, PDF pp.535-538, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf; Schwesinger, CPSC 558 lecture 'Clustering' (Kutztown University, Spring 2026), slides on issues with k-means and choosing k, sha256:a0221d385bf130a18943c973c2213df48fa0e97d5296050aca322c78540cc728 — https://faculty.kutztown.edu/schwesin/spring2026/cpsc558/lectures/Clustering.pdf; scikit-learn User Guide §2.3 Clustering (k-means: even cluster size; inertia assumes convex, isotropic clusters; scales to large samples), sha256:03f78be9760292790436316c07b67257c0ce30e9fff72e9c05ca7f1d6094a2a7 — https://scikit-learn.org/stable/modules/clustering.html
+- note: Corrected this run: x_ij is now defined, and 'chooses the clusters that solve' became 'looks for the clusters that solve', since the algorithm finds only a local optimum (ISLR PDF p.525).

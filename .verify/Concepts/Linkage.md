@@ -68,3 +68,14 @@ created: 2026-10-18
 - run_id: 2026-10-18T16:07Z/e-nn
 - date: 2026-10-18
 - note: Page-number correction to this run's entries: in Chapter 12 of the CAS-hosted copy, printed page = PDF page − 6, not − 7. Every printed page cited above for Ch.12 is one too low: the PDF page numbers are right. Read: Algorithm 12.2 p.519 (PDF 525); Table 12.3 p.526 (PDF 532); PVE (12.8)-(12.10) pp.505-506 (PDF 511-512); choosing the number of PCs p.509 (PDF 515); scaling for clustering pp.529-530 (PDF 535-536).
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T07:30Z/df29
+- date: 2027-01-02
+- status_set: verified
+- confidence: high
+- checks_run: Four boxes against Table 12.3 (centroid: dissimilarity between the two mean vectors); examples recomputed (6, 5, 5.5; centroid inversion 1 then 0.866); inversion, preferred linkages, dissimilarity choice and scaling against §12.4.2
+- sources_checked: James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §12.4.2, Table 12.3, Figs. 12.14-12.16, PDF pp.531-536, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf
+- note: Corrected this run: the first box is now labelled complete linkage, and centroid linkage, the fourth type in Table 12.3, has its own box.

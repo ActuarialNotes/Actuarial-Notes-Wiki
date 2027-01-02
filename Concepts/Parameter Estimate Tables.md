@@ -1,11 +1,20 @@
 ---
 verification:
   status: verified
-  confidence: high
+  confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:4c430267853ea9573162d080c048ff3ddf9d93a8e354aefe38e4597181839654
+  content_hash: sha256:2404a937c9b546a250884ebc19cf7f07539a5e73b61188a8d91f3702916b1a65
   sources:
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning with Applications in R, 2nd ed. (Springer 2021; MAS-I reading), §3.1.2 standard errors, footnote 3 and eq. (3.14), printed pp.66-67 (PDF pp.76-77), Table 3.1 printed p.68 (PDF p.78); §3.3.1 and Table 3.8 printed p.86 (PDF p.96); §4.3.2 z-statistic printed p.136 (PDF p.146); Table 4.11 printed p.168 (PDF p.178), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "Rodríguez, G., Lecture Notes on Generalized Linear Models (Princeton WWS 509), Ch. 2 'Linear Models for Continuous Data', §2.3.1 t with n-p df, critical value 1.98 at 100 df, confidence interval (2.11), PDF pp.9-10, sha256:b9fae913696a54bb97a9a0f60cdddd8a5c72c9e9cf0451e503a0043d888edf1f — https://grodri.github.io/glms/notes/c2.pdf"
+    - "Rodríguez, G., Lecture Notes on Generalized Linear Models (Princeton WWS 509), Ch. 3 'Logit Models for Binary Data', §3.2.3 Wald z statistic against the standard normal, PDF p.12, sha256:2243f2c49c0e15545740a0b4fb8d98ad8a5b3e37653c13feee545195801efedc — https://grodri.github.io/glms/notes/c3.pdf"
+    - "Rodríguez, G., Lecture Notes on Generalized Linear Models (Princeton WWS 509), App. B 'Generalized Linear Model Theory', §B.3.1 large-sample normality of the estimates, PDF pp.5-6, sha256:92bc67a6a2fc52a0ffa2babfd7a13e175b2babb52dd28f778d5e307cc65aa286 — https://grodri.github.io/glms/notes/a2.pdf"
+    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision; rank 3 for MAS-I), §§2.3.1-2.3.3 standard error, p-value and confidence interval, PDF pp.18-20; §2.4.1 logged predictor, PDF p.21; §2.4.2 base level, indicator columns, Table 4 and relativities, PDF pp.22-24, sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
+    - "CAS Exam MAS-I Spring 2018, Q24, official exam paper (scan), parameter table with df 1 and 0 and banded categorical levels, PDF p.28, sha256:12d102c422a45e87674b082ad448ac5e25a495115f963d1a9ac63a9f8f028020 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exammasi_spmasi-18.pdf"
+    - "Bates, Mächler, Bolker & Walker, Linear Mixed Models with lme4 (arXiv 1406.5823), §5.2 fixed-effects table and 'Computing p values', PDF pp.32-34, sha256:901030e6466b79afba9e87da51112a9da1302debd257ad504d759cf9d974d115 — https://arxiv.org/pdf/1406.5823"
+    - "NIST/SEMATECH e-Handbook of Statistical Methods, §1.3.6.7.2 upper critical values of Student's t: 3.182 (3 df), 2.060 (25 df), 1.984 (100 df), sha256:e5c055964f1882fb4206a16e50b3744fa8f5324b8e6eea3dfa77f4850758403c — https://www.itl.nist.gov/div898/handbook/eda/section3/eda3672.htm"
+    - "NIST/SEMATECH e-Handbook of Statistical Methods, §1.3.6.7.1 standard normal table: area from 0 to 2.5 is 0.49379, sha256:2b16ecb6906061a7c418eba029e6725eae4ad249ee7e0636c9fb3d7bf8e0bedf — https://www.itl.nist.gov/div898/handbook/eda/section3/eda3671.htm"
     - "Rodríguez, Lecture Notes on GLMs, Ch. 4, eq. 4.2, p.5, sha256:1caaa05c152c35d73ab90400c526e871016283aade13ee812c40032f6dfa8fbe — https://grodri.github.io/glms/notes/c4.pdf"
   open_findings: 3
   open_critical: 0
@@ -38,7 +47,12 @@ The test of $H_0: \beta_j = 0$ is a Wald test. Its statistic is
 
 In a [[Linear Regression|linear regression]] with an intercept and $p$ predictors fitted to $n$ observations, $t_j$ is compared with a [[Student's t-Distribution|$t$ distribution]] with $n - p - 1$ degrees of freedom. In a [[Generalized Linear Model|GLM]] with a fixed dispersion, such as a Poisson or logistic regression, it is labelled $z$ and compared with the standard normal distribution, so its two-sided p-value is
 
-> $$p = 2\left[1 - \Phi(|z|)\right]$$
+> $$
+> \begin{aligned}
+> & p = 2\left[1 - \Phi(|z|)\right] \\
+> & \text{for a GLM with fixed } \phi \text{, } z = \hat{\beta}_j/\text{SE}(\hat{\beta}_j)
+> \end{aligned}
+> $$
 
 - $\Phi$ is the standard normal cdf.
 

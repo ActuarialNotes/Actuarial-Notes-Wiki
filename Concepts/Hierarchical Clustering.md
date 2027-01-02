@@ -1,12 +1,14 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
   content_hash: sha256:c21a71159caa77df8f6e914a535c8eab065ad535ea46bafba2081e46a116f82d
   sources:
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §12.4, pp.516-531 (PDF 523-538), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §12.4.2, Algorithm 12.3, PDF pp.527-534, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "Wikipedia, 'Hierarchical clustering' (divisive, top-down: start with one cluster and split recursively), sha256:f259c506bddd9642f83cc6a75ec149841b237d1bfe42b0e22cda984545a11df7 — https://en.wikipedia.org/wiki/Hierarchical_clustering"
+    - "scikit-learn User Guide §2.3 Clustering (k-means: even cluster size; inertia assumes convex, isotropic clusters; scales to large samples), sha256:03f78be9760292790436316c07b67257c0ce30e9fff72e9c05ca7f1d6094a2a7 — https://scikit-learn.org/stable/modules/clustering.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Hierarchical Clustering.md

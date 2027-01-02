@@ -128,6 +128,21 @@ export const ANOTHER_EXAMS_SECTIONS: Record<string, Record<string, readonly stri
     Residual: ['Residuals of a linear mixed model', 'Residuals of a time series model'],
     'Residual Plot': ['Residuals of a chain-ladder model'],
   },
+  'A. Introduction to Credibility': {
+    'Complement of Credibility': ['Excess complements', "Harwayne's method"],
+    Credibility: ['Credibility in reserving'],
+    'Risk Experience': ['Credibility when risk parameters shift'],
+    Severity: ['Severity development'],
+  },
+  'B. Linear Mixed Models': {
+    AIC: ['AIC for a Bayesian model'],
+    'Model Output': ['Output of a stochastic reserving model'],
+    'Model Selection': ['Choosing a copula'],
+  },
+  'D. Time Series with Constant Variance': {
+    // Exam SRM's textbook, not MAS-II's.
+    'Autoregressive Model': ['Fitting an AR(1) by approximate conditional least squares'],
+  },
 }
 
 /** The one line of the `verification:` block a key is on. Read without the YAML library: this runs over every page of an exam. */

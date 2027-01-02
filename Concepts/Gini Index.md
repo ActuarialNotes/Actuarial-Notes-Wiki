@@ -1,14 +1,14 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a1b5844a0b9bb0cf3f72f11e2e51b014d23baa1f22b4d90a7af73912902e9459
+  content_hash: sha256:385e95942e36dd65d6b45700bada4fca037a488404dac4132f90eddada21804e
   sources:
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted, §4.4.2 pp.148-152 (Tables 4.4-4.7, Fig. 4.8) and §8.1.2 pp.336-338 (eqs 8.6-8.7); §2.2 pp.30, 37 (test MSE, test error rate), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
-    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed., Chapter 7, §7.1-7.3.1 incl. fn 17, pp.75-85 (PDF pp.85-95), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
-    - "Salis, Measures of Predictive Accuracy, CAS Study Note for MAS-II (updated November 6, 2025), §§1-4, pp.1-12 (whole note), sha256:e952ace6ea6cdc1bea50ffcd81e53227de836e9e7b58a85bb13e86885f67a010 — https://www.casact.org/sites/default/files/2026-01/MAS-II_Measures_of_Predictive_Accuracy_Study_Note-1.pdf"
+    - "Salis, Measures of Predictive Accuracy, CAS Study Note for MAS-II (updated November 6, 2025), §2.1-2.3 pp.2-3; §3.2 pp.4-7, Tables 3-5, sha256:e952ace6ea6cdc1bea50ffcd81e53227de836e9e7b58a85bb13e86885f67a010 — https://www.casact.org/sites/default/files/2026-01/MAS-II_Measures_of_Predictive_Accuracy_Study_Note-1.pdf"
+    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision), §7.2.4 pp.80-81; §7.3 p.82; §7.3.1 p.85 fn 17, sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §8.1.2 p.336 eq. (8.6), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Gini Index.md
@@ -37,7 +37,14 @@ The Gini index also names a separate measure of the lift of a rating model, buil
 
 > $$\text{Gini} = 1 - 2\int_0^1 L(x)\,dx$$
 
-The line of equality is the 45-degree line from $(0, 0)$ to $(1, 1)$, with area $0.5$ under it. A model that ranks nothing puts losses in proportion to exposure, so $L(x) = x$ and Gini $= 0$. The better the model separates low-cost from high-cost risks, the further the curve bows below the diagonal and the higher the Gini index.
+On a holdout sample the curve joins its points with straight lines, so the area under it is a sum of trapezoids:
+
+> $$\text{Gini} = 1 - \sum_{j=1}^{J} (x_j - x_{j-1})(y_{j-1} + y_j)$$
+
+- $x_j$ and $y_j$ are the cumulative shares of exposure and of losses through the $j$th predicted value, with $x_0 = y_0 = 0$.
+- $J$ is the number of distinct predicted values.
+
+Observations with the same predicted value are added together first. Any area where the curve is above the line of equality counts as negative. The line of equality is the 45-degree line from $(0, 0)$ to $(1, 1)$, with area $0.5$ under it. A model that ranks nothing puts losses in proportion to exposure, so $L(x) = x$ and Gini $= 0$. The better the model separates low-cost from high-cost risks, the further the curve bows below the diagonal and the higher the Gini index.
 
 The Gini index measures ranking only, not calibration. Multiplying every prediction by $1.2$ leaves the sort order, and so the Gini index, unchanged, so it is paired with a [[Quantile Plot|quantile plot]]. Gini indices of different models are compared on the same holdout data, because on training data the more flexible model always wins.
 

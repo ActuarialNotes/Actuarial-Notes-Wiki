@@ -52,3 +52,23 @@ created: 2026-10-18
 - checks_run: read the routed ISLR pages before the page; formula-by-formula comparison; full-text search of every named method; worked examples recomputed independently; wiki-links and embeds resolve
 - sources_checked: James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §8.2.1-8.2.3 and 8.2.5, printed pp.340-347, 351-352 (PDF pp.348-355, 359-360), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf
 - note: f_bag formula, majority vote, deep unpruned trees, high correlation from one strong predictor, B not critical / no overfitting, OOB and variable importance all match pp.340-344. F-002 fixed; F-001 (rho-sigma formula, bias claim) open. Also linked from Exam SRM and Exam PA, whose readings include ISLR ch.8.
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T07:30Z/df29
+- date: 2027-01-02
+- resolves: F-001
+- status: resolved
+- note: Now sourced. The Elements of Statistical Learning p.588 eq. (15.1) gives the variance of an average of B identically distributed variables with pairwise correlation rho, in the form on the page, and says the bias of bagged trees is the same as that of the individual trees.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T07:30Z/df29
+- date: 2027-01-02
+- status_set: verified
+- confidence: high
+- checks_run: the bagged prediction and the variance of an average of correlated trees; majority vote, deep unpruned trees, bias unchanged; the variance example recomputed (0.604)
+- sources_checked: James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §8.2.1 pp.340-343, §8.2.2 p.344 (PDF pp.348-352), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf; Hastie, Tibshirani & Friedman, The Elements of Statistical Learning, 2nd ed. (corrected 12th printing, 2017), authors' free PDF, §15.2 p.588 eq. (15.1), sha256:8d098d65cf53925ba0fc13a52a2790d48a32433223cbd876d0a527cd1afe2e0f — https://hastie.su.domains/ElemStatLearn/
+- note: Both boxed formulas are right. Corrected this run: the page said the error never increases as trees are added. It now says the error settles down.

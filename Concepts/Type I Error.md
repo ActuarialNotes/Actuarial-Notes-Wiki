@@ -1,17 +1,17 @@
 ---
 verification:
   status: verified
-  confidence: medium
-  last_checked: 2026-12-29
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a0b50cbfdfb4a69cce4e8c7bf3ad5cbad36c0b00292f5c82fb5a079914f3b3da
+  content_hash: sha256:ecd6bbf14bb24546107759dea4c0ab6a4f7045803bfd281ad74c4f93ca4acf00
   sources:
-    - "Siegrist, Random, ch.8 Hypothesis Testing §1 Introduction, type 1 error, critical region, significance level as the maximum over a composite H0, usual levels, sha256:fb05a9d71b55ba113e2f71afa052bc059b35f2c5b6946012c19ecbc693faab1a — https://www.randomservices.org/random/hypothesis/Introduction.html"
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning with Applications in R, 2nd ed. (Springer 2021, CAS-hosted copy), §13.1.2 and Table 13.1 (PDF pp.565-566), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
-    - "Penn State STAT 415, Lesson 9, §9.1 and §9.3, alpha as the probability of a Type I error, normal approximation, sha256:c007c80e8f2839e1a080fd92bab3f8aa70b23b965ffc8288453a8d737a64a705 — https://online.stat.psu.edu/stat415/Lesson09.html"
-    - "Penn State STAT 415, Lesson 10, Ex. 10.4, Type I error of a test that rejects for a large sample mean, sha256:c5f223c1a3c5a2e6d52b58565b72fe663268e891d5fce901d6a4b6fb7e2138bb — https://online.stat.psu.edu/stat415/Lesson10.html"
-    - "NIST/SEMATECH e-Handbook of Statistical Methods, §7.1.3.1 Critical values and p values, sha256:63c305121653eac4e9404907516b0fd4806f24552510cc25a36796d522b897b1 — https://www.itl.nist.gov/div898/handbook/prc/section1/prc131.htm"
-    - "CAS Exam MAS-I Tables (version 01/15/2018), normal table p.3, Phi(2.00) = 0.9772, sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
+    - "Introduction, type 1 error, maximum over H0 is the size, usual levels, sha256:fb05a9d71b55ba113e2f71afa052bc059b35f2c5b6946012c19ecbc693faab1a — https://www.randomservices.org/random/hypothesis/Introduction.html"
+    - "Tests in the Normal Model, upper-tailed test rejects when M > μ0 + zσ/√n, sha256:fd7bc50171fc51310f41e9132005b66cdbbd31bf507a70a0246394b05a379ab2 — https://www.randomservices.org/random/hypothesis/Normal.html"
+    - "The Central Limit Theorem, sample mean is approximately normal with mean μ and variance σ²/n, sha256:ee6dc9f8e9feb14f19f96a0206c3289a4aedfc014f5e3dabf79422e1dc29f9e3 — https://www.randomservices.org/random/sample/CLT.html"
+    - "James et al., An Introduction to Statistical Learning, 2nd ed., §13.1.2 and Table 13.1 (PDF pp.565-566), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "7.1.3.1. Critical values and p values, §7.1.3.1, critical values and significance level, sha256:2bb4dff3ffa07c6d8fc15cd4e9b5b719024642303385d7b5baaabfd61e8f2e1c — https://www.itl.nist.gov/div898/handbook/prc/section1/prc131.htm"
+    - "CAS Exam MAS-I Tables, normal table p.3, Φ(2.00) = 0.9772, sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Type I Error.md
@@ -54,7 +54,12 @@ When $H_0$ is composite, the probability of a Type I error depends on which para
 
 When a test of $H_0: \mu = \mu_0$ rejects for a large sample mean, $\bar{X} > c$, the [[Central Limit Theorem|central limit theorem]] gives the probability of a Type I error approximately as
 
-> $$\alpha \approx 1 - \Phi\left(\frac{c - \mu_0}{\sigma_0 / \sqrt{n}}\right)$$
+> $$
+> \begin{aligned}
+> & \alpha \approx 1 - \Phi\left(\frac{c - \mu_0}{\sigma_0 / \sqrt{n}}\right) \\
+> & \text{for a test that rejects when } \bar{X} > c
+> \end{aligned}
+> $$
 
 - $\Phi$ is the cdf of the standard normal distribution.
 - $\mu_0$ and $\sigma_0$ are the mean and the standard deviation of one observation under $H_0$.

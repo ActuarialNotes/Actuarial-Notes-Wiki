@@ -50,3 +50,23 @@ created: 2026-10-05
 - checks_run: Checked after an edit for the Exam MAS-I formula sheet. What changed: the box now says what the row sum of S gives. Checked that statement against the source passages cited, and that no other formula or example on the page changed.
 - sources_checked: Ross, Introduction to Probability Models, Ch. 4 Markov Chains, eq. 4.18 and S = (I - P_T)^-1, PDF pp.46-47, sha256:9f01ac6c0ef8a6a641de075fe6af109d7215bad8c33734807fd654d4a1ad53e1 — https://arvidn.folk.ntnu.no/TMA4265/Chap%204%20from%20Ross.pdf
 - note: The claims that did not change stand on the earlier passes in this log.
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T07:30Z/df29
+- date: 2027-01-02
+- resolves: F-001
+- status: resolved
+- note: The page now adds the condition that the chain can reach one of the target states from every remaining state. Grinstead & Snell, Def. 11.1 (PDF p.424), calls a chain absorbing only if an absorbing state can be reached from every state, and Theorems 11.4-11.5 (PDF pp.426-427) need that.
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T07:30Z/df29
+- date: 2027-01-02
+- status_set: verified
+- confidence: high
+- checks_run: S = (I - P_T)^-1 with the starting period counted, Grinstead & Snell Theorem 11.4; row sums as the expected time to absorption, Theorem 11.5; the new reachability condition, Def. 11.1; f_ij = (s_ij - delta_ij)/s_jj from Siegrist's H(x,y) = G(x,y)/(1 + G(y,y)) with S = I + G. Recomputed S = [[3, 1], [2, 4]], 4 months, (20, 10) and 30 years, and 0.25.
+- sources_checked: Grinstead & Snell, Introduction to Probability (2nd rev. ed., GNU FDL), sec.11.2, Def. 11.1 PDF p.424, Theorems 11.4-11.5 PDF pp.426-427, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf; Siegrist, Random (randomservices.org), Markov chains, Transience and Recurrence, Counting Variables and Potentials: R = I + G; H(x,y) = G(x,y)/[1 + G(y,y)] for transient y, sha256:24edb8bd0237b0e3abd7beeae48596f35421c9aa35653c6845cfaebb223c5535 — https://www.randomservices.org/random/markov/Recurrence.html
+- note: F-001 closed. The earlier citation was a chapter of Ross's commercial textbook on a student web page; two open textbooks now carry every formula, so it is dropped.

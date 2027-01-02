@@ -1,13 +1,15 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:4b37f41f97d7827bb5515e10a3cdf8afc282a033baa2d54aa9829f5a806499ef
+  content_hash: sha256:3e818a3ddc89bca2b315b83865e46fc009b76d9f90e181c1d64ff03a262ed9fd
   sources:
     - "SAS/STAT 13.1 User's Guide, Chapter 63: The MIXED Procedure (SAS Institute), Notation for the Mixed Model p.5236; Mixed Models Theory pp.5315-5322 (CS vs random intercept, ML/REML log-likelihoods, mixed model equations, BLUP/EBLUP, boundary mixture of chi-squares); Table 63.17 p.5303-5304, sha256:bbde853def15e236149d167e1b35f191c5b2d002efd59792b75f5d22449a72a1 — https://support.sas.com/documentation/onlinedoc/stat/131/mixed.pdf"
     - "Killip, Mahfoud & Pearce, What Is an Intracluster Correlation Coefficient?, Ann. Fam. Med. 2(3), 2004 (open access), equations 1-2, effective sample size and design effect, sha256:515a0e983ed61c862dbd6609f458c9116598d84ce7a17a4f807e5357cbaa4f53 — https://pmc.ncbi.nlm.nih.gov/articles/PMC1466680/"
+    - "Rodriguez, GLM lecture notes (Princeton), Models for Longitudinal and Clustered Data, sec.2.2, PDF p.4: intraclass correlation as the correlation of two observations of a group, sha256:59a9530438fb4812feeabbb9abdc8eb89551e1f8d457cd8e18faf77601e40ce3 — https://grodri.github.io/glms/notes/c8.pdf"
+    - "Maeng, Advanced Statistical Modelling III lecture notes (Durham University), Ch.7 Linear mixed models, sec.7.1: ICC; sec.7.2 eq.7.3, sha256:cfc638df42a80dcf6be60aedf2db8de32aede6a8cdfc585d525d4ba386a8fc0d — https://maths.dur.ac.uk/users/hyeyoung.maeng/ASM3/LinearMixedModels.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Intraclass Correlation.md
@@ -17,7 +19,12 @@ verification:
 
 An **Intraclass Correlation** (ICC) is the correlation between two observations of the same cluster in a [[Linear Mixed Model|linear mixed model]], which equals the share of the total variance that lies between clusters. For a random intercept model it is
 
-> $$\text{ICC} = \frac{\sigma_u^2}{\sigma_u^2 + \sigma^2}$$
+> $$
+> \begin{aligned}
+> & \text{ICC} = \frac{\sigma_u^2}{\sigma_u^2 + \sigma^2} \\
+> & \text{for a random intercept model}
+> \end{aligned}
+> $$
 
 - $\sigma_u^2$ is the random-intercept variance and $\sigma^2$ the residual variance, the two [[Variance Components|variance components]].
 

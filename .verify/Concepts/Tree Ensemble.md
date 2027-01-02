@@ -91,3 +91,32 @@ created: 2026-10-18
 - checks_run: read the routed ISLR pages before the page; formula-by-formula comparison; full-text search of every named method; worked examples recomputed independently; wiki-links and embeds resolve
 - sources_checked: James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §8.2.1-8.2.3 and 8.2.5, printed pp.340-347, 351-352 (PDF pp.348-355, 359-360), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf; James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §8.3.3-8.3.4 lab, printed pp.358-360 (PDF pp.366-368), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf
 - note: Bagging formula, RF sqrt(p), OOB ~ one-third left out, importance by mean decrease in Gini/RSS, boosting's lambda match §8.2. F-001 (major) and F-002 fixed; F-003 minor and F-004 nit open.
+
+## [F-003/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T07:30Z/df29
+- date: 2027-01-02
+- resolves: F-003
+- status: resolved
+- note: Now sourced. The Elements of Statistical Learning p.588: bagging can improve only through variance reduction, 'in contrast to boosting, where the trees are grown in an adaptive way to remove bias'.
+
+## [F-004/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T07:30Z/df29
+- date: 2027-01-02
+- resolves: F-004
+- status: resolved
+- note: The boosting formula this was about is no longer on the page. The Boosting page gives it in the notation of James et al. (8.10).
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T07:30Z/df29
+- date: 2027-01-02
+- status_set: verified
+- confidence: high
+- checks_run: both new BART formulas and the rewritten paragraph before them (start at the mean over K, random changes, tree k), term by term against §8.2.4 and Algorithm 8.3 (pp.349-351); burn-in, no bootstrap samples and small trees; the methods table; more trees and overfitting
+- sources_checked: James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §8.2.1-8.2.5 pp.340-352 (PDF pp.348-360), incl. Algorithm 8.3 p.351, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf; Hastie, Tibshirani & Friedman, The Elements of Statistical Learning, 2nd ed. (corrected 12th printing, 2017), authors' free PDF, §15.2 p.588, sha256:8d098d65cf53925ba0fc13a52a2790d48a32433223cbd876d0a527cd1afe2e0f — https://hastie.su.domains/ElemStatLearn/
+- note: Both BART formulas match the text. Corrected this run: the sentence before the first one now says what k is, where the trees start, and that the changes are random, as in Algorithm 8.3.

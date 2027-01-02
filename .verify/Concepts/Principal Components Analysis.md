@@ -109,3 +109,23 @@ created: 2026-10-05
 - checks_run: Full pass on the rewritten page. Score formula, centring, unit-norm constraint, sign ambiguity and closest line against ISLR §12.2.1-12.2.2 and §12.2.4; second and later components uncorrelated and perpendicular against PDF p.507; PVE against eq. 12.10, eigenvalues as variances against footnote 2; scaling against PDF pp.513-514; scree plot against PDF p.515. Both examples recomputed before reading the answers (score -1.0; eigenvalues 1.6 and 0.4, share 0.80), and the first component of the three-point data set computed from the data. Links resolve; figure shows PC1 along the longest spread and PC2 at right angles.
 - sources_checked: James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021, CAS-hosted copy; MAS-I reading), §6.3.1 (PDF pp.260-264, 267: closest line, scores, perpendicular components, standardizing) and §12.2 eqs. 12.1-12.10 with footnote 2 (PDF pp.505-515: definition, unit-norm loadings, PVE, eigenvalues, scaling, sign flip, scree plot), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf; CAS Exam MAS-I Content Outline 2026 (the copy served on 2026-12-29), James reading list, PDF p.6, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf; CAS Exam MAS-II Content Outline 2026 (the copy served on 2026-12-29), Domain C tasks 5-6 (PDF p.3), James Ch. 12 (PDF p.4), sha256:be575fe72a0b8f623beead203d96a94590d50967914c184baf7a4e619e122095 — https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf
 - note: One minor issue open: the score example's loadings are not the first component of the three points it lists. The definitions and formulas agree with ISLR.
+
+## [F-003/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T07:30Z/df29
+- date: 2027-01-02
+- resolves: F-003
+- status: resolved
+- note: The example now uses (2, 4), (5, 8) and (8, 12). Centred, these are (-3, -4), (0, 0) and (3, 4), which lie exactly along (0.6, 0.8), so that is the unit vector with the largest score variance (ISLR eq. 12.3, PDF p.506). A numerical decomposition gives the same. The first score is 0.6(-3) + 0.8(-4) = -5.0, as the page says.
+
+## [C-005] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T07:30Z/df29
+- date: 2027-01-02
+- status_set: verified
+- confidence: high
+- checks_run: Boxes against eqs. 12.2-12.3, 12.5-12.7, 12.10 and the 1 - RSS/TSS form under 12.11; cumulative PVE identity checked numerically on a random 9 x 4 centred matrix for M = 1, 2, 3; all three examples recomputed (-5.0, 0.80, 0.85); perpendicularity, sign flip, scaling, scree plot and closest-line claims; the first example's data decomposed numerically (first component (0.6, 0.8))
+- sources_checked: James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §12.2 eqs. 12.1-12.11 with footnote 2, PDF pp.505-516; §6.3.1, PDF pp.261-264, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf; CAS Exam MAS-II Content Outline 2026, Domain C tasks 5-9 (PDF p.3) and James ch. 10 and 12 in the text references (PDF p.4), sha256:be575fe72a0b8f623beead203d96a94590d50967914c184baf7a4e619e122095 — https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf; NIST/SEMATECH e-Handbook §6.5.5.1 (component variances are the eigenvalues; Kaiser's rule), sha256:c243d3d32896fa65ba2890043c92d39913d239dd6ddacb3875ad30562cab0436 — https://www.itl.nist.gov/div898/handbook/pmc/section5/pmc551.htm; NIST/SEMATECH e-Handbook §6.5.5.2 (eigenvalues of R sum to p, the trace), sha256:beead93884079645581d1c0ed320dd77ba4c481a25d31896b109b441003dee71 — https://www.itl.nist.gov/div898/handbook/pmc/section5/pmc552.htm
+- note: Corrected this run: the score box now says each x_ij is less its variable's mean (ISLR assumes centred data, PDF p.506), and the first example uses data whose first component does have the stated loadings (F-003).

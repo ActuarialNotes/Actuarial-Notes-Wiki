@@ -35,3 +35,14 @@ created: 2026-10-05
 - checks_run: Checked after an edit for the Exam MAS-I formula sheet. What changed: the extinction equation now says to take the smallest positive solution, and the k-individual formula names its probability. Checked that statement against the source passages cited, and that no other formula or example on the page changed.
 - sources_checked: Ross, Introduction to Probability Models, Ch. 4 Markov Chains, PDF pp.51-52, Example 4.30, sha256:9f01ac6c0ef8a6a641de075fe6af109d7215bad8c33734807fd654d4a1ad53e1 — https://arvidn.folk.ntnu.no/TMA4265/Chap%204%20from%20Ross.pdf
 - note: The claims that did not change stand on the earlier passes in this log.
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T07:30Z/df29
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Whole page. Definition, state 0 and the transient states, the sum for X_n, mean and variance with their condition X_0 = 1 now in the boxes, and the extinction equation against Ross §4.7; the smallest root against Grinstead & Snell; k independent copies against Ross Ex. 4.30 and Siegrist. Recomputed by exact enumeration of the generations: 0.426, mean 0.09, variance 0.1209. Extinction roots 1 and 0.75, and iterating from 0 converges to 0.75; 0.75^3 = 0.4219. The new condition P_0 > 0 checked with P_1 = P_2 = 1/2, where the solutions are 0 and 1 and extinction is impossible.
+- sources_checked: Ross, Introduction to Probability Models, §4.7 pp.233-236 (PDF pp.49-52), Eqs. (4.19)-(4.20), Exs. 4.28-4.30, sha256:9f01ac6c0ef8a6a641de075fe6af109d7215bad8c33734807fd654d4a1ad53e1 — https://arvidn.folk.ntnu.no/TMA4265/Chap%204%20from%20Ross.pdf; Grinstead & Snell, Theorem 10.2, p.380 (PDF p.388), sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf; Discrete-Time Branching Chains, x initial particles are x independent copies, mean, state 0, sha256:3e58cfd2f74dd0bdc8d925ffe41e6017ab9851e6bc6ecc7e84bfc578c655ccdc — https://www.randomservices.org/random/markov/Branching.html
+- note: Found and corrected in this run: the extinction rule now says it needs P_0 > 0, and the page says the probability is 0 when P_0 = 0. Ross gives the rule without the condition; Grinstead & Snell's smallest root covers that case. Ross is a course-hosted chapter from an earlier edition than the one on the outline.

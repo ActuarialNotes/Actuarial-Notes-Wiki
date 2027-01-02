@@ -1,18 +1,17 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
-  last_checked_by: agent:checker-ts
-  content_hash: sha256:b7c18be16d7cb034997264477cbdc94a71a4fe7cfcd17c56415555a3413d6153
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:ebc84565c360d21494f1d7bf8dbbf7072fe682408b191253266e264370060d1c
   sources:
-    - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. (OTexts, open online text), Ch. 10, §10.1 Estimation (ignoring error autocorrelation: tests incorrect, p-values too small), §10.4 Stochastic and deterministic trends (implicit assumption slope won't change; stochastic safer especially for longer horizons; wider intervals), read 2026-10-31, sha256:d593f252a70f4c83982101b306992502d55992de8bc4cfc02e8b27174e9db52c — https://otexts.com/fpp3/regarima.html"
-    - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. (OTexts, open online text), Ch. 7, §7.3 Spurious regression, read 2026-10-31, sha256:84b44c855b4aae3d30f8ebcfc93c3c29c7aa43d57b8c4d00147e1bbda41cfbc5 — https://otexts.com/fpp3/regression.html"
-    - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. (OTexts, open online text), Ch. 9, §9.1 unit-root tests, §9.2 Backshift notation, §9.3 AR(1) as MA(∞), §9.5 ARIMA in backshift form (eq. 9.2), roots outside unit circle, ACF/PACF patterns for AR/MA identification, §9.8 forecasting steps and prediction intervals, read 2026-10-31, sha256:5f778f68d8dcb368933b34ee303bb1bc883425b2da4a801a7d5622a98a7ffa47 — https://otexts.com/fpp3/backshift.html"
-    - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. (OTexts, open online text), Ch. 5, §5.4 Residual diagnostics, §5.5 prediction intervals (naïve σ√h), read 2026-10-31, sha256:3f114823a602e9008e8a85e0e7557e03e9c59232317d61304a8b02353e4e7016 — https://otexts.com/fpp3/residuals.html"
-    - "Shumway & Stoffer, Time Series Analysis and Its Applications Using R, EZ Edition (CC BY-NC 4.0, version 2016.12.30), Property 1.2 (PDF p.24: white-noise sample ACF approx N(0,1/n), ±2/√n), §1.5 CCF Def. 1.5/1.11, §3.2 eqs (3.3), (3.9), (3.13) (PDF pp.57-61: φ(B)x_t = θ(B)w_t), §3.7 overdifferencing (PDF p.88), §3.9 Regression with Autocorrelated Errors (PDF pp.94-96), §5.2 Unit Root Testing (PDF p.161: DF null H0: φ = 1), sha256:a0fd39387167c0c6b618f4bd853e99782e418ba4679b42542a4fb664b4aa463d — http://www.math-evry.cnrs.fr/_media/members/aguilloux/enseignements/timeseries_light_free.pdf"
-    - "Fox & Weisberg, Time-Series Regression and Generalized Least Squares in R, online appendix to An R Companion to Applied Regression, 3rd ed. (rev. 2018-09-26), §1 (OLS Var σ²(X'X)^-1; ε ~ N(0,Σ) log-likelihood maximized by b_GLS = (X'Σ^-1X)^-1X'Σ^-1y, Var = (X'Σ^-1X)^-1), §2 (Σ from error autocorrelations ρ_s, AR(1) errors), read 2026-10-31, sha256:27e9d3c8913e367ad2f6d03aab0bda79ecaeef9c19a3edef7c68b62419100974 — https://www.john-fox.ca/Companion/appendices/Appendix-Timeseries-Regression.pdf"
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning (Springer, seventh printing, free PDF), §3.3.3 Potential Problems, 2. Correlation of Error Terms, pp.94-95 (correlated errors: SEs underestimate the true SEs, intervals too narrow, p-values too low; adjacent time points often positively correlated) — same passage as ISLR 2nd ed. §3.3.3, read 2026-10-31, sha256:dd6997f961a132293e79cdf1b4969be666dcd4a1660fc5716691b46e29e118f9 — https://www.statlearning.com/s/ISLR-Seventh-Printing.pdf"
+    - "Cowpertwait & Metcalfe, Introductory Time Series with R (Springer, 2009), publisher's free chapter preview, pp.91-92: stochastic and deterministic trends, short-term extrapolation, standard errors too small, eq. 5.3 and the bias of exp, sha256:4b28ba38212632bb40a078bc297d34212d88e71f459e4d16c23a15d5523b8ccb — https://page-one.springer.com/pdf/preview/10.1007/978-0-387-88698-5_5"
+    - "Log Transformations, Model Selection, and Bias Correction – BYU-Idaho Time Series, Why back-transforming introduces bias: e^{μ+σ²/2} (lesson notes that follow Cowpertwait & Metcalfe section by section), sha256:62e369c3d6ae71fd2eaf0f512d22b5aa3d8113996b0ef2a8f1fbaeadb7d11adf — https://byuistats.github.io/timeseries/chapter_5_lesson_2.html"
+    - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. (OTexts, open online text), §5.6 eq. 5.3: back-transformed forecast is the median; adjustment 1 + σ_h²/2, read 2027-01-02, sha256:c8689247b16c40ad8c63fecc40649839a98528b7ef425ce87e3737d2ea8974fc — https://otexts.com/fpp3/toolbox.html"
+    - "Fox & Weisberg, Time-Series Regression and Generalized Least Squares in R, p.1: GLS estimator, sha256:27e9d3c8913e367ad2f6d03aab0bda79ecaeef9c19a3edef7c68b62419100974 — https://www.john-fox.ca/Companion/appendices/Appendix-Timeseries-Regression.pdf"
+    - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. (OTexts, open online text), §10.4 stochastic and deterministic trends, read 2027-01-02, sha256:101555eb3529f2466fef4b538b16ebae1ad8c90e80ad69bc8c8d4d9f776846ab — https://otexts.com/fpp3/dynamic-regression.html"
+    - "Cowpertwait & Metcalfe, Introductory Time Series with R (Springer, 2009), publisher's free chapter preview, p.138: differencing a deterministic trend leaves an MA(1), sha256:e18e5cf802be378a9843b9a9419c2a435a8be1ccf95f26e73e877a206b41b641 — https://page-one.springer.com/pdf/preview/10.1007/978-0-387-88698-5_7"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Deterministic and Stochastic Trend.md
@@ -53,6 +52,26 @@ A deterministic trend follows a fixed form, so it is better suited to extrapolat
 > [!example]- A trend regression gives $\hat{x}_t = 140 + 3.2t$. What is the forecast for $t = 50$? {Example}
 > - The forecast extends the fitted line to $t = 50$.
 > - $\hat{x}_{50} = 140 + 3.2(50) = 300$.
+
+## Forecasting from a regression on the logarithm
+
+When the regression is fitted to $\ln x_t$, the exponential of its forecast estimates the median of $x_t$, which is below the mean. With normal residuals of variance $\sigma^2$, the forecast of the mean is
+
+> $$
+> \begin{aligned}
+> & \hat{x}_t = e^{\widehat{\ln x_t}}\; e^{\sigma^2/2} \\
+> & \text{for normal residuals of } \ln x_t \text{ with variance } \sigma^2
+> \end{aligned}
+> $$
+
+- $\widehat{\ln x_t}$ is the forecast of the logarithm of the series.
+
+> [!example]- What is the forecast of the mean of $x_t$? {Example}
+> A regression on the logarithm of a series forecasts $\ln x_t$ as 5.0, with a residual standard deviation of 0.2.
+>
+> > [!answer]-
+> > - The correction factor is $e^{0.2^2/2} = e^{0.02} = 1.0202$.
+> > - The forecast is $e^{5.0}(1.0202) = 148.41(1.0202) = 151.41$.
 
 ## Autocorrelated residuals in a trend regression
 

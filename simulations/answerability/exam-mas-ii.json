@@ -3298,7 +3298,7 @@
      "places": [
       {
        "page": "Tree Pruning",
-       "quote": "$$\\sum_{m=1}^{\\lvert T\\rvert} \\sum_{x_i \\in R_m}\\left(y_i - \\hat{y}_{R_m}\\right)^{2} + \\alpha\\,\\lve"
+       "quote": "$$C_\\alpha(T) = \\sum_{m=1}^{\\lvert T\\rvert} \\sum_{x_i \\in R_m}\\left(y_i - \\hat{y}_{R_m}\\right)^{2} + \\alpha\\,\\lvert T \\rvert$$"
       }
      ]
     },
@@ -5854,11 +5854,11 @@
      "places": [
       {
        "page": "Empirical Bayes Credibility",
-       "quote": "$$\\hat{a} = \\frac{1}{r-1}\\sum_{i=1}^{r}\\left(\\bar{X}_i - \\bar{X}\\right)^{2} - \\frac{\\hat{v}}{n}$$"
+       "quote": "& \\hat{a} = \\frac{1}{r - 1}\\sum_{i=1}^{r}\\left(\\bar{X}_i - \\bar{X}\\right)^2 - \\frac{\\hat{v}}{n} \\\\"
       },
       {
        "page": "Empirical Bayes Credibility",
-       "quote": "$$\\hat{a} = \\frac{1}{r - 1}\\sum_{i=1}^{r}\\left(\\bar{X}_i - \\bar{X}\\right)^2 - \\frac{\\hat{v}}{n}$$",
+       "quote": "& \\hat{a} = \\frac{1}{r - 1}\\sum_{i=1}^{r}\\left(\\bar{X}_i - \\bar{X}\\right)^2 - \\frac{\\hat{v}}{n} \\\\",
        "relocated": {
         "from": "$$\\hat{a} = \\frac{1}{r-1}\\sum_{i=1}^{r}\\left(\\bar{X}_i - \\bar{X}\\right)^{2} - \\frac{\\hat{v}}{n}$$",
         "similarity": 0.979,

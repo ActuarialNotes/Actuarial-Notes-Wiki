@@ -1,14 +1,15 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:23e23471e82cfd8d77010000c834b04e382acfe47ee6ebf2a323ca95755b0b90
+  content_hash: sha256:4efd938af5ed5a3eae023157409c21d475eb7ff829d040afbb8b75156a8c1b9a
   sources:
-    - "Frees et al., Loss Data Analytics (open text), Ch. 9 Experience Rating Using Credibility Theory, Ch. 9 §§9.2–9.6, sha256:35a840449990c8fda61687ebde4646508b6296ffac3daba18f0181eb2511fa36 — https://openacttexts.github.io/Loss-Data-Analytics/ChapCredibility.html"
-    - "Tse, Nonlife Actuarial Models (Cambridge 2009), publisher preview, Contents pp. ix–x (PDF pp.11–12), sha256:f6d009afdd1776907db090b41b72dd5a76d0b5ba3f0ee42e8b07279d5763b404 — https://api.pageplace.de/preview/DT0400.9780511630231_A24404031/preview-9780511630231_A24404031.pdf"
-    - "CAS Exam MAS-II Content Outline 2026, p.2 Domain A; p.4 Tse Chs 6.1–6.3, 7.1–7.4, 8.1–8.2, 9.1–9.2, sha256:babf0548b7d674e02d2cffdaee11e5063f8e8c03b3461b8ba2bdfdbc0f90ea1b — https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf"
+    - "Tse, Nonlife Actuarial Models, the author's own lecture slides for Chapter 7, §§7.2-7.3, eqs. 7.3-7.17, Example 7.5, pp.8-31, sha256:96925bcd1a6a8566e3e151f3d115b6f7dd3058d5e11a31c1607b34da53ed5b4c — http://www.mysmu.edu/faculty/yktse/NAM/NAM_S7.pdf"
+    - "Tse, Nonlife Actuarial Models, the author's own lecture slides for Chapter 9, §9.2, eq. 9.16, p.10, sha256:40eebe6032ec3d5f4d4c77655f66bec52ee819ef3b80d3e382abe4db101985a4 — http://www.mysmu.edu/faculty/yktse/NAM/NAM_S9.pdf"
+    - "Frees et al., Loss Data Analytics (open text), §9.2.2, §9.3.1, Examples 9.3.4-9.3.5, eq. 9.11, sha256:35a840449990c8fda61687ebde4646508b6296ffac3daba18f0181eb2511fa36 — https://openacttexts.github.io/Loss-Data-Analytics/ChapCredibility.html"
+    - "CAS Exam MAS-II Content Outline (v06 2026_1_13), pp.2-4: Domain A tasks; Tse Chapters 6.1-6.3, 7.1-7.4, 8.1-8.2, 9.1-9.2, sha256:be575fe72a0b8f623beead203d96a94590d50967914c184baf7a4e619e122095 — https://www.casact.org/sites/default/files/2026-01/MASII_Content_Outlines_2026.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Expected Value of Process Variance.md
@@ -39,7 +40,7 @@ The variance of a risk drawn at random from the portfolio splits into the EPV an
 > - $\text{Var}(X) = 0.25 + 0.0225 = 0.2725$.
 > - The same value comes from $E[X^2] - \mu^2 = 0.335 - 0.0625$.
 
-## Process variance of aggregate losses
+## Process variance of aggregate losses with Poisson claim counts
 
 When $X$ is a year's [[Aggregate Loss Model|aggregate loss]] with Poisson claim counts of mean $\lambda(\theta)$ and claim sizes $Y$, the process variance of a risk is
 

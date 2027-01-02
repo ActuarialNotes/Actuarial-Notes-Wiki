@@ -1,13 +1,18 @@
 ---
 verification:
   status: verified
-  confidence: high
+  confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:965ab814e5610c48ea68f20c2b0e945ce1b19288a0c1a21221a31ab1fc4461f2
+  content_hash: sha256:385d20f71c038b3fc4cc542791d690449b5af1fecde44d89c7a78ad62cdc19b8
   sources:
-    - "R manual, AIC, Description, sha256:49fd6ee491507d23fd514b1279e99b56f6ced9e75e240a6e85f7dcc2ea9b86d6 — https://stat.ethz.ch/R-manual/R-devel/library/stats/html/AIC.html"
-    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating (CAS Monograph 5), eq. 18, PDF p.76, sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021, CAS-hosted copy), §6.1.3 eq (6.2), the AIC display and footnote 4, printed pp.233-234 (PDF pp.241-242), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision), §6.1.2-6.1.3 and §6.2.2 eq (18), printed pp.63-66 (PDF pp.73-76), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
+    - "R Core Team, R documentation 'AIC {stats}' (R-devel manual), Description and Details (AIC, BIC/SBC formulas; smaller is better; same data, response not transformed), sha256:49fd6ee491507d23fd514b1279e99b56f6ced9e75e240a6e85f7dcc2ea9b86d6 — https://stat.ethz.ch/R-manual/R-devel/library/stats/html/AIC.html"
+    - "Ding, Tarokh & Yang, 'Model Selection Techniques - An Overview', IEEE Signal Processing Magazine 2018 (arXiv:1810.09583v1), Kullback-Leibler motivation of AIC, PDF p.10, sha256:fd9744e006712c6d59f8da05f42769eeed90244d857e031cc70ec41d139446b6 — https://arxiv.org/pdf/1810.09583v1"
+    - "Gelman et al., Bayesian Data Analysis, 3rd ed. (author-hosted electronic edition), §7.2, PDF pp.182-184 (AIC from the maximum likelihood estimate; effective number of parameters; WAIC = -2 lppd + 2 p_WAIC), sha256:246f7d34daad4971d40fa247f1045bf3fce4f912dcea9b4267b161ee7a70b306 — http://www.stat.columbia.edu/~gelman/book/BDA3.pdf"
+    - "CAS Exam MAS-II Fall 2019, Q37 and Q31 — official exam booklet (scan) and final answer key, booklet p.38 (PDF p.42) and p.32 (PDF p.36), key PDF p.48 (both A), sha256:dd761e69d355bb8dbcebacdbd2d889a2355b283f98efc97460d39c5d069f8f65 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exammasii_fmasii-19.pdf"
+    - "CAS Exam MAS-II Fall 2018, Q22 and Q24 — official exam booklet (scan), booklet pp.22 and 24 (PDF pp.26 and 28), key PDF p.47 (C and D), sha256:0a81ba9f359acaf07d1101b20b0f8040e4a845e6e91e718c7ff965afa9c08ed0 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exammasii_fmasii-18.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/AIC.md
@@ -45,7 +50,13 @@ The lowest value of $D^* + 2k$ picks the same model as the lowest AIC.
 
 For a linear model with normal errors fitted by least squares with $p$ predictors, the AIC is, up to a constant,
 
-> $$\text{AIC} = \frac{1}{n}\left(\text{RSS} + 2p\,\hat{\sigma}^2\right)$$
+> $$
+> \begin{aligned}
+> & \text{AIC} = \frac{1}{n}\left(\text{RSS} + 2p\,\hat{\sigma}^2\right) \\
+> & \text{up to constants, for ranking models,} \\
+> & \text{with } \hat{\sigma}^2 \text{ from the full model}
+> \end{aligned}
+> $$
 
 - $\text{RSS}$ is the [[Residual Sum of Squares|residual sum of squares]] of the model.
 - $\hat{\sigma}^2$ is the estimate of the error variance from the full model containing all the predictors, used for every model compared.

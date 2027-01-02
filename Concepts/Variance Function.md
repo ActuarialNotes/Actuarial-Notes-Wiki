@@ -1,10 +1,10 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:69d24646033496be00c1c001047495be8ac57808e638c091e2b2d2a8de5ec7f7
+  content_hash: sha256:60a352e47f7401cdb2a47bd9733f2014a7eb18920dfae53d3e4f94d5cae5ab43
   sources:
     - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph No. 5, 2nd ed., §2.2 eq. 3 and Table 1 (variance functions), §2.5 (weights: Var = phi V(mu)/w), §2.7.1-2.7.3 (gamma, inverse Gaussian, Tweedie p=0,1,2,3, 1<p<2 compound Poisson-gamma), pp.7-8, 16, 19-23, sha256:06f7c01d4c80af9a9c6672cb0ace7814c533499b4662b783218f23d12cc46318 — https://www.casact.org/sites/default/files/2021-03/8_GLM.pdf"
     - "Rodriguez, Generalized Linear Model Theory (GLM notes Appendix B), eqs. B.3, B.6-B.8 (var = phi b''(theta)/p_i; IRLS working variable and weights p_i/[b''(theta)(d eta/d mu)^2]), sha256:92bc67a6a2fc52a0ffa2babfd7a13e175b2babb52dd28f778d5e307cc65aa286 — https://grodri.github.io/glms/notes/a2.pdf"
@@ -12,6 +12,7 @@ verification:
     - "Rodriguez, Models for Count Data With Overdispersion (GLM notes addendum), comparing variance functions by grouping on fitted values and plotting group means and variances, sha256:956c3ad4849787d3a60c6d0f42b8c7e60d23e80be1da988417f9e9a42c73121e — https://grodri.github.io/glms/notes/c4a.pdf"
     - "nlme (Pinheiro & Bates) documentation, varExp.Rd ('sigma^2(v) = exp(2 theta v)', default form ~fitted(.)), sha256:3723dae6e60e6caca06b252713a60b25dc350151de094a1aeae22339f2a3b2c5, varPower.Rd ('sigma^2(v) = |v|^(2 theta)'), sha256:41fd48607be59547248b415e127cbecb57f48da2707b2be6b74fd8da1f6c8890, varIdent.Rd, sha256:2660f855e58dfae76b497aced8c713b79bba9143b59a73c88152ab8503cce652 — https://github.com/cran/nlme/tree/master/man"
     - "SAS/STAT 13.1 User's Guide, Chapter 63: The MIXED Procedure (SAS Institute), Notation p.5236; Mixed Models Theory pp.5315-5316 (RANDOM intercept constrains the correlation to be positive, REPEATED CS leaves it unconstrained; Z is 3s x s, G is s x s), p.5322; Computational Issues pp.5352-5354 (boundary estimates, drop a zero variance component, Convergence Problems: PARMS initial values and grid search, rescaling); REPEATED GROUP= option; Example 63.5, sha256:bbde853def15e236149d167e1b35f191c5b2d002efd59792b75f5d22449a72a1 — https://support.sas.com/documentation/onlinedoc/stat/131/mixed.pdf"
+    - "R source, stats package, glm.R, residuals.glm, line 924: pearson = (y-mu)*sqrt(wts)/sqrt(variance(mu)), sha256:e55eae58b8146662bfe2e16728c4358af19a012f903641254a36cdb840bd5300 — https://raw.githubusercontent.com/wch/r-source/trunk/src/library/stats/R/glm.R"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Variance Function.md
@@ -48,7 +49,12 @@ A normal model assumes constant variance, so it does not fit data whose spread g
 
 A GLM's estimating equations weight each residual $y_i - \mu_i$ by $w_i/V(\mu_i)$, along with a factor from the link. The Pearson residual puts all residuals on one scale:
 
-> $$r_i = \frac{y_i - \hat{\mu}_i}{\sqrt{V(\hat{\mu}_i)}}$$
+> $$
+> \begin{aligned}
+> & r_i = \frac{\sqrt{w_i}\,(y_i - \hat{\mu}_i)}{\sqrt{V(\hat{\mu}_i)}} \\
+> & \text{with prior weight } w_i
+> \end{aligned}
+> $$
 
 A fan shape in a [[Residual Plot|residual plot]] of such residuals means the wrong $V$ was chosen.
 

@@ -1,10 +1,10 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:ee0e0cb9ed3e50a0218f3328e909c3e738417af5a5997e86fa4daf0c9a94c662
+  content_hash: sha256:6a24497fac41da85c04cb9147004b4d669e6f82d39122464be63d29bc028b421
   sources:
     - "SAS/STAT 13.1 User's Guide, Chapter 63: The MIXED Procedure (SAS Institute), Notation p.5236; Mixed Models Theory pp.5315-5316 (RANDOM intercept constrains the correlation to be positive, REPEATED CS leaves it unconstrained; Z is 3s x s, G is s x s), p.5322; Computational Issues pp.5352-5354 (boundary estimates, drop a zero variance component, Convergence Problems: PARMS initial values and grid search, rescaling); REPEATED GROUP= option; Example 63.5, sha256:bbde853def15e236149d167e1b35f191c5b2d002efd59792b75f5d22449a72a1 — https://support.sas.com/documentation/onlinedoc/stat/131/mixed.pdf"
     - "Bates, Maechler, Bolker & Walker, Fitting Linear Mixed-Effects Models Using lme4, J. Stat. Softw. 67(1), 2015 (CC BY), Sections 1.1, 2.2-2.3 (Tables 2, 4), 3.4 (eqs. 30-41), 5.2, Appendix A.1 (unstructured 3x3 covariance of intercept and two slopes), pp.2-9, 16-17, 24-25, 34, 42, sha256:a9ae8934fbe46ac4c3a6d333a75c2c815f9d2ed7725d7613ddce1d5a5244bbff — https://www.jstatsoft.org/index.php/jss/article/view/v067i01/946"
@@ -17,9 +17,15 @@ verification:
 
 ![[Media/Figures/Restricted_Maximum_Likelihood.svg|340]]
 
-**Restricted Maximum Likelihood** (REML), also called residual maximum likelihood, is a frequentist method that estimates the [[Variance Components|variance components]] of a [[Linear Mixed Model|linear mixed model]] by maximizing the likelihood of the residuals (error contrasts) left after removing the [[Fixed Effects|fixed effects]], rather than the likelihood of the full data. Up to a constant, the REML log-likelihood is
+**Restricted Maximum Likelihood** (REML), also called residual maximum likelihood, is a frequentist method that estimates the [[Variance Components|variance components]] of a [[Linear Mixed Model|linear mixed model]] by maximizing the likelihood of the residuals (error contrasts) left after removing the [[Fixed Effects|fixed effects]], rather than the likelihood of the full data. The REML log-likelihood is
 
-> $$l_R(\boldsymbol{\theta}) = -\frac{1}{2}\left[\sum_i \ln|\mathbf{V}_i| + \ln\Big|\sum_i \mathbf{X}_i^T\mathbf{V}_i^{-1}\mathbf{X}_i\Big| + \sum_i \mathbf{r}_i^T\mathbf{V}_i^{-1}\mathbf{r}_i\right]$$
+> $$
+> \begin{aligned}
+> & l_R(\boldsymbol{\theta}) = -\frac{1}{2}\sum_i \ln|\mathbf{V}_i| \\
+> & \quad - \frac{1}{2}\ln\Big|\sum_i \mathbf{X}_i^T\mathbf{V}_i^{-1}\mathbf{X}_i\Big| \\
+> & \quad - \frac{1}{2}\sum_i \mathbf{r}_i^T\mathbf{V}_i^{-1}\mathbf{r}_i + \text{constant}
+> \end{aligned}
+> $$
 
 - $\mathbf{V}_i$ is the marginal covariance of cluster $i$, a function of $\boldsymbol{\theta}$.
 - $\mathbf{r}_i = \mathbf{Y}_i - \mathbf{X}_i\hat{\boldsymbol{\beta}}$ is the residual vector.

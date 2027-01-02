@@ -1,10 +1,10 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
-  last_checked_by: agent:checker-west-lmm
-  content_hash: sha256:29af7d0ca225ffec7b9c39cc0b6b3c528075f837fca5fb163e55cce24d8442a8
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:83f0a1f2465e32f0e962252b001cc515c239f85c2180cdca36fb0750ea5e88c1
   sources:
     - "SAS/STAT 13.1 User's Guide, Ch.63 The MIXED Procedure, Mixed Models Theory and ODS Table Names, printed pp.5276-5277 (DDFM=KENWARDROGER: inflates the estimated variance-covariance matrix, then Satterthwaite-type df), 5318-5319 (GLS; ML and REML), 5320 (beta-hat = (X'V-hat^-1 X)^- X'V-hat^-1 y), 5321 (BLUE if G and R known; C-hat11 the estimated GLS formula; C-hat underestimates, no account made for the uncertainty in estimating G and R; inflation factors small for fairly well balanced data), 5322-5323 (Wald Z unreliable for small samples and variance components; LRT, mixture of chi-squares on the boundary; ML not REML for fixed-effects LRTs; t for single-row L, exact only for certain balance; F for rank L > 1), 5340-5341 (Type 1/Type 3 tests; CHISQ Wald chi-square tests, more liberal, infinite denominator df), 5357 (Example 63.1: REML corrects the downward bias of ML variance-component estimates), sha256:bbde853def15e236149d167e1b35f191c5b2d002efd59792b75f5d22449a72a1 — https://support.sas.com/documentation/onlinedoc/stat/131/mixed.pdf"
     - "Kenward & Roger (1997), 'Small sample inference for fixed effects from restricted maximum likelihood', Biometrics 53:983-997, abstract (REML for mixed linear models; asymptotic inference inadequate for small samples; scaled Wald statistic with F approximation; adjusted covariance estimator with reduced small-sample bias) — https://pubmed.ncbi.nlm.nih.gov/9333350/"
@@ -12,6 +12,7 @@ verification:
     - "Bates, Maechler, Bolker & Walker (2015), 'Fitting Linear Mixed-Effects Models Using lme4', JSS 67(1), sec.5 (PDF p.34: refit with ML when fixed effects differ; null distributions asymptotically normal, not t/F in finite samples; Satterthwaite / Kenward-Roger df), sha256:a9ae8934fbe46ac4c3a6d333a75c2c815f9d2ed7725d7613ddce1d5a5244bbff — https://www.jstatsoft.org/index.php/jss/article/view/v067i01/946"
     - "Rodriguez, GLM lecture notes (Princeton), Models for Longitudinal and Clustered Data, secs.2.2-2.3 (PDF pp.3-5: random intercepts, between/within variance, more than two levels, random slopes), sha256:59a9530438fb4812feeabbb9abdc8eb89551e1f8d457cd8e18faf77601e40ce3 — https://grodri.github.io/glms/notes/c8.pdf"
     - "Brazauskas & Dornheim, 'Credibility and Regression-Type Modeling', in Frees, Derrig & Meyers (eds.), Predictive Modeling Applications in Actuarial Science Vol. 1 (2014), secs.1.2-2.2 (GLS and BLUP 'correspond to the well-known pricing formulas of credibility theory'), sha256:0c13db291312096f4d1bb87f11944d85f436d16447e2e5d3520d064d2c45591d — https://bpb-us-w2.wpmucdn.com/sites.uwm.edu/dist/2/109/files/2016/04/2014_PMbook_final-1dnzm4q.pdf"
+    - "Maeng, Advanced Statistical Modelling III lecture notes (Durham University), Ch.7 Linear mixed models, secs.7.1, 7.3, 7.4: marginal mean and variance, GLS with known and unknown variance matrix, sha256:cfc638df42a80dcf6be60aedf2db8de32aede6a8cdfc585d525d4ba386a8fc0d — https://maths.dur.ac.uk/users/hyeyoung.maeng/ASM3/LinearMixedModels.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Linear Mixed Model.md
@@ -63,11 +64,28 @@ Given the marginal covariance, the fixed effects are estimated by generalized le
 
 > $$\hat{\boldsymbol{\beta}} = \left(\sum_i \mathbf{X}_i^T\mathbf{V}_i^{-1}\mathbf{X}_i\right)^{-1}\sum_i \mathbf{X}_i^T\mathbf{V}_i^{-1}\mathbf{Y}_i$$
 
-If $\mathbf{V}_i$ is known, $\hat{\boldsymbol{\beta}}$ is the best linear unbiased estimator (BLUE) of $\boldsymbol{\beta}$. In practice $\mathbf{D}$ and $\mathbf{R}_i$ are estimated by [[Maximum Likelihood Estimation|ML]] or [[Restricted Maximum Likelihood|REML]] and substituted. The estimated variance of $\hat{\boldsymbol{\beta}}$ is then $(\sum_i \mathbf{X}_i^T\hat{\mathbf{V}}_i^{-1}\mathbf{X}_i)^{-1}$, with $\hat{\mathbf{V}}_i$ treated as if it were the true $\mathbf{V}_i$. It tends to underestimate the true sampling variability of $\hat{\boldsymbol{\beta}}$, because it ignores the uncertainty in estimating $\mathbf{D}$ and $\mathbf{R}_i$. REML corrects the bias of the variance components, not this one.
+If $\mathbf{V}_i$ is known, $\hat{\boldsymbol{\beta}}$ is the best linear unbiased estimator (BLUE) of $\boldsymbol{\beta}$. Its variance, for known $\mathbf{V}_i$, is
+
+> $$\text{Var}(\hat{\boldsymbol{\beta}}) = \left(\sum_i \mathbf{X}_i^T\mathbf{V}_i^{-1}\mathbf{X}_i\right)^{-1}$$
+
+In practice $\mathbf{D}$ and $\mathbf{R}_i$ are estimated by [[Maximum Likelihood Estimation|ML]] or [[Restricted Maximum Likelihood|REML]] and substituted. The estimated variance of $\hat{\boldsymbol{\beta}}$ is then $(\sum_i \mathbf{X}_i^T\hat{\mathbf{V}}_i^{-1}\mathbf{X}_i)^{-1}$, with $\hat{\mathbf{V}}_i$ treated as if it were the true $\mathbf{V}_i$. It tends to underestimate the true sampling variability of $\hat{\boldsymbol{\beta}}$, because it ignores the uncertainty in estimating $\mathbf{D}$ and $\mathbf{R}_i$. REML corrects the bias of the variance components, not this one.
 
 ## Tests of fixed effects
 
-A hypothesis about the fixed effects is written $H_0\colon \mathbf{L}\boldsymbol{\beta} = \mathbf{0}$.
+A hypothesis about the fixed effects is written $H_0\colon \mathbf{L}\boldsymbol{\beta} = \mathbf{0}$. For one fixed effect, $H_0\colon \beta_j = 0$, the test statistic is
+
+> $$t = \frac{\hat{\beta}_j}{\text{SE}(\hat{\beta}_j)}$$
+
+- $\text{SE}(\hat{\beta}_j)$ is the square root of the estimated variance of $\hat{\beta}_j$.
+
+For several fixed effects together it is
+
+> $$F = \frac{\hat{\boldsymbol{\beta}}^T\mathbf{L}^T\left(\mathbf{L}\,\widehat{\text{Var}}(\hat{\boldsymbol{\beta}})\,\mathbf{L}^T\right)^{-1}\mathbf{L}\hat{\boldsymbol{\beta}}}{\text{rank}(\mathbf{L})}$$
+
+- $\mathbf{L}$ has one row for each linear combination of the fixed effects that is tested.
+
+> [!example]- A fixed effect is estimated as 0.24 with a standard error of 0.10. What is the $t$ statistic for $H_0\colon \beta_j = 0$? {Example}
+> - The statistic is $t = 0.24/0.10 = 2.4$.
 
 1. A single fixed-effect parameter (one row of $\mathbf{L}$) is tested with a $t$ statistic.
 2. A linear hypothesis on several fixed effects (rank of $\mathbf{L}$ above 1) is tested with an $F$ statistic, built from Type 1 (sequential) or Type 3 (partial) $\mathbf{L}$ matrices.

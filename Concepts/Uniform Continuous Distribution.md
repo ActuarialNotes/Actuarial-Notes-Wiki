@@ -2,13 +2,13 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-19
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:75daf9e141fc52c1687d5e3bee311c365033e25ab7566c393789bb862d6b1286
+  content_hash: sha256:660b21526d04c49094859afbf02fba245812d00dcdd707e6368a5d77580f72e2
   sources:
-    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-12-19), 5.21 The Uniform Distribution on an Interval: f = 1/w on [a, a+w]; F(x) = (x-a)/w; median (a+b)/2; E = (a+b)/2; var = (b-a)^2/12; X = a + wU location-scale, sha256:8e9ed89d801bc2780eab168757688e254a9484275e8d068c1fd000bf625c8558 — https://www.randomservices.org/random/special/UniformContinuous.html"
-    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-12-19), 3.2 Continuous Distributions, Continuous Uniform Distributions: probability proportional to size; conditional distribution given X in R is uniform on R, sha256:a6b8f96ad2620d57282798c6fc697c4a604cbd64cdd2407b61e97864aeccc4df — https://www.randomservices.org/random/dist/Continuous.html"
-    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org, HTML fetched 2026-12-19), 14.2 The Exponential Distribution: memoryless property characterizes the exponential, sha256:db0eebaa01377dfc5e07ca838f9ae6c3b06b9653e6d10032de301cb07c4aad63 — https://www.randomservices.org/random/poisson/Exponential.html"
+    - "The Continuous Uniform Distribution, 5.21, density, distribution function, median, mean, variance, location-scale, sha256:8e9ed89d801bc2780eab168757688e254a9484275e8d068c1fd000bf625c8558 — https://www.randomservices.org/random/special/UniformContinuous.html"
+    - "Continuous Distributions, 3.2, uniform on a set, conditional distribution is uniform on the subset, sha256:a6b8f96ad2620d57282798c6fc697c4a604cbd64cdd2407b61e97864aeccc4df — https://www.randomservices.org/random/dist/Continuous.html"
+    - "The Exponential Distribution, 14.2, memoryless property characterizes the exponential, sha256:db0eebaa01377dfc5e07ca838f9ae6c3b06b9653e6d10032de301cb07c4aad63 — https://www.randomservices.org/random/poisson/Exponential.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Uniform Continuous Distribution.md
@@ -52,7 +52,12 @@ A linear function $cX + k$, with $c > 0$, is uniform on $(ca + k, cb + k)$.
 
 Given $X > d$, the loss is uniform on $(d, b)$. With a [[Deductible|deductible]] $d$ between $a$ and $b$, the expected payment per loss is
 
-> $$E[(X - d)_+] = \frac{(b - d)^2}{2(b - a)}$$
+> $$
+> \begin{aligned}
+> & E[(X - d)_+] = \frac{(b - d)^2}{2(b - a)} \\
+> & \text{for } a \le d \le b
+> \end{aligned}
+> $$
 
 > [!example]- Losses are uniform on $(0, 1000)$, with a deductible of 300. What is the expected payment per loss? {Example}
 > - A payment happens with probability $\frac{700}{1000} = 0.7$.

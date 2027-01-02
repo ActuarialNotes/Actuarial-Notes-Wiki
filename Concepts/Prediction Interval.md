@@ -1,14 +1,16 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-30
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:c0c2eaafb312f6c9e3f5a27bcb31c6ff4b20f36c093aab2a5e53d91d7261561e
+  content_hash: sha256:06dc5903fe96f95b5929be0fcec5f826762306a498da9d40d6ff2236ab64d63b
   sources:
-    - "Penn State STAT 510 Applied Time Series Analysis, Lesson 3 §3.3 Forecasting with ARIMA Models: psi-weight (MA infinity) form with psi_0 = 1; AR(1) psi_j = phi^j (Ex 3.5); MA psi-weights equal the coefficients and are 0 past the order; Var(x^n_{n+m} - x_{n+m}) = sigma_w^2 sum_{j=0}^{m-1} psi_j^2; 95% PI x^n_{n+m} +/- 1.96 sqrt(that) 'with the assumption of normally distributed errors'; for large m the variance approaches the variance of the series; Ex 3.6 AR(1) forecasts with SE 2 and 2 sqrt(1 + 0.6^2), sha256:6c42884601a4af7581fc2047d4b89f77ab0428abbf19fc42567869f308acaca8 — https://online.stat.psu.edu/stat510/Lesson03.html; R Documentation, stats::predict.Arima (package stats 4.6.0): returns a list with components pred and se; 'The standard errors of prediction exclude the uncertainty in the estimation of the ARMA model', sha256:8c2d3e820dd8e2217dddb40d7bf182fb36025d7d62ccf3d174b3ec49d4663787 — https://stat.ethz.ch/R-manual/R-devel/library/stats/html/predict.arima.html; James, Witten, Hastie & Tibshirani, ISLR 2nd ed. (Springer 2021, CAS-hosted copy), §3.2.2 'Predictions' p.82 (PDF p.92) and §3.4 p.103 (PDF p.113): a confidence interval quantifies uncertainty about f(X) (the average response), a prediction interval about an individual Y; 'Prediction intervals are always wider than confidence intervals' because they add the irreducible error; the linear model is treated as correct (model bias ignored), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf; Penn State STAT 501 Regression Methods, Lesson 7 §7.1-7.2: se(y-hat_h) = sqrt(MSE X_h'(X'X)^{-1} X_h), PI y-hat_h +/- t_{1-alpha/2, n-p} sqrt(MSE + se(y-hat_h)^2) with p parameters including the intercept; the CI's standard error can approach 0 as n grows, the PI's cannot; the PI depends strongly on normal errors, sha256:09f3e2de7b3b61cea327370053b219eb5c6b2d0981e0aca094fdd92178c2c631 — https://online.stat.psu.edu/stat501/Lesson07.html; CAS Exam MAS-I Tables (version 01/15/2018): lognormal entry p.13, F(x) = Phi((ln x - mu)/sigma) and E[X^k] = exp(k mu + k^2 sigma^2/2) (median e^mu, mean e^{mu + sigma^2/2}); Inf row of the t table p.16 (1.960), sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
-    - "Peng, HKBU Math3805 Lecture Note 3 (simple linear regression), slides 12-14 (CI for mean response Y0-hat +/- t_{n-2;1-a/2} sigma-hat sqrt(1/n + (x0-xbar)^2/Cxx); PI adds 1 under the root; prediction SE always larger; both smallest at x0 = xbar), sha256:6d75495260e012eee24745deee079225b94db1a33da339f762ebab27fc8eb803 — https://www.math.hkbu.edu.hk/~hpeng/Math3805/Lecture_Note3.pdf"
-    - "Shalizi, CMU 36-401 Lecture 9 (2015), pp.2-3 (variance of the fitted mean grows away from the centre of the data; t_{n-2}), sha256:45c097d56dd52b157079bf2b2753cfb8bf9519843b52f83f6cb041ffd0d28da9 — https://www.stat.cmu.edu/~cshalizi/mreg/15/lectures/09/lecture-09.pdf"
+    - "Penn State STAT 510, Lesson 3 (forecast error variance sigma_w^2 sum_{j=0}^{m-1} Psi_j^2; 95% limits +/- 1.96 times its root, with the assumption of normally distributed errors), read 2027-01-02 — https://online.stat.psu.edu/stat510/Lesson03.html"
+    - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. (OTexts, open online text), Ch.9 §9.8 prediction intervals, read 2027-01-02, sha256:b47f4229b3706c5257a99aeb8c1b13f89bd6cdb4d977b804f37f384911b67c7b — https://otexts.com/fpp3/arima.html"
+    - "R: Forecast from ARIMA fits, pred and se; parameter uncertainty excluded, sha256:f94ecee971d1e236d46f8b7916a81a6c5c4eb87979fec5bcf8bc776b8c49e2d5 — https://stat.ethz.ch/R-manual/R-devel/library/stats/html/predict.arima.html"
+    - "Peng (HKBU), Math3805 Lecture Note 3, slides 12-14: interval for the mean response and for a new observation, sha256:6d75495260e012eee24745deee079225b94db1a33da339f762ebab27fc8eb803 — https://www.math.hkbu.edu.hk/~hpeng/Math3805/Lecture_Note3.pdf"
+    - "Hyndman & Athanasopoulos, Forecasting: Principles and Practice, 3rd ed. (OTexts, open online text), §5.5 1.96 multiplier; σ√h for a random walk, read 2027-01-02, sha256:c8689247b16c40ad8c63fecc40649839a98528b7ef425ce87e3737d2ea8974fc — https://otexts.com/fpp3/toolbox.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Prediction Interval.md
@@ -18,7 +20,12 @@ A **Prediction Interval** is a range that will contain a future observation with
 
 For a [[Time Series Forecast|time series forecast]] $\hat{x}_{t+k \mid t}$ the 95% prediction interval is
 
-> $$\hat{x}_{t+k \mid t} \pm 1.96\,\text{SE}$$
+> $$
+> \begin{aligned}
+> & \hat{x}_{t+k \mid t} \pm 1.96\,\text{SE} \\
+> & \text{95\% interval for } x_{t+k} \text{, normal errors}
+> \end{aligned}
+> $$
 
 - $\text{SE}$ is the forecast standard error, the square root of the forecast error variance $\sigma^2\sum_{j=0}^{k-1}\psi_j^2$.
 
@@ -50,11 +57,21 @@ The interval assumes the new observation follows the same model as the data it w
 
 In [[Linear Regression|simple linear regression]] with $n$ observations, write $S_{xx} = \sum (x_i - \bar{x})^2$ and let $s$ be the residual standard error on $n - 2$ degrees of freedom. The confidence interval for the mean response $E[Y]$ at $x_0$ is
 
-> $$\hat{y}_0 \pm t_{0.025,\,n-2}\; s\sqrt{\frac{1}{n} + \frac{(x_0 - \bar{x})^2}{S_{xx}}}$$
+> $$
+> \begin{aligned}
+> & \hat{y}_0 \pm t_{0.025,\,n-2}\; s\sqrt{\frac{1}{n} + \frac{(x_0 - \bar{x})^2}{S_{xx}}} \\
+> & \text{for the mean response at } x_0
+> \end{aligned}
+> $$
 
 and the 95% prediction interval for a new observation $Y$ at $x_0$ is
 
-> $$\hat{y}_0 \pm t_{0.025,\,n-2}\; s\sqrt{1 + \frac{1}{n} + \frac{(x_0 - \bar{x})^2}{S_{xx}}}$$
+> $$
+> \begin{aligned}
+> & \hat{y}_0 \pm t_{0.025,\,n-2}\; s\sqrt{1 + \frac{1}{n} + \frac{(x_0 - \bar{x})^2}{S_{xx}}} \\
+> & \text{for a new observation at } x_0
+> \end{aligned}
+> $$
 
 - $\hat{y}_0$ is the fitted value at $x_0$.
 

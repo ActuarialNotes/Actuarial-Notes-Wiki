@@ -1,10 +1,10 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:642b7ef35be3e6ec2c44d6905e3e7b25112fc11b1b7b2e3e2ce5e28a4c3aebf0
+  content_hash: sha256:476d696e4bf2f6c80d3f00cf4308cd1d1abc3637fb956a629e91439bff7776a6
   sources:
     - "SAS/STAT 13.1 User's Guide, Chapter 63: The MIXED Procedure (SAS Institute), Notation for the Mixed Model p.5236; Mixed Models Theory pp.5315-5322 (CS vs random intercept, ML/REML log-likelihoods, mixed model equations, BLUP/EBLUP, boundary mixture of chi-squares); Table 63.17 p.5303-5304, sha256:bbde853def15e236149d167e1b35f191c5b2d002efd59792b75f5d22449a72a1 — https://support.sas.com/documentation/onlinedoc/stat/131/mixed.pdf"
     - "Bates, Maechler, Bolker & Walker, Fitting Linear Mixed-Effects Models Using lme4, J. Stat. Softw. 67(1), 2015 (CC BY), Sections 1.1, 2.2 (Table 2), 3.4 (eqs. 30-41), 5.2 (anova refit with ML), pp.2-8, 16-17, 24-25, 34, sha256:a9ae8934fbe46ac4c3a6d333a75c2c815f9d2ed7725d7613ddce1d5a5244bbff — https://www.jstatsoft.org/index.php/jss/article/view/v067i01/946"
@@ -41,7 +41,7 @@ Random effects induce correlation between observations of the same cluster, beca
 
 Partial pooling gives each cluster an estimate that borrows strength from the other clusters. Complete pooling would ignore the clusters, and no pooling would fit each cluster on its own. For a random intercept, the predicted effect of cluster $i$ is its average residual shrunk by the weight
 
-> $$\frac{n_i\sigma_u^2}{n_i\sigma_u^2 + \sigma^2}$$
+> $$\text{Shrinkage weight} = \frac{n_i\sigma_u^2}{n_i\sigma_u^2 + \sigma^2}$$
 
 - $n_i$ is the number of observations of cluster $i$.
 - $\sigma_u^2$ is the variance between clusters and $\sigma^2$ the residual variance within them.

@@ -1,13 +1,13 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:04921297b3de04430f490cf0c396eb3499c73eb724024df03eda98b873255527
+  content_hash: sha256:866178e79f96d0307b77737910b0c2f0b3788882fc5a2dc793cb36239c496e33
   sources:
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §10.1-10.2, pp.404-410 (PDF 411-417); §10.7, pp.434-439 (PDF 441-446), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
-    - "Goodfellow, Bengio & Courville, Deep Learning (MIT Press 2016), author-hosted Ch.6 Deep Feedforward Networks, Ch.6 §6.3.1 ReLU, §6.3.2 logistic sigmoid and tanh, §6.2.2 output units, sha256:14d53b99e734892233699b5814588592cb38a24c5437e811a012b135ba510ad2 — https://www.deeplearningbook.org/contents/mlp.html"
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §10.1-10.2, PDF pp.411-417, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "Goodfellow, Bengio & Courville, Deep Learning (MIT Press 2016), author-hosted Ch.6, §6.2.2 output units, §6.3.1 ReLU, §6.3.2 sigmoid, sha256:14d53b99e734892233699b5814588592cb38a24c5437e811a012b135ba510ad2 — https://www.deeplearningbook.org/contents/mlp.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Activation Function.md
@@ -33,11 +33,11 @@ An **Activation Function** is the non-linear function $g$ that a unit of a [[Neu
 
 The ReLU (rectified linear unit) is
 
-> $$g(z) = \max(0, z)$$
+> $$\text{ReLU: } g(z) = \max(0, z)$$
 
 The sigmoid is
 
-> $$g(z) = \frac{1}{1 + e^{-z}}$$
+> $$\text{Sigmoid: } g(z) = \frac{1}{1 + e^{-z}}$$
 
 The ReLU is the usual choice for hidden layers. It is cheap to compute, and its slope is 1 for every $z > 0$. The sigmoid squashes its input into $(0, 1)$, and its slope is near zero for large $\lvert z \rvert$, so [[Backpropagation|backpropagation]] gradients shrink through a deep stack of sigmoid units. A ReLU unit whose input is negative for every observation outputs zero and stops learning.
 

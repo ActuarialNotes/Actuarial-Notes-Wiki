@@ -1,12 +1,14 @@
 ---
 verification:
   status: verified
-  confidence: high
+  confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:12a26b150af3332e42a64e38b3461f6766f9db3f677fe6e7aa049d4ecb928e4d
+  content_hash: sha256:d0df4597eb4baadf8d16e3f52c7435151c7cc148070c81ac0c7e2bd1a984ddfc
   sources:
-    - "Ross, Introduction to Probability Models, Ch. 4 Markov Chains, PDF pp.51-52, Example 4.30, sha256:9f01ac6c0ef8a6a641de075fe6af109d7215bad8c33734807fd654d4a1ad53e1 — https://arvidn.folk.ntnu.no/TMA4265/Chap%204%20from%20Ross.pdf"
+    - "Ross, Introduction to Probability Models, §4.7 pp.233-236 (PDF pp.49-52), Eqs. (4.19)-(4.20), Exs. 4.28-4.30, sha256:9f01ac6c0ef8a6a641de075fe6af109d7215bad8c33734807fd654d4a1ad53e1 — https://arvidn.folk.ntnu.no/TMA4265/Chap%204%20from%20Ross.pdf"
+    - "Grinstead & Snell, Theorem 10.2, p.380 (PDF p.388), sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
+    - "Discrete-Time Branching Chains, x initial particles are x independent copies, mean, state 0, sha256:3e58cfd2f74dd0bdc8d925ffe41e6017ab9851e6bc6ecc7e84bfc578c655ccdc — https://www.randomservices.org/random/markov/Branching.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Branching Process.md
@@ -40,11 +42,21 @@ State 0 is absorbing. If $P_0 > 0$, every other state is [[Recurrent and Transie
 
 Let $\mu$ and $\sigma^2$ be the mean and the variance of the number of offspring of one individual. Starting from one individual, the mean of the size of generation $n$ is
 
-> $$E[X_n] = \mu^n$$
+> $$
+> \begin{aligned}
+> & E[X_n] = \mu^n \\
+> & \text{for } X_0 = 1
+> \end{aligned}
+> $$
 
 and its variance is
 
-> $$\text{Var}(X_n) = \begin{cases} \sigma^2 \mu^{n-1}\, \dfrac{\mu^n - 1}{\mu - 1} & \mu \ne 1 \\[10pt] n\sigma^2 & \mu = 1 \end{cases}$$
+> $$
+> \begin{aligned}
+> & \text{Var}(X_n) = \begin{cases} \sigma^2 \mu^{n-1}\, \dfrac{\mu^n - 1}{\mu - 1} & \mu \ne 1 \\[10pt] n\sigma^2 & \mu = 1 \end{cases} \\
+> & \text{for } X_0 = 1
+> \end{aligned}
+> $$
 
 - $\mu = \sum_j j P_j$.
 - $\sigma^2 = \sum_j (j - \mu)^2 P_j$.
@@ -74,11 +86,11 @@ The probability $\pi_0$ that the population eventually dies out is a solution of
 > $$
 > \begin{aligned}
 > & \pi_0 = \sum_{j=0}^{\infty} \pi_0^{\,j}\, P_j \\
-> & \text{taking the smallest positive solution}
+> & \text{taking the smallest positive solution, for } P_0 > 0
 > \end{aligned}
 > $$
 
-Given $X_1 = j$, the population dies out only if each of the $j$ independent family lines does, which has probability $\pi_0^{\,j}$. The value $1$ always solves the equation. If $\mu \le 1$, then $\pi_0 = 1$, excluding the case $P_1 = 1$ in which each individual exactly replaces itself. If $\mu > 1$, then $\pi_0$ is the smallest positive solution, and it is less than 1.
+Given $X_1 = j$, the population dies out only if each of the $j$ independent family lines does, which has probability $\pi_0^{\,j}$. The value $1$ always solves the equation. If $\mu \le 1$, then $\pi_0 = 1$, excluding the case $P_1 = 1$ in which each individual exactly replaces itself. If $\mu > 1$, then $\pi_0$ is the smallest positive solution, and it is less than 1. If $P_0 = 0$, the population can't die out, and $\pi_0 = 0$.
 
 > [!example]- Starting from one individual, what is the probability that the population eventually dies out? {Example}
 > Each individual leaves 0, 1 or 2 offspring with probabilities 0.3, 0.3 and 0.4.

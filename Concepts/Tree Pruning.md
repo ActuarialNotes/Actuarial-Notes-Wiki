@@ -1,13 +1,13 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
-  last_checked_by: agent:checker-islr-a
-  content_hash: sha256:f8f3d179768aa3c33856d0e6dff0d6789b028bccc7159bb258afa1de322c9a0b
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:2739ad8e3928dfb2dde4d8637a0a6b0f24c7627e2cd9be272a91566187fc4bf5
   sources:
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §8.1.1 incl. 'Tree Pruning' eq. (8.4) and Algorithm 8.1, printed pp.331-333 (PDF pp.339-341), §8.1.2 printed pp.335-336, §8.2.1 printed p.343, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
-    - "Klusowski, J. M., 'Sparse Learning with CART', NeurIPS 2020, arXiv:2006.04266, §2 p.3 (a pruned subtree is obtained by merging internal nodes; weakest-link pruning successively collapses the internal node that increases the error least), sha256:f3a445d99ff3fd14569958486963c74793308e94017451b94843f10a23ac451a — https://arxiv.org/pdf/2006.04266"
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §8.1.1 pp.331-335 eq. (8.4), Algorithm 8.1 (PDF pp.339-343); §8.1.2 p.336, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "Hastie, Tibshirani & Friedman, The Elements of Statistical Learning, 2nd ed. (corrected 12th printing, 2017), authors' free PDF, §9.2.2 eqs (9.15)-(9.16), weakest link pruning, p.308, sha256:8d098d65cf53925ba0fc13a52a2790d48a32433223cbd876d0a527cd1afe2e0f — https://hastie.su.domains/ElemStatLearn/"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Tree Pruning.md
@@ -15,9 +15,9 @@ verification:
 
 ![[Media/Figures/Tree_Pruning.svg|340]]
 
-**Tree Pruning** is the cutting back of a large [[Decision Tree|decision tree]] to a subtree that predicts better on test data. A tree with more splits has lower bias but higher variance. Cost complexity pruning grows a large tree $T_0$ and, for a tuning parameter $\alpha \ge 0$, chooses the subtree $T$ that minimizes
+**Tree Pruning** is the cutting back of a large [[Decision Tree|decision tree]] to a subtree that predicts better on test data. A tree with more splits has lower bias but higher variance. For a [[Regression Tree|regression tree]], cost complexity pruning grows a large tree $T_0$ and, for a tuning parameter $\alpha \ge 0$, chooses the subtree $T$ that minimizes the criterion
 
-> $$\sum_{m=1}^{\lvert T\rvert} \sum_{x_i \in R_m}\left(y_i - \hat{y}_{R_m}\right)^{2} + \alpha\,\lvert T \rvert$$
+> $$C_\alpha(T) = \sum_{m=1}^{\lvert T\rvert} \sum_{x_i \in R_m}\left(y_i - \hat{y}_{R_m}\right)^{2} + \alpha\,\lvert T \rvert$$
 
 - $\lvert T \rvert$ is the number of terminal nodes of $T$.
 - $R_m$ is the region of the $m$th terminal node, and $\hat{y}_{R_m}$ its mean response.

@@ -38,16 +38,18 @@ describe('formula sheets over the vault', () => {
     expect(formulaCounts['COP (CAS)']).toBeUndefined()
   })
 
-  it("leaves another exam's sections off MAS-I, and keeps the rest of each page", () => {
-    const sheet = sheets.find(([f]) => f === 'Exam MAS-I (CAS).md')![1]
+  it("leaves another exam's sections off a sheet, and keeps the rest of each page", () => {
     for (const [objective, pages] of Object.entries(ANOTHER_EXAMS_SECTIONS)) {
-      const concepts = sheet.objectives.find(o => o.name === objective)!.concepts
+      const on = sheets.flatMap(([, s]) => s.objectives.filter(o => o.name === objective))
+      // A renamed objective would bring every section back.
+      expect(on, objective).toHaveLength(1)
       for (const [page, sections] of Object.entries(pages)) {
-        // A heading renamed on the page would bring its formulas back.
+        // So would a heading renamed on the page.
         const written = conceptFormulas(read(`Concepts/${page}.md`)!).map(f => f.section)
         for (const section of sections) expect(written, page).toContain(section)
-        const printed = concepts.find(c => c.name === page)!.formulas.map(f => f.section)
-        expect(printed.filter(s => sections.includes(s))).toEqual([])
+        const concept = on[0]!.concepts.find(c => c.name === page)
+        expect(concept, `${page} is on ${objective}`).toBeDefined()
+        expect(concept!.formulas.filter(f => sections.includes(f.section))).toEqual([])
       }
     }
   })

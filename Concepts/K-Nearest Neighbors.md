@@ -1,13 +1,13 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
-  last_checked_by: agent:checker-islr-a
-  content_hash: sha256:87cf8e1b9748aba7b1a58eac64497c773f9a6ed29045364265c0fe36b5d771e3
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:cbb025575b79ff89316a25673842cc8f2ae37d147b2130ef49bb4d4179e98730
   sources:
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §2.2.3 'The Classification Setting' and 'K-Nearest Neighbors', printed pp.37-42 (PDF pp.48-53) incl. eqs. (2.11)-(2.12); §3.5, printed pp.105-108 (PDF pp.115-118); §4.7.6, printed p.183 (PDF p.193), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
-    - "MIT OpenCourseWare 15.062 Data Mining (Spring 2003), 'k-Nearest Neighbor Algorithms for Classification and Prediction' notes, §1 p.2 (k = n predicts the training majority for all observations, oversmoothing) and §3 p.4 (no time to estimate parameters; finding neighbors in a large training set slow), sha256:ab47cf9500c44d5dc75dfb2c76f58cd5431810f39c3da5b0d085284cde7cb746 — https://ocw.mit.edu/courses/15-062-data-mining-spring-2003/c58922a0bfc2261ec849ebdbfdae9bf9_knn3.pdf"
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §2.2.3 pp.37-42 (PDF pp.48-53) eqs (2.10)-(2.12); §3.5 pp.105-108 (PDF pp.115-118); §4.7.6 p.183 (PDF p.193), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "MIT OpenCourseWare 15.062 Data Mining (Spring 2003), k-Nearest Neighbor notes, pp.2-3 (Euclidean distance the usual choice; k = n gives the training majority), sha256:ab47cf9500c44d5dc75dfb2c76f58cd5431810f39c3da5b0d085284cde7cb746 — https://ocw.mit.edu/courses/15-062-data-mining-spring-2003/c58922a0bfc2261ec849ebdbfdae9bf9_knn3.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/K-Nearest Neighbors.md
@@ -21,7 +21,7 @@ verification:
 
 - $\mathcal{N}_0$ is the set of the $K$ training observations nearest to $x_0$, usually by Euclidean distance.
 
-To find $\mathcal{N}_0$, compute the distance from $x_0$ to every training observation, rank them, and select the $K$ smallest. The predictors are standardized first, because a distance depends on their units. KNN estimates no parameters. It keeps the training data and does its work at prediction time, which can be slow with a large training set. It also degrades with many predictors, because distances in high dimensions become uninformative.
+To find $\mathcal{N}_0$, compute the distance from $x_0$ to every training observation, rank them, and select the $K$ smallest. The predictors are standardized first, because a distance depends on their units. KNN estimates no parameters. It keeps the training data and does its work at prediction time, which can be slow with a large training set. It also degrades with many predictors, because in high dimensions even the nearest neighbors can be far from $x_0$.
 
 > [!example]- The training data are $(x, y) = (1, 10)$, $(3, 14)$, $(4, 15)$, $(7, 20)$ and $(9, 30)$. What does KNN regression with $K = 3$ predict at $x_0 = 5$? {Example}
 > - The distances from $x_0$ are $4$, $2$, $1$, $2$ and $4$.
@@ -57,7 +57,7 @@ A small $K$ gives a flexible fit, with low bias and high variance, and a jagged 
 
 The Bayes classifier assigns $x_0$ to the class $j$ with the largest true $\Pr(Y = j \mid X = x_0)$. KNN estimates this classifier, which can't be computed in practice because the true conditional probabilities are unknown. The Bayes error rate is the lowest possible test error rate:
 
-> $$1 - E\left[\max_j \Pr(Y = j \mid X)\right]$$
+> $$\text{Error rate} = 1 - E\left[\max_j \Pr(Y = j \mid X)\right]$$
 
 - The expectation averages over the values of $X$.
 

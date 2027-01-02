@@ -1,12 +1,12 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:c4000c81e11efb20dd4bf54d9cdbd410157ac587eb6ef401738ba605133e2149
+  content_hash: sha256:264ea4eab35602b32349452a3b1ee4f1353e41c1e0539e7b3cec2f9ae969e930
   sources:
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §12.4, pp.516-531 (PDF 523-538), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §12.4.2, Table 12.3, Figs. 12.14-12.16, PDF pp.531-536, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Linkage.md
@@ -16,7 +16,7 @@ verification:
 
 A **Linkage** is the rule that extends the dissimilarity between two observations to a dissimilarity between two clusters, so that [[Hierarchical Clustering|hierarchical clustering]] can choose which pair of clusters to fuse next. For clusters $A$ and $B$, complete linkage is the largest dissimilarity between an observation of $A$ and an observation of $B$:
 
-> $$d(A, B) = \max_{i \in A,\; i' \in B} d_{ii'}$$
+> $$\text{Complete linkage: } d(A, B) = \max_{i \in A,\; i' \in B} d_{ii'}$$
 
 - $d_{ii'}$ is the dissimilarity between observations $i$ and $i'$.
 
@@ -49,7 +49,13 @@ Average linkage is the mean of the dissimilarities between the observations of $
 
 ## Centroid linkage
 
-Centroid linkage is the dissimilarity between the centroids of the two clusters, the vectors of their feature means. It can give an inversion, in which two clusters fuse at a height below an earlier fusion, which makes the dendrogram hard to read.
+Centroid linkage is the dissimilarity between the centroids of the two clusters, the vectors of their feature means:
+
+> $$d(A, B) = d(\bar{\mathbf{x}}_A, \bar{\mathbf{x}}_B)$$
+
+- $\bar{\mathbf{x}}_A$ and $\bar{\mathbf{x}}_B$ are the centroids of the two clusters.
+
+It can give an inversion, in which two clusters fuse at a height below an earlier fusion, which makes the dendrogram hard to read.
 
 > [!example]- Three observations are $(0, 0)$, $(1, 0)$ and $(0.5, 0.866)$, each pair 1 apart in Euclidean distance. What happens under centroid linkage? {Example}
 > - Any two observations, say the first two, fuse first, at height 1.

@@ -1,12 +1,12 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-18
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:f453a3ce960dcae432953bc6a963e1c1f50785d4dda21bff1e8247cf0d200f72
+  content_hash: sha256:8e67147f50bdd1b598728457ad6cdda0b9e3d318aba1eb13d5fb3d9b7e85b825
   sources:
-    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed., Chapter 7, §7.1-7.3.1 incl. fn 17, pp.75-85 (PDF pp.85-95), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
+    - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision), §7.2.2 pp.78-79, Fig. 23, sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Double Lift Chart.md
@@ -30,7 +30,7 @@ The chart is built in four steps:
 Sorting on the ratio puts the risks the two models disagree about at the ends. With the ratio proposed over current, the lowest quantile holds the risks the proposed model rates best relative to the current one, and the highest the risks it rates worst.
 
 > [!example]- Which model wins? {Example}
-> Sorted on the ratio of a new model's predictions to the current one's, the lowest quantile has an actual loss ratio of $0.78$, the new model predicts $0.80$ and the current $1.02$. The highest has actual $1.31$, new $1.28$ and current $1.05$.
+> Sorted on the ratio of a new model's predictions to the current one's, the lowest quantile has an actual loss cost of $0.78$ relative to the average, the new model predicts $0.80$ and the current $1.02$. The highest has actual $1.31$, new $1.28$ and current $1.05$.
 >
 > > [!answer]-
 > > - In each quantile, compare each model's prediction with the actual.

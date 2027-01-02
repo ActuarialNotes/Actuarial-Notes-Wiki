@@ -68,3 +68,23 @@ created: 2026-10-05
 - checks_run: Checked after an edit for the Exam MAS-I formula sheet. What changed: the minimum now names its shape and scale; the scale was recomputed for n=5. Checked that statement against the source passages cited, and that no other formula or example on the page changed.
 - sources_checked: Siegrist, Random, special/Weibull, minimum of independent Weibull variables, sha256:d673ebeb4242d5daa56d213fd6245374f7ead872173ad01ad58e5e74ee4bc57f — https://www.randomservices.org/random/special/Weibull.html
 - note: The claims that did not change stand on the earlier passes in this log.
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T07:30Z/df29
+- date: 2027-01-02
+- resolves: F-001
+- status: resolved
+- note: The trap is now titled 'Leaving θ outside the power', which is the mistake it shows. CAS MAS-I Tables, A.3.2.3 (PDF p.12), put θ inside the power.
+
+## [C-006] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T07:30Z/df29
+- date: 2027-01-02
+- status_set: verified
+- confidence: high
+- checks_run: Whole page. Distribution function, density and moments against the CAS table; hazard rate, inversion, the exponential case and the minimum of n against Siegrist; tail weight against Loss Data Analytics; the log-log line against NIST. Condition added to the minimum (i.i.d.) matches Siegrist. Recomputed: 0.2057; 4,000 and 80,000,000; 0.000500 and 0.000158; 1,679.18; scale 125 and 0.1353; 0.9653.
+- sources_checked: CAS Exam MAS-I Tables, A.3.2.3 Weibull, PDF p.12, sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf; The Weibull Distribution, failure rate, quantile function, shape 1, minimum of n independent variables has scale b/n^(1/k), sha256:d673ebeb4242d5daa56d213fd6245374f7ead872173ad01ad58e5e74ee4bc57f — https://www.randomservices.org/random/special/Weibull.html; Chapter 3 Modeling Loss Severity | Loss Data Analytics, Loss Data Analytics §3.2.3, hazard and tail by shape, sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html; 8.2.2.1. Probability plotting, §8.2.2.1, Weibull plot is linear in ln t with slope equal to the shape, sha256:6e4af176ceecae7f7bc500fb1f183b24e093bb89b343714320a6ed8ac2c92a83 — https://www.itl.nist.gov/div898/handbook/apr/section2/apr221.htm
+- note: Every formula and example agrees with the sources. F-001 is corrected: the trap's title now matches the mistake it shows.

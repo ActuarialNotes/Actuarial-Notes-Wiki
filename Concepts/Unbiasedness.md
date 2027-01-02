@@ -2,18 +2,17 @@
 verification:
   status: verified
   confidence: medium
-  last_checked: 2026-12-29
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:47e3dc538eff84db1e5360d4ad3e14f6c8dcad017c6dd507b61fa269f88c6264
+  content_hash: sha256:a916544433274570bc46175b6e0b18b83b7c6960c674c698dd4609522e5536cb
   sources:
-    - "CAS Exam MAS-I Content Outline 2026 (MASI_CO_2026_F v06, 2026-06-29), Domain B tasks 1, 2, 7, 8, 9 (p.4) and Hogg, McKean & Craig sections for Domain B (p.6), sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
-    - "Siegrist, Random: Estimators, §6.1: unbiased = E(U) = θ for all θ; mse = var + bias²; for unbiased estimators mse = variance, prefer the smaller variance; E(M) = μ, var(M) = σ²/n; W² and S² unbiased for σ², sha256:10914ffca9034209da0111918cfb534d60982bde0bba142a11d61d43114c6e2a — https://www.randomservices.org/random/point/Estimators.html"
-    - "Siegrist, Random: Maximum Likelihood, §6.3: likelihood of a random sample is the product of the densities; Poisson MLE = sample mean; uniform[0,h]: E(X_(n)) = nh/(n+1), (n+1)X_(n)/n unbiased, 2M unbiased; uniform[a,a+1]: any statistic in [X_(n)−1, X_(1)] is an MLE, sha256:f8c94e3de84f7a025fd32395169938f37e7fd7958d5a8be9d56b54ed307d6ffd — https://www.randomservices.org/random/point/Likelihood.html"
-    - "Siegrist, Random: The Sample Variance, §5.5: E(W²) = σ² with μ known; divisor n − 1 gives E(S²) = σ², sha256:452e2841007fad173229a9bb069a4acdda8e0d0bc6c1632f7239ef585248b0c6 — https://www.randomservices.org/random/sample/Variance.html"
-    - "Siegrist, Random: The Law of Large Numbers, §5.3: E(M) = μ, var(M) = σ²/n, sha256:8662dfc55683fa40c79a5d453a450730e2ba151716a20eb61a2db307c33f5e85 — https://www.randomservices.org/random/sample/LLN.html"
-    - "Siegrist, Random: Special Properties of Normal Samples, §5.8: (n−1)S²/σ² chi-square with n − 1 degrees of freedom; (M − μ)/(S/√n) Student t, sha256:d9a62017ae3a8488aedac3eceedb15d8b68243ae60894104ab88564ace25ff79 — https://www.randomservices.org/random/sample/Normal.html"
-    - "Siegrist, Random: Best Unbiased Estimators, §6.5: UMVUE definition; Cramér–Rao bound and its assumption; random-sample version; an unbiased estimator attaining the bound is a UMVUE; Poisson, normal, gamma (k = 1 exponential), uniform cases; best linear unbiased estimator has weights 1/n for equal variances, sha256:0d9765c5c7b5b8a54b29fc45c3a435d20e2a9200e027609658345087dedcd531 — https://www.randomservices.org/random/point/Unbiased.html"
-    - "Siegrist, Random: Expected Value, Definitions and Basic Properties, §3.1: linearity of expected value, no independence needed, sha256:3228c869ff2a03804690236fc072d1cf7bd9b040855c67156791b50e7d3cfba9 — https://www.randomservices.org/random/expect/Properties.html"
+    - "Estimators, unbiased, mean square error = variance + bias², sha256:10914ffca9034209da0111918cfb534d60982bde0bba142a11d61d43114c6e2a — https://www.randomservices.org/random/point/Estimators.html"
+    - "Definitions and Basic Properties, linearity of expected value, sha256:3228c869ff2a03804690236fc072d1cf7bd9b040855c67156791b50e7d3cfba9 — https://www.randomservices.org/random/expect/Properties.html"
+    - "The Law of Large Numbers, E(M) = μ, M is unbiased, sha256:8662dfc55683fa40c79a5d453a450730e2ba151716a20eb61a2db307c33f5e85 — https://www.randomservices.org/random/sample/LLN.html"
+    - "The Sample Variance, E(S²) = σ², E(W²) = σ² with μ known, sha256:452e2841007fad173229a9bb069a4acdda8e0d0bc6c1632f7239ef585248b0c6 — https://www.randomservices.org/random/sample/Variance.html"
+    - "Special Properties of Normal Samples, chi-square and t with n - 1 degrees of freedom, sha256:d9a62017ae3a8488aedac3eceedb15d8b68243ae60894104ab88564ace25ff79 — https://www.randomservices.org/random/sample/Normal.html"
+    - "Best Unbiased Estimators, minimum variance unbiased estimator, sha256:0d9765c5c7b5b8a54b29fc45c3a435d20e2a9200e027609658345087dedcd531 — https://www.randomservices.org/random/point/Unbiased.html"
+    - "Exam MAS-I content outline 2026, Domain B, p.4, sha256:9fde15cfed7405217f6a22308789fca99912ee2fb98732f1648e338986a96d3c — https://www.casact.org/sites/default/files/2026-06/MASI_ContentOutline_2026.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Unbiasedness.md
@@ -32,7 +31,7 @@ An unbiased estimator has [[Bias|bias]] 0, and its [[Mean Square Error|mean squa
 > - The expected value of the estimator is $E[2X_1] = 2 \times \theta/2 = \theta$.
 > - This holds for every $\theta$, so $2X_1$ is unbiased for $\theta$.
 
-## Unbiasedness of the sample mean
+## Linear combinations and the sample mean
 
 Expectation is linear. For random variables $X$ and $Y$ and constants $a$ and $b$, the expected value of $aX + bY$ is
 

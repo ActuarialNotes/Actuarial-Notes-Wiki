@@ -1,15 +1,15 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:1c9b826366096db5602179677cffdae5a0b1e12f506bf9040870f4f00a725559
+  content_hash: sha256:8b3e2d325e6b873f4384a0471c85c60c16b5aa1e99d0f7943e126e49ba8d7adb
   sources:
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021, CAS-hosted copy), §12.4.1 eqs (12.15)-(12.18), Algorithm 12.2, pp.517-520 (PDF 523-526); §12.4.3 pp.530-531 (PDF 536-537), sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
-    - "GraphPad Prism Statistics Guide, K-means 'Tabular results', Within-cluster sum of squares, sha256:25fba4f68c7968816f2bb3f63f2b5d76cfbf7eea45061485c4e46a0d311ed764 — https://www.graphpad.com/guides/prism/latest/statistics/stat_kmeans_results_tabular_results.htm"
-    - "Schwesinger, CPSC 558 lecture 'Clustering' (Kutztown University, Spring 2026), slide 12 'Choosing k', sha256:a0221d385bf130a18943c973c2213df48fa0e97d5296050aca322c78540cc728 — https://faculty.kutztown.edu/schwesin/spring2026/cpsc558/lectures/Clustering.pdf"
-  open_findings: 1
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §12.4.1 eqs. 12.15-12.18, Algorithm 12.2, PDF pp.523-527; §12.4.2-12.4.3, PDF pp.535-538, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "Schwesinger, CPSC 558 lecture 'Clustering' (Kutztown University, Spring 2026), slides on issues with k-means and choosing k, sha256:a0221d385bf130a18943c973c2213df48fa0e97d5296050aca322c78540cc728 — https://faculty.kutztown.edu/schwesin/spring2026/cpsc558/lectures/Clustering.pdf"
+    - "scikit-learn User Guide §2.3 Clustering (k-means: even cluster size; inertia assumes convex, isotropic clusters; scales to large samples), sha256:03f78be9760292790436316c07b67257c0ce30e9fff72e9c05ca7f1d6094a2a7 — https://scikit-learn.org/stable/modules/clustering.html"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/K-Means Clustering.md
 ---
@@ -21,9 +21,14 @@ verification:
 > $$W(C_k) = \frac{1}{|C_k|}\sum_{i, i' \in C_k}\sum_{j=1}^{p}(x_{ij} - x_{i'j})^2$$
 
 - $|C_k|$ is the number of observations in $C_k$.
+- $x_{ij}$ is the value of feature $j$ for observation $i$.
 - The sum runs over every ordered pair $i, i'$ of observations in $C_k$.
 
-K-means chooses the clusters to minimize the total within-cluster variation $W(C_1) + W(C_2) + \cdots + W(C_K)$. Each cluster is a subgroup of observations that are close to each other.
+K-means looks for the clusters that solve
+
+> $$\min_{C_1, \ldots, C_K} \sum_{k=1}^{K} W(C_k)$$
+
+Each cluster is a subgroup of observations that are close to each other.
 
 > [!example]- One cluster holds the observations $(0, 0)$, $(2, 0)$ and $(1, 3)$. What is its within-cluster variation? {Example}
 > - The squared distances between the three unordered pairs are $4$, $10$ and $10$, which total $24$.

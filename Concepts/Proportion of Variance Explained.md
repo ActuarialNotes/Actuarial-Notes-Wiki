@@ -1,15 +1,16 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
-  last_checked_by: agent:checker-islr-b
-  content_hash: sha256:5fcf0949116aad9ef7d01a741fe108472e82d977cd7b4e68b15655c2c784a3c8
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:1083e330b2e828558dd288be3d768de4a728c131db08564299d576d35035dc07
   sources:
-    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf, §12.2.1 p.500 (PDF 506: centred scores average zero, objective is the sample variance), footnote 2 p.501 (PDF 507), §12.2.3 eqs. (12.8)-(12.11) pp.505-506 (PDF 511-512), §12.2.4 p.509 (PDF 515)"
-    - "NIST/SEMATECH e-Handbook of Statistical Methods §6.5.5.1 (component variances are the eigenvalues; Kaiser (1966) eigenvalues greater than unity) and §6.5.5.2 (eigenvalues of R sum to p; det R = product of eigenvalues) — https://www.itl.nist.gov/div898/handbook/pmc/section5/pmc551.htm , https://www.itl.nist.gov/div898/handbook/pmc/section5/pmc552.htm"
-    - "Minitab Support, Principal Components Analysis, 'Interpret all statistics and graphs' (Kaiser criterion) and 'Methods and formulas' (rank r < p gives p − r zero eigenvalues; multicollinearity) — https://support.minitab.com/en-us/minitab/help-and-how-to/statistical-modeling/multivariate/how-to/principal-components/methods-and-formulas/methods-and-formulas"
-    - "Penn State STAT 505 Lesson 11 'Principal Components Analysis' (scree plot of eigenvalues against i; cumulative-proportion targets) and Lesson 12 §12.5 (cumulative 80%, eigenvalues of at least one, scree elbow) — https://online.stat.psu.edu/stat505/Lesson11.html , https://online.stat.psu.edu/stat505/Lesson12.html"
+    - "James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning, 2nd ed. (Springer 2021), CAS-hosted copy, §12.2.3 eqs. 12.8-12.11, PDF pp.511-512; footnote 2, PDF p.507; §12.2.4, PDF p.515, sha256:f708349f34d2b345a40766f7b4830d22c1bcbf90b4194ae603dcd1245b4e975f — https://www.casact.org/sites/default/files/2022-12/James-G.-et-al.-2nd-edition-Springer-2021.pdf"
+    - "NIST/SEMATECH e-Handbook §6.5.5.1 (component variances are the eigenvalues; Kaiser's rule), sha256:c243d3d32896fa65ba2890043c92d39913d239dd6ddacb3875ad30562cab0436 — https://www.itl.nist.gov/div898/handbook/pmc/section5/pmc551.htm"
+    - "NIST/SEMATECH e-Handbook §6.5.5.2 (eigenvalues of R sum to p, the trace), sha256:beead93884079645581d1c0ed320dd77ba4c481a25d31896b109b441003dee71 — https://www.itl.nist.gov/div898/handbook/pmc/section5/pmc552.htm"
+    - "Minitab Support, Principal Components Analysis, Methods and formulas (eigenvalues, proportion, cumulative proportion; rank r < p gives p - r zero eigenvalues), sha256:0fa84f9d964881132a0e6b0f31a22bae4b1fc33f421d1c2d32f91d57b1d622ab — https://support.minitab.com/en-us/minitab/help-and-how-to/statistical-modeling/multivariate/how-to/principal-components/methods-and-formulas/methods-and-formulas"
+    - "Minitab Support, Principal Components Analysis, Interpret all statistics and graphs (eigenvalues greater than 1; 80% and 90% targets; scree plot), sha256:38324bed0e7789456ce5a0338fb5ceba2cd61453f6ded5ad1b2797d77b2673bd — https://support.minitab.com/en-us/minitab/help-and-how-to/statistical-modeling/multivariate/how-to/principal-components/interpret-the-results/all-statistics-and-graphs"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Proportion of Variance Explained.md
@@ -54,7 +55,7 @@ The sum of the eigenvalues is the total variance. On standardized data each vari
 
 The cumulative proportion of variance explained by the first $M$ principal components is
 
-> $$\text{PVE}_1 + \text{PVE}_2 + \cdots + \text{PVE}_M$$
+> $$\text{Cumulative PVE}_M = \text{PVE}_1 + \text{PVE}_2 + \cdots + \text{PVE}_M$$
 
 The components are ordered by the variance they explain, so the PVE never increases from one component to the next. The cumulative PVE never decreases, and it reaches 1 at the last component, since all the components together explain all of the variance. Using all of them reduces nothing, so the aim is the fewest components that capture enough of the variance. The number is read off a [[Scree Plot|scree plot]], or chosen by adding components in order until the cumulative PVE reaches a target such as 90%.
 

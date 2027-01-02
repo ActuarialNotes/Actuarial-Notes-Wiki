@@ -872,9 +872,10 @@ simple on 2027-01-01: the first version had up to four instruments and two dozen
 | --- | --- |
 | `lib/examThemes.ts` | The score, as data: one line of notes each, a word a step. Pure and tested |
 | `lib/examThemePlayer.ts` | Plays it once on `soundGraph()`, so the volume and the mute are the cues' own, in a hall of its own. Fetched, and the hall built, while the reader chooses |
+| `scripts/exam_swells.py` | Renders the orchestra's three chords into `quiz/src/assets/exam-swells/` |
 
-**A theme is one idea on one instrument.** Two to six notes on a kalimba. Nothing accompanies it
-but the hall. If a new tune needs a second line to make sense, it is the
+**A theme is one idea on one instrument.** Two to six notes on a kalimba. What accompanies it
+is the hall and one orchestral swell, the same for every exam but for its chord. If a new tune needs a second line to make sense, it is the
 wrong tune.
 
 - **On the ladder, each exam has a tune that draws what it is about.** Exam P is a coin: high, low,
@@ -884,8 +885,8 @@ wrong tune.
   brighter for each (`EXAM_SERIES`). Write the first exam's tune and the rest follow.
 
 `examThemes.test.ts` holds the rest: every exam with a colour has a theme; the notes are the key's,
-from C4 to A5, where a phone plays them; no two tunes have the same shape; a theme lands 0.55 to
-0.95 s in, as the name settles on the cover, and is over 1.5 s later.
+from C4 to A5, where a phone plays them; no two tunes have the same shape; a theme lands 0.85 to
+1.5 s in, once the name has settled on the cover, and has rung out 2.1 s later.
 
 **The place it is played in** (the maintainer's request, 2027-01-01: better sound, a reverb that moves,
 immersive). The tune stayed as simple as it was; what changed is the room around it, all of it in
@@ -909,16 +910,51 @@ purpose (five imitations, four synthesizers; the other eight were deleted). A st
 box: overtones far off the harmonic series and gone in a tenth of a second, the box answering an
 octave below, and the thumb. It is drawn in `examThemePlayer.ts` and is the themes' alone.
 
+**The tunes are played rubato** (the maintainer's request, 2027-01-02: slower, and freer). A theme is written in
+even steps and played by `playedAt`: about half as slow again, lingering over the opening, moving on through the
+middle and holding back before the last note. The time taken is given back, so the rhythm bends and never breaks.
+
+**An orchestra swells behind it** (the same day, in three goes: strings and a horn; then a double bass,
+jazzier chords and more reverb; then truer strings). One chord, held once: basses and cellos, then violas, violins and
+a horn, up from almost nothing, let go over two seconds, and left ringing in the hall. The tune stays in front.
+
+- **It is a recording.** String sections, a double bass, a solo violin and a horn from VS Chamber Orchestra, Community
+  Edition (Versilian Studios, CC0), mixed by `scripts/exam_swells.py`. The synth strings in `musicVoices.ts`
+  are not used. Never hand-edit the files: change the script and run it again.
+- **What makes it people and not a pad.** Each note is two desks from two recordings, never one twice, a hair apart
+  in pitch, place, entry, crest and release. Each starts with its own bow catching the string, and is only
+  half levelled, so its own swelling is kept. As it rises the loud recordings take over from the
+  soft ones, so it grows brighter as well as louder. One solo violin sits on the top line, just heard.
+- **Three chords, chosen by the note the tune lands on** (`themeSwell`): C major nine for E or G, F major
+  nine for C or A, G six-nine for D. They are the one place a theme leaves the pentatonic, for B and F, and no
+  chord has a note a semitone from the landing. A new tune needs nothing more.
+- **The bass is for headphones, and its octave for a phone.** It plays the root, C2 to G2, and the cellos double it an
+  octave up, where a phone can sound it. It goes past the tune's 200 Hz floor, so it is held down instead: set to one
+  level under every chord, and never above 0.04 of full scale, a quarter of what `complete` puts down there.
+- **It crests 0.35 s after the last note, never with it** (`SWELL_AFTER`), as the note dies away. The
+  ending a phone broke up on was everything arriving at once. A theme that lands early starts partway
+  up the swell, so the crest is always on time.
+- **Its hall is a real one**: the Arvedi Auditorium in Cremona, built for string instruments and measured with a
+  source at each chair of a quartet, so each section answers from its own place on the stage. It rings for 1.4 s; it
+  is let ring longer, with a soft generated tail (4.6 s) under it. CC BY 4.0: the credit is in
+  `quiz/src/assets/exam-swells/CREDITS.md` and stays with the files. More reverb goes here, not on the
+  kalimba, whose last note is kept light (below). A hall is set by what it gives back of a held note (`as_loud`); set by
+  its energy, it drowned the strings and made each chord's level a matter of luck.
+- **No cymbal.** A cymbal roll is a band of noise that swells, which rule 5 forbids.
+- **104 KB, and only the chord needed**, fetched once the exam is picked. If it hasn't arrived when the
+  theme starts, the tune plays alone; it never comes in late.
+
 **The ending is kept light** (the same day: on the maintainer's phone the last note's reverb was too
 strong, and the speaker broke up). The last note had been given the whole hall, a loud echo and an
 octave under it, all at once. Now it gets half the hall, a quiet echo and no low note; the hall's
-return is a third lower and opens to 3.8 kHz, not 6.5; and nothing of a theme plays under 200 Hz,
+return is a third lower and opens to 3.8 kHz, not 6.5; and nothing of the tune plays under 200 Hz,
 which a phone can't sound and is only shaken by. Don't add to the ending without a phone in hand.
 
 **Measured, not heard.** Rendered through the engine in Chromium: every theme peaks 2 to 8 dB under
 `complete` (A-weighted, loudest tenth of a second), around the level of `correct`, and never above
-0.14 of full scale. The hall after the last note is 16 to 20 dB under the notes, 8 dB less than
-before it was lightened.
+0.17 of full scale. The tune's hall after the last note is 16 to 20 dB under the notes, 8 dB less than
+before it was lightened. At its crest the orchestra is 2 to 6 dB under the loudest
+of the tune (5 in the middle).
 
 **When it plays.** Once, as the exam is added, motion or not. It fades when the reader picks a button
 on the cover. It is silent with the sound off, under a voice (`audioClaimed`), and while the browser

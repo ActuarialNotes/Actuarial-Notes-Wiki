@@ -987,6 +987,11 @@ export function AddExamFlow({
     import('@/lib/examThemePlayer').then(m => m.prepareExamTheme()).catch(() => {})
   }, [])
   const [picked, setPicked] = useState<ExamChoice | null>(initial)
+  // The orchestra under its theme, while the reader sets a date.
+  const pickedKey = picked?.key
+  useEffect(() => {
+    if (pickedKey) import('@/lib/examThemePlayer').then(m => m.prepareExamTheme(pickedKey)).catch(() => {})
+  }, [pickedKey])
   // Whether the reader has pressed I understand for the exam picked.
   const [understood, setUnderstood] = useState(false)
   const [step, setStep] = useState<'date' | 'ready' | 'strategy' | 'forming'>('date')

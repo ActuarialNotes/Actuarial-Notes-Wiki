@@ -8,12 +8,18 @@
 // back as each note is struck, fills the quiet between notes, and opens a
 // little under the last one, whose echo crosses quietly to the far side.
 //
+// Under it an orchestra swells once: real strings, a double bass and a horn,
+// one chord, recorded (`scripts/exam_swells.py`). It crests behind the last note.
+//
 // The ending is kept light on purpose. A phone's speaker breaks up when a lot
-// arrives at once, and low notes move it furthest, so nothing plays under
-// `FLOOR_HZ` and the hall is never louder at the end than the note itself.
+// arrives at once, and low notes move it furthest, so no note of the tune plays
+// under `FLOOR_HZ`, the bass is loudest only once the last note has died back, and the hall is never louder at the end than the note itself.
 
 import { audioClaimed } from './audioFocus'
-import { EXAM_THEMES, HALL_SECONDS, THEME_RING, hallImpulse, themeLanding, themeNotes, type ThemeNote } from './examThemes'
+import swellC from '@/assets/exam-swells/c.mp3'
+import swellF from '@/assets/exam-swells/f.mp3'
+import swellG from '@/assets/exam-swells/g.mp3'
+import { EXAM_THEMES, HALL_SECONDS, SWELL_SECONDS, THEME_RING, hallImpulse, themeLanding, themeNotes, themeSwell, type SwellChord, type ThemeNote } from './examThemes'
 import { getSoundSettings, soundGraph, subscribeSound } from './soundEngine'
 
 /** The theme's bus: under the bell that ends a session. */
@@ -22,7 +28,7 @@ const THEME_LEVEL = 0.2
 const HALL_LEVEL = 0.6
 /** The hall gives nothing back under this (Hz), so the low note stays clear. */
 const HALL_FLOOR_HZ = 320
-/** Nothing of a theme plays under this (Hz): a phone can't sound it, and is only shaken by it. */
+/** Nothing of the tune or its hall plays under this (Hz): a phone can't sound it, and is only shaken by it. */
 const FLOOR_HZ = 200
 /** How far the hall steps back as a note is struck, and how fast it returns (seconds). */
 const DUCK = 0.5
@@ -31,6 +37,12 @@ const DUCK_RETURN = 0.14
 const HALL_CLOSED_HZ = 2200
 const HALL_OPEN_HZ = 3800
 const FADE_SECONDS = 0.25
+/** The orchestra, against the notes: behind them, and heard once they have been. */
+const SWELL_LEVEL = 1.4
+/** It is let in over this long, since a theme that lands early starts partway up the swell (seconds). */
+const SWELL_IN = 0.12
+
+const SWELL_FILES: Readonly<Record<SwellChord, string>> = { c: swellC, f: swellF, g: swellG }
 
 let stopPlaying: (() => void) | null = null
 let hall: { audio: AudioContext; buffer: AudioBuffer } | null = null
@@ -46,11 +58,27 @@ function hallBuffer(audio: AudioContext): AudioBuffer {
   return hall.buffer
 }
 
-/** Build the hall ahead of time, so the first theme isn't late on a slow phone. */
-export function prepareExamTheme() {
+const swells = new Map<SwellChord, { audio: AudioContext; buffer: AudioBuffer }>()
+
+async function loadSwell(audio: AudioContext, chord: SwellChord) {
+  if (swells.get(chord)?.audio === audio) return
+  const file = await fetch(SWELL_FILES[chord])
+  if (!file.ok) return
+  swells.set(chord, { audio, buffer: await audio.decodeAudioData(await file.arrayBuffer()) })
+}
+
+/**
+ * Build the hall ahead of time, so the first theme isn't late on a slow phone,
+ * and once the exam is known, fetch the one swell it needs. A swell that isn't
+ * here when the theme starts is left out: it is never late.
+ */
+export async function prepareExamTheme(examKey?: string) {
   const graph = soundGraph()
   if (!graph) return
   try { hallBuffer(graph.audio) } catch { /* the theme plays dry */ }
+  const theme = examKey ? EXAM_THEMES[examKey] : undefined
+  if (!theme) return
+  try { await loadSwell(graph.audio, themeSwell(theme).chord) } catch { /* the tune plays alone */ }
 }
 
 /** Fade out a theme that is playing: the reader has moved on, or turned the sound off. */
@@ -110,10 +138,10 @@ function kalimba(audio: AudioContext, noise: AudioBuffer, to: AudioNode, note: T
 
 /**
  * Play the exam's theme. Silent with the sound off, and under a voice (the
- * podcast, a class). `space: false` plays the notes alone, for hearing what
- * the hall adds.
+ * podcast, a class). `space: false` plays the notes without the hall, and
+ * `orchestra: false` without the swell, for hearing what each adds.
  */
-export function playExamTheme(examKey: string, { space = true }: { space?: boolean } = {}) {
+export function playExamTheme(examKey: string, { space = true, orchestra = true }: { space?: boolean; orchestra?: boolean } = {}) {
   stopExamTheme()
   const theme = EXAM_THEMES[examKey]
   if (!theme || audioClaimed()) return
@@ -128,6 +156,7 @@ export function playExamTheme(examKey: string, { space = true }: { space?: boole
     floor.Q.value = Math.SQRT1_2
     floor.connect(out)
     const master = gainNode(audio, THEME_LEVEL, floor)
+    const band = gainNode(audio, THEME_LEVEL, out)
     const start = audio.currentTime + 0.03
     const landing = start + themeLanding(theme)
     const notes = themeNotes(theme)
@@ -189,18 +218,32 @@ export function playExamTheme(examKey: string, { space = true }: { space?: boole
       kalimba(audio, noise, place, note, t, note.gain * (0.96 + Math.random() * 0.08))
     }
 
+    // The orchestra, if it has arrived. It brings its own hall, and its bass, so it goes straight out, past the tune's floor.
+    const swell = themeSwell(theme)
+    const recording = swells.get(swell.chord)
+    if (orchestra && recording?.audio === audio) {
+      const level = gainNode(audio, 0, band)
+      level.gain.setValueAtTime(0, start)
+      level.gain.linearRampToValueAtTime(SWELL_LEVEL, start + SWELL_IN)
+      const source = audio.createBufferSource()
+      source.buffer = recording.buffer
+      source.connect(level)
+      source.start(start, swell.from)
+    }
+
     const unsubscribe = subscribeSound(() => { if (!getSoundSettings().enabled) stopExamTheme() })
     const finish = () => {
       unsubscribe()
       if (stopPlaying === stop) stopPlaying = null
-      try { floor.disconnect() } catch { /* already gone */ }
+      try { floor.disconnect(); band.disconnect() } catch { /* already gone */ }
     }
-    const tail = hallIn ? HALL_SECONDS : 0
-    const timer = setTimeout(finish, (themeLanding(theme) + THEME_RING + tail + 0.5) * 1000)
+    // Whichever rings longer: the tune in its hall, or the orchestra in its own.
+    const tune = themeLanding(theme) + THEME_RING + (hallIn ? HALL_SECONDS : 0)
+    const timer = setTimeout(finish, (Math.max(tune, SWELL_SECONDS) + 0.5) * 1000)
     const stop = () => {
       stopPlaying = null
       clearTimeout(timer)
-      master.gain.setTargetAtTime(0, audio.currentTime, FADE_SECONDS / 4)
+      for (const bus of [master, band]) bus.gain.setTargetAtTime(0, audio.currentTime, FADE_SECONDS / 4)
       setTimeout(finish, FADE_SECONDS * 1000)
     }
     stopPlaying = stop

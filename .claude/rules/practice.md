@@ -41,9 +41,10 @@ paths:
   with a back arrow to it (`components/practice/PracticeHeader.tsx`) and no phone navigation
   button of its own.
 
-- `placement.ts` — the **placement test** (roadmap L17, 2027-01-02; Exam FM only): what Practice's home
-  opens on for a reader with no exams (`components/practice/PlacementTest.tsx`, lazy), with Add an exam
-  under it. Two or three comprehension questions as a binary search over the learning objectives
+- `placement.ts` — the **placement quiz** (roadmap L17, 2027-01-02; Exam FM only): a card on Practice's
+  home for a reader with no exams, **Take a placement quiz**, above Add an exam. It never starts by
+  itself: the card opens a popup (`components/practice/PlacementPopup.tsx`, lazy) on Add an exam's list
+  (`AddExamList` with an `offer`: exams with no placement are dimmed), then the chosen exam's quiz. Two or three comprehension questions as a binary search over the learning objectives
   (`readPlacement`; the answers are kept and the rest replayed), then one exam question
   (`/quiz?…&placement=1`, which skips the pre-quiz concept list), then the exam date on the results
   (`ExamDateAsk`, surface `placement`), then the account. It finds a **starting point, never a level**:

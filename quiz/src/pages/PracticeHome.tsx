@@ -5,7 +5,8 @@
 // whole bank) and **Flashcards** (the deck for the
 // exam in focus), then **Sprints** (docs/sprints.md) for an exam that has
 // them. Each card says what the reader last did there. A reader with no exams
-// opens on the placement test instead (components/practice/PlacementTest.tsx). Projects is
+// sees a card for the placement quiz (components/practice/PlacementPopup.tsx)
+// and Add an exam instead. Projects is
 // Apply's (pages/Apply.tsx).
 //
 // An old address of this page that asked the quiz builder for something
@@ -15,7 +16,7 @@
 import { lazy, Suspense, useMemo, useState } from 'react'
 import questionCounts from 'virtual:question-counts'
 import { Link, Navigate, useLocation } from 'react-router-dom'
-import { Copy, FileText, ListChecks, Timer } from 'lucide-react'
+import { Compass, Copy, FileText, ListChecks, Timer } from 'lucide-react'
 import { CARD_LINK_FOCUS as FOCUS, PlaceCard } from '@/components/apply/ApplyParts'
 import { useInTodaysPlan } from '@/hooks/useTodayConcepts'
 import { LevelSquares } from '@/components/LevelSquare'
@@ -34,7 +35,6 @@ import { useQuizExamScreen } from '@/hooks/useQuizExamScreen'
 import { ANSWER_SOLID } from '@/lib/answerState'
 import { deckCountLabel, readLastCard } from '@/lib/flashcardDeck'
 import { bySyllabus, conceptExamIndex, scopeCards } from '@/lib/flashcardScope'
-import { PLACEMENT_FRONT_DOOR } from '@/lib/placement'
 import { PRACTICE_EXAM_LABEL, practiceExamQuestions } from '@/lib/pastExams'
 import { dayWord, practiceExamDetail, QUIZ_SCREEN, rowDuration, quizCardCount, quizScreenRedirect } from '@/lib/practiceHome'
 import { quizExamFor } from '@/lib/quizBuilder'
@@ -47,11 +47,26 @@ import { localDayKey } from '@/lib/streak'
 import { readTodayDeck, readTodayGot, todayDeckLabel } from '@/lib/todayDeck'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 
-// A reader with no exams opens on a question (lib/placement.ts). Lazy: it reads
-// the questions and the markdown renderer, which stay out of first paint. If it
-// can't be fetched, Add an exam is still there under it.
-const PlacementTest = lazy(() =>
-  import('@/components/practice/PlacementTest').catch(() => ({ default: (_: { examKey: string }) => null })))
+// Lazy: it reads the questions, the exam list and the markdown renderer, which
+// stay out of first paint.
+const PlacementPopup = lazy(() => import('@/components/practice/PlacementPopup'))
+
+/** For a reader with no exams: two or three questions that find where to start (lib/placement.ts). */
+function PlacementCard() {
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <PlaceCard onOpen={() => setOpen(true)} icon={Compass} title="Take a placement quiz" count="" testId="practice-placement">
+        <p className="text-[15px]">Two or three easy questions find where you should start.</p>
+      </PlaceCard>
+      {open && (
+        <Suspense fallback={null}>
+          <PlacementPopup onClose={() => setOpen(false)} />
+        </Suspense>
+      )}
+    </>
+  )
+}
 
 function QuizCard({ topic, count }: { topic: string; count: number }) {
   // The last quiz finished on this exam's bank, as the results bar draws it.
@@ -200,10 +215,8 @@ function Home() {
         <PlaceCover title="Practice" testId="practice-exam" className="lg:-mx-2" />
 
         {!loading && exams.length === 0 ? (
-          <div className="-mx-2 mt-5 flex flex-col gap-5">
-            <Suspense fallback={<div className="surface-card corner-card min-h-[560px] rounded-[22px]" aria-busy="true" />}>
-              <PlacementTest examKey={PLACEMENT_FRONT_DOOR} />
-            </Suspense>
+          <div className="-mx-2 mt-5 flex flex-col gap-2.5">
+            <PlacementCard />
             <AddExamPanel testId="practice-add-exam" browseTo={`${QUIZ_SCREEN}?exams=all`} />
           </div>
         ) : (

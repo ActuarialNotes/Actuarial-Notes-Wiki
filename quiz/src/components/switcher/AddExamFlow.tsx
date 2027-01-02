@@ -107,7 +107,7 @@ function useSavePlanChoice() {
 }
 
 /** Close, at the end of a screen's top row: the way out of the flow at any step. */
-function CloseButton({ onClose }: { onClose: () => void }) {
+export function CloseButton({ onClose }: { onClose: () => void }) {
   return (
     <button
       type="button"
@@ -668,6 +668,18 @@ function DevelopmentRow({ row, onLeave }: { row: AddExamRow; onLeave?: () => voi
   )
 }
 
+/** An exam the list names but can't open (`offer`). */
+function UnavailableRow({ examKey, name, detail }: { examKey: string; name: string; detail?: string }) {
+  return (
+    <li className={EXAM_ROW_INSET}>
+      <button type="button" disabled className={cn(EXAM_ROW, 'opacity-45')}>
+        <ExamLogo examKey={examKey} size="md" muted />
+        <ExamRowText name={name} detail={detail} />
+      </button>
+    </li>
+  )
+}
+
 /** A regional exam on the list: one row, which opens the choice of region. */
 function RegionalExamRow({ group, onOpen }: { group: RegionalExamGroup; onOpen: () => void }) {
   const held = group.held
@@ -781,10 +793,20 @@ function RegionStep({
   )
 }
 
+/** The list opened to choose an exam for something other than adding it (the placement quiz). */
+export interface ExamOffer {
+  title: string
+  /** A line under the title: which exams can be chosen. */
+  note?: string
+  /** Whether an exam (its progress key) can be chosen. The others are drawn dimmed. */
+  available: (examKey: string) => boolean
+}
+
 export function AddExamList({
-  onPick, onBack, onClose, onLeave, titleId,
+  onPick, onBack, onClose, onLeave, titleId, offer,
 }: {
   onPick: (exam: ExamChoice) => void
+  offer?: ExamOffer
   /** Closes the popup the list is drawn in. */
   onClose?: () => void
   /** Back to the reader's exams, when the list was opened from them. */
@@ -795,7 +817,14 @@ export function AddExamList({
 }) {
   const { syllabi } = useWikiSyllabus()
   const { progress, examVariants, selectedTrack } = useExamProgress()
-  const [body, setBody] = useState<GuideBody>(() => addExamBody(loadGuideBody(), selectedTrack))
+  const [body, setBody] = useState<GuideBody>(() => {
+    const own = addExamBody(loadGuideBody(), selectedTrack)
+    if (!offer) return own
+    // Opens on the reader's society where it has an exam to choose, else the first that does.
+    return [own, ...BODIES].find(b =>
+      addExamSections(b, TRACKS, syllabi, progress, examVariants, examRowName)
+        .some(s => s.rows.some(r => offer.available(r.key)))) ?? own
+  })
   const sections = useMemo(
     () => addExamSections(body, TRACKS, syllabi, progress, examVariants, examRowName).map(groupRegionalExams),
     [body, syllabi, progress, examVariants],
@@ -820,7 +849,7 @@ export function AddExamList({
   }
 
   return (
-    <div className="flex flex-col gap-[18px]" data-testid="add-exam">
+    <div className="flex flex-col gap-[18px]" data-testid={offer ? 'choose-exam' : 'add-exam'}>
       <div className="flex items-center gap-2">
         {onBack && (
           <button
@@ -832,9 +861,10 @@ export function AddExamList({
             <ChevronLeft className="h-[22px] w-[22px]" strokeWidth={2.5} aria-hidden="true" />
           </button>
         )}
-        <h2 id={titleId} className="text-title font-bold leading-tight">Add an exam</h2>
+        <h2 id={titleId} className="text-title font-bold leading-tight">{offer?.title ?? 'Add an exam'}</h2>
         {onClose && <CloseButton onClose={onClose} />}
       </div>
+      {offer?.note && <p className="text-[15px]">{offer.note}</p>}
 
       <div role="group" aria-label="Society" className="grid grid-cols-3 gap-1 rounded-3xl border border-border p-1">
         {BODIES.map(b => (
@@ -855,18 +885,22 @@ export function AddExamList({
       </div>
 
       <div className="flex flex-col gap-6">
-        {sections.map(section => (
+        {sections.filter(s => !offer || s.items.length > 0).map(section => (
           <section key={section.track} aria-label={section.track} className="flex flex-col gap-2">
             {section.items.length > 0 && <h3 className="text-xl font-bold leading-tight tracking-tight">{section.track}</h3>}
             <ExamCards
               track={section.track}
               items={section.items}
               seriesOf={item => item.kind === 'exam' ? item.row.series : null}
-              development={section.development}
+              development={offer ? [] : section.development}
               developmentSeriesOf={row => row.series}
               developmentRow={row => <DevelopmentRow key={row.examId} row={row} onLeave={onLeave} />}
             >
-              {item => item.kind === 'regional' ? (
+              {item => offer && !offer.available(item.kind === 'regional' ? item.group.key : item.row.key) ? (
+                item.kind === 'regional'
+                  ? <UnavailableRow key={item.group.key} examKey={item.group.key} name={item.group.name} />
+                  : <UnavailableRow key={item.row.examId} examKey={item.row.key} name={item.row.name} detail={item.row.topic} />
+              ) : item.kind === 'regional' ? (
                 <RegionalExamRow key={item.group.key} group={item.group} onOpen={() => setRegionKey(item.group.key)} />
               ) : (
                 <ExamListRow
@@ -881,14 +915,16 @@ export function AddExamList({
       </div>
 
       {/* Credit for a requirement takes it off the list of things to study (roadmap L36). */}
-      <ListPanel>
-        <ListRow
-          title="Already have credit for something?"
-          subtitle="Old exams, VEEs and designations"
-          onClick={() => { onClose?.(); showPath({ kind: 'add' }) }}
-          data-testid="add-exam-credit"
-        />
-      </ListPanel>
+      {!offer && (
+        <ListPanel>
+          <ListRow
+            title="Already have credit for something?"
+            subtitle="Old exams, VEEs and designations"
+            onClick={() => { onClose?.(); showPath({ kind: 'add' }) }}
+            data-testid="add-exam-credit"
+          />
+        </ListPanel>
+      )}
     </div>
   )
 }

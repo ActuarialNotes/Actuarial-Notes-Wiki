@@ -1,12 +1,13 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:9e4144330ea083132991c76308e3d2b80e15cd329c10338db8962aa28822972f
+  content_hash: sha256:33b6ca4b4d8f6810e7822d4e118f0ea6b354f14d3f20d996d360f9ac361dfe93
   sources:
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch. 3 p.34 (PDF p.40); Ch. 14 pp.330-332 (PDF pp.336-338), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.2 p.19 (PDF p.25); Ch.3 p.34 and footnote 16 (PDF p.40); Ch.14 pp.330-332 and Exhibit II (PDF pp.336-338, 348-350), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.6 pp.117-118 (PDF pp.129-130), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Ceded Losses.md
@@ -61,7 +62,7 @@ Only large claims reach the layer, so the ceded share grows as large claims deve
 
 ## Severity trend in an excess layer
 
-A severity trend has a leveraged effect on an excess layer. As every claim grows, claims below the retention cross it and claims in the layer cede more, so the ceded losses grow faster than the gross losses and the net losses slower.
+A severity trend has a leveraged effect on an excess layer. As every claim grows, claims below the retention cross it and claims in the layer cede more, so the ceded losses grow faster than the gross losses and the net losses slower, unless enough claims have already exhausted the layer's limit.
 
 > [!example]- Each of the five claims above grows 10%. What is the trend in the ceded and the net losses? {Example}
 > - The claims become $\$2{,}860$K, $\$990$K, $\$880$K, $\$550$K and $\$220$K, so the gross losses are $\$5{,}500$K.

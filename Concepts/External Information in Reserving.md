@@ -1,15 +1,17 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:05bf439f313abc50ab231b6da76ff6108b4d0df71d0c8c0c6920efe5c454818d
+  content_hash: sha256:e5735b0bcdbc5ec82fbd8a13b63d27d4376eb35a17bce7c47846a36a046f8622
   sources:
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ver. July 2010), Ch.3 p.28 (PDF p.34); Ch.7 pp.88, 90 (PDF pp.94, 96); Ch.15 p.346 (PDF p.352), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
-    - "ASOP No. 43, Property/Casualty Unpaid Claim Estimates (ASB, June 2007, Doc. No. 159), §§3.6.3, 3.6.6, 4.1(f),(h), pp.7-10 (PDF pp.12-15), sha256:776302c442cb8d3210fc41269d38caeec4c547da8159084b80fa2ac4ce949cce — https://www.actuarialstandardsboard.org/wp-content/uploads/2014/02/asop043_159.pdf"
-    - "CAS Exam 5 Content Outline, Fall 2026, pp.3-6 (tasks A3, B16-B20; Complete Text References), sha256:fd8373ae9bbe7e56b93f99cee304c76c1d29a9d0dc7f07e6ed500bd647f41795 — https://www.casact.org/sites/default/files/2026-03/Exam_5_CO_2026_Fall.pdf"
-  open_findings: 2
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 30, 2010), Ch.3 p.28 (PDF 34); Ch.7 pp.88, 90 (PDF 94, 96); Ch.8 p.133 (PDF 139); Ch.15 p.346 (PDF 352), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "ASOP No. 43, Property/Casualty Unpaid Claim Estimates (ASB, June 2007, updated for deviation language May 1, 2011, Doc. No. 159), §§3.6.3, 3.6.6, 4.1(f),(h), pp.7-10 (PDF 12-15), sha256:776302c442cb8d3210fc41269d38caeec4c547da8159084b80fa2ac4ce949cce — https://www.actuarialstandardsboard.org/wp-content/uploads/2014/02/asop043_159.pdf"
+    - "CAS Exam 5 Content Outline v.1 (1 December 2026, effective April/May 2027), pp.3-6, task B.3.11, sha256:870a25f62582a69a104daedc6d67c28710ee8e31e4d2f79f22c6186ad192d9eb — https://www.casact.org/sites/default/files/2026-03/Exam_5_CO_2026_Fall.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed., May 2016), pp.37, 44-48, 216, 236 (PDF 49, 56-60, 228, 248), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "CAS Exam 5 Spring 2018 examiner's report, Q13, PDF p.17, sha256:79f4036901bb7aacd339f091ae90bdd824432ce59d9a4f258aa1b5ee6cfab647 — https://www.casact.org/sites/default/files/2021-02/sp18-5_examiners_report.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/External Information in Reserving.md
 ---
@@ -42,7 +44,9 @@ Many insurers combine internal data with external industry benchmarks. External 
 
 ## Comparability of external data
 
-Any benchmark is used with caution. The line being analyzed and the benchmark can differ in claims practices, policy coverages, underwriting, geographic mix, claim coding, policyholder deductibles and limits, legal precedents and [[Mix of Business|mix of business]]. Such differences make development patterns noncomparable and increase the variability of the estimates. Two books with the same nominal line can develop very differently if one is written at higher limits. Industry data must also be on the same basis as the insurer's: gross or net of reinsurance, the same aggregation by accident, policy or calendar year, and the same claim definitions. The Academy recommends against relying heavily on industry benchmarks unless low credibility makes it necessary.
+Any benchmark is used with caution. The line being analyzed and the benchmark can differ in claims practices, policy coverages, underwriting, geographic mix, claim coding, policyholder deductibles and limits, legal precedents and [[Mix of Business|mix of business]]. Such differences make development patterns noncomparable and increase the variability of the estimates. Two books with the same nominal line can develop very differently if one is written at higher limits.
+
+Industry data must also be on the same basis as the insurer's: gross or net of reinsurance, the same aggregation by accident, policy or calendar year, and the same claim definitions. The Academy recommends against relying heavily on industry benchmarks unless low credibility makes it necessary.
 
 > [!example]- Should it use 1.045? {Example}
 > An insurer's commercial auto liability triangle runs only 60 months, and its last age-to-age factors are still above 1.000. The industry tail factor at 60 months is 1.045, from business written at a $\$1{,}000{,}000$ limit, while the insurer writes at $\$500{,}000$.
@@ -61,7 +65,9 @@ External data is usually blended with the insurer's own rather than replacing it
 
 - $Z$ is the credibility of the insurer's own data, which grows with its volume and stability.
 
-Internal data reflects the insurer's own claim settlement rates, case reserving practices and book mix, so when it is credible it is relied on over external data. External information also checks internal results without being blended into them. Comparing the insurer's own age-to-age factors, or its loss ratios, with the industry's at each age shows where the insurer's experience departs from its peers, and a departure is a reason to re-examine its assumptions. The [[Bornhuetter-Ferguson Method|Bornhuetter-Ferguson]] and [[Expected Loss Method|expected claims]] techniques need an expected claim ratio, which external data can supply when the insurer's own history cannot.
+Internal data reflects the insurer's own claim settlement rates, case reserving practices and book mix, so when it is credible it is relied on over external data. External information also checks internal results without being blended into them. Comparing the insurer's own age-to-age factors, or its loss ratios, with the industry's at each age shows where the insurer's experience departs from its peers, and a departure is a reason to re-examine its assumptions.
+
+The [[Bornhuetter-Ferguson Method|Bornhuetter-Ferguson]] and [[Expected Loss Method|expected claims]] techniques need an expected claim ratio, which external data can supply when the insurer's own history cannot.
 
 > [!example]- What are the Bornhuetter-Ferguson ultimate claims? {Example}
 > An insurer entered a new state for homeowners in 2024. At 12 months, accident year 2024 has $\$1{,}150{,}000$ of reported claims on $\$8{,}000{,}000$ of earned premium. The industry's ultimate claim ratio in the state is 62%, the insurer's rates are 4% below the industry average, and the industry CDF at 12 months is 1.25.
@@ -76,8 +82,12 @@ Internal data reflects the insurer's own claim settlement rates, case reserving 
 
 ## External conditions
 
-Claim obligations are also influenced by external conditions, such as economic changes, regulatory actions, judicial decisions and political or social forces. [[ASOP 43 - Property Casualty Unpaid Claim Estimates (ASB - 2007)|ASOP 43]] requires the actuary to consider the relevant ones that qualified actuaries in the same practice area generally know of and that are likely to have a material effect. Examples are a rise in [[Inflation|inflation]], new court rulings and back-logs in the courts, the introduction of [[No-Fault Insurance|no-fault]] automobile insurance, [[Tort Reform|tort reform]] and growing [[Tort Litigation|attorney involvement]]. A condition that has not yet shown in the historical claims is reflected by adjusting the data or the selections.
+Claim obligations are also influenced by external conditions, such as economic changes, regulatory actions, judicial decisions and political or social forces. [[ASOP 43 - Property Casualty Unpaid Claim Estimates (ASB - 2007)|ASOP 43]] requires the actuary to consider the relevant ones that qualified actuaries in the same practice area generally know of and that are likely to have a material effect.
+
+Examples of external conditions are a rise in [[Inflation|inflation]], new court rulings and back-logs in the courts, the introduction of [[No-Fault Insurance|no-fault]] automobile insurance, [[Tort Reform|tort reform]] and growing [[Tort Litigation|attorney involvement]]. A condition that has not yet shown in the historical claims is reflected by adjusting the data or the selections.
 
 ## External data in ratemaking
 
-Ratemaking uses external data for the same reasons: a new line of business has no internal data, and an existing line's data can be supplemented. The common sources are statistical plans and data calls, other aggregated industry data, competitors' rate filings and third-party data such as economic and geo-demographic data. A competitor's filing is relied on with great care, since each company has different insureds, goals, expense levels and operating procedures. When a [[Generalized Linear Model|GLM]] estimate for a level is not credible, the actuary relies on external information such as a competitor's factors or an industry benchmark, or a blend of them. When it is credible, the internal estimate is relied on, and the external factors check its direction and size.
+Ratemaking uses external data for the same reasons: a new line of business has no internal data, and an existing line's data can be supplemented. The common sources are statistical plans and data calls, other aggregated industry data, competitors' rate filings and third-party data such as economic and geo-demographic data. A competitor's filing is relied on with great care, since each company has different insureds, goals, expense levels and operating procedures.
+
+When a [[Generalized Linear Model|GLM]] estimate for a level is not credible, the actuary relies on external information such as a competitor's factors or an industry benchmark, or a blend of them. When it is credible, the internal estimate is relied on, and the external factors check its direction and size.

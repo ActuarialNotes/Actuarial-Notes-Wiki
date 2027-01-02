@@ -1,12 +1,12 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:8d9509b71ef0c4a22063661932a9777fc902cacb32e2df4fcd1f648c4f75134b
+  content_hash: sha256:ff63a721ff133a47d7b3a9aeb4dbc1453dbc5a1aa5d70da9b3420eb9fa5d5cbf
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 13 pp. 247-248 (PDF pp. 259-260); Ch. 14 pp. 263-264, 272-274, 283 (PDF pp. 275-276, 284-286, 295), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.13 pp.247-248, 256 (PDF pp.259-260, 268); Ch.14 pp.263-264, 271-276, 279-287 (PDF pp.275-276, 283-288, 291-299), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Considerations for Implementing Rates.md
@@ -16,7 +16,14 @@ verification:
 
 **Considerations for Implementing Rates** are the decisions that turn an [[Overall Rate Level Indication|indication]] into rates in force: how much to file, how to distribute it, what mechanism to use, and what to do when the full indication cannot be taken. The overall change is implemented through the [[Rating Algorithm|rating algorithm]], normally as a base rate adjustment, and must be **off-balanced** against any simultaneous change in relativities so the two together deliver the intended effect. If no fixed expense fee or other additive premium applies, the proposed base rate is
 
-> $$\text{Base Rate}_{\text{new}} = \text{Base Rate}_{\text{current}} \times \frac{1 + \text{overall change}}{1 + \text{change in average rate differential}}$$
+> $$
+> \begin{aligned}
+> & \text{Base Rate}_{\text{new}} = \text{Base Rate}_{\text{current}} \\
+> & \quad \times \frac{1 + \text{overall change}}{1 + \text{change in average rate differential}} \\
+> & \text{if no fixed expense fee or other} \\
+> & \text{additive premium applies}
+> \end{aligned}
+> $$
 
 - $\text{overall change}$ is the selected change in average premium.
 - $\text{change in average rate differential}$ is the change in premium that the new relativities alone produce on the current distribution of exposures.
@@ -48,7 +55,9 @@ Capping limits how much premium can move. A cap on the change for any level of a
 
 ## Premium transition rules
 
-A **premium transition rule** caps any one renewal's change. At a 15% cap, an insured due +20% gets +15% now and $1.20/1.15 - 1 = 4.3\%$ at the next renewal. The base rate must reflect the transition, and the actuary decides whether the target average premium is reached over the whole period or by its end. Long transitions risk overlapping the next rate change. A company may limit any one insured's premium change to reduce the chance that the insured shops for a better deal, and in some jurisdictions a regulation or law limits the increase an insurer may offer a renewing insured.
+A **premium transition rule** caps any one renewal's change. At a 15% cap, an insured due +20% gets +15% now and $1.20/1.15 - 1 = 4.3\%$ at the next renewal. The base rate must reflect the transition, and the actuary decides whether the target average premium is reached over the whole period or by its end. Long transitions risk overlapping the next rate change.
+
+A company may limit any one insured's premium change to reduce the chance that the insured shops for a better deal, and in some jurisdictions a regulation or law limits the increase an insurer may offer a renewing insured.
 
 > [!example]- What second-year change reaches the same level, and what does the delay cost on $\$40{,}000{,}000$ of earned premium? {Example}
 > The indication is +20%, and the insurer phases it over two annual filings, taking +10% now.

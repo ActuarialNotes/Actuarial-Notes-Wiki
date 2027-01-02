@@ -1,13 +1,17 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:50432a3368ce325e41b601390e1d161c328ff4cb9f7066c617ce389d86f66b2c
+  content_hash: sha256:66f257be62556d30d0a243626380146acbf26e42178508cad5345c2f48d5b382
   sources:
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, 2010), Ch.16 pp.371-374 (PDF 377-380), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
-  open_findings: 3
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.1 pp.9, 16 (PDF pp.15, 22); Ch.3 pp.31, 34 (PDF pp.37, 40); Ch.16 pp.370-374 (PDF pp.376-380); Ch.17 p.386 (PDF p.392), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.6 pp.121-122 (PDF pp.133-134), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Clark, Basics of Reinsurance Pricing (CAS Study Note, rev. 2014), pp.24-25, sha256:1c4429fee538cc8d90157c1849ca689a3a2173a2670fc57f212d866b493e2c63 — https://www.casact.org/sites/default/files/2021-03/8_Clark.pdf"
+    - "CAS Exam 5 Spring 2017, sample answers and examiner's report, Q25, PDF p.94, sha256:f42f48b0e1bec884aba2e4c0eca91ee2b95b3f5cc6fd7f02de78086899f9e0c6 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_sp17-5.pdf"
+    - "CAS Exam 8 Fall 2014, sample answers and examiner's report, Q21, PDF pp.91-94, sha256:305e1211892c48fd58bd8be8038483992fba1100023d37422a2bca209f90ada1 — https://www.casact.org/sites/default/files/2021-03/14-8_0.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Allocated Loss Adjustment Expense.md
 ---
@@ -46,7 +50,7 @@ The ratio triangle holds the ratio at each age for each accident year, and it is
 > $$\text{Ultimate ALAE} = \text{Ultimate ALAE Ratio} \times \text{Ultimate Claims}$$
 
 - $\text{Ultimate ALAE Ratio}$ is the ratio projected to ultimate for the accident year.
-- $\text{Ultimate Claims}$ is the selected ultimate claims of the accident year, not its paid claims to date.
+- $\text{Ultimate Claims}$ is the selected ultimate claims only, without ALAE, of the accident year, not its paid claims to date.
 
 In the **additive** version, each factor is the difference between the ratios at successive ages, and the projected ultimate ratio is the latest ratio plus the sum of the selected differences from its age to ultimate. Wiser notes that if the ratios are very small at early maturities, the additive approach seems to be more stable.
 
@@ -70,4 +74,4 @@ A [[Large Loss|large claim]] is removed before the ALAE, or the ratio, is develo
 
 ## ALAE in excess of loss reinsurance
 
-An excess of loss treaty treats ALAE in one of three ways: included with the claim amount in determining the excess coverage (the most common), not covered, or covered pro rata in the proportion of the claim that is in the layer. In excess pricing, a cap on each occurrence applies to its loss and ALAE together. A historical ALAE ratio may not fit an excess layer, because losses capped at a policy limit raise the ratio of ALAE to loss, and so do claims whose litigation costs more than their indemnity.
+An excess of loss treaty treats ALAE in one of three ways: included with the claim amount in determining the excess coverage (the most common), not covered, or covered pro rata in the proportion of the claim that is in the layer. When ALAE is included with the claim amount, the treaty limit applies to the loss and ALAE together. A historical ALAE ratio may not fit an excess layer, because losses capped at a policy limit raise the ratio of ALAE to loss, and so do claims whose litigation costs more than their indemnity.

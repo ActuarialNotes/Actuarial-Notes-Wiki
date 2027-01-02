@@ -1301,10 +1301,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Earned Premium",
-      "quote": "$$\\text{Earned Premium} = \\text{Written Premium} \\times \\frac{\\text{Time in Force in the Period}}{\\text{Policy Term}}$$",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "$$\n\\begin{aligned}\n& \\text{Earned Premium} = \\text{Written Premium} \\\\\n& \\quad \\times \\frac{\\text{Time in Force in the Period}}{\\text{Policy Term}} \\\\\n& \\text{when premium is earned evenly over the term}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
      }
     },
     {
@@ -3072,7 +3072,15 @@
        "page": "BPP Loss Conditions and Additional Conditions",
        "quote": "The first block applies when $pV > C$; otherwise the loss less the deductible is paid, up to the limit."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Coinsurance Rating",
+      "quote": "Fall short and every loss smaller than the requirement is settled at the ratio of insurance carried to insurance required.",
+      "note": "Re-quoted from the page as corrected in fact-check run 2027-01-02T02:21Z/1a50",
+      "date": "2027-01-02",
+      "run": "2027-01-02T02:21Z/1a50"
+     }
     }
    ]
   },
@@ -12728,7 +12736,15 @@
        "page": "Coinsurance",
        "quote": "(2) the limit divided by that figure; (3) the whole loss, before any deductible, times that ratio; (4) less the deductible, but never more than the limit."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Coinsurance Rating",
+      "quote": "Fall short and every loss smaller than the requirement is settled at the ratio of insurance carried to insurance required.",
+      "note": "Re-quoted from the page as corrected in fact-check run 2027-01-02T02:21Z/1a50",
+      "date": "2027-01-02",
+      "run": "2027-01-02T02:21Z/1a50"
+     }
     },
     {
      "id": "r3",

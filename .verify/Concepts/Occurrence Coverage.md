@@ -37,3 +37,14 @@ created: 2026-09-13
 - checks_run: Trigger against Werner p.314 (occurrence covers claims occurring in the period whatever the report date; aggregated by accident year, a diagonal); pure IBNR from reporting lag p.312; 'decades' replaced by Werner's 'many years'; pricing bullet rewritten — the page said occurrence costs more because of compounded uncertainty, Werner's reason is Principle 1 (cost increases) with greater pricing risk as a separate point; history bullet rewritten to Werner p.312 (1960s-70s, professional liability) — the unsourced list of occurrence lines and '1970s and 80s' removed. Example 1 dates checked; Example 2 recomputed (1,123.60 and 1,061.78, -5.5%); the 'price of the permanent tail' sentence replaced by Werner's step-factor reason.
 - sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.16 pp.312-319 (PDF pp.324-331), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf
 - note: F-001 fixed. Medium: examples are vault-authored.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T02:21Z/1a50
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Trigger and aggregation by accident year against p. 313; reporting lag and pure IBNR, settlement lag and IBNER against pp. 312 and 317; investment income against Principle 5, p. 317; diagonal formula against the general form on p. 313; cost above claims-made while claim costs increase against Principle 1, p. 314, and the larger effect of a trend error against Principle 2, pp. 315-316; retroactive date and extended reporting endorsement against pp. 318-319. Recomputed: 449.44 + 357.30 + 252.50 + 133.82 = 1,193.06, 1,123.60, +6.2%, the same method as Table 16.3 (200 x (1 + 1.05 + ... + 1.05^4) = 1,105.13). Dates in the first example checked. Links, both section links and figure resolve.
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 16 pp.312-319 (PDF pp.324-331), Tables 16.1-16.9, sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf
+- note: No issues. Medium: both examples are the page's own.

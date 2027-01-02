@@ -1,13 +1,13 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-09-13
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
   content_hash: sha256:385f820de1c741d752e9dd73f9aa818c49ce341be1ea308f3be9de3ff71764f4
   sources:
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ed. 2010), Ch.3 printed pp.40-43 (PDF pp.46-49), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/database/studynotes_friedland_estimating.pdf"
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.6 printed p.99 (PDF p.111) and Ch.15 printed p.305 (PDF p.317), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.3 pp.40-43 (PDF pp.46-49); Part 3 intro pp.79-80 (PDF pp.85-86); Ch.7 pp.93, 96 (PDF pp.99, 102); App. A, CAS Statement of Principles, Frequency and Severity (PDF p.431), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.6 pp.92, 98, 105 (PDF pp.104, 110, 117); Ch.16 pp.313, 317 (PDF pp.325, 329), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Types of Insurance.md

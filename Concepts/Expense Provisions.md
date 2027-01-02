@@ -1,12 +1,13 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:8f359aa1c825a45050b82cdd8bf36314ddce001f73778b9e006c5def7c93c585
+  content_hash: sha256:23e73dfb86c540b0e15ca8ee8289c3f0f9485198124aa5dc224149545817111c
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 7 pp. 126-137 (PDF pp. 138-149), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.7 pp.125-139 (PDF pp.137-151), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.8 pp.141-143 (PDF pp.153-155), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Expense Provisions.md
@@ -47,7 +48,9 @@ The choice of premium matters little when volume is stable. In a growing or shri
 
 The actuary calculates each category's ratio for each year, usually with a multi-year average beside them. The selection is either the latest year's ratio or a multi-year average, balanced with management input, prior expense loads and judgment. Stable ratios favour the multi-year average, and ratios with a trend over time may favour the latest year's ratio.
 
-The selection is a prospective estimate, so it may differ from history. A changing commission structure calls for the expected commission percentage, a staffing reduction calls for the expected expense level after it, and a new call centre built ahead of planned growth raises fixed costs in the short term. A non-recurring or extraordinary expense is examined for its materiality and nature. The actuary may spread it over several years when what it pays for will be used for a long time, or leave it out of the rates, in which case it is funded by existing surplus. Some states do not allow certain expenses, such as charitable contributions or lobbying, in the rates at all.
+The selection is a prospective estimate, so it may differ from history. A changing commission structure calls for the expected commission percentage, a staffing reduction calls for the expected expense level after it, and a new call centre built ahead of planned growth raises fixed costs in the short term.
+
+A non-recurring or extraordinary expense is examined for its materiality and nature. The actuary may spread it over several years when what it pays for will be used for a long time, or leave it out of the rates, in which case it is funded by existing surplus. Some states do not allow certain expenses, such as charitable contributions or lobbying, in the rates at all.
 
 > [!example]- A commercial general liability insurer's other acquisition expenses were $\$72{,}009$, $\$104{,}707$ and $\$142{,}072$ in three years with written premium of $\$1{,}532{,}091$, $\$1{,}981{,}109$ and $\$2{,}801{,}416$. What other acquisition provision does a three-year average give? {Example}
 > - Other acquisition costs are incurred at the onset of the policy, so each year's expenses are divided by its written premium.
@@ -133,7 +136,13 @@ The method corrects the distortions of the other two, but it has shortcomings of
 
 A variable expense ratio needs no trend, since the variable expenses change with premium automatically. A fixed expense ratio from the premium-based method needs none if average fixed expense and average premium change at the same rate. A fixed expense per exposure on an inflation-sensitive base needs none if the expenses and the base change at the same rate. A fixed expense per exposure on a base that does not inflate (car-years, house-years), or per policy, is expected to change and is trended, so the projected fixed expense is
 
-> $$\text{Projected } F = F \times (1 + t)^n$$
+> $$
+> \begin{aligned}
+> & \text{Projected } F = F \times (1 + t)^n \\
+> & \text{for } F \text{ per policy, or per exposure} \\
+> & \text{on a base that does not inflate}
+> \end{aligned}
+> $$
 
 - $t$ is the annual expense trend, from internal expense data or government indices such as the Consumer Price Index.
 - $n$ runs from the average date the expenses were incurred in the historical period to the average date they will be incurred while the rates are in effect.

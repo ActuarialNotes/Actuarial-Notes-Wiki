@@ -1,13 +1,13 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-10
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:028a95cb16c17f5235dbf00cf12564cdd749e510a4000a50abeb039d366793fd
+  content_hash: sha256:195d5f0dba43e048bf1af0c65675f38945e659a2401477432a0c35cfe6c6ebf6
   sources:
     - "NAIC, Accounting Practices and Procedures Manual, as of March 2025, Part 1 (Indiana DOI copy), SSAP No. 55 ¶4, 6.c.i-ii incl. footnote 1 (PDF pp.362-363), sha256:a29e7223b53854eff1beb79c3fd6a969c54529d2dacc74510ea122a5c7b4ad13 — https://www.in.gov/idoi/files/INDAP25-Pt-1.pdf"
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.1 p.9, Ch.3 p.42, Ch.6 pp.94-97, 121-123 (PDF pp.21, 54, 106-109, 133-135) — prior-pass source, re-fetched this run, hash unchanged, sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 1 pp.3-4, 9 (PDF pp.15-16, 21); Ch. 3 p.42 (PDF p.54); Ch. 6 pp.94-97, 108-109, 121-123 (PDF pp.106-109, 120-121, 133-135), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Loss and Loss Adjustment Expense.md
@@ -70,7 +70,9 @@ Werner & Modlin prescribe no single order. A catastrophe provision is added to l
 
 ## Statutory classification of LAE
 
-The statutory Annual Statement calls the two kinds of LAE **Defense and Cost Containment (DCC)** and **Adjusting and Other (AO)**. They do not match ALAE and ULAE exactly, which matters when using industry data. Statutory accounting follows SSAP No. 55. Losses and LAE are recognized as expenses when a covered event occurs, with a liability for the unpaid amount ([[Unpaid Claims]]). Defense and cost containment (DCC) covers defense, litigation and medical cost containment expenses, internal or external, including attorney fees incurred under a duty to defend, surveillance, litigation management and the cost of experts. Adjusting and other (AO) covers the rest, such as fees and expenses of adjusters and settling agents and attorney fees incurred to determine coverage, including litigation between the insurer and the policyholder. Extra-contractual and bad-faith losses are included in losses.
+The statutory Annual Statement calls the two kinds of LAE **Defense and Cost Containment (DCC)** and **Adjusting and Other (AO)**. They do not match ALAE and ULAE exactly, which matters when using industry data. Statutory accounting follows SSAP No. 55. Losses and LAE are recognized as expenses when a covered event occurs, with a liability for the unpaid amount ([[Unpaid Claims]]).
+
+Defense and cost containment (DCC) covers defense, litigation and medical cost containment expenses, internal or external, including attorney fees incurred under a duty to defend, surveillance, litigation management and the cost of experts. Adjusting and other (AO) covers the rest, such as fees and expenses of adjusters and settling agents and attorney fees incurred to determine coverage, including litigation between the insurer and the policyholder. Extra-contractual and bad-faith losses are included in losses.
 
 > [!example]- How is each fee classified under SSAP No. 55? {Example}
 > An insurer pays one attorney to defend its insured against a liability suit and another to decide whether the policy covers the suit at all.

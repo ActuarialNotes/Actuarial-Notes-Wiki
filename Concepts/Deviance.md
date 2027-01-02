@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: medium
-  last_checked: 2026-12-29
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:dd0ce36f9b78c89e89c582030ea46fa2f83de53a37636104ad0cc879a1da078a
+  content_hash: sha256:9d226f955410624794d827c96d53cc0bd04ce9986ac78d4f36aac7626186d9ca
   sources:
     - "Goldburd, Khare, Tevet & Guller, Generalized Linear Models for Insurance Rating, CAS Monograph 5, 2nd ed. (2025 revision; rank 3 for MAS-I), §6.1.2 eqs (15)-(16) and fn.12, printed p.63 (PDF p.73); §6.2.1 eq.(17), printed pp.64-66 (PDF pp.74-76), sha256:89b203ea55208911c4d8f6ef1ede4dd6c0206d47999b5e8aff96fe233c0ff757 — https://www.casact.org/sites/default/files/2021-01/05-Goldburd-Khare-Tevet.pdf"
     - "Rodríguez, G., Lecture Notes on Generalized Linear Models (Princeton WWS 509), App. B 'Generalized Linear Model Theory', §B.3.2 eqs (B.11)-(B.13), normal deviance = RSS, chi-squared and F tests, phi = 1 for binomial and Poisson, PDF pp.6-7, sha256:92bc67a6a2fc52a0ffa2babfd7a13e175b2babb52dd28f778d5e307cc65aa286 — https://grodri.github.io/glms/notes/a2.pdf"
@@ -36,11 +36,16 @@ For the Poisson and the binomial, $\phi = 1$, so the two are equal. The deviance
 
 For a [[Normal Distribution|normal]] response with the identity link, the deviance is the [[Residual Sum of Squares|residual sum of squares]]:
 
-> $$D = \sum_{i=1}^{n} (y_i - \hat{\mu}_i)^2$$
+> $$D = \sum_{i=1}^{n} (y_i - \hat{\mu}_i)^2 \quad \text{for a normal response}$$
 
 For a [[Poisson Distribution|Poisson]] response, the deviance is
 
-> $$D = 2\sum_{i=1}^{n}\left[\,y_i \ln\frac{y_i}{\hat{\mu}_i} - (y_i - \hat{\mu}_i)\right]$$
+> $$
+> \begin{aligned}
+> & D = 2\sum_{i=1}^{n}\left[\,y_i \ln\frac{y_i}{\hat{\mu}_i} - (y_i - \hat{\mu}_i)\right] \\
+> & \text{for a Poisson response}
+> \end{aligned}
+> $$
 
 - A term with $y_i = 0$ has $y_i \ln(y_i/\hat{\mu}_i) = 0$.
 
@@ -54,11 +59,18 @@ For a [[Poisson Distribution|Poisson]] response, the deviance is
 
 When a smaller model is nested in a larger one, the drop in scaled deviance tests whether the extra parameters improve the fit. When $\phi$ is known, the test statistic is
 
-> $$D^*_{\text{small}} - D^*_{\text{large}}$$
+> $$
+> \begin{aligned}
+> & \text{Test Statistic} = D^*_{\text{small}} - D^*_{\text{large}} \\
+> & \text{when } \phi \text{ is known}
+> \end{aligned}
+> $$
 
 - Under the hypothesis that the smaller model is adequate, it has approximately a [[Chi-Squared Distribution|chi-squared distribution]] with degrees of freedom equal to the number of extra parameters in the larger model.
 
-This is the [[Likelihood Ratio Test|likelihood ratio test]]. The scaled deviance of one model can also test its fit. For a Poisson response in large samples whose expected counts are not small, or a binomial response in reasonably large groups, it has approximately a chi-squared distribution with $n - k$ degrees of freedom, where $n$ is the number of observations or groups and $k$ is the number of estimated coefficients. For a Poisson response, the approximation is usually poor when the expected counts are less than 5. For individual binary responses, the distribution of the deviance does not converge to a chi-squared distribution, so the deviance cannot test the fit.
+This is the [[Likelihood Ratio Test|likelihood ratio test]]. The scaled deviance of one model can also test its fit. For a Poisson response in large samples whose expected counts are not small, or a binomial response in reasonably large groups, it has approximately a chi-squared distribution with $n - k$ degrees of freedom, where $n$ is the number of observations or groups and $k$ is the number of estimated coefficients.
+
+For a Poisson response, the approximation is usually poor when the expected counts are less than 5. For individual binary responses, the distribution of the deviance does not converge to a chi-squared distribution, so the deviance cannot test the fit.
 
 > [!example]- Does territory improve the model at the 5% level? {Example}
 > A Poisson GLM with only an intercept has deviance 45.2 on 49 degrees of freedom. Adding territory, with 3 levels, gives deviance 30.8 on 47 degrees of freedom.

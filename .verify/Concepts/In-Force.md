@@ -82,3 +82,25 @@ created: 2026-09-12
 - checks_run: New 'In-force is not earned' bullet: premises diffed against W&M p.70 (in-force = full-term premium), p.71 (different terms, semi-annual half; 15th-of-month rule holds if written uniformly). The flagged conclusion is supported by the CAS Fall 2019 Q2(d) examiner's report ('the more uniform their policies were written, the more accurate the estimate would be') and by recomputation: for annual policies EP over a year = mean in-force over the year, so the endpoint average is exact when writing is level; for six-month policies EP = 2 x mean in-force, so the average understates. Rest of the page unchanged since the 2026-10-09 pass.
 - sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 5 pp. 70-71 (PDF pp. 82-83), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; CAS Exam 5 Fall 2019 — sample answers and examiner's report, Q2(d), report pp.36-37, sha256:51609658f7f72676944585c38f8eb3bbb52fcdafc58070de5524051435100df0 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_f19-5.pdf
 - note: Writer's flagged inference kept: the examiner's report (rank 1) and W&M's premises support it. Medium: vault-authored examples.
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T02:21Z/1a50
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: In-force premium as full-term premium (Ch.5 p.70), insured unit definitions (Ch.4 p.57), the $400 to $800 change (Ch.5 p.71), the semi-annual book at half (p.71), in-force by territory (Ch.3 p.44) and the retention ratio (Ch.1 p.10) compared with the page. The condition on averaging in-force premium compared with the Fall 2019 Q2(d) sample answers and report. Recomputed: count 3 and $2,600; $400, $800 and $600 paid; $1,300 and $1,400, +5.0%, +7.7%, +13.1%.
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.1 pp.2, 8, 10 (PDF pp.14, 20, 22); Ch.3 p.44 (PDF p.56); Ch.4 pp.57-58 (PDF pp.69-70); Ch.5 pp.70-71, 83 (PDF pp.82-83, 95), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; CAS Exam 5 Fall 2019 — sample answers and examiner's report, Q2(d), report pp.36-37, sha256:51609658f7f72676944585c38f8eb3bbb52fcdafc58070de5524051435100df0 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_f19-5.pdf
+- note: No findings. The corrected full-term definition (F-001) survived the rewrite. Medium: two of the three examples are the page's own. Werner & Modlin count a policy expiring on the date itself as in force for premium (p.70) but not for exposures (p.57); the page takes neither side.
+
+## [C-005] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:47Z/4016
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: The split section on uses of in-force data against Werner & Modlin p.71 (best estimate of the mix of business, effect of a rate change, half the in-force premium for semi-annual terms) and p.44 (in-force premium by territory). Definition against pp.57 and 70. No wording changed. Read the edit and the whole page. Claims the edit did not touch rest on the earlier check (2027-01-02T02:21Z/1a50) and were not checked again.
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.1 pp.2, 8, 10 (PDF pp.14, 20, 22); Ch.3 p.44 (PDF p.56); Ch.4 pp.57-58 (PDF pp.69-70); Ch.5 pp.70-71, 83 (PDF pp.82-83, 95), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; CAS Exam 5 Fall 2019 — sample answers and examiner's report, Q2(d), report pp.36-37, sha256:51609658f7f72676944585c38f8eb3bbb52fcdafc58070de5524051435100df0 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_f19-5.pdf
+- note: Werner & Modlin pp.2, 8, 10 and 83 and the 2019 exam report were not reopened. Checked after an edit that split paragraphs or moved a condition into a formula.

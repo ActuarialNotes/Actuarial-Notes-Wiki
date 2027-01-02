@@ -1,18 +1,19 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:d0a197fcc4215a27638f4bfb42903bc841f3b58609d206eaaf505e2fe42725cf
+  content_hash: sha256:2c23fabbf231f502641e5e6f5064a73ac3edcb46bda0f86735259ea4fdaa00c0
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 6 pp. 110-116 (PDF pp. 122-128: linear vs exponential, Table 6.14 windows, R², pure premium trend combination, catastrophes/rolling years fn. 22, benefit changes, trend period 4.5 years); Ch. 5 p. 84 (PDF p. 96), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
-  open_findings: 1
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 6 pp.110-116 (PDF pp.122-128), Table 6.14; Ch. 5 p.84 (PDF p.96); Appendix B p.B-2 and Appendix C p.C-5 (PDF pp.360, 378), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "ASOP No. 13, Trending Procedures in Property/Casualty Insurance (ASB, 2009), Sections 3.4, 3.6, 3.8 and 4.1-4.2, pp.3-4 (PDF pp.7-8), sha256:5d985e9cbf666cda56b67bb6489e2f1430313278145e87816c7b2297dcd59acd — https://www.casact.org/sites/default/files/2021-03/5_ASOP_13.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Exponential Trend.md
 ---
 
-An **Exponential Trend** models a ratemaking statistic, such as frequency, severity, pure premium, average premium or an exposure base, as changing by a **constant percentage** per unit of time. It is fitted by least-squares regression of the natural log of the statistic on time, and it is the standard model for [[Loss Trend|loss]], [[Premium Trend|premium]] and [[Exposure Trend|exposure]] trend. The fitted statistic $\hat{y}_t$ at time $t$ is
+An **Exponential Trend** models a ratemaking statistic, such as frequency, severity, pure premium, average premium or an exposure base, as changing by a **constant percentage** per unit of time. It is fitted by least-squares regression of the natural log of the statistic on time. Exponential and [[Linear Trend|linear]] trends are the most common models for [[Loss Trend|loss trend]], and either is sometimes fitted for [[Premium Trend|premium trend]]. The fitted statistic $\hat{y}_t$ at time $t$ is
 
 > $$\hat{y}_t = a\,e^{b t}$$
 
@@ -45,7 +46,7 @@ With $t$ in years, $\hat{T}$ is the annual trend. With $t$ in quarters, the annu
 
 For short-tailed lines the data is usually calendar-year paid data for the 12 months ending each quarter, a rolling year that smooths seasonality. For long-tailed lines, it is accident-year losses developed to ultimate. Werner's example fits windows of 20, 16, 12, 8, 6 and 4 points, and $R^2$ is the usual diagnostic. The recent windows show whether the trend has shifted. Catastrophes are excluded from trend data, since with rolling years one event contaminates four points, and large losses are capped. Likewise, benefit-level changes are removed or the fit will read them as trend.
 
-Selection is a judgment informed by external indices, and [[ASOP 13 - Trending Procedures in Property Casualty Insurance (ASB - 2009)|ASOP 13]] requires it to be reasoned and disclosed.
+Selection is a judgment informed by external indices. [[ASOP 13 - Trending Procedures in Property Casualty Insurance (ASB - 2009)|ASOP 13]] asks the actuary to evaluate each procedure's results for reasonableness and to document the methods, assumptions and data sources.
 
 ## Frequency and severity trends
 
@@ -63,7 +64,7 @@ Separately selected frequency and severity trends combine multiplicatively: $1 +
 
 ## Exponential and linear trends
 
-A constant rate of change compounds the way inflation does, and the fitted curve never goes negative. A [[Linear Trend|linear trend]] on a decreasing series eventually projects negative frequencies or severities, which Werner & Modlin call its shortcoming. The exponential model is therefore used far more often.
+A constant rate of change compounds the way inflation does, and the fitted curve never goes negative. A [[Linear Trend|linear trend]] on a decreasing series eventually projects negative frequencies or severities, which Werner & Modlin call its shortcoming.
 
 > [!trap] Using the end points instead of the fit
 > The end-point shortcut for the severities, $(11{,}800/9{,}800)^{1/4} - 1 = 4.75\%$, happens to agree with the fit's 4.76%. It uses only two of the five observations, so one unusual year at either end swings it, while the regression weighs them all.

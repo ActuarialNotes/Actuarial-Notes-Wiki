@@ -1,14 +1,14 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-09-12
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
   content_hash: sha256:a2d4ea299b84fa4374b7e0ccea8d05fd0377bdf6f09d45370ba522d17568036d
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 1 pp. 7-8 (PDF pp. 19-20), Pure Premium (or Loss Cost), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf"
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 6 p. 94 (PDF p. 106), frequency/severity/pure premium ratios, sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf"
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 8 pp. 141-143 (PDF pp. 153-155), Pure Premium Method, sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 1 pp.7-8 (PDF pp.19-20); Ch. 2 p.29 (PDF p.41); Ch. 6 pp.94-96, 113, 119 (PDF pp.106-108, 125, 131); Ch. 8 pp.141-143 (PDF pp.153-155), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Verisk, ISO's Advisory Prospective Loss Costs (2019), p.1, sha256:52a316e47b4427dae8174e90c32d48d168d145f8d89f502c61dfc34fa9c0e492 — https://www.verisk.com/siteassets/media/downloads/iso/isos-advisory-perspective-loss-costs.pdf?1="
+    - "New Jersey Department of Banking and Insurance, Insurer Rate Filing: Adoption of Advisory Organization Prospective Loss Cost, item 6, p.1, sha256:450386b686e56c87c18900161a5696640f9d4ee75b45f8b2394fdf6908eea4b8 — https://nj.gov/dobi/division_insurance/propcasualty/losscostfiling.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Pure Premium.md

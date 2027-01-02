@@ -1,12 +1,13 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
   content_hash: sha256:8c2dd4196e74db8d6e4c4c00a75f3a17c2799f36528b77823e305613930044c7
   sources:
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 30 2010), Ch.1 p.15 (PDF 21); Ch.3 data types (PDF 37-44); Ch.6 pp.68-69 (PDF 74-75); Ch.7 pp.98-104 (PDF 104-110); Ch.13 pp.283-288 (PDF 289-294), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.1 pp.15-16 (PDF pp.21-22); Ch.2 pp.22-25 (PDF pp.28-31); Ch.3 data types pp.31-38 (PDF pp.37-44); Ch.6 pp.68-70 (PDF pp.74-76), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Part 3 introduction p.80 (PDF p.86); Ch.7 pp.96-104 (PDF pp.102-110); Ch.9 pp.152-153 (PDF pp.158-159); Ch.13 pp.283-290 (PDF pp.289-296), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Paid Losses.md

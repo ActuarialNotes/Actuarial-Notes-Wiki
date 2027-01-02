@@ -10825,7 +10825,15 @@
        "page": "Exponential Distribution",
        "quote": "A direct consequence: given $X > d$, the excess $X - d$ is again $\\text{Exp}(\\theta)$. So $E[X \\mid X > d] = d + \\theta$ and $E[(X-d)_+] = \\theta e^{-d/\\theta}$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Limited Expected Value",
+      "quote": "$$E[X \\wedge u] = \\theta\\left(1 - e^{-u/\\theta}\\right) \\quad \\text{for exponential } X$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
+     }
     }
    ],
    "relocated": "relocate-20261113-p"
@@ -20456,10 +20464,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Limited Expected Value",
-      "quote": "$$E[X \\wedge u] = \\int_0^u [1 - F(x)]\\,dx \\quad \\text{(for non-negative } X\\text{)}$$",
-      "note": "link from Deductible; checked in the w5 fact check",
-      "date": "2026-10-30",
-      "run": "g8-exam-p-2026-10-30/w5"
+      "quote": "$$E[X \\wedge u] = \\int_0^u S(x)\\,dx \\quad \\text{for } X \\ge 0$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
      }
     },
     {
@@ -73163,10 +73171,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Limited Expected Value",
-      "quote": "$$E[X \\wedge u] = \\int_0^u [1 - F(x)]\\,dx \\quad \\text{(for non-negative } X\\text{)}$$",
-      "note": "retagged with Limited Expected Value; passage on that page",
-      "date": "2026-10-30",
-      "run": "g8-exam-p-2026-10-30"
+      "quote": "$$E[X \\wedge u] = \\int_0^u S(x)\\,dx \\quad \\text{for } X \\ge 0$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
      }
     },
     {
@@ -73192,7 +73200,15 @@
        "page": "Limited Expected Value",
        "quote": "| Exponential$(\\theta)$ | $\\theta(1 - e^{-u/\\theta})$ |"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Limited Expected Value",
+      "quote": "$$E[X \\wedge u] = \\theta\\left(1 - e^{-u/\\theta}\\right) \\quad \\text{for exponential } X$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
+     }
     },
     {
      "id": "r4",

@@ -1,12 +1,15 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-09
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:2d78a4a605c9c54e729769e865b41ca2861abad7562850fca51e7821de7a5ecc
+  content_hash: sha256:a44618b5c888f66ed19574e30bad151a70e72f3a4ba16236cf9a99fe74d2872b
   sources:
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ed. 2010), Ch.3 pp.29, 39-43 (PDF pp.35, 45-49), Ch.4 p.44 (PDF p.50), Ch.5 p.73 (PDF p.79), Ch.13 p.288 (PDF p.294), Ch.14 pp.330-331 (PDF pp.336-337), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 30, 2010), Ch.3 pp.28-37, 38-43 (PDF 34-43, 44-49); Ch.4 p.44 (PDF 50); Ch.5 p.73 (PDF 79); Ch.13 p.288 (PDF 294); Ch.14 pp.330-331 (PDF 336-337), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "CAS Exam 5 Spring 2016, sample answers and examiner's report, Q15, PDF pp.70-71, sha256:cceff1e20d684ed64664ee84a16b65b9483edd9ba83516968b42f4a4bc987ef3 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_sp16-5.pdf"
+    - "CAS Exam 5 Fall 2013, sample answers and examiner's report, Q14, PDF pp.34, 67, sha256:8c824dd5483be0452370435b98d9ae76979a56ad43a82aa309c4f42e99f90364 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_f13-5.pdf"
+    - "CAS Exam 5 Content Outline v.1 (1 December 2026, effective April/May 2027), pp.3-6, tasks B.1.1 and B.1.3, sha256:870a25f62582a69a104daedc6d67c28710ee8e31e4d2f79f22c6186ad192d9eb — https://www.casact.org/sites/default/files/2026-03/Exam_5_CO_2026_Fall.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Reserving Data Organization.md
@@ -43,7 +46,7 @@ Each basis trades a closer match of claims to premium against the time it takes 
 | Policy or underwriting year | A true match between claims and the premium of the same policies | A 12-month policy year has accidents over 24 months, so claims take longer to report and ultimate claims longer to estimate |
 | Report year | The number of claims is fixed at the close of the year, so development is more stable | Measures development on known claims only, with no pure IBNR |
 
-Accident year data carry pure [[IBNR]] and match claims to the exposures that generated them, so they are preferred for liability lines. **[[Report Year]]** is the basis actuaries often prefer for [[Claims Made Coverage|claims-made]] business: a report year contains no pure [[IBNR]], and its claim count is fixed at the close of the year. Report year data have a settlement lag but no reporting lag, so another method is needed for the pure IBNR.
+Accident year data carry pure [[IBNR]] and match claims to premium better than calendar year data, so they are preferred for liability lines. **[[Report Year]]** is the basis actuaries often prefer for [[Claims Made Coverage|claims-made]] business: a report year contains no pure [[IBNR]], and its claim count is fixed at the close of the year. Report year data have a settlement lag but no reporting lag, so another method is needed for the pure IBNR.
 
 ## Calendar year data
 
@@ -79,7 +82,7 @@ Estimation methods work best on [[Homogeneity|homogeneous]] data, so actuaries s
 
 The goal is groups homogeneous enough without compromising the [[Credibility|credibility]] of the data. More homogeneity or more volume raises credibility, but too many groups leave each with too little data for a reliable analysis. The CAS Statement of Principles on loss and LAE reserves directs the actuary to consider both. Actuaries split by [[Line of Business|line]] and subline, coverage, [[Long Tail Lines|tail length]] and policy limits.
 
-A segment with a large volume of data is credible on its own and is analyzed separately when its development differs. A thin line may be combined with another for credibility, but only if the two have similar development patterns, growth rates and mix. Segments are compared by their age-to-age factors at each age and by the trends in their earned exposures and ultimate claim counts.
+A segment with a large volume of data is credible on its own and is analyzed separately when its development differs. A thin line may be combined with another for credibility when the two have similar development patterns, growth rates and mix. Segments are compared by their age-to-age factors at each age and by the trends in their earned exposures and ultimate claim counts.
 
 > [!example]- Should all four be developed in one triangle? {Example}
 > A personal auto insurer writes bodily injury liability, property damage liability, collision and comprehensive. Property damage and physical damage claims close within months, and bodily injury claims run for several years.

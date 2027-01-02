@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: medium
-  last_checked: 2026-12-24
-  last_checked_by: agent:validate-chk3
-  content_hash: sha256:6cce84ba8257ec4941b39e3dfe1ef88de24063953ac63a5adfbd107fd55ec874
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:8a94563cce1372578ef0923b658abefa668c63255af50b8ef66f2f98200e1590
   sources:
     - "CIA, Use of Models educational note (January 2017), section 4.1, sha256:45c5af8ea1cbe24ccff430365d8aa14be1b6d5be22be10744566267af0b5abb9 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=35195&fid=14694"
     - "OSFI, Guideline B-15: Climate Risk Management, principle on data, alternative sources and proxies, sha256:a2ba55a784ec343f15c53d0b65ed4f1ba8c82f8638f6d1f0633c317092b0e53b — https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/climate-risk-management"
@@ -14,7 +14,7 @@ verification:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques, ch. 3, printed p. 37, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
     - "Shapland, Using the ODP Bootstrap Model, sections 4.1, 4.4, 4.5 and 4.8, sha256:51b072243c0fe839cd776d9dc77532c544e2d52e025a29610e1aaea2cff07abf — https://www.casact.org/sites/default/files/2021-03/7_Shapland.pdf"
     - "ASOP No. 23, Data Quality, sections 3.4 and 4.1, sha256:784c57a1379b189b234452dc7fe18d391ae86e7f5fb8815d14d35400eb3e7bdf — http://www.actuarialstandardsboard.org/wp-content/uploads/2017/01/asop023_185.pdf"
-    - "R for Data Science (2e), ch. 10, sections 10.3.2 and 10.4, sha256:1edf5006ba82f2930a7b32b68561e4ae7b4461b8ad6de8164a196b340e90a3bd — https://r4ds.hadley.nz/EDA.html"
+    - "R for Data Science (2e), ch. 10, sections 10.3.2 and 10.4, sha256:c9b79aeeaa4e4b658742a9e0ec1c858ac11c7b79bb1f14165f1a63dbb8bc2b01 — https://r4ds.hadley.nz/EDA.html"
     - "R for Data Science (2e), Missing values, sha256:0db025e8dc9fa9f2a9e38fc896f3336b1f055b1064e464c1fc957b477a535aa6 — https://r4ds.hadley.nz/missing-values.html"
     - "R for Data Science (2e), Joins, sha256:dc4e0029ab4bc98d86d20fa803cd06efbef366d884b5c65175a951dcbea9c0ef — https://r4ds.hadley.nz/joins.html"
   open_findings: 0
@@ -51,7 +51,9 @@ A triangle is reconciled to the financial statements through its diagonals. A ca
 
 ## Questionable values
 
-An unusual value may be a data entry error, a genuine extreme value or a real discovery, so it is investigated before it is changed or removed. A value that is impossible against known constraints, such as a paid loss far above the policy limit with no other explanation, is a likely keying error. It is checked against the source record and corrected, and if the true value cannot be found, it is set to missing. Deleting the whole record would discard its other valid information, and can bias the result if the deleted records are not random. Capping all values at a percentile changes many genuine values without fixing the error. Other common issues:
+An unusual value may be a data entry error, a genuine extreme value or a real discovery, so it is investigated before it is changed or removed. A value that is impossible against known constraints, such as a paid loss far above the policy limit with no other explanation, is a likely keying error. It is checked against the source record and corrected, and if the true value cannot be found, it is set to missing.
+
+Deleting the whole record would discard its other valid information, and can bias the result if the deleted records are not random. Capping all values at a percentile changes many genuine values without fixing the error. Other common issues:
 
 - **Disguised missing values.** A default value written by a system for a blank field, or a spike of records at one round or extreme value such as 0, 99 or 999, is missing data coded as a value ([[Missing Data|missing data]]). A search for blanks does not find it.
 - **Duplicates.** A record loaded twice, or a [[Table Join|join]] on a key that repeats, inflates counts and totals. Counting the occurrences of each key finds them.

@@ -1,14 +1,14 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-10
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:32a16986406da4ab0a16711bee30e70ac19ceace3bc32565f7c381794d4ddb37
+  content_hash: sha256:0e69528e8be45935b5cf9be82f99adedebf6e935c3a4a8d4e876f2283c0f471b
   sources:
-    - "NAIC, Accounting Practices and Procedures Manual, as of March 2025, Part 1 (Indiana DOI copy), SSAP No. 53 ¶3-4, 6, 12, 14-15 (PDF pp.347-350); SSAP No. 62R ¶30 (62-8, PDF p.441), sha256:a29e7223b53854eff1beb79c3fd6a969c54529d2dacc74510ea122a5c7b4ad13 — https://www.in.gov/idoi/files/INDAP25-Pt-1.pdf"
+    - "NAIC, Accounting Practices and Procedures Manual, as of March 2025, Part 1 (Indiana DOI copy), SSAP No. 53 ¶3-4, 6, 9-10, 12, 14-15 (PDF pp.347-350); SSAP No. 62R ¶30 (62-8, PDF p.441), sha256:a29e7223b53854eff1beb79c3fd6a969c54529d2dacc74510ea122a5c7b4ad13 — https://www.in.gov/idoi/files/INDAP25-Pt-1.pdf"
     - "Odomirok, McFarlane, Kennedy & Brenden, Financial Reporting Through the Lens of a Property/Casualty Actuary (CAS, 2014), U&IE Part 1B columns, pp.82-83, 218 (printed 81-82, 217), sha256:eee4cf26c25cc24d4802029ecc44bbc9b419f2bfa9d1859e6e808884a0ec04e6 — https://www.casact.org/sites/default/files/database/studynotes_odomirok-etal_financial-reportingv4.pdf"
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.1 p.2, Ch.5 pp.66-70, 78-79 (PDF pp.14, 78-82, 90-91) — prior-pass source, re-fetched this run, hash unchanged, sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.1 p.2, Ch.5 pp.66-70, 80-83 (PDF pp.14, 78-82, 92-95), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Written Premium.md
@@ -23,7 +23,7 @@ verification:
 - $\text{Full-Term Premium}$ is the premium for the whole term of each policy with an effective date in the period.
 - $\text{Adjustments}$ are the additional and return premiums of the mid-term changes assigned to the period.
 
-Written premium is assigned by the policy's effective date. Under SSAP No. 53 it is recorded on the effective date, not when the premium is billed or received. Premium received before the effective date is an advance premium liability, not written premium, until coverage begins.
+Written premium is assigned by the policy's effective date. Under SSAP No. 53 it is recorded on the effective date, not when the premium is received. Premium received before the effective date is an advance premium liability, not written premium, until coverage begins.
 
 > [!example]- An annual homeowners policy is written on 10/1/2024 for $\$1{,}200$. What are its calendar year 2024 written, earned and unearned premium? {Example}
 > - Its effective date is in 2024, so its whole $\$1{,}200$ is calendar year 2024 written premium.

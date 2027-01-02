@@ -107,3 +107,36 @@ created: 2026-09-12
 - checks_run: Delta check: diffed the page from commit 9ba94d65c (last pass, run 2db6) to HEAD; the only changes are the DISC writer's 'Statutory revenue recognition' bullet and the tip/warning callouts. Bullet against SSAP 53 ¶7 ('exposure to insurance risk for most property and casualty insurance contracts does not vary significantly ... daily pro-rata or monthly pro-rata'; 'where the reporting entity can demonstrate the period of risk differs significantly from the contract period, premiums shall be recognized as revenue over the period of risk in proportion to the amount of insurance protection provided') and Preamble ¶38 ('Revenue should be recognized only as the earnings process of the underlying underwriting or investment business is completed'). Trap 'one-year policy written in January is 23/24 earned by December 31': SSAP 53 ¶8.b gives January's unearned fraction as 1/24 — 1 - 1/24 = 23/24, agrees. 'Earned is not collected' consistent with SSAP 53 ¶12 (liabilities based on when premium is earned, not collected). Calendar-year cohort trap consistent with Werner Table 5.10 (prior pass). Werner re-fetched; sha256 unchanged.
 - sources_checked: NAIC, Accounting Practices and Procedures Manual, as of March 2025, Part 1 (Indiana DOI copy), Preamble ¶38 (P-7); SSAP No. 53 ¶7-8 (53-2 to 53-3, PDF pp.348-349), sha256:a29e7223b53854eff1beb79c3fd6a969c54529d2dacc74510ea122a5c7b4ad13 — https://www.in.gov/idoi/files/INDAP25-Pt-1.pdf; Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.1 p.9, Ch.4 p.56, Ch.5 pp.64, 68-72 (PDF pp.21, 68, 76, 80-84) — prior-pass source, re-fetched this run, hash unchanged, sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf
 - note: Additions confirmed against the NAIC AP&P Manual; content checked in run 2db6 unchanged. Confidence stays medium for the reasons the 2db6 pass gave (vault-authored examples).
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T02:21Z/1a50
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Whole page read against Ch.5: definition and the premium kept on cancellation (p.68), calendar and policy year earning (pp.68-69), the unearned premium identity (p.70), the three adjustments (p.64), and the warranty and boat owners exceptions (p.56). Statutory pro rata rule and endorsements against SSAP 53 ¶7-9. Recomputed: $300 and $900; 261 of 365 days gives $522; $12M, $15M and $27M; $900 + $100 = $1,000.
+- sources_checked: NAIC, Accounting Practices and Procedures Manual, as of March 2025, Part 1 (Indiana DOI copy), Preamble ¶38 (P-7, PDF p.38); SSAP No. 53 ¶7-9 (53-2 to 53-3, PDF pp.348-349), sha256:a29e7223b53854eff1beb79c3fd6a969c54529d2dacc74510ea122a5c7b4ad13 — https://www.in.gov/idoi/files/INDAP25-Pt-1.pdf; Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.1 p.9 (PDF p.21); Ch.4 p.56 (PDF p.68); Ch.5 pp.64-72, 80-81 (PDF pp.76-84, 92-93), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf
+- note: No findings. Medium: all the examples are the page's own.
+
+## [C-005] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:47Z/4016
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: The box's condition, premium earned evenly over the term, against Werner & Modlin footnote 8 on p.52 and p.56, which says even earning does not hold for warranty or boat owners. Definition against p.68, Policy C's 75% and 25% split on pp.68-69. SSAP No. 53 paragraph 7 on pro rata earning reread. Recomputed: 300 and 900; 522. Read the edit and the whole page. Claims the edit did not touch rest on the earlier check (2027-01-02T02:21Z/1a50) and were not checked again.
+- sources_checked: NAIC, Accounting Practices and Procedures Manual, as of March 2025, Part 1 (Indiana DOI copy), Preamble ¶38 (P-7, PDF p.38); SSAP No. 53 ¶7-9 (53-2 to 53-3, PDF pp.348-349), sha256:a29e7223b53854eff1beb79c3fd6a969c54529d2dacc74510ea122a5c7b4ad13 — https://www.in.gov/idoi/files/INDAP25-Pt-1.pdf; Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.1 p.9 (PDF p.21); Ch.4 p.56 (PDF p.68); Ch.5 pp.64-72, 80-81 (PDF pp.76-84, 92-93), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf
+- note: The Preamble of the NAIC manual was not reopened. Checked after an edit that split paragraphs or moved a condition into a formula.
+
+## [C-006] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:47Z/4016
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: The formula broken over more lines, against Werner & Modlin Ch.5 p.68 (PDF p.80), and Ch.4 footnote 8 on p.52 and p.56 (even earning). Undoing the edit reproduces the content hash recorded at the earlier check of this run exactly, so no term, symbol or word changed beyond what is named here. Everything else stands on the earlier pass of this run (2027-01-02T03:47Z/4016) and, through it, on run 2027-01-02T02:21Z/1a50; it was not checked again.
+- sources_checked: NAIC, Accounting Practices and Procedures Manual, as of March 2025, Part 1 (Indiana DOI copy), Preamble ¶38 (P-7, PDF p.38); SSAP No. 53 ¶7-9 (53-2 to 53-3, PDF pp.348-349), sha256:a29e7223b53854eff1beb79c3fd6a969c54529d2dacc74510ea122a5c7b4ad13 — https://www.in.gov/idoi/files/INDAP25-Pt-1.pdf; Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.1 p.9 (PDF p.21); Ch.4 p.56 (PDF p.68); Ch.5 pp.64-72, 80-81 (PDF pp.76-84, 92-93), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf
+- note: Re-check after a layout edit. Of the sources listed, only Werner & Modlin was reopened, at the pages named.

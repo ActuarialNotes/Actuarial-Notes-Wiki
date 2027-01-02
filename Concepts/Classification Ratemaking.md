@@ -1,13 +1,14 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:99237bf5073afabe42307ba435d1a584bd9d1d6aa5bcdb1495de6e8b3ffe78f6
+  content_hash: sha256:5ba5e155411c40856a607ca4ac7122e3869db3fd7d15b4e871f46996a8e8b371
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.9 printed pp.155-168 (PDF 167-180) criteria, pure premium, loss ratio and adjusted pure premium approaches; App. E pp.E-1 to E-4 (PDF 409-414), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
-    - "Actuarial Standards Board, ASOP No. 12, Risk Classification (for All Practice Areas), Doc. No. 132 (Dec. 2005), §3.2.1-3.2.7, §3.3.1-3.3.4 pp.3-5 (PDF 9-11); Appendix 1 p.8 (PDF 14), sha256:7d4f2631a589bac24cf34b1f622e95aa7bfa979aaca96de27c651099c0b12dc7 — https://www.actuarialstandardsboard.org/wp-content/uploads/2014/02/asop012_132.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.9 pp.151-168 (PDF pp.163-180); Ch.10 pp.171-172 (PDF pp.183-184), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Actuarial Standards Board, ASOP No. 12, Risk Classification (for All Practice Areas), Doc. No. 132 (Dec. 2005), §3.2.1-3.2.7, §3.3.1-3.3.4 pp.3-5 (PDF pp.9-11); Appendix 1 p.8 (PDF p.14), sha256:7d4f2631a589bac24cf34b1f622e95aa7bfa979aaca96de27c651099c0b12dc7 — https://www.actuarialstandardsboard.org/wp-content/uploads/2014/02/asop012_132.pdf"
+    - "CAS Statement of Principles Regarding Property and Casualty Insurance Ratemaking (adopted May 1988; reinstated May 2021), Principle 3, sha256:f240ea62dd033aac827c2073e56c0a4061d5c84531e5cf6be02d333a8f9f2140 — https://www.casact.org/sites/default/files/2021-05/Statement-Of-Principles-Ratemaking.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Classification Ratemaking.md
@@ -75,9 +76,15 @@ ASOP 12 also asks the actuary to comply with applicable law, consider industry a
 
 In the pure premium approach, each level's pure premium is first divided by the pure premium of all levels combined, its relativity to the total, and the set is then rebased so the base level is 1.00. The interim step puts current, indicated and competitors' relativities on a consistent basis, and is needed when indicated relativities are credibility-weighted with the normalized current ones. The adjustment for the other rating variables is under [[Pure Premium Method]].
 
-In the loss ratio approach, each level's loss ratio, on premium at current rate level, divided by the loss ratio of all levels combined is the indicated change to its current relativity, so the indicated relativity is
+In the loss ratio approach, each level's loss ratio, on premium at current rate level, divided by the loss ratio of all levels combined is the indicated change to its current relativity, so the indicated relativity, before it is divided by the base level's, is
 
-> $$\text{Indicated Relativity}_i = \text{Current Relativity}_i \times \frac{\text{Loss Ratio}_i}{\text{Loss Ratio}_{\text{total}}}$$
+> $$
+> \begin{aligned}
+> & \text{Indicated Relativity}_i = \text{Current Relativity}_i \\
+> & \quad \times \frac{\text{Loss Ratio}_i}{\text{Loss Ratio}_{\text{total}}} \\
+> & \text{before it is divided by that of the base level}
+> \end{aligned}
+> $$
 
 The loss ratio method for relativities has an advantage over the pure premium method: because its denominator is premium, it is already adjusted for the *other* rating variables in force, so it measures the residual effect.
 
@@ -87,7 +94,7 @@ The loss ratio method for relativities has an advantage over the pure premium me
 
 ## Univariate and multivariate methods
 
-A **univariate** (one-way) pure premium or loss ratio analysis attributes to a variable the effect of everything correlated with it. If young drivers also drive older cars, a one-way age relativity contains part of the vehicle-age effect, and rating both double-counts. Minimum bias procedures were the historical bridge, and modern practice uses a [[Generalized Linear Model|GLM]], which estimates all variables simultaneously and reports each net of the others.
+A **univariate** (one-way) pure premium analysis attributes to a variable the effect of everything correlated with it. If young drivers also drive older cars, a one-way age relativity contains part of the vehicle-age effect, and rating both double-counts. Minimum bias procedures were the historical bridge, and modern practice uses a [[Generalized Linear Model|GLM]], which estimates all variables simultaneously and reports each net of the others.
 
 > [!example]- What explains the gap, and what does the one-way structure charge a youthful driver in an old vehicle? {Example}
 > One-way relativities are 1.80 for youthful drivers and 1.56 for old vehicles. A GLM on the same data gives 1.55 and 1.20.

@@ -1,12 +1,12 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:90a28228b247fe4a97e98dd515751de914965eff0d588e7cb1217024c0a3637b
+  content_hash: sha256:3bcdb684250e6ae0ffe467f2b071e73b9589d9bd61de409bc5f8ad445b7e0ab4
   sources:
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch.7, PDF pp.96-99, 101, 103 (printed 90-93, 95, 97): CDF calculation, percentage reported = 1/CDF, leverage (CDF 4.00 example), paid vs reported CDFs, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.7 pp.90-97 (PDF pp.96-103); Ch.9 pp.153, 156 (PDF pp.159, 162), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Cumulative Development Factor.md
@@ -28,7 +28,7 @@ CDFs are calculated by successive multiplication, beginning with the tail factor
 - $C_{\text{AY},n}$ is the accident year's reported or paid claims at its age $n$ on the latest diagonal.
 - The CDF is the one built from the same kind of claims.
 
-The CDF is largest for the most recent, immature accident years and smallest for the oldest. An accident year at the last age with no further development has a CDF of 1.000, so its ultimate claims are its current claims.
+The CDF is generally largest for the most recent, immature accident years and smallest for the oldest. An accident year at the last age with no further development has a CDF of 1.000, so its ultimate claims are its current claims.
 
 > [!example]- What are the CDFs and its ultimate claims? {Example}
 > The selected age-to-age factors are 1.500 from 12 to 24 months, 1.200 from 24 to 36 months and 1.050 from 36 to 48 months, and the tail factor from 48 months is 1.020. An accident year has $\$600{,}000$ of reported claims at 12 months.
@@ -62,7 +62,7 @@ The percentage unreported is $1 - 1/\text{CDF}_{n \to \text{ult}}$, and the same
 
 ## Leverage of a CDF
 
-A CDF multiplies every dollar on the latest diagonal. At a CDF of 4.00, a dollar of distortion on the diagonal, such as a single large claim or a change in case adequacy, becomes four dollars of ultimate claims. Long-tail lines can have paid CDFs above 10.00 for the latest years, so their development projections are very sensitive. Techniques that develop only the unreported portion are preferred there ([[Long Tail Lines#Leverage of development factors|leverage]]).
+A CDF multiplies every dollar on the latest diagonal. At a CDF of 4.00, a dollar of distortion on the diagonal, such as a single large claim or a change in case adequacy, becomes four dollars of ultimate claims. Long-tail lines can have paid CDFs above 10.00 for the latest years, so their development projections are very sensitive. Actuaries often seek alternative techniques there ([[Long Tail Lines#Leverage of development factors|leverage]]).
 
 ## Paid and reported CDFs
 

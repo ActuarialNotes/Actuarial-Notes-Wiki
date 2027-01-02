@@ -1,14 +1,14 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:38ceab1aa671f729529b86e06d584ad508c2bb060147ecf20fd328b9d511745b
+  content_hash: sha256:93fbeb80590db5ed88fd6cee8311220d3baa87849749a2b8ea3bf31910ac573e
   sources:
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Chapters 5-6 pp.61-77 (PDF pp.67-83), re-read Ch.6 pp.72-76 (PDF 78-82) incl. Tables 11-14 this session; Chapter 13 p.291 (PDF p.297), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
-    - "Shapland, Using the ODP Bootstrap Model (CAS Monograph #4, 2016), eq. (3.16) p.11 (PDF p.19); Sections 4.1-4.9 pp.20-30 and 5.1-5.3 pp.31-37 (PDF pp.28-45), eqs. (4.8)-(4.10), sha256:51b072243c0fe839cd776d9dc77532c544e2d52e025a29610e1aaea2cff07abf — https://www.casact.org/sites/default/files/2021-03/7_Shapland.pdf"
-    - "Venter, Testing the Assumptions of Age-to-Age Factors (PCAS 1998), Testable implications pp.812-813 (PDF pp.6-7), sha256:58523222aa33f1b8c82455818e8c2da1b8f24aee7d83badf8c88d2f71a638dcb — https://www.casact.org/sites/default/files/database/proceed_proceed98_980807.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.5 pp.61-62 (PDF pp.67-68); Ch.6 pp.63-77 (PDF pp.69-83), incl. Tables 10-14; Ch.11 p.206 (PDF p.212); Ch.13 pp.285-288 (PDF pp.291-294), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Shapland, Using the ODP Bootstrap Model (CAS Monograph #4, 2016), eqs. (3.16)-(3.18) pp.11-12 (PDF pp.19-20); Section 4.6 pp.26-27 (PDF pp.34-35), eqs. (4.8)-(4.10); Section 5 pp.31-38 (PDF pp.39-46), sha256:51b072243c0fe839cd776d9dc77532c544e2d52e025a29610e1aaea2cff07abf — https://www.casact.org/sites/default/files/2021-03/7_Shapland.pdf"
+    - "Venter, Testing the Assumptions of Age-to-Age Factors (PCAS 1998), Testable implications, pp.812-813 (PDF pp.6-7), sha256:58523222aa33f1b8c82455818e8c2da1b8f24aee7d83badf8c88d2f71a638dcb — https://www.casact.org/sites/default/files/database/proceed_proceed98_980807.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Data Diagnostic Analysis.md
@@ -40,7 +40,7 @@ Friedland's diagnostic triangles are built from the base triangles as ratios or 
 
 1. **Reported claims to earned premium**, and to on-level earned premium, the claim ratios.
 2. **Paid claims to reported claims**, which tests for changes in case adequacy or settlement.
-3. **Closed claim counts to reported claim counts**, the settlement or disposal rate.
+3. **Closed claim counts to reported claim counts**, which tests for a change in the settlement rate.
 4. **Average reported claim**, reported claims divided by reported claim counts.
 5. **Average paid claim**, paid claims divided by closed claim counts.
 6. **Average case outstanding**, case outstanding divided by open claim counts.

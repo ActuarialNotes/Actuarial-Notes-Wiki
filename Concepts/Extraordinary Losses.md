@@ -1,13 +1,15 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:7e56c924369e287a56480a5af16fa7ea0bb5da7e295b11f311fb611b5e2781e8
+  content_hash: sha256:f31d47d26a1eaad65447b8caa767e09085c9f15d53bc83ba72c42ab02ccc4743
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 6 pp. 95-99, 107-108, 112 (PDF pp. 107-111, 119-120, 124); Appendix B pp. B-2-B-3 (PDF pp. 359-361), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
-  open_findings: 1
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 6 pp.94-99, 107-108, 112 (PDF pp.106-111, 119-120, 124); Appendix B pp.B-1-B-3 and B-5-B-6 (PDF pp.359-361, 363-364), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "CAS Exam 5 Spring 2018 — examiner's report, Q5, p.9, sha256:79f4036901bb7aacd339f091ae90bdd824432ce59d9a4f258aa1b5ee6cfab647 — https://www.casact.org/sites/default/files/2021-02/sp18-5_examiners_report.pdf"
+    - "SOA GI 101 Curated Past Exam Solutions, earthquake catastrophe loading questions, PDF pp.281, 302-303, sha256:05316ce3c58d448624e0b5e212918033e1a55934f09023a2376af04473b86cf0 — https://www.soa.org/globalassets/assets/files/edu/2025/fall/questions-solutions/2025-11-gi-101-solutions.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Extraordinary Losses.md
 ---
@@ -56,7 +58,7 @@ The period is long enough to give a stable estimate but not so long that older d
 1. **Non-modeled catastrophes** recur over decades, such as hail for auto comprehensive. Their provision is the ratio of catastrophe losses to non-catastrophe losses, or to exposures or amount of insurance years, over 10 to 30 years, applied to the projected values.
 2. **Modeled catastrophes**, such as hurricanes and earthquakes, are too sporadic for any history. Their provision is a [[Catastrophe Modelling|catastrophe model]]'s expected annual loss for the current exposure.
 
-A modeled provision is already at the future cost level and at ultimate, so it is added to the non-catastrophe losses after they have been developed and trended. Adding it before over-adjusts it.
+When a modeled provision is the ultimate losses expected in the future policy period, it is added to the non-catastrophe losses after they have been developed and trended. Adding it before over-adjusts it.
 
 > [!example]- What is the pure premium? {Example}
 > A homeowners book's developed and trended non-catastrophe pure premium is $\$620$. Hail losses have averaged $\$0.21$ per $\$1{,}000$ of amount of insurance years, on a projected average amount of insurance of $\$400{,}000$. A hurricane model gives an expected annual loss of $\$1{,}800{,}000$ on 20,000 house-years.

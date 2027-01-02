@@ -15673,7 +15673,15 @@
        "page": "Pareto Distribution",
        "quote": "$$E[X \\wedge x] = \\frac{\\theta}{\\alpha - 1}\\left[1 - \\left(\\frac{\\theta}{x + \\theta}\\right)^{\\alpha - 1}\\right]$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Limited Expected Value",
+      "quote": "$$\n\\begin{aligned}\n& E[X \\wedge u] = \\frac{\\theta}{\\alpha - 1}\\left[1 - \\left(\\frac{\\theta}{\\theta + u}\\right)^{\\alpha - 1}\\right] \\\\\n& \\text{for Pareto } X,\\ \\alpha \\ne 1\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
+     }
     },
     {
      "id": "r2",
@@ -20745,7 +20753,15 @@
        "page": "Limited Expected Value",
        "quote": "$\\dfrac{\\theta}{\\alpha-1}\\!\\left[1 - \\left(\\dfrac{\\theta}{\\theta+u}\\right)^{\\alpha-1}\\right]$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Limited Expected Value",
+      "quote": "$$\n\\begin{aligned}\n& E[X \\wedge u] = \\frac{\\theta}{\\alpha - 1}\\left[1 - \\left(\\frac{\\theta}{\\theta + u}\\right)^{\\alpha - 1}\\right] \\\\\n& \\text{for Pareto } X,\\ \\alpha \\ne 1\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
+     }
     },
     {
      "id": "r3",

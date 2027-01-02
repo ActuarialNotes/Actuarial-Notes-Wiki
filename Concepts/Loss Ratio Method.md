@@ -1,12 +1,12 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-09
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:f7ec3b237c47d87710a3bb522dafcbdc0286d87fc3f73ed90b940946d39a97d8
+  content_hash: sha256:029560850766e112690c6e8d34fbf15d50d2cbd41aa531bc3c6a87b1afcd3750
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 7 p.139 (PDF p.151); Ch. 8 pp.141-148 (PDF pp.153-160), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 7 p.139 (PDF p.151); Ch. 8 pp.143-148 (PDF pp.155-160); Ch. 9 pp.164-166 (PDF pp.176-178); Appendix A p.A-2 (PDF p.339), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Loss Ratio Method.md
@@ -61,7 +61,9 @@ The loss ratio of each year of the experience period puts the year's losses and 
 - $\text{ULAE Ratio}$ is the ULAE provision as a percentage of loss and ALAE.
 - $\text{On-Level Factor}$ brings the premium to [[On Level Premium|current rate level]], and $\text{Premium Trend Factor}$ trends it to the future period ([[Premium Trend|premium trend]]).
 
-The loss ratio is thus trended at the loss trend factor divided by the premium trend factor. The years are combined into one projected ratio, usually by summing the projected losses and premium across all years, which weights each year by its premium. Selected weights, often favouring the most recent years, are an alternative, and the selection is justified by the stability of the years. The method uses premium and never exposures. It needs premium at current rate level, so it cannot price a new line of business or territory with no current rates, nor a new rating variable that the historical premium cannot be put on level for.
+The loss ratio is thus trended at the loss trend factor divided by the premium trend factor. The years are combined into one projected ratio, usually by summing the projected losses and premium across all years, which weights each year by its premium. Selected weights, often favouring the most recent years, are an alternative, and the selection is justified by the stability of the years.
+
+The method uses premium and never exposures. It needs premium at current rate level, so it cannot price a new line of business or territory with no current rates, nor a new rating variable that the historical premium cannot be put on level for.
 
 > [!example]- What is the indicated change? {Example}
 > Three accident years have the data below. Loss trend is $5\%$ a year, with trend periods of 3.5, 2.5 and 1.5 years, and LAE is $11\%$ of loss. Variable expenses are $21\%$, the fixed expense ratio is $7\%$ and the target profit provision is $4\%$.

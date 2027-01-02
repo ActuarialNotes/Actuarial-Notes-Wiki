@@ -130,3 +130,14 @@ created: 2026-09-13
 - checks_run: Added reporting-lag bullet vs Ch.7 p.97 (PDF 103: development methods 'assume ... the claim reporting lags (i.e., the time between date of occurrence and date of report) have not changed'). The consequence (faster reporting -> recent years further along -> historical reported factors too large -> reported projection overstates; paid unchanged when payment pace is unchanged) is the page's own one-step derivation from that assumption, flagged by the writer; checked by reasoning (rank 5) and accepted as following directly from the stated assumption, not cited to Friedland. Example recomputed: 1.65x1.22x1.08x1.03x1.015 = 2.2729; 4.2M x 2.2729 = 9,546,180; IBNR 5,346,180; 5% of ultimate = 477k.
 - sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, 2010), Ch.7 pp.95-97 (PDF 101-103), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf
 - note: Addition checks against Friedland Ch.7; no open findings.
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Whole page read: ultimate and CDF formulas (Friedland pp.90-92, Werner & Modlin p.108), pure IBNR and IBNER (Friedland p.14, Werner & Modlin p.107), percent unreported (p.153), long and short tails (Werner & Modlin p.105), paid-to-reported ratio and offsetting changes (p.68), reporting lags (p.97), downward development (Werner & Modlin pp.107-108), overlap fallacy (pp.120-121). Recomputed: CDF 2.27285 to 2.2729, ultimate 9,546,180, IBNR 5,346,180; 56.0% unreported; 5% of ultimate 477,309; 0.70; trap CDF at 24 months 1.3775 and unrounded product 3.1308.
+- sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.2 p.14 (PDF p.20); Ch.6 p.68 (PDF p.74); Ch.7 pp.84-97 (PDF pp.90-103); Ch.9 pp.153-156 (PDF pp.159-162), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf; Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.6 pp.105-109, 120-121 (PDF pp.117-121, 132-133), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf
+- note: No findings. Medium: the examples are the page's own, and the effect of faster reporting is a short deduction from Friedland's reporting-lag assumption. Werner & Modlin is cited again because the trend section rests on it.

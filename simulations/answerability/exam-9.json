@@ -8461,7 +8461,15 @@
        "page": "Loss Cost",
        "quote": "Each loss must also be trended *before* the retention is applied, because the layer trends faster than ground-up losses."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Reinsurance Pricing",
+      "quote": "Trend each large loss individually from the ground up, and keep every loss that would pierce the layer after trend.\n3. Apply the layer's attachment and limit to each trended occurrence, with ALAE included if it is covered pro rata.\n4. Develop the layer losses with excess-layer [[Loss Development|development factors]].",
+      "note": "Re-quoted from the page as corrected in fact-check run 2027-01-02T03:25Z/bef6",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:25Z/bef6"
+     }
     },
     {
      "id": "r3",
@@ -9996,7 +10004,15 @@
        "page": "Excess of Loss",
        "quote": "Sum the layer losses by year, apply *excess* development factors (the layer reports and develops later than gross), and divide by [[On Level Premium|on-level]] subject premium."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loss Cost",
+      "quote": "An [[Excess of Loss|excess of loss]] layer gets its loss cost from **experience rating**, sometimes called a *burn cost* model: trended, developed layer losses over on-level subject premium.",
+      "note": "Re-quoted from the page as corrected in fact-check run 2027-01-02T03:25Z/bef6",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:25Z/bef6"
+     }
     },
     {
      "id": "r2",

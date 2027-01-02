@@ -96,3 +96,14 @@ created: 2026-10-31
 - checks_run: whole page against Ch.13; step 2 (latest-diagonal disposal rates x ultimate counts; latest diagonal unchanged) p.288; Y = a e^(bX) two-point fits, interpolation/extrapolation from closest range p.289, Friedland's 1970@48 (215 e^(0.000468 x 8,231) = 10,156) and 1969@12 (356 e^(0.000411 x 3,383) = 1,431) recomputed; combined adjustment: adjusted open = reported - adjusted closed, adjusted reported = adj avg case x adj open + adj paid p.292; examples recomputed (5,238; 4,989; 1,547,250; 1,609,500; ~19%; 4.5%/yr)
 - sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch.13 Berquist-Sherman Techniques, PDF pp.289-298 (printed 283-292): case adequacy adjustment, settlement rate adjustment (pp.288-290), XYZ Insurer combined adjustment (p.292), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf
 - note: New material agrees with Friedland Ch.13. Open nit F-003 fixed and resolved.
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Whole page against Ch.13: latest diagonal detrended by the severity trend, times open counts plus paid (p.286), diagnostics (pp.285-286, 288), disposal rate and adjusted closed counts (p.288), paid = a e^(bX) on successive pairs, interpolation and extrapolation (p.289), key assumption and Thorne's large-claim warning (p.290), adjusted open counts and combined triangle (p.292), use in Bornhuetter-Ferguson (p.293), sensitivity to trend (p.287). Recomputed: 5,238, 4,989, 1,547,250, 1,609,500, 1,675,000, about 19%; 4.5% a year; 400, b = 0.0030543, a = 480,000, 1,628,651, linear 1,800,000; 1,995,600.
+- sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.13 pp.283-293 (PDF pp.289-299): case adequacy adjustment and diagnostics, severity trend, settlement rate adjustment, exponential curves, both adjustments together, adjusted patterns in Bornhuetter-Ferguson, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf; Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.11 p.206 (PDF p.212): disposal rate definition, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf
+- note: Agrees with Friedland Ch.13. Ch.11's definition reread at p.206. Medium because the examples and the linear interpolation alternative are not in the chapter.

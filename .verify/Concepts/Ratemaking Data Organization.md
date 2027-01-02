@@ -192,3 +192,14 @@ created: 2026-09-12
 - checks_run: Read Werner Ch.3 Data Aggregation, Overall versus Classification Analysis and External Data, and Friedland Ch.3 aggregation sections this session, and diffed every bullet; gross/ceded/net checked against Werner p.99 (PDF p.111: analysis historically direct, some now net; projected losses reduced for recoveries and premium reduced by the amount ceded); granularity against Werner p.44 (overall analysis highly summarized, classification analysis more granular) and p.106 (PDF p.118: state experience analysed separately 'where there is sufficient volume'); example 1 recomputed from scratch ($600/$600 earned; CY reported 8,000 then 1,500; RY 2024; close 2025); example 2 timeline checked (PY 2024 half-earned at 12/31/2024 with uniform writing; PY 2025 entirely post-change).
 - sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 3 pp.42-44 (PDF pp.54-56); Ch. 5 p.71 (PDF p.83); Ch. 6 p.99 (PDF p.111), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ed. 2010), Ch. 3 pp.40-42 (PDF pp.46-48), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf
 - note: All three prior findings resolved; four new findings (F-004 nit, F-005 to F-007 minor) fixed and resolved. Confidence medium: the second example's recommendation and the granularity/credibility framing are the vault's own reasoning, and the Close Year bullet rests on the vault's [[Close Year]] definition (no close year in either text).
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Definition, advantages and disadvantages of calendar, accident, policy and report year, the maturity of a 12-month policy year at 24 months, and the cautions on external data. Recomputed the example: 600 and 600, 8,000 then 1,500, and 9,500.
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.3 pp.42-46 (PDF pp.54-58); Ch.5 p.71 (PDF p.83); Ch.6 p.99 (PDF p.111), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.3 pp.29, 39-42 (PDF pp.35, 45-48), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf
+- note: Werner & Modlin say report year is similar to calendar-accident year and do not rank its match of premium and losses, so that table entry is the page's reading.

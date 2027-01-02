@@ -72,3 +72,62 @@ created: 2026-10-31
 - checks_run: Whole page re-read; the new WC section diffed sentence by sentence against W&M Ch.6 pp.100-103 and App. D: compensation rate and min/max as % of SAWW (Table 6.5 assumptions); benefit = rate x wage floored/capped (Table 6.6 col.4-5 notes); direct effect = total after / total before - 1 (Table 6.6, -4.1%, recomputed 66,007/68,854 - 1 = -4.13%; 0.667 x 23,950 + 0.667 x 23,048 = 31,348; 23 x 833 = 19,159); max cut reaches only the 125%+ bands (p.102); indirect effects (p.101, p.103); App. D col.(4) cumulative factors recomputed. Unchanged sections stand on this morning's pass (same sources, same hash). Links resolve.
 - sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 6 pp. 100-104 (PDF pp. 112-116), Tables 6.4-6.6; App. D pp. D-1-D-3, D-8 (PDF pp. 394-396, 401), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch. 4 p. 44; Ch. 6 p. 76; Ch. 7 p. 96; Ch. 13 p. 283, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf
 - note: Two minor findings opened and applied (indirect-effect hedges; App. D wording). 'A change in the minimum likewise reaches only the low-wage workers it binds' is not in Werner but follows from the Table 6.6 formula. Medium: vault-authored examples.
+
+## [F-003] A lower deductible is said always to reduce average severity
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- severity: minor
+- status: open
+- locus: Restating history, paragraph on a lower deductible
+- claim: so the frequency rises and the average severity per claim falls with the added small claims, while each claim pays more
+- evidence: Werner & Modlin Ch.6 p.110 (PDF p.122) say a move to higher deductibles 'will lower frequencies but is likely to increase severities'. The severity effect is likely, not certain, because each existing claim also pays more under a lower deductible.
+- source_rank: 2
+- proposed_action: Say the average severity is likely to fall.
+- applied: true
+- fingerprint: 3b6d3101b2db
+
+## [F-003/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- resolves: F-003
+- status: resolved
+- note: The clause now says the average severity is likely to fall.
+
+## [F-004] The loss provision is said to be overstated whichever way the deductible moves
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- severity: minor
+- status: open
+- locus: Restating history, end of the paragraph on a lower deductible
+- claim: Otherwise the loss provision is overstated.
+- evidence: The sentence closes a paragraph about a lower deductible, where unadjusted history understates the losses. In the page's own example, a rise from $1,000 to $5,000 cuts the losses from $8.0 million to $4.6 million, so only a rise leaves unadjusted history too high.
+- source_rank: 5
+- proposed_action: Limit the sentence to a rise in the deductible.
+- applied: true
+- fingerprint: 074b34689424
+
+## [F-004/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- resolves: F-004
+- status: resolved
+- note: The sentence now says the loss provision is overstated after a rise in the deductible.
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Benefit adjustment factor, direct and indirect effects, wage inflation in App. D, and policy year after a change in provisions. Recomputed 0.800, 0.889, 0.125, 1.00625, 1.0435, and the deductible example (4.6 million, 8,000 to 11,500).
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.6 pp.100-104, 109-110 (PDF pp.112-116, 121-122), Tables 6.4-6.6; App. D pp.D-1 to D-3, D-8 (PDF pp.394-396, 401), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.3 pp.41-42 (PDF pp.47-48); Ch.4 p.44 (PDF p.50); Ch.6 p.76 (PDF p.82); Ch.7 p.96 (PDF p.102); Ch.13 p.283 (PDF p.289), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf
+- note: The sentences on multiplying projected future severities after a law change and on which lines suit policy year are the page's own remarks. The examples are the page's own.

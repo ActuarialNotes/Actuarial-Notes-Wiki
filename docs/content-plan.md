@@ -38,11 +38,13 @@ roadmap review_
 > **The quote guard is built (step 2, 2027-01-02):** `--hold` fails a PR that takes a quoted passage off a
 > page one of the three ready exams relies on (§1.1).
 >
-> **Now: Exam 5** (step 5's order). Its first batch, the 49 pages checked against Werner & Modlin alone, was
-> fact checked again on 2027-01-02 (run `2027-01-02T02:21Z/1a50`): all `verified`, 7 majors found and fixed,
-> 4 minor findings and a nit open. 79 of its 128 stale pages are left: 45 on Friedland, 27 on both books and 7
-> on other sources. Then G6 (5 concepts), G7 (10 questions) and G8 (87 lost quotes, 20 items out of reach, 29
-> questions to run).
+> **Now: Exam 5** (step 5's order). Two batches of its 128 stale pages were fact checked again on 2027-01-02: 49 on
+> Werner & Modlin (run `2027-01-02T02:21Z/1a50`) and 72 on Friedland, alone or with Werner & Modlin (run
+> `2027-01-02T03:00Z/6066`). All 121 are `verified`. 17 new majors were found and fixed, and 7 minor findings and a nit are
+> open. Left for G4: 7 pages on other sources (*Bayesian Credibility*, *Bühlmann Credibility*, *Large Deductible Policy*,
+> *Loss Cost*, *Predictive Analytics*, *Premium Audit*, *Retrospective Rating*). Then G6 (5 concepts), G7 (10 questions)
+> and G8 (88 lost quotes, 20 items out of reach, 29 questions to
+> run). No page teaches `cas5-2013s-q19:r4`, that an unusual year is left out when a frequency is selected: it needs a writer.
 >
 > **MAS-I was chosen first:** 19 lost quotes, 154 pages, and MAS-II and SRM use its pages. The
 > rules of the Oct campaigns still hold (§1.2), and a page edit re-finds its quotes in the same PR

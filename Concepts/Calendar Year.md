@@ -1,13 +1,13 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-09
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e03b4544dba54ef2466d51f137fb419393e541ac71a7b727ef29d29ef5195d16
+  content_hash: sha256:e9f5585d5e0b922f780baeee5b9c01e7a8ece87493cde947396c60fbba9f5e4b
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 3 pp.42-44 (PDF pp.54-56); Ch. 5 p.69 (PDF p.81), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ed. 2010), Ch. 3 pp.36, 39-40 (PDF pp.42, 45-46), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.1 p.3 (PDF p.15); Ch.3 pp.42-44 (PDF pp.54-56); Ch.4 pp.51-55 (PDF pp.63-67); Ch.5 p.69 (PDF p.81); Ch.6 pp.91-93 (PDF pp.103-105), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.3 pp.36, 39-40 (PDF pp.42, 45-46); Ch.17 p.392 (PDF p.398), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Calendar Year.md
@@ -23,7 +23,7 @@ A **Calendar Year** of data is every premium and loss transaction that occurs du
 - $\text{Ending Case}$ and $\text{Beginning Case}$ are the [[Case Reserves|case reserves]] held at the end and at the start of the year, which is the end of the year before.
 - A claim reported during the year has a beginning case reserve of zero, and a claim closed during the year has an ending case reserve of zero.
 
-A case reserve is a balance at a point in time, so only the latest reserve on a claim counts at a date. Payments are summed over the year. A fall in case reserves during the year reduces the calendar year's reported losses, because the payments release reserves already held.
+A case reserve is a balance at a point in time, so only the latest reserve on a claim counts at a date. Payments are summed over the year. A fall in case reserves during the year reduces the calendar year's reported losses.
 
 > [!example]- What are the calendar year 2024 reported losses? {Example}
 > In 2024 an insurer has three claims. Claim A had a case reserve of $\$10{,}000$ at the start of the year, is paid $\$4{,}000$ and ends the year reserved at $\$8{,}000$. Claim B had $\$6{,}000$ reserved and closes with a payment of $\$5{,}000$. Claim C is reported in 2024, is paid $\$1{,}000$ and ends the year reserved at $\$7{,}000$.

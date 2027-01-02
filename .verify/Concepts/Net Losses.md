@@ -52,3 +52,23 @@ created: 2026-10-31
 - checks_run: definition and identities vs Friedland Ch. 3 Recoveries/Reinsurance and Ch. 14; net-vs-gross premium/claims checks vs Ch. 14 p.331; both examples recomputed (800,000; 7,602,000 vs 8,451,000)
 - sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch. 3 pp.33-34 (PDF pp.39-40); Ch. 14 pp.329-332 (PDF pp.335-338), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf
 - note: Major contradiction (derive-only rule) corrected to Friedland's wording. One minor wording finding in the second example left open: it needs rewording, which is authoring.
+
+## [F-002/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- resolves: F-002
+- status: resolved
+- note: The example is no longer on the page, and nothing there now says ceded claims or recoveries develop faster than gross.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Net = gross - ceded and the check that net does not exceed gross compared with Friedland pp.34 and 331; net of salvage and subrogation, the ratio and the recoverable with pp.329-330; net analyzed or derived with pp.34 and 330; tail factor, development pattern and IBNR relationships and exceptions with pp.331-332 and footnotes 80-81; stop-loss as a last step with p.332 and Exhibit II Sheet 3. Recomputed $1,000,000, $850,000; $324,000, $10,476,000, $124,000; $3,000,000, $9,000,000; $4.4M, $4.0M, $0.4M.
+- sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.3 pp.33-34 (PDF pp.39-40); Ch.14 pp.329-332, footnotes 80-81, and Exhibits I and II (PDF pp.335-338, 346-350), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf
+- note: Whole page re-read after its rewrite; nothing wrong found, and one older finding closed. Medium: the examples are the page's own.

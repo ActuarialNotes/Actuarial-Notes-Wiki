@@ -24,3 +24,93 @@ created: 2026-10-31
 - checks_run: BF bullet: Ch.9 p.152 'reporting and payment patterns used in the BF methods are the same as those selected in the development method'; Fall 2015 Q22(b) examiner's report (rank 1): BF 'inappropriate because the changing severity would also impact the % unreported', sample answers 'use report year data' / 'use a F-S technique and modify the severity'; Ch.13 p.283 report-year substitution; Ch.11 p.204 regulatory-reform adjustment. Payment-date bullet: Ch.5 p.55 incremental cells = amounts paid in each 12-month calendar period; Spring 2017 Q23(a) sample answer (rank 1) 'Adjust the paid claims before 12/31/2014' and examiner's common errors (adjusting post-decision payments; not carrying the 2013/2014-diagonal adjustment into later cumulative cells); Ch.8 p.133 restate as if in new legal environment; writer's 10% example checked (cells on the change year's and earlier diagonals x1.10, later left) and the bank's Q23 recomputed (468, 582, 510; 1,050/468 etc.; 619 x 3.09375 = 1,915); rest of page unchanged since this morning's pass
 - sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch.5 p.55-56 (PDF 61-62) incremental paid triangle by calendar period; Ch.8 p.133 (PDF 139) reform restatement; Ch.9 p.152 (PDF 158) BF uses the development technique's patterns; Ch.11 pp.204, 209-210 (PDF 210, 215-216) reform-adjusted and trended severities; Ch.13 p.283 (PDF 289) report-year data after a legal shift, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf; CAS Exam 5 Spring 2017 — sample answers and examiner's report, Q23 part a, pp.88-89, sha256:f42f48b0e1bec884aba2e4c0eca91ee2b95b3f5cc6fd7f02de78086899f9e0c6 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_sp17-5.pdf; CAS Exam 5 Fall 2015 — sample answers and examiner's report, Q22 part b, p.85, sha256:a3367c88f08abf0726c14d2034c8772c03594cbcf07494b93b35b6433dbca42c — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_f15-5.pdf
 - note: The writer's flagged payment-date restatement is a fair general statement: no single Friedland page prints the procedure, but the CAS Spring 2017 Q23 sample answer and examiner's report (rank 1) apply exactly it, and Ch.5 supplies why it works on incremental cells. Kept; content shared with FAM/ASTAM untouched.
+
+## [F-001] Every technique is said to understate for growth in a slower-developing segment, without the higher claim ratio that causes part of it
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- severity: major
+- status: open
+- locus: table of biases, last column heading, and the last sentence of the paragraph under the table
+- claim: Growth in a slower-developing segment: Expected claims understates; A shift toward a faster-developing segment does the reverse of the last column ... and the techniques overstate.
+- evidence: In Friedland's example the growing segment also has a higher claim ratio: 80% for commercial automobile against 70% for private passenger (Ch.7 p.104, PDF p.110). Her reason for the expected claims shortfall is that ratio: 'since commercial automobile has a higher ultimate claim ratio, the actuary needs to modify the expected claim ratio assumption. Without such modification, the estimated IBNR from both the expected claims and the Bornhuetter-Ferguson methods proves inadequate' (Ch.9 p.160, PDF p.166). The expected claims technique uses no development pattern, so slower development alone does not change its estimate.
+- source_rank: 2
+- proposed_action: Add the higher claim ratio to the column heading, and limit the last sentence to the techniques that use the factors.
+- applied: true
+- fingerprint: 808db762028b
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- resolves: F-001
+- status: resolved
+- note: The heading is now 'Growth in a slower-developing segment with a higher claim ratio', and the sentence on the opposite shift ends 'the techniques that use them overstate' (Friedland pp.104, 160).
+
+## [F-002] Friedland is said to run every technique through faster settlement
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- severity: minor
+- status: open
+- locus: sentence before the table of biases
+- claim: Friedland runs each technique, unadjusted, through these changes.
+- evidence: The book's scenarios are rising claim ratios, stronger case reserves, both together and a changing product mix (Ch.7 pp.98, 103; table in Ch.15 p.349, PDF p.355). None is a change in settlement speed. The entries in the faster settlement column follow from Ch.13 p.292 (PDF p.298), where 'the rate of settlement has increased, and thus, an unadjusted paid claim development method would likely result in an overstated unpaid claim estimate'.
+- source_rank: 2
+- proposed_action: Except faster settlement from the sentence.
+- applied: true
+- fingerprint: 5077172360c4
+
+## [F-002/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- resolves: F-002
+- status: resolved
+- note: Now reads 'through all of these changes except faster settlement'.
+
+## [F-003] Four responses are all credited to Berquist and Sherman
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- severity: minor
+- status: open
+- locus: 'Responding to a change', first sentence
+- claim: Berquist and Sherman's responses, as Friedland presents them, are:
+- evidence: Friedland Ch.13 p.283 (PDF p.289): 'Berquist and Sherman present two alternatives for the actuary in addressing such situations: Treat problem areas through data selection and rearrangement; Treat problem areas through data adjustment'. Putting the expected claim ratio on the current level comes from Chs. 8 and 10 (pp.133, 176), not from them.
+- source_rank: 2
+- proposed_action: Name their two responses, and give the change to the a priori as an addition.
+- applied: true
+- fingerprint: 3c850d9ae8c7
+
+## [F-003/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- resolves: F-003
+- status: resolved
+- note: Now reads 'Berquist and Sherman respond by selecting and rearranging the data or by adjusting it. With a change to the a priori, the responses are:'.
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Internal and external changes (pp.44-50), assumptions of each technique (pp.96-97), every cell of the bias table against p.349 or, for faster settlement, p.292; case strengthening (pp.101-102, 158, 178); policy year, report year and homogeneous groups (p.283); retention and development (p.95); legal change against the Fall 2015 Q22 sample answers and report; restating payments before a date against Spring 2017 Q23. Recomputed: 2.000, 11,600,000, 10,000,000, 10,800,000, 10,000,000; 7,000,000/0.70 = 10,000,000 and 10,800,000; reform factor 0.80.
+- sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.4 pp.44-50 (PDF pp.50-56); Ch.5 pp.55-56 (PDF pp.61-62) incremental paid triangle by calendar period; Ch.7 pp.95-105 (PDF pp.101-111) assumptions, scenarios and product mix; Ch.8 pp.133, 137-138 (PDF pp.139, 143-144); Ch.9 pp.152, 158-160 (PDF pp.158, 164-166); Ch.10 pp.176, 178-179 (PDF pp.182, 184-185); Ch.11 pp.204, 209-210 (PDF pp.210, 215-216); Ch.13 pp.283-284, 292 (PDF pp.289-290, 298); Ch.14 pp.331-332 (PDF pp.337-338); Ch.15 p.349 (PDF p.355), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf; CAS Exam 5 Spring 2017 — sample answers and examiner's report, Q23 part a, pp.88-89, sha256:f42f48b0e1bec884aba2e4c0eca91ee2b95b3f5cc6fd7f02de78086899f9e0c6 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_sp17-5.pdf; CAS Exam 5 Fall 2015 — sample answers and examiner's report, Q22 part b, p.85, sha256:a3367c88f08abf0726c14d2034c8772c03594cbcf07494b93b35b6433dbca42c — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_f15-5.pdf
+- note: One major and two minors corrected to Friedland. Medium because the examples, the reading of a gap between paid and reported estimates and the two ways of handling new reinsurance terms are the page's own reasoning.
+
+## [C-004] Comment
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- note: Second check of the correction to F-001 by a different agent from the one that made it: Friedland p.160 (PDF p.166) says the expected claims IBNR is inadequate because commercial automobile 'has a higher ultimate claim ratio'. The book runs only the slower segment. The limit on the opposite case follows from the expected claims technique using no development pattern. The page agrees.

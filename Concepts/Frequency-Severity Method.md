@@ -1,13 +1,13 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:308d548f37c715452e20c61568f6682ae23bb9ca1408ca7c31d4edc58fe71306
+  content_hash: sha256:4e2b52a6ca96c6fd17819c02a42110d59d948739332f3c551022f337d42b5931
   sources:
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch.11 Frequency-Severity Techniques, PDF pp.200-203, 207-218 (printed 194-197, 201-212): Approach #2 (pp.202-204), disposal rate technique (pp.205-211), footnote 67 (p.211), When the Techniques Work (p.212), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
-  open_findings: 1
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.11 pp.194-197, 199, 201-213, 240, 242 (PDF pp.200-203, 205, 207-219, 246, 248): the three approaches, disposal rate, tail severity, partial payments and footnote 67, large claims, when the techniques work; Exhibit IV Sheets 1 and 3, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Frequency-Severity Method.md
 ---
@@ -48,11 +48,11 @@ Friedland's Approach #2 projects the most recent accident years, whose developme
 
 > $$\text{Ultimate Claims} = \text{Exposures} \times \text{Frequency} \times \text{Severity}$$
 
-- $\text{Exposures}$ are the year's earned exposures, or its on-level earned premium when that is the only exposure data.
-- $\text{Frequency}$ is the selected ultimate claim counts per exposure, from the trended ultimate counts of earlier years over their trended exposures.
+- $\text{Exposures}$ are the year's earned exposures, or its earned premium at its own rate level when that is the only exposure data.
+- $\text{Frequency}$ is the selected ultimate claim counts per exposure, from the trended ultimate counts of earlier years over their trended exposures or on-level earned premium.
 - $\text{Severity}$ is the selected ultimate severity, from the developed severities of earlier years trended to the year's cost level.
 
-Putting premium on the current rate level keeps rate changes out of the frequency, and dividing by an exposure keeps growth in the book out of it. Frequency and severity are selected at the latest year's level and moved back one year at a time. A severity moves back one year by dividing it by one year's severity trend factor. A frequency moves back by dividing it by one year's claim count trend factor and reversing one year of change in the exposure base, such as payroll inflation.
+Putting premium on the current rate level keeps rate changes out of the frequency, and dividing by an exposure keeps growth in the book out of it. Frequency and severity are selected at the latest year's level and moved back one year at a time. A severity moves back one year by dividing it by one year's severity trend factor. A frequency moves back by dividing it by one year's claim count trend factor and reversing one year of change in the exposure base, such as payroll inflation or a rate change.
 
 > [!example]- What are their ultimate claims? {Example}
 > At the AY 2024 level the selected frequency is 0.0500 claims per car-year and the selected severity is $\$20{,}000$. Claim count trend is $-1\%$ a year and severity trend is $+5\%$. AY 2024 has 12,000 car-years and AY 2023 has 11,500.
@@ -94,7 +94,7 @@ The ultimate claims are the paid claims to date plus the unpaid claims. The tech
 2. **The mix of claims is stable.** A stormy season of many minor slip-and-fall claims raises the counts and lowers the severities, and distorts the projection unless the mix is adjusted for.
 3. **Inflation is reflected explicitly.** A known change in claim cost, such as a tort reform or a benefit change, can be built into the selected severities directly. The other side of it is that the result is highly sensitive to the trend assumption.
 4. **Large claims are controlled.** The actuary may cap claims at a predetermined value or exclude large claims, and then adds a provision for large claims. Large and small claims can be projected separately and the ultimates summed.
-5. **The data exist.** Claim counts are often unavailable, which is the most common reason the techniques are not used.
+5. **The data exist.** Claim counts are often unavailable, which is one of the most common reasons the techniques are not used.
 
 The same steps project ALAE, as ultimate counts times ultimate ALAE per claim.
 

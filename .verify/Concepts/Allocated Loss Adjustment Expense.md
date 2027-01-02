@@ -93,3 +93,89 @@ created: 2026-10-31
 - checks_run: Ratio-of-paid-ALAE-to-paid-claims material vs Ch.16: four projection techniques and Wiser's additive-stability quote (PDF 377, printed 371); stability assumption, defense strategy and external vs internal counsel, error-in-ultimate-claims disadvantage, leverage advantage, judgmental selection for 2007-08 when 0.0102 looks high from recording changes or unusually large expenses (PDF 379); additive factors as successive differences, cumulative addition from the oldest age, ultimate ratio = latest diagonal + cumulative factor, unpaid = ultimate - paid (PDF 379-380). The second disadvantage clause (a distorted latest ratio carries through) is the development technique's mechanics applied to the ratio and is what Friedland's 0.0102 example shows; the 'ALAE alone is not exposed to claim errors' sentence is true by construction. Neither is a quotation. Examples recomputed (35,000; 135,000; 35%; 2,280,000; 880,000; 61%/63%).
 - sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, 2010), Ch.16 pp.371-374 (PDF 377-380), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf
 - note: Additions check against Friedland Ch.16. F-002 ('three approaches', left as is at the coordinator's instruction because G8 quotes depend on it), F-003 and F-004 still open.
+
+## [F-002/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- resolves: F-002
+- status: resolved
+- note: The page no longer attributes a count of approaches to Friedland. It covers combining with claims, reported and paid ALAE development, and the ratio with multiplicative or additive factors (pp.370-374).
+
+## [F-003/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- resolves: F-003
+- status: resolved
+- note: The ALAE ratio ranges by line and the sentence that used them are no longer on the page.
+
+## [F-004/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- resolves: F-004
+- status: resolved
+- note: The countercyclical claim is gone. The three treaty treatments now on the page are Friedland's (Ch.3 p.34, PDF p.40).
+
+## [F-005] The ratio of paid ALAE to claims was applied to ultimate claims without saying claims only
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- severity: minor
+- status: open
+- locus: Ratio of paid ALAE to paid claims, bullet for Ultimate Claims
+- claim: Ultimate Claims is the selected ultimate claims of the accident year.
+- evidence: Friedland Ch.16 pp.371-373 (PDF pp.377-379) develops the ratio of paid ALAE to 'paid claims only' and multiplies it by ultimate claims only. Elsewhere in the book 'claims' includes ALAE (p.16, PDF p.22), so the word 'only' matters.
+- source_rank: 2
+- proposed_action: Say the ultimate claims exclude ALAE.
+- applied: true
+- fingerprint: fec9b8238974
+
+## [F-005/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- resolves: F-005
+- status: resolved
+- note: The bullet now says ultimate claims only, without ALAE.
+
+## [F-006] A cap on loss and ALAE together was stated for every excess treaty
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- severity: minor
+- status: open
+- locus: ALAE in excess of loss reinsurance, second sentence
+- claim: In excess pricing, a cap on each occurrence applies to its loss and ALAE together.
+- evidence: Clark, Basics of Reinsurance Pricing p.24: the limit 'applies to the sum' only where ALAE is part of loss. In the pro rata treatment, ALAE is allocated in proportion to the loss in the layer, and Clark's second example (p.25) puts $780,000 of loss and ALAE in a $600,000 layer. Friedland Ch.3 p.34 (PDF p.40) lists the same alternatives.
+- source_rank: 2
+- proposed_action: Limit the sentence to treaties that include ALAE with the claim amount.
+- applied: true
+- fingerprint: d3aad416cd65
+
+## [F-006/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- resolves: F-006
+- status: resolved
+- note: The sentence now applies only when ALAE is included with the claim amount (Clark p.24).
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Definition, ULAE contrast and DCC and A&O compared with Friedland p.9; combining with claims and the timing difference with p.370; reported, paid, ratio and additive techniques, Wiser's remark, the advantages and disadvantages with pp.371-374; removing a large claim with the Spring 2017 Q25 report; excess of loss treatments with p.34 and Clark pp.24-25; capped losses and litigation raising the ALAE ratio with the Exam 8 Fall 2014 Q21 report. Recomputed $35,000, $135,000, 35%; 0.030, 0.028, 0.029, 0.010, 0.099, $198,000, $144,000.
+- sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.1 pp.9, 16 (PDF pp.15, 22); Ch.3 pp.31, 34 (PDF pp.37, 40); Ch.16 pp.370-374 (PDF pp.376-380); Ch.17 p.386 (PDF p.392), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf; Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.6 pp.121-122 (PDF pp.133-134), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Clark, Basics of Reinsurance Pricing (CAS Study Note, rev. 2014), pp.24-25, sha256:1c4429fee538cc8d90157c1849ca689a3a2173a2670fc57f212d866b493e2c63 — https://www.casact.org/sites/default/files/2021-03/8_Clark.pdf; CAS Exam 5 Spring 2017, sample answers and examiner's report, Q25, PDF p.94, sha256:f42f48b0e1bec884aba2e4c0eca91ee2b95b3f5cc6fd7f02de78086899f9e0c6 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_sp17-5.pdf; CAS Exam 8 Fall 2014, sample answers and examiner's report, Q21, PDF pp.91-94, sha256:305e1211892c48fd58bd8be8038483992fba1100023d37422a2bca209f90ada1 — https://www.casact.org/sites/default/files/2021-03/14-8_0.pdf
+- note: Whole page re-read after its rewrite. Three older findings closed and two minor errors corrected. Medium: the examples are the page's own.

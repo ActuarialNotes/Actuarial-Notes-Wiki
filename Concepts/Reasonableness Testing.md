@@ -1,19 +1,20 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-16
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
   content_hash: sha256:f2ea3babacfab3e55ca2ffdd49a970068ecf7366bd959e26de959bcf9c16cf67
   sources:
-    - "CREDIBLE CLAIMS RESERVES: THE BENKTANDER METHOD, Section 2, p.335 (credibility mixture U_c = cU_CL + (1-c)U_0), sha256:8e9e86f6dd4ed6a402d5380dd446ebeba5e2c3d921f90828ad485a8cfb508086 — https://www.casact.org/sites/default/files/2021-03/7_Mack_2000.pdf"
-    - "https://www.casact.org/sites/default/files/2021-03/7_Brosius.pdf, Development Formula 2, p.13, sha256:de06a701db8825c8a6384bf92f577a5fe6ccfab627379f21199df35396a2a690 — https://www.casact.org/sites/default/files/2021-03/7_Brosius.pdf"
-    - "https://www.casact.org/sites/default/files/2021-03/7_Shapland.pdf, s.5.5.1, pp.41-43 (PDF 49-51): SE rises oldest to most recent; CoV generally decreases, may rise again in most recent years; min/max plausibility, sha256:51b072243c0fe839cd776d9dc77532c544e2d52e025a29610e1aaea2cff07abf — https://www.casact.org/sites/default/files/2021-03/7_Shapland.pdf"
-    - "https://www.casact.org/sites/default/files/2021-02/08-Meyers.pdf, s.3, pp.7-11 (PDF 17-21): uniformity of predicted percentiles, p-p plot, KS critical value 136/sqrt(n) at 5%, slanted S = light tails, Figure 3.2 Mack incurred, critical values 19.2 and 9.6, sha256:3c01999f6c8a170dc412968658d4f7d673d637e74cb27d84b4173ea60532d2d1 — https://www.casact.org/sites/default/files/2021-02/08-Meyers.pdf"
-    - "Estimating Unpaid Claims Using Basic Techniques, ch.3 p.37; ch.9 p.154; ch.14 pp.331-332 incl. fn 80-81; ch.15 pp.345-346, 350-351, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
-    - "Werner & Modlin, Basic Ratemaking (5th ed. 2016), ch.3 p.37; ch.6 p.106, sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
-    - "ASOP No. 23, Data Quality (2016), s.3.3 Review of Data, pp.3-4, sha256:784c57a1379b189b234452dc7fe18d391ae86e7f5fb8815d14d35400eb3e7bdf — https://www.actuarialstandardsboard.org/wp-content/uploads/2017/01/asop023_185.pdf"
-    - "Friedland, Reserving for Reinsurance (CAS Exam 7 study note), ch.3 pp.61-62: longer reporting/payment patterns for reinsurance vs primary and non-proportional vs proportional, sha256:6da495a26206ececf40a3c3fc8fb3db04556c940242f5bcffe2b21b7e4445ceb — https://www.casact.org/sites/default/files/2022-11/Exam7_Study_Note_Friedland.pdf"
+    - "Mack, Credible Claims Reserves: The Benktander Method (2000), p.335, sha256:8e9e86f6dd4ed6a402d5380dd446ebeba5e2c3d921f90828ad485a8cfb508086 — https://www.casact.org/sites/default/files/2021-03/7_Mack_2000.pdf"
+    - "Brosius, Loss Development Using Credibility, Development Formula 2, p.13, sha256:de06a701db8825c8a6384bf92f577a5fe6ccfab627379f21199df35396a2a690 — https://www.casact.org/sites/default/files/2021-03/7_Brosius.pdf"
+    - "Shapland, Using the ODP Bootstrap Model, s.5.5.1, pp.41-43 (PDF 49-51), sha256:51b072243c0fe839cd776d9dc77532c544e2d52e025a29610e1aaea2cff07abf — https://www.casact.org/sites/default/files/2021-03/7_Shapland.pdf"
+    - "Meyers, Stochastic Loss Reserving Using Bayesian MCMC Models, s.3, pp.7-11 (PDF 17-21), sha256:3c01999f6c8a170dc412968658d4f7d673d637e74cb27d84b4173ea60532d2d1 — https://www.casact.org/sites/default/files/2021-02/08-Meyers.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 30, 2010), Ch.3 p.37 (PDF 43); Ch.8 p.132 (PDF 138); Ch.9 pp.153-154 (PDF 159-160); Ch.14 pp.331-332 (PDF 337-338); Ch.15 pp.345-351 (PDF 351-357), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed., May 2016), Ch.3 p.37 (PDF 49); Ch.6 p.106 (PDF 118), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "ASOP No. 23, Data Quality (ASB, Doc. No. 185, Dec. 2016), §3.3 Review of Data, pp.3-4 (PDF 8-9), sha256:784c57a1379b189b234452dc7fe18d391ae86e7f5fb8815d14d35400eb3e7bdf — https://www.actuarialstandardsboard.org/wp-content/uploads/2017/01/asop023_185.pdf"
+    - "Friedland, Reserving for Reinsurance (CAS Study Note, Exam 7), Ch.3 pp.61-63 (PDF 63-65), sha256:6da495a26206ececf40a3c3fc8fb3db04556c940242f5bcffe2b21b7e4445ceb — https://www.casact.org/sites/default/files/2022-11/Exam7_Study_Note_Friedland.pdf"
+    - "CAS Exam 5 Fall 2016, sample answers and examiner's report, Q21, PDF pp.76-77, sha256:ca09c50a744a462ecef90f59e436daec7da51ede0493cd5ebadc65f761e826f7 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_f16-5.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Reasonableness Testing.md

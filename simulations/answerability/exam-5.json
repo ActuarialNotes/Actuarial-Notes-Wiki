@@ -12160,10 +12160,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Cape Cod Method",
-      "quote": "It comes from the data, not from judgment, so it responds to a change in the claim ratios that is in the data, as the development technique does.",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "It comes from the data, not from judgment, so it responds to a change in the claim ratios that is in the data, though less fully than the development technique does.",
+      "note": "Re-quoted from the page as corrected in fact-check run 2027-01-02T03:00Z/6066",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:00Z/6066"
      }
     },
     {
@@ -15326,10 +15326,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Large Loss",
-      "quote": "The size of claims relative to reinsurance retentions and limits.",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "The size of claims relative to reinsurance limits.",
+      "note": "Re-quoted from the page as corrected in fact-check run 2027-01-02T03:00Z/6066",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:00Z/6066"
      }
     },
     {
@@ -15342,6 +15342,15 @@
       {
        "page": "Large Loss",
        "quote": "for example at the $99$th percentile of claim sizes, or at a percentage of losses"
+      },
+      {
+       "page": "Large Loss",
+       "quote": "The threshold may vary by line of business, by region, between analyses and by the size of the book.",
+       "relocated": {
+        "from": "The threshold may vary by line of business, by region and by the size of the book.",
+        "similarity": 0.901,
+        "date": "2027-01-02"
+       }
       }
      ],
      "resolution": {
@@ -15447,10 +15456,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Incurred Losses",
-      "quote": "Both are net of the same recoveries, such as deductibles.",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "$$\\text{Reported Claims} = \\text{Paid Claims} + \\text{Case Outstanding}$$",
+      "note": "Re-quoted from the page as corrected in fact-check run 2027-01-02T03:00Z/6066",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:00Z/6066"
      }
     },
     {
@@ -15489,10 +15498,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Deductible Recovery",
-      "quote": "Paid claims count only actual payments, net of recoveries.",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "Paid claims count only actual payments, and the actuary needs to know whether the insurer records them net or gross of recoveries. A claim closed without payment adds nothing to paid claims, and case outstanding is not in them.",
+      "note": "Re-quoted from the page as corrected in fact-check run 2027-01-02T03:00Z/6066",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:00Z/6066"
      }
     },
     {
@@ -16799,11 +16808,11 @@
      ],
      "resolution": {
       "kind": "taught",
-      "page": "Chain Ladder Method",
-      "quote": "Testing the model checks that this factor, the slope of next-age claims on current claims, is significant, and that the factors show no trend or shift in level across accident years.",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "page": "Allocated Loss Adjustment Expense",
+      "quote": "In the **additive** version, each factor is the difference between the ratios at successive ages, and the projected ultimate ratio is the latest ratio plus the sum of the selected differences from its age to ultimate.",
+      "note": "Re-quoted from the page as corrected in fact-check run 2027-01-02T03:00Z/6066",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:00Z/6066"
      }
     },
     {
@@ -19118,10 +19127,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Cumulative Development Factor",
-      "quote": "The CDF is largest for the most recent, immature accident years and smallest for the oldest.…At a CDF of 4.00, a dollar of distortion on the diagonal, such as a single large claim or a change in case adequacy, becomes four dollars of ultimate claims.",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "Long-tail lines can have paid CDFs above 10.00 for the latest years, so their development projections are very sensitive.",
+      "note": "Re-quoted from the page as corrected in fact-check run 2027-01-02T03:00Z/6066",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:00Z/6066"
      }
     },
     {
@@ -23423,10 +23432,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Cape Cod Method",
-      "quote": "It comes from the data, not from judgment, so it responds to a change in the claim ratios that is in the data, as the development technique does.",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "It comes from the data, not from judgment, so it responds to a change in the claim ratios that is in the data, though less fully than the development technique does.",
+      "note": "Re-quoted from the page as corrected in fact-check run 2027-01-02T03:00Z/6066",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:00Z/6066"
      }
     }
    ]
@@ -28102,7 +28111,15 @@
        "page": "Claims Made Coverage",
        "quote": "An **extended reporting endorsement** (ERP, or \"tail coverage\") covers claims that occurred during the claims-made coverage period but are reported after the last policy expires"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Claims Made Coverage",
+      "quote": "An **extended reporting endorsement** (or \"tail coverage\") covers claims that occurred during the claims-made coverage period but are reported after the last policy expires.",
+      "note": "Re-quoted from the page as corrected in fact-check run 2027-01-02T03:00Z/6066",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:00Z/6066"
+     }
     },
     {
      "id": "r4",
@@ -29894,7 +29911,17 @@
      "statement": "De-trend a selected frequency (claim count) and a selected severity from the level of one year back to the earlier accident year by dividing by the respective annual trend factors for the years between them.",
      "concept": "Trending Claim Counts and Severity",
      "status": "missing",
-     "places": [],
+     "places": [
+      {
+       "page": "Frequency-Severity Method",
+       "quote": "A severity moves back one year by dividing it by one year's severity trend factor. A frequency moves back by dividing it by one year's claim count trend factor and reversing one year of change in the exposure base, such as payroll inflation or a rate change.",
+       "relocated": {
+        "from": "A severity moves back one year by dividing it by one year's severity trend factor. A frequency moves back by dividing it by one year's claim count trend factor and reversing one year of change in the exposure base, such as payroll inflation.",
+        "similarity": 0.966,
+        "date": "2027-01-02"
+       }
+      }
+     ],
      "resolution": {
       "kind": "taught",
       "page": "Frequency-Severity Method",
@@ -31305,10 +31332,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Unallocated Loss Adjustment Expenses ULAE",
-      "quote": "In a catastrophe-prone area, catastrophe years spike paid claims without matching ULAE, so the ratio swings with the catastrophe experience, and none of the dollar-based refinements removes that.",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "In a catastrophe-prone area, catastrophe years spike paid claims without matching ULAE, so the ratio swings with the catastrophe experience. The Kittel and generalized approaches also rely on paid claims, so they do not remove that.",
+      "note": "Re-quoted from the page as corrected in fact-check run 2027-01-02T03:00Z/6066",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:00Z/6066"
      }
     },
     {
@@ -31538,7 +31565,15 @@
        "page": "Long Tail Lines",
        "quote": "BF applies the development factor only to the *unreported* portion and anchors the rest on an a priori expectation, so a one-off reserve entry moves the answer by its own amount rather than by five times its amount."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Long Tail Lines",
+      "quote": "BF adds *expected unreported* claims, taken from the a priori expectation, to the actual reported claims, so a one-off reserve entry moves the answer by its own amount rather than by five times its amount.",
+      "note": "Re-quoted from the page as corrected in fact-check run 2027-01-02T03:00Z/6066",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:00Z/6066"
+     }
     },
     {
      "id": "r3",
@@ -31559,10 +31594,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Case Reserves",
-      "quote": "A large gap between the paid and reported projections is the usual sign.",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "Signs of a change include a large gap between the paid and reported projections, and average case outstanding growing faster than average paid claims.",
+      "note": "Re-quoted from the page as corrected in fact-check run 2027-01-02T03:00Z/6066",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:00Z/6066"
      }
     },
     {
@@ -34552,10 +34587,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Cape Cod Method",
-      "quote": "It comes from the data, not from judgment, so it responds to a change in the claim ratios that is in the data, as the development technique does.",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "The **Cape Cod Method**, or Stanard-Bühlmann method, is the [[Bornhuetter-Ferguson Method|Bornhuetter-Ferguson method]] with the expected claim ratio derived from the reported claims experience instead of selected by judgment.",
+      "note": "Re-quoted from the page as corrected in fact-check run 2027-01-02T03:00Z/6066",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:00Z/6066"
      }
     },
     {
@@ -34694,10 +34729,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Rate Level Change",
-      "quote": "When the expected claim ratio is stated at a common level that is not a given year's own, it is restated back to that year's level, by detrending and dividing by the reform factor.",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "When the expected claim ratio is stated at a common level that is not a given year's own, it is adjusted back to that year's rate level, inflationary level and legal environment, by multiplying it by the year's on-level factor and dividing it by the year's trend factor and reform factor.",
+      "note": "Re-quoted from the page as corrected in fact-check run 2027-01-02T03:00Z/6066",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:00Z/6066"
      }
     }
    ]
@@ -37797,10 +37832,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Calendar Year",
-      "quote": "A fall in case reserves during the year reduces the calendar year's reported losses, because the payments release reserves already held.",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "A fall in case reserves during the year reduces the calendar year's reported losses.",
+      "note": "Re-quoted from the page as corrected in fact-check run 2027-01-02T03:00Z/6066",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:00Z/6066"
      }
     },
     {
@@ -38148,10 +38183,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Rate Level Change",
-      "quote": "When the expected claim ratio is stated at a common level that is not a given year's own, it is restated back to that year's level, by detrending and dividing by the reform factor.",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "When the expected claim ratio is stated at a common level that is not a given year's own, it is adjusted back to that year's rate level, inflationary level and legal environment, by multiplying it by the year's on-level factor and dividing it by the year's trend factor and reform factor.",
+      "note": "Re-quoted from the page as corrected in fact-check run 2027-01-02T03:00Z/6066",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:00Z/6066"
      }
     },
     {
@@ -42973,10 +43008,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Severity Analysis",
-      "quote": "The reported development technique is now biased high, because its factors come from weaker reserves, while the paid technique is unaffected.",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "If case outstanding was strengthened, the reported development technique is biased high, because its factors come from weaker reserves, while the paid technique is unaffected.",
+      "note": "Re-quoted from the page as corrected in fact-check run 2027-01-02T03:00Z/6066",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:00Z/6066"
      }
     },
     {
@@ -49659,10 +49694,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Cape Cod Method",
-      "quote": "It comes from the data, not from judgment, so it responds to a change in the claim ratios that is in the data, as the development technique does.",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "The **Cape Cod Method**, or Stanard-Bühlmann method, is the [[Bornhuetter-Ferguson Method|Bornhuetter-Ferguson method]] with the expected claim ratio derived from the reported claims experience instead of selected by judgment.",
+      "note": "Re-quoted from the page as corrected in fact-check run 2027-01-02T03:00Z/6066",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:00Z/6066"
      }
     },
     {

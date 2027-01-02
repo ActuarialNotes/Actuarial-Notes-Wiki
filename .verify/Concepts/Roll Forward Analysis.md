@@ -52,3 +52,47 @@ created: 2026-10-31
 - checks_run: Examples recomputed before reading the answers: 10.0M + 2.5M − 3.2M + 0.4M = 9.7M, fall of 0.3M, 0.4/10.0 = 4%; development ratios 900/38,000 = 2.4%, 1,300/41,000 = 3.2%, 1,800/44,000 = 4.1%, 2,400/47,000 = 5.1% — all match. Definition and interim-valuation bullet against Friedland Ch.15 pp.350-351 ('many use "roll-forward" types of analyses to capture and compare actual claims with expected claims between complete, detailed analyses. In addition to measuring changes in claims for historical periods, the actuary must incorporate the effect of changes in the exposure for the current period'), which supports the split into prior-period change vs new-period exposure behind the identity. Favourable-development bullet against Ch.1 pp.4-5 (a redundant estimate 'may drive an insurer to increase rates unnecessarily'). Systematic-bias bullet against ASOP 43 §3.6.2 (assumptions with 'no known significant bias'). Links resolve.
 - sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ver. July 2010), Ch.1 pp.4-5, 9 fn.5 (PDF pp.10-11, 15); Ch.15 pp.350-351 (PDF pp.356-357), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf; ASOP No. 43, Property/Casualty Unpaid Claim Estimates (ASB, June 2007, Doc. No. 159), §3.6.2, p.6 (PDF p.11), sha256:776302c442cb8d3210fc41269d38caeec4c547da8159084b80fa2ac4ce949cce — https://www.actuarialstandardsboard.org/wp-content/uploads/2014/02/asop043_159.pdf; CAS Exam 5 Content Outline, Fall 2026, pp.3-6 (tasks A3, B16-B20; Complete Text References), sha256:fd8373ae9bbe7e56b93f99cee304c76c1d29a9d0dc7f07e6ed500bd647f41795 — https://www.casact.org/sites/default/files/2026-03/Exam_5_CO_2026_Fall.pdf
 - note: Verified against Friedland Ch.1 and Ch.15 and ASOP 43 §3.6.2. F-001 (minor, 'across the whole industry') fixed. F-002 (minor) open: the Schedule P Part 2 one-/two-year description is in no Exam 5 reading.
+
+## [F-003] The reason given for the fall in unpaid claims is incomplete
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- severity: nit
+- status: open
+- locus: first example, last line
+- claim: The unpaid claims fell $300,000 because payments exceeded the new accident year's claims.
+- evidence: By the page's own formula the change is incurred less paid: 2,900,000 - 3,200,000 = -300,000. Payments above the new accident year's 2,500,000 would not be enough on their own. With 2,700,000 paid, unpaid claims would have risen by 200,000.
+- source_rank: 5
+- proposed_action: Say payments exceeded the incurred claims.
+- applied: true
+- fingerprint: 1e7d8d60f0a3
+
+## [F-003/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- resolves: F-003
+- status: resolved
+- note: The line now says payments exceeded the incurred claims.
+
+## [F-002/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- resolves: F-002
+- status: resolved
+- note: The Schedule P sentence is no longer on the page.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Whole page read: roll forward between complete analyses, actual against expected and the exposure of the current period (Friedland p.351), quarterly analyses at very large companies and the uses of monitoring (p.351), testing a method against its history for bias (p.345), assumptions with no known significant bias (ASOP 43 §3.6.2), the outline's own pairing of roll forward with actual versus expected (B.3.8). Recomputed: incurred 2,900,000 and unpaid 9,700,000; 2,900,000 and 1,100,000; 2.4%, 3.2%, 4.1%, 5.1%.
+- sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.1 pp.4-5, 9 (PDF pp.10-11, 15); Ch.15 pp.345, 350-351 (PDF pp.351, 356-357), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf; ASOP No. 43, Property/Casualty Unpaid Claim Estimates (ASB, June 2007, Doc. No. 159), §3.6.2, p.6 (PDF p.11), sha256:776302c442cb8d3210fc41269d38caeec4c547da8159084b80fa2ac4ce949cce — https://www.actuarialstandardsboard.org/wp-content/uploads/2014/02/asop043_159.pdf; CAS Exam 5 Content Outline v.1, December 1, 2026 (April/May 2027 administration), task B.3.8, pp.3-5, sha256:870a25f62582a69a104daedc6d67c28710ee8e31e4d2f79f22c6186ad192d9eb — https://www.casact.org/sites/default/files/2026-03/Exam_5_CO_2026_Fall.pdf
+- note: One nit opened and fixed, and F-002 closed. Medium: Friedland names the roll forward without giving its arithmetic, so the unpaid claims identity and the three examples are the page's own. The outline at this address is now the April/May 2027 one.

@@ -1,15 +1,15 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:00b63e742ec6a195185a52ae0b47f20fb2f8c14b5d4d76359661ba1687c681eb
+  content_hash: sha256:40f6a8cea5c2b02be74fbf263778846d1145b732e1575ca68208c5ee5bbdc462
   sources:
-    - "ASOP No. 43, Property/Casualty Unpaid Claim Estimates (ASB, June 2007, Doc. No. 159), §§3.3, 3.6.1, 3.8, 4.1-4.2, pp.3-10 (PDF pp.8-15), sha256:776302c442cb8d3210fc41269d38caeec4c547da8159084b80fa2ac4ce949cce — https://www.actuarialstandardsboard.org/wp-content/uploads/2014/02/asop043_159.pdf"
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ver. July 2010), Ch.1 pp.4-5, 9-10 (PDF pp.10-11, 15-16); Ch.15 pp.350-351 (PDF pp.356-357), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
-    - "CAS Exam 5 Content Outline, Fall 2026, pp.3-6 (tasks A3, B16-B20; Complete Text References), sha256:fd8373ae9bbe7e56b93f99cee304c76c1d29a9d0dc7f07e6ed500bd647f41795 — https://www.casact.org/sites/default/files/2026-03/Exam_5_CO_2026_Fall.pdf"
-  open_findings: 1
+    - "ASOP No. 43, Property/Casualty Unpaid Claim Estimates (ASB, June 2007, updated for deviation language May 1, 2011, Doc. No. 159), §§3.3, 3.6.1, 3.8, 4.1-4.2, pp.3-10 (PDF 8-15), sha256:776302c442cb8d3210fc41269d38caeec4c547da8159084b80fa2ac4ce949cce — https://www.actuarialstandardsboard.org/wp-content/uploads/2014/02/asop043_159.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 30, 2010), Ch.1 pp.4-5, 9-10 (PDF 10-11, 15-16); Ch.15 pp.350-351 (PDF 356-357), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "CAS Exam 5 Content Outline v.1 (1 December 2026, effective April/May 2027), pp.3-6, task B.3.9, sha256:870a25f62582a69a104daedc6d67c28710ee8e31e4d2f79f22c6186ad192d9eb — https://www.casact.org/sites/default/files/2026-03/Exam_5_CO_2026_Fall.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Reserve Communication.md
 ---
@@ -53,4 +53,4 @@ An estimate may be presented as a point estimate, a range of estimates, a point 
 > - It gives the central estimate as the number, identified as an actuarial central estimate.
 > - It discloses the range with its basis, a range of estimates each reasonable on its own.
 > - It names the significant risks behind the range, such as the tail factor or the severity trend, so management knows which assumptions could move the result.
-> - The range is $\$6.5$M above the central estimate and $\$4.5$M below it, so the upside risk to the liability is larger than the downside, which bears on how much capital to hold.
+> - The range runs from $\$4.5$M below the central estimate to $\$6.5$M above it. It is a range of reasonable estimates, not a confidence interval for the outcome.

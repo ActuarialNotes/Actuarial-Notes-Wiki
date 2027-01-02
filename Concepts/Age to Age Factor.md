@@ -1,12 +1,15 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
   content_hash: sha256:a2336afcf68404762f9c3c736333cf3ff0d9b6ddd38d2f6cd37e752786c95bff
   sources:
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch.11 Frequency-Severity Techniques, PDF pp.202-205 (printed 196-199): Auto Collision Insurer half-year example, seasonality in closed counts, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.7 pp.84-91 (PDF pp.90-97); Ch.9 p.156 (PDF p.162); Ch.11 pp.196-199 (PDF pp.202-205): half-year collision example and seasonality, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Venter, Testing the Assumptions of Age-to-Age Factors (PCAS 1998), pp.809-811 (PDF pp.3-5), pp.830-832 (PDF pp.24-26), sha256:58523222aa33f1b8c82455818e8c2da1b8f24aee7d83badf8c88d2f71a638dcb — https://www.casact.org/sites/default/files/database/proceed_proceed98_980807.pdf"
+    - "Clark, LDF Curve-Fitting and Stochastic Reserving (CAS Forum, Fall 2003), p.46 (PDF p.6), sha256:1db0baa8ca6aef6711e6483601de5be6e180f016b1110a7fb0e49765c0953b9e — https://www.casact.org/sites/default/files/2021-03/7_Clark.pdf"
+    - "CAS Exam 7 Spring 2019, sample answers and examiner's report, Q8 (PDF pp.58-59), sha256:f6c6d52b71498f5c65eae5da824d1f74f31bf531f5059dcc64f0bfcf7c4b8416 — https://www.casact.org/sites/default/files/2021-03/19-7_0.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Age to Age Factor.md

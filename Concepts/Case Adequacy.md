@@ -1,20 +1,23 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:61c4e6c987ee06237cd7aea88e7973a76921e83938f212e8258a8883e00d0fc2
+  content_hash: sha256:28cb6c9941e502781fd5a72a0ab5bac9677bb11ba4d3e86a972d6ddd4e936883
   sources:
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch.6 Development Triangle as a Diagnostic Tool, PDF pp.78, 82 (printed 72, 76): settlement emphasis, less complicated claims close quickest, average case outstanding vs mix of claims, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
-  open_findings: 2
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.6 pp.68, 72-76 (PDF pp.74, 78-82): paid-to-reported ratio, average case outstanding, settlement of less complicated claims, mix of open claims; Ch.7 pp.96-97, 101-102, 124 (PDF pp.102-103, 107-108, 130); Ch.9 pp.158-159 (PDF pp.164-165); Ch.10 p.178 (PDF p.184); Ch.11 p.212 (PDF p.218); Ch.13 pp.285-288 (PDF pp.291-294); Ch.15 p.349 (PDF p.355), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "CAS Exam 5 Spring 2019 — sample answers and examiner's report, Q14, pp.67-68 (average case outstanding rising with average reported claims on trend), sha256:528ef0f6936b8ab1fbd373dde3fb2b3d065aeb0cd04cc443b136c052195d79c6 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_sp19-5.pdf"
+    - "CAS Exam 7 Spring 2018 — sample answers and examiner's report, Q15 part a, PDF p.82 (increased claims staffing), sha256:b5f6e6454919cfb04da8295ac4a70c89af58e770707daa4faf575bdca8a4fa6b — https://www.casact.org/sites/default/files/2021-03/18-7_0.pdf"
+    - "CAS Exam 7 Spring 2019 — sample answers and examiner's report, Q7, PDF pp.55-57 (case reserve strengthening and residuals), sha256:f6c6d52b71498f5c65eae5da824d1f74f31bf531f5059dcc64f0bfcf7c4b8416 — https://www.casact.org/sites/default/files/2021-03/19-7_0.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Case Adequacy.md
 ---
 
 ![[Media/Figures/Case_Adequacy.svg|340]]
 
-**Case Adequacy** is how close an insurer's case outstanding is to the amount its reported claims will eventually settle for. The reported [[Chain Ladder Method|development technique]] assumes that case adequacy is stable over time, apart from inflation, so a change in it is one of the two distortions of the development technique, the [[Settlement Rate|settlement rate]] being the other. The diagnostic is the average case outstanding, the case outstanding per open claim, which for an accident year at an age is
+**Case Adequacy** is how close an insurer's case outstanding is to the amount its reported claims will eventually settle for. The reported [[Chain Ladder Method|development technique]] assumes that case adequacy is stable over time, apart from inflation, so a change in it distorts that technique, as a change in the [[Settlement Rate|settlement rate]] distorts the paid development technique. The diagnostic is the average case outstanding, the case outstanding per open claim, which for an accident year at an age is
 
 > $$\text{Average Case Outstanding} = \frac{\text{Reported Claims} - \text{Paid Claims}}{\text{Reported Counts} - \text{Closed Counts}}$$
 

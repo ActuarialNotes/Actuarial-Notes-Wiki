@@ -179,3 +179,38 @@ created: 2026-09-13
 - checks_run: Added inuring sentence vs study note PDF 22 ('inure to the benefit of') and PDF 76 (XS per occurrence removed first, then QS, stop-loss 'typically apply after all other reinsurance'); ratemaking treatments re-read in Werner PDF 111/149; net <= gross and net tail no larger than gross vs Friedland PDF 337; functions and sources of reinsurers spot-checked in NAMIC slides 6, 15. Examples recomputed (2,000/3,000; 1,700/3,300; 1.667 and 11.333; 250 vs 1,700, -85%).
 - sources_checked: Friedland, Reserving for Reinsurance (CAS Study Note — Exam 7), PDF pp.22, 24, 74-76, sha256:6da495a26206ececf40a3c3fc8fb3db04556c940242f5bcffe2b21b7e4445ceb — https://www.casact.org/sites/default/files/2022-11/Exam7_Study_Note_Friedland.pdf; Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, 2010), Ch.14 pp.330-331 (PDF 336-337), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf; Werner & Modlin, Basic Ratemaking (CAS, 5th ed. 2016), Ch.6 p.99 (PDF 111), Ch.7 p.137 (PDF 149), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Myers, Reinsurance Overview (NAMIC, 2017), slides pp.6, 15, sha256:c8c7fe0c3bbd0f5d327147142f007ff9d13af260c71da725eb9973a0700121a4 — https://www.namic.org/pdf/reinsuranceRe/17dbc_ReinsuranceOverview.pdf
 - note: Addition checks against the reinsurance study note; no open findings.
+
+## [F-007] Gross losses include assumed business
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- severity: minor
+- status: open
+- locus: definitions under the net loss formula
+- claim: Gross Losses are the cedant's direct losses before reinsurance. Net premium is likewise the direct premium less the ceded premium.
+- evidence: Friedland, Reserving for Reinsurance, p.7 (PDF p.9), for a primary insurer: 'Gross experience refers to the sum of direct and assumed business' and 'Net experience is equal to gross less ceded experience'. Friedland, Estimating Unpaid Claims, Ch.14 p.330 (PDF p.336), also has 'gross (i.e., direct and assumed)'. The page left out assumed business.
+- source_rank: 2
+- proposed_action: Say 'direct and assumed losses', and 'gross premium' in the sentence on net premium.
+- applied: true
+- fingerprint: e6516494a4f8
+
+## [F-007/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- resolves: F-007
+- status: resolved
+- note: Changed on the page as proposed.
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Quota share, surplus share and excess of loss formulas and contract types compared with the study note pp.13-20; gross, ceded and net with Friedland Ch.14; net cost of reinsurance with Werner & Modlin pp.99, 137 and B-8. Recomputed: 2.0M and 3.0M, 1.7M and 3.3M, 214,575, 15.68, 1.667, 11.33 and 250,000. Links and LaTeX checked.
+- sources_checked: Friedland, Reserving for Reinsurance (CAS Study Note, Exam 7), PDF pp.9-25, 74-76, sha256:6da495a26206ececf40a3c3fc8fb3db04556c940242f5bcffe2b21b7e4445ceb — https://www.casact.org/sites/default/files/2022-11/Exam7_Study_Note_Friedland.pdf; Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 30, 2010), Ch.14 pp.330-331 (PDF 336-337), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf; Werner & Modlin, Basic Ratemaking (CAS, 5th ed., May 2016), Ch.6 p.99 (PDF 111), Ch.7 p.137 (PDF 149), App. B p.B-8 (PDF 366), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Myers, Reinsurance Overview (NAMIC, 2017), slides pp.6, 15, sha256:c8c7fe0c3bbd0f5d327147142f007ff9d13af260c71da725eb9973a0700121a4 — https://www.namic.org/pdf/reinsuranceRe/17dbc_ReinsuranceOverview.pdf
+- note: The Myers slides could not be reopened (the site refused the request); the citation is carried from the earlier check. The sentences on tail value at risk and the cost of capital agree with the arithmetic but were not compared with a published source.

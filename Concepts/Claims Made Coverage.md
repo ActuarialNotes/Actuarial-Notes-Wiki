@@ -1,13 +1,13 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-09
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:ed3608fae4635f94626e11878aa1d441d0b7d0c820fa50d895cdea2ef9e9817b
+  content_hash: sha256:bb55e0c35d0c520374df69df27c810b79d6878d5774734b2f4c2cd1bebcd9228
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.16 pp.312-321 (PDF pp.324-333); Ch.2 p.26 (PDF p.38), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ed. 2010), Ch.3 pp.42-43 (PDF pp.48-49), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.2 p.26 (PDF p.38); Ch.16 pp.312-321 (PDF pp.324-333), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.3 pp.38, 42-43 (PDF pp.44, 48-49); Ch.12 p.265 (PDF p.271), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Claims Made Coverage.md
@@ -116,7 +116,7 @@ A first claims-made policy, with its retroactive date at its inception, covers o
 
 Switching from an occurrence policy to a claims-made policy with no retroactive date creates an overlap. A loss that occurred under the last occurrence policy and is reported under the claims-made policy would be covered by both. To give complete coverage without overlap, the retroactive date should be coordinated with the expiration of the last occurrence policy.
 
-Switching from claims-made to occurrence creates a gap. A loss that occurred during the claims-made period and is reported after the last claims-made policy expires is covered by neither. An **extended reporting endorsement** (ERP, or "tail coverage") covers claims that occurred during the claims-made coverage period but are reported after the last policy expires. A retiring physician needs one for the same reason. For a switch to occurrence coverage at the start of year $Y$, the tail covers
+Switching from claims-made to occurrence creates a gap. A loss that occurred during the claims-made period and is reported after the last claims-made policy expires is covered by neither. An **extended reporting endorsement** (or "tail coverage") covers claims that occurred during the claims-made coverage period but are reported after the last policy expires. A retiring physician needs one for the same reason. For a switch to occurrence coverage at the start of year $Y$, the tail covers
 
 > $$\text{Tail}(Y) = \sum_{j=0}^{N-1} \sum_{i=j+1}^{N} L(Y + j, i)$$
 

@@ -47,3 +47,38 @@ created: 2026-09-13
 - checks_run: Trigger and retroactive date against Werner p.318; extended reporting against Werner Ch.2 p.26 and Ch.16 pp.319-321, with the unsourced 'prior acts (nose)' sentence replaced by Werner's retro-date coordination on switching from occurrence; no pure IBNR (P4); report-year aggregation (Werner p.314 row vs diagonal; Friedland pp.42-43, report-year data measures known claims only) — unsourced 'losses and premium match exactly' removed; step factors p.318; five principles pp.315-317; history and lines (Werner p.312; Friedland p.42 lists med mal, products, E&O, D&O) — 'lawyers' and architects'' removed. Example 1 checked date by date; example (c) note tied to Werner's retro-date coordination. Example 2 recomputed: 0.25/0.60/0.85/1.00 x 20,000; trend remark rewritten to Principle 1 and Werner's report-year trend logic.
 - sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.16 pp.312-321 (PDF pp.324-333); Ch.2 p.26 (PDF p.38), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ed. 2010), Ch.3 pp.42-43 (PDF pp.48-49), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf
 - note: Major finding fixed. Medium: the examples are vault-authored.
+
+## [F-002] ERP does not abbreviate 'extended reporting endorsement'
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- severity: nit
+- status: open
+- locus: section 'Switching between claims-made and occurrence', paragraph 2
+- claim: An extended reporting endorsement is abbreviated ERP.
+- evidence: Werner & Modlin Ch.16 p.319 (PDF p.331) calls it 'an extended reporting endorsement (or tail coverage)' and gives no abbreviation. The letters do not match the name.
+- source_rank: 2
+- proposed_action: Delete 'ERP'.
+- applied: true
+- fingerprint: b10a43633ec6
+
+## [F-002/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- resolves: F-002
+- status: resolved
+- note: 'ERP' is deleted, leaving the book's wording.
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Trigger and retroactive date against Werner & Modlin pp.312, 318; row and diagonal sums against p.313; the five principles word for word against p.314 and their explanations against pp.315-317; step factors against pp.318-319; overlap, gap and tail against pp.317-320, with the tail formula checked against the description of the gap on pp.319-320. Recomputed: the four coverage cases; 1,050.00 and 1,160.39 (Table 16.3); 1,070.00, 1.9%, 1,230.66 and 6.1% (Table 16.4); step factors 25%, 60%, 85%, 100% and their costs; tail 840.00 + 661.50 + 463.05 + 243.10 = 2,207.65.
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.2 p.26 (PDF p.38); Ch.16 pp.312-321 (PDF pp.324-333), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.3 pp.38, 42-43 (PDF pp.44, 48-49); Ch.12 p.265 (PDF p.271), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf
+- note: One nit opened, fixed and closed. Medium: the step factor and tail examples and the negative trend remark are the page's own. Both earlier sources were reopened.

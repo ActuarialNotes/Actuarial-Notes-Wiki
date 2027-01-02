@@ -1,13 +1,13 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:84383f71ab7939a4d575214326e11cad81a9bf3902afe9d1e90ddf4e963d9e1f
+  content_hash: sha256:c7c7d194692cffa6a53d51565fda7b7fbb3575ad720fe917a504f5b0c7f6ffca
   sources:
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, 2010), Ch.5 p.61 (PDF 67); Ch.11 p.196 (PDF 202), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
-  open_findings: 1
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.3 pp.42-43 (PDF pp.48-49); Ch.5 pp.60-62 (PDF pp.66-68); Ch.6 pp.69-76 (PDF pp.75-82); Ch.11 pp.195-199, 206 (PDF pp.201-205, 212); Ch.13 p.288 (PDF p.294); Ch.17 p.389 (PDF p.395), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Claim Count Triangle.md
 ---
@@ -59,4 +59,4 @@ Reported counts can develop downward. When reported counts exclude claims closed
 
 ## Pure IBNR and development on known claims
 
-Counts split the broad IBNR into its two parts. The unreported claim counts, ultimate less reported, valued at an expected severity, are the pure IBNR. The rest of the IBNR is IBNER, the development on claims already reported. Dollar triangles alone cannot separate them.
+Counts split the broad IBNR into its two parts. The unreported claim counts, ultimate less reported, valued at an expected severity, are the pure IBNR. The rest of the IBNR is IBNER, the development on claims already reported.

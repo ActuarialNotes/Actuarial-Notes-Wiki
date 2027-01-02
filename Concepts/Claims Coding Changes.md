@@ -1,12 +1,13 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
   content_hash: sha256:a4053886bea535d1305db5039a3f57a0e0cb2d3afa9b3b5030a82d1c4b56d111
   sources:
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch. 4 pp. 46 (claims Qs 7-9: claimant vs accident, per coverage, reopened claims), 48 (data-processing Q5 coding procedures, Q10 claimant vs occurrence); Ch. 6 pp. 74, 76 (reopened, CNP, consistent claim-count definitions); Ch. 13 p. 283 (exposures instead of counts after a change in claim definition), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 30, 2010), Ch.4 pp.46, 48 (PDF 52, 54); Ch.6 pp.70-71, 73-76 (PDF 76-77, 79-82); Ch.11 p.213 (PDF 219); Ch.13 p.283 (PDF 289), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "CAS Exam 5 Content Outline v.1 (1 December 2026, effective April/May 2027), pp.3-6, task B.3.1, sha256:870a25f62582a69a104daedc6d67c28710ee8e31e4d2f79f22c6186ad192d9eb — https://www.casact.org/sites/default/files/2026-03/Exam_5_CO_2026_Fall.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Claims Coding Changes.md

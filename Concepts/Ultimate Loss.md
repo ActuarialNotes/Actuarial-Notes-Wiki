@@ -1,12 +1,12 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e3a633de1755d1b2654f32a8ffe361350a3e33268c87c1c41fb6645c952b87c6
+  content_hash: sha256:31f0ba9dde14c866ce4bb710fba5869f0c0a6f65ce1733196a87e57b2bf9ac90
   sources:
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 30 2010), Ch.1 p.15 (PDF 21); Part 3 intro pp.79-80 (PDF 85-86); Ch.7-10 mechanics; Ch.15 p.345 (PDF 351), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.1 p.15 (PDF p.21); Part 3 introduction pp.79-80 (PDF pp.85-86); Ch.7 pp.90-97, 101-102 (PDF pp.96-103, 107-108); Ch.9 pp.153-156 (PDF pp.159-162); Ch.11 pp.194, 199 (PDF pp.200, 205); Ch.15 pp.345-351 (PDF pp.351-357), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Ultimate Loss.md
@@ -51,7 +51,7 @@ Between full analyses, actual claim emergence is compared with expected emergenc
 - $\text{Ultimate Claims}$ are the ultimates selected at the prior valuation, and $\text{Reported Claims}$ the reported claims then.
 - $\text{Percent Reported}$ is $1/\text{CDF}$ at the prior age, and $\text{New Percent Reported}$ is $1/\text{CDF}$ at the age one period later.
 
-Actual emergence above expected suggests the factors and ultimates were understated, and below expected that they were overstated. The response depends on the cause. A real change in the losses, such as a deteriorating claim ratio, a catastrophe or an unexpected large claim, calls for a higher ultimate. A faster reporting or a strengthening of case reserves calls instead for revised factors or a [[Berquist-Sherman Method|Berquist-Sherman]] adjustment, and reported emergence with paid in line points to the case reserves. When emergence is consistent with expected, especially on reported claims, the selection need not change. Revised ultimates come from the revised CDFs applied to the latest reported claims and are never below them. An ultimate that rises at every valuation is systematically low: the factors or tail are too small, the a priori too optimistic, or a calendar-year change is hitting every open year, and management is asked about operational changes that could explain it.
+Actual emergence above expected suggests the factors and ultimates were understated, and below expected that they were overstated. The response depends on the cause. A real change in the losses, such as a deteriorating claim ratio, a catastrophe or an unexpected large claim, calls for a higher ultimate. A faster reporting or a strengthening of case reserves calls instead for revised factors or a [[Berquist-Sherman Method|Berquist-Sherman]] adjustment, and reported emergence with paid in line points to the case reserves. When emergence is consistent with expected, especially on reported claims, the selection need not change. Revised ultimates come from the revised CDFs applied to the latest reported claims. An ultimate that rises at every valuation is systematically low: the factors or tail are too small, the a priori too optimistic, or a calendar-year change is hitting every open year, and management is asked about operational changes that could explain it.
 
 > [!example]- What are the expected reported claims in the year? {Example}
 > At the last year-end AY 2023's selected ultimate was $\$2{,}798$ thousand, with $\$2{,}463$ thousand reported and 88.0% reported. A year later it should be 99.9% reported.

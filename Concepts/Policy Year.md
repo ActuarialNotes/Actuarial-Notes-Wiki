@@ -1,13 +1,13 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-09-13
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:0791afa6132e2c54c1a402c4a0990383e9bae8d2a786943d574377b3c031ec47
+  content_hash: sha256:da9c16eec2bd0e2b63c4764c557d7bd1c4f91c13df7dd0c6bd595cb5b7a17d21
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 3 p.43 (PDF p.55), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf"
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ed. 2010), Ch. 3 pp.41-42 (PDF pp.47-48), and Ch. 13 p.283 (PDF p.289), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/database/studynotes_friedland_estimating.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.3 p.43 (PDF p.55); Ch.4 pp.53-56 (PDF pp.65-68); Ch.5 p.69 (PDF p.81); Ch.6 pp.91-93, 103-105 (PDF pp.103-105, 115-117), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.3 pp.38, 41-42 (PDF pp.44, 47-48); Ch.13 p.283 (PDF p.289), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Policy Year.md
@@ -46,7 +46,7 @@ A change that applies to policies written after a date appears in the policy yea
 
 ## Disadvantages of policy year aggregation
 
-A policy year takes the longest to mature. Its premium and exposures are not fixed until every policy written in the year has expired, which for annual policies is 24 months after the policy year starts. Its claims occur over about 24 months, so they take longer to be reported, and its ultimate losses take longer to estimate reliably than an accident year's. Policy year data can also make it hard to isolate the effect of a single large event, such as a catastrophe or a major court ruling, which falls across two policy years.
+A policy year takes the longest to mature. Its premium and exposures are not fixed until every policy written in the year has expired, which for annual policies is 24 months after the policy year starts. Its claims occur over about 24 months, so they take longer to be reported, and its ultimate losses take longer to estimate reliably than an accident year's. Policy year data can also make it hard to isolate the effect of a single large event, such as a catastrophe or a major court ruling, which can fall across two policy years.
 
 At early maturities a policy year is only partly earned, so its age-to-age factors are large and a [[Chain Ladder Method|chain ladder]] projection is highly leveraged. A small fluctuation in the few losses reported is multiplied by a large $\text{CDF}$.
 

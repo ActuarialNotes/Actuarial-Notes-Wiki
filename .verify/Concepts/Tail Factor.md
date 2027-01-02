@@ -100,3 +100,47 @@ created: 2026-10-31
 - checks_run: independent recomputation of both examples (2,060,000/2,100,000, 40,000, 67%, 400,000; excess ratios 0.70/0.714/0.70, remaining excess 0.0327, product ≈1.033); formula against Step 6; selection approaches against PDF p.96; full-text search for 'Bondy' and 'inverse power'
 - sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch.7 Step 5-6, PDF pp.95-97 (printed 89-91): tail factor approaches, Thorne on tail leverage, CDF at the last age = tail, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf
 - note: Formula corrected to Friedland's Step 6; two source-backed edits to the methods list; Bondy method left open as unsourced in this reading.
+
+## [F-005] A report year triangle is given as an example that needs no tail
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- severity: minor
+- status: open
+- locus: paragraph before the first example, last sentence
+- claim: A triangle whose data have stopped developing, such as a report year triangle with no claims reported after its last age, needs no tail.
+- evidence: Friedland Ch.3 pp.42-43 (PDF pp.48-49): in report year data the number of claims is fixed at the close of the year, and the techniques 'only measure development on known claims'. No later reports stops the counts developing, but the dollars keep developing until the known claims settle, so a report year dollar triangle can still need a tail.
+- source_rank: 2
+- proposed_action: Delete the report year example.
+- applied: true
+- fingerprint: 5bbb11388402
+
+## [F-005/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- resolves: F-005
+- status: resolved
+- note: The example is deleted. The sentence now says only that a triangle whose data have stopped developing needs no tail.
+
+## [F-004/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- resolves: F-004
+- status: resolved
+- note: The Bondy method and its example are no longer on the page.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Whole page read: when a tail is needed, more than fifteen years to settle for some long-tail claims (p.89), disproportionate leverage and the three approaches with the condition on the reported-to-paid ratio (p.90), the CDF at the last age as the tail (p.91). Recomputed: 2,060,000 and 2,100,000, IBNR 60,000 and 100,000; excess ratios 0.70, 0.71, 0.70 and the product of 1 + 0.014 x 0.70^k, 1.0331; paid tail 1.002, as Friedland selects for U.S. Industry Auto.
+- sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.3 pp.42-43 (PDF pp.48-49); Ch.7 Steps 5-6, pp.89-91 (PDF pp.95-97), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf
+- note: One minor finding opened and fixed, and F-004 closed. Medium: the examples are the page's own, and 'often the largest single judgment' goes a little beyond Friedland, who says the tail can have disproportionate leverage.

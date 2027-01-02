@@ -78,3 +78,56 @@ created: 2026-10-31
 - checks_run: settlement-rate bullet diffed against p.72 ('insurers are able to close the less complicated and less expensive claims the quickest') and p.76 ('If smaller claims are settling more quickly, we are then left with only the more complex and more expensive claims ... would lead to an increase down the columns in the average case outstanding ... determine how much ... is truly due to a systemic change ... and how much is due to a different mix of claims'); closed-to-reported diagnostic p.72; rest of page unchanged since this morning's pass
 - sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch.6 Development Triangle as a Diagnostic Tool, PDF pp.78, 82 (printed 72, 76): settlement emphasis, less complicated claims close quickest, average case outstanding vs mix of claims, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf
 - note: New bullet agrees with Friedland Ch.6. Prior minor findings F-002 (adequacy-ratio formula unsourced) and F-003 (example percentages) remain open.
+
+## [F-002/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- resolves: F-002
+- status: resolved
+- note: The adequacy ratio formula is no longer on the page.
+
+## [F-003/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- resolves: F-003
+- status: resolved
+- note: The size range and the '60% lighter' phrase are no longer on the page. The example now states the jumps as 65% and 67%, which recompute.
+
+## [F-004] Case adequacy and settlement rate are called the two distortions of the development technique
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- severity: minor
+- status: open
+- locus: first paragraph, second sentence
+- claim: so a change in it is one of the two distortions of the development technique, the settlement rate being the other.
+- evidence: Friedland Ch.7 p.97 (PDF p.103) names more: stable case adequacy is a primary assumption of the reported method and a stable settlement rate of the paid method, and 'These methods also assume that the type of claim has not changed during the period and the claim reporting lags ... have not changed'. Page 96 (PDF p.102) adds deductibles, reinsurance limits and tort reform.
+- source_rank: 2
+- proposed_action: Say which version of the technique each change distorts, without counting them as the only two.
+- applied: true
+- fingerprint: a9326113a85f
+
+## [F-004/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- resolves: F-004
+- status: resolved
+- note: Now reads 'so a change in it distorts that technique, as a change in the settlement rate distorts the paid development technique' (Friedland p.97).
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Whole page: average case outstanding (p.72), comparison down the column (pp.75-76), severity trend from average paid claims (p.286), table of effects against p.349 (true IBNR 253; reported development 501, reported BF 458, Cape Cod 470, paid and expected claims 253), overstatement largest for the youngest year (Exhibit III Sheet 11: 141,659 at 12 months down to 13,589 at 48), settlement rate check (pp.72, 76), case adjustment (p.286); steady average reported claims with rising case outstanding against the Spring 2019 Q14 sample answers; staffing and residuals against Exam 7 Spring 2018 Q15 and Spring 2019 Q7. Recomputed: 65%, 67%; 6,349, 1,269,800, 2,269,800.
+- sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.6 pp.68, 72-76 (PDF pp.74, 78-82): paid-to-reported ratio, average case outstanding, settlement of less complicated claims, mix of open claims; Ch.7 pp.96-97, 101-102, 124 (PDF pp.102-103, 107-108, 130); Ch.9 pp.158-159 (PDF pp.164-165); Ch.10 p.178 (PDF p.184); Ch.11 p.212 (PDF p.218); Ch.13 pp.285-288 (PDF pp.291-294); Ch.15 p.349 (PDF p.355), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf; CAS Exam 5 Spring 2019 — sample answers and examiner's report, Q14, pp.67-68 (average case outstanding rising with average reported claims on trend), sha256:528ef0f6936b8ab1fbd373dde3fb2b3d065aeb0cd04cc443b136c052195d79c6 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_sp19-5.pdf; CAS Exam 7 Spring 2018 — sample answers and examiner's report, Q15 part a, PDF p.82 (increased claims staffing), sha256:b5f6e6454919cfb04da8295ac4a70c89af58e770707daa4faf575bdca8a4fa6b — https://www.casact.org/sites/default/files/2021-03/18-7_0.pdf; CAS Exam 7 Spring 2019 — sample answers and examiner's report, Q7, PDF pp.55-57 (case reserve strengthening and residuals), sha256:f6c6d52b71498f5c65eae5da824d1f74f31bf531f5059dcc64f0bfcf7c4b8416 — https://www.casact.org/sites/default/files/2021-03/19-7_0.pdf
+- note: One minor corrected; two older minors closed because their text has gone. Medium because the examples and the paragraph on excess layers, merged companies and benchmark factors are the page's own reasoning, not found in a source read here.

@@ -1,14 +1,15 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:5881295a684643bab6bc6e650dcafc167fa489e742600353488725d50f28a4e5
+  content_hash: sha256:f73fd3b5f836fe87c5b143abb4816fd674370f7247921b73735cfa26f41c9038
   sources:
-    - "Patrik, Reinsurance, Ch.7 of Foundations of Casualty Actuarial Science (4th ed., CAS 2001) — Exam 7's reading before Friedland (2022), printed pp.451-458 (PDF pp.109-116: CL and BF disadvantages; Stanard-Bühlmann method, earned risk pure premium net of commissions, brokerage and internal expenses, Formula 7.64, used-up premium, Table 7.65 and the accuracy comparison; Credibility IBNR, Formula 7.66), sha256:26f2fc8441b1a2f8b335a9bfc9e20f0c742fa340c4b7f6eff93376c3c340cf06 — https://www.casact.org/sites/default/files/database/studynotes_ch7.pdf"
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, 2010), Ch.10 Cape Cod Technique, PDF pp.180-185 (printed 174-179: Cape Cod = reported BF with the expected claim ratio from reported experience; used-up premium = EP x % reported; % reported = 1/CDF; not as appropriate as BF for thin or volatile data; on-level premium and trended claims required in theory; Scenario 3 case-strength overstatement), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
-    - "Gluck, Balancing Development and Trend in Loss Reserve Analysis (PCAS LXXXIV, 1997), printed pp.482, 494-496 (PDF pp.1, 13-15: Generalized Cape Cod; Cape Cod gives excessive weight to out-of-date results; decay weight D^|i-j| decreases with the trending period, so each year of origin gets its own drifting expected pure premium, eq. 6.1), sha256:98aa10a8d79b378de986f403150d498778088c48a9d0d5f4f18689e664a9da1c — https://casact.org/sites/default/files/database/proceed_proceed97_97482.pdf"
+    - "Patrik, Reinsurance, Ch.7 of Foundations of Casualty Actuarial Science (4th ed., CAS 2001), printed pp.451-458 (PDF pp.109-116): Stanard-Bühlmann method, Formula 7.64, Table 7.65, credibility IBNR Formula 7.66, sha256:26f2fc8441b1a2f8b335a9bfc9e20f0c742fa340c4b7f6eff93376c3c340cf06 — https://www.casact.org/sites/default/files/database/studynotes_ch7.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.10 pp.174-179, 183 (PDF pp.180-185, 189): expected claim ratio from reported claims, used-up premium, thin data, on-level and trend, claim ratios restated to each year, scenarios 2-3, product mix; Ch.15 p.349 (PDF p.355), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Gluck, Balancing Development and Trend in Loss Reserve Analysis (PCAS LXXXIV, 1997), printed pp.482, 494-496 (PDF pp.1, 13-15): Generalized Cape Cod, decay weights, eq. 6.1, sha256:98aa10a8d79b378de986f403150d498778088c48a9d0d5f4f18689e664a9da1c — https://casact.org/sites/default/files/database/proceed_proceed97_97482.pdf"
+    - "Clark, LDF Curve-Fitting and Stochastic Reserving: A Maximum Likelihood Approach (CAS 2003 Reserves Call Paper Program), pp.50-55, 64-67 (PDF pp.10-15, 24-27): Cape Cod expected loss ratio, reserve formula, parameter counts, truncation, on-level premium, sha256:1db0baa8ca6aef6711e6483601de5be6e180f016b1110a7fb0e49765c0953b9e — https://www.casact.org/sites/default/files/2021-03/7_Clark.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Cape Cod Method.md
@@ -63,7 +64,7 @@ Where the history of rate changes or trend is not available, the method is often
 
 The key assumption is that unreported claims will develop based on expected claims, which are derived from the reported claims and earned premium. The two methods differ only in where the expected claims come from, so the comments on the Bornhuetter-Ferguson method apply to both. Reinsurers are among its most frequent users.
 
-- **The expected claim ratio is mechanical.** It comes from the data, not from judgment, so it responds to a change in the claim ratios that is in the data, as the development technique does. A change anticipated but not yet in the data, such as a coming severity increase, can be built into a Bornhuetter-Ferguson ratio and not into a Cape Cod one.
+- **The expected claim ratio is mechanical.** It comes from the data, not from judgment, so it responds to a change in the claim ratios that is in the data, though less fully than the development technique does. A change anticipated but not yet in the data, such as a coming severity increase, can be built into a Bornhuetter-Ferguson ratio and not into a Cape Cod one.
 - **One weighted ratio covers every year.** A Bornhuetter-Ferguson analysis can select different ratios for older and recent years. The Cape Cod method cannot. It assumes a single expected claim ratio across all years once they are on a common rate level. Gluck's [[Generalized Cape Cod Method|generalized Cape Cod method]] relaxes that assumption. It gives each year its own expected claim ratio, weighting the other years less the further they lie from it, because the claim ratio level can drift.
 - **It needs credible data.** With thin or volatile data, or very high attachment points with sparse experience, the derived ratio is unreliable and the Bornhuetter-Ferguson method with a benchmark ratio is more appropriate.
 - **It depends on the CDFs twice.** CDFs that are too high understate the used-up premium, which overstates the expected claim ratio, and they also overstate the percent unreported, so the IBNR is overstated. A strengthening of case reserves does both and also inflates the reported claims in the ratio's numerator.

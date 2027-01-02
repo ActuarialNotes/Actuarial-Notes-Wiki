@@ -1,12 +1,15 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:ae7a32fd2409511f80057c1ba4ec5bd89fb844882947a2ecc474ac0d064433e1
+  content_hash: sha256:233bccd584de0599be3e07f0823026a459a7979163962183f9a998f141c0f640
   sources:
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch. 4 pp. 44-47; Ch. 6 pp. 75-76; Ch. 7 p. 96; Ch. 11 p. 206 (disposal rate definition); Ch. 13 pp. 291-293 (B-S paid adjustment), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.4 pp.44-47 (PDF pp.50-53); Ch.6 pp.68-76 (PDF pp.74-82); Ch.7 pp.96-97 (PDF pp.102-103); Ch.11 pp.200, 206-213 (PDF pp.206, 212-219); Ch.13 pp.284, 288-290 (PDF pp.290, 294-296), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Venter, Testing the Assumptions of Age-to-Age Factors (PCAS 1998), pp.831-832 (PDF pp.25-26), sha256:58523222aa33f1b8c82455818e8c2da1b8f24aee7d83badf8c88d2f71a638dcb — https://www.casact.org/sites/default/files/database/proceed_proceed98_980807.pdf"
+    - "CAS Exam 7 Spring 2018, sample answers and examiner's report, Q9 (PDF pp.65-66), sha256:b5f6e6454919cfb04da8295ac4a70c89af58e770707daa4faf575bdca8a4fa6b — https://www.casact.org/sites/default/files/2021-03/18-7_0.pdf"
+    - "CAS Exam 5 Fall 2016, sample answers and examiner's report, Q20 (PDF pp.74-75), sha256:ca09c50a744a462ecef90f59e436daec7da51ede0493cd5ebadc65f761e826f7 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_f16-5.pdf"
   open_findings: 1
   open_critical: 0
   log: .verify/Concepts/Settlement Rate.md
@@ -35,7 +38,7 @@ When payments slow, the historical paid factors and the percentage unpaid derive
 > > [!answer]-
 > > - Claims at $24$ months are closing steadily faster, since the disposal rate rises down the column.
 > > - Accident year $2022$ has closed $63\%$ of its claims by $24$ months, so more of its ultimate is already paid than in the older years.
-> > - The historical $24$-month paid factors were built when only about $45\%$ to $52\%$ had closed, so applying them to $2022$ overstates its ultimate claims.
+> > - The historical $24$-month paid factors were built when only about $45\%$ to $58\%$ had closed, so applying them to $2022$ overstates its ultimate claims.
 > > - The actuary restates the paid triangle to the current settlement rate, or relies on the reported development technique, which this change does not distort.
 
 ## The Berquist-Sherman paid adjustment

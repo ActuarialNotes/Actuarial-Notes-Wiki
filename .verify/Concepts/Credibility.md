@@ -30,3 +30,62 @@ created: 2026-09-13
 - run_id: f2gb-2026-12-24
 - date: 2026-12-24
 - note: The new group insurance section was checked and is right. 5.3% and 61.2% agree. The table's ratings are general and there is no required scale, as the page says. Read against: CIA, study note, Experience rating on group health insurance, credibility section; CIA, predictive analytic models for group disability terminations, May 2019 (219060e). The page was already stale before that section was added, so the rest still needs its own check.
+
+## [F-001] A 25% difference on 75 claims is said to be well within random fluctuation
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- severity: minor
+- status: open
+- locus: Example 1, third bullet of the answer
+- claim: With 75 claims, a 1.25 indication is well within the range that random fluctuation alone could produce.
+- evidence: The example uses the 1,082 standard, which Werner & Modlin Ch.12 p.218 (PDF p.230) derive from claim counts with no variation in claim size: 1.645 standard deviations within 5% of the mean. On that basis 75 claims are within 1.645/sqrt(75) = 19% of the mean 90% of the time, so a 25% difference falls outside the range. Variation in claim size could widen it, but the example gives none.
+- source_rank: 2
+- proposed_action: Delete the bullet.
+- applied: true
+- fingerprint: 81465374687b
+
+## [F-001/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- resolves: F-001
+- status: resolved
+- note: The bullet is deleted. The credibility of 0.263 and the estimate of 1.066 do not depend on it.
+
+## [F-002] A single year is always said to have low credibility
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- severity: minor
+- status: open
+- locus: Paragraph before the first example
+- claim: Experience from few exposures or a single year has low credibility.
+- evidence: Werner & Modlin Ch.12 pp.218-219 (PDF pp.230-231) set credibility by the volume of claims: at 1,082 or more 'the measure of credibility (Z) is 1.00'. One year of a large book can reach that.
+- source_rank: 2
+- proposed_action: Delete 'or a single year'.
+- applied: true
+- fingerprint: a1d2854934cc
+
+## [F-002/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- resolves: F-002
+- status: resolved
+- note: The sentence now names only few exposures.
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Credibility-weighted estimate, square-root rule, Bühlmann Z = n/(n + k) with k = EPV/VHM, and the Bornhuetter-Ferguson weight 1/CDF. Recomputed 0.263, 1.066, 0.608, k = 625, 0.390, 933.3, 5.3% and 61.2%.
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.12 pp.216-222 (PDF pp.228-234), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.3 p.30 (PDF p.36); Ch.9 pp.153, 156 (PDF pp.159, 162), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf; Bailey & Simon, An Actuarial Note on the Credibility of Experience of a Single Private Passenger Car (PCAS 1959), pp.159-164 (PDF pp.1-6), sha256:3e44bb5b3d17e96aaae61b27b0d72889043c44feb049a3ca3444095101f456e2 — https://www.casact.org/sites/default/files/2021-03/8_Bailey_Simon.pdf; Couret & Venter, Using Multi-Dimensional Credibility to Estimate Class Frequency Vectors in Workers Compensation (ASTIN Bulletin 38(1), 2008), pp.75-83 (PDF pp.3-11), sha256:ce50d8a0fbc395621d29dd153836b0303a269d94697bb1932b5f334b47ebba18 — https://www.casact.org/sites/default/files/2021-03/8_Couret_Venter.pdf
+- note: Only the opening page of Bailey & Simon and of the cited pages of Couret & Venter was opened this time. The group insurance section was not reopened. It was checked against Canadian Institute of Actuaries documents on 2026-12-24.

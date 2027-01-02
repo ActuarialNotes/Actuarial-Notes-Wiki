@@ -1,14 +1,14 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:8764a78605ed4396796f4cfc342af66aba7e83a91103aa0a182892f1744709d0
+  content_hash: sha256:72c9212ad08eb81025ddd2ad7bb9d87700613ad58296aedd550e45f22cc3b92c
   sources:
-    - "Friedland, Reserving for Reinsurance (CAS Study Note — Exam 7), PDF pp.22, 24, 74-76, sha256:6da495a26206ececf40a3c3fc8fb3db04556c940242f5bcffe2b21b7e4445ceb — https://www.casact.org/sites/default/files/2022-11/Exam7_Study_Note_Friedland.pdf"
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, 2010), Ch.14 pp.330-331 (PDF 336-337), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. 2016), Ch.6 p.99 (PDF 111), Ch.7 p.137 (PDF 149), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Friedland, Reserving for Reinsurance (CAS Study Note, Exam 7), PDF pp.9-25, 74-76, sha256:6da495a26206ececf40a3c3fc8fb3db04556c940242f5bcffe2b21b7e4445ceb — https://www.casact.org/sites/default/files/2022-11/Exam7_Study_Note_Friedland.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 30, 2010), Ch.14 pp.330-331 (PDF 336-337), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed., May 2016), Ch.6 p.99 (PDF 111), Ch.7 p.137 (PDF 149), App. B p.B-8 (PDF 366), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Myers, Reinsurance Overview (NAMIC, 2017), slides pp.6, 15, sha256:c8c7fe0c3bbd0f5d327147142f007ff9d13af260c71da725eb9973a0700121a4 — https://www.namic.org/pdf/reinsuranceRe/17dbc_ReinsuranceOverview.pdf"
   open_findings: 0
   open_critical: 0
@@ -21,10 +21,10 @@ verification:
 
 > $$\text{Net Losses} = \text{Gross Losses} - \text{Ceded Losses}$$
 
-- $\text{Gross Losses}$ are the cedant's direct losses before reinsurance.
+- $\text{Gross Losses}$ are the cedant's direct and assumed losses before reinsurance.
 - $\text{Ceded Losses}$ are the losses the reinsurer pays, the reinsurance recoverables.
 
-Net premium is likewise the direct premium less the ceded premium. Comparing contracts by the lowest retained losses is the same as comparing them by the highest ceded losses.
+Net premium is likewise the gross premium less the ceded premium. Comparing contracts by the lowest retained losses is the same as comparing them by the highest ceded losses.
 
 ## Proportional reinsurance
 

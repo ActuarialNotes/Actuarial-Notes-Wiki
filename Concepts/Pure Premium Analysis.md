@@ -1,15 +1,14 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:22c58c396ea28b1cb79cefee0a71ff3ac6db19cc5879d6ccadec1b6844d8ad56
+  content_hash: sha256:2d4a3898ce8ce1cd4fdcb2021dd2eb059f9704a5a7a348a99fffa83ad4195843
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.7 p.139 and Ch.8 pp.145-149 (PDF pp.151, 157-161), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.9 pp.161, 165-166 (PDF pp.173, 177-178), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, v3 2010), Ch. 15 Evaluation of Techniques (PDF p.352), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
-  open_findings: 1
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.7 p.139 (PDF p.151); Ch.8 pp.145-149 (PDF pp.157-161); Ch.9 pp.161-168 (PDF pp.173-180); Ch.10 p.177 (PDF p.189), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.15 p.346 (PDF p.352), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Pure Premium Analysis.md
 ---
@@ -25,7 +24,7 @@ A **Pure Premium Analysis** compares the [[Pure Premium|pure premiums]] of the l
 - $\text{Losses}_i$ and $\text{LAE}_i$ are the level's projected ultimate losses and LAE, usually loss and ALAE only, since ULAE cannot be allocated by class.
 - $\text{Pure Premium}_{\text{base}}$ is the pure premium of the base level, whose relativity is $1.000$.
 
-The relativity rests on the assumption that every level has the same expense and profit provisions. Over several years, the experience pure premium is the sum of the years' projected ultimate losses divided by the sum of their earned exposures. Extraordinary and catastrophe losses, which can fall on one level, are usually replaced by an average expected figure. Companies often first divide each pure premium by the all-levels pure premium and then rebase, dividing each relativity by the base level's, so that current, indicated and competitors' relativities can be compared on the same basis.
+The relativity rests on the assumptions that every level has the same expense and profit provisions, and that all underwriting expenses are variable or the fixed expenses are handled through a separate fee. Over several years, the experience pure premium is the sum of the years' projected ultimate losses divided by the sum of their earned exposures. Extraordinary and catastrophe losses, which can fall on one level, are usually replaced by an average expected figure. Companies often first divide each pure premium by the all-levels pure premium and then rebase, dividing each relativity by the base level's, so that current, indicated and competitors' relativities can be compared on the same basis.
 
 > [!example]- A homeowners book has three territories. Territory 2 is the base. What are the indicated territory relativities? {Example}
 > The territories' experience is:

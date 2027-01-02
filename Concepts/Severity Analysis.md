@@ -1,14 +1,14 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:442d9b196432566058016242b6f41e257a58c0a39597f00bd5399b87b24fd00f
+  content_hash: sha256:3177e0e87da0182188493511c4edce32d7ed40e75199a029a041b60e6e5bfd46
   sources:
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Third Version, July 2010), Ch. 6 pp. 71, 76-82; Ch. 11 p. 210; Ch. 13 pp. 291-292 (PDF pages), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 6 p. 94 (PDF p. 106), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
-  open_findings: 1
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.6 pp.70-76 (PDF pp.76-82); Ch.11 pp.194, 206-210 (PDF pp.200, 212-216); Ch.13 pp.283-287 (PDF pp.289-293), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.1 p.8 (PDF p.20); Ch.6 pp.94, 109-112 (PDF pp.106, 121-124); App. A p.A-5 (PDF p.342), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Severity Analysis.md
 ---
@@ -61,7 +61,7 @@ The trend is selected from the changes in average paid severity, which no case r
 
 ## Severity as a reserving diagnostic
 
-Average case outstanding per open claim is the severity that tests [[Case Adequacy|case adequacy]]. A rise faster than the severity trend down the columns, on the latest diagonal at every age, is a strengthening of case outstanding. A rise in one accident year only is a change in that year's claims. Rising paid and reported severities down a column can come from larger claims closing faster or from stronger case outstanding, so they are read with the claim count triangles.
+Average case outstanding per open claim is the severity that tests [[Case Adequacy|case adequacy]]. A rise faster than the severity trend down the columns, on the latest diagonal at every age, is an indicator of possible strengthening of case outstanding. Faster settlement of smaller claims also raises the average, because it leaves only the more complex and more expensive claims open, so closed-to-reported claim counts and the trend in average paid claims are checked first. A rise in one accident year only is a change in that year's claims. Rising reported severities down a column can come from greater payments or from stronger case outstanding, so they are read with the claim count triangles.
 
 > [!example]- What has happened? {Example}
 > Average case outstanding per open claim is 9,000, 14,500 and 21,000 at 12, 24 and 36 months for accident year 2021, 9,300, 15,100 and 27,500 for 2022, 9,500 and 19,600 for 2023, and 12,400 at 12 months for 2024.
@@ -70,8 +70,8 @@ Average case outstanding per open claim is the severity that tests [[Case Adequa
 > > - At 12 months the averages rose 3.3% and 2.2% a year, then 30.5% for 2024.
 > > - At 24 months they rose 4.1%, then 29.8% for 2023.
 > > - At 36 months they rose 31.0% for 2022.
-> > - The jump sits on the latest diagonal at every age and is the same size, so case outstanding was strengthened during 2024.
-> > - The reported development technique is now biased high, because its factors come from weaker reserves, while the paid technique is unaffected.
+> > - The jump sits on the latest diagonal at every age and is the same size, which indicates possible strengthening of case outstanding during 2024. Faster settlement of small claims could also raise the average, so it is ruled out first.
+> > - If case outstanding was strengthened, the reported development technique is biased high, because its factors come from weaker reserves, while the paid technique is unaffected.
 > > - The [[Berquist-Sherman Method|Berquist-Sherman]] adjustment restates the historical average case outstanding by detrending the latest diagonal at the selected severity trend, and the reported triangle is rebuilt from it.
 
 Severity analysis is the basis of the [[Frequency-Severity Method|frequency-severity techniques]], which project ultimate claim counts and ultimate severities separately and multiply them.

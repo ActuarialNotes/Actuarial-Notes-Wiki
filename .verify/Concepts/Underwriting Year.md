@@ -119,3 +119,14 @@ created: 2026-09-13
 - checks_run: Re-verified the lines changed since the 2026-09-13 pass (commit 2276b9a0): inception wording, the risks-attaching three-calendar-year / 36-month window and its dates (12/31/2024 treaty: policies to 12/30/2025, accidents to 12/29/2026) all match Reserving for Reinsurance printed p.36 (PDF p.38), which gives the same example for 2020. Whole page re-read against both Friedland texts; both examples re-worked (24-month window; UY 2024 / PY 2024 / AY 2025; 1/1/2024 to 3/15/2025 is about 15 months).
 - sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ed. 2010), Ch.3 pp.40-42 (PDF pp.46-48), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf; Friedland, Reserving for Reinsurance (CAS Exam 7 study note), Ch.2 printed pp.35-37 (PDF pp.37-39), Ch.3 printed pp.49, 51-52 (PDF pp.51, 53-54), sha256:6da495a26206ececf40a3c3fc8fb3db04556c940242f5bcffe2b21b7e4445ceb — https://www.casact.org/sites/default/files/2022-11/Exam7_Study_Note_Friedland.pdf
 - note: Stale page re-verified. F-001 already fixed; three new findings (one nit, two minor) found and fixed. Medium: vault-authored examples.
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Definition, matching of premium and claims and the longer time to develop compared with Friedland Ch.3 pp.40-42; treaty terms and exposure periods with the study note; reports to reinsurers by calendar or underwriting year with Patrik p.438. Recomputed: the dates and year assignments in the examples. Links and LaTeX checked.
+- sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 30, 2010), Ch.3 pp.40-42 (PDF 46-48), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf; Friedland, Reserving for Reinsurance (CAS Study Note, Exam 7), Ch.2 pp.35-38 (PDF 37-40); Ch.3 pp.49, 51-52 (PDF 51, 53-54), sha256:6da495a26206ececf40a3c3fc8fb3db04556c940242f5bcffe2b21b7e4445ceb — https://www.casact.org/sites/default/files/2022-11/Exam7_Study_Note_Friedland.pdf; Patrik, Reinsurance (Foundations of Casualty Actuarial Science, Ch.7), p.438 (PDF 96), sha256:26f2fc8441b1a2f8b335a9bfc9e20f0c742fa340c4b7f6eff93376c3c340cf06 — https://www.casact.org/sites/default/files/database/studynotes_ch7.pdf
+- note: No errors found. The examples are the page's own.

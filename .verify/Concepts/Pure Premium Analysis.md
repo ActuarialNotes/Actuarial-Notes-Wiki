@@ -100,3 +100,47 @@ created: 2026-10-31
 - checks_run: Router left this concept unnamed; searched Werner for 'pure premium approach' (Ch.9) and 'pure premium method' (Ch.8) and Friedland for 'pure premiums' (Ch.15 final checks). Definition and both formulas against Werner Ch.8/Ch.9 (PP = losses and LAE / exposures; relativity_i = PP_i / PP_base). Bullet 1 against Ch.8 p.146 (no premium at current rate level needed; preferable when on-level premium is hard; must be used for a new line). Bullet 2 against Ch.7 p.139 and Ch.8 pp.145-146 (F-001). Bullet 3 against Ch.9 (univariate distortion, credibility; multivariate as the remedy). Bullet 5 against Friedland Ch.15 p.352. Both examples recomputed before reading the answers: PP $300/$220/$150, relativities 2.00/1.47/1.00; implied PP 1.984/2.480/1.116, changes -6.25%/+12.5%/+11.1%. All reproduce.
 - sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.7 p.139 and Ch.8 pp.145-149 (PDF pp.151, 157-161), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.9 pp.161, 165-166 (PDF pp.173, 177-178), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, v3 2010), Ch. 15 Evaluation of Techniques (PDF p.352), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf
 - note: Three fixes applied (one major missing condition, two minor). One minor unsourced bullet (frequency/severity remedies, F-004) left open. Display of -6.25% as -6.2% is round-half-even, not an error.
+
+## [F-005] The pure premium relativity omits its fixed expense condition
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- severity: minor
+- status: open
+- locus: Paragraph after the formula
+- claim: The relativity rests on the assumption that every level has the same expense and profit provisions.
+- evidence: Werner & Modlin Ch.9 p.161 (PDF p.173) simplify the formula in two steps. 'If all underwriting expenses are considered to be variable or if the fixed expenses are handled through a separate fee, then the fixed expense component (E_F) is set equal to zero'. Only then does the equal-provisions assumption leave a ratio of pure premiums.
+- source_rank: 2
+- proposed_action: Add the fixed expense condition.
+- applied: true
+- fingerprint: 416cd85eb72e
+
+## [F-005/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- resolves: F-005
+- status: resolved
+- note: The sentence now states both conditions in the source's terms.
+
+## [F-004/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- resolves: F-004
+- status: resolved
+- note: The frequency and severity remedies are no longer on the page.
+
+## [C-002] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Relativity formula and its assumptions, rebasing, distributional bias and the adjusted pure premium approach. Every figure compared with Werner & Modlin Tables 9.9, 9.10, 9.13 and 9.14 and recomputed.
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.7 p.139 (PDF p.151); Ch.8 pp.145-149 (PDF pp.157-161); Ch.9 pp.161-168 (PDF pp.173-180); Ch.10 p.177 (PDF p.189), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.15 p.346 (PDF p.352), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf
+- note: All the page's earlier sources were opened again.

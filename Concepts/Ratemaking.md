@@ -1,14 +1,14 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-09
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:eeedf95f4b7deee1f1d184b5195b75031a1af92fb6052c19eb1ca88beb4fd182
+  content_hash: sha256:5b25514639beda26b5e7279ecf08c3ae97661e7d03d7eee4e16158983f669077
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 1 pp.5-6 (PDF pp.17-18); Ch. 3 p.42 (PDF p.54); Ch. 6 pp.120-121 (PDF pp.132-133); Ch. 8 pp.141-148 (PDF pp.153-160); Ch. 13 p.257 (PDF p.269), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.1 pp.5-6 (PDF pp.17-18); Ch.3 p.42 (PDF p.54); Ch.6 pp.120-121 (PDF pp.132-133); Ch.8 pp.141-149 (PDF pp.153-161); Ch.13 p.257 (PDF p.269), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "CAS Statement of Principles Regarding Property and Casualty Insurance Ratemaking (1988), Parts I-II, pp.1-2, sha256:f240ea62dd033aac827c2073e56c0a4061d5c84531e5cf6be02d333a8f9f2140 — https://www.casact.org/sites/default/files/2021-05/Statement-Of-Principles-Ratemaking.pdf"
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ed. 2010), Ch. 3 p.39 (PDF p.45), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.3 p.39 (PDF p.45), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Ratemaking.md
@@ -24,7 +24,7 @@ verification:
 - $\text{UW Expenses}$ are the other expenses of acquiring and servicing the policies, [[Fixed Expenses|fixed]] and [[Variable Expenses|variable]].
 - $\text{UW Profit}$ is the target [[Underwriting Profit|underwriting profit]].
 
-Ratemaking is prospective. It uses historical data and actuarial projections to estimate the costs expected while the rates are in effect. Historical costs are used only as information about those future costs, and premium is not set to recoup past losses. [[Loss Reserving|Loss reserving]] is retrospective: it estimates the unpaid cost of claims that have already occurred.
+Ratemaking is prospective. It uses historical data and actuarial projections to estimate the costs expected while the rates are in effect. Historical costs are used only as information about those future costs, and premium is not set to recoup past losses. [[Loss Reserving|Loss reserving]] estimates the unpaid cost of claims that have already occurred.
 
 > [!idea] The idea
 > The equation has to balance for the book as a whole and for each individual risk, which is why an overall rate level is set first and then divided among risks by [[Classification Ratemaking|classification ratemaking]].

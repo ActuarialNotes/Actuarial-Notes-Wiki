@@ -189,3 +189,111 @@ created: 2026-10-31
 - checks_run: Added 'When the classical technique fails' and 'Count-based techniques' vs Ch.17: Johnson's short-tailed quote and Rahardjo's liability quote (PDF 396); 25%/75% professional-liability example vs p.388 and the Errata (PDF 451) — corrected; Kittel same-inflation and Mango-Allen upward distortion (PDF 397); XYZ selection weighing claim/salary inflation (PDF 394); $1,000 vs $100 dollar-based assumption (PDF 393); Mango-Allen average-size and 'rider' objections, count-based key assumption (PDF 408); Johnson reporting/maintenance weights and weighted-count mechanics (PDF 409-410). Examples recomputed (12.0%, 840,000; 8.0%, 560,000; 280,000; 6.6% average).
 - sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, 2010), Ch.17 pp.386-391, 402-404 (PDF 392-397, 408-410); Errata (PDF 451), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf
 - note: One critical transcription error (25/75 contradicting the errata) and one minor unsupported test sentence fixed. F-004 is partly addressed (Johnson and the count-based premise now present; Brian, Mango-Allen claim staffing, Rahardjo, Spalla and triangle-based still absent) and stays open, as do F-005 and F-006.
+
+## [F-004/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- resolves: F-004
+- status: resolved
+- note: The page no longer presents the dollar-based techniques as the whole treatment. It names count-based techniques at the top, gives their key assumption and describes Johnson's. The techniques still missing are in a new, narrower finding.
+
+## [F-005/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- resolves: F-005
+- status: resolved
+- note: The runoff example is no longer on the page, and the Conger and Nolibos section describes a claims basis in dollars (Friedland pp.394-397).
+
+## [F-006/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- resolves: F-006
+- status: resolved
+- note: The ULAE ratios by line, the paid-only variant and the fixed expense alternative are no longer on the page.
+
+## [F-009] Page said no dollar-based refinement deals with catastrophe years
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- severity: major
+- status: open
+- locus: When the classical technique fails, last paragraph
+- claim: The ratio swings with the catastrophe experience, and none of the dollar-based refinements removes that.
+- evidence: The CAS gave credit for the opposite. Exam 5 Spring 2017, Q24 part b, sample answer 1 (PDF p.91): 'The Mango-Allen approach would use the expected claim paid and would correct for unstable data.' The examiner's report (PDF p.93) faults only the Kittel refinement and the generalized approach, which 'both rely on ratios of paid ULAE to paid claims that are volatile in a catastrophe-prone area'. Friedland Ch.17 p.400 (PDF p.406) offers the Mango-Allen refinement where calendar period claims are volatile. It is one of her four dollar-based techniques (p.387, PDF p.393).
+- source_rank: 1
+- proposed_action: Say that the Kittel and generalized approaches do not remove the swing, and that the Mango-Allen refinement and count-based techniques do not depend on actual paid claims.
+- applied: true
+- fingerprint: 5c8efa3db949
+
+## [F-009/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- resolves: F-009
+- status: resolved
+- note: The paragraph now names the Kittel and generalized approaches as the ones that do not help, and the Mango-Allen refinement and count-based techniques as alternatives.
+
+## [F-010] Page said no case reserve holds ULAE
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- severity: minor
+- status: open
+- locus: first paragraph, 'Since no case reserve holds ULAE'
+- claim: Since no case reserve holds ULAE, its unpaid amount is estimated in bulk.
+- evidence: Friedland Ch.2 p.19 (PDF p.25): 'Some insurers may establish case outstanding for ALAE (or DCC) only and other insurers for ULAE (or A&O) only.'
+- source_rank: 2
+- proposed_action: Delete the clause.
+- applied: true
+- fingerprint: 05f0ae82dec7
+
+## [F-010/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- resolves: F-010
+- status: resolved
+- note: The clause is deleted.
+
+## [F-011] Several of Friedland's ULAE techniques are not on the page
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- severity: minor
+- status: open
+- locus: The Mango-Allen refinement and count-based techniques
+- claim: Johnson's is the only count-based technique described, and triangle-based techniques are not mentioned.
+- evidence: Friedland Ch.17 pp.403-406 (PDF pp.409-412) also describes Brian's five transaction types, the Mango-Allen claim staffing technique, Rahardjo and Spalla, and triangle-based techniques, which she says are rarely used. CAS Exam 5 Spring 2017 Q24 (PDF pp.91-92) gave credit for naming the Brian technique.
+- source_rank: 2
+- proposed_action: Add one sentence each on Brian (setting up, maintaining, making a single payment, closing and reopening, each at a similar cost) and on claim staffing (future opened, closed and pending claims, workloads, staff count and ULAE per staff member), and one on triangle-based techniques, which allocate calendar year ULAE to accident years by an assumed pattern.
+- applied: false
+- fingerprint: c552024d745e
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Definition and the two broad classes compared with Friedland p.386; classical steps, 50/50 assumption and key assumptions with pp.387-388; pure IBNR split with p.389; each listed weakness with pp.388-391, the errata and the Spring 2017 Q24 report; Kittel ratio, incurred claims and limits with pp.391-394; U1, U2, U3, claims basis, W and W* x (L - B) with pp.394-398; Mango-Allen with pp.400-402; count-based premise and Johnson with pp.402-404; ratemaking ratio and catastrophe LAE with Werner & Modlin p.122; ULAE load on excess loss with the Exam 8 Fall 2014 Q14 report. Recomputed $27.8M, $21.1M, 12.0%, 8.0%.
+- sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.2 p.19 (PDF p.25); Ch.17 pp.386-406 (PDF pp.392-412); Errata (PDF p.451), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf; Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.6 pp.121-122 (PDF pp.133-134), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; CAS Exam 5 Spring 2017, sample answers and examiner's report, Q24, PDF pp.91-93, sha256:f42f48b0e1bec884aba2e4c0eca91ee2b95b3f5cc6fd7f02de78086899f9e0c6 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_sp17-5.pdf; CAS Exam 8 Fall 2014, sample answers and examiner's report, Q14, PDF pp.72-73, sha256:305e1211892c48fd58bd8be8038483992fba1100023d37422a2bca209f90ada1 — https://www.casact.org/sites/default/files/2021-03/14-8_0.pdf
+- note: Whole page re-read after its rewrite. One major and one minor error corrected, three older findings closed, and one minor gap left open for an author. Medium: the advice on selecting the ratio and the Kittel example are the page's own.
+
+## [C-004] Comment
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:00Z/6066
+- date: 2027-01-02
+- note: Second check of the correction to F-009 by a different agent from the one that made it: the CAS Exam 5 Spring 2017 report accepts Mango-Allen (PDF p.91) and rejects the Kittel and generalized approaches (PDF p.93) for catastrophe-prone areas. Friedland p.400 (PDF p.406) describes replacing actual claims with expected claims. The page agrees.

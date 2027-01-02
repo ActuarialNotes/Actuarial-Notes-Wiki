@@ -396,7 +396,9 @@ By screen: **Knowledge graph** 2027-01-02 · **Everywhere** 2026-12-26, 2026-12-
   course. Because there's so much already included in free and we want to make that guarantee". This
   replaces 2026-11-29's choice to leave out what is free. *The lines are not yet reviewed:* "Everything
   in the Free column stays free.", "How long do you want Pro?", "Covers Exam P on Jan 14", "$45 today,
-  then every 6 months until you cancel.", "I’m getting reimbursed", "Get your invoice". → A longer
+  then every 6 months until you cancel.", "I’m getting reimbursed", "Get your invoice", "Every Exam, One
+  Price", "Your plan covers every exam on Actuarial Notes. When you’ve passed Exam P, use it for the
+  next.", "Exam you’re studying for". → A longer
   plan shows what it comes to a month, never "Save 25%".
 - 2026-12-27 · Workflows, Phase 1 of the redesign · *Not yet reviewed.* The empty board: "Add data and
   calculations, one after another. A calculation that can use the result of the step before it fills

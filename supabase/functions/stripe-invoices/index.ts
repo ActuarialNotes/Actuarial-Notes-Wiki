@@ -56,7 +56,7 @@ Deno.serve(async (req: Request) => {
       .maybeSingle()
     if (rowErr) throw new Error(`user_subscriptions read failed: ${rowErr.message}`)
     const customerId = (row?.stripe_customer_id as string | null | undefined) ?? null
-    if (!customerId) return json({ invoices: [], details: { name: '', employer: '', reference: '' } })
+    if (!customerId) return json({ invoices: [], details: { exam: '', name: '', employer: '', reference: '' } })
 
     const stripe = new Stripe(stripeSecret, { apiVersion: '2024-06-20' })
     const body = await req.json().catch(() => ({}))
@@ -78,7 +78,7 @@ Deno.serve(async (req: Request) => {
         periodEnd: i.lines.data[0] ? iso(i.lines.data[0].period.end) : null,
         pdf: i.invoice_pdf ?? null,
       })),
-      details: customer.deleted ? { name: '', employer: '', reference: '' } : detailsOfCustomer(customer),
+      details: customer.deleted ? { exam: '', name: '', employer: '', reference: '' } : detailsOfCustomer(customer),
     })
   } catch (err) {
     console.error('stripe-invoices error:', err)

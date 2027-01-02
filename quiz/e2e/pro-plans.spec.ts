@@ -33,6 +33,7 @@ test.describe('Pro’s plans', () => {
     await expect(page.getByTestId('plan-three_months')).toContainText('Covers Exam P on Jan 14')
     await expect(page.getByTestId('upgrade-terms')).toContainText('$25 today, then every 3 months until you cancel.')
 
+    await expect(page.getByTestId('upgrade-every-exam')).toContainText('When you’ve passed Exam P, use it for the next.')
     const table = page.getByTestId('tier-table')
     await expect(table.getByRole('row', { name: 'Every practice question Included Included' })).toBeVisible()
     await expect(table.getByRole('row', { name: 'Know What to Study Each Day Not included Included' })).toBeVisible()
@@ -46,13 +47,17 @@ test.describe('Pro’s plans', () => {
     await expect(page.getByTestId('upgrade-terms')).toContainText('$85 today, then every year until you cancel.')
 
     await page.getByTestId('upgrade-reimbursed').click()
+    // It starts on the exam in focus, and any other can be chosen.
+    const forExam = page.getByLabel('Exam you’re studying for')
+    await expect(forExam).toHaveValue('Exam P (SOA)')
+    await forExam.selectOption('Exam 5 (CAS)')
     await page.getByLabel('Your name').fill('Ada Lovelace')
     await page.getByLabel('Employer', { exact: true }).fill('Analytical Mutual')
     await page.getByLabel('Reference (optional)').fill('PO 1843')
     await page.screenshot({ path: 'test-results/upgrade-reimbursed.png' })
     await page.getByTestId('upgrade-get-pro').click()
     await expect(page).toHaveURL(/\/about/)
-    expect(sent).toEqual([{ plan: 'year', invoice: { name: 'Ada Lovelace', employer: 'Analytical Mutual', reference: 'PO 1843' } }])
+    expect(sent).toEqual([{ plan: 'year', invoice: { exam: 'Exam 5 (CAS)', name: 'Ada Lovelace', employer: 'Analytical Mutual', reference: 'PO 1843' } }])
   })
 
   test('a checkout for another plan than the one picked is not opened', async ({ page }) => {
@@ -74,7 +79,7 @@ test.describe('Pro’s plans', () => {
     const invoices = [
       { id: 'in_2', number: 'AN-0002', paidAt: '2026-11-20T15:00:00Z', amount: 4500, currency: 'usd', periodStart: '2026-11-20T15:00:00Z', periodEnd: '2027-05-20T15:00:00Z', pdf: 'https://pay.stripe.com/invoice/in_2/pdf' },
     ]
-    const sent = await answer(page, 'stripe-invoices', body => ({ invoices, details: body.details ?? { name: '', employer: '', reference: '' } }))
+    const sent = await answer(page, 'stripe-invoices', body => ({ invoices, details: body.details ?? { exam: 'Exam P (SOA)', name: '', employer: '', reference: '' } }))
     await page.goto('/settings')
     await page.getByTestId('settings-invoices').click({ timeout: 30_000 })
     const sheet = page.getByRole('dialog', { name: 'Invoices' })
@@ -84,6 +89,6 @@ test.describe('Pro’s plans', () => {
     await sheet.getByLabel('Employer', { exact: true }).fill('Analytical Mutual')
     await sheet.getByRole('button', { name: 'Save details' }).click()
     await expect(sheet.getByRole('status')).toHaveText('Saved.')
-    expect(sent.at(-1)).toEqual({ details: { name: '', employer: 'Analytical Mutual', reference: '' } })
+    expect(sent.at(-1)).toEqual({ details: { exam: 'Exam P (SOA)', name: '', employer: 'Analytical Mutual', reference: '' } })
   })
 })

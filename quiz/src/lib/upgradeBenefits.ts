@@ -38,6 +38,7 @@ export function orderBenefits<T extends { id: UpgradeBenefit }>(items: readonly 
  * surface checks `isPro` for it.
  */
 export const FREE_FEATURES: readonly string[] = [
+  'Every exam on Actuarial Notes',
   'Every study guide and concept page',
   'Every practice question',
   'Practice Exams',

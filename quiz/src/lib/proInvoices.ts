@@ -7,12 +7,14 @@ import { supabase } from '@/lib/supabase'
 
 /** Printed on an invoice for whoever pays the reader back. */
 export interface InvoiceDetails {
+  /** "Exam P (SOA)" (`lib/invoiceExams.ts`), printed as "Study materials for". */
+  exam: string
   name: string
   employer: string
   reference: string
 }
 
-export const NO_DETAILS: InvoiceDetails = { name: '', employer: '', reference: '' }
+export const NO_DETAILS: InvoiceDetails = { exam: '', name: '', employer: '', reference: '' }
 
 /** As long as Stripe prints one (MAX_DETAIL in supabase/functions/_shared/invoiceDetails.ts). */
 export const MAX_DETAIL = 140

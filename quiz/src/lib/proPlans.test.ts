@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import * as server from '../../../supabase/functions/_shared/proPlans.ts'
 import * as invoice from '../../../supabase/functions/_shared/invoiceDetails.ts'
 import { PRO_PLANS, openingPlan, planEnd, planMonthly, planName, planTerms, planThroughExam, proPlan } from './proPlans'
+import { invoiceExamChoices, invoiceExamName } from './invoiceExams'
 import { MAX_DETAIL, invoiceAmount, invoiceCovers } from './proInvoices'
 
 vi.mock('@/lib/supabase', () => ({ supabase: {} }))
@@ -64,20 +65,37 @@ describe('checkout', () => {
   })
 })
 
+describe('the exam on an invoice', () => {
+  const page = (examId: string, fileName: string) => ({ examId, fileName })
+  const p = page('P-1', 'Exam P-1 (SOA).md'), five = page('5', 'Exam 5 (CAS).md'), disc = page('DISC-DA', 'DISC-DA (CAS).md')
+  it('is named with its body, as an employer’s form would', () => {
+    expect([p, five, disc].map(invoiceExamName)).toEqual(['Exam P (SOA)', 'Exam 5 (CAS)', 'DISC-DA (CAS)'])
+  })
+  it('lists the reader’s own first and every other once', () => {
+    const { own, others } = invoiceExamChoices([five, p, disc, p], [five])
+    expect(own).toEqual(['Exam 5 (CAS)'])
+    expect([...others].sort()).toEqual(['DISC-DA (CAS)', 'Exam P (SOA)'])
+  })
+  it('is printed first, as what the materials are for', () => {
+    const update = invoice.customerInvoiceUpdate({ exam: 'Exam P (SOA)', name: 'Ada', employer: 'Mutual', reference: '' })
+    expect(update.invoice_settings.custom_fields).toEqual([{ name: 'Study materials for', value: 'Exam P (SOA)' }, { name: 'Employer', value: 'Mutual' }])
+  })
+})
+
 describe('invoice details', () => {
   it('go to Stripe and come back the same', () => {
-    const details = invoice.readInvoiceDetails({ name: ' Ada  Lovelace ', employer: 'Analytical Mutual', reference: 'PO 1843' })!
-    expect(details).toEqual({ name: 'Ada Lovelace', employer: 'Analytical Mutual', reference: 'PO 1843' })
+    const details = invoice.readInvoiceDetails({ exam: 'Exam P (SOA)', name: ' Ada  Lovelace ', employer: 'Analytical Mutual', reference: 'PO 1843' })!
+    expect(details).toEqual({ exam: 'Exam P (SOA)', name: 'Ada Lovelace', employer: 'Analytical Mutual', reference: 'PO 1843' })
     const update = invoice.customerInvoiceUpdate(details)
     expect(invoice.detailsOfCustomer({ name: update.name, invoice_settings: update.invoice_settings as never })).toEqual(details)
   })
   it('clear what was there when emptied, and are left alone when not sent', () => {
-    expect(invoice.customerInvoiceUpdate({ name: '', employer: '', reference: '' })).toEqual({ name: '', invoice_settings: { custom_fields: '' } })
+    expect(invoice.customerInvoiceUpdate({ exam: '', name: '', employer: '', reference: '' })).toEqual({ name: '', invoice_settings: { custom_fields: '' } })
     expect(invoice.readInvoiceDetails(undefined)).toBeNull()
   })
   it('are held to Stripe’s length on both sides', () => {
     expect(invoice.MAX_DETAIL).toBe(MAX_DETAIL)
-    expect(invoice.readInvoiceDetails({ employer: 'x'.repeat(500), name: 7 })).toEqual({ name: '', employer: 'x'.repeat(140), reference: '' })
+    expect(invoice.readInvoiceDetails({ employer: 'x'.repeat(500), name: 7 })).toEqual({ exam: '', name: '', employer: 'x'.repeat(140), reference: '' })
   })
   it('print an invoice’s amount and what it covers', () => {
     expect(invoiceAmount({ amount: 4500, currency: 'usd' })).toBe('$45.00')

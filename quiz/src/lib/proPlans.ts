@@ -66,9 +66,9 @@ export function planThroughExam(examDate: string | null | undefined, now: Date):
   return PRO_PLANS.find(p => planEnd(p, now) > exam) ?? null
 }
 
-/** "Jan 14": an exam date at most a year off, so it needs no year. */
+/** "Jan 14", kept on one line: an exam date at most a year off, so it needs no year. */
 export function dayText(date: string): string {
-  return new Date(`${date}T00:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+  return new Date(`${date}T00:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).replace(' ', '\u00a0')
 }
 
 /** The plan chosen when the page opens: the one asked for, else the one that runs through the exam. */

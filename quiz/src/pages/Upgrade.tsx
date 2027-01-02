@@ -20,10 +20,12 @@ import { GROUND, OutlineCard, OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import { CheckMark } from '@/components/CheckMark'
 import { AnalyticsArt, DebriefArt, HistoryArt, PodcastArt, ProjectArt, SpreadsheetArt, StrategyArt, StudyPlanArt } from '@/components/ProBenefitArt'
 import { trackUpgradeClicked } from '@/lib/analytics'
+import { EveryExamCard } from '@/components/EveryExamCard'
 import { InvoiceFields } from '@/components/InvoiceFields'
 import { PlanPicker } from '@/components/PlanPicker'
 import { TierTable } from '@/components/TierTable'
 import { SwitchRow } from '@/components/you/rows'
+import { invoiceExamName } from '@/lib/invoiceExams'
 import { NO_DETAILS } from '@/lib/proInvoices'
 import { dayText, openingPlan, planTerms, planThroughExam, proPlan, type ProPlanId } from '@/lib/proPlans'
 import { RESTORE_SCROLL } from '@/lib/routeScrollMemory'
@@ -191,6 +193,11 @@ export default function Upgrade({ onClose }: { onClose?: () => void }) {
   const throughExam = exam ? planThroughExam(targetDate, new Date()) : null
   const [reimbursed, setReimbursed] = useState(false)
   const [details, setDetails] = useState(NO_DETAILS)
+  // Turned on, the invoice starts on the exam in focus: an employer pays for an exam's materials.
+  function setReimbursement(on: boolean) {
+    setReimbursed(on)
+    if (on && active && !details.exam) setDetails({ ...details, exam: invoiceExamName(active) })
+  }
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [betaCode, setBetaCode] = useState('')
@@ -321,6 +328,8 @@ export default function Upgrade({ onClose }: { onClose?: () => void }) {
         <p className="text-[17px] leading-normal" data-testid="upgrade-lead">{headline.lead}</p>
       </div>
 
+      <EveryExamCard examLabel={exam?.label} />
+
       {buying && (
         <OutlineCard className="flex flex-col gap-4">
           <PlanPicker
@@ -331,7 +340,7 @@ export default function Upgrade({ onClose }: { onClose?: () => void }) {
           />
           {user && (
             <div className="flex flex-col gap-3.5" data-testid="upgrade-invoice">
-              <SwitchRow label="I’m getting reimbursed" on={reimbursed} onChange={setReimbursed} testId="upgrade-reimbursed" />
+              <SwitchRow label="I’m getting reimbursed" on={reimbursed} onChange={setReimbursement} testId="upgrade-reimbursed" />
               {reimbursed && (
                 <>
                   <InvoiceFields value={details} onChange={setDetails} disabled={submitting} />

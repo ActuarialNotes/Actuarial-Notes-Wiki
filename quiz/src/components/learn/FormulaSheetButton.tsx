@@ -1,10 +1,11 @@
 // The exam page's way to its formula sheet (docs/formula-sheet.md): a button in
 // the header drawn as the thing it opens, a printed page, with what is on it.
-// On a phone's cover it is glass like the two buttons over it (`.cover-actions`).
+// Its look is the Official syllabus button's (`LABELLED_HEADER_BUTTON`), taller and
+// full width: outlined on a wide screen, glass on a phone's cover (`.cover-actions`).
 
 import { Link } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
-import { OUTLINE_TILE, OUTLINE_TILE_PRESSABLE } from '@/components/ui/OutlineCard'
+import { LABELLED_HEADER_BUTTON } from '@/components/wiki/ExamSyllabusButton'
 import { formulaSheetRoute } from '@/lib/formulaSheet'
 import { cn } from '@/lib/utils'
 
@@ -18,7 +19,7 @@ const LINES: [number, number, number][] = [
 /** Paper in either theme, as the PDF is. */
 function SheetArt() {
   return (
-    <svg viewBox="0 0 40 50" className="h-[50px] w-10 shrink-0 -rotate-3 rounded-[4px] bg-white text-black shadow-md ring-1 ring-black/15" aria-hidden="true">
+    <svg viewBox="0 0 40 50" className="block h-10 w-8 -rotate-3 rounded-[3px] bg-white text-black shadow-md ring-1 ring-black/15" aria-hidden="true">
       <rect x="5" y="5" width="17" height="3" rx="1" fill="currentColor" />
       {LINES.map(([x, y, width]) => (
         <rect key={`${x}-${y}`} x={x} y={y} width={width} height="1.5" rx="0.75" fill="currentColor" opacity="0.5" />
@@ -38,14 +39,15 @@ export function FormulaSheetButton({ examFile, formulas }: {
     <Link
       to={formulaSheetRoute(examFile)}
       data-testid="exam-formula-sheet"
-      className={cn(OUTLINE_TILE, OUTLINE_TILE_PRESSABLE, 'flex w-full items-center gap-4 px-4 py-3')}
+      className={cn(LABELLED_HEADER_BUTTON, 'h-16 w-full gap-3.5 pl-6 pr-5')}
     >
-      <SheetArt />
+      {/* In a span: the style sizes a direct svg as an icon. */}
+      <span className="shrink-0"><SheetArt /></span>
       <span className="flex min-w-0 flex-1 flex-col">
-        <span className="text-[17px] font-bold leading-snug">Formula sheet</span>
-        <span className="text-[15px] tabular-nums">{formulas === 1 ? '1 formula' : `${formulas} formulas`}</span>
+        <span>Formula sheet</span>
+        <span className="font-normal tabular-nums">{formulas === 1 ? '1 formula' : `${formulas} formulas`}</span>
       </span>
-      <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+      <ChevronRight className="shrink-0" aria-hidden="true" />
     </Link>
   )
 }

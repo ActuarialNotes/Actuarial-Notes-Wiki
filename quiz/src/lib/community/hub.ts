@@ -109,6 +109,11 @@ export function inCity<T extends { item: { location: { city: string } | null } }
   return rows.filter(r => r.item.location?.city === city)
 }
 
+/** How far the reach goes, as the words under the city: "Within 250 km", "Any distance". */
+export function reachWords(radiusKm: number | null): string {
+  return radiusKm === null ? 'Any distance' : `Within ${radiusKm.toLocaleString('en-US')} km`
+}
+
 // ---------------------------------------------------------------- groups, ranked and paged
 
 export type Body = 'SOA' | 'CAS' | 'CIA'

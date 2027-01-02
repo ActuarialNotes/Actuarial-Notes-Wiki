@@ -2,8 +2,9 @@ import { test, expect, type Page } from './test'
 import { studying } from './fixtures/visitor'
 
 /**
- * Community, from a signed-out browser: the map first, with three tabs on the
- * sheet over it (Nearby, Following, Feed). The tab is open to one
+ * Community, from a signed-out browser: the globe, with the title and the city
+ * over it and three tabs on the list beside it or in the sheet over its foot
+ * (Nearby, Following, Feed). The tab is open to one
  * approved account while in Preview; the suite's build opens it to every
  * viewer (`VITE_COMMUNITY_PREVIEW=on`, `COMMUNITY_OPEN_TO_ALL`). The lock is
  * pinned by `src/lib/community/access.test.ts`. The discussion feed is stubbed
@@ -128,11 +129,11 @@ test.describe('community', () => {
     test('guesses the city from the time zone, and keeps a city once chosen', async ({ page }) => {
       await stubFeed(page)
       await page.goto('/community')
-      await expect(page.getByTestId('community-city-button')).toContainText('Near Toronto, ON')
-      await expect(page.getByTestId('community-city-button')).toContainText('From your time zone')
+      await expect(page.getByTestId('community-city-button')).toContainText('Toronto, ON')
+      await expect(page.getByTestId('community-city-guessed')).toBeVisible()
       await expect(page.getByTestId('community-map')).toHaveAttribute('data-view', 'city')
       await chooseToronto(page)
-      await expect(page.getByTestId('community-city-button')).not.toContainText('From your time zone')
+      await expect(page.getByTestId('community-city-guessed')).toHaveCount(0)
     })
   })
 
@@ -160,6 +161,61 @@ test.describe('community', () => {
     await expect(popup.getByRole('link', { name: /Visit OCCA/ })).toBeVisible()
     await expect(popup.getByTestId('community-copy-link')).toBeVisible()
     await expect(popup.getByTestId('community-follow')).toBeVisible()
+  })
+
+  test('Online shows what is held online alone', async ({ page }) => {
+    await stubFeed(page)
+    await page.goto('/community')
+    await chooseToronto(page)
+    await page.getByTestId('community-online-only').click()
+    await expect(page).toHaveURL(/online=1/)
+    await expect(page.getByRole('region', { name: 'Online' })).toBeVisible()
+    await expect(page.getByRole('region', { name: 'Near Toronto, ON' })).toHaveCount(0)
+    await page.getByTestId('community-online-only').click()
+    await expect(page.getByRole('region', { name: 'Near Toronto, ON' })).toBeVisible()
+  })
+
+  test('a city on the map has its photo and its own list, and Every city goes back', async ({ page }) => {
+    await stubFeed(page)
+    await page.goto('/community')
+    await chooseToronto(page)
+    // The reader's own city is the pin in the middle of the map.
+    // The city popup closes before the map under it can be tapped.
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    const box = (await page.getByTestId('community-map').boundingBox())!
+    // The map flies there first, so the tap waits until it has landed.
+    await expect(async () => {
+      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+      await expect(page).toHaveURL(/at=Toronto/, { timeout: 500 })
+    }).toPass({ timeout: 15_000 })
+    const city = page.getByRole('region', { name: 'In Toronto' })
+    await expect(city.getByTestId('community-group').filter({ hasText: 'Actuarial Club of Toronto' })).toBeVisible()
+    await expect(page.getByTestId('community-city-photo')).toBeVisible()
+    await page.getByTestId('community-city-photo-close').click()
+    await expect(page.getByTestId('community-city-photo')).toHaveCount(0)
+    await page.getByTestId('community-at-clear').click()
+    await expect(page.getByRole('region', { name: 'Near Toronto, ON' })).toBeVisible()
+    await expect(page.getByTestId('community-map')).toHaveAttribute('data-view', 'city')
+  })
+
+  test.describe('on a phone', () => {
+    test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
+
+    test('the list is a sheet over the globe: half for Nearby, full for the Feed', async ({ page }) => {
+      await stubFeed(page)
+      await page.goto('/community')
+      const sheet = page.getByTestId('community-sheet')
+      await expect(sheet).toHaveAttribute('data-sheet', 'half')
+      await expect(page.getByTestId('community-map')).toBeVisible()
+      await page.getByTestId('community-sheet-handle').click()
+      await expect(sheet).toHaveAttribute('data-sheet', 'full')
+      await page.getByTestId('community-sheet-handle').click()
+      await expect(sheet).toHaveAttribute('data-sheet', 'half')
+      await page.getByRole('tab', { name: 'Feed' }).click()
+      await expect(sheet).toHaveAttribute('data-sheet', 'full')
+      await page.getByRole('tab', { name: 'Nearby' }).click()
+      await expect(sheet).toHaveAttribute('data-sheet', 'half')
+    })
   })
 
   test('opens an event or a group from its own address', async ({ page }) => {

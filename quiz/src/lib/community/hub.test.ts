@@ -30,6 +30,7 @@ import {
   todayCardLine,
   toggleLayer,
   withinMonths,
+  reachWords,
 } from './hub'
 
 const TORONTO = { city: 'Toronto', region: 'ON', country: 'CA', lat: 43.65, lng: -79.38 }
@@ -249,5 +250,12 @@ describe('todayCardLine', () => {
   })
   it('falls back to the plain line', () => {
     expect(todayCardLine([], 3, null, '2026-12-19').line).toBe('Meetings and groups of actuaries near you')
+  })
+})
+
+describe('reachWords', () => {
+  it('says how far Nearby looks', () => {
+    expect(reachWords(1000)).toBe('Within 1,000 km')
+    expect(reachWords(null)).toBe('Any distance')
   })
 })

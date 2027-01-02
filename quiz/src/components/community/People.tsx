@@ -36,7 +36,7 @@ import { cn } from '@/lib/utils'
 /** A reader's character in a circle. The handle beside it names them, so it is decoration. */
 export function ReaderAvatar({ avatar, size = 48, className }: { avatar: AnimalAvatar; size?: number; className?: string }) {
   return (
-    <span aria-hidden className={cn('inline-flex shrink-0 rounded-full border-[1.5px] border-border bg-background', className)}>
+    <span aria-hidden className={cn('inline-flex shrink-0 rounded-full border border-border bg-background', className)}>
       <AvatarDisplay avatarUrl={avatarUrlOf(avatar)} initials="" size={size - 3} />
     </span>
   )

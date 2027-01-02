@@ -205,7 +205,7 @@ foot, the search is a button at the top right, and the reader's city is chosen a
   when one of its postings names only exams they have passed and **hollow** otherwise, with a key
   under the globe ("Jobs you're ready for"; `strong` on `CommunityMap`). A city tapped turns
   the globe to it and narrows the list to it, with **Every city** to widen it again. Its photo stands over its badge on the
-  globe as a card, edge to edge, with the city's name and the credit on it (`CityCard`; `card` on
+  globe as a card, edge to edge, with the city's name and the credit on it (`CityPhotoCard`; `card` on
   `CommunityMap`, sized by `cardFit`: the map moves down to make room, and the zoom buttons step aside
   while the card lies over them). Its ✕ closes it and the badge tapped again brings it back;
   a row pointed at on a wide screen rings its city.
@@ -248,7 +248,9 @@ foot, the search is a button at the top right, and the reader's city is chosen a
 - **The list's head**, under the tabs, is two outlined chips: **Remote N** and **Filter** (a third, *Ready for me*, was
   removed on 2026-12-28; the globe still fills the cities it would have kept, `readyJobs`). The
   count under the title counts what the globe marks after all of them.
-- **The cover look** (2027-01-02, style guide §14.7). The globe stands for the place's cover:
+- **The cover look** (2027-01-02, style guide §14.7). The frame (where the globe and the list lie, the tabs and
+  chips, the sheet's handle, the city button and the photo card) is shared with Community:
+  `components/community/MapScreen.tsx`. The globe stands for the place's cover:
   `CommunityMap`'s `glass` lays a shade in the ground's colour under the title (34px, a cover's size)
   and draws the map's buttons, and the page's own, in a cover's glass. The postings are filled cards
   on the sheet's grey, and an employer with no logo has its initials on a soft tile in the colour of

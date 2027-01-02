@@ -292,6 +292,11 @@ By screen: **Knowledge graph** 2027-01-02 · **Everywhere** 2026-12-26, 2026-12-
 - 2027-01-02 · Today, the squares under the bar · *Not yet reviewed.* A level square for each concept
   that moved today has no caption. A screen reader hears "Concepts that levelled up or earned points
   today", then each concept's name and level.
+- 2027-01-02 · Community, drawn as Jobs is · *Not yet reviewed.* The city's button is the city alone,
+  "Toronto, ON" (was "Near Toronto, ON"); a guess is said under the list's heading, "Guessed from your
+  time zone" (was "From your time zone · tap to change"). The reach is a value, "Within 250 km" or "Any
+  distance". A city tapped has its name as the heading, "1 group" or "Nothing listed here" under it, and
+  **Every city**. A chip, **Online 146**. An event that is also online says "Or online".
 - 2027-01-02 · Jobs, the list · *Not yet reviewed.* Under Nearest the list has two headings, "Near
   Chicago" (the reader's city, by its name) and "Further away". A row's day is "Dec 28" (was "Posted
   Dec 28"), and "Saved 0" and "Applied 0" are "Saved" and "Applied". The sort's accessible name is

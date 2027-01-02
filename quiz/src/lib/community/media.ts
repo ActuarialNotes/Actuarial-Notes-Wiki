@@ -8,7 +8,7 @@
 // dropped, and an item missing what makes it one is dropped whole.
 
 import { foldText, rankMatch } from '../appSearch'
-import { agoLabel } from './feed'
+import { agoLabel, type RowDetail } from './feed'
 
 export const MEDIA_ENDPOINT = '/api/community-media'
 
@@ -222,8 +222,13 @@ export function durationLabel(seconds: number | null): string | null {
 }
 
 /** What a row says under its title: the show, when, and an episode's length. */
-export function mediaMeta(item: MediaItem, feed: MediaFeed | undefined, now: Date): string {
-  return [feed?.title ?? null, agoLabel(item.publishedAt, now), durationLabel(item.seconds)].filter(Boolean).join(' · ')
+export function mediaDetails(item: MediaItem, feed: MediaFeed | undefined, now: Date): RowDetail<'feed' | 'posted' | 'length'>[] {
+  const length = durationLabel(item.seconds)
+  return [
+    ...(feed ? [{ kind: 'feed' as const, text: feed.title }] : []),
+    { kind: 'posted', text: agoLabel(item.publishedAt, now) },
+    ...(length ? [{ kind: 'length' as const, text: length }] : []),
+  ]
 }
 
 /** The word for what the popup's button out opens. */

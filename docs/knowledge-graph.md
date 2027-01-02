@@ -104,9 +104,11 @@ needed first. A row picks its concept on the map, and closing the concept's card
 back. The list shows 24 rows at a time.
 
 **How the order is worked out** (2026-12-26). An info button beside the card's count opens a popup
-(`OrderAbout`): the two rules below, then the score of the measure picked as its figures (reach,
-links, linked from) with the numbers of the first concept in the order, the score's row filled (`scoreFacts`, with
-`ORDER_SCORE_MEANS` for what a high score says).
+(`OrderAbout`), reworded 2027-01-02. Its title is the rule for linked concepts, two sentences say what
+a link is and that the score settles the rest, and then come the first concept's own figures, each row
+named by what it counts, with the score's row filled and its working under it (`scoreFacts`). The line
+under them says which concepts score highest (`ORDER_SCORE_MEANS`). It claims only what the measure
+counts: links don't show that a concept is quick to learn.
 
 **The card's size.** On a phone it is a sheet like the Jobs list's (`hooks/useStopSheet.ts`,
 2026-12-24): edge to edge at the foot of the map, dragged by its head or its list, and resting at

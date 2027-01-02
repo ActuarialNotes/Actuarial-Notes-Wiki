@@ -26,15 +26,17 @@ export const ORDER_ABOUT: Record<OrderMetric, { label: string; what: string }> =
   reachEfficiency: { label: 'Quick wins', what: 'Starts with small topics that lead to much of the map.' },
 }
 
-/** What a high score on each measure says about a concept: the info popup's line over the figures. */
+/** Which concepts score highest on each measure: the info popup's line under the figures. Each says
+ *  only what the measure counts, so a low score in the example above it can't contradict it. */
 export const ORDER_SCORE_MEANS: Record<OrderMetric, string> = {
-  torque: 'A high score means a concept is quick to learn and many pages rely on it.',
-  inDegree: 'A high score means many pages assume you know the concept.',
-  reachEfficiency: 'A high score means a small topic that leads to much of the map.',
+  torque: 'The highest scores go to concepts that lead to a lot of the map and that other pages link to.',
+  inDegree: 'Pages that link to a concept usually assume you know it.',
+  reachEfficiency: 'The highest scores go to concepts with few links that still lead to a lot of the map.',
 }
 
-/** One figure a score is worked out from: its name, what it counts, and a concept's own value. */
-export interface ScoreFact { label: string; what: string; value: string; score?: boolean }
+/** One figure a score is worked out from, named by what it counts, with a concept's own value. Only
+ *  the score has a line under it (`what`): its working, in the order of the rows above. */
+export interface ScoreFact { label: string; what?: string; value: string; score?: boolean }
 
 /**
  * How a concept's score on a measure is worked out, a row a figure and the
@@ -46,17 +48,17 @@ export function scoreFacts(metric: OrderMetric, c: Centrality, node: number): Sc
   const links = Math.round(c.size[node])
   const from = Math.round(c.inDegree[node])
   const reach = `${Math.round(c.reach[node] * 100)}%`
-  const linksRow: ScoreFact = { label: 'Links', what: 'Pages it links to or is linked from', value: String(links) }
-  const reachRow: ScoreFact = { label: 'Reach', what: 'The share of the map within two links of it', value: reach }
-  const fromRow: ScoreFact = { label: 'Linked from', what: 'Pages that link to it', value: String(from) }
+  const linksRow: ScoreFact = { label: 'Linked pages', value: String(links) }
+  const reachRow: ScoreFact = { label: 'Share of the map within two links', value: reach }
+  const fromRow: ScoreFact = { label: 'Pages that link to it', value: String(from) }
   const score = formatScore(metric, c[metric][node])
   switch (metric) {
     case 'inDegree':
-      return [{ ...fromRow, label: 'Score', score: true }]
+      return [{ label: 'Score', what: fromRow.label, value: fromRow.value, score: true }]
     case 'reachEfficiency':
-      return [reachRow, linksRow, { label: 'Score', what: `Reach \u00f7 links: ${reach} \u00f7 ${links}`, value: score, score: true }]
+      return [reachRow, linksRow, { label: 'Score', what: `${reach} \u00f7 ${links}`, value: score, score: true }]
     case 'torque':
-      return [reachRow, linksRow, fromRow, { label: 'Score', what: `Reach \u00f7 links \u00d7 linked from: ${reach} \u00f7 ${links} \u00d7 ${from}`, value: score, score: true }]
+      return [reachRow, linksRow, fromRow, { label: 'Score', what: `${reach} \u00f7 ${links} \u00d7 ${from}`, value: score, score: true }]
   }
 }
 

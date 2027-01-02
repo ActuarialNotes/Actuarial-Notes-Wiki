@@ -1022,8 +1022,8 @@ function OrderPanel({
   )
 }
 
-/** How the order is worked out, from the card's info button: the two rules, then the score's
- *  figures with the numbers of the first concept in the order (`scoreFacts`). */
+/** How the order is worked out, from the card's info button: the rule for linked
+ *  concepts is the title, then the score with the first concept's own figures (`scoreFacts`). */
 function OrderAbout({ metric, example, onClose }: {
   metric: OrderMetric
   example: { name: string; facts: ScoreFact[] } | null
@@ -1032,27 +1032,21 @@ function OrderAbout({ metric, example, onClose }: {
   return (
     <Popup onClose={onClose} labelledBy="knowledge-graph-order-about-title">
       <div className="flex items-start gap-3" data-testid="knowledge-graph-order-about">
-        <PopupTitle id="knowledge-graph-order-about-title" className="min-w-0 flex-1">How the order is worked out</PopupTitle>
+        <PopupTitle id="knowledge-graph-order-about-title" className="min-w-0 flex-1">You learn linked concepts in syllabus order</PopupTitle>
         <button type="button" onClick={onClose} aria-label="Close" data-sound="click" className={cn(INFO_CLOSE, '-mt-2')}>
           <X className="h-5 w-5" />
         </button>
       </div>
       <p className="text-[15px] leading-relaxed">
-        We read the order off the links between the concept pages on this map. Concepts you have learned are left out.
+        The lines on the map show which concepts are linked. When several could come next, we pick the one with the highest score.
       </p>
-      <Group label="What comes first">
-        <GroupRow label="Two linked concepts" detail="The one the syllabus lists earlier comes first." />
-        <GroupRow label="Several ready at once" detail="The one with the highest score goes next. A concept is ready when nothing linked to it is still ahead of it." />
-      </Group>
-      <Group
-        label={example ? `${ORDER_ABOUT[metric].label}: ${example.name}\u2019s score` : `${ORDER_ABOUT[metric].label}: the score`}
-        footer={<p>Scores count only the pages on this map, so a concept can score differently for another exam.</p>}
-      >
-        {(example?.facts ?? []).map(f => (
-          <GroupRow key={f.label} label={f.label} detail={f.what} value={f.value} strong={f.score} className={f.score ? 'bg-pick text-pick-foreground' : undefined} />
-        ))}
-        <GroupRow label={ORDER_SCORE_MEANS[metric]} />
-      </Group>
+      {example && (
+        <Group label={`${example.name}\u2019s score`} footer={<p>{ORDER_SCORE_MEANS[metric]}</p>}>
+          {example.facts.map(f => (
+            <GroupRow key={f.label} label={f.label} detail={f.what} value={f.value} strong={f.score} className={f.score ? 'bg-pick text-pick-foreground' : undefined} />
+          ))}
+        </Group>
+      )}
     </Popup>
   )
 }

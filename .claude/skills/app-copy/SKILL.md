@@ -219,11 +219,27 @@ stands until they decide.
 
 Rule numbers in entries before 2026-12-26 are those of an older, longer `docs/writing-style.md`.
 
-By screen: **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12-24 · **Levels, before a quiz and results** 2026-12-22 · **Notifications** 2026-12-18 · **About** 2026-12-24, 2026-12-13 · **Today, exam outcome** 2026-12-13 · **Gem Shop** 2026-11-30 · **Upgrade page** 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-31,
+By screen: **Knowledge graph** 2027-01-02 · **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12-24 · **Levels, before a quiz and results** 2026-12-22 · **Notifications** 2026-12-18 · **About** 2026-12-24, 2026-12-13 · **Today, exam outcome** 2026-12-13 · **Gem Shop** 2026-11-30 · **Upgrade page** 2026-11-29, 2026-11-23 (Today), 2026-11-08, 2026-10-31,
 2026-10-24, 2026-10-23 · **Today** 2026-11-23, 2026-11-02 · **The session** 2026-11-23 ·
 **Learn** 2026-11-23 · **Sprints** 2026-12-29 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2027-01-02 · Knowledge graph, how the learning order is worked out · *The maintainer asked for the copy
+  to be held to the guidelines and the failures written down. The new lines are not yet reviewed.* What
+  was wrong: the title named the topic ("How the order is worked out") where an info popup's title is the
+  answer; "ready" was explained by itself ("when nothing linked to it is still ahead of it"); the subject
+  was "the one", "a concept" or "a score", never the reader; "Reach", "Links" and "Linked from" were new
+  words, each needing a caption; the working spelled the rows out again; and three lines weren't needed.
+  Two claims didn't hold: the order isn't read "off the links" (the syllabus settles each linked pair),
+  and "many pages rely on it" sat under a concept with 1 page linking to it. "Quick to learn" was a guess
+  from a low link count. Now: "You learn linked concepts in syllabus order", "The lines on the map show
+  which concepts are linked. When several could come next, we pick the one with the highest score.",
+  then **Set’s score**: **Share of the map within two links**, **Linked pages**, **Pages that link to it**,
+  **Score** ("21% ÷ 2 × 1"), and "The highest scores go to concepts that lead to a lot of the map and that
+  other pages link to."
+  → Explain a formula by naming each figure for what it counts, not with a term and a caption. Read a
+  general claim beside the example the screen shows with it. A measure says what it counts, not what we
+  hope it means.
 - 2027-01-02 · Today, the squares under the bar · *Not yet reviewed.* A level square for each concept
   that moved today has no caption. A screen reader hears "Concepts that levelled up or earned points
   today", then each concept's name and level.

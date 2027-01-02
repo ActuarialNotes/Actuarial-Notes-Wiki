@@ -180,9 +180,9 @@ test.describe('knowledge graph', () => {
     await expect(rows.first().getByTestId('knowledge-graph-row-reason')).toHaveText(/Nothing needed first|Ready now|After /)
     // The info button says how the order is worked out, with the first concept's own figures.
     await page.getByTestId('knowledge-graph-order-info').click()
-    const about = page.getByRole('dialog', { name: 'How the order is worked out' })
-    await expect(about).toContainText('Linked from')
-    await expect(about).toContainText(/Reach \u00f7 links \u00d7 linked from: \d+% \u00f7 \d+ \u00d7 \d+/)
+    const about = page.getByRole('dialog', { name: 'You learn linked concepts in syllabus order' })
+    await expect(about).toContainText('Pages that link to it')
+    await expect(about).toContainText(/\d+% \u00f7 \d+ \u00d7 \d+/)
     await page.keyboard.press('Escape')
     await expect(about).toHaveCount(0)
     await expect(panel).toBeVisible()

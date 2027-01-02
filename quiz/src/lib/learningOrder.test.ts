@@ -159,9 +159,9 @@ describe('scoreFacts', () => {
   it('prints the figures the recommended path is worked out from', () => {
     // 0 has 3 links, all of them in, and every other page within two links.
     expect(scoreFacts('torque', c, 0).map(f => [f.label, f.value])).toEqual([
-      ['Reach', '100%'], ['Links', '3'], ['Linked from', '3'], ['Score', '1.00'],
+      ['Share of the map within two links', '100%'], ['Linked pages', '3'], ['Pages that link to it', '3'], ['Score', '1.00'],
     ])
-    expect(scoreFacts('torque', c, 0)[3].what).toBe('Reach \u00f7 links \u00d7 linked from: 100% \u00f7 3 \u00d7 3')
+    expect(scoreFacts('torque', c, 0)[3].what).toBe('100% \u00f7 3 \u00d7 3')
     expect(scoreFacts('inDegree', c, 0)).toEqual([{ label: 'Score', what: 'Pages that link to it', value: '3', score: true }])
   })
 })

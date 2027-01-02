@@ -4,33 +4,48 @@ Built 2027-01-02, the maintainer's request (roadmap P1, D-P3).
 
 ## The plans
 
-| Plan | Price (USD) | A month |
+One-time passes, at the prices recommended to the maintainer and chosen on 2027-01-02. **Auto-renew and
+save 20%** is a switch under the plans, off until the reader turns it on.
+
+| Plan | Paid once | With auto-renew |
 |---|---|---|
-| 1 month | $10 | $10 |
-| 3 months | $25 | $8.33 |
-| 6 months | $45 | $7.50 |
-| 1 year | $85 | $7.08 |
+| 1 month | $15 | $12 |
+| 3 months | $39 | $31.20 |
+| 6 months | $69 | $55.20 |
+| 1 year | $119 | $95.20 |
 
-Each renews at its own length until it is cancelled on the billing page. The line under Get Pro says
-so. The page opens on the shortest plan that runs past the reader's exam date, marked "Covers Exam P
-on Jan 14", and on 6 months when there is no date.
+The line under Get Pro says which it is: "$69, paid once. It won’t renew." or "$55.20 today, then every
+6 months until you cancel." The page opens on the shortest plan that runs past the reader's exam date,
+marked "Covers Exam P on Jan 14", and on 6 months when there is no date.
 
-**To change a price**, edit both `quiz/src/lib/proPlans.ts` (what the page prints) and
+**To change a price or the 20%**, edit both `quiz/src/lib/proPlans.ts` (what the page prints) and
 `supabase/functions/_shared/proPlans.ts` (what checkout charges). `proPlans.test.ts` fails if they
-differ. The month is the exception: its price is the Stripe price `STRIPE_PREMIUM_PRICE_ID` names, so
-change that as well.
+differ.
 
-**Nothing is set up in Stripe by hand.** `stripe-create-checkout` finds a longer plan's price by its
-lookup key (`pro_three_months`, `pro_six_months`, `pro_year`) on the month's product, and makes it the
-first time it is bought. When a plan's amount changes, a new price takes the key and subscribers on the
-old one keep what they pay.
+**Nothing is set up in Stripe by hand.** A pass is a one-time payment priced as it is sold. A renewing
+plan's price is found by its lookup key (`pro_month`, `pro_three_months`, …) on Pro's product and made
+the first time it is bought; when its amount changes, a new price takes the key and subscribers on the
+old one keep what they pay. `STRIPE_PREMIUM_PRICE_ID` only says the product and currency. Nobody is sold
+that price now, and those who were keep it.
 
-The function sends back the plan it sold, and the page opens checkout only if it is the one picked: a
-function deployed before the plans would sell the month.
+The function sends back the plan it sold and whether it renews, and the page opens checkout only if both
+are what was picked.
 
-**Not built:** moving from one plan to another. A subscriber cancels on the billing page and picks a new
-plan when theirs ends. Stripe's billing page can offer the switch if the prices are added to its
-settings once they exist.
+## How a pass becomes Pro
+
+- **Apply `20270102_pro_passes.sql` before the functions deploy.** Until then checkout refuses to sell a
+  pass, because nothing could record it.
+- `stripe-webhook` and `stripe-sync-session` both report a paid pass to `grant_pro_pass`, which adds a
+  checkout session's time once. Restore purchase reports every pass the customer has paid for.
+- A pass bought with Pro time left (a pass, a code, an extension) starts when that ends. Upgrade offers
+  only passes while one is running: a subscription would charge for time already paid.
+- A pass paid for on an account with a live subscription adds nothing and is logged with `REFUND`.
+- `pass_ends_at` marks Pro as a pass's while it equals `current_period_end`.
+- **Refunds are by hand.** Refunding a pass in Stripe does not end Pro: set `current_period_end` on the
+  account's row as well.
+
+**Not built:** an email before a pass ends; moving a subscriber from one plan to another (they cancel, and
+pick a new plan when theirs ends).
 
 ## Every exam
 

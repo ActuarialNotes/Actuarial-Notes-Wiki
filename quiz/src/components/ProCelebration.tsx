@@ -24,7 +24,7 @@ import { cn } from '@/lib/utils'
 export function ProCelebration() {
   const { user } = useAuth()
   const userId = user?.id ?? null
-  const { isPro, hasBilling, loading, refresh } = useSubscription()
+  const { isPro, hasBilling, hasPass, loading, refresh } = useSubscription()
   const watch = useRef(EMPTY_WATCH)
   const [open, setOpen] = useState(false)
 
@@ -45,7 +45,7 @@ export function ProCelebration() {
   }), [])
 
   if (!open) return null
-  return <ProCelebrationOverlay paid={hasBilling} onClose={() => setOpen(false)} />
+  return <ProCelebrationOverlay paid={hasBilling || hasPass} onClose={() => setOpen(false)} />
 }
 
 // Stars thrown out from behind the chip: an angle and a distance each, fixed

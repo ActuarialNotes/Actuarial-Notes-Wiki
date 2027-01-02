@@ -1,8 +1,8 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import Stripe from 'https://esm.sh/stripe@14.21.0?target=deno'
 import { LIVE_STATUSES } from '../_shared/subscription.ts'
-import { customerInvoiceUpdate, readInvoiceDetails } from '../_shared/invoiceDetails.ts'
-import { planLookupKey, planRecurring, priceMatchesPlan, requestedPlan, type ProPlan } from '../_shared/proPlans.ts'
+import { customerInvoiceUpdate, detailsOfCustomer, readInvoiceDetails } from '../_shared/invoiceDetails.ts'
+import { passName, planCents, planLookupKey, planRecurring, priceMatchesPlan, requestedPlan, type ProPlan } from '../_shared/proPlans.ts'
 
 const APP_ORIGIN = 'https://quiz.actuarialnotes.com'
 // What the reader sees when checkout can't start; the cause goes to the log.
@@ -23,15 +23,14 @@ function json(body: unknown, status = 200) {
 }
 
 /**
- * The Stripe price that charges what the plan says. The month is the price
- * STRIPE_PREMIUM_PRICE_ID names; the longer plans are prices on its product,
+ * The Stripe price a renewing plan is charged at: a price on Pro's product,
  * found by lookup key and made the first time one is bought. A price can't be
  * edited in Stripe, so when a plan's amount changes here a new price takes the
- * key, and subscribers on the old one keep what they pay.
+ * key, and subscribers on the old one keep what they pay. `month` is the price
+ * STRIPE_PREMIUM_PRICE_ID names, which Pro was sold at before there were
+ * plans: it says the product and currency, and is no longer sold.
  */
-async function planPriceId(stripe: Stripe, plan: ProPlan, monthPriceId: string): Promise<string> {
-  if (plan.id === 'month') return monthPriceId
-  const month = await stripe.prices.retrieve(monthPriceId)
+async function renewingPriceId(stripe: Stripe, plan: ProPlan, month: Stripe.Price): Promise<string> {
   const product = typeof month.product === 'string' ? month.product : month.product.id
   const key = planLookupKey(plan)
   const found = await stripe.prices.list({ lookup_keys: [key], active: true, limit: 1 })
@@ -39,7 +38,7 @@ async function planPriceId(stripe: Stripe, plan: ProPlan, monthPriceId: string):
   const price = await stripe.prices.create({
     product,
     currency: month.currency,
-    unit_amount: plan.cents,
+    unit_amount: planCents(plan, true),
     recurring: planRecurring(plan),
     lookup_key: key,
     transfer_lookup_key: true,
@@ -74,6 +73,7 @@ Deno.serve(async (req: Request) => {
 
     const body = await req.json().catch(() => ({}))
     const plan = requestedPlan(body?.plan)
+    const renew = body?.renew === true
     if (!plan) return json({ error: CHECKOUT_UNAVAILABLE }, 400)
     const details = readInvoiceDetails(body?.invoice)
 
@@ -84,7 +84,7 @@ Deno.serve(async (req: Request) => {
     // the same customer record.
     const { data: existing } = await admin
       .from('user_subscriptions')
-      .select('stripe_customer_id')
+      .select('stripe_customer_id, tier, status, current_period_end')
       .eq('user_id', user.id)
       .maybeSingle()
 
@@ -112,22 +112,54 @@ Deno.serve(async (req: Request) => {
       return json({ error: 'This account already has a Pro subscription. Manage it from Settings.', code: 'already_subscribed' }, 409)
     }
 
+    // Pro with time left and no subscription: a pass, a code or an extension.
+    // A pass is added after that time; a subscription would charge for it twice.
+    const ends = existing?.current_period_end ?? null
+    const active = existing?.tier === 'premium' && existing.status === 'active' && (!ends || new Date(ends).getTime() > Date.now())
+    if (active && (renew || !ends)) {
+      return json({ error: 'You already have Pro on this account.', code: 'already_subscribed' }, 409)
+    }
+    if (!renew) {
+      // Nothing is sold that the database can't record (20270102_pro_passes.sql).
+      const { error: passErr } = await admin.from('pro_passes').select('session_id').limit(1)
+      if (passErr) throw new Error(`pro_passes isn't ready, so no pass was sold: ${passErr.message}`)
+    }
+
     // Before checkout, because an invoice can't be changed once it is paid.
-    if (details) await stripe.customers.update(customerId, customerInvoiceUpdate(details))
+    const customer = details
+      ? await stripe.customers.update(customerId, customerInvoiceUpdate(details))
+      : await stripe.customers.retrieve(customerId)
+    const month = await stripe.prices.retrieve(priceId)
+    const metadata = { supabase_user_id: user.id, pro_plan: plan.id }
+    const fields = customer.deleted ? '' : customerInvoiceUpdate(detailsOfCustomer(customer)).invoice_settings.custom_fields
 
     const session = await stripe.checkout.sessions.create({
-      mode: 'subscription',
       customer: customerId,
-      line_items: [{ price: await planPriceId(stripe, plan, priceId), quantity: 1 }],
+      ...(renew
+        ? {
+          mode: 'subscription' as const,
+          line_items: [{ price: await renewingPriceId(stripe, plan, month), quantity: 1 }],
+          subscription_data: { metadata: { supabase_user_id: user.id } },
+        }
+        : {
+          mode: 'payment' as const,
+          // Paid on the spot, so Pro is on when the reader comes back.
+          payment_method_types: ['card' as const],
+          line_items: [{
+            price_data: { currency: month.currency, unit_amount: planCents(plan, false), product_data: { name: passName(plan) } },
+            quantity: 1,
+          }],
+          // A one-time payment has no invoice unless it is asked for.
+          invoice_creation: { enabled: true, invoice_data: { metadata, ...(fields ? { custom_fields: fields } : {}) } },
+        }),
       success_url: `${APP_ORIGIN}/dashboard?upgraded=1&session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${APP_ORIGIN}/upgrade?plan=${plan.id}`,
-      metadata: { supabase_user_id: user.id },
-      subscription_data: { metadata: { supabase_user_id: user.id } },
+      cancel_url: `${APP_ORIGIN}/upgrade?plan=${plan.id}${renew ? '&renew=1' : ''}`,
+      metadata,
       allow_promotion_codes: true,
     })
 
     // The plan comes back so the page can tell it was sold the one it asked for.
-    return json({ url: session.url, plan: plan.id })
+    return json({ url: session.url, plan: plan.id, renew })
   } catch (err) {
     console.error('stripe-create-checkout error:', err)
     return json({ error: CHECKOUT_UNAVAILABLE }, 500)

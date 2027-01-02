@@ -1,3 +1,4 @@
+import { passLength, proPlan } from '@/lib/proPlans'
 import { supabase } from '@/lib/supabase'
 
 /**
@@ -28,6 +29,8 @@ export interface ProInvoice {
   currency: string
   periodStart: string | null
   periodEnd: string | null
+  /** The plan of a one-time pass; null on a subscription's invoice. */
+  pass?: string | null
   pdf: string | null
 }
 
@@ -58,6 +61,8 @@ export function invoiceDay(invoice: Pick<ProInvoice, 'paidAt'>): string {
 }
 
 /** "Pro, Jan 2, 2027 to Jul 2, 2027": what was paid for. */
-export function invoiceCovers(invoice: Pick<ProInvoice, 'periodStart' | 'periodEnd'>): string {
+export function invoiceCovers(invoice: Pick<ProInvoice, 'periodStart' | 'periodEnd' | 'pass'>): string {
+  const pass = proPlan(invoice.pass)
+  if (pass) return `Pro, ${passLength(pass)} pass`
   return invoice.periodStart && invoice.periodEnd ? `Pro, ${day(invoice.periodStart)} to ${day(invoice.periodEnd)}` : 'Pro'
 }

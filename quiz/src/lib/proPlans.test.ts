@@ -1,7 +1,8 @@
 import { describe, expect, it, vi } from 'vitest'
 import * as server from '../../../supabase/functions/_shared/proPlans.ts'
 import * as invoice from '../../../supabase/functions/_shared/invoiceDetails.ts'
-import { PRO_PLANS, openingPlan, planEnd, planMonthly, planName, planTerms, planThroughExam, proPlan } from './proPlans'
+import { paidPass } from '../../../supabase/functions/_shared/proPass.ts'
+import { PRO_PLANS, RENEW_DISCOUNT, openingPlan, planCents, planEnd, planMonthly, planName, planTerms, planThroughExam, proPlan } from './proPlans'
 import { invoiceExamChoices, invoiceExamName } from './invoiceExams'
 import { MAX_DETAIL, invoiceAmount, invoiceCovers } from './proInvoices'
 
@@ -12,6 +13,7 @@ const at = (y: number, m: number, d: number, h = 15) => new Date(y, m - 1, d, h)
 describe('the plans', () => {
   it('charge what the page prints', () => {
     expect(server.PRO_PLANS).toEqual(PRO_PLANS)
+    for (const p of PRO_PLANS) for (const renew of [true, false]) expect(server.planCents(p, renew)).toBe(planCents(p, renew))
   })
   it('cost less a month the longer they are', () => {
     const monthly = PRO_PLANS.map(p => p.cents / p.months)
@@ -20,12 +22,32 @@ describe('the plans', () => {
   })
   it('are printed with what they renew at', () => {
     expect(PRO_PLANS.map(planName)).toEqual(['1 month', '3 months', '6 months', '1 year'])
-    expect(planMonthly({ id: 'three_months', months: 3, cents: 2500 })).toBe('$8.33 a month')
-    expect(planTerms({ id: 'six_months', months: 6, cents: 4500 })).toBe('$45 today, then every 6 months until you cancel.')
-    expect(planTerms({ id: 'year', months: 12, cents: 8500 })).toBe('$85 today, then every year until you cancel.')
+    const [, , six, year] = PRO_PLANS
+    expect(planMonthly(year, false)).toBe('$9.92 a month')
+    expect(planTerms(six, false)).toBe('$69, paid once. It won’t renew.')
+    expect(planTerms(six, true)).toBe('$55.20 today, then every 6 months until you cancel.')
+    expect(planTerms(year, true)).toBe('$95.20 today, then every year until you cancel.')
   })
   it('end on the month’s last day when the day doesn’t exist', () => {
     expect(planEnd(proPlan('three_months')!, at(2026, 11, 30)).toDateString()).toBe(new Date(2027, 1, 28).toDateString())
+  })
+})
+
+describe('renewing itself', () => {
+  it('takes exactly a fifth off every plan', () => {
+    expect(PRO_PLANS.map(p => planCents(p, true))).toEqual([1200, 3120, 5520, 9520])
+    for (const p of PRO_PLANS) expect(planCents(p, true) * 100).toBe(p.cents * (100 - RENEW_DISCOUNT))
+  })
+})
+
+describe('a paid pass', () => {
+  const session = { mode: 'payment' as const, payment_status: 'paid' as const, metadata: { pro_plan: 'year' } }
+  it('is read from its checkout, and only once paid', () => {
+    expect(paidPass(session)?.months).toBe(12)
+    expect(paidPass({ ...session, payment_status: 'no_payment_required' })?.months).toBe(12)
+    expect(paidPass({ ...session, payment_status: 'unpaid' })).toBeNull()
+    expect(paidPass({ ...session, mode: 'subscription' })).toBeNull()
+    expect(paidPass({ ...session, metadata: {} })).toBeNull()
   })
 })
 
@@ -50,16 +72,16 @@ describe('the plan the page opens on', () => {
 })
 
 describe('checkout', () => {
-  it('sells the month to a page that names no plan, and nothing to one that names a wrong one', () => {
-    expect(server.requestedPlan(undefined)?.id).toBe('month')
-    expect(server.requestedPlan('year')?.cents).toBe(8500)
+  it('sells nothing to a page that names no plan, or a wrong one', () => {
+    expect(server.requestedPlan(undefined)).toBeNull()
+    expect(server.requestedPlan('year')?.cents).toBe(11900)
     expect(server.requestedPlan('weekly')).toBeNull()
   })
   it('only reuses a Stripe price that charges exactly the plan', () => {
     const plan = server.PRO_PLANS[2]
-    const price = { unit_amount: 4500, currency: 'usd', product: 'prod_1', recurring: { interval: 'month', interval_count: 6 } }
+    const price = { unit_amount: 5520, currency: 'usd', product: 'prod_1', recurring: { interval: 'month', interval_count: 6 } }
     expect(server.priceMatchesPlan(price, plan, 'prod_1', 'usd')).toBe(true)
-    expect(server.priceMatchesPlan({ ...price, unit_amount: 4000 }, plan, 'prod_1', 'usd')).toBe(false)
+    expect(server.priceMatchesPlan({ ...price, unit_amount: 6900 }, plan, 'prod_1', 'usd')).toBe(false)
     expect(server.priceMatchesPlan({ ...price, product: 'prod_2' }, plan, 'prod_1', 'usd')).toBe(false)
     expect(server.priceMatchesPlan({ ...price, recurring: { interval: 'month', interval_count: 3 } }, plan, 'prod_1', 'usd')).toBe(false)
   })
@@ -100,6 +122,7 @@ describe('invoice details', () => {
   it('print an invoice’s amount and what it covers', () => {
     expect(invoiceAmount({ amount: 4500, currency: 'usd' })).toBe('$45.00')
     expect(invoiceCovers({ periodStart: '2027-01-02T18:00:00Z', periodEnd: '2027-07-02T18:00:00Z' })).toBe('Pro, Jan 2, 2027 to Jul 2, 2027')
+    expect(invoiceCovers({ periodStart: '2027-01-02T18:00:00Z', periodEnd: '2027-01-02T18:00:00Z', pass: 'six_months' })).toBe('Pro, 6 month pass')
     expect(invoiceCovers({ periodStart: null, periodEnd: null })).toBe('Pro')
   })
 })

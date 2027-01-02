@@ -169,7 +169,7 @@ export default function Upgrade({ onClose }: { onClose?: () => void }) {
   const location = useLocation()
   const back = useBack({ to: '/you', label: 'You' })
   const { user } = useAuth()
-  const { isPro, paymentDue, loading: subLoading } = useSubscription()
+  const { isPro, hasPass, currentPeriodEnd, paymentDue, loading: subLoading } = useSubscription()
   // A payment failed and the retries are over: Pro is off, but the account
   // still has its subscription, so the page offers the billing page.
   const owesPayment = paymentDue && !isPro
@@ -188,9 +188,13 @@ export default function Upgrade({ onClose }: { onClose?: () => void }) {
   // The plan: the one picked, else the one the page opens on, which can change
   // while the exam's date is still loading.
   const [picked, setPicked] = useState<ProPlanId | null>(null)
-  const opening = openingPlan(params.get('plan'), targetDate, new Date())
+  // With a pass already, another one starts the day it ends.
+  const starts = hasPass && currentPeriodEnd ? new Date(currentPeriodEnd) : new Date()
+  const opening = openingPlan(params.get('plan'), targetDate, starts)
   const plan = proPlan(picked ?? opening)!
-  const throughExam = exam ? planThroughExam(targetDate, new Date()) : null
+  const throughExam = exam ? planThroughExam(targetDate, starts) : null
+  const [renewOn, setRenewOn] = useState(params.get('renew') === '1')
+  const renew = renewOn && !hasPass
   const [reimbursed, setReimbursed] = useState(false)
   const [details, setDetails] = useState(NO_DETAILS)
   // Turned on, the invoice starts on the exam in focus: an employer pays for an exam's materials.
@@ -209,6 +213,8 @@ export default function Upgrade({ onClose }: { onClose?: () => void }) {
   function signIn() {
     const search = new URLSearchParams(location.search)
     search.set('plan', plan.id)
+    if (renew) search.set('renew', '1')
+    else search.delete('renew')
     navigate('/auth', { state: { from: `/upgrade?${search}`, fromState: location.state } })
   }
 
@@ -259,13 +265,13 @@ export default function Upgrade({ onClose }: { onClose?: () => void }) {
       signIn()
       return
     }
-    trackUpgradeClicked({ plan: plan.id, invoice: reimbursed })
+    trackUpgradeClicked({ plan: plan.id, renew, invoice: reimbursed })
     setSubmitting(true)
     setError(null)
     try {
-      const { data, error: invokeError } = await supabase.functions.invoke<{ url?: string; plan?: string; error?: string }>(
+      const { data, error: invokeError } = await supabase.functions.invoke<{ url?: string; plan?: string; renew?: boolean; error?: string }>(
         'stripe-create-checkout',
-        { body: { plan: plan.id, ...(reimbursed ? { invoice: details } : {}) } },
+        { body: { plan: plan.id, renew, ...(reimbursed ? { invoice: details } : {}) } },
       )
       if (invokeError) {
         let msg = invokeError.message
@@ -284,8 +290,8 @@ export default function Upgrade({ onClose }: { onClose?: () => void }) {
       }
       if (data?.error) throw new Error(data.error)
       if (!data?.url) throw new Error('Missing checkout URL')
-      // A function deployed before the plans existed sells the month whatever it is asked for.
-      if (data.plan !== plan.id) throw new Error(`Checkout opened for ${data.plan ?? 'no plan'}, not ${plan.id}`)
+      // A function deployed before these plans sells something else for what it is asked.
+      if (data.plan !== plan.id || data.renew !== renew) throw new Error(`Checkout opened for ${data.plan ?? 'no plan'}, renewing ${data.renew}, not ${plan.id}, ${renew}`)
       window.location.assign(data.url)
     } catch (err) {
       console.error('upgrade: checkout failed:', err)
@@ -305,7 +311,7 @@ export default function Upgrade({ onClose }: { onClose?: () => void }) {
   }
 
   const waiting = subLoading || submitting
-  const buying = !isPro && !owesPayment
+  const buying = (!isPro || hasPass) && !owesPayment
 
   // The page's own title is its `h1`; over another page, which has one, it is an `h2`.
   const Headline = onClose ? 'h2' : 'h1'
@@ -332,9 +338,12 @@ export default function Upgrade({ onClose }: { onClose?: () => void }) {
 
       {buying && (
         <OutlineCard className="flex flex-col gap-4">
+          {hasPass && <p className="text-[17px] leading-normal" data-testid="upgrade-pass-ends">Your pass ends {starts.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}. Another one starts that day.</p>}
           <PlanPicker
             value={plan.id}
             onChange={setPicked}
+            renew={renew}
+            onRenew={hasPass ? undefined : setRenewOn}
             through={throughExam && exam && targetDate ? { id: throughExam.id, text: `Covers ${exam.label} on ${dayText(targetDate)}` } : null}
             disabled={submitting}
           />
@@ -439,7 +448,7 @@ export default function Upgrade({ onClose }: { onClose?: () => void }) {
         {submitting ? 'Opening…' : 'Manage subscription'}
       </Button>
     </div>
-  ) : !isPro ? (
+  ) : buying ? (
     <div className="flex flex-col gap-2">
       {error && <p role="alert" className="text-[15px] text-answer-incorrect">{error}</p>}
       <Button
@@ -454,9 +463,9 @@ export default function Upgrade({ onClose }: { onClose?: () => void }) {
             <Loader2 className="h-[18px] w-[18px] animate-spin" aria-hidden="true" />
             Opening checkout…
           </>
-        ) : user ? 'Get Pro' : 'Sign in to get Pro'}
+        ) : hasPass ? 'Get another pass' : user ? 'Get Pro' : 'Sign in to get Pro'}
       </Button>
-      <p className="text-center text-[13px]" data-testid="upgrade-terms">{planTerms(plan)} Secure checkout with Stripe.</p>
+      <p className="text-center text-[13px]" data-testid="upgrade-terms">{planTerms(plan, renew)} Secure checkout with Stripe.</p>
     </div>
   ) : null
 

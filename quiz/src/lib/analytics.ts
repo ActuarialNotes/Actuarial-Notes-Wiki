@@ -127,8 +127,8 @@ export interface AnalyticsEventMap {
   craft_topic_completed: { exam: string; topic: string }
   /** A Concept Craft medal won — its share of the board's score in its share of the pairs. */
   craft_medal_won: { medal: string; connections: number; concepts: number }
-  /** Get Pro pressed, signed in: which plan (`lib/proPlans.ts`), and whether invoice details were added. */
-  upgrade_clicked: { plan: string; invoice: boolean }
+  /** Get Pro pressed, signed in: which plan (`lib/proPlans.ts`), whether it renews itself, and whether invoice details were added. */
+  upgrade_clicked: { plan: string; renew: boolean; invoice: boolean }
   /**
    * The preview of Today's Study Plan drawn on Today for a reader without Pro
    * whose exam is close (lib/planPreview.ts), once per exam per page load;

@@ -7,23 +7,32 @@ export type ProPlanId = 'month' | 'three_months' | 'six_months' | 'year'
 export interface ProPlan {
   id: ProPlanId
   months: number
+  /** Paid once. */
   cents: number
 }
 
 export const PRO_PLANS: readonly ProPlan[] = [
-  { id: 'month', months: 1, cents: 1000 },
-  { id: 'three_months', months: 3, cents: 2500 },
-  { id: 'six_months', months: 6, cents: 4500 },
-  { id: 'year', months: 12, cents: 8500 },
+  { id: 'month', months: 1, cents: 1500 },
+  { id: 'three_months', months: 3, cents: 3900 },
+  { id: 'six_months', months: 6, cents: 6900 },
+  { id: 'year', months: 12, cents: 11900 },
 ]
 
-/**
- * The plan a checkout request asks for. A request that names none is from a
- * page loaded before there were plans, which sold the month. Null for a name
- * that isn't a plan.
- */
+/** Percent off every payment when the plan renews itself. */
+export const RENEW_DISCOUNT = 20
+
+/** What one payment is: the pass's price, or less when it renews itself. */
+export function planCents(plan: ProPlan, renew: boolean): number {
+  return renew ? Math.round(plan.cents * (100 - RENEW_DISCOUNT) / 100) : plan.cents
+}
+
+/** What a pass is called on its invoice. */
+export function passName(plan: ProPlan): string {
+  return `Actuarial Notes Pro, ${plan.months === 12 ? '1 year' : `${plan.months} month`} pass`
+}
+
+/** The plan a checkout request asks for; null for a name that isn't one. */
 export function requestedPlan(value: unknown): ProPlan | null {
-  if (value === undefined || value === null) return PRO_PLANS[0]
   return PRO_PLANS.find(p => p.id === value) ?? null
 }
 
@@ -32,7 +41,7 @@ export function planRecurring(plan: ProPlan): { interval: 'month' | 'year'; inte
   return plan.months === 12 ? { interval: 'year', interval_count: 1 } : { interval: 'month', interval_count: plan.months }
 }
 
-/** The name Stripe keeps the plan's current price under. */
+/** The name Stripe keeps the renewing plan's current price under. */
 export function planLookupKey(plan: ProPlan): string {
   return `pro_${plan.id}`
 }
@@ -44,10 +53,10 @@ interface PriceLike {
   recurring: { interval: string; interval_count: number } | null
 }
 
-/** Whether a Stripe price charges exactly what the plan says, on the same product as the month. */
+/** Whether a Stripe price charges exactly what the renewing plan does, on Pro's product. */
 export function priceMatchesPlan(price: PriceLike, plan: ProPlan, product: string, currency: string): boolean {
   const recurring = planRecurring(plan)
-  return price.unit_amount === plan.cents
+  return price.unit_amount === planCents(plan, true)
     && price.currency === currency
     && (typeof price.product === 'string' ? price.product : price.product.id) === product
     && price.recurring?.interval === recurring.interval

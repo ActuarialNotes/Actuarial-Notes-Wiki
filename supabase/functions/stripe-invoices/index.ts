@@ -76,6 +76,8 @@ Deno.serve(async (req: Request) => {
         currency: i.currency,
         periodStart: i.lines.data[0] ? iso(i.lines.data[0].period.start) : null,
         periodEnd: i.lines.data[0] ? iso(i.lines.data[0].period.end) : null,
+        // A one-time pass: its line has no period to print.
+        pass: i.metadata?.pro_plan ?? null,
         pdf: i.invoice_pdf ?? null,
       })),
       details: customer.deleted ? { exam: '', name: '', employer: '', reference: '' } : detailsOfCustomer(customer),

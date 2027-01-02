@@ -1989,6 +1989,8 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 
 ## Appendix B: Revision history
 
+- **2027-01-02, Pro as one-time passes (P1).** The maintainer chose passes at $15, $39, $69 and $119 over
+  plans that renew, with 20% off for a reader who turns auto-renew on. `pro-plans.md`.
 - **2027-01-02, Pro's plans and invoices (P1).** The maintainer's request: 3 months, 6 months and 1 year
   beside the month, invoices for an employer to reimburse, and Free in the comparison table with the
   guarantee that it stays free. `pro-plans.md`.

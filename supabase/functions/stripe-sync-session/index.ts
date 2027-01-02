@@ -4,6 +4,7 @@ import { LIVE_STATUSES, subscriptionRow, writeSubscriptionRow } from '../_shared
 
 // Post-payment sync fallback: called by the frontend after Stripe redirects back
 // to the app. Bridges the gap when webhooks are slow or not yet configured.
+import { addPass, paidPass } from '../_shared/proPass.ts'
 
 const APP_ORIGIN = 'https://quiz.actuarialnotes.com'
 // What the reader sees when Pro can't be checked; the cause goes to the log.
@@ -87,6 +88,12 @@ Deno.serve(async (req: Request) => {
         return json({ error: 'That checkout belongs to a different account. Sign in with the account you paid with.' }, 403)
       }
 
+      const pass = paidPass(session)
+      if (pass) {
+        await addPass(admin, session, pass)
+        return json({ synced: true, tier: 'premium', status: 'active' })
+      }
+
       if (session.payment_status !== 'paid' || session.mode !== 'subscription' || !session.subscription) {
         // Nothing to sync — session isn't a completed subscription payment
         return json({ synced: false, reason: 'session not paid or not a subscription' })
@@ -106,6 +113,19 @@ Deno.serve(async (req: Request) => {
         status: 'all',
       })
       subscription = subscriptions.data.find(s => LIVE_STATUSES.has(s.status)) ?? null
+    }
+
+    if (!subscription && subRow?.stripe_customer_id) {
+      // No subscription: any pass paid for, oldest first. One already added adds nothing.
+      const sessions = await stripe.checkout.sessions.list({ customer: subRow.stripe_customer_id, limit: 100 })
+      for (const session of sessions.data.reverse()) {
+        const pass = paidPass(session)
+        if (pass) await addPass(admin, session, pass)
+      }
+      const { data: after } = await admin.from('user_subscriptions').select('tier, status, current_period_end').eq('user_id', user.id).maybeSingle()
+      if (after?.tier === 'premium' && after.current_period_end && new Date(after.current_period_end).getTime() > Date.now()) {
+        return json({ synced: true, tier: after.tier, status: after.status })
+      }
     }
 
     if (!subscription) {

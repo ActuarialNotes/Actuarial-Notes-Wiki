@@ -2,6 +2,7 @@
 // Every row is edited in place or in one of these, so Settings is one screen.
 
 import { useId, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from 'react'
+import { Link } from 'react-router-dom'
 import { Copy, Download, SunMoon } from 'lucide-react'
 import { useSoundEffects } from '@/hooks/useSoundEffects'
 import { SKILL_ASSET, connectorUrl } from '@/lib/aiConnector'
@@ -390,7 +391,7 @@ export function PasswordSheet({
 export function ProSheet({
   text, onManage, onClose,
 }: {
-  text: { lines: string[]; manage: boolean }
+  text: { lines: string[]; manage: boolean; another?: boolean }
   /** Opens the billing page; resolves false when it couldn't. */
   onManage: () => Promise<boolean>
   onClose: () => void
@@ -417,6 +418,7 @@ export function ProSheet({
           {busy ? 'Opening…' : 'Manage subscription'}
         </Button>
       )}
+      {text.another && <Link to="/upgrade" onClick={onClose} className={cn(buttonVariants({ size: 'main' }), 'w-full')}>Get another pass</Link>}
     </Popup>
   )
 }

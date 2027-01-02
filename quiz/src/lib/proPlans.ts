@@ -10,15 +10,24 @@ export type ProPlanId = 'month' | 'three_months' | 'six_months' | 'year'
 export interface ProPlan {
   id: ProPlanId
   months: number
+  /** Paid once. */
   cents: number
 }
 
 export const PRO_PLANS: readonly ProPlan[] = [
-  { id: 'month', months: 1, cents: 1000 },
-  { id: 'three_months', months: 3, cents: 2500 },
-  { id: 'six_months', months: 6, cents: 4500 },
-  { id: 'year', months: 12, cents: 8500 },
+  { id: 'month', months: 1, cents: 1500 },
+  { id: 'three_months', months: 3, cents: 3900 },
+  { id: 'six_months', months: 6, cents: 6900 },
+  { id: 'year', months: 12, cents: 11900 },
 ]
+
+/** Percent off every payment when the plan renews itself. */
+export const RENEW_DISCOUNT = 20
+
+/** What one payment is: the pass's price, or less when it renews itself. */
+export function planCents(plan: ProPlan, renew: boolean): number {
+  return renew ? Math.round(plan.cents * (100 - RENEW_DISCOUNT) / 100) : plan.cents
+}
 
 const DEFAULT_PLAN: ProPlanId = 'six_months'
 
@@ -37,15 +46,22 @@ export function planName(plan: ProPlan): string {
   return plan.months === 1 ? '1 month' : `${plan.months} months`
 }
 
-/** What a plan comes to a month, to the cent: "$8.33 a month". */
-export function planMonthly(plan: ProPlan): string {
-  return `${dollars(Math.round(plan.cents / plan.months))} a month`
+/** Before "pass": "6 month", "1 year". */
+export function passLength(plan: ProPlan): string {
+  return plan.months === 12 ? '1 year' : `${plan.months} month`
 }
 
-/** When it is charged and what it renews at, said beside the button. */
-export function planTerms(plan: ProPlan): string {
+/** What a plan comes to a month, to the cent: "$11.50 a month". */
+export function planMonthly(plan: ProPlan, renew: boolean): string {
+  return `${dollars(Math.round(planCents(plan, renew) / plan.months))} a month`
+}
+
+/** What is charged and when, said beside the button. */
+export function planTerms(plan: ProPlan, renew: boolean): string {
+  const price = dollars(planCents(plan, renew))
+  if (!renew) return `${price}, paid once. It won’t renew.`
   const every = plan.months === 1 ? 'month' : plan.months === 12 ? 'year' : `${plan.months} months`
-  return `${dollars(plan.cents)} today, then every ${every} until you cancel.`
+  return `${price} today, then every ${every} until you cancel.`
 }
 
 /** The day a plan bought on `from` runs to: the same day of the month, or the month's last. */

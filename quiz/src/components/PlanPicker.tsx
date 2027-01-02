@@ -4,12 +4,16 @@
 
 import { useId } from 'react'
 import { CheckMark } from '@/components/CheckMark'
-import { PRO_PLANS, dollars, planMonthly, planName, type ProPlanId } from '@/lib/proPlans'
+import { SwitchRow } from '@/components/you/rows'
+import { PRO_PLANS, RENEW_DISCOUNT, dollars, planCents, planMonthly, planName, type ProPlanId } from '@/lib/proPlans'
 import { cn } from '@/lib/utils'
 
-export function PlanPicker({ value, onChange, through, disabled }: {
+export function PlanPicker({ value, onChange, renew, onRenew, through, disabled }: {
   value: ProPlanId
   onChange: (next: ProPlanId) => void
+  renew: boolean
+  /** Turns renewing on or off; absent while the reader has time left, when only a pass can be added. */
+  onRenew?: (next: boolean) => void
   /** The plan that runs through the reader's exam, and how to say so. */
   through: { id: ProPlanId; text: string } | null
   disabled?: boolean
@@ -40,12 +44,13 @@ export function PlanPicker({ value, onChange, through, disabled }: {
               {through?.id === plan.id && <span className="text-[13px] leading-snug">{through.text}</span>}
             </span>
             <span className="flex shrink-0 flex-col items-end tabular-nums">
-              <span className="text-[20px] font-bold leading-tight">{dollars(plan.cents)}</span>
-              <span className="text-[13px]">{planMonthly(plan)}</span>
+              <span className="text-[20px] font-bold leading-tight">{dollars(planCents(plan, renew))}</span>
+              <span className="text-[13px]">{planMonthly(plan, renew)}</span>
             </span>
           </label>
         )
       })}
+      {onRenew && <SwitchRow label={`Auto-renew and save ${RENEW_DISCOUNT}%`} on={renew} onChange={onRenew} testId="upgrade-renew" />}
     </fieldset>
   )
 }

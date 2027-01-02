@@ -29,6 +29,8 @@ export interface SubscriptionRow {
   stripe_subscription_id?: string | null
   cancel_at_period_end?: boolean | null
   stripe_customer_id?: string | null
+  /** When the last one-time pass ends (20270102_pro_passes.sql). */
+  pass_ends_at?: string | null
   /** When this run of Pro began (Stripe's start date, or the code's redemption). */
   pro_since?: string | null
 }
@@ -42,6 +44,8 @@ export interface SubscriptionFields {
    * has a billing page to manage and cancel on, whatever else it holds.
    */
   hasBilling: boolean
+  /** Pro is from a one-time pass, which ends at `currentPeriodEnd` and doesn't renew. */
+  hasPass: boolean
   /** The account has been to checkout, so it can have invoices, even with Pro over. */
   hasInvoices: boolean
   /** A payment failed: being retried (still Pro) or given up on (not Pro). */
@@ -58,6 +62,7 @@ export const NO_SUBSCRIPTION: SubscriptionFields = {
   status: 'inactive',
   isPro: false,
   hasBilling: false,
+  hasPass: false,
   hasInvoices: false,
   paymentDue: false,
   endsAtPeriodEnd: false,
@@ -85,11 +90,15 @@ export function readSubscription(row: SubscriptionRow | null, now = Date.now()):
     ? row.status as SubscriptionStatus
     : 'inactive'
   const hasBilling = !!row.stripe_subscription_id && tier === 'premium' && status !== 'canceled'
+  const isPro = isActivePro(tier, status, row.current_period_end, now)
   return {
     tier,
     status,
-    isPro: isActivePro(tier, status, row.current_period_end, now),
+    isPro,
     hasBilling,
+    // A code or an extension since moves the end, and it is no longer the pass's.
+    hasPass: isPro && !hasBilling && !!row.pass_ends_at && !!row.current_period_end
+      && new Date(row.pass_ends_at).getTime() === new Date(row.current_period_end).getTime(),
     hasInvoices: !!row.stripe_customer_id,
     paymentDue: hasBilling && (status === 'past_due' || status === 'inactive'),
     endsAtPeriodEnd: hasBilling && row.cancel_at_period_end === true,

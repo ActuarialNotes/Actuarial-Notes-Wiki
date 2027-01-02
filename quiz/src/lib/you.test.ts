@@ -151,6 +151,7 @@ describe('the values on the Settings rows', () => {
     expect(cancelled.manage).toBe(true)
     expect(proSheetText({ ...base, paymentDue: true }).lines[0]).toMatch(/Update your card .* to keep Pro/)
     expect(proSheetText({ ...base, isPro: false, paymentDue: true }).lines[0]).toMatch(/Pro is off/)
+    expect(proSheetText({ ...base, hasBilling: false, hasPass: true })).toMatchObject({ lines: ['Your pass ends March 3, 2027. It won’t renew.', 'Get another one now and it starts that day.'], manage: false, another: true })
     const gift = proSheetText({ ...base, hasBilling: false })
     expect(gift.manage).toBe(false)
     expect(gift.lines).toEqual(['Pro ends March 3, 2027.', 'It came from a code, so it doesn’t renew and you won’t be charged.'])
@@ -177,6 +178,7 @@ describe('isYouRoute', () => {
 describe('proRowText', () => {
   it('shows when Pro from a code ends', () => {
     expect(proRowText('From a code', 'Feb 15, 2027')).toBe('Until Feb 15, 2027')
+    expect(proRowText(proRowValue({ isPro: true, isBetaTester: true, hasPass: true }), 'Jul 2, 2027')).toBe('Until Jul 2, 2027')
     expect(proRowText('From a code', null)).toBe('From a code')
     expect(proRowText('Manage', 'Feb 15, 2027')).toBe('Manage')
     expect(proRowText('Beta tester', 'Dec 31, 2099')).toBe('Beta tester')

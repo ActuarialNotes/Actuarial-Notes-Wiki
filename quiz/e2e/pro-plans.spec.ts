@@ -26,12 +26,12 @@ test.describe('Pro’s plans', () => {
   test('the page opens on the plan that runs through the exam, and sells the one picked', async ({ page }) => {
     // Nov 25, 2026, with Exam P on Jan 14: a month is too short.
     await account(page, { pro: false })
-    const sent = await answer(page, 'stripe-create-checkout', body => ({ url: '/about', plan: body.plan }))
+    const sent = await answer(page, 'stripe-create-checkout', body => ({ url: '/about', plan: body.plan, renew: body.renew }))
     await page.goto('/upgrade')
     const picker = page.getByTestId('plan-picker')
     await expect(picker.getByRole('radio', { name: /3 months/ })).toBeChecked({ timeout: 30_000 })
     await expect(page.getByTestId('plan-three_months')).toContainText('Covers Exam P on Jan 14')
-    await expect(page.getByTestId('upgrade-terms')).toContainText('$25 today, then every 3 months until you cancel.')
+    await expect(page.getByTestId('upgrade-terms')).toContainText('$39, paid once. It won’t renew.')
 
     await expect(page.getByTestId('upgrade-every-exam')).toContainText('When you’ve passed Exam P, use it for the next.')
     const table = page.getByTestId('tier-table')
@@ -41,10 +41,16 @@ test.describe('Pro’s plans', () => {
     await page.screenshot({ path: 'test-results/upgrade-plans.png', fullPage: true })
 
     await page.getByTestId('plan-six_months').click()
-    await expect(page.getByTestId('upgrade-terms')).toContainText('$45 today, then every 6 months until you cancel.')
+    await expect(page.getByTestId('upgrade-terms')).toContainText('$69, paid once.')
     await page.keyboard.press('ArrowDown')
     await expect(picker.getByRole('radio', { name: /1 year/ })).toBeChecked()
-    await expect(page.getByTestId('upgrade-terms')).toContainText('$85 today, then every year until you cancel.')
+    await expect(page.getByTestId('upgrade-terms')).toContainText('$119, paid once.')
+
+    // Renewing is off until it is turned on, and takes 20% off.
+    const renew = page.getByRole('switch', { name: 'Auto-renew and save 20%' })
+    await expect(renew).not.toBeChecked()
+    await renew.click()
+    await expect(page.getByTestId('upgrade-terms')).toContainText('$95.20 today, then every year until you cancel.')
 
     await page.getByTestId('upgrade-reimbursed').click()
     // It starts on the exam in focus, and any other can be chosen.
@@ -57,7 +63,7 @@ test.describe('Pro’s plans', () => {
     await page.screenshot({ path: 'test-results/upgrade-reimbursed.png' })
     await page.getByTestId('upgrade-get-pro').click()
     await expect(page).toHaveURL(/\/about/)
-    expect(sent).toEqual([{ plan: 'year', invoice: { exam: 'Exam 5 (CAS)', name: 'Ada Lovelace', employer: 'Analytical Mutual', reference: 'PO 1843' } }])
+    expect(sent).toEqual([{ plan: 'year', renew: true, invoice: { exam: 'Exam 5 (CAS)', name: 'Ada Lovelace', employer: 'Analytical Mutual', reference: 'PO 1843' } }])
   })
 
   test('a checkout for another plan than the one picked is not opened', async ({ page }) => {
@@ -67,6 +73,27 @@ test.describe('Pro’s plans', () => {
     await page.getByTestId('upgrade-get-pro').click({ timeout: 30_000 })
     await expect(page.getByRole('alert')).toContainText('Checkout didn’t open.')
     await expect(page).toHaveURL(/\/upgrade/)
+  })
+
+  test('with a pass, another one is sold, and never a subscription on top', async ({ page }) => {
+    await account(page)
+    const ends = '2027-02-28T15:00:00+00:00'
+    const row = { tier: 'premium', status: 'active', current_period_end: ends, pass_ends_at: ends, stripe_subscription_id: null, stripe_customer_id: 'cus_e2e' }
+    await page.route(`${PLACEHOLDER}/rest/v1/user_subscriptions*`, route => {
+      const single = (route.request().headers()['accept'] ?? '').includes('vnd.pgrst.object')
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(single ? row : [row]) })
+    })
+    const sent = await answer(page, 'stripe-create-checkout', body => ({ url: '/about', plan: body.plan, renew: body.renew }))
+    await page.goto('/settings')
+    await expect(page.getByTestId('settings-pro')).toContainText('Until Feb 28, 2027', { timeout: 30_000 })
+    await page.getByTestId('settings-pro').click()
+    await page.getByRole('link', { name: 'Get another pass' }).click()
+    await expect(page.getByTestId('upgrade-pass-ends')).toHaveText('Your pass ends February 28, 2027. Another one starts that day.')
+    await expect(page.getByTestId('upgrade-renew')).toHaveCount(0)
+    await page.getByTestId('plan-month').click()
+    await page.getByTestId('upgrade-get-pro').click()
+    await expect(page).toHaveURL(/\/about/)
+    expect(sent).toEqual([{ plan: 'month', renew: false }])
   })
 
   test('Settings lists the paid invoices and saves what the next ones say', async ({ page }) => {

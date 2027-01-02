@@ -1,6 +1,7 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import Stripe from 'https://esm.sh/stripe@14.21.0?target=deno'
 import { LIVE_STATUSES, customerIdOf, subscriptionRow, writeSubscriptionRow } from '../_shared/subscription.ts'
+import { addPass, paidPass } from '../_shared/proPass.ts'
 
 // Comments
 // Stripe webhooks come from Stripe's servers, not the browser — no CORS, no
@@ -39,11 +40,14 @@ async function syncSubscription(
   if (!LIVE_STATUSES.has(subscription.status)) {
     const { data: current } = await admin
       .from('user_subscriptions')
-      .select('stripe_subscription_id')
+      // Every column: naming pass_ends_at fails the read before its migration.
+      .select('*')
       .eq('user_id', userId)
       .maybeSingle()
     const stored = (current?.stripe_subscription_id as string | null | undefined) ?? null
-    if (stored && stored !== subscription.id) {
+    // Nor may it end a pass bought since.
+    const onPass = !stored && !!current?.pass_ends_at && new Date(current.pass_ends_at as string).getTime() > Date.now()
+    if (onPass || (stored && stored !== subscription.id)) {
       console.warn('webhook: ignoring ended subscription', subscription.id, '; the row holds', stored)
       return
     }
@@ -91,6 +95,8 @@ Deno.serve(async (req: Request) => {
     switch (event.type) {
       case 'checkout.session.completed': {
         const session = event.data.object as Stripe.Checkout.Session
+        const pass = paidPass(session)
+        if (pass) await addPass(admin, session, pass)
         if (session.mode === 'subscription' && session.subscription) {
           const subId = typeof session.subscription === 'string'
             ? session.subscription

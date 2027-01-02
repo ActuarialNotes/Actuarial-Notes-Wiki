@@ -17,12 +17,12 @@ const MAX_HEIGHT_PX = 320
  * rail), as a button. Pressed, it opens a small popup hanging off it: thanks
  * for as long as they have had Pro (`proThanks`), and Manage subscription —
  * Stripe's billing page for a paid plan, Settings' Pro row for Pro from a code
- * or an extension, which has no bill to manage.
+ * or an extension, which has no bill to manage. A one-time pass offers the next.
  *
  * `className` is the chip's look, which each surface keeps as it was.
  */
 export function ProTag({ className, title }: { className: string; title?: string }) {
-  const { proSince, hasBilling, paymentDue } = useSubscription()
+  const { proSince, hasBilling, hasPass, paymentDue } = useSubscription()
   const [open, setOpen] = useState(false)
   const [box, setBox] = useState<MenuPlacement | null>(null)
   const [busy, setBusy] = useState(false)
@@ -117,7 +117,7 @@ export function ProTag({ className, title }: { className: string; title?: string
                 {busy ? 'Opening…' : 'Manage subscription'}
               </button>
             ) : (
-              <Link to="/settings" className={button} onClick={close}>Manage subscription</Link>
+              <Link to={hasPass ? '/upgrade' : '/settings'} className={button} onClick={close}>{hasPass ? 'Get another pass' : 'Manage subscription'}</Link>
             )}
           </div>
         </OverlayPortal>

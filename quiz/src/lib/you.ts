@@ -146,7 +146,7 @@ export function soundValue(sound: { enabled: boolean; volume: number }): string 
 }
 
 /** What the Pro row says, which is also what pressing it does. */
-export type ProRowValue = 'Get Pro' | 'Manage' | 'Payment failed' | 'Beta tester' | 'From a code'
+export type ProRowValue = 'Get Pro' | 'Manage' | 'Payment failed' | 'Beta tester' | 'From a code' | 'Pass'
 
 /**
  * The Pro row, by plan. An account that pays through Stripe always gets a way
@@ -155,10 +155,11 @@ export type ProRowValue = 'Get Pro' | 'Manage' | 'Payment failed' | 'Beta tester
  * cancels. A failed payment is never "Get Pro", which would start a second
  * subscription beside the first. Pro from a code has no bill, so it says so.
  */
-export function proRowValue(plan: { isPro: boolean; isBetaTester: boolean; hasBilling?: boolean; paymentDue?: boolean }): ProRowValue {
+export function proRowValue(plan: { isPro: boolean; isBetaTester: boolean; hasBilling?: boolean; hasPass?: boolean; paymentDue?: boolean }): ProRowValue {
   if (plan.paymentDue) return 'Payment failed'
   if (!plan.isPro) return 'Get Pro'
   if (plan.hasBilling) return 'Manage'
+  if (plan.hasPass) return 'Pass'
   return plan.isBetaTester ? 'Beta tester' : 'From a code'
 }
 
@@ -168,7 +169,7 @@ export function proRowValue(plan: { isPro: boolean; isBetaTester: boolean; hasBi
  * day already printed, null when the row has no end.
  */
 export function proRowText(value: ProRowValue, ends: string | null): string {
-  return value === 'From a code' && ends ? `Until ${ends}` : value
+  return (value === 'From a code' || value === 'Pass') && ends ? `Until ${ends}` : value
 }
 
 /**
@@ -180,13 +181,15 @@ export function proSheetText(plan: {
   hasBilling: boolean
   paymentDue: boolean
   endsAtPeriodEnd: boolean
+  /** Pro is from a one-time pass: the sheet offers the next one. */
+  hasPass?: boolean
   date: string | null
   /**
    * Set when the end is an extension the maintainer gave
    * (docs/pro-extensions.md): the line saying what it was for.
    */
   extended?: string | null
-}): { lines: string[]; manage: boolean } {
+}): { lines: string[]; manage: boolean; another?: boolean } {
   const { date } = plan
   if (plan.paymentDue) {
     return {
@@ -212,6 +215,13 @@ export function proSheetText(plan: {
         'Change your card or cancel on the billing page.',
       ],
       manage: true,
+    }
+  }
+  if (plan.hasPass) {
+    return {
+      lines: [`Your pass ends ${date}. It won’t renew.`, 'Get another one now and it starts that day.'],
+      manage: false,
+      another: true,
     }
   }
   if (plan.extended) {

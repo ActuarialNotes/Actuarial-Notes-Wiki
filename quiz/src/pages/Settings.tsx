@@ -68,7 +68,7 @@ export default function Settings() {
   const { theme, toggleTheme } = useTheme()
   const sound = useSoundEffects()
   const xp = useXp()
-  const { isPro, isBetaTester, hasBilling, hasInvoices, paymentDue, endsAtPeriodEnd, currentPeriodEnd, loading: subLoading } = useSubscription()
+  const { isPro, isBetaTester, hasBilling, hasPass, hasInvoices, paymentDue, endsAtPeriodEnd, currentPeriodEnd, loading: subLoading } = useSubscription()
   const { rows: proExtensions } = useProExtensions(user?.id ?? null)
   const emailPrefs = useEmailPrefs()
   const { changePassword, updateProfile, resetHistory, deleteAccount, accountState } = useSettings()
@@ -100,7 +100,7 @@ export default function Settings() {
   const now = new Date()
   const name = readerName(user)
   const provider = signInProvider(user)
-  const proValue = proRowValue({ isPro, isBetaTester, hasBilling, paymentDue })
+  const proValue = proRowValue({ isPro, isBetaTester, hasBilling, hasPass, paymentDue })
   // Pro extended by hand (docs/pro-extensions.md): its last day is a calendar
   // date, printed as is, so no time zone moves it.
   const extension = hasBilling ? null : extensionInForce(proExtensions, currentPeriodEnd)
@@ -305,6 +305,7 @@ export default function Settings() {
           text={proSheetText({
             isPro,
             hasBilling,
+            hasPass,
             paymentDue,
             endsAtPeriodEnd,
             date: extension

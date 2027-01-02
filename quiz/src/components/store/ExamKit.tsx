@@ -183,7 +183,7 @@ export function ExamKit({
             to="/upgrade"
             leading={<ProBadge size="sm" />}
             title="Actuarial Notes Pro"
-            trailing={isPro ? <span className="text-[15px] font-semibold">Active</span> : <PriceTag>{dollars(PRO_PLANS[0].cents)} / month</PriceTag>}
+            trailing={isPro ? <span className="text-[15px] font-semibold">Active</span> : <PriceTag>From {dollars(PRO_PLANS[0].cents)}</PriceTag>}
           />
         </ListPanel>
       </section>

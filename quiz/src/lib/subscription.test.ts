@@ -45,6 +45,13 @@ describe('readSubscription', () => {
     expect(readSubscription({ tier: 'premium', status: 'active', current_period_end: LATER, stripe_subscription_id: null }, NOW))
       .toMatchObject({ isPro: true, hasBilling: false, paymentDue: false, endsAtPeriodEnd: false })
   })
+  it('reads a pass until something else moves the end', () => {
+    const pass = { tier: 'premium', status: 'active', current_period_end: LATER, pass_ends_at: '2027-01-07T12:00:00+00:00', stripe_subscription_id: null }
+    expect(readSubscription(pass, NOW)).toMatchObject({ isPro: true, hasPass: true, hasBilling: false })
+    expect(readSubscription({ ...pass, current_period_end: '2027-02-07T12:00:00Z' }, NOW).hasPass).toBe(false)
+    expect(readSubscription({ ...pass, stripe_subscription_id: 'sub_1' }, NOW).hasPass).toBe(false)
+    expect(readSubscription({ ...pass, current_period_end: EARLIER, pass_ends_at: EARLIER }, NOW)).toMatchObject({ isPro: false, hasPass: false })
+  })
   it('reads an ended subscription as nothing to manage', () => {
     expect(readSubscription({ tier: 'free', status: 'canceled', current_period_end: EARLIER, stripe_subscription_id: 'sub_1', cancel_at_period_end: true }, NOW))
       .toMatchObject({ isPro: false, hasBilling: false, paymentDue: false, endsAtPeriodEnd: false })

@@ -1935,7 +1935,9 @@ black and at full contrast; filled cards are fine everywhere.*
 - **On Jobs and Community the globe is the cover** (2027-01-02): the title at a cover's size on the map,
   its buttons in glass, the list a panel beside it or a three-stop sheet over its foot
   (`components/community/MapScreen.tsx`), and an icon for each kind of detail in a row
-  (`components/ui/Detail.tsx`).
+  (`components/ui/Detail.tsx`). The list's tabs are a segmented control on a soft fill with the chosen one in
+  the pick (`MAP_TABS`, `mapTab`), its chips the same fill with no outline (`mapChip`), and a job's tags
+  26px capsules of it (`JobTag`), which are not pressed.
 - **Not done yet:** Data Sources' cover (its top bar opens results of its own); a workflow's
   cards are still `OUTLINE_TILE` by name. `FilledCard` and `todayLook.ts` draw the same surface
   as `OUTLINE_CARD`, now at the same 22px, and can be folded into it.

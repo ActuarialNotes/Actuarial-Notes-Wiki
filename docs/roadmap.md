@@ -1987,6 +1987,8 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 
 ## Appendix B: Revision history
 
+- **2027-01-02, Jobs' rows redrawn (X20).** The maintainer's request: larger logos, tags as soft
+  capsules, and the tabs a segmented control, which Community shares. `docs/jobs.md`, *The cover look*.
 - **2027-01-02, Jobs reads Workday in turns.** The maintainer's request: over a hundred of the 126
   employers on Workday went unread every day behind a green run. A fifth are read each day, and a run
   that can't read most sources of one kind now fails. `docs/jobs.md`, *The daily list*.

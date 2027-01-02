@@ -44,5 +44,20 @@ export function JobMeta({ kind, children, className, testId }: { kind: JobMetaKi
   return <Detail icon={META_ICON[kind]} kind={kind} className={className} testId={testId}>{children}</Detail>
 }
 
+/** A tag in a posting's row: a soft capsule, its icon and its words. Solid for what is the reader's own (New, Applied). */
+export function JobTag({ kind, solid = false, children, testId }: { kind: JobMetaKind; solid?: boolean; children: ReactNode; testId?: string }) {
+  const Icon = META_ICON[kind]
+  return (
+    <span
+      className={cn('inline-flex min-h-[26px] max-w-full items-center gap-1 rounded-[13px] px-2 py-0.5 text-footnote font-medium leading-tight', solid ? 'bg-pick text-pick-foreground' : 'bg-foreground/[0.07] dark:bg-foreground/[0.12]')}
+      data-meta={kind}
+      data-testid={testId}
+    >
+      <Icon className="h-3 w-3 shrink-0" strokeWidth={2.25} aria-hidden />
+      <span className="min-w-0">{children}</span>
+    </span>
+  )
+}
+
 /** A line of details. The icons part them on screen. */
 export const JOB_META_LINE = DETAIL_LINE

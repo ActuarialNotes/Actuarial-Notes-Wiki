@@ -224,9 +224,21 @@ By screen: **Knowledge graph** 2027-01-02 · **Everywhere** 2026-12-26, 2026-12-
 **Learn** 2026-11-23 · **Sprints** 2026-12-29 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2027-01-02 · Knowledge graph, the learning order popup rebuilt · *The maintainer: "I still don't
+  understand the overall page … How did it decide which concepts I should learn next?" Asked for the top 3
+  concepts with each figure worked out, why each figure counts, and an icon for each. The new lines are not
+  yet reviewed.* "You learn the highest-scoring concept you’re ready for"; "You’re ready for a concept once
+  you’ve learned every linked concept on this list that comes earlier in the syllabus."; **Why these 3 come
+  first**: "You need Set first. After that, it scores higher than Policy Information, the only other one
+  you’re ready for."; **How Recommended path scores them**: "We start with this. The more of the map a
+  concept is close to, the more topics it connects you to.", "We divide by this, so a concept can’t score
+  well just by having lots of links.", "We multiply by this. Those pages usually assume you know it, so it
+  helps to learn it before them."
+  → Clear sentences don't rescue a page that answers the wrong question. Start from what the reader asked
+  by pressing the button, and explain a decision with real cases: what was picked, over what, and why.
 - 2027-01-02 · Knowledge graph, how the learning order is worked out · *The maintainer asked for the copy
-  to be held to the guidelines and the failures written down. The new lines are not yet reviewed.* What
-  was wrong: the title named the topic ("How the order is worked out") where an info popup's title is the
+  to be held to the guidelines and the failures written down. The maintainer called that day's first rewrite
+  "Better"; the entry above replaces it.* What was wrong: the title named the topic ("How the order is worked out") where an info popup's title is the
   answer; "ready" was explained by itself ("when nothing linked to it is still ahead of it"); the subject
   was "the one", "a concept" or "a score", never the reader; "Reach", "Links" and "Linked from" were new
   words, each needing a caption; the working spelled the rows out again; and three lines weren't needed.

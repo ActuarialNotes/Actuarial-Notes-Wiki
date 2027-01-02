@@ -3,6 +3,7 @@ import { formatScore, graphCentrality } from './graphCentrality'
 import {
   buildsOn, learningOrder, missingFirst, nameList, objectivesLabel, orderReason, outLinks,
   readObjectives, readOrderMetric, readOrderSet, scoreFacts, syllabusPositions, ORDER_METRICS,
+  orderPicks, pickReason, waitedFor,
 } from './learningOrder'
 
 // A small syllabus, in order: 0 Probability, 1 Sample Space, 2 Event, 3 Random Variable, 4 Expected Value, 5 Variance, 6 Deductible.
@@ -146,22 +147,56 @@ describe('scoreFacts', () => {
   // A star: 0 is linked from 1, 2 and 3; 3 also links to 4.
   const c = graphCentrality(5, [0, 1, 2, 3, 4], [1, 0, 2, 0, 3, 0, 3, 4], [1, 1, 1, 1])
 
-  it('ends on the score the order is ranked by, for each measure', () => {
+  it('ends on the scores the order is ranked by, one a concept, for each measure', () => {
     for (const m of ORDER_METRICS) {
-      const facts = scoreFacts(m, c, 0)
+      const facts = scoreFacts(m, c, [0, 3])
       const last = facts[facts.length - 1]
       expect(last.score).toBe(true)
-      expect(last.value).toBe(formatScore(m, c[m][0]))
+      expect(last.values).toEqual([formatScore(m, c[m][0]), formatScore(m, c[m][3])])
       expect(facts.filter(f => f.score)).toHaveLength(1)
     }
   })
 
-  it('prints the figures the recommended path is worked out from', () => {
-    // 0 has 3 links, all of them in, and every other page within two links.
-    expect(scoreFacts('torque', c, 0).map(f => [f.label, f.value])).toEqual([
-      ['Share of the map within two links', '100%'], ['Linked pages', '3'], ['Pages that link to it', '3'], ['Score', '1.00'],
+  it('prints the figures each score is worked out from, and why each counts', () => {
+    // 0 has 3 links, all of them in, and every other page within two links; 3 has 2, none in.
+    const facts = scoreFacts('torque', c, [0, 3])
+    expect(facts.map(f => [f.kind, ...f.values])).toEqual([
+      ['reach', '100%', '100%'], ['links', '3', '2'], ['from', '3', '0'], ['score', '1.00', '0.00'],
     ])
-    expect(scoreFacts('torque', c, 0)[3].what).toBe('100% \u00f7 3 \u00d7 3')
-    expect(scoreFacts('inDegree', c, 0)).toEqual([{ label: 'Score', what: 'Pages that link to it', value: '3', score: true }])
+    expect(facts.filter(f => !f.score).every(f => f.why)).toBe(true)
+    expect(scoreFacts('inDegree', c, [0]).map(f => f.kind)).toEqual(['from', 'score'])
+  })
+})
+
+describe('orderPicks', () => {
+  it('says how many each concept was picked from, and when the syllabus broke a tie', () => {
+    // 0 and the unlinked 7 and 8 are free; 7 and 8 tie.
+    const wide: number[][] = [...adj, [], []]
+    const p = syllabusPositions([{ nodes: [0, 1, 2, 3, 4, 5, 6, 7, 8] }], 9)
+    const scores = Float64Array.from([1, 0, 0, 0, 0, 0, 0, 3, 3])
+    expect(orderPicks({ set: [0, 1, 7, 8], toLearn: everything, adj: wide, pos: p, scores })).toEqual([
+      { node: 7, ready: 3, tied: true },
+      { node: 8, ready: 2, tied: false, other: 0 },
+      { node: 0, ready: 1, tied: false },
+      { node: 1, ready: 1, tied: false },
+    ])
+  })
+})
+
+describe('pickReason', () => {
+  const pick = { node: 1, ready: 12, tied: false }
+  it('says what a concept won on, and what it waited for', () => {
+    const say = (p: Partial<typeof pick> & { other?: number }, first: string[] = []) => pickReason({ ...pick, ...p }, first, () => 'Policy Information')
+    expect(say({})).toBe('It has the highest score of the 12 you\u2019re ready for.')
+    expect(say({ ready: 2, other: 9 }, ['Set'])).toBe('You need Set first. After that, it scores higher than Policy Information, the only other one you\u2019re ready for.')
+    expect(say({ ready: 1 }, ['Set', 'Event'])).toBe('You need Set and Event first. After that, it\u2019s the only one you\u2019re ready for.')
+    expect(say({ tied: true })).toBe('It ties for the highest score of the 12 you\u2019re ready for, and the syllabus lists it first.')
+    expect(say({ ready: 2, other: 9, tied: true })).toBe('It ties with Policy Information, the only other one you\u2019re ready for, and the syllabus lists it first.')
+  })
+
+  it('names only the linked concepts ahead of it that the syllabus lists earlier', () => {
+    const rank = new Map([[0, 0], [1, 1], [3, 2]])
+    expect(waitedFor(1, rank, adj, pos)).toEqual([0])
+    expect(waitedFor(0, rank, adj, pos)).toEqual([])
   })
 })

@@ -178,11 +178,12 @@ test.describe('knowledge graph', () => {
     // The first row is the next thing to learn, each row says why it sits there, and the foot reads it.
     await expect(rows.first()).toContainText('Next')
     await expect(rows.first().getByTestId('knowledge-graph-row-reason')).toHaveText(/Nothing needed first|Ready now|After /)
-    // The info button says how the order is worked out, with the first concept's own figures.
+    // The info button says why the first three were picked, with their scores worked out side by side.
     await page.getByTestId('knowledge-graph-order-info').click()
-    const about = page.getByRole('dialog', { name: 'You learn linked concepts in syllabus order' })
-    await expect(about).toContainText('Pages that link to it')
-    await expect(about).toContainText(/\d+% \u00f7 \d+ \u00d7 \d+/)
+    const about = page.getByRole('dialog', { name: 'You learn the highest-scoring concept you\u2019re ready for' })
+    await expect(about).toContainText(/(highest score of the \d+|scores higher than .+, the only other one) you\u2019re ready for/)
+    await expect(about.getByTestId('knowledge-graph-order-scores').getByRole('row', { name: /^Pages that link to it/ }).getByRole('cell')).toHaveCount(4)
+    await expect(about.getByRole('columnheader')).toHaveCount(3)
     await page.keyboard.press('Escape')
     await expect(about).toHaveCount(0)
     await expect(panel).toBeVisible()

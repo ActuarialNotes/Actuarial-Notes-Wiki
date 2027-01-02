@@ -35,11 +35,11 @@ function loadBank(i: number): Promise<Bank> {
   let bank = banks.get(i)
   if (!bank) {
     bank = Promise.all([loadQuestionIndex(), fetchBankFiles(i), fetchBorrowedFiles(i), loadShared(), loadParser()])
-      .then(([index, files, borrowed, shared, { parseFiles }]) => {
+      .then(async ([index, files, borrowed, shared, { parseFiles }]) => {
         const { label } = index.banks[i]
-        const own = parseFiles(files)
+        const own = await parseFiles(files)
         const entries = (shared as Record<string, (typeof shared)[keyof typeof shared]>)[label]
-        const copies = entries ? sharedCopies(parseFiles(borrowed), { [label]: entries }) : []
+        const copies = entries ? sharedCopies(await parseFiles(borrowed), { [label]: entries }) : []
         // An exam's own bank decides what each of its questions gives a full
         // point to, so a bank is worked out whole, with its copies.
         const credited = withCredit([...own, ...copies])
@@ -62,7 +62,7 @@ export function loadParsedQuestions(): Promise<Question[]> {
     loadParser(),
     loadShared(),
   ])
-    .then(([files, { parseAllQuestions }, shared]) => (everything = parseAllQuestions(files, shared)))
+    .then(async ([files, { parseAllQuestionsInSlices }, shared]) => (everything = await parseAllQuestionsInSlices(files, shared)))
     .catch(err => {
       all = null
       throw err

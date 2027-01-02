@@ -109,7 +109,7 @@ test.describe('wiki', () => {
     // the same way, into the builder.
     await studying(page)
     await page.goto('/practice/quiz')
-    await expect(page.getByTestId('practice-exam')).toHaveAccessibleName('Switch exam, Exam P-1')
+    await expect(page.getByTestId('rail-exam')).toHaveAccessibleName('Switch exam, Exam P')
     const learn = page.getByRole('navigation', { name: 'Places' }).getByRole('link', { name: 'Learn' })
     // Learn opens on the exam in focus's study guide; from there it leads up to Study Guides.
     await learn.click()
@@ -126,7 +126,7 @@ test.describe('wiki', () => {
     await expect(page).toHaveURL(/\/wiki\/exam\//)
     await page.goBack()
     await expect(page).toHaveURL(url => url.pathname === '/practice/quiz')
-    await expect(page.getByTestId('practice-exam')).toBeVisible()
+    await expect(page.getByTestId('rail-exam')).toBeVisible()
     await expect(page.locator('[data-tour="start-quiz"]')).toBeVisible()
   })
 

@@ -197,7 +197,7 @@ function Home() {
     <div className={cn(GROUND, family.className, 'min-h-full')} style={family.style} data-testid="practice">
       <ScrollUpBar title="Practice" />
       <div className="mx-auto flex w-full max-w-xl flex-col px-5 pb-24 lg:pt-8" data-arrive="cascade">
-        <PlaceCover title="Practice" testId="practice-exam" desk className="lg:-mx-2" />
+        <PlaceCover title="Practice" testId="practice-exam" className="lg:-mx-2" />
 
         {!loading && exams.length === 0 ? (
           <div className="-mx-2 mt-5 flex flex-col gap-5">

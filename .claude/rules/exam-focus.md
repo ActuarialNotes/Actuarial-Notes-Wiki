@@ -42,7 +42,9 @@ paths:
   date back to today (`components/switcher/PlanForming.tsx`, paced by `lib/planForming.ts`). A **visitor's exams live in the browser**
   (`quiz.browserExams`, read and written by the same context, joined to the account once on
   sign-in), so `useExamProgress` works signed out and Today is open to a visitor. The screens are
-  `components/switcher/`: `ExamSwitcherButton` (the control: logo, name, chevron),
+  `components/switcher/`: `ExamSwitcherButton` (the control: logo, name, chevron;
+  **the phone's alone**: on a wide screen the rail's is the only switcher drawn, and on a visit the
+  button tells it which exam to name, `visit` in `stores/examSwitcher.ts`),
   `ExamSwitcherSheet` (Your exams, with Edit: change date, mark as passed, remove) and
   `AddExamFlow`, mounted once by `ExamSwitcherHost` and opened through `stores/examSwitcher.ts`.
   **Each place reads it and has no chooser of its own:** Today; the exam page (the strip's logo

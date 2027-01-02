@@ -568,6 +568,11 @@ test('without Pro, Generate study plan opens what the plan does over the cover',
   const offer = page.getByRole('dialog', { name: 'Pace your Exam P study plan to your exam date.' })
   await expect(offer).toBeVisible()
   await expect(offer).toContainText('$10')
+  // The plan they would get is drawn, and its ready date is saved nowhere (Today, underneath, keeps a plan of its own with none).
+  await expect(offer.getByTestId('plan-grid')).toBeVisible()
+  await expect(offer.getByTestId('plan-preview')).toContainText(/\d+ concepts over \d+ days/)
+  await expect(offer.getByTestId('plan-preview')).toContainText('Ready by')
+  expect(await page.evaluate(() => Object.entries(localStorage).filter(([k, v]) => /study_plan/.test(k) && /"targetReadyDate":"/.test(v)).map(([k]) => k))).toEqual([])
   await expect(page).toHaveURL(/\/dashboard$/)
   // Tab stays in the offer, and Escape closes it alone: the cover still holds.
   for (let i = 0; i < 12; i++) await page.keyboard.press('Tab')
@@ -583,6 +588,21 @@ test('without Pro, Generate study plan opens what the plan does over the cover',
   await expect(page).toHaveURL(/\/auth/)
   await expect(cover).toHaveCount(0)
   await expect(page.locator('[aria-modal="true"]')).toHaveCount(0)
+})
+
+test('the study plan offer plays the plan forming, back from the ready date to today', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/dashboard')
+  await page.getByTestId('today-add-exam').click({ timeout: 30_000 })
+  await page.getByTestId('add-exam').getByRole('button', { name: /^Exam P\b/ }).click()
+  await page.getByRole('button', { name: 'Add Exam P' }).click()
+  await page.getByTestId('exam-added-cover').getByRole('button', { name: 'Generate study plan Pro' }).click({ timeout: 30_000 })
+  const preview = page.getByTestId('plan-preview')
+  const outlined = preview.locator('.border-border')
+  await expect(preview).not.toContainText('concepts over')
+  expect(await outlined.count()).toBeGreaterThan(3)
+  await expect(preview).toContainText(/\d+ concepts over \d+ days/, { timeout: 10_000 })
+  await expect(outlined).toHaveCount(0)
 })
 
 test('signed in without Pro, the study plan offer opens checkout', async ({ page }) => {

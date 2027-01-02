@@ -309,7 +309,8 @@ By screen: **Send feedback** 2027-01-02 · **Knowledge graph** 2027-01-02 · **E
   → A heading says a fact once for its rows; a row doesn't repeat it.
 - 2027-01-02 · The study plan's offer, over an added exam's cover · *The maintainer asked for an "overlay
   in place with details about study plan in pro, with button to get pro"; the lines are not yet reviewed.*
-  The headline and lead are the Upgrade page's for the plan. Under them: "It is rebuilt every morning,
+  The headline and lead are the Upgrade page's for the plan. Under the heatmap (the maintainer: "show the heatmap
+  animation just like the one that would be generated"), whose words are the plan calendar's own: "It is rebuilt every morning,
   so a missed day moves into the days left.", "Go in syllabus order, or start with the topics worth the
   most marks.", "Listen to each day’s concepts as one short podcast episode." The foot: "$10 a month",
   **Get Pro**. → This replaces the locked button of 2027-01-01.

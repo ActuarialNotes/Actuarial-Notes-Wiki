@@ -92,6 +92,12 @@ export default function ExamAddedCover() {
   const offeringRef = useRef(offering)
   offeringRef.current = offering
 
+  // The plan is heard drawing itself, so the exam's theme makes way for it.
+  function offerPlan(key: string) {
+    import('@/lib/examThemePlayer').then(m => m.stopExamTheme()).catch(() => {})
+    setOfferFor(key)
+  }
+
   // Signed in, the reader comes back to Upgrade on the plan, over the page they were on. The address
   // changes first: the flow then sees the page has moved, and goes nowhere else.
   function signIn() {
@@ -213,7 +219,7 @@ export default function ExamAddedCover() {
               className="w-full max-w-sm"
               disabled={loading}
               aria-haspopup={isPro ? undefined : 'dialog'}
-              onClick={() => (isPro ? choose('plan') : setOfferFor(exam.key))}
+              onClick={() => (isPro ? choose('plan') : offerPlan(exam.key))}
             >
               Generate study plan
               {!isPro && !loading && <ProBadge className="bg-primary-foreground text-primary" />}

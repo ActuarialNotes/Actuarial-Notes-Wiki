@@ -1,20 +1,29 @@
 // What Pro's study plan does, over the cover of an exam just added
 // (ExamAddedCover.tsx), for a reader without Pro who pressed Generate study
-// plan. It sells the plan alone: three facts about it, the plan drawn for
-// this exam, the price and the way to get it. Closing it leaves the cover as it was.
+// plan. It draws the plan they would get, the way it draws itself once
+// generated (PlanHeatmap.tsx), then three facts about it, the price and the way
+// to get it. Nothing is saved. Closing it leaves the cover as it was.
 
-import { useId, useMemo } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { X } from 'lucide-react'
 import { CheckMark } from '@/components/CheckMark'
 import { GetProFoot } from '@/components/GetProFoot'
 import { ProBadge } from '@/components/ProBadge'
-import { StudyPlanArt } from '@/components/ProBenefitArt'
+import { PlanGrid, PlanSweepStatus } from '@/components/switcher/PlanHeatmap'
 import { Popup, PopupFoot, PopupTitle } from '@/components/ui/Popup'
 import { useExamProgress } from '@/contexts/examProgress'
+import { useConceptMastery } from '@/hooks/useConceptMastery'
+import { useLearningPath } from '@/hooks/useLearningPath'
+import { usePlanSweep } from '@/hooks/usePlanSweep'
 import { useWikiSyllabus } from '@/hooks/useWikiSyllabus'
+import { askableSyllabus } from '@/lib/bankConcepts'
+import { readTodayLevelUps } from '@/lib/dailyProgressStore'
 import { examAccentStyle } from '@/lib/examColors'
+import { defaultReadyPreset } from '@/lib/planSetup'
+import { applyPreset, generateStudyPlan, loadStudyPlanConfig, restartPlanLine, todayISO, type StudyPlan } from '@/lib/studyPlan'
 import { upgradeExam, upgradeHeadline } from '@/lib/upgradeExam'
-import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
+import { wikiExamIdToProgressKey, type WikiExamSyllabus } from '@/lib/wikiParser'
+import unaskable from 'virtual:unaskable-concepts'
 
 // Each is a thing the plan does today (pages/Upgrade.tsx, BENEFITS).
 const FACTS = [
@@ -22,6 +31,52 @@ const FACTS = [
   'Go in syllabus order, or start with the topics worth the most marks.',
   'Listen to each day’s concepts as one short podcast episode.',
 ]
+
+/**
+ * The plan Generate study plan would build on the answers its two questions
+ * open on: the usual ready date before the exam, and the order already chosen.
+ * Built once for a date, and never kept: the reader hasn't answered them.
+ */
+function usePlanPreview(syllabus: WikiExamSyllabus | null, examKey: string, examDate: string | null): StudyPlan | null {
+  const { records, loading } = useConceptMastery()
+  const [saved] = useState(() => loadStudyPlanConfig(examKey))
+  const learning = useLearningPath(syllabus?.examId ?? null, saved.targetStrengthLevel === 'strong_path')
+  const [plan, setPlan] = useState<StudyPlan | null>(null)
+  const builtFor = useRef<string | null>(null)
+  useEffect(() => {
+    const key = examDate ?? 'undated'
+    if (!syllabus || loading || learning.loading || builtFor.current === key) return
+    builtFor.current = key
+    const today = todayISO()
+    const preset = examDate ? defaultReadyPreset(examDate, today) : null
+    const config = restartPlanLine({
+      ...saved,
+      targetReadyDate: examDate && preset ? applyPreset(examDate, preset) : null,
+      planStartDate: today,
+    }, examDate, today)
+    setPlan(generateStudyPlan({
+      examId: examKey,
+      syllabus: askableSyllabus(syllabus, unaskable),
+      masteryRecords: records,
+      config,
+      examDate,
+      path: learning.path,
+      todaysLevelUps: readTodayLevelUps().map(lu => lu.conceptSlug),
+    }))
+  }, [syllabus, examKey, examDate, saved, records, loading, learning.loading, learning.path])
+  return plan
+}
+
+/** The plan drawing itself: a picture, whose days are Pro's to open. */
+function PlanPreview({ plan, examDate }: { plan: StudyPlan; examDate: string | null }) {
+  const sweep = usePlanSweep(plan, examDate)
+  return (
+    <>
+      <PlanSweepStatus sweep={sweep} />
+      <PlanGrid sweep={sweep} />
+    </>
+  )
+}
 
 export function StudyPlanOffer({ examKey, onClose, onSignIn }: {
   examKey: string
@@ -31,10 +86,12 @@ export function StudyPlanOffer({ examKey, onClose, onSignIn }: {
   const titleId = useId()
   const { syllabi } = useWikiSyllabus()
   const { targetDates } = useExamProgress()
-  const targetDate = targetDates[examKey]
+  const targetDate = targetDates[examKey] ?? null
+  const syllabus = syllabi.find(s => wikiExamIdToProgressKey(s.examId) === examKey) ?? null
+  const plan = usePlanPreview(syllabus, examKey, targetDate)
   const exam = useMemo(
-    () => upgradeExam(syllabi.find(s => wikiExamIdToProgressKey(s.examId) === examKey), targetDate, new Date()),
-    [syllabi, examKey, targetDate],
+    () => upgradeExam(syllabus, targetDate, new Date()),
+    [syllabus, targetDate],
   )
   const headline = upgradeHeadline('plan', exam)
 
@@ -57,6 +114,10 @@ export function StudyPlanOffer({ examKey, onClose, onSignIn }: {
           <PopupTitle id={titleId} className="text-balance">{headline.before}{headline.exam}{headline.after}</PopupTitle>
           <p className="text-[17px] leading-normal">{headline.lead}</p>
         </div>
+        {/* Its room is kept while the plan is built, so the facts under it don't move. */}
+        <div className="flex min-h-[224px] flex-col gap-3" data-testid="plan-preview">
+          {plan && <PlanPreview key={plan.examDate ?? 'undated'} plan={plan} examDate={targetDate} />}
+        </div>
         <ul className="grid gap-3 text-[15px] leading-snug">
           {FACTS.map(fact => (
             <li key={fact} className="flex items-start gap-3">
@@ -65,7 +126,6 @@ export function StudyPlanOffer({ examKey, onClose, onSignIn }: {
             </li>
           ))}
         </ul>
-        <StudyPlanArt concepts={exam?.concepts} daysLeft={exam?.daysLeft} />
         <PopupFoot className="border-t border-border">
           <p className="flex items-baseline justify-center gap-1.5">
             <span className="text-title font-bold leading-none">$10</span>

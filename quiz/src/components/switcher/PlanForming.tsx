@@ -1,8 +1,6 @@
 // The study plan forming, the last screen of Add an exam for a reader with a
-// plan (Pro). The plan is laid out as a calendar from today to the exam date;
-// the days after the ready date are there from the start, and the sweep then
-// walks back from the ready date to today, each day filling in with the
-// concepts the plan gives it. The pace is lib/planForming.ts.
+// plan (Pro). The sweep and the grid are PlanHeatmap.tsx, which the study
+// plan's offer plays as well (StudyPlanOffer.tsx).
 //
 // Once drawn it is the **plan calendar**: a day pressed lists its concepts under
 // the grid, and a concept opens in the reader with the days that hold it left
@@ -11,42 +9,18 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { ExamLogo } from '@/components/ExamLogo'
+import { PlanGrid, PlanSweepStatus } from '@/components/switcher/PlanHeatmap'
 import { Button } from '@/components/ui/button'
 import { PopupFoot } from '@/components/ui/Popup'
 import { useConceptPopup } from '@/hooks/useConceptPopup'
-import {
-  buildFormingTimeline, buildPlanFormingDays, calendarKeyMove, formingIndexAt, peakDailyLoad, planDayKinds, summarizeFormingDays,
-  type PlanFormingDay,
-} from '@/lib/planForming'
-import { playSound } from '@/lib/soundEngine'
+import { usePlanSweep } from '@/hooks/usePlanSweep'
+import { calendarKeyMove, dayLabel, planDayKinds, type PlanFormingDay } from '@/lib/planForming'
 import type { StudyPlan } from '@/lib/studyPlan'
 import { vacationTester } from '@/lib/studyVacation'
 import { dayNote } from '@/lib/todaySession'
 import { cn } from '@/lib/utils'
+import { motionAllowed } from '@/lib/viewTransition'
 import type { WikiEntryRef } from '@/lib/wikiRoutes'
-
-function dayLabel(iso: string): string {
-  return new Date(`${iso}T12:00:00`).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })
-}
-
-function conceptsLine(names: string[]): string {
-  if (names.length === 0) return ''
-  if (names.length <= 2) return names.join(', ')
-  return `${names.slice(0, 2).join(', ')} and ${names.length - 2} more`
-}
-
-function prefersReducedMotion(): boolean {
-  return typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-}
-
-/** How full a day's square is, by its load against the busiest day. */
-function loadLook(count: number, peak: number): string {
-  if (count === 0) return 'bg-border'
-  const share = peak > 0 ? count / peak : 1
-  if (share <= 1 / 3) return 'bg-level-1'
-  if (share <= 2 / 3) return 'bg-level-2'
-  return 'bg-foreground'
-}
 
 export function PlanForming({
   plan, examDate, examKey, examName, onDone, onStay, doneLabel = 'Done', onVacation, settled = false, conceptRefs,
@@ -66,62 +40,8 @@ export function PlanForming({
   /** Every concept on the syllabus, for the reader's "entire syllabus" walk. */
   conceptRefs: WikiEntryRef[]
 }) {
-  const days = useMemo(() => buildPlanFormingDays({ plan, examDate }), [plan, examDate])
-  const readyIdx = useMemo(() => {
-    const i = days.findIndex(d => d.isReadyDay)
-    return i >= 0 ? i : days.length - 1
-  }, [days])
-  const timeline = useMemo(() => buildFormingTimeline(days.slice(0, readyIdx + 1)), [days, readyIdx])
-  const peak = useMemo(() => peakDailyLoad(days), [days])
-  const summary = useMemo(() => summarizeFormingDays(days), [days])
-
-  // The sweep's position: an index into `days`, from the ready date down to 0 (today).
-  const [index, setIndex] = useState(() => (settled || prefersReducedMotion() ? 0 : readyIdx))
-  const [done, setDone] = useState(() => settled || prefersReducedMotion() || timeline.durationMs === 0)
-  const frame = useRef(0)
-
-  useEffect(() => {
-    if (done) return
-    const start = performance.now()
-    const step = (now: number) => {
-      const elapsed = now - start
-      setIndex(formingIndexAt(timeline, elapsed))
-      if (elapsed >= timeline.durationMs) {
-        setDone(true)
-        return
-      }
-      frame.current = requestAnimationFrame(step)
-    }
-    frame.current = requestAnimationFrame(step)
-    return () => cancelAnimationFrame(frame.current)
-  }, [done, timeline])
-
-  // The pencil: a stroke for each day the sweep fills with concepts, and the
-  // fifth when the plan is drawn (docs/sound-design.md, "The plan forming").
-  // Skipping lands it at once.
-  const stroked = useRef(index)
-  useEffect(() => {
-    if (done || index === stroked.current) return
-    stroked.current = index
-    if ((days[index]?.concepts.length ?? 0) > 0) playSound('planStroke')
-  }, [index, done, days])
-  useEffect(() => {
-    if (done && !settled) playSound('planForm')
-  }, [done, settled])
-
-  function skip() {
-    cancelAnimationFrame(frame.current)
-    setIndex(0)
-    setDone(true)
-  }
-
-  // Weeks as columns, Monday at the top, the way the week row reads.
-  const lead = days.length > 0 ? (new Date(`${days[0].date}T12:00:00`).getDay() + 6) % 7 : 0
-  const cells: (PlanFormingDay | null)[] = [...Array<null>(lead).fill(null), ...days]
-  const weeks = Math.max(1, Math.ceil(cells.length / 7))
-
-  const current = days[index]
-  const readyDay = days[readyIdx]
+  const sweep = usePlanSweep(plan, examDate, settled)
+  const { days, done, skip } = sweep
 
   // ── The day picked ──────────────────────────────────────────────────────
   const [pickedIdx, setPicked] = useState(0)
@@ -153,7 +73,7 @@ export function PlanForming({
   useEffect(() => {
     if (!reading || !done) return
     const place = () => list.current?.querySelector('[aria-current="true"]')
-      ?.scrollIntoView({ block: 'center', behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+      ?.scrollIntoView({ block: 'center', behavior: motionAllowed() ? 'smooth' : 'auto' })
     const ids = [120, 600].map(ms => window.setTimeout(place, ms))
     return () => ids.forEach(id => window.clearTimeout(id))
   }, [reading, done])
@@ -167,83 +87,37 @@ export function PlanForming({
 
       <h2 className="text-display font-bold leading-tight tracking-tight">Your study plan</h2>
 
-      <div className="flex min-h-[52px] flex-col gap-0.5" aria-live="polite">
-        {done ? (
-          <>
-            <span className="text-lg font-bold">
-              {summary.concepts} {summary.concepts === 1 ? 'concept' : 'concepts'} over {summary.studyDays} {summary.studyDays === 1 ? 'day' : 'days'}
-            </span>
-            {readyDay && <span className="text-sm">Ready by {dayLabel(readyDay.date)}</span>}
-          </>
-        ) : current && (
-          <>
-            <span className="text-lg font-bold tabular-nums">
-              {current.isReadyDay ? `Ready date · ${dayLabel(current.date)}` : current.isToday ? 'Today' : dayLabel(current.date)}
-            </span>
-            <span className="truncate text-sm">{conceptsLine(current.concepts)}</span>
-          </>
-        )}
-      </div>
+      <PlanSweepStatus sweep={sweep} />
 
-      <div
-        ref={grid}
-        role={done ? 'group' : 'img'}
-        aria-label={`The plan from today to ${readyDay ? dayLabel(readyDay.date) : 'the ready date'}`}
-        onKeyDown={done ? onGridKey : undefined}
-        className="mx-auto grid w-full"
-        style={{
-          gridTemplateColumns: `repeat(${weeks}, minmax(0, 1fr))`,
-          gridTemplateRows: 'repeat(7, auto)',
-          gridAutoFlow: 'column',
-          gap: weeks > 26 ? 2 : 3,
-          maxWidth: weeks * 24,
-        }}
-      >
-        {cells.map((day, i) => {
-          if (!day) return <span key={`pad-${i}`} aria-hidden="true" />
-          const at = i - lead
-          const reached = at > readyIdx || at >= index
-          const mark = (
-            <span
-              key={day.date}
-              aria-hidden="true"
-              className={cn(
-                'block aspect-square transition-[background-color,transform,opacity] duration-200',
-                // The exam date is the one round mark: where the plan is headed.
-                day.isExamDay
-                  ? 'scale-75 rounded-full bg-foreground'
-                  : cn('rounded-[3px]', reached ? loadLook(day.concepts.length, peak) : 'border-[1.5px] border-border'),
-                (day.isReadyDay || (done && (day.isToday || at === picked)) || (!done && at === index)) && 'ring-2 ring-foreground ring-offset-1 ring-offset-ground',
-                !done && at === index && 'scale-110',
-                // Reading a concept: the days that don't hold it step back.
-                done && reading && !day.concepts.some(c => c.toLowerCase() === reading) && 'opacity-25',
-              )}
-            />
-          )
-          if (!done) return mark
-          return (
-            <button
-              key={day.date}
-              type="button"
-              data-plan-day={day.date}
-              data-sound="dayPick"
-              aria-pressed={at === picked}
-              aria-label={dayName(day)}
-              title={dayName(day)}
-              // One stop in the tab order; the arrows move within the grid.
-              tabIndex={at === picked ? 0 : -1}
-              onClick={() => setPicked(at)}
-              className={cn(
-                'relative rounded-[3px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground',
-                // The day picked is ringed and raised; today and the ready date are ringed alone.
-                at === picked ? 'z-10 scale-[1.35]' : 'hover:scale-110',
-              )}
-            >
-              {mark}
-            </button>
-          )
-        })}
-      </div>
+      <PlanGrid
+        sweep={sweep}
+        gridRef={grid}
+        onKeyDown={onGridKey}
+        ringed={picked}
+        // Reading a concept: the days that don't hold it step back.
+        dimmed={day => reading !== null && !day.concepts.some(c => c.toLowerCase() === reading)}
+        cell={(day, at, mark) => (
+          <button
+            key={day.date}
+            type="button"
+            data-plan-day={day.date}
+            data-sound="dayPick"
+            aria-pressed={at === picked}
+            aria-label={dayName(day)}
+            title={dayName(day)}
+            // One stop in the tab order; the arrows move within the grid.
+            tabIndex={at === picked ? 0 : -1}
+            onClick={() => setPicked(at)}
+            className={cn(
+              'relative rounded-[3px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground',
+              // The day picked is ringed and raised; today and the ready date are ringed alone.
+              at === picked ? 'z-10 scale-[1.35]' : 'hover:scale-110',
+            )}
+          >
+            {mark}
+          </button>
+        )}
+      />
 
       {done && days[picked] && (
         <div ref={list}>

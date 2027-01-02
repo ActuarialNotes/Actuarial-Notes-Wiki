@@ -76,6 +76,10 @@ exam?* card; and Add an exam, which builds its plan at the end of its own steps.
 
 ### The plan calendar
 
+The sweep is `hooks/usePlanSweep.ts` and the grid `components/switcher/PlanHeatmap.tsx`. A reader without
+Pro sees the same one in the study plan's offer (`StudyPlanOffer.tsx`): a plan built on the two
+questions' default answers, never saved, and a picture only.
+
 Once the plan has formed, its grid can be used (`components/switcher/PlanForming.tsx`): pressing
 a day, or stepping with the arrows beside its date, lists that day's concepts under the grid,
 each marked **Learn** or **Review** by the rule Today's week row uses (`planDayKinds` in

@@ -3,6 +3,7 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { BA_READY, BA_RESET } from './calculator/ba2plus'
 import { createCalculator, pressAll } from './calculator/keySequence'
+import { workbookOutcomes } from '../data/workbookOutcomes'
 import { buildBook, CALCULATOR_SETUP, calculatorExamples, printMarkdown, standardNormalCdf } from './printBook'
 
 const VAULT = resolve(__dirname, '../../..')
@@ -112,5 +113,26 @@ describe("a topic's opening page", () => {
       expect(named.filter(n => !printed.has(n))).toEqual([])
       expect(part.concepts.filter(c => !named.includes(c.name))).toEqual([])
     }
+  })
+
+  it.each([['Exam P-1 (SOA)', 'P'], ['Exam FM-2 (SOA)', 'FM']])("says %s's outcomes in our words, and still names every concept", (exam, code) => {
+    const markdown = readFileSync(resolve(VAULT, `${exam}.md`), 'utf8')
+    const own = buildBook(markdown, read, code, workbookOutcomes(code))
+    expect(own.syllabusText).toEqual([])
+    const words = (t: string) => t.toLowerCase().replace(/[^a-z ]+/g, ' ').split(/\s+/).filter(Boolean)
+    const runs = (t: string) => words(t).map((_, i, all) => all.slice(i, i + 5)).filter(r => r.length === 5).map(r => r.join(' '))
+    const syllabus = new Set(book(exam, code).parts.flatMap(p => p.lines.flatMap(l => runs(l.text))))
+    for (const part of own.parts) {
+      const outcomes = part.lines.filter(l => l.kind !== 'start')
+      expect(part.concepts.filter(c => !outcomes.some(l => l.concepts.includes(c.name))).map(c => c.name)).toEqual([])
+      expect(outcomes.flatMap(l => runs(l.text)).filter(r => syllabus.has(r))).toEqual([])
+    }
+    // A name that isn't a concept of the book would be dropped without a word.
+    const asked = Object.values(workbookOutcomes(code)).flatMap(t => t.flatMap(([, names]) => names))
+    expect(own.parts.flatMap(p => p.lines.filter(l => l.kind === 'outcome').flatMap(l => l.concepts))).toEqual(asked)
+  })
+
+  it("says which topics still carry the syllabus's own text", () => {
+    expect(book('Exam P-1 (SOA)', 'P').syllabusText).toHaveLength(3)
   })
 })

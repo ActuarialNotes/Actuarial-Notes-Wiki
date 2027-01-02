@@ -17,6 +17,7 @@ npm run book:box -- book-out/p book-out/fm         # the box's artwork, from the
 | Which concepts, in what order, what of a page is printed, the normal table | `quiz/src/lib/printBook.ts` (pure, tested) |
 | The distribution pages: which, their plots | `quiz/src/lib/printDistributions.ts` (pure, tested) |
 | Both books' problems and their answers | `quiz/src/data/workbookProblems.ts` (tested) |
+| Both books' learning outcomes, in our words | `quiz/src/data/workbookOutcomes.ts` (tested) |
 | The typesetting and the PDFs | `quiz/scripts/study-guide-book.mjs` |
 | The box's artwork | `quiz/scripts/study-guide-box.mjs` → `box.pdf`: back, edge and front on one sheet, with bleed |
 | Output | `interior.pdf` (trim size, no bleed), `cover-front.pdf`, `cover-back.pdf` (0.125 in bleed), `cover-art.svg`, `book.json` |
@@ -32,8 +33,9 @@ npm run book:box -- book-out/p book-out/fm         # the box's artwork, from the
 - **The cover is black, with the app's cover art** (style guide §14; the maintainer's request, 2026-12-29): the exam's own design and hue
   from `examCover.ts`, fading to black where the words are, with the exam's logo tile in the corner and check marks for what is inside. The
   box layers its books' art. A change to an exam's design in the app changes its book at the next build. The pages inside carry the accent.
-- **A topic opens on its study guide**: the guide's *Start with* path, then each Learning Outcome in the syllabus page's words with a box to
-  tick and the page of every concept it names (`BookPart.lines`). The concepts follow in the guide's own order.
+- **A topic opens on its study guide**: the guide's *Start with* path, then the learning outcomes, each with a box to
+  tick and the page of every concept it covers (`BookPart.lines`). The outcomes are our own words and order, not the syllabus's (the
+  maintainer's decision, 2027-01-02); the app's study guides keep the syllabus's. The concepts follow in the guide's own order.
 - `npm run book -- --exam "Exam FM-2 (SOA)" --covers` makes the covers alone.
 - **Probability distributions**, two facing pages at the back, discrete and continuous: for each distribution the exam's syllabus names, its
   page's opening sentence, probability function, mean and variance, and a plot drawn from the simulators' densities. Exam P has 11;
@@ -54,11 +56,12 @@ npm run book:box -- book-out/p book-out/fm         # the box's artwork, from the
 - **Before the index**: a page of BA II Plus keys in Exam FM's book, the standard normal table in the others. The keys are the
   vault's own (`Keystrokes/`), eight examples named in `CALCULATOR_EXAMPLES`, and CI runs them on the simulator.
 - The contents, index and calculator pages are set smaller until they fit, and the build says when one still doesn't.
-- Nothing is authored for the book. A mistake is fixed on the concept page and the book rebuilt.
+- Only the learning outcomes and the problems to work out are written for the book. A mistake is fixed on the concept page and the book rebuilt.
 
 ## What stays out
 
 - **A page that isn't fact checked, or has a finding open.** The build stops: a printed page can't be corrected.
+- **The syllabus's own sentences.** The build stops for an exam with a topic missing from `workbookOutcomes.ts`; a `--draft` prints them.
 - **Other people's material** (`NOTICE.md`): the SOA's sample questions and syllabus wording, and the
   distribution plots in `Media/*.svg`. Only `Media/Figures/` is printed, and the objectives appear by name and weight.
 - Sections headed "on other exams" or "on later exams", and a section that opens "On Exam FAM …" in the book of an exam it
@@ -182,9 +185,8 @@ The second row takes off Lulu's fee and an assumed 2.9% + $0.30 card fee. The bu
 
 - **The licence.** The text is CC BY-SA 4.0, so anyone may reprint it, though not under our name or logo. The book says so.
 - **The SOA.** Its [terms](https://www.soa.org/legal/about-terms-cond-website/) need permission for its marks and for
-  commercial use of its website's material. The book uses "Exam P" to say what it is for and carries a disclaimer. Since
-  2026-12-29 each topic's opening page also prints its Learning Outcomes, which follow the SOA's syllabus nearly word for word.
-  Have a lawyer look at all three before a copy is sold, or put the outcomes in our own words.
+  commercial use of its website's material. The book uses "Exam P" to say what it is for and carries a disclaimer. The topic
+  names and weights are the syllabus's; its sentences aren't printed. Have a lawyer look at all of it.
 - **Contributors.** Confirm nobody else's text needs crediting by name.
 - **Tax, if sold from Canada.** Registration for GST/HST is required past $30,000 of sales in four quarters. CRA's
   [GI-065](https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/gi-065/point-sale-rebate-on-books.html)

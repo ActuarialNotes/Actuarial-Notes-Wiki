@@ -1,6 +1,6 @@
 // The printed workbook (docs/study-guide-book.md): which concepts are in an
 // exam's book, in what order, and what of each page is printed. Nothing is
-// authored here and no sentence is rewritten: a spread is its concept page,
+// authored here and no concept page is rewritten: a spread is its concept page,
 // less what can't be printed or sold.
 //
 // Pure and tested; `scripts/study-guide-book.mjs` typesets it. Imports are
@@ -25,7 +25,7 @@ export interface BookLine {
   kind: 'start' | 'outcome' | 'item' | 'heading' | 'prose'
   marker: string | null
   depth: number
-  /** The line's words as the guide has them; empty for `start`, whose words are its concepts. */
+  /** The line's words, ours or the guide's; empty for `start`, whose words are its concepts. */
   text: string
   /** The book's concepts the line names, in order: a page number beside each. */
   concepts: string[]
@@ -44,6 +44,8 @@ export interface Book {
   unchecked: string[]
   /** Concepts the syllabus names with no page to print. */
   missing: string[]
+  /** Topics whose lines are still the syllabus's own text: a book for sale has none. */
+  syllabusText: string[]
   /** Concepts whose page is another exam's (`isAnotherExams`): said so on a build, never dropped quietly. */
   leftOut: string[]
 }
@@ -107,10 +109,17 @@ function bookLine(line: ObjectiveLine): BookLine {
   }
 }
 
-/** An exam's book: its objectives in syllabus order, each concept once, under the first that names it. */
-export function buildBook(examMarkdown: string, read: (concept: string) => string | undefined, exam = ''): Book {
+/**
+ * An exam's book: its objectives in syllabus order, each concept once, under
+ * the first that names it. `outcomes` are our own words for each topic
+ * (data/workbookOutcomes.ts), printed in place of the syllabus's.
+ */
+export function buildBook(
+  examMarkdown: string, read: (concept: string) => string | undefined, exam = '',
+  outcomes: Record<string, readonly (readonly [text: string, concepts: readonly string[]])[]> = {},
+): Book {
   const seen = new Set<string>()
-  const book: Book = { parts: [], unchecked: [], missing: [], leftOut: [] }
+  const book: Book = { parts: [], unchecked: [], missing: [], syllabusText: [], leftOut: [] }
   for (const o of parseExamPage(examMarkdown).objectives) {
     const concepts: BookConcept[] = []
     for (const { name, ref } of o.concepts) {
@@ -123,7 +132,16 @@ export function buildBook(examMarkdown: string, read: (concept: string) => strin
       if (!isChecked(markdown)) book.unchecked.push(name)
       concepts.push({ name, markdown: printMarkdown(markdown, exam) })
     }
-    if (concepts.length) book.parts.push({ name: o.name, weight: o.weight, lines: o.lines.map(bookLine), concepts })
+    if (!concepts.length) continue
+    const own = outcomes[o.name]
+    let lines = o.lines.map(bookLine)
+    if (own) {
+      lines = [
+        ...lines.filter(l => l.kind === 'start'),
+        ...own.map(([text, names], i): BookLine => ({ kind: 'outcome', marker: `${i + 1}.`, depth: 0, text, concepts: [...names] })),
+      ]
+    } else book.syllabusText.push(o.name)
+    book.parts.push({ name: o.name, weight: o.weight, lines, concepts })
   }
   // A line can name a concept another topic teaches, so the ones not in the book are known only now.
   const printed = new Map(book.parts.flatMap(p => p.concepts.map(c => [c.name.toLowerCase(), c.name] as const)))

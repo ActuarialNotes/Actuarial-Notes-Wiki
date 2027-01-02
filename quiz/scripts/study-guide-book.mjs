@@ -46,6 +46,7 @@ async function appModules() {
       contents: `export * from './src/lib/printBook'
         export { bookDistributions } from './src/lib/printDistributions'
         export { workbookProblems } from './src/data/workbookProblems'
+        export { workbookOutcomes } from './src/data/workbookOutcomes'
         export { parseQuestion } from './src/lib/questionParser'
         export { normalizeVaultMath } from './src/lib/vaultMath'
         export { remarkDisplayFormulaBoxes } from './src/lib/displayMath'
@@ -63,7 +64,7 @@ async function appModules() {
   })
   return import(`data:text/javascript;base64,${Buffer.from(out.outputFiles[0].text).toString('base64')}`)
 }
-const { buildBook, workbookProblems, parseQuestion, normalizeVaultMath, bookFormulas, bookDistributions, standardNormalCdf, calculatorExamples, keyCaps, CALCULATOR_SETUP, remarkDisplayFormulaBoxes, toSlug, SITE_ORIGIN, CONCEPT_HREF, examAccentVivid, coverArt, examCoverHue, examCoverMotif, examMonogram, wikiExamIdToProgressKey } = await appModules()
+const { buildBook, workbookProblems, workbookOutcomes, parseQuestion, normalizeVaultMath, bookFormulas, bookDistributions, standardNormalCdf, calculatorExamples, keyCaps, CALCULATOR_SETUP, remarkDisplayFormulaBoxes, toSlug, SITE_ORIGIN, CONCEPT_HREF, examAccentVivid, coverArt, examCoverHue, examCoverMotif, examMonogram, wikiExamIdToProgressKey } = await appModules()
 
 const EXAM_KEY = wikiExamIdToProgressKey(EXAM.match(/^(?:Exam )?(.+?) \(/)?.[1] ?? '')
 const ACCENT = examAccentVivid(EXAM_KEY) ?? '#000'
@@ -151,14 +152,15 @@ const readConcept = name => {
 const examMarkdown = await readFile(path.join(VAULT, `${EXAM}.md`), 'utf8')
 const [, code, body] = EXAM.match(/^(?:Exam )?(.+) \((\w+)\)$/)
 const shortCode = code.replace(/^(P|FM)-\d$/, '$1')
-const book = buildBook(examMarkdown, readConcept, shortCode)
+const book = buildBook(examMarkdown, readConcept, shortCode, workbookOutcomes(shortCode))
 if (book.leftOut.length) console.log(`Left out, as pages written for another exam: ${book.leftOut.join(', ')}`)
-const held = [...book.missing.map(n => `${n}: no page`), ...book.unchecked.map(n => `${n}: not fact checked, or a finding open`)]
+const held = [...book.missing.map(n => `${n}: no page`), ...book.unchecked.map(n => `${n}: not fact checked, or a finding open`),
+  ...book.syllabusText.map(n => `${n}: its learning outcomes are the syllabus's own words (src/data/workbookOutcomes.ts)`)]
 if (held.length && !flag('draft')) {
   console.error(`Not printed. Fix these, or pass --draft:\n  ${held.join('\n  ')}`)
   process.exit(1)
 }
-if (held.length) console.log(`Draft: ${held.length} of its concepts aren't ready to print`)
+if (held.length) console.log(`Draft: ${book.missing.length + book.unchecked.length} of its concepts aren't ready to print`)
 // A course (DISC-DA) isn't called an exam.
 const bookName = EXAM.startsWith('Exam ') ? `Exam ${shortCode}` : shortCode
 const subject = examMarkdown.match(/data-current="[^|"]*\|([^"]+)"/)?.[1] ?? ''
@@ -327,7 +329,7 @@ const colophon = `<div style="margin-top:auto;max-width:5.4in;display:grid;gap:9
   <p><b>${esc(bookName)}: ${esc(subject)}. Workbook.</b><br>${esc(EDITION)} edition. Copyright © Actuarial Notes and contributors.</p>
   <p>The text and figures of this book are licensed under Creative Commons Attribution-ShareAlike 4.0 (creativecommons.org/licenses/by-sa/4.0). The Actuarial Notes name and logo are not.</p>
   <p>Actuarial Notes is independent. This book is not published, endorsed or approved by the ${body === 'SOA' ? 'Society of Actuaries' : body === 'CAS' ? 'Casualty Actuarial Society' : 'Canadian Institute of Actuaries'}. Exam names are used only to say which exam the book is for.</p>
-  <p>Syllabi change. Check the current one with the examining body before you sit.</p>
+  <p>The learning outcomes are our own summary, not the official syllabus. Syllabi change. Check the current one with the examining body before you sit.</p>
   <p>Corrections and practice questions: ${esc(SITE_ORIGIN.replace('https://', ''))}</p></div>`
 const pageOf = new Map(concepts.map((c, n) => [c.name, n]))
 /** The topic's study guide, as the app has it: where to start, then each outcome to tick off, with the pages that teach it. */

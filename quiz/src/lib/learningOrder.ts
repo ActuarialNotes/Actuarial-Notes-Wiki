@@ -26,38 +26,47 @@ export const ORDER_ABOUT: Record<OrderMetric, { label: string; what: string }> =
   reachEfficiency: { label: 'Quick wins', what: 'Starts with small topics that lead to much of the map.' },
 }
 
-/** What a high score on each measure says about a concept: the info popup's line over the figures. */
-export const ORDER_SCORE_MEANS: Record<OrderMetric, string> = {
-  torque: 'A high score means a concept is quick to learn and many pages rely on it.',
-  inDegree: 'A high score means many pages assume you know the concept.',
-  reachEfficiency: 'A high score means a small topic that leads to much of the map.',
+/** The three scores read off the links, and the pathway's own, worked out from them. */
+export type ScoreFactKind = 'reach' | 'links' | 'references' | 'pathway'
+
+/** One row of the popup's table: a score by its one name, what it means, and each concept's own. */
+export interface ScoreFact { kind: ScoreFactKind; label: string; what: string; values: string[]; used: boolean }
+
+/** What each pathway works its score out from, as the popup writes it. */
+const FORMULA: Record<OrderMetric, string> = {
+  torque: 'Reach \u00f7 Links \u00d7 References',
+  inDegree: 'The same as References',
+  reachEfficiency: 'Reach \u00f7 Links',
 }
 
-/** One figure a score is worked out from: its name, what it counts, and a concept's own value. */
-export interface ScoreFact { label: string; what: string; value: string; score?: boolean }
-
 /**
- * How a concept's score on a measure is worked out, a row a figure and the
- * score last, with the concept's own numbers (lib/graphCentrality.ts). Reach is
- * printed to the nearest percent, so the working can differ from the score in
- * its last digit.
+ * Several concepts' scores, one value a concept (lib/graphCentrality.ts): all
+ * three for every pathway, `used` where the pathway counts it, and the
+ * pathway's own score last. None calls a concept quick to learn: a page with few
+ * links is barely shorter than one with many. Reach is printed to the nearest
+ * percent, so the working can differ from the score in its last digit.
  */
-export function scoreFacts(metric: OrderMetric, c: Centrality, node: number): ScoreFact[] {
-  const links = Math.round(c.size[node])
-  const from = Math.round(c.inDegree[node])
-  const reach = `${Math.round(c.reach[node] * 100)}%`
-  const linksRow: ScoreFact = { label: 'Links', what: 'Pages it links to or is linked from', value: String(links) }
-  const reachRow: ScoreFact = { label: 'Reach', what: 'The share of the map within two links of it', value: reach }
-  const fromRow: ScoreFact = { label: 'Linked from', what: 'Pages that link to it', value: String(from) }
-  const score = formatScore(metric, c[metric][node])
-  switch (metric) {
-    case 'inDegree':
-      return [{ ...fromRow, label: 'Score', score: true }]
-    case 'reachEfficiency':
-      return [reachRow, linksRow, { label: 'Score', what: `Reach \u00f7 links: ${reach} \u00f7 ${links}`, value: score, score: true }]
-    case 'torque':
-      return [reachRow, linksRow, fromRow, { label: 'Score', what: `Reach \u00f7 links \u00d7 linked from: ${reach} \u00f7 ${links} \u00d7 ${from}`, value: score, score: true }]
-  }
+export function scoreFacts(metric: OrderMetric, c: Centrality, nodes: readonly number[]): ScoreFact[] {
+  const whole = (scores: Float64Array) => nodes.map(i => String(Math.round(scores[i])))
+  const spread = metric !== 'inDegree'
+  return [
+    {
+      kind: 'reach', label: 'Reach', used: spread,
+      what: 'How much of the map is within two links. More reach connects you to more topics.',
+      values: nodes.map(i => `${Math.round(c.reach[i] * 100)}%`),
+    },
+    {
+      kind: 'links', label: 'Links', used: spread,
+      what: `How many pages it\u2019s connected to.${spread ? ' We divide by this, so lots of links alone don\u2019t give a high score.' : ''}`,
+      values: whole(c.size),
+    },
+    {
+      kind: 'references', label: 'References', used: metric !== 'reachEfficiency',
+      what: 'How many pages refer to it. Those pages usually assume you know it.',
+      values: whole(c.inDegree),
+    },
+    { kind: 'pathway', label: ORDER_ABOUT[metric].label, used: true, what: FORMULA[metric], values: nodes.map(i => formatScore(metric, c[metric][i])) },
+  ]
 }
 
 /** The measure an address names (`?analyze=inDegree`), else none; any other value opens on the first. */
@@ -134,7 +143,23 @@ export interface OrderInput {
  * linked concept the syllabus lists earlier, and of those free to go next, the
  * highest score first (ties to the earlier on the syllabus).
  */
-export function learningOrder({ set, toLearn, adj, pos, scores }: OrderInput): number[] {
+export function learningOrder(input: OrderInput): number[] {
+  return orderPicks(input).map(p => p.node)
+}
+
+/** One concept put in the order, and what it was picked from. */
+export interface OrderPick {
+  node: number
+  /** How many concepts were free to go next, this one among them. */
+  ready: number
+  /** Another of them scored the same, so the syllabus decided. */
+  tied: boolean
+  /** The other one, where there were only two. */
+  other?: number
+}
+
+/** The learning order with each pick's choice (`learningOrder`), for the popup that explains it. */
+export function orderPicks({ set, toLearn, adj, pos, scores }: OrderInput): OrderPick[] {
   const todo = [...new Set(set)].filter(toLearn)
   const inTodo = new Set(todo)
   const unmet = new Map<number, number>()
@@ -148,7 +173,7 @@ export function learningOrder({ set, toLearn, adj, pos, scores }: OrderInput): n
     }
   }
   const ready = todo.filter(v => unmet.get(v) === 0)
-  const order: number[] = []
+  const order: OrderPick[] = []
   while (ready.length > 0) {
     let at = 0
     for (let k = 1; k < ready.length; k++) {
@@ -156,9 +181,11 @@ export function learningOrder({ set, toLearn, adj, pos, scores }: OrderInput): n
       if (scores[v] > scores[best] || (scores[v] === scores[best] && pos[v] < pos[best])) at = k
     }
     const v = ready[at]
+    const pick: OrderPick = { node: v, ready: ready.length, tied: ready.some((w, k) => k !== at && scores[w] === scores[v]) }
+    if (ready.length === 2) pick.other = ready[1 - at]
     ready[at] = ready[ready.length - 1]
     ready.pop()
-    order.push(v)
+    order.push(pick)
     for (const w of after.get(v) ?? []) {
       const left = unmet.get(w)! - 1
       unmet.set(w, left)
@@ -228,4 +255,27 @@ export function orderReason({ node, rank, adj, pos, learned, nameOf }: ReasonInp
   const known = earlier.filter(learned)
   if (known.length > 0) return `Ready now. You have learned ${nameList(known.map(nameOf))}`
   return 'Nothing needed first'
+}
+
+/**
+ * Why a concept sits where it does, as the popup says it. One that scores higher
+ * than a concept shown ahead of it (`beats`) says what it waits for, since that
+ * is the question its score raises. Any other says what it won on among those
+ * free to go next, naming the other one where there were only two.
+ */
+export function pickReason(pick: OrderPick, first: readonly string[], beats: readonly string[], nameOf: (node: number) => string): string {
+  const list = (names: readonly string[]) => names.length > 2 ? nameList(names) : names.join(' and ')
+  if (beats.length > 0 && first.length > 0) return `It scores higher than ${list(beats)}, but you need ${list(first)} first.`
+  const others = pick.other === undefined ? `the ${pick.ready} you\u2019re ready for` : `${nameOf(pick.other)}, the only other one you\u2019re ready for`
+  const won = pick.ready === 1
+    ? 'it\u2019s the only one you\u2019re ready for.'
+    : pick.tied
+      ? `it ties ${pick.other === undefined ? 'for the highest score of' : 'with'} ${others}, and the syllabus lists it first.`
+      : `it ${pick.other === undefined ? 'has the highest score of' : 'scores higher than'} ${others}.`
+  return first.length > 0 ? `You need ${list(first)} first. After that, ${won}` : won[0].toUpperCase() + won.slice(1)
+}
+
+/** The concepts ahead of one in the order that it had to wait for, in syllabus order. */
+export function waitedFor(node: number, rank: ReadonlyMap<number, number>, adj: readonly (readonly number[])[], pos: ArrayLike<number>): number[] {
+  return [...new Set(adj[node].filter(p => p !== node && pos[p] < pos[node] && rank.has(p)))].sort((a, b) => pos[a] - pos[b])
 }

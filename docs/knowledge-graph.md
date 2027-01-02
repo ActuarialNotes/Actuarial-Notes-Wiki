@@ -104,9 +104,22 @@ needed first. A row picks its concept on the map, and closing the concept's card
 back. The list shows 24 rows at a time.
 
 **How the order is worked out** (2026-12-26). An info button beside the card's count opens a popup
-(`OrderAbout`): the two rules below, then the score of the measure picked as its figures (reach,
-links, linked from) with the numbers of the first concept in the order, the score's row filled (`scoreFacts`, with
-`ORDER_SCORE_MEANS` for what a high score says).
+(`OrderAbout`, rebuilt 2027-01-02 in the maintainer's own words and order): what a line on the map is,
+the three scores read off the lines, then what the reader has learned. The first three concepts are its
+example.
+
+- **The picture** (`components/learn/LinkExample.tsx`), under the first paragraph: four concepts in a Y, an
+  arrow to the page referenced, and how each score is counted on them. A test runs the same four through
+  `graphCentrality`, so its counts are the app's.
+- **The scores** (`scoreFacts`), a column a concept: **Reach**, **Links** and **References**, all three for
+  every pathway. One the pathway counts has a filled icon; one it doesn't is grey and says "Not used in
+  Foundations". The filled last row is the pathway's own score, named by the pathway, with its formula.
+- **Why each sits where it does** (`pickReason`). On Exam P, Event scores highest of the three and is third,
+  because it is linked to Sample Space, which the syllabus lists earlier. So a concept that scores higher
+  than one ahead of it says what it waits for; any other says what it won on among those free to go next
+  (`orderPicks`).
+- A score's line claims only what it counts. "Few links means quick to learn" is not claimed: across the
+  vault, pages with more links are barely longer (rank correlation 0.21).
 
 **The card's size.** On a phone it is a sheet like the Jobs list's (`hooks/useStopSheet.ts`,
 2026-12-24): edge to edge at the foot of the map, dragged by its head or its list, and resting at

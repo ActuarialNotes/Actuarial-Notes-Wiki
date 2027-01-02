@@ -1,8 +1,8 @@
 // The read mark: a green disc with a tick, for a concept whose Comprehension
 // Check the reader has got right (hooks/useReadConcepts.ts). It is the correct
 // answer's green (lib/answerState.ts), since right answers are what earn it. It
-// is after the concept's name on its own page, on its pill on the exam's page,
-// and in the foot where Check was. The reader's header has none: its foot does.
+// is after the concept's name on its own page, before it on its pill on the
+// exam's page, and in the foot where Check was. The reader's header has none: its foot does.
 
 import { Check } from 'lucide-react'
 import { useIsRead } from '@/hooks/useReadConcepts'

@@ -2056,6 +2056,9 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
   designs, and three whose subject fell outside the slice a short cover shows. Ten designs added;
   `bell`, `fan` and `dunes` redrawn; every exam's design chosen so that none within 52° of hue
   share one. Style guide §14.1 and §14.6.
+- **2027-01-02, the cover's study plan button opens its offer (X20).** The maintainer's request:
+  without Pro, **Generate study plan** opens a popup over the cover with the reader's own plan
+  drawing itself as a heatmap, what it does and **Get Pro**, where it couldn't be pressed. Style guide §14.6.
 - **2027-01-01, an added exam's cover holds and offers a study plan (X20).** The maintainer's
   request: **Generate study plan** (shown but not pressable without Pro) and **Stay here**. Pro's
   two plan questions moved after it. Style guide §14.6.

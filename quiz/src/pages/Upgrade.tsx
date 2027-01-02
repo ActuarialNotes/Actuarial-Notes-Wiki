@@ -13,13 +13,12 @@ import { requestBannerUnlock } from '@/lib/bannerUnlock'
 import { requestProCelebration } from '@/lib/proCelebration'
 import { useProjectsAccess } from '@/hooks/useProjectsAccess'
 import { supabase } from '@/lib/supabase'
-import { openBillingPage } from '@/lib/billing'
 import { Button } from '@/components/ui/button'
 import { Popup, PopupFoot } from '@/components/ui/Popup'
 import { GROUND, OutlineCard, OUTLINE_TILE } from '@/components/ui/OutlineCard'
 import { CheckMark } from '@/components/CheckMark'
+import { GetProFoot } from '@/components/GetProFoot'
 import { AnalyticsArt, DebriefArt, HistoryArt, PodcastArt, ProjectArt, SpreadsheetArt, StrategyArt, StudyPlanArt } from '@/components/ProBenefitArt'
-import { trackUpgradeClicked } from '@/lib/analytics'
 import { RESTORE_SCROLL } from '@/lib/routeScrollMemory'
 import { orderBenefits, type UpgradeBenefit } from '@/lib/upgradeBenefits'
 import { cn } from '@/lib/utils'
@@ -132,19 +131,6 @@ const ACCENT_TEXT = 'text-foreground'
 
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground'
 
-// What a reader sees when checkout or a code fails: never the server's own
-// words (R5 in the app-copy skill), which can be a config error or "Unauthorized".
-const CHECKOUT_FAILED = 'Checkout didn’t open. Try again in a minute, or contact us from Help if it keeps happening.'
-// stripe-create-checkout refuses a second subscription (`already_subscribed`).
-const ALREADY_SUBSCRIBED = 'You already have Pro on this account. You can manage it in Settings.'
-const BILLING_FAILED = 'The billing page didn’t open. Try again in a minute, or contact us from Help.'
-// A subscription whose retries are over but which wasn't cancelled: there is a
-// bill to pay, not a new checkout to start.
-const PAYMENT_FAILED = 'Your last payment didn’t go through, so Pro is off. Pay or update your card on the billing page to turn it back on.'
-
-/** Checkout's refusal of a second subscription, told apart from a failure. */
-class AlreadySubscribed extends Error {}
-
 /** The redeem-beta-code function's errors, said the way a reader needs them. */
 function betaCodeMessage(raw: string): string {
   const msg = raw.toLowerCase()
@@ -178,8 +164,6 @@ export default function Upgrade({ onClose }: { onClose?: () => void }) {
   const headline = upgradeHeadline(focus, exam)
   const benefits = ordered.filter(b => benefitApplies(b.id, exam))
   const elsewhere = ordered.filter(b => !benefitApplies(b.id, exam))
-  const [submitting, setSubmitting] = useState(false)
-  const [error, setError] = useState<string | null>(null)
   const [betaCode, setBetaCode] = useState('')
   const [betaSubmitting, setBetaSubmitting] = useState(false)
   const [betaError, setBetaError] = useState<string | null>(null)
@@ -207,15 +191,12 @@ export default function Upgrade({ onClose }: { onClose?: () => void }) {
       if (invokeError) {
         let msg = invokeError.message
         const ctx = (invokeError as { context?: Response }).context
-        let code: unknown = null
         if (ctx) {
           try {
             const body = await ctx.json()
             if (typeof body?.error === 'string') msg = body.error
-            code = body?.code
           } catch {}
         }
-        if (code === 'already_subscribed') throw new AlreadySubscribed(msg)
         throw new Error(msg)
       }
       if (data?.error) throw new Error(data.error)
@@ -231,56 +212,6 @@ export default function Upgrade({ onClose }: { onClose?: () => void }) {
       setBetaSubmitting(false)
     }
   }
-
-  async function handleUpgrade() {
-    if (!user) {
-      signIn()
-      return
-    }
-    trackUpgradeClicked()
-    setSubmitting(true)
-    setError(null)
-    try {
-      const { data, error: invokeError } = await supabase.functions.invoke<{ url?: string; error?: string }>(
-        'stripe-create-checkout',
-        { body: {} },
-      )
-      if (invokeError) {
-        let msg = invokeError.message
-        const ctx = (invokeError as { context?: Response }).context
-        let code: unknown = null
-        if (ctx) {
-          try {
-            const body = await ctx.json()
-            if (typeof body?.error === 'string') msg = body.error
-            code = body?.code
-          } catch {}
-        }
-        if (code === 'already_subscribed') throw new AlreadySubscribed(msg)
-        console.error('upgrade: invoke error:', invokeError)
-        throw new Error(msg)
-      }
-      if (data?.error) throw new Error(data.error)
-      if (!data?.url) throw new Error('Missing checkout URL')
-      window.location.assign(data.url)
-    } catch (err) {
-      console.error('upgrade: checkout failed:', err)
-      setError(err instanceof AlreadySubscribed ? ALREADY_SUBSCRIBED : CHECKOUT_FAILED)
-      setSubmitting(false)
-    }
-  }
-
-  async function handleManage() {
-    setSubmitting(true)
-    setError(null)
-    const ok = await openBillingPage()
-    if (!ok) {
-      setError(BILLING_FAILED)
-      setSubmitting(false)
-    }
-  }
-
-  const waiting = subLoading || submitting
 
   // The page's own title is its `h1`; over another page, which has one, it is an `h2`.
   const Headline = onClose ? 'h2' : 'h1'
@@ -393,34 +324,7 @@ export default function Upgrade({ onClose }: { onClose?: () => void }) {
   )
 
   // The one thing to do next, held at the foot: pay a bill, get Pro, or nothing with Pro on.
-  const foot: ReactNode = owesPayment ? (
-    <div className="flex flex-col gap-2" data-testid="upgrade-payment-failed">
-      <p className="text-[15px] leading-normal">{PAYMENT_FAILED}</p>
-      {error && <p role="alert" className="text-[15px] text-answer-incorrect">{error}</p>}
-      <Button onClick={() => void handleManage()} disabled={waiting} size="main" className="w-full">
-        {submitting ? 'Opening…' : 'Manage subscription'}
-      </Button>
-    </div>
-  ) : !isPro ? (
-    <div className="flex flex-col gap-2">
-      {error && <p role="alert" className="text-[15px] text-answer-incorrect">{error}</p>}
-      <Button
-        onClick={handleUpgrade}
-        disabled={waiting}
-        size="main"
-        className="w-full"
-        data-testid="upgrade-get-pro"
-      >
-        {submitting ? (
-          <>
-            <Loader2 className="h-[18px] w-[18px] animate-spin" aria-hidden="true" />
-            Opening checkout…
-          </>
-        ) : user ? 'Get Pro' : 'Sign in to get Pro'}
-      </Button>
-      <p className="text-center text-[13px]">Secure checkout with Stripe. Cancel anytime.</p>
-    </div>
-  ) : null
+  const foot: ReactNode = isPro ? null : <GetProFoot onSignIn={signIn} />
 
   if (onClose) {
     return (

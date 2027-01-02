@@ -159,6 +159,11 @@ export function buildPlanFormingDays(input: {
   return days
 }
 
+/** A day as the plan names it: "Tue, Mar 30". */
+export function dayLabel(iso: string): string {
+  return new Date(`${iso}T12:00:00`).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })
+}
+
 export function summarizeFormingDays(days: PlanFormingDay[]): PlanFormingSummary {
   const seen = new Set<string>()
   let studyDays = 0

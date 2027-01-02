@@ -29,7 +29,7 @@ import { FACT_CHECK_UI_ENABLED, RESEARCH_TAB_ENABLED } from '@/lib/featureFlags'
 import { studyGuideChoices, type StudyGuideChoice } from '@/lib/examMenu'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { ExamLogo } from '@/components/ExamLogo'
-import { loadConceptQuestionCount } from '@/lib/parsedQuestions'
+import { useConceptPractice } from '@/hooks/usePractice'
 import { conceptGraphHref } from '@/lib/knowledgeGraph'
 
 /**
@@ -123,7 +123,6 @@ export function ConceptActionMenu({
   const [showLearningProgress, setShowLearningProgress] = useState(false)
   const [showFactCheck, setShowFactCheck] = useState(false)
   const [box, setBox] = useState<MenuPlacement | null>(null)
-  const [questionCount, setQuestionCount] = useState<number | null>(null)
   const [fetchedContent, setFetchedContent] = useState<string | null>(null)
 
   const location = useLocation()
@@ -217,14 +216,7 @@ export function ConceptActionMenu({
 
   // How many questions are tagged to this concept (the Start Quiz count), from
   // the build's index: no question is downloaded for it.
-  useEffect(() => {
-    if (!open || more || entry.kind !== 'concept') return
-    let cancelled = false
-    loadConceptQuestionCount(entry.name)
-      .then(count => { if (!cancelled) setQuestionCount(count) })
-      .catch(() => {})
-    return () => { cancelled = true }
-  }, [open, more, entry.kind, entry.name])
+  const practiceOn = useConceptPractice((open || showQuestionsModal) && !more && entry.kind === 'concept' ? entry.name : null)
 
   const masteryState = useMemo<MasteryState | null>(() => {
     const lower = entry.name.toLowerCase()
@@ -280,8 +272,8 @@ export function ConceptActionMenu({
           >
             <span className={ACTION_MENU_ICON}><Play /></span>
             <span className="flex-1 text-left">Start Quiz</span>
-            {questionCount !== null && questionCount > 0 && (
-              <span className={`${ACTION_MENU_VALUE} tabular-nums`}>{questionCount}</span>
+            {!!practiceOn?.count && (
+              <span className={`${ACTION_MENU_VALUE} tabular-nums`}>{practiceOn.count}</span>
             )}
           </button>
 </>)}
@@ -367,7 +359,7 @@ export function ConceptActionMenu({
     <>
       {open && box && <OverlayPortal>{menu}</OverlayPortal>}
       {showQuestionsModal && (
-        <ConceptQuestionsModal conceptName={entry.name} onClose={() => setShowQuestionsModal(false)} />
+        <ConceptQuestionsModal key={practiceOn?.exam ?? ''} conceptName={entry.name} exam={practiceOn?.exam} onClose={() => setShowQuestionsModal(false)} />
       )}
       {showLearningProgress && (
         <LearningProgressModal conceptName={entry.name} onClose={() => setShowLearningProgress(false)} />

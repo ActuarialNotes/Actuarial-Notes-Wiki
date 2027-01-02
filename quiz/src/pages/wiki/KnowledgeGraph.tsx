@@ -35,6 +35,7 @@ import { PracticeButton } from '@/components/learn/PracticeButton'
 import { KnowledgeGraphCanvas, type KnowledgeGraphHandle } from '@/components/learn/KnowledgeGraphCanvas'
 import { searchBy } from '@/lib/appSearch'
 import { conceptPracticeUrl } from '@/lib/practiceLaunch'
+import { useConceptPractice } from '@/hooks/usePractice'
 import { pathToEntryRef, requirementDisplayName } from '@/lib/wikiRoutes'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { labelsForExamId } from '@/lib/examIds'
@@ -1194,6 +1195,7 @@ function NodeCard({
   const name = nodeTitle(graph, node)
   const kind = nodeKind(path)
   const concept = kind === 'concept'
+  const practiceOn = useConceptPractice(concept ? name : null)
   const linked = useMemo(
     () => adj[node]
       .filter(j => shown.has(j) && nodeKind(graph.paths[j]) === 'concept')
@@ -1287,7 +1289,7 @@ function NodeCard({
           {kind === 'question' ? 'Open question' : 'Read'}
         </button>
         {concept && (
-          <PracticeButton to={conceptPracticeUrl(name)} concept={name} size="foot" className="min-w-0 flex-1">Practice</PracticeButton>
+          <PracticeButton to={conceptPracticeUrl(name, practiceOn?.exam)} concept={name} exam={practiceOn?.exam} size="foot" className="min-w-0 flex-1">Practice</PracticeButton>
         )}
       </div>
       {walk && (

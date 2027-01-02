@@ -138,7 +138,7 @@ describe('question pages', () => {
   })
 
   it('puts a concept quiz behind "Practice"', () => {
-    expect(conceptQuizUrl('Bayes Theorem')).toBe('/quiz?concept=Bayes+Theorem&mode=quiz&reveal=during')
+    expect(conceptQuizUrl('Bayes Theorem', 'Probability')).toBe('/quiz?concept=Bayes+Theorem&exam=Probability&mode=quiz&reveal=during')
   })
 
   it('reads a wiki_link entry back into its concept name', () => {

@@ -57,7 +57,9 @@ paths:
   concepts in syllabus order and grouped by objective, today's plan's pool
   (`todaysPlanSelection`), the pool each source covers (`builderPool`), the draw's size and
   signature, and the `/quiz` address every launch writes (`quizLaunchUrl` — each kind keeps
-  its key order, since a quiz resumes by its address). The page holds only the state that
+  its key order, since a quiz resumes by its address). A quiz on one concept names its exam
+  (`exam=` beside `concept=`): without it the draw mixes exams, and right answers level up ones
+  the reader isn't studying. The page holds only the state that
   joins it to what it draws: `components/practice/` (and the Games row, `components/landing/`).
   **The Quiz screen** (`docs/redesign-spec.md` §7a, built as Phase G; its own screen since X12) opens on the exam in focus
   (`useQuizExamScreen`, `practiceTopic` in `lib/practiceHome.ts`: `?topic=`, else the exam in

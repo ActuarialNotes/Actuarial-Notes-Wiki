@@ -218,8 +218,9 @@ describe('the draw', () => {
     expect(builderPool(config).map(x => x.id)).toEqual(['a', 'b'])
     expect(builderPool({ ...config, concepts: ['Chain Ladder'] }).map(x => x.id)).toEqual(['b'])
     expect(builderPool({ ...config, source: 'papers', sitting: { year: 2018, session: 'Spring' } }).map(x => x.id)).toEqual(['b'])
-    // A single concept reaches past the exam.
-    expect(builderPool({ ...config, concept: 'Loss Trend' }).map(x => x.id)).toEqual(['a', 'c'])
+    // A single concept stays on the exam, and reaches past it only when the exam has none on it.
+    expect(builderPool({ ...config, concept: 'Loss Trend' }).map(x => x.id)).toEqual(['a'])
+    expect(builderPool({ ...config, topic: 'Exam 99', concept: 'Loss Trend' }).map(x => x.id)).toEqual(['a', 'c'])
     expect(builderPool({ ...config, todaysPlanPool: [bank[1]] }).map(x => x.id)).toEqual(['b'])
     expect(builderPool({ ...config, topic: '' })).toEqual([])
   })

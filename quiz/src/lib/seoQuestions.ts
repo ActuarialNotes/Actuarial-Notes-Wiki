@@ -37,9 +37,9 @@ export function questionRoute(id: string): string {
   return `${QUESTION_ROUTE_PREFIX}${encodeURIComponent(id)}`
 }
 
-/** A quiz on one concept — where a question page's "Practice …" goes once it is answered. */
-export function conceptQuizUrl(concept: string): string {
-  return `/quiz?${new URLSearchParams({ concept, mode: 'quiz', reveal: 'during' }).toString()}`
+/** A quiz on one concept from the question's own exam — where a question page's "Practice …" goes once it is answered. */
+export function conceptQuizUrl(concept: string, exam: string): string {
+  return `/quiz?${new URLSearchParams({ concept, exam, mode: 'quiz', reveal: 'during' }).toString()}`
 }
 
 /** Whether a question may have a page — what may be served in a quiz may be shown. */

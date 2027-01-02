@@ -24,6 +24,7 @@ import { difficultyLevelsToParam, inDifficultyLevels } from '@/lib/quizDifficult
 import { formatPace, paceForExam, practiceExamSeconds } from '@/lib/quizTiming'
 import { estimateSeconds, formatEstimate, topicPills } from '@/lib/quizSetup'
 import {
+  conceptFilter,
   conceptLevels,
   drawIdsAtRandom,
   groupConceptsBySyllabus,
@@ -162,8 +163,8 @@ export default function Landing() {
 
   const [selectedConcept, setSelectedConcept] = useState(initialConcept)
   const { byExam: conceptsByExam, loading: conceptsLoading } = useConcepts(topic)
-  // The exam's bank, and those of a concept a link opened the quiz on: a
-  // concept's quiz draws from every exam that tests it.
+  // The exam's bank, and those of a concept a link opened the quiz on: its
+  // quiz draws from the exam on screen, or any that tests it when that has none.
   const { questions: allQuestions, loading: questionsLoading } = useScopedQuestions(
     topic || selectedConcept ? { exam: topic, concept: selectedConcept } : null,
   )
@@ -356,10 +357,14 @@ export default function Landing() {
     saveConcepts(topic, selectedConcepts)
   }, [selectedConcepts, topic])
 
-  const conceptAvailableCount = useMemo(() => {
-    if (!selectedConcept) return 0
-    return filterQuestions(allQuestions, { concept: selectedConcept }).filter(inLevels).length
-  }, [allQuestions, selectedConcept, inLevels])
+  const conceptPool = useMemo(
+    () => (selectedConcept ? conceptFilter(allQuestions, selectedConcept, topic) : null),
+    [allQuestions, selectedConcept, topic],
+  )
+  const conceptAvailableCount = useMemo(
+    () => (conceptPool ? filterQuestions(allQuestions, conceptPool).filter(inLevels).length : 0),
+    [allQuestions, conceptPool, inLevels],
+  )
 
   // A quiz opened on one concept (a `?concept=` link) becomes an ordinary
   // topic selection the moment the reader changes it in the popup.
@@ -498,6 +503,7 @@ export default function Landing() {
       navigate(quizLaunchUrl({
         kind: 'concept',
         concept: selectedConcept,
+        exam: conceptPool?.exam,
         levels: levelsParam,
         count: quizCount < conceptAvailableCount ? quizCount : undefined,
       }, quizLaunch))

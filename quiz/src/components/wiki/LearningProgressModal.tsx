@@ -18,7 +18,7 @@ import { useConceptPopup } from '@/hooks/useConceptPopup'
 import { MASTERY_LABEL } from '@/lib/masteryBadge'
 import { dialogOpenOver } from '@/lib/layeredDialog'
 import { PracticeButton } from '@/components/learn/PracticeButton'
-import { useConceptQuestionCount } from '@/hooks/usePractice'
+import { useConceptPractice } from '@/hooks/usePractice'
 import { conceptPracticeUrl, questionCountLabel } from '@/lib/practiceLaunch'
 
 // ─── Constants ────────────────────────────────────────────────────────────────
@@ -244,7 +244,7 @@ export function LearningProgressModal({ conceptName, onClose, examFile }: Learni
   const level = shownLevel ? levelFigure(shownLevel) : null
   // Practice: the concept's questions, opened over the page once this sheet
   // closes (the practice popup sits below this sheet's layer).
-  const questionCount = useConceptQuestionCount(conceptName)
+  const practiceOn = useConceptPractice(conceptName)
 
   return (
     <ClosesForConcept.Provider value={onClose}>
@@ -278,14 +278,15 @@ export function LearningProgressModal({ conceptName, onClose, examFile }: Learni
         conceptName={conceptName}
         showLevelRow={false}
         onLevelChange={setShownLevel}
-        emptyNote={questionCount === 0 ? 'No practice questions on this concept yet.' : undefined}
+        emptyNote={practiceOn?.count === 0 ? 'No practice questions on this concept yet.' : undefined}
       />
-      {questionCount ? (
+      {practiceOn?.count ? (
         <PracticeButton
           size="foot"
-          to={conceptPracticeUrl(conceptName)}
+          to={conceptPracticeUrl(conceptName, practiceOn.exam)}
           concept={conceptName}
-          aside={questionCountLabel(questionCount)}
+          exam={practiceOn.exam}
+          aside={questionCountLabel(practiceOn.count)}
           onClick={onClose}
           className="w-full shrink-0"
         >

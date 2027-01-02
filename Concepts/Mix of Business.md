@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: medium
-  last_checked: 2026-12-24
-  last_checked_by: agent:validate-chk-f2ila
-  content_hash: sha256:a7625cd55b684998f9363a045b2fb22aa2cf99179ff06345759f67b128f3464d
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:b086c884d83509f1cf242bb5bda610ce3c47ce594a7263fbcd83a5264417ef12
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques, Ch. 3 pp. 29-30, Ch. 7 pp. 103-105, Ch. 8 p. 139, Ch. 15 table of IBNR, Ch. 16, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
     - "Werner & Modlin, Basic Ratemaking (5th ed. 2016), Ch. 1 pp. 9-11, Ch. 5 premium trend, Ch. 9 pp. 153-158, sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
@@ -37,9 +37,13 @@ The combined ratio moves with the weights as well as with the segments' own resu
 
 Data combined for an estimate of unpaid claims should be homogeneous: segments combined should have similar development patterns, trends and growth rates, and a stable mix between them. Combining segments with different patterns distorts the age-to-age factors as soon as the mix shifts, because historical factors reflect the past mix. A rapidly growing segment, with exposures and claim counts rising faster than the rest, is kept separate.
 
-In Friedland's example, commercial auto, which reports and pays more slowly, grows $30\%$ a year inside a book that was growing at $5\%$. The combined age-to-age factors rise as the slower segment's share grows, but they still fall short. Every technique on the combined data understates the unpaid claims, the expected claims and Bornhuetter-Ferguson techniques because their expected claim ratio was not raised for the segment with the higher ultimate claim ratio. A shift toward a faster-reporting segment does the reverse: factors from the older, slower mix are too high. The development technique applies them to a higher base of reported claims, which magnifies the overstatement.
+In Friedland's example, commercial auto, which reports and pays more slowly, grows $30\%$ a year inside a book that was growing at $5\%$. The combined age-to-age factors rise as the slower segment's share grows, but they still fall short. Every technique on the combined data understates the unpaid claims, the expected claims and Bornhuetter-Ferguson techniques because their expected claim ratio was not raised for the segment with the higher ultimate claim ratio.
 
-Analyzing segments separately lets a change in frequency, severity, settlement rate or case adequacy be attributed to the segment where it happens, instead of being masked. A shift toward larger risks or higher limits shows as the average severity rising down each column, and splitting the triangles shows whether one part of the book drives it. When small claims settle faster and large claims later, the data are split by size of loss and each part is developed separately. Higher deductibles slow development, since a larger share of the loss comes from large claims that settle later. A paid ALAE-to-paid claims ratio from the old mix may no longer apply to the new one.
+A shift toward a faster-reporting segment does the reverse: factors from the older, slower mix are too high. The development technique applies them to a higher base of reported claims, which magnifies the overstatement.
+
+Analyzing segments separately lets a change in frequency, severity, settlement rate or case adequacy be attributed to the segment where it happens, instead of being masked. A shift toward larger risks or higher limits shows as the average severity rising down each column, and splitting the triangles shows whether one part of the book drives it.
+
+When small claims settle faster and large claims later, the data are split by size of loss and each part is developed separately. Higher deductibles slow development, since a larger share of the loss comes from large claims that settle later. A paid ALAE-to-paid claims ratio from the old mix may no longer apply to the new one.
 
 > [!example]- What are the combined factors, and what does an all-year average miss? {Example}
 > A combined package triangle is $70\%$ property, with a $12$-to-$24$ factor of $1.05$, and $30\%$ liability, with $1.60$. Four years later the mix is $45\%$ property and $55\%$ liability.
@@ -52,7 +56,9 @@ Analyzing segments separately lets a change in frequency, severity, settlement r
 
 ## Mix of business in ratemaking
 
-Premium at current rate level excludes rate changes, so a change in average premium then comes from the characteristics of the business: a shift toward lower-premium classes or territories, or insureds choosing higher deductibles or lower limits. That is premium trend. A comparison of average premiums across companies is distorted by their differences in mix, such as risk profiles, limits, deductibles and underwriting guidelines. A competitor's trend reflects its own mix, underwriting, policy forms and claims handling, so it may not apply to the company's book. A large rate increase relative to competitors lowers the retention ratio and the close ratio, shrinking volume, while improving the loss ratio on the business retained.
+Premium at current rate level excludes rate changes, so a change in average premium then comes from the characteristics of the business: a shift toward lower-premium classes or territories, or insureds choosing higher deductibles or lower limits. That is premium trend.
+
+A comparison of average premiums across companies is distorted by their differences in mix, such as risk profiles, limits, deductibles and underwriting guidelines. A competitor's trend reflects its own mix, underwriting, policy forms and claims handling, so it may not apply to the company's book. A large rate increase relative to competitors lowers the retention ratio and the close ratio, shrinking volume, while improving the loss ratio on the business retained.
 
 ## Mix of business in life insurance
 

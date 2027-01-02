@@ -297,3 +297,14 @@ created: 2026-10-31
 - run_id: 2027-01-02T03:00Z/6066
 - date: 2027-01-02
 - note: Second check of the correction to F-009 by a different agent from the one that made it: the CAS Exam 5 Spring 2017 report accepts Mango-Allen (PDF p.91) and rejects the Kittel and generalized approaches (PDF p.93) for catastrophe-prone areas. Friedland p.400 (PDF p.406) describes replacing actual claims with expected claims. The page agrees.
+
+## [C-005] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:47Z/4016
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Check of the tidy only, by an agent that did not write it. Diff read: paragraphs split, '(classical)' added to the first ratio, and the half-and-half condition added to the unpaid ULAE box. Opened Friedland pp.386-389: 'one-half of ULAE are sustained when opening a claim and one-half is sustained when closing the claim', thus 50% on case outstanding and 100% on IBNR. The condition is the source's. '(classical)' tells this ratio from Kittel's, which has the same name on the page. Recomputed $27.8M, $21.1M, 12.0% and 8.0%. Not reopened: Friedland pp.19, 390-406 and the errata, Werner & Modlin, and the two examiners' reports. Unchanged claims stand on the earlier pass of 2027-01-02 (run 2027-01-02T03:00Z/6066).
+- sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.2 p.19 (PDF p.25); Ch.17 pp.386-406 (PDF pp.392-412); Errata (PDF p.451), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf; Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.6 pp.121-122 (PDF pp.133-134), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; CAS Exam 5 Spring 2017, sample answers and examiner's report, Q24, PDF pp.91-93, sha256:f42f48b0e1bec884aba2e4c0eca91ee2b95b3f5cc6fd7f02de78086899f9e0c6 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_sp17-5.pdf; CAS Exam 8 Fall 2014, sample answers and examiner's report, Q14, PDF pp.72-73, sha256:305e1211892c48fd58bd8be8038483992fba1100023d37422a2bca209f90ada1 — https://www.casact.org/sites/default/files/2021-03/14-8_0.pdf
+- note: Two boxes labelled, paragraphs split. F-011 stays open.

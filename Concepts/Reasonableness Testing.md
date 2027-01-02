@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:f2ea3babacfab3e55ca2ffdd49a970068ecf7366bd959e26de959bcf9c16cf67
+  content_hash: sha256:98e6f37b37bddf1bf0bae8ce27d107e7218d1fdb64340eedc8a72a7add28078c
   sources:
     - "Mack, Credible Claims Reserves: The Benktander Method (2000), p.335, sha256:8e9e86f6dd4ed6a402d5380dd446ebeba5e2c3d921f90828ad485a8cfb508086 — https://www.casact.org/sites/default/files/2021-03/7_Mack_2000.pdf"
     - "Brosius, Loss Development Using Credibility, Development Formula 2, p.13, sha256:de06a701db8825c8a6384bf92f577a5fe6ccfab627379f21199df35396a2a690 — https://www.casact.org/sites/default/files/2021-03/7_Brosius.pdf"
@@ -82,9 +82,9 @@ The ultimate claim ratios of each method are compared accident year by accident 
 
 ## Testing an unpaid claim distribution
 
-For a stochastic model, Shapland's checks on the [[Unpaid Claim Distribution|unpaid claim distribution]] are that the standard errors rise from the oldest to the most recent accident years, the coefficients of variation generally fall, and the minimum and maximum outcomes are plausible. Meyers tests a model on outcomes: across many triangles whose outcomes are now known, the predicted percentiles of the actual outcomes should be uniform. Uniformity is judged on a p-p plot with a Kolmogorov-Smirnov band at the 5% level of
+For a stochastic model, Shapland's checks on the [[Unpaid Claim Distribution|unpaid claim distribution]] are that the standard errors rise from the oldest to the most recent accident years, the coefficients of variation generally fall, and the minimum and maximum outcomes are plausible. Meyers tests a model on outcomes: across many triangles whose outcomes are now known, the predicted percentiles of the actual outcomes should be uniform. Uniformity is judged on a p-p plot with a Kolmogorov-Smirnov band of
 
-> $$D_{\text{crit}} = \frac{136}{\sqrt{n}}$$
+> $$D_{\text{crit}} = \frac{136}{\sqrt{n}} \quad \text{at the 5\% level}$$
 
 - $n$ is the number of triangles tested.
 - $D_{\text{crit}}$ is in percentage points.

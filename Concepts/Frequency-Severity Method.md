@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:4e2b52a6ca96c6fd17819c02a42110d59d948739332f3c551022f337d42b5931
+  content_hash: sha256:b2b99b91bbfe074d17d46bfe3cf2889293bf0720f88ca5157d9df73adb25f4e4
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.11 pp.194-197, 199, 201-213, 240, 242 (PDF pp.200-203, 205, 207-219, 246, 248): the three approaches, disposal rate, tail severity, partial payments and footnote 67, large claims, when the techniques work; Exhibit IV Sheets 1 and 3, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
   open_findings: 0
@@ -77,7 +77,9 @@ A disposal rate is selected for each age. The claims a year still has to close a
 
 - The sum is over the year's future ages, each age's projected incremental closed counts times its selected incremental severity.
 
-The ultimate claims are the paid claims to date plus the unpaid claims. The technique matches paid dollars to closed counts, so it implicitly assumes no significant partial payments. Where they are material, paid claims on closed claims only, or paid claims over the claims open at the start of the interval, can be used. At the oldest ages, where few claims close and one large claim can dominate, the ages are combined into one tail severity: total trended incremental paid over total incremental closed counts at the selected age and older. The age to combine at depends on where the results become erratic, its influence on the total and the share of claims expected to close beyond it. Because it uses only paid claims and closed counts, the technique is unaffected by a change in case reserve adequacy.
+The ultimate claims are the paid claims to date plus the unpaid claims. The technique matches paid dollars to closed counts, so it implicitly assumes no significant partial payments. Where they are material, paid claims on closed claims only, or paid claims over the claims open at the start of the interval, can be used. Because it uses paid claims and claim counts, not case outstanding, the technique is unaffected by a change in case reserve adequacy.
+
+At the oldest ages, where few claims close and one large claim can dominate, the ages are combined into one tail severity: total trended incremental paid over total incremental closed counts at the selected age and older. The age to combine at depends on where the results become erratic, its influence on the total and the share of claims expected to close beyond it.
 
 > [!example]- What are its unpaid claims? {Example}
 > An accident year has 1,000 ultimate claims, and 600 have closed by 24 months, its selected disposal rate. The selected disposal rates are 80% at 36 months, 95% at 48 months and 100% after. The selected incremental severities at its cost level are $\$12{,}000$, $\$18{,}000$ and $\$30{,}000$.

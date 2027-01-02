@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:5e4fdcad7af4eff24c019652928b7844681ea899285ea12389db29c1d5c3bc99
+  content_hash: sha256:f75888f25b0e8b7e63c6c2fa8cabe46d15ea7e6b73ca3d92e1152fc400ac0086
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.9 pp.155-156 (PDF pp.167-168); Ch.10 pp.176-180 (PDF pp.188-192); Ch.12 pp.218-219 (PDF pp.230-231), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.3 pp.29-30 (PDF pp.35-36), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
@@ -60,7 +60,9 @@ Similar claim frequency is not a reason to combine, because segments with simila
 
 ## Segmenting ratemaking data
 
-Losses are developed and trended on homogeneous bodies of claims: liability and property claims separately, coverages within a line where they behave differently, and states where there is enough volume. In a classification analysis, a level with little exposure has low credibility. Its relativity has wide standard errors, moves from year to year and may reverse. Such levels are grouped with adjacent levels rather than dropping the variable, and fitted relativities that are stable across individual years show a persistent effect rather than noise. Cross-classifying several variables leaves too little data in each cell, and a multivariate model such as a [[Generalized Linear Model|GLM]] uses all the data to estimate each variable's effect.
+Losses are developed and trended on homogeneous bodies of claims: liability and property claims separately, coverages within a line where they behave differently, and states where there is enough volume.
+
+In a classification analysis, a level with little exposure has low credibility. Its relativity has wide standard errors, moves from year to year and may reverse. Such levels are grouped with adjacent levels rather than dropping the variable, and fitted relativities that are stable across individual years show a persistent effect rather than noise. Cross-classifying several variables leaves too little data in each cell, and a multivariate model such as a [[Generalized Linear Model|GLM]] uses all the data to estimate each variable's effect.
 
 > [!example]- With a full credibility standard of 1,082 claims, how credible is a cell, compared with territory alone? {Example}
 > A homeowners experience period has 9,600 claims. An analyst proposes pure premiums for each of the $20 \times 8 \times 4 = 640$ cells of territory, protection class and construction type.
@@ -72,7 +74,9 @@ Losses are developed and trended on homogeneous bodies of claims: liability and 
 
 ## Segments from the data
 
-When the groups are not given in advance, [[Clustering|cluster analysis]] can propose them. It groups risks or classes whose features are similar under a chosen [[Similarity and Distance Measures|distance measure]], to combine them into groups with enough volume to be credible, as NCCI's hazard groups combine workers compensation classes. Clusters formed from the features alone, without loss data, need not differ in expected cost. A clustering algorithm will find clusters in any data, so a proposed segment is held to the same tests as any other: risks with similar expected costs within it, different expected costs from other segments, enough volume to be credible and stability on other data or time periods.
+When the groups are not given in advance, [[Clustering|cluster analysis]] can propose them. It groups risks or classes whose features are similar under a chosen [[Similarity and Distance Measures|distance measure]], to combine them into groups with enough volume to be credible, as NCCI's hazard groups combine workers compensation classes.
+
+Clusters formed from the features alone, without loss data, need not differ in expected cost. A clustering algorithm will find clusters in any data, so a proposed segment is held to the same tests as any other: risks with similar expected costs within it, different expected costs from other segments, enough volume to be credible and stability on other data or time periods.
 
 > [!trap] Slicing the data too finely
 > Every split makes groups more alike and less credible. The 640-cell table above looks detailed but says very little, because each cell's 15 claims give it 12% credibility. Split only where the groups differ and each keeps enough volume.

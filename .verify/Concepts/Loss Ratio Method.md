@@ -107,3 +107,14 @@ created: 2026-09-12
 - checks_run: Indicated change formula against p. 143 and its worked case against p. 145 ((0.65 + 0.065)/0.65 - 1 = 10%); VPLR and PLR definitions against p. 139; meaning of a result above or below 1.0 against p. 145; yearly projected loss ratio against the Appendix A column sequence; summing across years as premium weighting, and selected weights, against p. 147; comparison with the pure premium method, commercial general liability and the parallelogram caveat against pp. 146-148. Recomputed: 6.8%, 7.5%, 16.4%; 6,541, 6,715 and 6,614 thousand on 8,960, 9,245 and 9,579 thousand, 73.0/72.6/69.0%, 71.5%, +4.7%, and 70.9% and +3.9% on 20/30/50 weights. Links and figure resolve.
 - sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 7 p.139 (PDF p.151); Ch. 8 pp.143-148 (PDF pp.155-160); Ch. 9 pp.164-166 (PDF pp.176-178); Appendix A p.A-2 (PDF p.339), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf
 - note: No issues. Medium: the longer examples, and the extension of the new-business limit to territories and rating variables, are the page's own.
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:47Z/4016
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Only a paragraph split. Both halves compared with Werner & Modlin Ch.8 pp.145-148: summing or weighting the years (p.147), and the need for premium at current rate level and for current rates (pp.145-146). The indicated change with p.143 and the 10% case with p.145. Claims and examples that did not change stand on the earlier pass today, run 2027-01-02T02:21Z/1a50 and were not checked again.
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 7 p.139 (PDF p.151); Ch. 8 pp.143-148 (PDF pp.155-160); Ch. 9 pp.164-166 (PDF pp.176-178); Appendix A p.A-2 (PDF p.339), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf
+- note: Re-check after a split; nothing lost. Appendix A was not reopened.

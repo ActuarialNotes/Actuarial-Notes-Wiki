@@ -55,3 +55,14 @@ created: 2026-10-31
 - run_id: 2027-01-02T03:00Z/6066
 - date: 2027-01-02
 - note: Second check of the correction to F-001 by a different agent from the one that made it: Friedland p.156 (PDF p.162) says development factors below 1.00 occur 'for some insurers, for some lines of business'. The page agrees.
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:47Z/4016
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Split and moved text on monitoring against Friedland p.351 (PDF p.357), including the expected emergence formula and $332; selection against pp.345-346 (PDF pp.351-352); definition against p.15 (PDF p.21). Claims the tidy did not change stand on the earlier pass of 2027-01-02, run 2027-01-02T03:00Z/6066, and were not re-checked here.
+- sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.1 p.15 (PDF p.21); Part 3 introduction pp.79-80 (PDF pp.85-86); Ch.7 pp.90-97, 101-102 (PDF pp.96-103, 107-108); Ch.9 pp.153-156 (PDF pp.159-162); Ch.11 pp.194, 199 (PDF pp.200, 205); Ch.15 pp.345-351 (PDF pp.351-357), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf
+- note: Paragraphs were split and one sentence moved up a paragraph, with no wording changed. The other Friedland pages cited were reopened only in part.

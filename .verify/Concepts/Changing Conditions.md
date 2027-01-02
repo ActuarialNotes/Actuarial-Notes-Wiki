@@ -114,3 +114,38 @@ created: 2026-10-31
 - run_id: 2027-01-02T03:00Z/6066
 - date: 2027-01-02
 - note: Second check of the correction to F-001 by a different agent from the one that made it: Friedland p.160 (PDF p.166) says the expected claims IBNR is inadequate because commercial automobile 'has a higher ultimate claim ratio'. The book runs only the slower segment. The limit on the opposite case follows from the expected claims technique using no development pattern. The page agrees.
+
+## [F-004] It was unclear which technique understates after a legal change raises severity
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:47Z/4016
+- date: 2027-01-02
+- severity: minor
+- status: open
+- locus: 'Responding to a change', paragraph on a legal change that lowers severity, last sentence
+- claim: One that raises severity makes it understate, and the development technique recognizes the change only as it emerges in the claims.
+- evidence: The sentence follows one about the Bornhuetter-Ferguson technique, so 'it' reads as that technique. The CAS Exam 5 Fall 2019 sample answers to Q23 (PDF p.84), on a reform that raised severity, say it of the development technique: 'Historical loss development factors were too low. With the increase in severity, the estimate as of 2015 was too low.' They call Bornhuetter-Ferguson 'Stable because the expected claims ratio would have been selected to incorporate increase in severity.' Friedland has no example of a legal change that raises severity. Ch.7 p.96 (PDF p.102) says only that after a major reform past development may not predict future claims.
+- source_rank: 1
+- proposed_action: Replace 'it' with 'the development technique'.
+- applied: true
+- fingerprint: 74f060e25a69
+
+## [F-004/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:47Z/4016
+- date: 2027-01-02
+- resolves: F-004
+- status: resolved
+- note: Now reads 'A legal change that raises severity makes the development technique understate, and the technique recognizes the change only as it emerges in the claims.'
+
+## [C-005] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:47Z/4016
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: The corrected sentence against the CAS Fall 2019 Q23 sample answers (PDF pp.84-85); a legal change that lowers severity against the Fall 2015 Q22 report (PDF pp.84-85); payments before a date against the Spring 2017 Q23 report (PDF pp.88-89); the split paragraph under the table against Friedland pp.101-102, 104-105, 158-160, 178-179 (PDF pp.107-108, 110-111, 164-166, 184-185). Claims the tidy did not change stand on the earlier pass of 2027-01-02, run 2027-01-02T03:00Z/6066, and were not re-checked here.
+- sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.4 pp.44-50 (PDF pp.50-56); Ch.5 pp.55-56 (PDF pp.61-62) incremental paid triangle by calendar period; Ch.7 pp.95-105 (PDF pp.101-111) assumptions, scenarios and product mix; Ch.8 pp.133, 137-138 (PDF pp.139, 143-144); Ch.9 pp.152, 158-160 (PDF pp.158, 164-166); Ch.10 pp.176, 178-179 (PDF pp.182, 184-185); Ch.11 pp.204, 209-210 (PDF pp.210, 215-216); Ch.13 pp.283-284, 292 (PDF pp.289-290, 298); Ch.14 pp.331-332 (PDF pp.337-338); Ch.15 p.349 (PDF p.355), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf; CAS Exam 5 Spring 2017 — sample answers and examiner's report, Q23 part a, pp.88-89, sha256:f42f48b0e1bec884aba2e4c0eca91ee2b95b3f5cc6fd7f02de78086899f9e0c6 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_sp17-5.pdf; CAS Exam 5 Fall 2015 — sample answers and examiner's report, Q22 part b, p.85, sha256:a3367c88f08abf0726c14d2034c8772c03594cbcf07494b93b35b6433dbca42c — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_f15-5.pdf; CAS Exam 5 Fall 2019, sample answers and examiner's report, Q23, pp.84-85, sha256:51609658f7f72676944585c38f8eb3bbb52fcdafc58070de5524051435100df0 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_f19-5.pdf
+- note: One unclear pronoun corrected. The reworded sentence on the diagnostics says what it said before.

@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:bb55e0c35d0c520374df69df27c810b79d6878d5774734b2f4c2cd1bebcd9228
+  content_hash: sha256:ac42ab58c06c2d805c8b06a09fec436899fb4b537b0ac916c15ca2a77b19f88b
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.2 p.26 (PDF p.38); Ch.16 pp.312-321 (PDF pp.324-333), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.3 pp.38, 42-43 (PDF pp.44, 48-49); Ch.12 p.265 (PDF p.271), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
@@ -43,11 +43,17 @@ A claim failing either test is not covered.
 
 Claims-made losses are aggregated by [[Report Year|report year]]. Write $L(Y, i)$ for the losses reported in year $Y$ after a report lag of $i$ years, which occurred in year $Y - i$. In the table of $L(Y, i)$ by report year and lag, a claims-made policy for year $Y$ is a row, and an occurrence policy is a diagonal:
 
-> $$\text{Claims-Made Policy}(Y) = \sum_{i=0}^{N} L(Y, i)$$
+> $$
+> \begin{aligned}
+> & \text{Claims-Made Policy}(Y) = \sum_{i=0}^{N} L(Y, i) \\
+> & \text{for a mature policy}
+> \end{aligned}
+> $$
 
 > $$\text{Occurrence Policy}(Y) = \sum_{i=0}^{N} L(Y + i, i)$$
 
 - $N$ is the maximum report lag.
+- A mature policy covers every lag from 0 to $N$.
 
 All of a claims-made policy's losses are at one report year's cost level. An occurrence policy's later lags are reported in later years, at higher cost levels when claim costs are increasing.
 

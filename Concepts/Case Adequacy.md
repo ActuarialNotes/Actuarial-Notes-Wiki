@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:28cb6c9941e502781fd5a72a0ab5bac9677bb11ba4d3e86a972d6ddd4e936883
+  content_hash: sha256:525840daaf6627d841c5872bbb5e031b3339f393b776f9a90a9fe5c6b1c871ae
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.6 pp.68, 72-76 (PDF pp.74, 78-82): paid-to-reported ratio, average case outstanding, settlement of less complicated claims, mix of open claims; Ch.7 pp.96-97, 101-102, 124 (PDF pp.102-103, 107-108, 130); Ch.9 pp.158-159 (PDF pp.164-165); Ch.10 p.178 (PDF p.184); Ch.11 p.212 (PDF p.218); Ch.13 pp.285-288 (PDF pp.291-294); Ch.15 p.349 (PDF p.355), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
     - "CAS Exam 5 Spring 2019 — sample answers and examiner's report, Q14, pp.67-68 (average case outstanding rising with average reported claims on trend), sha256:528ef0f6936b8ab1fbd373dde3fb2b3d065aeb0cd04cc443b136c052195d79c6 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_sp19-5.pdf"
@@ -23,7 +23,9 @@ verification:
 
 - $\text{Reported Claims} - \text{Paid Claims}$ is the case outstanding, and $\text{Reported Counts} - \text{Closed Counts}$ is the number of open claims, all at the same age.
 
-The average case outstanding is compared down each column of its triangle, at the same age for successive accident years. Its year-to-year changes are compared with the severity trend, which is measured on the average paid claim, paid claims divided by closed counts, since that is unaffected by case reserving. Changes in line with the trend mean stable case adequacy, and the unadjusted reported development technique is appropriate. A rise faster than the trend means strengthened case reserves, and a fall, weakened ones. A single evaluation point is not enough evidence. A strengthening also lowers the paid-to-reported ratio down the column. With no claim cost inflation and a stable settlement rate, the average case outstanding should be flat down a column.
+The average case outstanding is compared down each column of its triangle, at the same age for successive accident years. Its year-to-year changes are compared with the severity trend, which is measured on the average paid claim, paid claims divided by closed counts, since that is unaffected by case reserving. With no claim cost inflation and a stable settlement rate, the average case outstanding should be flat down a column.
+
+Changes in line with the trend mean stable case adequacy, and the unadjusted reported development technique is appropriate. A rise faster than the trend means strengthened case reserves, and a fall, weakened ones. A single evaluation point is not enough evidence. A strengthening also lowers the paid-to-reported ratio down the column.
 
 Strengthening is a calendar-year effect: it raises the reported claims on the latest diagonal of every accident year at once, while a large loss affects only its own accident year. Its effect on each technique is:
 
@@ -36,7 +38,9 @@ Strengthening is a calendar-year effect: it raises the reported claims on the la
 | Disposal rate frequency-severity | None |
 | Expected claims | None |
 
-The reported development technique overstates because its historical factors include development that no longer occurs, and they are applied to a higher reported diagonal. The strengthening also raises the age-to-age factors along the diagonals where it happened, so a higher diagonal is multiplied by higher factors. The paid techniques and the [[Expected Loss Method|expected claims technique]] use no case outstanding, so they are preferred while settlement rates are stable. Weakening reverses every sign. Reported claims emerge above expectation when case adequacy strengthens, reporting speeds up, or frequency, severity or large losses are worse than expected. They emerge below it when case adequacy weakens, reporting slows, or experience is better than expected. A strengthening changes the timing of emergence, not the ultimate, so the ultimate need not be revised, though the development pattern is revisited.
+The reported development technique overstates because its historical factors include development that no longer occurs, and they are applied to a higher reported diagonal. The strengthening also raises the age-to-age factors along the diagonals where it happened, so a higher diagonal is multiplied by higher factors. The paid techniques and the [[Expected Loss Method|expected claims technique]] use no case outstanding, so they are preferred while settlement rates are stable. Weakening reverses every sign.
+
+Reported claims emerge above expectation when case adequacy strengthens, reporting speeds up, or frequency, severity or large losses are worse than expected. They emerge below it when case adequacy weakens, reporting slows, or experience is better than expected. A strengthening changes the timing of emergence, not the ultimate, so the ultimate need not be revised, though the development pattern is revisited.
 
 The settlement rate has to be checked before a rise is read as strengthening. Insurers usually close their less complicated, less expensive claims fastest, so faster settlement leaves the more expensive claims open and raises the average case outstanding with no change in adequacy. The ratio of closed to reported counts separates the two. A strengthening also raises the average reported claim, so a spike in average case outstanding with no rise in average reported claims points to slower settlement instead.
 
@@ -68,7 +72,9 @@ The adjusted reported claims of each cell are its paid claims plus its adjusted 
 > > - The adjusted average case outstanding is $7{,}000/1.05^{2} = \$6{,}349$.
 > > - The adjusted case outstanding is $200 \times 6{,}349 = \$1{,}269{,}800$, so the adjusted reported claims are $\$2{,}269{,}800$.
 
-The adjustment addresses a change in case reserve strength, not a change in the legal environment. In an excess layer, claims are reported to the reinsurer by the size of their case reserves, so a strengthening also raises the excess reported counts, while ground-up reported counts are unaffected. A merged company that adopts one partner's claims practices makes the other partner's historical patterns unrepresentative of its future development. When a company's paid factors match a benchmark but its reported factors are higher, its case reserving philosophy differs from the benchmark's, with lower case reserves relative to ultimate.
+The adjustment addresses a change in case reserve strength, not a change in the legal environment. In an excess layer, claims are reported to the reinsurer by the size of their case reserves, so a strengthening also raises the excess reported counts, while ground-up reported counts are unaffected.
+
+A merged company that adopts one partner's claims practices makes the other partner's historical patterns unrepresentative of its future development. When a company's paid factors match a benchmark but its reported factors are higher, its case reserving philosophy differs from the benchmark's, with lower case reserves relative to ultimate.
 
 ## Case adequacy in a stochastic model
 

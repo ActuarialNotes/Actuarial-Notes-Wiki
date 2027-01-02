@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:019f103b731486756c08a304f2c582d2974d75ef844dcab18e16b85763f3ca51
+  content_hash: sha256:f1702849e0406f9025ca48df5683274244a87f4b44df24673deed4c26686b4cb
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.7 pp.125-136 (PDF pp.137-148), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.14 pp.266-267 (PDF pp.278-279), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
@@ -93,7 +93,13 @@ The fee is part of premium, so the variable expense ratio applies to it too.
 
 Fixed expenses are a constant dollar amount, so they are expected to rise with inflation. In the premium-based method no trend is needed if average fixed expense and average premium change at the same rate. A fixed expense per exposure on an inflation-sensitive base, such as payroll, needs no trend if the expenses and the base change at the same rate. A fixed expense per exposure on a base that does not inflate (car-years, house-years), or per policy, is trended:
 
-> $$\text{Projected } F = F \times (1 + t)^n$$
+> $$
+> \begin{aligned}
+> & \text{Projected } F = F \times (1 + t)^n \\
+> & \text{for } F \text{ per policy, or per exposure} \\
+> & \text{on a base that does not inflate}
+> \end{aligned}
+> $$
 
 - $t$ is the annual fixed expense trend.
 - $n$ runs from the average date the expenses were incurred in the historical period to the average date they will be incurred while the rates are in effect.

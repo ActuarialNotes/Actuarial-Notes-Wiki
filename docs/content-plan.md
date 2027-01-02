@@ -40,9 +40,11 @@ roadmap review_
 >
 > **Now: Exam 5** (step 5's order). G4 is done: its 128 stale pages were fact checked again on 2027-01-02, in runs
 > `2027-01-02T02:21Z/1a50` (49 on Werner & Modlin), `2027-01-02T03:00Z/6066` (72 on Friedland) and
-> `2027-01-02T03:25Z/bef6` (the last 7). All are `verified`. 18 new majors were found and fixed, and 9 minor findings and a
-> nit are open. Left: G6 (5 concepts), G7 (10 questions) and G8 (88 lost quotes, 21 items out of reach, 29 questions to
-> run). No page teaches `cas5-2013s-q19:r4`, that an unusual year is left out when a frequency is selected: it needs a writer.
+> `2027-01-02T03:25Z/bef6` (the last 7). Then 72 of its 143 pages were tidied to match P and FM (conditions in formula
+> boxes, no paragraph over 100 words) and checked again in run `2027-01-02T03:47Z/4016`. All are `verified`. The four runs
+> found and fixed 20 new majors, and 10 minor findings and 2 nits are open. Left: G6 (5 concepts), G7 (10 questions) and
+> G8 (87 lost quotes, 21 items out of reach, 29 questions to run). No page teaches `cas5-2013s-q19:r4`, that an
+> unusual year is left out when a frequency is selected: it needs a writer.
 >
 > **MAS-I was chosen first:** 19 lost quotes, 154 pages, and MAS-II and SRM use its pages. The
 > rules of the Oct campaigns still hold (§1.2), and a page edit re-finds its quotes in the same PR

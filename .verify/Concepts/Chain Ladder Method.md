@@ -127,3 +127,14 @@ created: 2026-10-31
 - run_id: 2027-01-02T03:00Z/6066
 - date: 2027-01-02
 - note: Second check of the correction to F-003 by a different agent from the one that made it: Venter p.814 (PDF p.8) says 'it is only the incrementals that are being predicted', and that a cumulative regression must test the factor's difference from one. The page agrees.
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:47Z/4016
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Split paragraph on leverage, large claims and where the method works against Friedland pp.96-97 (PDF pp.102-103); assumptions and case strengthening against pp.95-98, 101-102 (PDF pp.101-104, 107-108). Claims the tidy did not change stand on the earlier pass of 2027-01-02, run 2027-01-02T03:00Z/6066, and were not re-checked here.
+- sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.7 pp.84-105 (PDF pp.90-111); Ch.6 p.73 (PDF p.79); Ch.9 pp.152-155 (PDF pp.158-161), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf; Venter, Testing the Assumptions of Age-to-Age Factors (PCAS 1998), pp.808-814, 816, 828-831 (PDF pp.2-8, 10, 22-25), sha256:58523222aa33f1b8c82455818e8c2da1b8f24aee7d83badf8c88d2f71a638dcb — https://www.casact.org/sites/default/files/database/proceed_proceed98_980807.pdf; CAS Exam 7 Spring 2018, sample answers and examiner's report, Q10 (PDF pp.67-69), sha256:b5f6e6454919cfb04da8295ac4a70c89af58e770707daa4faf575bdca8a4fa6b — https://www.casact.org/sites/default/files/2021-03/18-7_0.pdf
+- note: Paragraphs were split with no sentence changed. Not reopened: Venter and the Exam 7 Spring 2018 report.

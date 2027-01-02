@@ -9696,7 +9696,15 @@
        "page": "Increased Limits",
        "quote": "$$\\text{ILF}(L) = \\frac{E[X \\wedge L]}{E[X \\wedge B]}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Increased Limits",
+      "quote": "$$\n\\begin{aligned}\n& \\text{ILF}(L) = \\frac{E[X \\wedge L]}{E[X \\wedge B]} \\\\\n& \\text{if only severity varies by limit and all} \\\\\n& \\text{underwriting expenses are variable}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
+     }
     },
     {
      "id": "r3",
@@ -11502,7 +11510,15 @@
        "page": "Limited Expected Value",
        "quote": "Under its simplifying assumptions, the increased limit factor for limit $H$ over basic limit $B$ is $\\text{ILF}(H) = \\text{LAS}(H)/\\text{LAS}(B)$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Increased Limits",
+      "quote": "$$\n\\begin{aligned}\n& \\text{ILF}(L) = \\frac{E[X \\wedge L]}{E[X \\wedge B]} \\\\\n& \\text{if only severity varies by limit and all} \\\\\n& \\text{underwriting expenses are variable}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
+     }
     },
     {
      "id": "r3",
@@ -12507,7 +12523,15 @@
        "page": "Policy Limit",
        "quote": "$Y^L$ is the payment per loss, which is 0 whenever $X \\le d$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Deductible Rating",
+      "quote": "$$\n\\begin{aligned}\n& \\text{Deductible Relativity} = 1 - \\text{LER}(d) \\\\\n& \\text{if all expenses and profit are} \\\\\n& \\text{a constant percentage of premium}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
+     }
     },
     {
      "id": "r4",
@@ -13443,7 +13467,15 @@
        "page": "Complement of Credibility",
        "quote": "$$\\text{Estimate} = Z \\times \\text{Experience} + (1 - Z) \\times \\text{Complement}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bühlmann Credibility",
+      "quote": "$$\\text{Credibility Premium} = Z\\bar{X} + (1 - Z)\\mu$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
+     }
     },
     {
      "id": "r3",
@@ -14949,7 +14981,15 @@
        "page": "Limited Expected Value",
        "quote": "Under its simplifying assumptions, the increased limit factor for limit $H$ over basic limit $B$ is $\\text{ILF}(H) = \\text{LAS}(H)/\\text{LAS}(B)$ (see [[Increased Limits]])"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Increased Limits",
+      "quote": "$$\n\\begin{aligned}\n& \\text{ILF}(L) = \\frac{E[X \\wedge L]}{E[X \\wedge B]} \\\\\n& \\text{if only severity varies by limit and all} \\\\\n& \\text{underwriting expenses are variable}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
+     }
     },
     {
      "id": "r2",

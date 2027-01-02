@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:90218b2438945626c9017ea4c00de1bdfecdadd6e6d1fe4388d69de137896bfa
+  content_hash: sha256:a7f35881e83a762e8e7561162c90629aac917a2c24e1c247b06fcb3f1d20c413
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.2 pp.13-16, 28, 31-32 (PDF pp.25-28, 40, 43-44); Ch.10 p.176 (PDF p.188), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
   open_findings: 0
@@ -45,7 +45,9 @@ A product with several coverages may have a separate algorithm for each.
 
 ## Multiplicative and additive structures
 
-Relativities that compound are the norm for class, territory and vehicle factors, and they fall out of a log-link [[Generalized Linear Model|GLM]]. Additive charges are used for flat loadings and fees. The structure should follow how the costs actually combine. A fixed per-policy cost is additive, and a risk characteristic that scales the whole loss cost is multiplicative. An additive charge adds the same dollar amount whatever the premium it is added to. To re-rate a policy whose premium includes a flat fee, the fee is removed, the rest is multiplied by the ratio of the new combined factor to the old, and the fee is added back.
+Relativities that compound are the norm for class, territory and vehicle factors, and they fall out of a log-link [[Generalized Linear Model|GLM]]. Additive charges are used for flat loadings and fees. The structure should follow how the costs actually combine. A fixed per-policy cost is additive, and a risk characteristic that scales the whole loss cost is multiplicative.
+
+An additive charge adds the same dollar amount whatever the premium it is added to. To re-rate a policy whose premium includes a flat fee, the fee is removed, the rest is multiplied by the ratio of the new combined factor to the old, and the fee is added back.
 
 ## Implementation rules in the algorithm
 

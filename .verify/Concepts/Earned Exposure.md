@@ -55,3 +55,25 @@ created: 2026-09-12
 - run_id: 2027-01-02T02:21Z/1a50
 - date: 2027-01-02
 - note: Second check of the F-001 correction by a different agent from the one that wrote it: Werner & Modlin p.60 (PDF p.72) gives the midpoint rule for data summarized by month or quarter. The condition on expiration dates is not in the book. It was worked out separately: a policy's earned share changes evenly with its start date only when the expiration dates do not fall on both sides of the year end. The corrected text agrees.
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:47Z/4016
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: The box's condition, exposure earned evenly over the term, against Werner & Modlin footnote 8 on p.52, p.55 and p.56. Definition against p.55 and the six-month half exposure on p.58. Recomputed the box on two examples: 650 and 125. Read the edit and the whole page. Claims the edit did not touch rest on the earlier check (2027-01-02T02:21Z/1a50) and were not checked again.
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.1 pp.2, 8 (PDF pp.14, 20); Ch.4 pp.51-61 (PDF pp.63-73), incl. Table 4.1 and footnote 8, sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf
+- note: Werner & Modlin pp.2, 8, 53-54 and 59-61 were not reopened. Checked after an edit that split paragraphs or moved a condition into a formula.
+
+## [C-005] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:47Z/4016
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: The formula broken over more lines, against Werner & Modlin Ch.4 p.55 (PDF p.67), footnote 8 on p.52 and p.56 (even earning). Undoing the edit reproduces the content hash recorded at the earlier check of this run exactly, so no term, symbol or word changed beyond what is named here. Everything else stands on the earlier pass of this run (2027-01-02T03:47Z/4016) and, through it, on run 2027-01-02T02:21Z/1a50; it was not checked again.
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.1 pp.2, 8 (PDF pp.14, 20); Ch.4 pp.51-61 (PDF pp.63-73), incl. Table 4.1 and footnote 8, sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf
+- note: Re-check after a layout edit. Of the sources listed, only Werner & Modlin was reopened, at the pages named.

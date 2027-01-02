@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:8f9facbc3b93d120f8919b5db02cfc03be9cfc2351cec10d3295a12ea2097119
+  content_hash: sha256:52efde1f046eb185be2b24acad5ca4968d512d4ba347a00f667ee8296a474c5a
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.1 pp.2, 8 (PDF pp.14, 20); Ch.4 pp.51-61 (PDF pp.63-73), incl. Table 4.1 and footnote 8, sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
   open_findings: 0
@@ -14,9 +14,15 @@ verification:
 
 ![[Media/Figures/Earned_Exposure.svg|340]]
 
-An **Earned Exposure** is the portion of a policy's written [[Exposure Base|exposure]] for which coverage has already been provided. A policy's written exposure is its number of insured units times its term in years, so one car insured for twelve months is one car-year and for six months is one-half of a car-year. When exposure is earned evenly over the term, a policy's earned exposure in a period is
+An **Earned Exposure** is the portion of a policy's written [[Exposure Base|exposure]] for which coverage has already been provided. A policy's written exposure is its number of insured units times its term in years, so one car insured for twelve months is one car-year and for six months is one-half of a car-year. A policy's earned exposure in a period is
 
-> $$\text{Earned Exposure} = \text{Written Exposure} \times \frac{\text{Time in Force in the Period}}{\text{Policy Term}}$$
+> $$
+> \begin{aligned}
+> & \text{Earned Exposure} = \text{Written Exposure} \\
+> & \quad \times \frac{\text{Time in Force in the Period}}{\text{Policy Term}} \\
+> & \text{when exposure is earned evenly over the term}
+> \end{aligned}
+> $$
 
 - $\text{Written Exposure}$ is the policy's exposure for its whole term, counted when it is written.
 - $\text{Time in Force in the Period}$ is the part of the policy's term that falls in the period.

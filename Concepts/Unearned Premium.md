@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:9da8f435312cf4fbdda84bed52f655196d27e9f071ad31d6aac6b4997dcec93c
+  content_hash: sha256:24352e71819d7db6de0e91f232be3d61afe150023c70e955d5b9ee0a66d17c72
   sources:
     - "NAIC, Accounting Practices and Procedures Manual, as of March 2025, Part 1 (Indiana DOI copy), SSAP No. 53 ¶4, 6-9, 17-18 (PDF pp.348-350); SSAP No. 55 ¶4, 6 (PDF p.362), sha256:a29e7223b53854eff1beb79c3fd6a969c54529d2dacc74510ea122a5c7b4ad13 — https://www.in.gov/idoi/files/INDAP25-Pt-1.pdf"
     - "Odomirok, McFarlane, Kennedy & Brenden, Financial Reporting Through the Lens of a Property/Casualty Actuary (CAS, 2014), pp.34, 36-37 (printed 33, 35-36), sha256:eee4cf26c25cc24d4802029ecc44bbc9b419f2bfa9d1859e6e808884a0ec04e6 — https://www.casact.org/sites/default/files/database/studynotes_odomirok-etal_financial-reportingv4.pdf"
@@ -16,9 +16,15 @@ verification:
 
 ![[Media/Figures/Unearned_Premium.svg|340]]
 
-**Unearned Premium** is the portion of the [[Written Premium|written premium]] for coverage not yet provided, the premium for the part of the policy term that has not yet expired at a valuation date. Its total for a book is the unearned premium reserve, a liability for coverage the insurer still owes. When premium is earned evenly over the term, a policy's unearned premium at a valuation date is
+**Unearned Premium** is the portion of the [[Written Premium|written premium]] for coverage not yet provided, the premium for the part of the policy term that has not yet expired at a valuation date. Its total for a book is the unearned premium reserve, a liability for coverage the insurer still owes. A policy's unearned premium at a valuation date is
 
-> $$\text{Unearned Premium} = \text{Written Premium} \times \frac{\text{Time Remaining in the Term}}{\text{Policy Term}}$$
+> $$
+> \begin{aligned}
+> & \text{Unearned Premium} = \text{Written Premium} \\
+> & \quad \times \frac{\text{Time Remaining in the Term}}{\text{Policy Term}} \\
+> & \text{when premium is earned evenly over the term}
+> \end{aligned}
+> $$
 
 - $\text{Time Remaining in the Term}$ is the part of the policy's term after the valuation date, in months or in days.
 - $\text{Policy Term}$ is the length of the policy's whole term, in the same unit.
@@ -49,7 +55,9 @@ For annual policies written evenly through a year, the average policy is half ex
 
 ## Cancellations and endorsements
 
-A pro rata mid-term cancellation returns the unearned premium to the insured, the unexpired fraction of the term times the premium. It is recorded as negative written premium, in the calendar year of the cancellation and in the policy's own policy year, and only the premium for the expired part is earned. Werner & Modlin note that a policy may contain a short rate table that entitles the company to retain more than the pro rata premium, for expenses incurred at the onset of the policy. An endorsement's additional premium is written on its effective date, and its unexpired part is held in the unearned premium reserve.
+A pro rata mid-term cancellation returns the unearned premium to the insured, the unexpired fraction of the term times the premium. It is recorded as negative written premium, in the calendar year of the cancellation and in the policy's own policy year, and only the premium for the expired part is earned. Werner & Modlin note that a policy may contain a short rate table that entitles the company to retain more than the pro rata premium, for expenses incurred at the onset of the policy.
+
+An endorsement's additional premium is written on its effective date, and its unexpired part is held in the unearned premium reserve.
 
 > [!example]- A $\$2{,}400$ annual policy written on 1/1/2024 is cancelled pro rata on 4/1/2024. What premium is returned, and what is earned? {Example}
 > - Three of the twelve months have expired, so 75% of the term is unexpired.

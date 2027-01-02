@@ -3464,7 +3464,15 @@
        "page": "Bühlmann Credibility",
        "quote": "$$\\text{Estimate} = Z \\cdot \\bar{X} + (1-Z) \\cdot \\mu$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bühlmann Credibility",
+      "quote": "$$\\text{Credibility Premium} = Z\\bar{X} + (1 - Z)\\mu$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
+     }
     },
     {
      "id": "r5",
@@ -5907,7 +5915,15 @@
        "page": "Bühlmann Credibility",
        "quote": "$$\\text{Estimate} = Z \\cdot \\bar{X} + (1-Z) \\cdot \\mu$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bühlmann Credibility",
+      "quote": "$$\\text{Credibility Premium} = Z\\bar{X} + (1 - Z)\\mu$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
+     }
     },
     {
      "id": "r6",
@@ -8512,7 +8528,15 @@
        "page": "Bühlmann Credibility",
        "quote": "$$\\text{Estimate} = Z \\cdot \\bar{X} + (1-Z) \\cdot \\mu$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bühlmann Credibility",
+      "quote": "$$\\text{Credibility Premium} = Z\\bar{X} + (1 - Z)\\mu$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
+     }
     },
     {
      "id": "r4",
@@ -8573,7 +8597,15 @@
        "page": "Bühlmann Credibility",
        "quote": "$$\\text{Estimate} = Z \\cdot \\bar{X} + (1-Z) \\cdot \\mu$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bühlmann Credibility",
+      "quote": "$$\\text{Credibility Premium} = Z\\bar{X} + (1 - Z)\\mu$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
+     }
     },
     {
      "id": "r4",

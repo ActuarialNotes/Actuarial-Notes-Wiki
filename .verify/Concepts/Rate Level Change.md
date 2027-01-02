@@ -162,3 +162,14 @@ created: 2026-10-31
 - run_id: 2027-01-02T03:00Z/6066
 - date: 2027-01-02
 - note: Second check of the correction to F-004 and F-005 by a different agent from the one that made it: Friedland p.177 (PDF p.183) adjusts the claim ratio back to 'the rate level, inflationary level, and tort environment for each accident year', and Exhibit II, Sheet 1 (PDF p.189) has (15) = (14) x (3) / (7) / (8). The second example was recomputed: 0.68 x 1.1576 / 1.2126 = 64.9%, with the rate changes stated as changes in the average level earned. The page agrees.
+
+## [C-005] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:47Z/4016
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Check of the tidy only, by an agent that did not write it. Diff read: two paragraphs split, and 'at the target year's level' added to the claim ratio box. Opened Friedland pp.133-137 and the image of Exhibit III Sheet 2, p.145: claims are trended to the cost level and restated to the tort environment of the particular accident year, and premium to its rate level, so the label is right for every term. Notes (19)-(23) give the same formula. Also opened Friedland pp.174-175 and 183 and Werner & Modlin p.74 (on-level factor). Recomputed 64.9%. Not reopened: Werner & Modlin pp.71-72 and 76-82, and Friedland pp.35, 64-65, 182 and 184. Unchanged claims stand on the earlier pass of 2027-01-02 (run 2027-01-02T03:00Z/6066).
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.5 pp.71-82 (PDF pp.83-94), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.3 p.35 (PDF p.41); Ch.6 pp.64-65 (PDF pp.70-71); Ch.8 pp.136-142 and Exhibit III, Sheet 2 p.145 (PDF pp.142-148, 151); Ch.10 pp.174-177, 182-184 (PDF pp.180-183, 188-190), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf
+- note: One box labelled, two paragraphs split.

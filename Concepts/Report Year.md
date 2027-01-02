@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:6e1079efb7de46ca76f4ce3f4d3c2aad26f63b41034d2ee3d3336c64d0989a5d
+  content_hash: sha256:b151e8b7bd300b4d1f3f1fdf91492afbfdbc5fc0067646c9b07f13a68981ec6d
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.3 pp.42-43 (PDF pp.48-49); Ch.6 p.72 (PDF p.78); Ch.12 p.265 (PDF p.271); Ch.13 p.283 (PDF p.289), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.3 p.44 (PDF p.56); Ch.6 pp.92-93 (PDF pp.104-105); Ch.16 pp.312-318 (PDF pp.324-330), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
@@ -30,15 +30,31 @@ The time from a claim's accident date to its report date is its report lag. The 
 
 ## Report year and claims-made coverage
 
-A [[Claims Made Coverage|claims-made]] policy covers the claims reported during its policy period, regardless of when they occurred. With $L(Y, i)$ the losses reported in year $Y$ after a report lag of $i$ years and $N$ the maximum report lag, an annual claims-made policy written at the start of year $Y$ covers
+A [[Claims Made Coverage|claims-made]] policy covers the claims reported during its policy period, regardless of when they occurred. With $L(Y, i)$ the losses reported in year $Y$ after a report lag of $i$ years and $N$ the maximum report lag, a claims-made policy for year $Y$ covers
 
-> $$\text{Claims-Made Losses}(Y) = \sum_{i=0}^{N} L(Y, i)$$
+> $$
+> \begin{aligned}
+> & \text{Claims-Made Losses}(Y) = \sum_{i=0}^{N} L(Y, i) \\
+> & \text{for a mature annual policy} \\
+> & \text{written at the start of year } Y
+> \end{aligned}
+> $$
 
-An annual [[Occurrence Coverage|occurrence]] policy written at the start of year $Y$ covers the claims that occur in year $Y$, whenever they are reported:
+- A mature policy covers every lag from 0 to $N$.
 
-> $$\text{Occurrence Losses}(Y) = \sum_{i=0}^{N} L(Y + i, i)$$
+An [[Occurrence Coverage|occurrence]] policy for year $Y$ covers the claims that occur in year $Y$, whenever they are reported:
 
-In a table of $L(Y, i)$ with a row for each report year and a column for each lag, a claims-made policy is a row and an occurrence policy is a diagonal. Report year aggregation therefore matches claims-made losses to the premium of the policy that covers them, and it is typically used for commercial lines written on claims-made policies, such as medical malpractice. The two triggers group the same claims differently, so claims-made and occurrence experience are not combined in one cohort. A claims-made policy also has a retroactive date, and it covers only claims that occur on or after that date.
+> $$
+> \begin{aligned}
+> & \text{Occurrence Losses}(Y) = \sum_{i=0}^{N} L(Y + i, i) \\
+> & \text{for an annual policy} \\
+> & \text{written at the start of year } Y
+> \end{aligned}
+> $$
+
+In a table of $L(Y, i)$ with a row for each report year and a column for each lag, a claims-made policy is a row and an occurrence policy is a diagonal. Report year aggregation therefore matches claims-made losses to the premium of the policy that covers them, and it is typically used for commercial lines written on claims-made policies, such as medical malpractice.
+
+The two triggers group the same claims differently, so claims-made and occurrence experience are not combined in one cohort. A claims-made policy also has a retroactive date, and it covers only claims that occur on or after that date.
 
 > [!example]- Which of these three claims does the policy cover? {Example}
 > A physician buys a claims-made policy for 2026 with a retroactive date of 1/1/2025. One claim occurs in 2025 and is reported in 2026, one occurs in 2026 and is reported in 2026, and one occurs in 2026 and is reported in 2027.
@@ -52,7 +68,9 @@ In a table of $L(Y, i)$ with a row for each report year and a column for each la
 
 The number of claims in a report year is fixed at the close of the year, apart from claims reported but not yet recorded. A report year therefore has no pure [[IBNR|IBNR]], and its development is only the development on known claims. That gives more stable data and more readily determinable development patterns than an accident year, whose claim count changes at each valuation. A report year triangle in which no claim develops past the last age observed needs no tail factor.
 
-The same feature is its disadvantage. Pure IBNR is frequently the harder part of the unpaid claims to estimate, and a report year technique does not measure it, so other methods are needed for the pure IBNR of occurrence business. Report year data is also used to test the adequacy of case reserves on known claims over time. A technique that projects only known claims, such as the [[Case Outstanding Development Method|case outstanding development technique]], is suited to report year data and claims-made coverage for the same reason. Berquist and Sherman suggest substituting report year for accident year data when a dramatic shift in the social or legal climate makes claim severity correlate more with the report year than with the accident date.
+The same feature is its disadvantage. Pure IBNR is frequently the harder part of the unpaid claims to estimate, and a report year technique does not measure it, so other methods are needed for the pure IBNR of occurrence business.
+
+Report year data is also used to test the adequacy of case reserves on known claims over time. A technique that projects only known claims, such as the [[Case Outstanding Development Method|case outstanding development technique]], is suited to report year data and claims-made coverage for the same reason. Berquist and Sherman suggest substituting report year for accident year data when a dramatic shift in the social or legal climate makes claim severity correlate more with the report year than with the accident date.
 
 ## Average severity by report year
 

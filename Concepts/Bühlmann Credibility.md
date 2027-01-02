@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a879d2b008708a3363b2d7929af78cda58a4ac6e7adc207a39e84b2179fd3f15
+  content_hash: sha256:748a5d5cd8686e4a474e317c096335a766a00b6f9bbcb743801680a39f8048cb
   sources:
     - "Frees et al., Loss Data Analytics (open text), Ch. 9 Experience Rating Using Credibility Theory, §§9.3–9.3.1, 9.5.3, sha256:35a840449990c8fda61687ebde4646508b6296ffac3daba18f0181eb2511fa36 — https://openacttexts.github.io/Loss-Data-Analytics/ChapCredibility.html"
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.12 pp.220-223 (PDF pp.232-235), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
@@ -19,7 +19,7 @@ verification:
 
 **Bühlmann Credibility**, also called **greatest accuracy credibility**, is a [[Credibility|credibility]] method that estimates a risk's hypothetical mean $\mu(\Theta)$ by the linear function of its observations $X_1, \ldots, X_n$ with the smallest expected squared error. The credibility premium is
 
-> $$Z\bar{X} + (1 - Z)\mu$$
+> $$\text{Credibility Premium} = Z\bar{X} + (1 - Z)\mu$$
 
 - $\bar{X}$ is the mean of the risk's $n$ observations.
 - $\mu = E[\mu(\Theta)]$ is the overall mean, the complement of credibility.

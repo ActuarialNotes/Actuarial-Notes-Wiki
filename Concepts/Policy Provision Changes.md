@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:751f0f5f8bfd3354890cff26b3c1b07d82355136aee5f240c4b351c03ed0c2a7
+  content_hash: sha256:9fdc3c0453c230871de98f8503aa51f4229b226282df5fa309eb82eb22fb5580
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.6 pp.100-104, 109-110 (PDF pp.112-116, 121-122), Tables 6.4-6.6; App. D pp.D-1 to D-3, D-8 (PDF pp.394-396, 401), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.3 pp.41-42 (PDF pp.47-48); Ch.4 p.44 (PDF p.50); Ch.6 p.76 (PDF p.82); Ch.7 p.96 (PDF p.102); Ch.13 p.283 (PDF p.289), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
@@ -45,7 +45,9 @@ A change can apply to claims occurring on or after a date, or to losses on polic
 
 ## Restating history to the current level
 
-When losses throughout the history are stated at the level before every change that will apply in the future, each year is multiplied by the product of $1$ plus the effect of each of those changes. When the changes take effect at different times, each accident year is multiplied by the product of the changes after it, plus any known change after the experience period. A year's own change is not applied to it again. A law or court change that raises future payments is reflected by multiplying the projected future severities, the unpaid amounts for periods after its effective date, by the increase.
+When losses throughout the history are stated at the level before every change that will apply in the future, each year is multiplied by the product of $1$ plus the effect of each of those changes. When the changes take effect at different times, each accident year is multiplied by the product of the changes after it, plus any known change after the experience period. A year's own change is not applied to it again.
+
+A law or court change that raises future payments is reflected by multiplying the projected future severities, the unpaid amounts for periods after its effective date, by the increase.
 
 Loss trend is selected from losses first adjusted for the benefit changes. Data that still contain a benefit increase overstate the trend, and applying the benefit adjustment on top of such a trend counts the change twice.
 
@@ -58,7 +60,9 @@ Loss trend is selected from losses first adjusted for the benefit changes. Data 
 > > - The restated losses are the $\$8{,}000{,}000$ less $\$3{,}400{,}000$ eliminated, or $\$4{,}600{,}000$.
 > > - The claim count falls from $1{,}000$ to $400$, and the average severity rises from $\$8{,}000$ to $\$11{,}500$.
 
-A lower deductible works the other way. More losses exceed it and are reported, so the frequency rises and the average severity per claim is likely to fall with the added small claims, while each claim pays more. The [[Frequency-Severity Method|frequency-severity technique]] assumes claim definitions, policy terms and the mix of deductibles are consistent over time, so the history is first adjusted to the current terms. In a rate indication, the historical losses and LAE are restated to the new deductible with [[Deductible Rating|deductible factors]], unless the trend already reflects the change. After a rise in the deductible, the loss provision is otherwise overstated.
+A lower deductible works the other way. More losses exceed it and are reported, so the frequency rises and the average severity per claim is likely to fall with the added small claims, while each claim pays more.
+
+The [[Frequency-Severity Method|frequency-severity technique]] assumes claim definitions, policy terms and the mix of deductibles are consistent over time, so the history is first adjusted to the current terms. In a rate indication, the historical losses and LAE are restated to the new deductible with [[Deductible Rating|deductible factors]], unless the trend already reflects the change. After a rise in the deductible, the loss provision is otherwise overstated.
 
 [[Policy Year|Policy year]] grouping separates the policies written under the old and new deductibles, and the earlier policy years are then adjusted to the new level. A policy year is not fully mature until well after it ends, because its policies span two calendar years. It is better suited to long-tailed lines and to isolating changes in limits and deductibles than to short-tailed lines such as property.
 

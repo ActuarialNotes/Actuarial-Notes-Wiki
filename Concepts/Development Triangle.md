@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:3f20cf305f39977eae6551e993de55603c20e080be3dad3a6ee17a0719a3b29f
+  content_hash: sha256:c410f116c41cd250759b8bc3e77732ad91af1162a946c013a6902c4711092d64
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.5 pp.51-62 (PDF pp.57-68); Ch.6 pp.65-76 (PDF pp.71-82); Ch.7 pp.84-97 (PDF pp.90-103); Ch.13 p.283 (PDF p.289), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
   open_findings: 0
@@ -82,7 +82,9 @@ The same claims are put in several triangles: [[Paid Losses|paid claims]], case 
 
 Triangles may be annual, semi-annual or quarterly. Finer periods are more responsive and show seasonality. They also thin the data and multiply the factors to select. Friedland names the credibility of the experience and the stability of development as the considerations.
 
-An annual cohort is comparable with the years before it only if its claims are spread through the year in the same way. A cumulative factor for an accident year at 12 months is in effect an average of the factors for its accident months, from January at 12 months to December at 1 month. When exposures grow during a year, its average accident date is later, so it is less mature at each age than the history its factors came from, and those factors understate its ultimate. Berquist and Sherman substitute accident quarters for accident years when the growth rate of earned exposures changes markedly.
+An annual cohort is comparable with the years before it only if its claims are spread through the year in the same way. A cumulative factor for an accident year at 12 months is in effect an average of the factors for its accident months, from January at 12 months to December at 1 month.
+
+When exposures grow during a year, its average accident date is later, so it is less mature at each age than the history its factors came from, and those factors understate its ultimate. Berquist and Sherman substitute accident quarters for accident years when the growth rate of earned exposures changes markedly.
 
 ## Assumptions behind a development triangle
 

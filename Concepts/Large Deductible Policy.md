@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:f5102e194a61335ffa0068415d5228cef9ef7a715252f0391b460d17d6356f8a
+  content_hash: sha256:e457e4a3edca71099ff2686f043028f830f46c1165d11ff8b699b2ea355d204a
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.15 pp.303-305 (PDF pp.315-317); Ch.12 pp.224, 231 (PDF pp.236, 243), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Fisher, McTaggart, Petker & Pettingell, Individual Risk Rating (CAS Study Note, v3 Oct 2019), Ch.2 pp.16-18, 22-24 (PDF pp.21-23, 27-29); Ch.3 pp.79-80, 84-85, 112 (PDF pp.84-85, 89-90, 117), sha256:3182cd5d8ebccc92be67a246e61a527acda5b304b823448d99f8a2546ca07b81 — https://www.casact.org/sites/default/files/2021-03/8_Fisher_et_al.pdf"
@@ -77,7 +77,9 @@ An insured's own losses above a high $d$ are too sparse to price from, so the ch
 
 ## Aggregate deductible limit
 
-Many programs also cap the insured's total reimbursements with an **aggregate limit**. The insurer's expected payments above it are an additional insurance charge, much like the charge for a [[Retrospective Rating|retrospective rating]] maximum. Fisher et al. price a large deductible for the same components as a retrospective plan's premium, except the expected losses below both the per-occurrence deductible and the aggregate limit. The aggregate charge applies only to the limited losses, read from a Table M$_D$, from the unlimited [[Table M]] through the [[Insurance Charge Reflecting Loss Limitation (ICRLL)|ICRLL]], or together with the excess in [[Table L]] ([[Lee Diagram]]). With either of the first two, the total expected loss is the expected loss excess of the deductible plus the aggregate charge times the expected limited loss. Premium tax and some premium-based assessments are lower, because deductible reimbursements are not premium.
+Many programs also cap the insured's total reimbursements with an **aggregate limit**. The insurer's expected payments above it are an additional insurance charge, much like the charge for a [[Retrospective Rating|retrospective rating]] maximum. Fisher et al. price a large deductible for the same components as a retrospective plan's premium, except the expected losses below both the per-occurrence deductible and the aggregate limit. Premium tax and some premium-based assessments are lower, because deductible reimbursements are not premium.
+
+The aggregate charge applies only to the limited losses, read from a Table M$_D$, from the unlimited [[Table M]] through the [[Insurance Charge Reflecting Loss Limitation (ICRLL)|ICRLL]], or together with the excess in [[Table L]] ([[Lee Diagram]]). With either of the first two, the total expected loss is the expected loss excess of the deductible plus the aggregate charge times the expected limited loss.
 
 ## Large deductible and self-insured retention
 

@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e12b3f72e2bc54ecd827cbfe554234ac8aca60adb8697de9ed3aa40cd0f2884d
+  content_hash: sha256:81fcce5895b4502f0deca209015e63049498a8b51f3a212e3425d00f131f5399
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.13 pp.239-246, 255-259 (PDF pp.251-258, 267-271); Ch.9 p.158 (PDF p.170); Ch.14 pp.264, 280-284 (PDF pp.276, 292-296), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "CAS Statement of Principles Regarding Property and Casualty Insurance Ratemaking (adopted May 1988; rescinded Dec 2020, reinstated May 2021), pp.1-5, sha256:f240ea62dd033aac827c2073e56c0a4061d5c84531e5cf6be02d333a8f9f2140 — https://www.casact.org/sites/default/files/2021-05/Statement-Of-Principles-Ratemaking.pdf"
@@ -70,4 +70,6 @@ When the change in one territory or class is capped below its indication, the pr
 
 ## Competition and retention
 
-A large rate increase relative to competitors' prices lowers the retention ratio and the new business close ratio. Volume and market share shrink, while the loss ratio and profit per risk on the retained business improve. An insured's propensity to renew depends on the size of the rate change at renewal, the price relative to competitors and the service and claim handling received. The longer the insured has been with the carrier, the less sensitive the insured is to premium increases. Companies weigh the indication against competitive comparisons, close and retention ratios and policyholder dislocation, and some model the trade-off directly with [[Lifetime Value|lifetime value]] analysis and retention and conversion models.
+A large rate increase relative to competitors' prices lowers the retention ratio and the new business close ratio. Volume and market share shrink, while the loss ratio and profit per risk on the retained business improve.
+
+An insured's propensity to renew depends on the size of the rate change at renewal, the price relative to competitors and the service and claim handling received. The longer the insured has been with the carrier, the less sensitive the insured is to premium increases. Companies weigh the indication against competitive comparisons, close and retention ratios and policyholder dislocation, and some model the trade-off directly with [[Lifetime Value|lifetime value]] analysis and retention and conversion models.

@@ -222,7 +222,15 @@
        "page": "Limited Expected Value",
        "quote": "Under its simplifying assumptions, the increased limit factor for limit $H$ over basic limit $B$ is $\\text{ILF}(H) = \\text{LAS}(H)/\\text{LAS}(B)$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Increased Limits",
+      "quote": "$$\n\\begin{aligned}\n& \\text{ILF}(L) = \\frac{E[X \\wedge L]}{E[X \\wedge B]} \\\\\n& \\text{if only severity varies by limit and all} \\\\\n& \\text{underwriting expenses are variable}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
+     }
     },
     {
      "id": "r2",
@@ -1594,10 +1602,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Earned Premium",
-      "quote": "$$\\text{Earned Premium} = \\text{Written Premium} \\times \\frac{\\text{Time in Force in the Period}}{\\text{Policy Term}}$$",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "$$\n\\begin{aligned}\n& \\text{Earned Premium} = \\text{Written Premium} \\\\\n& \\quad \\times \\frac{\\text{Time in Force in the Period}}{\\text{Policy Term}} \\\\\n& \\text{when premium is earned evenly over the term}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
      }
     },
     {
@@ -1610,10 +1618,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Earned Premium",
-      "quote": "When premium is earned evenly over the term, a policy's earned premium in a period is…No premium is earned before coverage begins, whenever it is paid.",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "$$\n\\begin{aligned}\n& \\text{Earned Premium} = \\text{Written Premium} \\\\\n& \\quad \\times \\frac{\\text{Time in Force in the Period}}{\\text{Policy Term}} \\\\\n& \\text{when premium is earned evenly over the term}\n\\end{aligned}\n$$…No premium is earned before coverage begins, whenever it is paid.",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
      }
     }
    ]
@@ -2657,7 +2665,15 @@
        "page": "On-Leveling",
        "quote": "For **annual** policies written uniformly, a rate change effective at time $p$ through year $Y$ earns over a triangle of area $\\tfrac{1}{2}(1-p)^2$ in year $Y$ — so a $7/1$ change affects only $0.125$ of that year's earned premium, and a $1/1$ change affects $0.500$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Parallelogram Method",
+      "quote": "$$\n\\begin{aligned}\n& A_{\\text{new}} = \\tfrac{1}{2}(1 - p)^2 \\\\\n& \\text{for annual policies written evenly,} \\\\\n& \\text{when the change applies to policies} \\\\\n& \\text{written on or after its date}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
+     }
     },
     {
      "id": "r4",
@@ -5677,7 +5693,15 @@
        "page": "Increased Limits",
        "quote": "$$\\text{ILF}(L) = \\frac{E[X \\wedge L]}{E[X \\wedge B]}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Increased Limits",
+      "quote": "$$\n\\begin{aligned}\n& \\text{ILF}(L) = \\frac{E[X \\wedge L]}{E[X \\wedge B]} \\\\\n& \\text{if only severity varies by limit and all} \\\\\n& \\text{underwriting expenses are variable}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
+     }
     },
     {
      "id": "r3",
@@ -6146,10 +6170,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Unallocated Loss Adjustment Expenses ULAE",
-      "quote": "$$\\text{Unpaid ULAE} = \\text{ULAE Ratio} \\times (50\\% \\times \\text{Case Outstanding} + 100\\% \\times \\text{IBNR})$$",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "$$\n\\begin{aligned}\n& \\text{Unpaid ULAE} = \\text{ULAE Ratio} \\\\\n& \\quad \\times (50\\% \\times \\text{Case Outstanding} + 100\\% \\times \\text{IBNR}) \\\\\n& \\text{when half of a claim's ULAE is spent} \\\\\n& \\text{at opening and half at closing}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
      }
     },
     {
@@ -6860,10 +6884,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Permissible Loss Ratio",
-      "quote": "$$\\text{PLR} = 1 - V - Q_T$$",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "$$\\text{PLR} = 1 - V - Q_T \\quad \\text{when all expenses are variable}$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
      }
     },
     {
@@ -9155,10 +9179,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Policy Year",
-      "quote": "$$\\text{PY Earned Premium} = \\sum \\text{Premium} \\times \\text{Fraction of Term Expired}$$",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "$$\n\\begin{aligned}\n& \\text{PY Earned Premium} \\\\\n& \\quad = \\sum \\text{Premium} \\\\\n& \\qquad \\times \\text{Fraction of Term Expired} \\\\\n& \\text{when premium is earned evenly over the term}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
      }
     },
     {
@@ -9226,10 +9250,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Earned Premium",
-      "quote": "$$\\text{Earned Premium} = \\text{Written Premium} \\times \\frac{\\text{Time in Force in the Period}}{\\text{Policy Term}}$$",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "$$\n\\begin{aligned}\n& \\text{Earned Premium} = \\text{Written Premium} \\\\\n& \\quad \\times \\frac{\\text{Time in Force in the Period}}{\\text{Policy Term}} \\\\\n& \\text{when premium is earned evenly over the term}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
      }
     },
     {
@@ -9600,10 +9624,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Actual vs Expected Analysis",
-      "quote": "Linear interpolation assumes the percentage moves evenly between them:…$$p_{\\text{age}} = p_{\\text{earlier}} + \\frac{\\text{age} - \\text{earlier age}}{\\text{later age} - \\text{earlier age}} \\times (p_{\\text{later}} - p_{\\text{earlier}})$$",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "Linear interpolation assumes the percentage moves evenly between them:…$$\n\\begin{aligned}\n& p_{\\text{age}} = p_{\\text{earlier}} \\\\\n& \\quad + \\frac{\\text{age} - \\text{earlier age}}{\\text{later age} - \\text{earlier age}} \\times (p_{\\text{later}} - p_{\\text{earlier}}) \\\\\n& \\text{by linear interpolation}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
      }
     },
     {
@@ -9796,10 +9820,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Unallocated Loss Adjustment Expenses ULAE",
-      "quote": "$$\\text{Unpaid ULAE} = \\text{ULAE Ratio} \\times (50\\% \\times \\text{Case Outstanding} + 100\\% \\times \\text{IBNR})$$",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "$$\n\\begin{aligned}\n& \\text{Unpaid ULAE} = \\text{ULAE Ratio} \\\\\n& \\quad \\times (50\\% \\times \\text{Case Outstanding} + 100\\% \\times \\text{IBNR}) \\\\\n& \\text{when half of a claim's ULAE is spent} \\\\\n& \\text{at opening and half at closing}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
      }
     },
     {
@@ -11308,7 +11332,15 @@
        "page": "Rate Change",
        "quote": "must be **off-balanced** so the two together produce the intended overall effect, not the sum of both."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Considerations for Implementing Rates",
+      "quote": "$$\n\\begin{aligned}\n& \\text{Base Rate}_{\\text{new}} = \\text{Base Rate}_{\\text{current}} \\\\\n& \\quad \\times \\frac{1 + \\text{overall change}}{1 + \\text{change in average rate differential}} \\\\\n& \\text{if no fixed expense fee or other} \\\\\n& \\text{additive premium applies}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
+     }
     },
     {
      "id": "r7",
@@ -13617,10 +13649,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Earned Premium",
-      "quote": "$$\\text{Earned Premium} = \\text{Written Premium} \\times \\frac{\\text{Time in Force in the Period}}{\\text{Policy Term}}$$",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "$$\n\\begin{aligned}\n& \\text{Earned Premium} = \\text{Written Premium} \\\\\n& \\quad \\times \\frac{\\text{Time in Force in the Period}}{\\text{Policy Term}} \\\\\n& \\text{when premium is earned evenly over the term}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
      }
     },
     {
@@ -14608,10 +14640,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Earned Exposure",
-      "quote": "$$\\text{Earned Exposure} = \\text{Written Exposure} \\times \\frac{\\text{Time in Force in the Period}}{\\text{Policy Term}}$$",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "$$\n\\begin{aligned}\n& \\text{Earned Exposure} = \\text{Written Exposure} \\\\\n& \\quad \\times \\frac{\\text{Time in Force in the Period}}{\\text{Policy Term}} \\\\\n& \\text{when exposure is earned evenly over the term}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
      }
     },
     {
@@ -18057,10 +18089,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Permissible Loss Ratio",
-      "quote": "$$\\text{PLR} = 1 - V - Q_T$$",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "$$\\text{PLR} = 1 - V - Q_T \\quad \\text{when all expenses are variable}$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
      }
     },
     {
@@ -18576,7 +18608,15 @@
        "page": "Balancing Back",
        "quote": "$$\\text{OBF} = \\frac{\\sum_i w_i\\, r_i^{\\text{old}}}{\\sum_i w_i\\, r_i^{\\text{new}}}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Considerations for Implementing Rates",
+      "quote": "$$\n\\begin{aligned}\n& \\text{Base Rate}_{\\text{new}} = \\text{Base Rate}_{\\text{current}} \\\\\n& \\quad \\times \\frac{1 + \\text{overall change}}{1 + \\text{change in average rate differential}} \\\\\n& \\text{if no fixed expense fee or other} \\\\\n& \\text{additive premium applies}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
+     }
     }
    ]
   },
@@ -20470,10 +20510,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Unallocated Loss Adjustment Expenses ULAE",
-      "quote": "$$\\text{Unpaid ULAE} = \\text{ULAE Ratio} \\times (50\\% \\times \\text{Case Outstanding} + 100\\% \\times \\text{IBNR})$$",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "$$\n\\begin{aligned}\n& \\text{Unpaid ULAE} = \\text{ULAE Ratio} \\\\\n& \\quad \\times (50\\% \\times \\text{Case Outstanding} + 100\\% \\times \\text{IBNR}) \\\\\n& \\text{when half of a claim's ULAE is spent} \\\\\n& \\text{at opening and half at closing}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
      }
     },
     {
@@ -20520,10 +20560,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Earned Exposure",
-      "quote": "$$\\text{Earned Exposure} = \\text{Written Exposure} \\times \\frac{\\text{Time in Force in the Period}}{\\text{Policy Term}}$$",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "$$\n\\begin{aligned}\n& \\text{Earned Exposure} = \\text{Written Exposure} \\\\\n& \\quad \\times \\frac{\\text{Time in Force in the Period}}{\\text{Policy Term}} \\\\\n& \\text{when exposure is earned evenly over the term}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
      }
     },
     {
@@ -21539,10 +21579,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Earned Exposure",
-      "quote": "$$\\text{Earned Exposure} = \\text{Written Exposure} \\times \\frac{\\text{Time in Force in the Period}}{\\text{Policy Term}}$$",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "$$\n\\begin{aligned}\n& \\text{Earned Exposure} = \\text{Written Exposure} \\\\\n& \\quad \\times \\frac{\\text{Time in Force in the Period}}{\\text{Policy Term}} \\\\\n& \\text{when exposure is earned evenly over the term}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
      }
     },
     {
@@ -21756,7 +21796,15 @@
        "page": "Limited Expected Value",
        "quote": "Under its simplifying assumptions, the increased limit factor for limit $H$ over basic limit $B$ is $\\text{ILF}(H) = \\text{LAS}(H)/\\text{LAS}(B)$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Increased Limits",
+      "quote": "$$\n\\begin{aligned}\n& \\text{ILF}(L) = \\frac{E[X \\wedge L]}{E[X \\wedge B]} \\\\\n& \\text{if only severity varies by limit and all} \\\\\n& \\text{underwriting expenses are variable}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
+     }
     },
     {
      "id": "r3",
@@ -22119,10 +22167,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Coinsurance Rating",
-      "quote": "$$I = \\min\\!\\left(L \\times \\frac{F}{cV},\\; F\\right)$$",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "$$I = \\min\\!\\left(L \\times \\frac{F}{cV},\\; F\\right) \\quad \\text{for } F < cV$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
      }
     },
     {
@@ -24089,10 +24137,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Unallocated Loss Adjustment Expenses ULAE",
-      "quote": "$$\\text{Unpaid ULAE} = \\text{ULAE Ratio} \\times (50\\% \\times \\text{Case Outstanding} + 100\\% \\times \\text{IBNR})$$",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "$$\n\\begin{aligned}\n& \\text{Unpaid ULAE} = \\text{ULAE Ratio} \\\\\n& \\quad \\times (50\\% \\times \\text{Case Outstanding} + 100\\% \\times \\text{IBNR}) \\\\\n& \\text{when half of a claim's ULAE is spent} \\\\\n& \\text{at opening and half at closing}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
      }
     },
     {
@@ -24962,10 +25010,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Permissible Loss Ratio",
-      "quote": "$$\\text{PLR} = 1 - V - Q_T$$",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "$$\\text{PLR} = 1 - V - Q_T \\quad \\text{when all expenses are variable}$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
      }
     },
     {
@@ -25436,7 +25484,15 @@
        "page": "Limited Expected Value",
        "quote": "Exam 5 (Werner & Modlin) writes the limit as $H$ and calls $E[X \\wedge H]$ the **limited average severity** $\\text{LAS}(H)$. Under its simplifying assumptions, the increased limit factor for limit $H$ over basic limit $B$ is $\\text{ILF}(H) = \\text{LAS}(H)/\\text{LAS}(B)$ (see [[Increased Limits]])"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Increased Limits",
+      "quote": "$$\n\\begin{aligned}\n& \\text{ILF}(L) = \\frac{E[X \\wedge L]}{E[X \\wedge B]} \\\\\n& \\text{if only severity varies by limit and all} \\\\\n& \\text{underwriting expenses are variable}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
+     }
     },
     {
      "id": "r2",
@@ -27283,10 +27339,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Unallocated Loss Adjustment Expenses ULAE",
-      "quote": "$$\\text{Unpaid ULAE} = \\text{ULAE Ratio} \\times (50\\% \\times \\text{Case Outstanding} + 100\\% \\times \\text{IBNR})$$",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "$$\n\\begin{aligned}\n& \\text{Unpaid ULAE} = \\text{ULAE Ratio} \\\\\n& \\quad \\times (50\\% \\times \\text{Case Outstanding} + 100\\% \\times \\text{IBNR}) \\\\\n& \\text{when half of a claim's ULAE is spent} \\\\\n& \\text{at opening and half at closing}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
      }
     },
     {
@@ -28907,10 +28963,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Earned Premium",
-      "quote": "$$\\text{Earned Premium} = \\text{Written Premium} \\times \\frac{\\text{Time in Force in the Period}}{\\text{Policy Term}}$$",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "$$\n\\begin{aligned}\n& \\text{Earned Premium} = \\text{Written Premium} \\\\\n& \\quad \\times \\frac{\\text{Time in Force in the Period}}{\\text{Policy Term}} \\\\\n& \\text{when premium is earned evenly over the term}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
      }
     },
     {
@@ -33133,7 +33189,15 @@
        "page": "Limited Expected Value",
        "quote": "Under its simplifying assumptions, the increased limit factor for limit $H$ over basic limit $B$ is $\\text{ILF}(H) = \\text{LAS}(H)/\\text{LAS}(B)$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Increased Limits",
+      "quote": "$$\n\\begin{aligned}\n& \\text{ILF}(L) = \\frac{E[X \\wedge L]}{E[X \\wedge B]} \\\\\n& \\text{if only severity varies by limit and all} \\\\\n& \\text{underwriting expenses are variable}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
+     }
     },
     {
      "id": "r2",
@@ -33728,10 +33792,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Earned Premium",
-      "quote": "$$\\text{Earned Premium} = \\text{Written Premium} \\times \\frac{\\text{Time in Force in the Period}}{\\text{Policy Term}}$$",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "$$\n\\begin{aligned}\n& \\text{Earned Premium} = \\text{Written Premium} \\\\\n& \\quad \\times \\frac{\\text{Time in Force in the Period}}{\\text{Policy Term}} \\\\\n& \\text{when premium is earned evenly over the term}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
      }
     },
     {
@@ -35432,10 +35496,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Unallocated Loss Adjustment Expenses ULAE",
-      "quote": "$$\\text{Unpaid ULAE} = \\text{ULAE Ratio} \\times (50\\% \\times \\text{Case Outstanding} + 100\\% \\times \\text{IBNR})$$",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "$$\n\\begin{aligned}\n& \\text{Unpaid ULAE} = \\text{ULAE Ratio} \\\\\n& \\quad \\times (50\\% \\times \\text{Case Outstanding} + 100\\% \\times \\text{IBNR}) \\\\\n& \\text{when half of a claim's ULAE is spent} \\\\\n& \\text{at opening and half at closing}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
      }
     },
     {
@@ -35637,10 +35701,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Frequency-Severity Method",
-      "quote": "Because it uses only paid claims and closed counts, the technique is unaffected by a change in case reserve adequacy.",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "Because it uses paid claims and claim counts, not case outstanding, the technique is unaffected by a change in case reserve adequacy.",
+      "note": "Re-quoted after the sentence was corrected in run 2027-01-02T03:47Z/4016",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
      }
     },
     {
@@ -37401,7 +37465,15 @@
        "page": "Balancing Back",
        "quote": "$$B_{\\text{new}} = B_{\\text{old}} \\times (1 + \\Delta) \\times \\text{OBF}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Considerations for Implementing Rates",
+      "quote": "$$\n\\begin{aligned}\n& \\text{Base Rate}_{\\text{new}} = \\text{Base Rate}_{\\text{current}} \\\\\n& \\quad \\times \\frac{1 + \\text{overall change}}{1 + \\text{change in average rate differential}} \\\\\n& \\text{if no fixed expense fee or other} \\\\\n& \\text{additive premium applies}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
+     }
     },
     {
      "id": "r7",
@@ -38616,10 +38688,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Earned Premium",
-      "quote": "$$\\text{Earned Premium} = \\text{Written Premium} \\times \\frac{\\text{Time in Force in the Period}}{\\text{Policy Term}}$$",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "$$\n\\begin{aligned}\n& \\text{Earned Premium} = \\text{Written Premium} \\\\\n& \\quad \\times \\frac{\\text{Time in Force in the Period}}{\\text{Policy Term}} \\\\\n& \\text{when premium is earned evenly over the term}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
      }
     },
     {
@@ -40584,10 +40656,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Earned Exposure",
-      "quote": "$$\\text{Earned Exposure} = \\text{Written Exposure} \\times \\frac{\\text{Time in Force in the Period}}{\\text{Policy Term}}$$",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "$$\n\\begin{aligned}\n& \\text{Earned Exposure} = \\text{Written Exposure} \\\\\n& \\quad \\times \\frac{\\text{Time in Force in the Period}}{\\text{Policy Term}} \\\\\n& \\text{when exposure is earned evenly over the term}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
      }
     },
     {
@@ -42036,7 +42108,15 @@
        "page": "Complement of Credibility",
        "quote": "$$\\text{Estimate} = Z \\times \\text{Experience} + (1 - Z) \\times \\text{Complement}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Bühlmann Credibility",
+      "quote": "$$\\text{Credibility Premium} = Z\\bar{X} + (1 - Z)\\mu$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
+     }
     },
     {
      "id": "r4",
@@ -47931,7 +48011,15 @@
        "page": "Increased Limits",
        "quote": "$$\\text{ILF}(L) = \\frac{E[X \\wedge L]}{E[X \\wedge B]}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Increased Limits",
+      "quote": "$$\n\\begin{aligned}\n& \\text{ILF}(L) = \\frac{E[X \\wedge L]}{E[X \\wedge B]} \\\\\n& \\text{if only severity varies by limit and all} \\\\\n& \\text{underwriting expenses are variable}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
+     }
     },
     {
      "id": "r2",
@@ -50788,7 +50876,15 @@
        "page": "On-Leveling",
        "quote": "so a $7/1$ change affects only $0.125$ of that year's earned premium, and a $1/1$ change affects $0.500$."
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Parallelogram Method",
+      "quote": "$$\n\\begin{aligned}\n& A_{\\text{new}} = \\tfrac{1}{2}(1 - p)^2 \\\\\n& \\text{for annual policies written evenly,} \\\\\n& \\text{when the change applies to policies} \\\\\n& \\text{written on or after its date}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
+     }
     },
     {
      "id": "r8",
@@ -51260,10 +51356,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Earned Exposure",
-      "quote": "$$\\text{Earned Exposure} = \\text{Written Exposure} \\times \\frac{\\text{Time in Force in the Period}}{\\text{Policy Term}}$$",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "$$\n\\begin{aligned}\n& \\text{Earned Exposure} = \\text{Written Exposure} \\\\\n& \\quad \\times \\frac{\\text{Time in Force in the Period}}{\\text{Policy Term}} \\\\\n& \\text{when exposure is earned evenly over the term}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
      }
     },
     {
@@ -52044,10 +52140,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Tort Reform",
-      "quote": "$$\\text{Adjusted Claims} = \\text{Claims} \\times (1 - r)$$",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "$$\n\\begin{aligned}\n& \\text{Adjusted Claims} = \\text{Claims} \\times (1 - r) \\\\\n& \\text{for years wholly before the reform}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
      }
     },
     {

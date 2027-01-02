@@ -72,3 +72,14 @@ created: 2026-10-31
 - checks_run: Whole page: kinds of change (pp.44-48), which triangle each channel distorts (pp.96-97, 101-102), effect on every open accident year (p.71), disposal rate (p.206), average case outstanding (p.72), each row of the diagnostic table (pp.68, 71-72, 75), large and small claims (p.284), ALAE payment timing (interview question 14, p.46), paid factors after a settlement speed-up (p.292), expected claims unaffected by case adequacy (p.138). Both examples' direction of bias worked through.
 - sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.4 pp.44-48 (PDF pp.50-54): changes in claims management and the interview questions; Ch.6 pp.68-76 (PDF pp.74-82): paid-to-reported, closed-to-reported, average case outstanding, footnote 29; Ch.7 pp.96-97, 101-102 (PDF pp.102-103, 107-108); Ch.8 p.138 (PDF p.144); Ch.9 p.158 (PDF p.164); Ch.11 p.206 (PDF p.212); Ch.13 pp.283-292 (PDF pp.289-298); Ch.15 p.349 (PDF p.355), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf
 - note: One minor corrected to Friedland p.76. Medium because the examples and the cushioning of reported claims when payments speed up are the page's own reasoning.
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:47Z/4016
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Split paragraph on large and small claims against Friedland p.284 (PDF p.290); changes in handling against p.71 footnote 29 (PDF p.77) and the questions for a claims executive on p.46 (PDF p.52). Claims the tidy did not change stand on the earlier pass of 2027-01-02, run 2027-01-02T03:00Z/6066, and were not re-checked here.
+- sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.4 pp.44-48 (PDF pp.50-54): changes in claims management and the interview questions; Ch.6 pp.68-76 (PDF pp.74-82): paid-to-reported, closed-to-reported, average case outstanding, footnote 29; Ch.7 pp.96-97, 101-102 (PDF pp.102-103, 107-108); Ch.8 p.138 (PDF p.144); Ch.9 p.158 (PDF p.164); Ch.11 p.206 (PDF p.212); Ch.13 pp.283-292 (PDF pp.289-298); Ch.15 p.349 (PDF p.355), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf
+- note: Paragraphs were split with no sentence changed. The other Friedland pages cited were reopened only in part.

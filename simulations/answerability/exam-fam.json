@@ -15586,7 +15586,15 @@
        "page": "Loss Elimination Ratio",
        "quote": "$$\\text{LER}(d) = 1 - e^{-d/\\theta}$$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Loss Elimination Ratio",
+      "quote": "$$\\text{LER}(d) = 1 - e^{-d/\\theta} \\quad \\text{for exponential losses}$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
+     }
     }
    ]
   },
@@ -19969,7 +19977,15 @@
        "page": "Limited Expected Value",
        "quote": "the increased limit factor for limit $H$ over basic limit $B$ is $\\text{ILF}(H) = \\text{LAS}(H)/\\text{LAS}(B)$"
       }
-     ]
+     ],
+     "resolution": {
+      "kind": "taught",
+      "page": "Increased Limits",
+      "quote": "$$\n\\begin{aligned}\n& \\text{ILF}(L) = \\frac{E[X \\wedge L]}{E[X \\wedge B]} \\\\\n& \\text{if only severity varies by limit and all} \\\\\n& \\text{underwriting expenses are variable}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
+     }
     },
     {
      "id": "r2",

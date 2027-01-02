@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a2336afcf68404762f9c3c736333cf3ff0d9b6ddd38d2f6cd37e752786c95bff
+  content_hash: sha256:f3bef0b294d2547a5ab1898cf199db8c1f499329c6f0f1cb5ad5f546b3d480e9
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.7 pp.84-91 (PDF pp.90-97); Ch.9 p.156 (PDF p.162); Ch.11 pp.196-199 (PDF pp.202-205): half-year collision example and seasonality, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
     - "Venter, Testing the Assumptions of Age-to-Age Factors (PCAS 1998), pp.809-811 (PDF pp.3-5), pp.830-832 (PDF pp.24-26), sha256:58523222aa33f1b8c82455818e8c2da1b8f24aee7d83badf8c88d2f71a638dcb — https://www.casact.org/sites/default/files/database/proceed_proceed98_980807.pdf"
@@ -64,7 +64,9 @@ Friedland lists what actuaries look for in the factors before selecting:
 4. **Changes in patterns** that suggest a change in operations or environment.
 5. **Applicability** of the history to the future development.
 
-A trend or shift in the recent factors of a column is a signal, not noise, and an all-year average blends two regimes and fits neither. The latest years are then selected, provided the change can be explained and is expected to last. A factor high along a **diagonal** rather than down a column is a calendar year effect, which is fixed by restating the triangle, such as by [[Berquist-Sherman Method|Berquist-Sherman]], not by averaging. An anomalous [[Large Loss|large loss]] is removed from the triangle before the factors are computed. When the insurer's own data are thin, benchmark factors from similar lines or the industry are used, with caution about differences in claims practices, coverage and mix.
+A trend or shift in the recent factors of a column is a signal, not noise, and an all-year average blends two regimes and fits neither. The latest years are then selected, provided the change can be explained and is expected to last.
+
+A factor high along a **diagonal** rather than down a column is a calendar year effect, which is fixed by restating the triangle, such as by [[Berquist-Sherman Method|Berquist-Sherman]], not by averaging. An anomalous [[Large Loss|large loss]] is removed from the triangle before the factors are computed. When the insurer's own data are thin, benchmark factors from similar lines or the industry are used, with caution about differences in claims practices, coverage and mix.
 
 > [!example]- Which average should be selected? {Example}
 > A liability triangle's 12-24 factors for accident years 2018 to 2023 are 1.42, 1.45, 1.38, 1.61, 1.63 and 1.66, on 12-month claims ($000s) of 4,100, 4,300, 900, 4,800, 5,200 and 5,600. Accident year 2020 was a partial year after a book transfer.
@@ -86,8 +88,12 @@ Age-to-age factors need not be above 1.000. Salvage and subrogation recoveries, 
 
 ## Seasonality
 
-With accident periods shorter than a year, factors can differ with the part of the year a period covers. In Friedland's private passenger collision example, accident half-years ending in December close fewer of their claims by six months than those ending in June. An average across all periods blends two patterns. Each season's factor is then the average of the factors of that season's accident periods, applied to the periods of that season. Each accident period is projected to ultimate from its own latest value. An accident year's ultimate is the sum of the projected ultimates of the periods within it.
+With accident periods shorter than a year, factors can differ with the part of the year a period covers. In Friedland's private passenger collision example, accident half-years ending in December close fewer of their claims by six months than those ending in June. An average across all periods blends two patterns. Each season's factor is then the average of the factors of that season's accident periods, applied to the periods of that season.
+
+Each accident period is projected to ultimate from its own latest value. An accident year's ultimate is the sum of the projected ultimates of the periods within it.
 
 ## Age-to-age factors in Mack's model (Exam 7)
 
-Mack's chain ladder model makes the selected factor the weighted average of the individual factors that has the least variance, given the variance of the next value. If the variance of the next incremental loss is proportional to the losses to date, the factor is the volume-weighted average. If it is proportional to their square, the factor is the simple average. A weighted average factor is simple, uses the company's own data and can weight recent years more, but it is sensitive to outlying factors. A fitted growth curve smooths them, but because it always increases it cannot reflect downward development.
+Mack's chain ladder model makes the selected factor the weighted average of the individual factors that has the least variance, given the variance of the next value. If the variance of the next incremental loss is proportional to the losses to date, the factor is the volume-weighted average. If it is proportional to their square, the factor is the simple average.
+
+A weighted average factor is simple, uses the company's own data and can weight recent years more, but it is sensitive to outlying factors. A fitted growth curve smooths them, but because it always increases it cannot reflect downward development.

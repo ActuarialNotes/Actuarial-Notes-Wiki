@@ -107,3 +107,38 @@ created: 2026-09-12
 - checks_run: Definition and the fundamental insurance equation compared with Ch.1 p.5 and Ch.7 pp.125 and 138; one minus the combined ratio with Ch.8 p.144; profit by class with the column formula of Tables 13.1-13.3, and the fixed number of risks with pp.243-244; policyholder-supplied funds, income on capital, and the long and short-tailed examples with Ch.7 p.138; net of reinsurance with p.137. Recomputed: $200,000, 2.0%, 98.0%; +$120,000 and -$120,000, total $0; 8% - 3% = 5%.
 - sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.7 pp.125, 137-138 (PDF pp.137, 149-150), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.1 pp.5, 10 (PDF pp.17, 22), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.8 p.144 (PDF p.156), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.13 pp.242-244 (PDF pp.254-256), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.3 p.43 (PDF p.55), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf
 - note: Whole page re-read after its rewrite; nothing wrong found. Werner & Modlin do not mention a ceding commission, which the page nets from expenses. Medium: the examples are the page's own.
+
+## [F-004] Profit by class is limited to rates with no expenses or profit provision
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:47Z/4016
+- date: 2027-01-02
+- severity: minor
+- status: open
+- locus: Underwriting profit by class, formula box and the sentence above it
+- claim: The profit by class formula holds with no expenses or profit provision in the rates.
+- evidence: Werner & Modlin, Ch.13 pp.242-243 (PDF pp.254-255), use the same formula in Table 13.1 on rates that do hold both: 'this average rate reflects a target profit provision of 5.2%', and the cost taken off each rate is 'Projected Losses & Expenses per Risk'. (1,050 - 900) x 50,000 + (1,050 - 1,000) x 1,000,000 = 57,500,000, the table's total. What the formula needs is an expected cost that includes expenses.
+- source_rank: 2
+- proposed_action: Take the condition out of the box and the sentence above it, and describe the expected cost as the projected losses and expenses per risk.
+- applied: true
+- fingerprint: 0e68b01df512
+
+## [F-004/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:47Z/4016
+- date: 2027-01-02
+- resolves: F-004
+- status: resolved
+- note: Took the condition out of both places and added 'the projected losses and expenses per risk' to the expected cost, the table's own words.
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:47Z/4016
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: The profit by class formula compared with Werner & Modlin Ch.13 pp.242-244, Tables 13.1-13.3: profit = (current rate per risk - projected losses and expenses per risk) x risks, on rates holding a 5.2% target profit provision. Recomputed Table 13.1, 50,000 x 150 + 1,000,000 x 50 = 57,500,000, and the page's +120,000 and -120,000. The definition with Ch.7 p.138, and one minus the combined ratio with Ch.8 p.144. Claims and examples that did not change stand on the earlier pass today, run 2027-01-02T02:21Z/1a50 and were not checked again.
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.7 pp.125, 137-138 (PDF pp.137, 149-150), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.1 pp.5, 10 (PDF pp.17, 22), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.8 p.144 (PDF p.156), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.13 pp.242-244 (PDF pp.254-256), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.3 p.43 (PDF p.55), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf
+- note: Re-check after a tidy. One minor issue found and fixed (F-004). Ch.1 and Ch.3 were not reopened.

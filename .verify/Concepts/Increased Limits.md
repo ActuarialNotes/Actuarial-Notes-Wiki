@@ -142,3 +142,38 @@ created: 2026-09-13
 - checks_run: Indicated factor and its four assumptions against Werner p.193; basic and increased limits p.192; capped and censored data pp.194-197 and Tables 11.3-11.6; trend, development and truncation p.197; fitted curves, mixed exponential and GLMs p.198; the survival function form, broader experience, trend by layer, expense terms and risk load against Palmer. Recomputed: 77,046, 122,696 and 1.59; 1,080, 80 and 200; 132,876,901/2,981 = 44,575, 121,621 and 1.579; exponential 43,233, 49,663 and 1.149; marginal costs 0.00200, 0.00060 and 0.00060.
 - sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.11 pp.192-198 (PDF pp.204-210), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Palmer, Increased Limits Ratemaking for Liability Insurance (CAS study note, 2006), PDF pp.2-4, 13-14, 18, 26-28, sha256:44fcc71dbf33647fd07be04e515239989907eb894fc8df5fb18b541ebe301cf7 — https://www.casact.org/sites/default/files/database/studynotes_palmer.pdf
 - note: No issues found. The consistency test is not stated in either reading; it follows from Palmer's integral of the survival function, which the page shows. Medium for that and for the page's own examples. Bahnemann, cited by one earlier check for a link, was not reopened.
+
+## [F-005] The factor formula carries a four-line condition
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:47Z/4016
+- date: 2027-01-02
+- severity: nit
+- status: open
+- locus: Opening formula, condition under the increased limits factor
+- claim: The formula lists every assumption behind the factor, which the sentence before it already states.
+- evidence: Werner & Modlin Ch.11 p.193 (PDF p.205) gets from the ratio of losses to LAS(H)/LAS(B) by assuming that all underwriting expenses are variable, that the variable expense and profit provisions do not vary by limit, that frequency and severity are independent, and that frequency is the same whatever limit is chosen. With variable expenses, what is left to differ by limit is severity. The sentence before the formula keeps all four assumptions.
+- source_rank: 2
+- proposed_action: Shorten the condition to: if only severity varies by limit and all underwriting expenses are variable.
+- applied: true
+- fingerprint: 90ae6435db6b
+
+## [F-005/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:47Z/4016
+- date: 2027-01-02
+- resolves: F-005
+- status: resolved
+- note: The condition is now two lines. The full list of assumptions stays in the sentence before the formula.
+
+## [C-005] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:47Z/4016
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: The condition on the opening formula and the four assumptions before it, against Werner & Modlin p.193 (PDF p.205). Limited average severity and the 1.59 example source against pp.193-194.
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.11 pp.192-198 (PDF pp.204-210), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Palmer, Increased Limits Ratemaking for Liability Insurance (CAS study note, 2006), PDF pp.2-4, 13-14, 18, 26-28, sha256:44fcc71dbf33647fd07be04e515239989907eb894fc8df5fb18b541ebe301cf7 — https://www.casact.org/sites/default/files/database/studynotes_palmer.pdf
+- note: Claims that did not change rest on the check of run 2027-01-02T02:21Z/1a50. One nit fixed (F-005). Palmer was not reopened.

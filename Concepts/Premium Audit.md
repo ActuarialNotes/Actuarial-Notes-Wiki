@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:ddeae3a334a682e8d78fc1b08885e0228282935d334250bd8afdedcd9815f4a1
+  content_hash: sha256:3cc6203d0ba925950531817cd82aa818dca27fc196f229d963a7285ccdeb4f6d
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.4 pp.51-52 (PDF pp.63-64); Ch.5 pp.65, 80-82 (PDF pp.77, 92-94); Ch.15 p.303 (PDF p.315), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "CAS Exam 5 Fall 2014, Q2, paper p.2 and sample answers (PDF pp.5, 35-36), sha256:abffb72eed3ed01ca6b60fdafd8717a26af71d185c07a0eaf23ea739816e0bb7 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_f14-5.pdf"
@@ -40,7 +40,9 @@ A positive adjustment is billed as **additional premium**, and a negative one is
 
 The premium charged at inception is an estimate, and the exposures and classifications behind it change during the policy. The audit compares the actual exposures and classifications with the estimate to fix the final premium, which can go down as well as up, and it checks that each employee's duties are assigned to the right classification. Payroll for duties in another class is moved to that class and charged at its rate.
 
-An audit may be physical, at the insured's premises, or virtual, by telephone, mail or online. The records reviewed include payroll records, federal reports of employee income, state reemployment tax forms, cash disbursement journals and other accounting records, certificates of insurance for subcontractors, and independent contractor documents. Florida's workers compensation rule, for example, requires a physical audit every year for a voluntary market policy with an estimated annual premium of \$10,000 or more, allows a mail or physical audit below that, and requires a physical audit for new business with construction classifications. An insured that does not cooperate with an audit can face an audit noncompliance charge, which varies by state.
+An audit may be physical, at the insured's premises, or virtual, by telephone, mail or online. The records reviewed include payroll records, federal reports of employee income, state reemployment tax forms, cash disbursement journals and other accounting records, certificates of insurance for subcontractors, and independent contractor documents.
+
+Florida's workers compensation rule, for example, requires a physical audit every year for a voluntary market policy with an estimated annual premium of \$10,000 or more, allows a mail or physical audit below that, and requires a physical audit for new business with construction classifications. An insured that does not cooperate with an audit can face an audit noncompliance charge, which varies by state.
 
 > [!example]- An employer's deposit premium was set on an estimated payroll of $\$1{,}500{,}000$, all in a clerical class at $\$0.50$ per $\$100$. At audit the payroll is $\$1{,}600{,}000$, of which $\$400{,}000$ is for employees doing field installation, a class rated at $\$6.00$ per $\$100$. What is the adjustment? {Example}
 > - The deposit premium is $(1{,}500{,}000/100) \times 0.50 = \$7{,}500$.

@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:f73fd3b5f836fe87c5b143abb4816fd674370f7247921b73735cfa26f41c9038
+  content_hash: sha256:e12b847f92307923c1f997aaecbc90624854bd8d6a8c7944320e9a9563a77aa1
   sources:
     - "Patrik, Reinsurance, Ch.7 of Foundations of Casualty Actuarial Science (4th ed., CAS 2001), printed pp.451-458 (PDF pp.109-116): Stanard-Bühlmann method, Formula 7.64, Table 7.65, credibility IBNR Formula 7.66, sha256:26f2fc8441b1a2f8b335a9bfc9e20f0c742fa340c4b7f6eff93376c3c340cf06 — https://www.casact.org/sites/default/files/database/studynotes_ch7.pdf"
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.10 pp.174-179, 183 (PDF pp.180-185, 189): expected claim ratio from reported claims, used-up premium, thin data, on-level and trend, claim ratios restated to each year, scenarios 2-3, product mix; Ch.15 p.349 (PDF p.355), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
@@ -44,7 +44,9 @@ The total IBNR is the sum over the accident years. With paid claims and the paid
 
 ## Adjusting claims and premium to a common level
 
-One ratio is applied to every year, so the claims and premium of all years must be on a common level first. The premium is brought to the current rate level ([[On Level Premium|on-level premium]]), and the reported claims are trended to a common cost level and adjusted for tort reform or benefit changes. The ratio derived from them is then restated to each year's own rate, cost and legal level before it multiplies that year's premium. For a year whose premium has on-level factor $\text{OLF}$ and whose claims are trended $n$ years to the common level, the expected claim ratio at the year's own level is
+One ratio is applied to every year, so the claims and premium of all years must be on a common level first. The premium is brought to the current rate level ([[On Level Premium|on-level premium]]), and the reported claims are trended to a common cost level and adjusted for tort reform or benefit changes.
+
+The ratio derived from the adjusted claims and premium is then restated to each year's own rate, cost and legal level before it multiplies that year's premium. For a year whose premium has on-level factor $\text{OLF}$ and whose claims are trended $n$ years to the common level, the expected claim ratio at the year's own level is
 
 > $$\text{Year's Claim Ratio} = \frac{\text{Expected Claim Ratio} \times \text{OLF}}{(1 + t)^n \times \text{Reform Factor}}$$
 
@@ -80,9 +82,13 @@ The key assumption is that unreported claims will develop based on expected clai
 
 ## The Cape Cod method in Exam 7
 
-In Clark's growth-curve model, the Cape Cod method uses the expected percent of ultimate reported by age $x$, $G(x)$, in place of $1/\text{CDF}$. The expected loss ratio is the total claims to date over the total of each year's on-level premium times $G(x)$, and each year's reserve is that ratio times its premium times $1 - G(x)$, or $G(T) - G(x)$ when the curve is truncated at age $T$. It has fewer parameters than Clark's LDF method, one expected loss ratio for all years in place of an ultimate for each year. Several treaties can be combined by pooling their premiums, used-up premiums and reported claims into one ratio.
+In Clark's growth-curve model, the Cape Cod method uses the expected percent of ultimate reported by age $x$, $G(x)$, in place of $1/\text{CDF}$. The expected loss ratio is the total claims to date over the total of each year's on-level premium times $G(x)$, and each year's reserve is that ratio times its premium times $1 - G(x)$, or $G(T) - G(x)$ when the curve is truncated at age $T$.
 
-In Patrik's chapter, the premium is each treaty year's earned risk pure premium: the premium net of commissions, brokerage and internal expenses, adjusted to remove rate-level differences between years. As long as those adjustments are reasonably accurate, Stanard-Bühlmann gives more accurate estimates than the chain ladder for the recent, immature years and overall. When those adjustments are not fully trusted, the chain ladder and Stanard-Bühlmann IBNRs are credibility weighted. The weight on the chain ladder is $Z = \text{CF} \times \text{Rlag}$, a credibility factor $0 \le \text{CF} \le 1$ times the year's percent reported, so green years lean on Stanard-Bühlmann and older years on the chain ladder. Each year's IBNR is then $Z$ times its chain ladder IBNR plus $1 - Z$ times its Stanard-Bühlmann IBNR.
+The Cape Cod method has fewer parameters than Clark's LDF method, one expected loss ratio for all years in place of an ultimate for each year. Several treaties can be combined by pooling their premiums, used-up premiums and reported claims into one ratio.
+
+In Patrik's chapter, the premium is each treaty year's earned risk pure premium: the premium net of commissions, brokerage and internal expenses, adjusted to remove rate-level differences between years. As long as those adjustments are reasonably accurate, Stanard-Bühlmann gives more accurate estimates than the chain ladder for the recent, immature years and overall.
+
+When those premium adjustments are not fully trusted, the chain ladder and Stanard-Bühlmann IBNRs are credibility weighted. The weight on the chain ladder is $Z = \text{CF} \times \text{Rlag}$, a credibility factor $0 \le \text{CF} \le 1$ times the year's percent reported, so green years lean on Stanard-Bühlmann and older years on the chain ladder. Each year's IBNR is then $Z$ times its chain ladder IBNR plus $1 - Z$ times its Stanard-Bühlmann IBNR.
 
 > [!trap] Developing the claims in the ratio
 > The numerator is reported claims, not ultimate claims. Developing each year's claims and dividing by the full premium weights the years by premium instead of by used-up premium. In the three-year example, total developed claims over total premium give $20{,}010/31{,}500 = 63.5\%$ in place of 64.2%, because the immature year now counts with its full premium.

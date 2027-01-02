@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:3fdd68c27d53a42588f37b385a7d95b235445f26af506b415dac4120c8a3475d
+  content_hash: sha256:5ba5e155411c40856a607ca4ac7122e3869db3fd7d15b4e871f46996a8e8b371
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.9 pp.151-168 (PDF pp.163-180); Ch.10 pp.171-172 (PDF pp.183-184), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Actuarial Standards Board, ASOP No. 12, Risk Classification (for All Practice Areas), Doc. No. 132 (Dec. 2005), §3.2.1-3.2.7, §3.3.1-3.3.4 pp.3-5 (PDF pp.9-11); Appendix 1 p.8 (PDF p.14), sha256:7d4f2631a589bac24cf34b1f622e95aa7bfa979aaca96de27c651099c0b12dc7 — https://www.actuarialstandardsboard.org/wp-content/uploads/2014/02/asop012_132.pdf"
@@ -78,7 +78,13 @@ In the pure premium approach, each level's pure premium is first divided by the 
 
 In the loss ratio approach, each level's loss ratio, on premium at current rate level, divided by the loss ratio of all levels combined is the indicated change to its current relativity, so the indicated relativity, before it is divided by the base level's, is
 
-> $$\text{Indicated Relativity}_i = \text{Current Relativity}_i \times \frac{\text{Loss Ratio}_i}{\text{Loss Ratio}_{\text{total}}}$$
+> $$
+> \begin{aligned}
+> & \text{Indicated Relativity}_i = \text{Current Relativity}_i \\
+> & \quad \times \frac{\text{Loss Ratio}_i}{\text{Loss Ratio}_{\text{total}}} \\
+> & \text{before it is divided by that of the base level}
+> \end{aligned}
+> $$
 
 The loss ratio method for relativities has an advantage over the pure premium method: because its denominator is premium, it is already adjusted for the *other* rating variables in force, so it measures the residual effect.
 

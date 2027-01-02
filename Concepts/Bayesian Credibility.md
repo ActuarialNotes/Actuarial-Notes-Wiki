@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:3c22e1951c243072f9aec3d9498b26f1331161ab2d8550f61c046ab29d13cef2
+  content_hash: sha256:c58d68b705fefdd68fc16a1fc6e07ca3a6d22b27a5f1d2e9f044c03a73415fc7
   sources:
     - "Frees et al., Loss Data Analytics (open text), Ch. 9 Experience Rating Using Credibility Theory, §§9.3, 9.5.1–9.5.3, sha256:35a840449990c8fda61687ebde4646508b6296ffac3daba18f0181eb2511fa36 — https://openacttexts.github.io/Loss-Data-Analytics/ChapCredibility.html"
     - "Frees et al., Loss Data Analytics (open text), Ch. 4, §§4.4.3.1 and 4.4.4, sha256:c5fe1ff26cec4dee6f8bcc285b75c840202c947246f7b5d5598f9b837ccad021 — https://openacttexts.github.io/Loss-Data-Analytics/ChapModelSelection.html"
@@ -43,7 +43,13 @@ The two coincide when the Bayesian premium is itself linear in the observations,
 
 When the likelihood is in the **linear exponential family** and the prior is its **[[Conjugate Prior|conjugate prior]]**, the posterior mean is a linear credibility formula:
 
-> $$E[\mu(\Theta) \mid \mathbf{X}] = Z\bar{X} + (1 - Z)\mu$$
+> $$
+> \begin{aligned}
+> & E[\mu(\Theta) \mid \mathbf{X}] = Z\bar{X} + (1 - Z)\mu \\
+> & \text{for a linear exponential family likelihood} \\
+> & \text{and its conjugate prior}
+> \end{aligned}
+> $$
 
 - $\mu = E[\mu(\Theta)]$ is the prior mean of the hypothetical mean.
 - $Z = n/(n + k)$, with $k$ the Bühlmann credibility parameter.

@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:10f5eb35a811c1a04b2db76fadead6c15b7814593d748cb1aa792e5f3c4eddd7
+  content_hash: sha256:f22b40aa20be523564a337cdf545f722d873bbbe32f158c2596693285568d4a7
   sources:
     - "NAIC, Accounting Practices and Procedures Manual, as of March 2025, Part 1 (Indiana DOI copy), SSAP No. 55 ¶4, 6.a-c, 11, 13 (PDF pp.362-363, 367); SSAP No. 62R ¶31 (PDF pp.441-442), sha256:a29e7223b53854eff1beb79c3fd6a969c54529d2dacc74510ea122a5c7b4ad13 — https://www.in.gov/idoi/files/INDAP25-Pt-1.pdf"
     - "Odomirok, McFarlane, Kennedy & Brenden, Financial Reporting Through the Lens of a Property/Casualty Actuary (CAS, 2014), Ch.2 p.11 (PDF p.12); Ch.22 p.305 (PDF p.306), sha256:eee4cf26c25cc24d4802029ecc44bbc9b419f2bfa9d1859e6e808884a0ec04e6 — https://www.casact.org/sites/default/files/database/studynotes_odomirok-etal_financial-reportingv4.pdf"
@@ -77,7 +77,9 @@ Gross, ceded and net unpaid claims are each ultimate claims minus paid claims on
 
 ## Statutory accounting for unpaid claims
 
-In a U.S. insurer's statutory statements, losses and LAE are recognized as expenses when the covered event occurs, which for a claims-made policy is the reporting of the incident to the insurer, and a liability is set up for what is unpaid: reported losses, IBNR (including bulk provisions for deficiencies in case reserves) and LAE. This is SSAP No. 55. The liability is based on the estimated ultimate cost of settling the claims, including inflation, and it is not discounted unless a specific SSAP allows it. Reserves recoverable from reinsurers are netted against the gross liability (SSAP No. 62R), so the statutory balance sheet shows unpaid claims net of reinsurance.
+In a U.S. insurer's statutory statements, losses and LAE are recognized as expenses when the covered event occurs, which for a claims-made policy is the reporting of the incident to the insurer, and a liability is set up for what is unpaid: reported losses, IBNR (including bulk provisions for deficiencies in case reserves) and LAE. This is SSAP No. 55.
+
+The liability is based on the estimated ultimate cost of settling the claims, including inflation, and it is not discounted unless a specific SSAP allows it. Reserves recoverable from reinsurers are netted against the gross liability (SSAP No. 62R), so the statutory balance sheet shows unpaid claims net of reinsurance.
 
 > [!trap] Recognizing an occurrence loss only when it is reported
 > Under an occurrence policy the loss is recognized when the event occurs, even if no one has reported it yet (IBNR). Only for claims-made coverage is the report the covered event.

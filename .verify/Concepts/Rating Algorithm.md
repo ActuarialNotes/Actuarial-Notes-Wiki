@@ -71,3 +71,14 @@ created: 2026-09-13
 - checks_run: Definition, place in the rating manual and the four instructions against Werner pp.13-16; base risk p.14; multipliers and addends p.15; the formula's shape against the workers compensation algorithm p.32 (relativities and credits, then the expense constant, then the minimum); multiplicative GLM output Ch.10 p.176. Recomputed: 540.00, 565.00, 508.50 and 511.00, difference 2.50; 11.8%, 396.76, 2,348,000, 2,558,800 and +9.0%.
 - sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.2 pp.13-16, 28, 31-32 (PDF pp.25-28, 40, 43-44); Ch.10 p.176 (PDF p.188), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf
 - note: Two small issues found and fixed (F-001, F-002). Medium: the general formula, the advice on re-rating, and the remarks on renewal capping and system limits are the page's own, as are the examples. Werner pp.27 and 31, cited before, give further examples of the same kind; p.27 was not reopened.
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:47Z/4016
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Only a paragraph split. Multipliers and addends, and the explicit instructions, compared with Werner & Modlin Ch.2 p.15; an expense constant added after the multiplicative factors with p.32; multiplicative GLM output with Ch.10 p.176. Claims and examples that did not change stand on the earlier pass today, run 2027-01-02T02:21Z/1a50 and were not checked again.
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.2 pp.13-16, 28, 31-32 (PDF pp.25-28, 40, 43-44); Ch.10 p.176 (PDF p.188), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf
+- note: Re-check after a split; nothing lost. Ch.2 pp.13-14, 16, 28 and 31 were not reopened.

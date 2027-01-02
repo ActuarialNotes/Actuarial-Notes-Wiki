@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:6d4bab635931181f1266f20fa44ab8ef1a89643be3836bb1436227609dd705a8
+  content_hash: sha256:f1639f9aeb961a4d240f0f3782fa64bf5c060db5cb223704a0e38006d948587c
   sources:
     - "ASOP No. 23, Data Quality (ASB, Doc. No. 185, Dec. 2016), §§2.1-2.6, 3.1-3.8, 4.1, PDF pp.6-12, sha256:784c57a1379b189b234452dc7fe18d391ae86e7f5fb8815d14d35400eb3e7bdf — https://www.actuarialstandardsboard.org/wp-content/uploads/2017/01/asop023_185.pdf"
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 30, 2010), Ch.3 pp.37-38 (PDF 43-44), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
@@ -50,7 +50,11 @@ Reconciliation compares control totals of the data, such as premium, exposures, 
 
 ## Using imperfect data
 
-Data with defects can still be used. Questionable values are investigated before they are changed or excluded, especially if they are material, because a questionable value is not always an incorrect one. A value that cannot be corrected is set to missing rather than deleting its whole record, which would discard the record's other information. A missing or disguised-missing value is handled explicitly, for example with an "unknown" level or a missing-value flag. A spike of records at one round or extreme value, such as 0, 99 or 999, out of line with the rest of a smooth distribution, is a typical sign of a placeholder code. If the data are so inadequate that no adjustment works, the actuary obtains other data, performs only the parts of the assignment the data support, with the principal's consent, or declines it.
+Data with defects can still be used. Questionable values are investigated before they are changed or excluded, especially if they are material, because a questionable value is not always an incorrect one. A value that cannot be corrected is set to missing rather than deleting its whole record, which would discard the record's other information.
+
+A missing or disguised-missing value is handled explicitly, for example with an "unknown" level or a missing-value flag. A spike of records at one round or extreme value, such as 0, 99 or 999, out of line with the rest of a smooth distribution, is a typical sign of a placeholder code.
+
+If the data are so inadequate that no adjustment works, the actuary obtains other data, performs only the parts of the assignment the data support, with the principal's consent, or declines it.
 
 > [!trap] Requiring an audit of the data
 > ASOP No. 23 asks for a review, not an audit. An answer that has the actuary audit the source data overstates the standard. What it does require is that the actuary disclose whether the data were reviewed, the reason if they were not, and the data's limitations.

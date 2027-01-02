@@ -4,11 +4,12 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:d92d0505e3bd6ba5856117437781737aeabd3ffa460fa2d148c04a8e87b16886
+  content_hash: sha256:bd359b1706b60549887949c4b43bb2b8cc467a83750b4399eb2df75ebb631b7d
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.4 pp.44-50 (PDF pp.50-56); Ch.5 pp.55-56 (PDF pp.61-62) incremental paid triangle by calendar period; Ch.7 pp.95-105 (PDF pp.101-111) assumptions, scenarios and product mix; Ch.8 pp.133, 137-138 (PDF pp.139, 143-144); Ch.9 pp.152, 158-160 (PDF pp.158, 164-166); Ch.10 pp.176, 178-179 (PDF pp.182, 184-185); Ch.11 pp.204, 209-210 (PDF pp.210, 215-216); Ch.13 pp.283-284, 292 (PDF pp.289-290, 298); Ch.14 pp.331-332 (PDF pp.337-338); Ch.15 p.349 (PDF p.355), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
     - "CAS Exam 5 Spring 2017 — sample answers and examiner's report, Q23 part a, pp.88-89, sha256:f42f48b0e1bec884aba2e4c0eca91ee2b95b3f5cc6fd7f02de78086899f9e0c6 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_sp17-5.pdf"
     - "CAS Exam 5 Fall 2015 — sample answers and examiner's report, Q22 part b, p.85, sha256:a3367c88f08abf0726c14d2034c8772c03594cbcf07494b93b35b6433dbca42c — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_f15-5.pdf"
+    - "CAS Exam 5 Fall 2019, sample answers and examiner's report, Q23, pp.84-85, sha256:51609658f7f72676944585c38f8eb3bbb52fcdafc58070de5524051435100df0 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_f19-5.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Changing Conditions.md
@@ -37,7 +38,9 @@ Friedland runs each technique, unadjusted, through all of these changes except f
 | Paid Bornhuetter-Ferguson | Understates, more than reported BF | None | Overstates | Understates |
 | Reported Cape Cod | Understates, less than BF | Overstates, more than reported BF | None | Understates |
 
-The [[Expected Loss Method|expected claims technique]] responds to a rising claim ratio only if the actuary raises the expected claim ratio, and the [[Bornhuetter-Ferguson Method|Bornhuetter-Ferguson technique]] inherits that weakness. Under case strengthening the reported development technique multiplies a higher reported diagonal by higher development factors, while reported BF applies its higher factors only to unchanged expected claims. The [[Cape Cod Method|Cape Cod technique]] derives its expected claim ratio from reported claims, so case strengthening raises both its ratio and its factors. A shift toward a faster-developing segment does the reverse of the last column: factors built on the older, slower mix are too high, and the techniques that use them overstate.
+The [[Expected Loss Method|expected claims technique]] responds to a rising claim ratio only if the actuary raises the expected claim ratio, and the [[Bornhuetter-Ferguson Method|Bornhuetter-Ferguson technique]] inherits that weakness. Under case strengthening the reported development technique multiplies a higher reported diagonal by higher development factors, while reported BF applies its higher factors only to unchanged expected claims.
+
+The [[Cape Cod Method|Cape Cod technique]] derives its expected claim ratio from reported claims, so case strengthening raises both its ratio and its factors. A shift toward a faster-developing segment does the reverse of the last column: factors built on the older, slower mix are too high, and the techniques that use them overstate.
 
 > [!example]- A stable auto book develops each accident year to $\$10{,}000{,}000$. Historically $50\%$ of ultimate is reported and $30\%$ paid at $12$ months. This year case reserves were strengthened by $40\%$, so the latest year shows $\$3{,}000{,}000$ paid and $\$2{,}800{,}000$ of case outstanding at $12$ months. With an a priori of $\$10{,}000{,}000$, what do reported and paid development and reported and paid BF estimate? {Example}
 > - The reported CDF is $1/0.50 = 2.000$, and the paid CDF is $1/0.30$.
@@ -49,7 +52,9 @@ The [[Expected Loss Method|expected claims technique]] responds to a rising clai
 
 ## Diagnosing a change from the estimates
 
-A gap between the paid and the reported estimates signals that case reserves or settlement differ from history. Reported estimates above paid ones point to stronger case reserves or slower settlement, and paid estimates above reported ones to faster settlement or weaker case reserves. The [[Data Diagnostic Analysis|diagnostics]] decide which: average case outstanding, the ratio of closed to reported claim counts and the ratio of paid to reported claims. When an accident year's estimates shift from one evaluation to the next, the actuary asks management what has changed, such as case reserving, the speed of settlement or the handling of large claims.
+A gap between the paid and the reported estimates signals that case reserves or settlement differ from history. Reported estimates above paid ones point to stronger case reserves or slower settlement, and paid estimates above reported ones to faster settlement or weaker case reserves.
+
+The [[Data Diagnostic Analysis|diagnostics]] decide which change it is: average case outstanding, the ratio of closed to reported claim counts and the ratio of paid to reported claims. When an accident year's estimates shift from one evaluation to the next, the actuary asks management what has changed, such as case reserving, the speed of settlement or the handling of large claims.
 
 Reported claims above expectation at a constant claim frequency, with no large or catastrophe claims and no change in case adequacy or claims handling, point to a higher severity (a shift in the mix of business, a legal change), more exposure, lower deductibles or more claims retained under the reinsurance.
 
@@ -77,7 +82,11 @@ Berquist and Sherman respond by selecting and rearranging the data or by adjusti
 3. **Adjust the data**: the [[Berquist-Sherman Method|Berquist-Sherman]] adjustments for case adequacy and settlement rate, and restating history to the current retention, deductible or benefit level.
 4. **Adjust the a priori**: put the expected claim ratio on current [[Rate Level Change|rate level]], trend and legal environment.
 
-After a change in reinsurance terms, the actuary estimates ultimate claims on gross data and applies the new contract, or restates the prior years' net data to the new terms. A change in the per-occurrence retention or limit changes the layer of loss in the data, so mixing retentions in one triangle distorts its age-to-age factors. A legal change that lowers severity on open claims makes historical development factors too high, so the development technique overstates. The Bornhuetter-Ferguson technique uses the same reporting and payment patterns, so its percentage unreported is distorted too. One that raises severity makes it understate, and the development technique recognizes the change only as it emerges in the claims. A change in severity that applies to payments made after a date is restated on the incremental paid triangle, since each incremental cell was paid in one calendar period. The incremental payments made before the date are restated to the new level, and the triangle is cumulated again before factors are selected.
+After a change in reinsurance terms, the actuary estimates ultimate claims on gross data and applies the new contract, or restates the prior years' net data to the new terms. A change in the per-occurrence retention or limit changes the layer of loss in the data, so mixing retentions in one triangle distorts its age-to-age factors.
+
+A legal change that lowers severity on open claims makes historical development factors too high, so the development technique overstates. The Bornhuetter-Ferguson technique uses the same reporting and payment patterns, so its percentage unreported is distorted too. A legal change that raises severity makes the development technique understate, and the technique recognizes the change only as it emerges in the claims.
+
+A change in severity that applies to payments made after a date is restated on the incremental paid triangle, since each incremental cell was paid in one calendar period. The incremental payments made before the date are restated to the new level, and the triangle is cumulated again before factors are selected.
 
 > [!example]- How are accident years $2022$ to $2025$ restated to the new legal environment? {Example}
 > A tort reform cuts the cost of claims by $20\%$ for accidents on or after $1/1/2025$.

@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:e299f612b0cfc97418afbb7a38ba3b08de3776c7007760262702a24ccf7a6764
+  content_hash: sha256:4f36017c006423e3d2872d570ba0f6e2c41001ba5f5b9b4a14b301efc199fdfc
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.3 pp.42-46 (PDF pp.54-58); Ch.5 p.71 (PDF p.83); Ch.6 p.99 (PDF p.111), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.3 pp.29, 39-42 (PDF pp.35, 45-48), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
@@ -49,7 +49,9 @@ The four common methods are [[Calendar Year|calendar year]], [[Accident Year|acc
 
 ## Calendar year aggregation
 
-Calendar year aggregation considers all premium and loss transactions that occur during the calendar year, without regard to the date of policy issuance, the accident date or the report date. Premium, exposures and reported losses are all fixed at the end of the year. The data is available quickly and is already collected for financial reporting, so it costs nothing extra. Its main disadvantage is the mismatch between premium and losses: the premium is earned on policies in force during the year, but the losses include payments and reserve changes on claims from policies issued years ago. Werner & Modlin say it may be most appropriate for lines whose losses are reported and settled relatively quickly, such as homeowners.
+Calendar year aggregation considers all premium and loss transactions that occur during the calendar year, without regard to the date of policy issuance, the accident date or the report date. Premium, exposures and reported losses are all fixed at the end of the year. The data is available quickly and is already collected for financial reporting, so it costs nothing extra.
+
+Its main disadvantage is the mismatch between premium and losses: the premium is earned on policies in force during the year, but the losses include payments and reserve changes on claims from policies issued years ago. Werner & Modlin say it may be most appropriate for lines whose losses are reported and settled relatively quickly, such as homeowners.
 
 ## Accident year aggregation
 
@@ -57,7 +59,9 @@ Accident year aggregation groups losses by the accident date and takes premium a
 
 ## Policy year aggregation
 
-Policy year aggregation, sometimes called underwriting year, considers all premium and loss transactions on policies written during the year, regardless of when the claims occur or are reported, reserved or paid. It is the best match between losses and premium, and it isolates the effect of underwriting or pricing changes that attach to the policy, such as a shift to large deductibles. Its premium and exposures are not fixed until every policy written in the year has expired. After that the policy year has no unearned premium, and its earned premium equals its written premium. For annual policies that is 24 months after the policy year starts, so its data takes longer to develop than calendar or accident year data.
+Policy year aggregation, sometimes called underwriting year, considers all premium and loss transactions on policies written during the year, regardless of when the claims occur or are reported, reserved or paid. It is the best match between losses and premium, and it isolates the effect of underwriting or pricing changes that attach to the policy, such as a shift to large deductibles.
+
+A policy year's premium and exposures are not fixed until every policy written in the year has expired. After that the policy year has no unearned premium, and its earned premium equals its written premium. For annual policies that is 24 months after the policy year starts, so its data takes longer to develop than calendar or accident year data.
 
 ## Report year aggregation
 
@@ -65,7 +69,9 @@ Report year aggregation is like calendar-accident year, except that losses are g
 
 ## Overall and classification analysis
 
-For a review of the overall rate level, the data can be highly summarized, by year for the product and state analyzed. A classification analysis needs more granular data. A univariate analysis aggregates it by year, typically accident or policy year, for each level of the rating variable studied. A multivariate analysis prefers data at the individual policy or risk level. When the preferred data is not available, the actuary works with what is, such as [[In-Force|in-force]] premium by territory in place of earned premium by territory. In-force premium is the best estimate of the current mix of business, so it is often used to measure the impact of a rate change on existing customers.
+For a review of the overall rate level, the data can be highly summarized, by year for the product and state analyzed. A classification analysis needs more granular data. A univariate analysis aggregates it by year, typically accident or policy year, for each level of the rating variable studied. A multivariate analysis prefers data at the individual policy or risk level.
+
+When the preferred data is not available, the actuary works with what is, such as [[In-Force|in-force]] premium by territory in place of earned premium by territory. In-force premium is the best estimate of the current mix of business, so it is often used to measure the impact of a rate change on existing customers.
 
 > [!example]- An actuary is reviewing territory relativities for a long-tailed liability line. Which aggregation suits the analysis? {Example}
 > - A classification analysis needs losses well matched to the exposures that generated them in each territory.
@@ -78,7 +84,9 @@ Data can be organized before reinsurance (gross), as the reinsurers' share alone
 
 ## External data
 
-When pricing a new line, it may be necessary to use external data, and for an existing line it often helps to supplement internal data. The most common external sources are data calls and statistical plans, other aggregated insurance industry data, competitors' rate filings and third-party data unrelated to insurance. A competitor's filing can show indicated loss cost levels, loss and expense trends and rating variable relativities, but its insureds, goals, expense levels and operations differ from the company's. External data may also mislead through differences in products, case reserving and settlement practices, operations, coding, geography and mix of business, so its relevance is checked before it is used.
+When pricing a new line, it may be necessary to use external data, and for an existing line it often helps to supplement internal data. The most common external sources are data calls and statistical plans, other aggregated insurance industry data, competitors' rate filings and third-party data unrelated to insurance.
+
+A competitor's filing can show indicated loss cost levels, loss and expense trends and rating variable relativities, but its insureds, goals, expense levels and operations differ from the company's. External data may also mislead through differences in products, case reserving and settlement practices, operations, coding, geography and mix of business, so its relevance is checked before it is used.
 
 > [!trap] Pricing on calendar year losses of a long-tailed line
 > A calendar year's losses include development on claims from many earlier years, so its loss ratio measures neither the current policies nor any one past year. For a long-tailed line, a calendar year loss ratio can move with a reserve strengthening on old claims while the current rates are unchanged. Use accident year or policy year losses developed to ultimate.

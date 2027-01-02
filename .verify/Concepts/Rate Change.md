@@ -55,3 +55,14 @@ created: 2026-09-12
 - run_id: 2027-01-02T02:21Z/1a50
 - date: 2027-01-02
 - note: Second check of the F-001 correction by a different agent from the one that wrote it: Werner & Modlin p.271 (PDF p.283) gives the simple ratio 'If no fixed expense fee or other additive premium applies'. The corrected text agrees.
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:47Z/4016
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: The new box on the base rate factor compared with Werner & Modlin Ch.14 pp.275-276: with the current and proposed additive premium both zero, the base rate adjustment is one plus the overall change, divided by one plus the change in average rate differential. Recomputed 1.080/1.030 = 1.0485. The two indication formulas with Ch.8 pp.143-145. Claims and examples that did not change stand on the earlier pass today, run 2027-01-02T02:21Z/1a50 and were not checked again.
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.8 pp.141-146 (PDF pp.153-158); Ch.9 pp.153-154 (PDF pp.165-166); Ch.13 pp.239-244, 251, 255-259 (PDF pp.251-256, 263, 267-271); Ch.14 pp.271-285 (PDF pp.283-297); App. A p.A-2 (PDF p.339), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; CAS Statement of Principles Regarding Property and Casualty Insurance Ratemaking (adopted May 1988), pp.1-5, incl. Principle 4 (p.2) and documentation of assumptions (p.3), sha256:f240ea62dd033aac827c2073e56c0a4061d5c84531e5cf6be02d333a8f9f2140 — https://www.casact.org/sites/default/files/2021-05/Statement-Of-Principles-Ratemaking.pdf
+- note: Re-check after a tidy. The box's condition is the source's. Ch.9, App. A, the Statement of Principles and most of Ch.13 were not reopened.

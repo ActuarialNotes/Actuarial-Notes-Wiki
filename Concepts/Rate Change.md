@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:507669853c8a67187b6db29725970d131ce3281d9e7e7eb4b28a566a0bcfaea0
+  content_hash: sha256:a3c7985d37e35fad8050a428cf991a6cb2c090b3a33f06dfda0ee36b0e6f094e
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.8 pp.141-146 (PDF pp.153-158); Ch.9 pp.153-154 (PDF pp.165-166); Ch.13 pp.239-244, 251, 255-259 (PDF pp.251-256, 263, 267-271); Ch.14 pp.271-285 (PDF pp.283-297); App. A p.A-2 (PDF p.339), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "CAS Statement of Principles Regarding Property and Casualty Insurance Ratemaking (adopted May 1988), pp.1-5, incl. Principle 4 (p.2) and documentation of assumptions (p.3), sha256:f240ea62dd033aac827c2073e56c0a4061d5c84531e5cf6be02d333a8f9f2140 — https://www.casact.org/sites/default/files/2021-05/Statement-Of-Principles-Ratemaking.pdf"
@@ -62,7 +62,13 @@ The indication is still recorded as indicated, and the departure from it is iden
 
 An overall change is implemented through the [[Rating Algorithm|rating algorithm]], usually through the base rate. When classification relativities change at the same time, the base rate is set so that the proposed premium, summed over the exposures at the new base rate and the new relativities, equals the target premium. If no fixed expense fee or other additive premium applies, the base rate change is then
 
-> $$\text{Base Rate Factor} = \frac{1 + \text{Overall Change}}{1 + \text{Relativity Effect}}$$
+> $$
+> \begin{aligned}
+> & \text{Base Rate Factor} = \frac{1 + \text{Overall Change}}{1 + \text{Relativity Effect}} \\
+> & \text{if no fixed expense fee or other} \\
+> & \text{additive premium applies}
+> \end{aligned}
+> $$
 
 - $\text{Overall Change}$ is the selected overall rate change.
 - $\text{Relativity Effect}$ is the change in premium the new relativities alone would make at the current base rate.

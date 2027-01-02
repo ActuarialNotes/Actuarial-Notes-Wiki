@@ -79,3 +79,14 @@ created: 2026-10-31
 - run_id: 2027-01-02T03:00Z/6066
 - date: 2027-01-02
 - note: Second check of the correction to F-001 by a different agent from the one that made it: Friedland p.75 (PDF p.81) calls the pattern 'an indicator of possible strengthening', and p.76 (PDF p.82) says to ask about claims settlement before accepting a change in adequacy. The page agrees.
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:47Z/4016
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Split paragraph on average case outstanding against Friedland pp.72-75 (PDF pp.78-81) and 285-286 (PDF pp.291-292); trend influences against Werner & Modlin p.110 (PDF p.122). Claims the tidy did not change stand on the earlier pass of 2027-01-02, run 2027-01-02T03:00Z/6066, and were not re-checked here.
+- sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.6 pp.70-76 (PDF pp.76-82); Ch.11 pp.194, 206-210 (PDF pp.200, 212-216); Ch.13 pp.283-287 (PDF pp.289-293), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf; Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.1 p.8 (PDF p.20); Ch.6 pp.94, 109-112 (PDF pp.106, 121-124); App. A p.A-5 (PDF p.342), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf
+- note: Paragraphs were split with no sentence changed. The other Werner & Modlin pages were not reopened.

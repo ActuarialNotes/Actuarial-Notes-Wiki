@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:dec0f2e8ad247b93432592fd4e01ef069a3dcef74cb8f8bc9af23f21241ee4b0
+  content_hash: sha256:5bab5d26ad992ca0838cd686d53df443459b3a5373ed252cf77e6d117795f88e
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.3 pp.33-34 (PDF pp.39-40); Ch.14 pp.329-332, footnotes 80-81, and Exhibits I and II (PDF pp.335-338, 346-350), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
   open_findings: 0
@@ -52,7 +52,9 @@ Net ultimate claims can be developed from a net triangle, or derived by projecti
 
 ## Consistency between net and gross
 
-Key assumptions should be consistent between the net and gross analyses, and the implied relationships are reviewed at the start, during and at the end of the analysis. Net claims are often capped by excess or aggregate coverage, so net development patterns are usually equal to or less than gross ones. It is generally not reasonable for the net tail factor to be larger than the gross one, or for net IBNR to be greater than gross IBNR in an accident year. Net IBNR can exceed gross when an estimate of uncollectible reinsurance is in the net IBNR but not the gross, or in a runoff book with reinsurance disputes.
+Key assumptions should be consistent between the net and gross analyses, and the implied relationships are reviewed at the start, during and at the end of the analysis. Net claims are often capped by excess or aggregate coverage, so net development patterns are usually equal to or less than gross ones.
+
+It is generally not reasonable for the net tail factor to be larger than the gross one, or for net IBNR to be greater than gross IBNR in an accident year. Net IBNR can exceed gross when an estimate of uncollectible reinsurance is in the net IBNR but not the gross, or in a runoff book with reinsurance disputes.
 
 > [!example]- Is that reasonable? {Example}
 > An actuary selects a tail factor of 1.08 for gross claims and 1.12 for net claims on a book with a $\$1{,}000{,}000$ excess of loss treaty.

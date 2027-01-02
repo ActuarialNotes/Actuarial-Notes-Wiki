@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:2d4a3898ce8ce1cd4fdcb2021dd2eb059f9704a5a7a348a99fffa83ad4195843
+  content_hash: sha256:1e4afbdbc699dd1ceec826f2a2fd6b8780ac1fb4b05f3328f8b80db7ff3042bf
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.7 p.139 (PDF p.151); Ch.8 pp.145-149 (PDF pp.157-161); Ch.9 pp.161-168 (PDF pp.173-180); Ch.10 p.177 (PDF p.189), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.15 p.346 (PDF p.352), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
@@ -19,12 +19,21 @@ A **Pure Premium Analysis** compares the [[Pure Premium|pure premiums]] of the l
 
 > $$\text{Pure Premium}_i = \frac{\text{Losses}_i + \text{LAE}_i}{\text{Earned Exposures}_i}$$
 
-> $$\text{Indicated Relativity}_i = \frac{\text{Pure Premium}_i}{\text{Pure Premium}_{\text{base}}}$$
+> $$
+> \begin{aligned}
+> & \text{Indicated Relativity}_i \\
+> & \quad = \frac{\text{Pure Premium}_i}{\text{Pure Premium}_{\text{base}}} \\
+> & \text{when expense and profit provisions are uniform} \\
+> & \text{and the base rate includes no fixed expenses}
+> \end{aligned}
+> $$
 
 - $\text{Losses}_i$ and $\text{LAE}_i$ are the level's projected ultimate losses and LAE, usually loss and ALAE only, since ULAE cannot be allocated by class.
 - $\text{Pure Premium}_{\text{base}}$ is the pure premium of the base level, whose relativity is $1.000$.
 
-The relativity rests on the assumptions that every level has the same expense and profit provisions, and that all underwriting expenses are variable or the fixed expenses are handled through a separate fee. Over several years, the experience pure premium is the sum of the years' projected ultimate losses divided by the sum of their earned exposures. Extraordinary and catastrophe losses, which can fall on one level, are usually replaced by an average expected figure. Companies often first divide each pure premium by the all-levels pure premium and then rebase, dividing each relativity by the base level's, so that current, indicated and competitors' relativities can be compared on the same basis.
+The relativity rests on the assumptions that every level has the same expense and profit provisions, and that all underwriting expenses are variable or the fixed expenses are handled through a separate fee.
+
+Over several years, the experience pure premium is the sum of the years' projected ultimate losses divided by the sum of their earned exposures. Extraordinary and catastrophe losses, which can fall on one level, are usually replaced by an average expected figure. Companies often first divide each pure premium by the all-levels pure premium and then rebase, dividing each relativity by the base level's, so that current, indicated and competitors' relativities can be compared on the same basis.
 
 > [!example]- A homeowners book has three territories. Territory 2 is the base. What are the indicated territory relativities? {Example}
 > The territories' experience is:
@@ -72,9 +81,11 @@ The indicated relativity is then each level's adjusted pure premium divided by t
 
 ## Pure premiums compared with loss ratios
 
-A pure premium divides by exposures, and a loss ratio divides by premium at current rate level. So the [[Pure Premium Method|pure premium approach]] needs clearly defined exposures but no premium, and it is unaffected by past rate changes. It is preferable when premium at current rate level is unavailable or hard to calculate accurately, for example after many changes to a rating algorithm with many variables or when a new rating variable means the historical premium cannot be restated at current rate level. It must be used for a new line of business with no current rates. The loss ratio approach is preferable when exposures are not available or are not clearly defined, as for commercial general liability. For the same reasons, a [[Generalized Linear Model|GLM]] is usually fitted to pure premiums, or to [[Frequency|frequency]] and [[Severity|severity]] separately, since a loss ratio model is tied to the current rates and becomes obsolete when rates and rating structures change.
+A pure premium divides by exposures, and a loss ratio divides by premium at current rate level. So the [[Pure Premium Method|pure premium approach]] needs clearly defined exposures but no premium, and it is unaffected by past rate changes.
 
-A pure premium reflects frequency and severity together, so pricing decisions rest on it rather than on severity alone.
+The pure premium approach is preferable when premium at current rate level is unavailable or hard to calculate accurately, for example after many changes to a rating algorithm with many variables or when a new rating variable means the historical premium cannot be restated at current rate level. It must be used for a new line of business with no current rates. The loss ratio approach is preferable when exposures are not available or are not clearly defined, as for commercial general liability.
+
+For the same reasons, a [[Generalized Linear Model|GLM]] is usually fitted to pure premiums, or to [[Frequency|frequency]] and [[Severity|severity]] separately, since a loss ratio model is tied to the current rates and becomes obsolete when rates and rating structures change. A pure premium reflects frequency and severity together, so pricing decisions rest on it rather than on severity alone.
 
 > [!example]- Which approach should it use? {Example}
 > A personal auto insurer changed its rating algorithm's many variables several times during the experience period and now wants territory relativities.

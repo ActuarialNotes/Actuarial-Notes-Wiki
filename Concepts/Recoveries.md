@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:3eca2cf89a835a2e6f685fc88388420cfc8ddd66d9ae6582d49240e9a980e42d
+  content_hash: sha256:668edefc38b65c7ed24ccd23c38b73a13ca7c171f4df55911c8fc4ea90f5fb18
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.3 pp.33-34, 37 (PDF pp.39-40, 43); Ch.14 pp.329-332 and Exhibit I Sheets 7-9 (PDF pp.335-338, 345-347), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
     - "CAS Exam 5 Fall 2019, sample answers and examiner's report, Q22, PDF pp.81-82, sha256:51609658f7f72676944585c38f8eb3bbb52fcdafc58070de5524051435100df0 — https://www.casact.org/sites/default/files/2021-02/admissions_studytools_exam5_f19-5.pdf"
@@ -51,7 +51,9 @@ The ratios are developed like claims: age-to-age factors of the ratio triangle a
 > > - The ultimate S&S is $0.1063 \times 12{,}000{,}000 = \$1{,}275{,}600$.
 > > - The received S&S is $0.094 \times 9{,}600{,}000 = \$902{,}400$, so the recoverable is $1{,}275{,}600 - 902{,}400 = \$373{,}200$.
 
-The ratio approach has two advantages over developing S&S dollars. Its development factors are less leveraged and less volatile, because the recoveries arise from the paid claims the ratio divides by. Its ratios also serve as a benchmark across accident years, which exposes an unreasonable value and supports the selection for the most recent years. A projected ratio for an immature year that is out of line with consistent mature years is usually random fluctuation or a timing lag, magnified by a large CDF. The actuary then selects a ratio consistent with the mature years, unless a real change, such as in the recording of S&S, supports the different one.
+The ratio approach has two advantages over developing S&S dollars. Its development factors are less leveraged and less volatile, because the recoveries arise from the paid claims the ratio divides by. Its ratios also serve as a benchmark across accident years, which exposes an unreasonable value and supports the selection for the most recent years.
+
+A projected ratio for an immature year that is out of line with consistent mature years is usually random fluctuation or a timing lag, magnified by a large CDF. The actuary then selects a ratio consistent with the mature years, unless a real change, such as in the recording of S&S, supports the different one.
 
 > [!example]- Accident year $2024$, at $12$ months, has paid $\$6{,}000{,}000$ and received $\$312{,}000$ of S&S. Its ultimate claims are $\$12{,}500{,}000$, the ratio CDF from $12$ months is $1.79$, and the mature years' ultimate ratios average $0.108$. What ultimate S&S ratio should be selected? {Example}
 > - The latest ratio is $312{,}000/6{,}000{,}000 = 0.052$.

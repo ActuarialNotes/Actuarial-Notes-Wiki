@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:dcec48842a841f5b5a80a1cbfc69670c9421f6e261d3c10f5dc732c3369f92f4
+  content_hash: sha256:014ec5f7b64d85a98f16d4e9dfbb887e4a48e165da0a4db5d2378883cf4c69ad
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.13 pp.283-293 (PDF pp.289-299): case adequacy adjustment and diagnostics, severity trend, settlement rate adjustment, exponential curves, both adjustments together, adjusted patterns in Bornhuetter-Ferguson, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.11 p.206 (PDF p.212): disposal rate definition, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
@@ -76,7 +76,12 @@ The settlement rate adjustment restates the paid claims triangle to the disposal
 
 The adjusted paid claims are read off the year's relationship between cumulative paid claims and cumulative closed counts. Berquist and Sherman fit an exponential curve between each pair of successive ages,
 
-> $$\text{Paid Claims} = a\,e^{b \times \text{Closed Counts}}$$
+> $$
+> \begin{aligned}
+> & \text{Paid Claims} = a\,e^{b \times \text{Closed Counts}} \\
+> & \text{between two successive ages}
+> \end{aligned}
+> $$
 
 - $a$ and $b$ are the curve's parameters, fitted through the two ages' actual closed counts and paid claims.
 

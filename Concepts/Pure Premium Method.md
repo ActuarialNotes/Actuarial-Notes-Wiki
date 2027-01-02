@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:902a2bfb7c9e2f56b2905c378b85499cc74faf5f582925d47aa19ed6be9215d2
+  content_hash: sha256:22323f882467d09105ab8b3076d395c9a651650a987a8209e20a1028a6cec4a5
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 2 p.29 (PDF p.41); Ch. 4 p.50 (PDF p.62); Ch. 6 p.119 (PDF p.131); Ch. 8 pp.141-148 (PDF pp.153-160); Ch. 9 pp.161-168 (PDF pp.173, 175-180); Ch. 10 p.171 (PDF p.183); Appendix B pp.B-1-B-3, B-5 and B-8 (PDF pp.359-361, 363, 366); Appendix D p.D-1 (PDF p.394), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "New Jersey Department of Banking and Insurance, Insurer Rate Filing: Adoption of Advisory Organization Prospective Loss Cost, item 6, p.1, sha256:450386b686e56c87c18900161a5696640f9d4ee75b45f8b2394fdf6908eea4b8 — https://nj.gov/dobi/division_insurance/propcasualty/losscostfiling.pdf"
@@ -49,10 +49,10 @@ The method gives a rate, so the indicated change compares it with the current av
 
 Every provision in the numerator is per exposure. A full indication adds the catastrophe pure premiums and the net reinsurance cost per exposure to the non-catastrophe pure premium, with the ULAE load applied to the losses and ALAE:
 
-> $$\text{Indicated Rate} = \frac{\text{Non-Cat PP} \times (1 + \text{ULAE Ratio}) + \text{Cat PP} + F + R}{1 - V - Q_T}$$
+> $$\text{Indicated Rate} = \frac{\text{Non-Cat Pure Premium} \times (1 + \text{ULAE Ratio}) + \text{Cat Pure Premium} + F + R}{1 - V - Q_T}$$
 
-- $\text{Non-Cat PP}$ is the non-catastrophe pure premium of losses and ALAE.
-- $\text{Cat PP}$ is the non-modeled and modeled [[Catastrophe Loss|catastrophe]] pure premium, each already carrying its own LAE load.
+- $\text{Non-Cat Pure Premium}$ is the non-catastrophe pure premium of losses and ALAE.
+- $\text{Cat Pure Premium}$ is the non-modeled and modeled [[Catastrophe Loss|catastrophe]] pure premium, each already carrying its own LAE load.
 - $R$ is the projected net [[Reinsurance|reinsurance]] cost per exposure.
 
 The net cost of reinsurance is divided by the exposures projected to the reinsurance contract period. The latest year's exposures are trended at the expected exposure growth from the midpoint of the latest year to the midpoint of the contract term.

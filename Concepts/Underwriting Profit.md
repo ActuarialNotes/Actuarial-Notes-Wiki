@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:60b7a309a5e5e58084ed11d63af08ba544180a6ebf6ecc368d08832018c8b2c7
+  content_hash: sha256:7a2f12531a3d00d04e89ac1bfe1b3fc2f17bfb8d4a8777103219a01075e04f13
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.7 pp.125, 137-138 (PDF pp.137, 149-150), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.1 pp.5, 10 (PDF pp.17, 22), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
@@ -33,13 +33,13 @@ Read the other way round, the equation is the fundamental insurance equation: pr
 
 ## Underwriting profit by class
 
-Where each class of risks is charged a rate and has a true expected cost, the expected underwriting profit, with no expenses or profit provision in the rates, is
+Where each class of risks is charged a rate and has a true expected cost, the expected underwriting profit is
 
 > $$\text{UW Profit} = \sum_{i} \text{Exposures}_i \times (\text{Rate}_i - \text{Expected Cost}_i)$$
 
 - $i$ runs over the classes.
 - $\text{Exposures}_i$ is the number of insureds in class $i$.
-- $\text{Rate}_i$ is the rate charged to class $i$ and $\text{Expected Cost}_i$ its true expected cost.
+- $\text{Rate}_i$ is the rate charged to class $i$ and $\text{Expected Cost}_i$ its true expected cost, the projected losses and expenses per risk.
 
 The calculation holds the number of insureds fixed. When rates change, price-sensitive insureds leave or arrive, so the profit actually earned can differ from it.
 

@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:0aac42d10797e8cd903610fe4ee37c9ee0c5df87e242b8382d455e9ca1fd0f86
+  content_hash: sha256:eca5542f8d5acb4ccb0f254c242b7b5cfcf27e5ef6bfbf89e8fdd58b1cef8a8c
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.3 p.42 (PDF p.48); Ch.4 p.47 (PDF p.53); Ch.7 pp.103-105 (PDF pp.109-111); Ch.8 p.137 (PDF p.143); Ch.13 pp.283-284 (PDF pp.289-290), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.2 pp.16-17 (PDF pp.28-29); Ch.5 p.82 (PDF p.94); Ch.6 p.110 (PDF p.122); Ch.14 p.264 (PDF p.276), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
@@ -24,7 +24,9 @@ An underwriting change reaches the data in four ways:
 3. **Development**: a new emphasis on classes that develop differently changes the [[Mix of Business|mix of business]], so development factors from the old mix misstate the new one.
 4. **Price adequacy**: risks the rates did not contemplate make the rates inadequate for the business actually written.
 
-[[Policy Year|Policy year]] data match claims to the policies written under one set of guidelines, which makes them valuable after an underwriting change. When new business differs from existing business, the actuary splits the claims into homogeneous groups and develops each separately. The reported [[Chain Ladder Method|development technique]] still responds to a change in the claim ratio, provided claims handling and case adequacy are unchanged. When little experience exists under the new guidelines, the [[Expected Loss Method|expected claims]] or [[Bornhuetter-Ferguson Method|Bornhuetter-Ferguson]] technique, with an expected claim ratio from judgment or industry data, is preferable, because it does not rely solely on the historical development pattern.
+[[Policy Year|Policy year]] data match claims to the policies written under one set of guidelines, which makes them valuable after an underwriting change. When new business differs from existing business, the actuary splits the claims into homogeneous groups and develops each separately.
+
+The reported [[Chain Ladder Method|development technique]] still responds to a change in the claim ratio, provided claims handling and case adequacy are unchanged. When little experience exists under the new guidelines, the [[Expected Loss Method|expected claims]] or [[Bornhuetter-Ferguson Method|Bornhuetter-Ferguson]] technique, with an expected claim ratio from judgment or industry data, is preferable, because it does not rely solely on the historical development pattern.
 
 > [!example]- What happens to its reserving and pricing analyses? {Example}
 > An insurer stops writing contractors with more than three prior losses, and high-hazard contractors fall from $30\%$ of its premium to $5\%$.

@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a04f3999e140c05e2fad830ea12600359dcf38bbdd14ca5d92cad8b2d8328c5c
+  content_hash: sha256:a3f05013c94344172bad4198026e98203f0e67af7f337154573d61c2e7910409
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.7 pp.84-105 (PDF pp.90-111); Ch.6 p.73 (PDF p.79); Ch.9 pp.152-155 (PDF pp.158-161), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
     - "Venter, Testing the Assumptions of Age-to-Age Factors (PCAS 1998), pp.808-814, 816, 828-831 (PDF pp.2-8, 10, 22-25), sha256:58523222aa33f1b8c82455818e8c2da1b8f24aee7d83badf8c88d2f71a638dcb — https://www.casact.org/sites/default/files/database/proceed_proceed98_980807.pdf"
@@ -118,7 +118,9 @@ When an assumption fails, the actuary adjusts the factors (or restates the trian
 
 ## Large claims and immature years
 
-At an immature age the CDF is large, so the projection is highly leveraged: every dollar on the diagonal becomes CDF dollars of ultimate. A large claim, a catastrophe or a burst of early payments in a young year is multiplied by the full CDF, and in a [[Long Tail Lines|long-tail line]] the paid CDF at 12 months can exceed 10. The method works best for high-frequency, low-severity lines with stable, timely reporting and a large volume of data. For immature years of long-tail lines, or thin and volatile data, the [[Bornhuetter-Ferguson Method|Bornhuetter-Ferguson]] or [[Expected Loss Method|expected claims]] technique is preferred.
+At an immature age the CDF is large, so the projection is highly leveraged: every dollar on the diagonal becomes CDF dollars of ultimate. A large claim, a catastrophe or a burst of early payments in a young year is multiplied by the full CDF, and in a [[Long Tail Lines|long-tail line]] the paid CDF at 12 months can exceed 10.
+
+The method works best for high-frequency, low-severity lines with stable, timely reporting and a large volume of data. For immature years of long-tail lines, or thin and volatile data, the [[Bornhuetter-Ferguson Method|Bornhuetter-Ferguson]] or [[Expected Loss Method|expected claims]] technique is preferred.
 
 A known [[Large Loss|large claim]] is handled separately. It is removed from the triangle, the remaining claims are developed, and the claims department's estimate of the large claim's ultimate is added back. The total is the sum of the two segments.
 

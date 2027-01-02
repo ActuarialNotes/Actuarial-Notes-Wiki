@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:ad87d5e07ccff82668386763ee5156e959f39d271328c3e6c5c6fd91b113340d
+  content_hash: sha256:9826246909386b10a0722275a2cc4659fd6ea268c31ba23bd309ea13d9c0a273
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.1 p.9 (PDF p.21); Ch.6 p.94 (PDF p.106); Ch.7 p.139 (PDF p.151); Ch.8 pp.143-145 (PDF pp.155-157); Appendix A description at p.327 (PDF p.339), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS), Ch.6 pp.65-68 (PDF pp.71-74), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/database/studynotes_friedland_estimating.pdf"
@@ -49,9 +49,14 @@ The [[Loss Ratio Method|loss ratio method]] and the [[Pure Premium Method|pure p
 
 The LAE ratio divides LAE by losses, not by premium. The loss and LAE ratio is therefore
 
-> $$\text{Loss and LAE Ratio} = \text{Loss Ratio} \times (1 + \text{LAE Ratio})$$
+> $$
+> \begin{aligned}
+> & \text{Loss and LAE Ratio} \\
+> & \quad = \text{Loss Ratio} \times (1 + \text{LAE Ratio}) \\
+> & \text{where Loss Ratio excludes LAE}
+> \end{aligned}
+> $$
 
-- $\text{Loss Ratio}$ here excludes LAE.
 - $\text{LAE Ratio}$ is $\text{LAE}/\text{Losses}$.
 
 > [!example]- A book has a loss ratio of 62.5% without LAE, and its LAE is 12% of losses. What is its loss and LAE ratio? {Example}
@@ -60,9 +65,15 @@ The LAE ratio divides LAE by losses, not by premium. The loss and LAE ratio is t
 
 ## Rate adequacy and the permissible loss ratio
 
-A projected loss and LAE ratio is judged against the [[Permissible Loss Ratio|permissible loss ratio]], the share of premium left for losses and LAE after expenses and profit. When all expenses are variable, the indicated rate change is
+A projected loss and LAE ratio is judged against the [[Permissible Loss Ratio|permissible loss ratio]], the share of premium left for losses and LAE after expenses and profit. The indicated rate change is
 
-> $$\text{Indicated Change} = \frac{\text{Projected Loss Ratio}}{\text{PLR}} - 1$$
+> $$
+> \begin{aligned}
+> & \text{Indicated Change} \\
+> & \quad = \frac{\text{Projected Loss Ratio}}{\text{PLR}} - 1 \\
+> & \text{when all expenses are variable}
+> \end{aligned}
+> $$
 
 - $\text{Projected Loss Ratio}$ is the loss and LAE ratio with the losses developed to ultimate and trended, over the premium brought to [[On Level Premium|current rate level]] and trended.
 - $\text{PLR} = 1 - V - Q_T$, with $V$ the [[Variable Expenses|variable expense]] provision and $Q_T$ the target [[Profit and Contingency Provision|profit provision]].

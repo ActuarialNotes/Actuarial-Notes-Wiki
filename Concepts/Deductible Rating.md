@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:fbbed89da74165acc38d6e36a5f7f8a344962409ec84d5517b3cf1a1c6375d56
+  content_hash: sha256:e3cf809dcc0e410ee17831dd28e3ec11de445e2570570a2c81cab9010ec8f25a
   sources:
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.11 pp.199-204 (PDF pp.211-216); Ch.9 p.161 (PDF p.173); Ch.15 p.303 (PDF p.315), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
     - "Palmer, Increased Limits Ratemaking for Liability Insurance (CAS study note, 2006), PDF pp.13-14, sha256:44fcc71dbf33647fd07be04e515239989907eb894fc8df5fb18b541ebe301cf7 — https://www.casact.org/sites/default/files/database/studynotes_palmer.pdf"
@@ -24,7 +24,13 @@ verification:
 
 If all expenses are variable and the variable expense and profit provisions are a constant percentage of premium, the indicated deductible relativity to full coverage is
 
-> $$\text{Deductible Relativity} = 1 - \text{LER}(d)$$
+> $$
+> \begin{aligned}
+> & \text{Deductible Relativity} = 1 - \text{LER}(d) \\
+> & \text{if all expenses and profit are} \\
+> & \text{a constant percentage of premium}
+> \end{aligned}
+> $$
 
 A lower deductible eliminates less, so more small losses become claims. Claim frequency rises, and the average severity per claim falls.
 

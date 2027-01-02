@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-28
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a0aaf199fdc761500abc66721d5ef875ab18ec52d06e83ebb6c277929dbabc1b
+  content_hash: sha256:0367085927522bd602fefb8e21ed4cba6853cac40fbfec56212485ca3f2b6921
   sources:
     - "SOA Probability Exam (Exam P) syllabus, January 2027, Topic 2 outcomes e and f: amount an insurance company pays given deductibles, coinsurance percentages, benefit limits and inflation; moments of the loss and payment random variables (PDF p.3); 'Risk and Insurance' concepts expected (PDF pp.1, 7), sha256:252d07fc2b3be499bdee55caaf40f5bd610c2d9593bee2f0428b6614d4e14e2a — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-01-exam-p-syllabus.pdf"
     - "Anderson & Brown, Risk and Insurance (SOA study note P-21-05), policyholder or designated beneficiary, premiums (PDF pp.2-3); losses reasonably independent, stores in one area against fire (PDF p.6); §VI coinsurance, deductibles: 500 deductible, 2000 loss pays 1500, reasons incl. expense, premium savings, incentive to prevent losses (PDF p.7); benefit limits: upper bound on how much the insurer will pay for any loss; health policy 80% of the lesser of 5000 and cost, 6000 -> 4000; maximum claim payment 12,500 (PDF pp.8-9), sha256:1cb44e7f9ee240a9a0597a89dbf3a055ab70d07a8739132c75440051ee655922 — https://www.soa.org/globalassets/assets/files/edu/P-21-05.pdf"
@@ -93,7 +93,7 @@ The indemnity on a loss $L$, after any deductible, is
 
 The coinsurance penalty is the part of a loss the insurer does not pay because of the clause. With no clause the policy would pay $\min(L, F)$, so the penalty is
 
-> $$\min(L,\ F) - I$$
+> $$\text{Coinsurance Penalty} = \min(L,\ F) - I$$
 
 - For a loss of at most $F$, the penalty is $(1 - a)\,L$.
 - For a loss of at least $cV$, the penalty is 0.

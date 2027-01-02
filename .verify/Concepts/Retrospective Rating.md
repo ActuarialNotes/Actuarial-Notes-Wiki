@@ -255,3 +255,14 @@ created: 2026-09-13
 - run_id: 2027-01-02T03:25Z/bef6
 - date: 2027-01-02
 - note: Second check of the correction to F-006 by a different agent from the one that made it: Werner & Modlin p.304 (PDF p.316) has 'The percent of total losses below the deductible (i.e., Loss Elimination Ratio or LER)' and the share above as the excess ratio, and Fisher et al. Formula 3.8 (PDF p.84) has k = (E - E{A_D})/E as the excess ratio. The page agrees.
+
+## [C-007] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:47Z/4016
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: The paragraphs that were split or reordered: balance, first evaluation at 18 months and the components of expected loss against Fisher et al. pp.18-21 (PDF pp.23-26); overlap of the per-occurrence and aggregate limits against p.79 (PDF p.84) and the ICRLL procedure p.84 (PDF p.89); the basic formula against Werner & Modlin p.306 (PDF p.318). Nothing was dropped, and "the per-occurrence and aggregate charges" says what "the two charges" said.
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.15 pp.304-309 (PDF pp.316-321), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf; Fisher, McTaggart, Petker & Pettingell, Individual Risk Rating (CAS Study Note, v3 Oct 2019), Ch.2 pp.16-21, 25-26 (PDF pp.21-26, 30-31); Ch.3 pp.52-58, 79-80, 84-85 (PDF pp.57-63, 84-85, 89-90); Ch.4 p.95 (PDF p.100), sha256:3182cd5d8ebccc92be67a246e61a527acda5b304b823448d99f8a2546ca07b81 — https://www.casact.org/sites/default/files/2021-03/8_Fisher_et_al.pdf
+- note: Claims that did not change rest on the check of run 2027-01-02T03:25Z/bef6.

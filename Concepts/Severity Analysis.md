@@ -4,7 +4,7 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:3177e0e87da0182188493511c4edce32d7ed40e75199a029a041b60e6e5bfd46
+  content_hash: sha256:c8618fcd0c0eb729af19fec417170d4e53bb45aba8296742485252a3f7699177
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.6 pp.70-76 (PDF pp.76-82); Ch.11 pp.194, 206-210 (PDF pp.200, 212-216); Ch.13 pp.283-287 (PDF pp.289-293), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.1 p.8 (PDF p.20); Ch.6 pp.94, 109-112 (PDF pp.106, 121-124); App. A p.A-5 (PDF p.342), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
@@ -61,7 +61,9 @@ The trend is selected from the changes in average paid severity, which no case r
 
 ## Severity as a reserving diagnostic
 
-Average case outstanding per open claim is the severity that tests [[Case Adequacy|case adequacy]]. A rise faster than the severity trend down the columns, on the latest diagonal at every age, is an indicator of possible strengthening of case outstanding. Faster settlement of smaller claims also raises the average, because it leaves only the more complex and more expensive claims open, so closed-to-reported claim counts and the trend in average paid claims are checked first. A rise in one accident year only is a change in that year's claims. Rising reported severities down a column can come from greater payments or from stronger case outstanding, so they are read with the claim count triangles.
+Average case outstanding per open claim is the severity that tests [[Case Adequacy|case adequacy]]. A rise faster than the severity trend down the columns, on the latest diagonal at every age, is an indicator of possible strengthening of case outstanding. Faster settlement of smaller claims also raises the average, because it leaves only the more complex and more expensive claims open, so closed-to-reported claim counts and the trend in average paid claims are checked first.
+
+A rise in one accident year only is a change in that year's claims. Rising reported severities down a column can come from greater payments or from stronger case outstanding, so they are read with the claim count triangles.
 
 > [!example]- What has happened? {Example}
 > Average case outstanding per open claim is 9,000, 14,500 and 21,000 at 12, 24 and 36 months for accident year 2021, 9,300, 15,100 and 27,500 for 2022, 9,500 and 19,600 for 2023, and 12,400 at 12 months for 2024.

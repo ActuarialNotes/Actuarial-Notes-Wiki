@@ -4,12 +4,13 @@ verification:
   confidence: medium
   last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:0dcbe59cb1d34e059e562fce61d1b914e507abddada876624711cd7cdd06a71e
+  content_hash: sha256:728d0586a1620f8e49a740133ec6d4d6af28856cfc46d24f4b2913bd0bc6e9ac
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.7 p.93 (PDF p.99); Ch.15 pp.350-353 (PDF pp.356-359), Exhibit IV Sheets 1, 3 and 4 (PDF pp.368, 370-371); Ch.7 pp.101-102 (PDF pp.107-108), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
     - "CIA, Predictive Analytic Models for group LTD terminations, May 2019 (219060e), p.6, sha256:f8463b029a5b910b200f196746fd57a1834303d015966c2e0750b5c3d075089d — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=35541&fid=15489"
     - "CIA, Group Life Waiver Study, January 2020 (220015e), pp.20-25, sha256:781098283391cc8ab20707f8145a9a04ae5aa9da8bf6ecfda23396446908dcf7 — https://www.cia-ica.ca/app/themes/wicket/custom/dl_file.php?p=35655&fid=15713"
     - "CAS Exam 5 Content Outline v.1, December 1, 2026 (April/May 2027 administration), task B.3.8, sha256:870a25f62582a69a104daedc6d67c28710ee8e31e4d2f79f22c6186ad192d9eb — https://www.casact.org/sites/default/files/2026-03/Exam_5_CO_2026_Fall.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.12 pp.217-218 (PDF pp.229-230), Poisson claim counts, sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Actual vs Expected Analysis.md
@@ -48,9 +49,11 @@ The expected claims are the exposure of each cell times the assumed rate. Three 
 - **What event.** For incidence and mortality, a ratio above 100% is bad for the insurer. For terminations of disability claims, a ratio above 100% is good, because claims end sooner.
 - **Which split.** The total can hide a pricing error. Split by size of group, industry, province, new and renewal, and duration of claim.
 
-A difference has to be larger than chance would produce. If claims are independent, the number expected, $E$, has a standard deviation of about $\sqrt{E}$, so
+A difference has to be larger than chance would produce. If claims are independent, the actual number has a standard deviation of about the square root of the expected number, so
 
-> $$z = \frac{A - E}{\sqrt{E}}$$
+> $$z = \frac{A - E}{\sqrt{E}} \quad \text{for independent claims}$$
+
+- $A$ is the actual number of claims, and $E$ is the expected number.
 
 A value beyond about 2 in either direction is unlikely to be chance.
 
@@ -131,9 +134,17 @@ None of the three is satisfactory without further investigation, and yet all are
 
 A monthly or quarterly comparison needs the percentage reported at an age between two ages of the pattern. Linear interpolation assumes the percentage moves evenly between them:
 
-> $$p_{\text{age}} = p_{\text{earlier}} + \frac{\text{age} - \text{earlier age}}{\text{later age} - \text{earlier age}} \times (p_{\text{later}} - p_{\text{earlier}})$$
+> $$
+> \begin{aligned}
+> & p_{\text{age}} = p_{\text{earlier}} \\
+> & \quad + \frac{\text{age} - \text{earlier age}}{\text{later age} - \text{earlier age}} \times (p_{\text{later}} - p_{\text{earlier}}) \\
+> & \text{by linear interpolation}
+> \end{aligned}
+> $$
 
-The percentage reported, $1/\text{CDF}$, is interpolated rather than the CDF. Linear interpolation between quarterly ages is likely sufficient for monthly monitoring. Linear interpolation of an annual pattern is usually not appropriate, particularly for the most immature accident years, because development within a year is skewed early. Bornhuetter and Ferguson suggest the most recent accident year might be 40%, 70%, 85% and 100% developed at three, six, nine and twelve months, rather than the uniform 25%, 50%, 75% and 100%. With such a pattern of how a period's development is spread within it, the expected emergence for part of the period is the period's expected emergence times the share of it that falls in that part.
+The percentage reported, $1/\text{CDF}$, is interpolated rather than the CDF. Linear interpolation between quarterly ages is likely sufficient for monthly monitoring. Linear interpolation of an annual pattern is usually not appropriate, particularly for the most immature accident years, because development within a year is skewed early.
+
+Bornhuetter and Ferguson suggest the most recent accident year might be 40%, 70%, 85% and 100% developed at three, six, nine and twelve months, rather than the uniform 25%, 50%, 75% and 100%. With such a pattern of how a period's development is spread within it, the expected emergence for part of the period is the period's expected emergence times the share of it that falls in that part.
 
 > [!example]- How does that compare with expected? {Example}
 > An accident year is 24 months old at December 31, with $\$4{,}000$ reported and a selected ultimate of $\$5{,}200$. The quarterly pattern has a CDF of $1.25$ at 24 months and $1.10$ at 36 months, and emergence between them is linear. At April 30 the accident year has $\$4{,}400$ reported.

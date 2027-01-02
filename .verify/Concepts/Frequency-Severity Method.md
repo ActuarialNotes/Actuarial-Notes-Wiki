@@ -186,3 +186,49 @@ created: 2026-10-31
 - run_id: 2027-01-02T03:00Z/6066
 - date: 2027-01-02
 - note: Second check of the correction to F-005 by a different agent from the one that made it: Friedland p.204 (PDF p.210) measures frequency on on-level premium, then moves it back for the claim count trend and the 2008 rate change, to 1.92% for 2007. The page agrees.
+
+## [F-007] The disposal rate technique also uses reported claim counts
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:47Z/4016
+- date: 2027-01-02
+- severity: minor
+- status: open
+- locus: The disposal rate technique, paragraph after the unpaid claims formula, last sentence
+- claim: Because it uses only paid claims and closed counts, the technique is unaffected by a change in case reserve adequacy.
+- evidence: The technique also needs ultimate claim counts. Friedland projects them from 'closed and reported claim counts' (Ch.11 p.206, PDF p.212), and for XYZ Insurer from 'the reported claim count experience' (p.211, PDF p.217). The conclusion holds, since none of these is a case outstanding amount, but 'only' is wrong.
+- source_rank: 2
+- proposed_action: Change 'it uses only paid claims and closed counts' to 'it uses paid claims and claim counts, not case outstanding'. A question quotes the sentence, so change both together.
+- applied: false
+- fingerprint: 7c745d72b5ce
+
+## [C-005] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:47Z/4016
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Split and moved text on the disposal rate technique against Friedland pp.206-211 (PDF pp.212-217): tail severity, partial payments and footnote 67, ultimate counts. Claims the tidy did not change stand on the earlier pass of 2027-01-02, run 2027-01-02T03:00Z/6066, and were not re-checked here.
+- sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.11 pp.194-197, 199, 201-213, 240, 242 (PDF pp.200-203, 205, 207-219, 246, 248): the three approaches, disposal rate, tail severity, partial payments and footnote 67, large claims, when the techniques work; Exhibit IV Sheets 1 and 3, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf
+- note: One sentence moved up a paragraph and its meaning is unchanged. One minor issue left open on that sentence, because a question quotes it.
+
+## [F-007/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:47Z/4016
+- date: 2027-01-02
+- resolves: F-007
+- status: resolved
+- note: Now reads 'Because it uses paid claims and claim counts, not case outstanding, the technique is unaffected by a change in case reserve adequacy.' This agrees with Friedland Ch.11 p.212 (PDF p.218): methods that use paid claims data only 'are independent of case outstanding. Thus, changes in case outstanding philosophy or procedures will not affect the results of such techniques.'
+
+## [C-006] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:47Z/4016
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: The corrected sentence against Friedland p.212 (PDF p.218) on independence from case outstanding, and pp.206, 211 (PDF pp.212, 217) on ultimate counts projected from closed and reported claim counts. That sentence is the only change since the earlier pass in this run, 2027-01-02T03:47Z/4016, which checked the split text. Claims the tidy did not change stand on the pass of the same day, run 2027-01-02T03:00Z/6066, and were not re-checked here.
+- sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.11 pp.194-197, 199, 201-213, 240, 242 (PDF pp.200-203, 205, 207-219, 246, 248): the three approaches, disposal rate, tail severity, partial payments and footnote 67, large claims, when the techniques work; Exhibit IV Sheets 1 and 3, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf
+- note: The open minor issue is fixed and closed. No issues remain open.

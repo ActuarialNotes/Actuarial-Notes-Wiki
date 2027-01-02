@@ -107,3 +107,14 @@ created: 2026-10-31
 - checks_run: Whole page read against Ch.5: definition, age from the start of the cohort, rows, diagonals and columns (pp.51-54), building the incremental and cumulative triangles and leaving out unreported claims (pp.55-57), triangle types and ratio triangles (pp.61-62), choice of interval (p.61). Volume-weighted factor against Ch.7 p.87. Accident-month average and late-year exposure growth against Ch.7 pp.96-97, and accident quarters against Ch.13 p.283. Recomputed the three examples: row factors 1.500, 1.150, 1.040; column growth 10%, 18%, 19%; diagonal lifts 1.121, 1.112, 1.123; 10,200/6,800 = 1.500.
 - sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.5 pp.51-62 (PDF pp.57-68); Ch.6 pp.65-76 (PDF pp.71-82); Ch.7 pp.84-97 (PDF pp.90-103); Ch.13 p.283 (PDF p.289), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf
 - note: One minor finding opened and fixed, and F-002 closed. Medium: the examples are the page's own, and Friedland says late-year exposure growth makes the average date non-comparable without stating the direction, which the page derives.
+
+## [C-004] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T03:47Z/4016
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Split paragraph on exposure growth and accident months against Friedland pp.96-97 (PDF pp.102-103) and accident quarters against p.283 (PDF p.289). Claims the tidy did not change stand on the earlier pass of 2027-01-02, run 2027-01-02T03:00Z/6066, and were not re-checked here.
+- sources_checked: Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.5 pp.51-62 (PDF pp.57-68); Ch.6 pp.65-76 (PDF pp.71-82); Ch.7 pp.84-97 (PDF pp.90-103); Ch.13 p.283 (PDF p.289), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf
+- note: Paragraphs were split with no sentence changed. The other Friedland chapters cited were not reopened.

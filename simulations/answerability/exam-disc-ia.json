@@ -1301,10 +1301,10 @@
      "resolution": {
       "kind": "taught",
       "page": "Earned Premium",
-      "quote": "$$\\text{Earned Premium} = \\text{Written Premium} \\times \\frac{\\text{Time in Force in the Period}}{\\text{Policy Term}}$$",
-      "note": "Re-quoted from the page rewritten in the new concept shape (Exam 5 conversion)",
-      "date": "2026-11-07",
-      "run": "claude/epic-goodall-89r4k3"
+      "quote": "$$\n\\begin{aligned}\n& \\text{Earned Premium} = \\text{Written Premium} \\\\\n& \\quad \\times \\frac{\\text{Time in Force in the Period}}{\\text{Policy Term}} \\\\\n& \\text{when premium is earned evenly over the term}\n\\end{aligned}\n$$",
+      "note": "Re-quoted after the page was tidied in run 2027-01-02T03:47Z/4016; the formula is the same and now carries its condition",
+      "date": "2027-01-02",
+      "run": "2027-01-02T03:47Z/4016"
      }
     },
     {

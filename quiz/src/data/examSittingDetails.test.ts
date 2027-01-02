@@ -5,6 +5,7 @@ import { fileURLToPath } from 'url'
 import { EXAM_SITTINGS } from './examSittings'
 import { SITTING_DETAILS, examAbout, sittingDetailsFor } from './examSittingDetails'
 import { wikiExamIdToProgressKey } from '../lib/wikiParser'
+import { QUIZ_EXAMS } from '../lib/quizBuilder'
 import { examIdFromFile } from '../lib/wikiRoutes'
 import { isSyllabusPage } from '../lib/wikiParser'
 
@@ -102,6 +103,12 @@ describe('the exam facts table', () => {
       const about = examAbout(exam, guide)
       expect(about, guide).not.toBeNull()
       expect(about!.source.url).toMatch(PUBLISHERS)
+    }
+    // The registration notice names an exam by its quiz label, and opens the same facts.
+    const guides = new Map(studyGuides().map(g => [g.guide, g.exam]))
+    // (The Capstone's label isn't its page's name; it has no sittings, so no notice.)
+    for (const { label, progressKey } of QUIZ_EXAMS.filter(e => e.progressKey !== 'CIA-ACIA-CAPSTONE')) {
+      expect(guides.get(examIdFromFile(label)), label).toBe(progressKey)
     }
     // Exam 6's two guides share an exam key, not a page.
     expect(examAbout('CAS-6', '6c-1')!.source.url).not.toBe(examAbout('CAS-6', '6u-1')!.source.url)

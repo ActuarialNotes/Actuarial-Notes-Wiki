@@ -730,7 +730,7 @@ export default function Dashboard() {
       )}
       <div>
         <div
-          className="mx-auto w-full max-w-[460px] px-3 pb-6 pt-3 lg:max-w-[1104px] lg:px-8 lg:pb-14 lg:pt-10"
+          className="mx-auto w-full max-w-[460px] px-3 pb-6 pt-3 lg:max-w-[1104px] lg:px-8 lg:pb-14 lg:pt-8"
           style={popupOpen ? { paddingBottom: 'calc(var(--concept-split-height, 50vh) + 1.5rem)' } : undefined}
           data-testid="today"
           data-arrive="cascade"

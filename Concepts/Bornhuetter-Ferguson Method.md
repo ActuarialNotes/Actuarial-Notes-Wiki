@@ -1,13 +1,13 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
   content_hash: sha256:1e64f72c2f8df97ad0d5d9bc0e1c9e4ec43714df69fc62207a9785ff08591506
   sources:
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch.9 Bornhuetter-Ferguson Technique, PDF pp.158, 162 (printed 152, 156): same patterns as development technique; CDFs less than 1.00, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
-  open_findings: 1
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.9 pp.152-160 (PDF pp.158-166): formulas, credibility weighting, key assumption, uses, CDFs below 1.00, scenarios 1-4 and product mix, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Bornhuetter-Ferguson Method.md
 ---

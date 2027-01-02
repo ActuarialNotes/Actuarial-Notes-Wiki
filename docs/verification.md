@@ -50,7 +50,7 @@ model may simply have made the same mistake the transcriber did.
 ## The `verification:` block
 
 Lives as the last key of the frontmatter of every file under `questions/`,
-`Concepts/`, `Resources/`, and every root-level `Exam *.md`.
+`comprehension-questions/`, `Concepts/`, `Resources/`, and every root-level `Exam *.md`.
 
 ```yaml
 verification:
@@ -233,14 +233,16 @@ Where the way in sits depends on the surface:
   menu (`components/wiki/ConceptPagePanel.tsx`), a check mark with the current
   verdict as a tinted pill beside it. The standalone `/wiki/concept/…` and
   `/wiki/resource/…` pages, which have no action menu, keep the badge in the
-  title row. On a concept, in the reader and on its own page, the row turns on
-  **Fact Check on the page** (below) instead, and the record opens from its ⓘ.
+  title row. On a concept, in the reader and on its own page, the row opens
+  the record and turns on **Fact Check on the page** (below) behind it. The ⓘ
+  there opens the record again, and the row, now **Hide Fact Check**, only
+  turns the marks off.
 
 ### Fact Check on the page
 
 A verdict covers a whole page, and one edit turns the whole page *Re-check
 needed*. With the more menu's **Fact Check** row on, the article's own text is
-marked instead (`lib/factCheckMarks.ts`, `hooks/useFactCheckMarks.ts`,
+marked as well (`lib/factCheckMarks.ts`, `hooks/useFactCheckMarks.ts`,
 `components/wiki/FactCheckLayer.tsx`; one switch for every page, kept in the
 browser, `stores/factCheckMarks.ts`):
 
@@ -279,6 +281,11 @@ turns the marks off.
   asked twice, so they answer in the same place. The row opens the same
   `FactCheckDialog`, which binds Esc itself — the info sheet hands the key over
   while the record is up, so one Esc closes one thing.
+- **Comprehension questions** (`comprehension-questions/`, since 2027-01-02): the badge sits under
+  the explanation once a question in the Comprehension Check is answered
+  (`components/learn/ComprehensionCheck.tsx`). They are written from a concept's page, so each is
+  checked with the sources that page cites, never against the page itself (rank 4). One with an
+  open critical finding is left out of the check, and the other questions still mark the page read.
 - **Exam pages** — the **Fact Check** item of the exam's action menu, which the
   study guide's title opens (`pages/wiki/WikiExam.tsx` → `ConceptActionMenu`, its
   exam form). An exam page's syllabus is transcribed from the examining body's, so

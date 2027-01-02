@@ -15,7 +15,7 @@ test.describe('knowledge graph', () => {
     await expect(page.getByTestId('knowledge-graph-canvas')).toBeVisible()
 
     // A visitor with no exams opens on Exam P, and nothing counts its progress on the map.
-    await expect(page.getByTestId('knowledge-graph-exam')).toContainText('Exam P')
+    await expect(page.getByTestId('rail-exam')).toContainText('Exam P')
     await expect(page.getByTestId('knowledge-graph-foot')).not.toContainText('Learned')
 
     // The whole vault and the resources layer are switches under More, kept in the address.

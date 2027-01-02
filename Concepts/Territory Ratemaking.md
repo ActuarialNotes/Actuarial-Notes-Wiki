@@ -1,13 +1,12 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:095f39a20f7227dadc682d370f4b497c6e25137d83d563e6570cd2d31d8f6678
+  content_hash: sha256:70a90420d90833c7f095d8fe66a1c19cabbe1bb8dc36913322ca8fd4286f9927
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.11 printed p.189 (PDF 201), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 11 pp.188-191 (PDF pp.200-203), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/old/studynotes_werner_modlin_ratemaking.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.11 pp.188-192 (PDF pp.200-204); Ch.9 p.162 (PDF p.174), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Territory Ratemaking.md
@@ -46,7 +45,7 @@ Too much smoothing masks real spatial variation, and too little leaves noise in 
 > Five adjacent coastal postal codes have indicated relativities of 1.42 on 2,400 exposures, 0.95 on 310, 1.48 on 2,900, 2.10 on 180 and 1.51 on 2,600.
 >
 > > [!answer]-
-> > - The three large codes agree that coastal loss costs run about 1.45 to 1.50.
+> > - The three large codes agree that coastal relativities run from 1.42 to 1.51.
 > > - The two small codes swing to 0.95 and 2.10 on a few hundred exposures, which is noise rather than geography.
 > > - Spatial smoothing pulls the two small codes' estimates toward the level of their neighbours.
 > > - **Grouping all five into one territory** at a relativity near 1.47 gives a cell of 8,390 exposures, contiguous and sharing the same cost drivers.

@@ -1,13 +1,14 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:5a0ae48f727eb15076b584cb689bea97d7896e3210d60666af19b6206f2f4bb7
+  content_hash: sha256:ba44f8aea309615432685a2de66f251f77149cbba6e3db1e8323ad9dd917dc55
   sources:
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 30 2010), Ch.1 pp.13-14 (PDF 19-20); Part 3 intro pp.79-80 (PDF 85-86); Ch.3 p.42 (PDF 48); Ch.7 p.95 (PDF 101); Ch.17 pp.388-389 (PDF 394-395), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
-  open_findings: 3
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.1 pp.13-14 (PDF pp.19-20); Ch.3 pp.42-43 (PDF pp.48-49); Part 3 introduction pp.79-80 (PDF pp.85-86); Ch.7 p.95 (PDF p.101), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.9 pp.153-155, 160 (PDF pp.159-161, 166); Ch.12 pp.265-267 (PDF pp.271-273); Ch.14 p.332 (PDF p.338); Ch.17 pp.388-389 (PDF pp.394-395), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/IBNR.md
 ---
@@ -53,11 +54,11 @@ The unpaid claims are then the case outstanding plus IBNER plus IBNYR. Separatin
 
 On a [[Claims Made Coverage|claims-made]] policy, coverage is triggered by the report of the claim, so the claims of a period are known at the end of the period. Its IBNR is then essentially all IBNER, while an occurrence policy carries both pure IBNR and IBNER. The same holds for a [[Report Year|report year]], whose number of claims is fixed when the year closes: developing a report year to ultimate captures only development on known claims. Claims reported but not yet recorded, and extended reporting endorsements not coded as new policies, can still add claims after the period ends.
 
-The split matters where pure IBNR and known claims are treated differently. In the classical technique for [[Unallocated Loss Adjustment Expenses ULAE|unpaid ULAE]], the ULAE ratio is applied in full to pure IBNR and at 50% to the case outstanding plus IBNER, so on a claims-made book the 50% applies to all of the IBNR.
+The split matters where pure IBNR and known claims are treated differently. In theory, the classical technique for [[Unallocated Loss Adjustment Expenses ULAE|unpaid ULAE]] applies the ULAE ratio in full to pure IBNR and at 50% to the case outstanding plus IBNER, so on a claims-made book the 50% applies to all of the IBNR.
 
 ## IBNR under the reserving methods
 
-Every reserving method estimates ultimate claims, and its IBNR is that ultimate less the reported claims:
+Every reserving method estimates ultimate claims, and its IBNR is that ultimate less the reported claims. With the methods applied to reported claims, and the CDF for reported claims, it is:
 
 | Method | IBNR |
 | --- | --- |
@@ -66,7 +67,7 @@ Every reserving method estimates ultimate claims, and its IBNR is that ultimate 
 | [[Bornhuetter-Ferguson Method]] | $\text{Expected Claims} \times (1 - 1/\text{CDF})$ |
 | [[Benktander Method]] | $\text{BF Ultimate} \times (1 - 1/\text{CDF})$ |
 
-The [[Case Outstanding Development Method|case outstanding development technique]] develops only claims that already carry a case reserve. It is therefore suited to data with little pure IBNR, such as a report year or claims-made coverage.
+The [[Case Outstanding Development Method|case outstanding development technique]] assumes that claims activity on IBNR is related consistently to the claims already reported. It is therefore suited to data with little pure IBNR, such as a report year or claims-made coverage.
 
 > [!trap] IBNR is not the unpaid claims
 > Ultimate claims less paid claims are the unpaid claims, which include the case outstanding. In the first example, $1{,}200{,}000 - 500{,}000 = \$700{,}000$ is the unpaid claims and the IBNR is $\$400{,}000$. Taking IBNR as ultimate less paid, and then adding the case outstanding to get unpaid claims, counts the case outstanding twice.

@@ -1,12 +1,13 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:852e6a75cf532a6c98141df2cb31f4a20efa8fc0bdf62df5672fad7a2092f17f
+  content_hash: sha256:f1702849e0406f9025ca48df5683274244a87f4b44df24673deed4c26686b4cb
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 7 pp. 125-135 (PDF pp. 137-147), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.7 pp.125-136 (PDF pp.137-148), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.14 pp.266-267 (PDF pp.278-279), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Fixed Expenses.md
@@ -65,7 +66,7 @@ The method assumes fixed expenses scale with average premium. When the historica
 
 ## Treating fixed expenses as variable
 
-The all-variable expense method loads every expense, fixed ones included, as a percentage of premium. It gives the right premium only for the average risk. Treating fixed expenses as variable understates the premium of small-premium policies and overstates the premium of large-premium policies, so large policies subsidize small ones. The overall rate level is unchanged, only its distribution across policy sizes is wrong. Separating fixed and variable expenses improves equity across risk sizes, and it lets each be trended and monitored on its own.
+The all-variable expense method loads every expense, fixed ones included, as a percentage of premium. It gives the right premium only for the average risk. Treating fixed expenses as variable understates the premium of small-premium policies and overstates the premium of large-premium policies, so large policies subsidize small ones. The average rate is unchanged only when the fixed expense ratio is measured at the indicated average premium, and its distribution across policy sizes is still wrong. Separating fixed and variable expenses improves equity across risk sizes, and it lets each be trended and monitored on its own.
 
 > [!example]- The insurer's $\$50$ fixed expense is $15\%$ of its $\$333.33$ average rate. What do the correct method and the all-variable method charge a risk with a pure premium of $\$80$ and one with $\$1{,}200$? {Example}
 > - The correct rate for the small risk is $(80 + 50)/0.75 = \$173.33$.
@@ -92,7 +93,13 @@ The fee is part of premium, so the variable expense ratio applies to it too.
 
 Fixed expenses are a constant dollar amount, so they are expected to rise with inflation. In the premium-based method no trend is needed if average fixed expense and average premium change at the same rate. A fixed expense per exposure on an inflation-sensitive base, such as payroll, needs no trend if the expenses and the base change at the same rate. A fixed expense per exposure on a base that does not inflate (car-years, house-years), or per policy, is trended:
 
-> $$\text{Projected } F = F \times (1 + t)^n$$
+> $$
+> \begin{aligned}
+> & \text{Projected } F = F \times (1 + t)^n \\
+> & \text{for } F \text{ per policy, or per exposure} \\
+> & \text{on a base that does not inflate}
+> \end{aligned}
+> $$
 
 - $t$ is the annual fixed expense trend.
 - $n$ runs from the average date the expenses were incurred in the historical period to the average date they will be incurred while the rates are in effect.
@@ -101,4 +108,4 @@ A growing portfolio can make expense ratios decrease, since volume will likely i
 
 > [!example]- The fixed expense is $\$50$ per car-year at the average date of the experience period, the fixed expense trend is $3\%$ a year and the trend period is 2.5 years. What is the projected fixed expense? {Example}
 > - The car-year does not inflate, so the fixed expense per car-year is trended.
-> - The projected fixed expense is $50 \times 1.03^{2.5} = \$53.84$ per car-year.
+> - The projected fixed expense is $50 \times 1.03^{2.5} = \$53.83$ per car-year.

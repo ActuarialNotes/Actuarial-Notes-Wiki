@@ -10,6 +10,17 @@ wiki_link:
   - Concepts/Effective+Rate
 answer: "A"
 points: 1
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:6425d779b86289e0972a9d93bec4b4cda75b806fafae650638b5c0bbb7e4f0d7
+  sources:
+    - "STAT 3820 lecture notes, Chapter 1 Theory of Interest (Hong Kong Baptist University), §1.3, pp.7-8; §1.6, p.21; §1.7, p.25, sha256:ead9a83aa0e1a2e750636a3df944e55517263d65e62650ba5551b76fee7f4054 — https://www.math.hkbu.edu.hk/~hpeng/stat3820/Chapter_1.pdf"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-040.md
 ---
 
 Which description makes the rate for a period an effective rate of interest?

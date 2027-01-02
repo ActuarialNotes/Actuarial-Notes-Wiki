@@ -340,6 +340,22 @@ export function postingFrom(job: Pick<JobPosting, 'employer' | 'source'>, source
   return name ? `Through ${name}` : ''
 }
 
+/** The most characters a posting's button has room for after "Apply on", on the narrowest phone. */
+const APPLY_ROOM = 19
+
+/**
+ * Where a posting's button goes, short enough to fit it: the host, or, when
+ * that is too long (an employer's page on Oracle or Workday), whose site it is.
+ * "careers.ey.com", "SCOR’s site", "the company’s site".
+ */
+export function applyPlace(job: Pick<JobPosting, 'employer' | 'url'>): string {
+  const host = hostOf(job.url)
+  if (host.length <= APPLY_ROOM) return host
+  if (!job.employer) return 'the posting’s site'
+  const own = `${job.employer}${/s$/i.test(job.employer) ? '’' : '’s'} site`
+  return own.length <= APPLY_ROOM ? own : 'the company’s site'
+}
+
 /**
  * The Jobs count once the postings are in: every posting, the same number the
  * filter's Show button gives, then the cities the map marks and how many are
@@ -532,4 +548,19 @@ export function tagPieces(tags: JobTags): TagPiece[] {
   }
   if (tags.french) out.push({ kind: 'text', text: 'In French' })
   return out
+}
+
+/** The same pieces grouped by what they say, in the same order, so each group is led by one icon. */
+export type TagKind = 'level' | 'area' | 'exams' | 'credentials' | 'language'
+
+export function tagGroups(tags: JobTags): { kind: TagKind; pieces: TagPiece[] }[] {
+  const only = (t: Partial<JobTags>) => tagPieces({ level: tags.level, ...t }).slice(1)
+  const groups: { kind: TagKind; pieces: TagPiece[] }[] = [
+    { kind: 'level', pieces: tagPieces({ level: tags.level }) },
+    { kind: 'area', pieces: only({ area: tags.area }) },
+    { kind: 'exams', pieces: only({ examCount: tags.examCount, exams: tags.exams }) },
+    { kind: 'credentials', pieces: only({ designations: tags.designations }) },
+    { kind: 'language', pieces: only({ french: tags.french }) },
+  ]
+  return groups.filter(g => g.pieces.length > 0)
 }

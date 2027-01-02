@@ -109,7 +109,7 @@ test.describe('wiki', () => {
     // the same way, into the builder.
     await studying(page)
     await page.goto('/practice/quiz')
-    await expect(page.getByTestId('practice-exam')).toHaveAccessibleName('Switch exam, Exam P-1')
+    await expect(page.getByTestId('rail-exam')).toHaveAccessibleName('Switch exam, Exam P')
     const learn = page.getByRole('navigation', { name: 'Places' }).getByRole('link', { name: 'Learn' })
     // Learn opens on the exam in focus's study guide; from there it leads up to Study Guides.
     await learn.click()
@@ -126,7 +126,7 @@ test.describe('wiki', () => {
     await expect(page).toHaveURL(/\/wiki\/exam\//)
     await page.goBack()
     await expect(page).toHaveURL(url => url.pathname === '/practice/quiz')
-    await expect(page.getByTestId('practice-exam')).toBeVisible()
+    await expect(page.getByTestId('rail-exam')).toBeVisible()
     await expect(page.locator('[data-tour="start-quiz"]')).toBeVisible()
   })
 
@@ -465,6 +465,42 @@ test.describe('learn', () => {
     await expect(page.getByRole('complementary', { name: 'Concept: Conditional Probability' })).toBeVisible()
     await expect(page.locator('[data-pill][aria-current="true"]')).toHaveAttribute('data-pill', 'Conditional Probability')
     await expect(page.locator('[data-pill][aria-current="true"]')).toBeInViewport()
+  })
+
+  test('Fact Check marks the page and opens its record, and hiding it opens nothing', async ({ page }) => {
+    await page.goto('/wiki/exam/Exam+5+(CAS)?concept=Ultimate+Loss')
+    const reader = page.getByRole('complementary', { name: 'Concept: Ultimate Loss' })
+    const more = reader.getByRole('button', { name: 'More for Ultimate Loss' })
+    const menu = page.locator('[data-play-menu]')
+    const strip = reader.locator('[data-fact-check-strip]')
+    const record = page.getByRole('dialog', { name: 'Fact check for Ultimate Loss' })
+
+    await more.click()
+    await menu.getByRole('button', { name: /^Fact Check/ }).click()
+    await expect(record).toBeVisible()
+    await expect(strip).toBeVisible()
+
+    // Closing the record leaves the reader and its marks; the ⓘ opens it again.
+    await page.keyboard.press('Escape')
+    await expect(record).toBeHidden()
+    await expect(strip).toBeVisible()
+    await strip.getByRole('button', { name: 'Fact Check details' }).click()
+    await expect(record).toBeVisible()
+
+    // A report opened over the record closes alone too.
+    await record.getByRole('button', { name: 'Report' }).click()
+    const report = page.getByRole('dialog', { name: /report/i })
+    await expect(report).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(report).toBeHidden()
+    await expect(record).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(record).toBeHidden()
+
+    await more.click()
+    await menu.getByRole('button', { name: /^Hide Fact Check/ }).click()
+    await expect(strip).toBeHidden()
+    await expect(record).toBeHidden()
   })
 
   test('Spotlight lights the card that is tapped, a trap card included', async ({ page }) => {

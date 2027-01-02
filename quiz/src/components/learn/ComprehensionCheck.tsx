@@ -8,12 +8,13 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { X } from 'lucide-react'
 import { MarkdownText } from '@/components/MarkdownText'
+import { FactCheckBadge } from '@/components/FactCheckBadge'
 import { Button } from '@/components/ui/button'
 import { Popup, PopupFoot, PopupTitle } from '@/components/ui/Popup'
 import { ReadTick } from '@/components/learn/ReadMark'
 import { useIsRead, useReadConcepts } from '@/hooks/useReadConcepts'
 import {
-  advanceCheck, answerCheck, checkDone, isLastAnswer, loadComprehensionQuestions, startCheck, type CheckState,
+  advanceCheck, answerCheck, checkDone, isLastAnswer, loadComprehensionQuestions, startCheck, type CheckQuestion, type CheckState,
 } from '@/lib/comprehensionQuestions'
 import { ANSWER_EDGE, ANSWER_FILL, ANSWER_TEXT } from '@/lib/answerState'
 import type { Question } from '@/lib/parser'
@@ -37,13 +38,15 @@ function Dots({ questions, state }: { questions: readonly Question[]; state: Che
 }
 
 function QuestionStep({
-  question, state, again, onAnswer,
+  question, state, again, onAnswer, onRecord,
 }: {
-  question: Question
+  question: CheckQuestion
   state: CheckState
   /** The reader missed it earlier and it has come round again. */
   again: boolean
   onAnswer: (letter: string) => void
+  /** The question's fact-check record opened or closed over the sheet. */
+  onRecord: (open: boolean) => void
 }) {
   const picked = state.picked
   const correct = picked === question.answer
@@ -88,6 +91,9 @@ function QuestionStep({
             {correct ? 'Correct' : `Incorrect. The answer is ${question.answer}.`}
           </p>
           <MarkdownText className="mt-2 text-[15px] leading-relaxed [&_li]:mt-1 [&_p+p]:mt-3 [&_ul]:mt-1.5 [&_ul]:list-disc [&_ul]:pl-5">{question.explanation}</MarkdownText>
+          <div className="mt-4 flex justify-end">
+            <FactCheckBadge verification={question.verification} contentPath={question.path} contentName={question.id} undated onOpenChange={onRecord} />
+          </div>
         </div>
       )}
     </div>
@@ -105,8 +111,9 @@ export function ComprehensionCheckSheet({
   /** The concept's Practice button, offered once the page is read. */
   practice?: ReactNode
 }) {
-  const [questions, setQuestions] = useState<Question[] | null>(null)
+  const [questions, setQuestions] = useState<CheckQuestion[] | null>(null)
   const [failed, setFailed] = useState(false)
+  const [recordOpen, setRecordOpen] = useState(false)
   const read = useIsRead(concept)
   const markRead = useReadConcepts(s => s.markRead)
   const nextRef = useRef<HTMLButtonElement>(null)
@@ -145,7 +152,7 @@ export function ComprehensionCheckSheet({
   const done = read && !state
 
   return (
-    <Popup onClose={onClose} labelledBy="comprehension-check-title" className="on-paper">
+    <Popup onClose={onClose} suspended={recordOpen} labelledBy="comprehension-check-title" className="on-paper">
       <div ref={topRef} data-testid="comprehension-check" className="flex flex-col gap-4">
         <div className="flex items-center gap-3">
           <PopupTitle id="comprehension-check-title" className="min-w-0 flex-1">Comprehension Check</PopupTitle>
@@ -178,6 +185,7 @@ export function ComprehensionCheckSheet({
             state={check}
             again={check.missed.includes(current.id)}
             onAnswer={answer}
+            onRecord={setRecordOpen}
           />
         )}
       </div>

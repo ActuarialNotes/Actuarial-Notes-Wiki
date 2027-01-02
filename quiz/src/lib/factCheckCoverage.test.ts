@@ -26,6 +26,7 @@ describe('factCheckCoverage', () => {
 
   it('files a path under its kind', () => {
     expect(coverageKind('questions/exam-p/p-1.md')).toBe('questions')
+    expect(coverageKind('comprehension-questions/exam-p/p-cq-001.md')).toBe('comprehension')
     expect(coverageKind('Concepts/Probability.md')).toBe('concepts')
     expect(coverageKind('Resources/Books/X.md')).toBe('resources')
     expect(coverageKind('Assumptions/X.md')).toBe('assumptions')

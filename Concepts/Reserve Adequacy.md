@@ -1,15 +1,15 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:a54427b71a375ada2b81ba1e311224cc9949a25f6188bf8c681c02572beacf7d
+  content_hash: sha256:b574084b9ba01cfcc951e5b718e83158d5764f2751d92df12da88411a0c058ec
   sources:
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ver. July 2010), Ch.1 pp.4-5 (PDF pp.10-11); Ch.3 p.34 (PDF p.40); Ch.15 pp.345-348 (PDF pp.351-354), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
-    - "ASOP No. 43, Property/Casualty Unpaid Claim Estimates (ASB, June 2007, Doc. No. 159), §§3.6.5, 3.7.1, 4.1(f), 4.2(b), pp.7-10 (PDF pp.12-15), sha256:776302c442cb8d3210fc41269d38caeec4c547da8159084b80fa2ac4ce949cce — https://www.actuarialstandardsboard.org/wp-content/uploads/2014/02/asop043_159.pdf"
-    - "CAS Exam 5 Content Outline, Fall 2026, pp.3-6 (tasks A3, B16-B20; Complete Text References), sha256:fd8373ae9bbe7e56b93f99cee304c76c1d29a9d0dc7f07e6ed500bd647f41795 — https://www.casact.org/sites/default/files/2026-03/Exam_5_CO_2026_Fall.pdf"
-  open_findings: 2
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 30, 2010), Ch.1 pp.4-5 (PDF 10-11); Ch.3 p.34 (PDF 40); Ch.15 pp.345-351 (PDF 351-357) and Exhibit I (PDF 362, 364), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "ASOP No. 43, Property/Casualty Unpaid Claim Estimates (ASB, June 2007, updated for deviation language May 1, 2011, Doc. No. 159), §§3.6.5, 3.7.1, 4.1-4.2, pp.7-10 (PDF 12-15), sha256:776302c442cb8d3210fc41269d38caeec4c547da8159084b80fa2ac4ce949cce — https://www.actuarialstandardsboard.org/wp-content/uploads/2014/02/asop043_159.pdf"
+    - "CAS Exam 5 Content Outline v.1 (1 December 2026, effective April/May 2027), pp.3-6, tasks B.1.5, B.3.7-B.3.9, sha256:870a25f62582a69a104daedc6d67c28710ee8e31e4d2f79f22c6186ad192d9eb — https://www.casact.org/sites/default/files/2026-03/Exam_5_CO_2026_Fall.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Reserve Adequacy.md
 ---
@@ -57,7 +57,7 @@ An important final check of the selected [[Ultimate Loss|ultimate claims]], part
 2. **[[Severity|Severities]]**, the ultimate claims divided by the ultimate claim counts.
 3. **[[Pure Premium Analysis|Pure premiums]]**, the ultimate claims divided by the [[Earned Exposure|earned exposures]].
 4. **[[Frequency|Frequencies]]**, the ultimate claim counts divided by the earned exposures, or by earned premium as a proxy when exposures are not available.
-5. **Average unpaid amounts**, the implied average case outstanding on open claims and the average amount of each unreported claim.
+5. **Average unpaid amounts**, the case outstanding and the IBNR together, divided by the number of open and unreported claims.
 
 Each statistic should be stable or follow a consistent trend from year to year, and should agree with what management and the industry say about the business. The review either gives the actuary greater confidence in the estimate or sends the actuary for more information before concluding. [[ASOP 43 - Property Casualty Unpaid Claim Estimates (ASB - 2007)|ASOP 43]] requires the actuary to assess the reasonableness of the estimate with appropriate indicators or tests.
 

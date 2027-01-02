@@ -10,6 +10,17 @@ wiki_link:
   - Concepts/Nominal+Interest+Rate+Convertible+m-thly
 answer: "C"
 points: 1
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:2fcfbead9055e761b31a305280dfed6c7488cfe898edf12dbdda3d51c0b16a7b
+  sources:
+    - "Alghamdi, ACTU 371 Financial Mathematics, Chapter 1: Basic Interest Theory (King Saud University lecture slides), §1.5, 1 + i = (1 + i(m)/m)^m, PDF p.53, sha256:c1ff75e7d6084925b8e82d79355521156f38159da0cae503e0af10c4a7381a99 — https://faculty.ksu.edu.sa/sites/default/files/ACTU371_CH1_MN2.pdf"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-069.md
 ---
 
 A rate is 12% convertible monthly. How does the equivalent annual effective rate compare with 12%?

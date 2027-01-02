@@ -143,3 +143,14 @@ created: 2026-09-12
 - checks_run: Re-read Werner Exposure Trend, Premium Trend, One-Step and Two-Step Trending this session. Formulas checked: average premium at CRL; trend factor (1+t)^n (p.86, 1.02^2.5 = 1.0508); two-step Step 1 = latest average written premium at CRL / historical average earned premium at CRL (p.86, 753/740 = 1.0176), Step 2 projected from the latest point's average written date (p.87). Examples recomputed before reading: 1.03^2 = 1.0609, 5,000,000 x 1.0609 = 5,304,500, LR overstated by 6.09% relative; 798/835 = 0.95569, 1.01^1.75 = 1.01757, product 0.97249, -2.75%.
 - sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 5 p.64 and pp.81-88 (PDF p.76, pp.93-100), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf
 - note: F-001 resolved; four new minor findings fixed and resolved. Confidence medium: both worked examples are vault-authored (recomputed), and the first labels calendar-year earned premium 'accident year 2024' (Werner's 'calendar-accident year' usage makes this tolerable).
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T02:21Z/1a50
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Definition, the three examples of distributional change, average premium per exposure, written premium as a leading indicator, the one-step trend period and its six-month and policy year cases, and the two-step factors read against pp.81-87. Checked Werner & Modlin's 2.5, 2.25 and 2 years and 1.02^2.5 = 1.0508. Recomputed: 1.0609 and $5,304,500; 798/835 = 0.9557, 1.0176 and 0.9725, 2.75% down.
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.5 p.64 and pp.81-88 (PDF p.76, pp.93-100); App. A pp.A-3 to A-4 (PDF pp.340-341), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf
+- note: No findings. Medium: the homeowners and auto examples are the page's own.

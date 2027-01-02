@@ -559,15 +559,16 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   rest of the "add first" documents, then the second-wave topics (vehicles, energy, critical
   infrastructure, social cohesion).
 
-- **Comprehension Check (the maintainer's request, 2026-12-28; built for Exam FM the same day).**
+- **Comprehension Check (the maintainer's request, 2026-12-28; built for Exam FM the same day, and for
+  Exam P on 2027-01-02).**
   Three short, easy questions on each concept's page that check the reader understood
   it; getting all three right marks the page read, with a tick on its title and on its pill on the
   exam page. Moved from the end of the page to the foot, beside Practice, and the tick made a green
   disc (the maintainer's request, 2027-01-02). The questions are `comprehension-questions/<exam-id>/`, apart from the question bank
   (no quiz draws one, no level moves), written by the `concept-comprehension-questions` skill; the
-  read mark syncs through `user_read_concepts`. AI-written, outside Fact Check and awaiting the
-  maintainer's review. Open: the other exams (Exam P next), whether Today's Learn step should use
-  the read mark, and whether the questions join Fact Check.
+  read mark syncs through `user_read_concepts`. AI-written and awaiting the
+  maintainer's review; under Fact Check since 2027-01-02, all 489 checked. Open: the other exams, and whether
+  Today's Learn step should use the read mark.
 - **Updates** (Idea 94, `docs/updates.md`): built 2026-12-25. Weekly public posts at `/updates` on
   what changed in the app and which study notes were corrected, added and fact checked. Not public
   until the maintainer writes a post's introduction. Later: a notice on Today when a page the reader
@@ -1366,6 +1367,13 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
      displayed from that state. Merges L3, L5 and L6; the biggest lever.
   8. **L16, completion problems** (faded worked examples from the publisher's own steps)
      and **L17, a placement check** (a short diagnostic that seeds Level 1), M each.
+     **L17 is built for Exam FM (the maintainer's request, 2027-01-02),** as the first thing a
+     reader with no exams sees on Practice: two or three easy questions searching the learning
+     objectives from the middle, then an exam question on the one found. It sets where a free
+     session's Learn begins and seeds no level, since one easy question can be guessed. The
+     exam date is asked on the results, then the account. Open: the other exams (each needs an
+     easy question per objective, and objectives that build on one another), offering it to a
+     reader who adds Exam FM another way, the start on the account, and the paid plan's order.
   *(Proposed 2026-11-01.)*
 - **C21: every concept page in the standard shape (content plan §3.3a).** A 2026-11-04 audit of
   the 1,298 concept pages an exam page links found 26 in the shape the
@@ -1536,14 +1544,14 @@ Shipped:
 | L7 | Web push reminders | ⬜ | Later | Blocked on E12. Same rules as the email: opt-in, quiet days, framed as an invitation. Was half of P1.3. |
 | L8 | **The Tutor** | 🟡 Phase 1 built 2026-10-18, Preview | Next | `tutor.md`. The reader's own Gem Shop character, floating on every page, walking an Exam 5 candidate through the exam: phases from the exam date, a part served at the moment it is worth most (after reading, when due, to relearn a miss), an FSRS-4.5 scheduler capped by the days left, confidence before every reveal, self-grades banked through `recordReviewAnswers`, and a diagnosis of what is confusing (sure-and-wrong, persistent misses, confusable siblings on one syllabus line, shaky foundations, the weakest kind of part, calibration) with the examiners' reports quoted verbatim. No model. Simplified 2026-11-28: tapped, it says one sentence about what is on screen with at most one button, which opens one part; its tabs, sessions, day plan and all but the after-reading bubble were removed. Next: Phase 2 (timed sets, a `user_tutor_events` sync table), then Beta for Pro (D25). |
 | L9 | Written parts count for their self-grade | ✅ by 2026-10-24 | — | `questionCredit` in `lib/parser.ts`: an ungraded written part is out of the tally; nothing graded, no credit. |
-| L10 | Why half of first quizzes end before the first answer | ⬜ | Proposed | §3.4; `analytics-audit-2026-10-19.md`. L17 may bear on it. |
+| L10 | Why half of first quizzes end before the first answer | ⬜ | Proposed | §3.4; `analytics-audit-2026-10-19.md`. L17 (built for Exam FM, 2027-01-02) skips the concept list and the setup screens, so its `placement_*` events will say whether those were the cause. |
 | L11 | A predicted score beside coverage | ⬜ | Proposed | `learning-review.md` §3.1. Shares a build with the Pro proposal's forecast; D32. Needs L12; checked against L18. |
 | L12 | Novelty-weighted mastery; unseen-first draws; a held-out set | ⬜ | Proposed | `learning-review.md` §3.2; D33. |
 | L13 | The Tutor's scheduler behind the study plan, every ready exam | ⬜ | Proposed | `learning-review.md` §3.3. Merges L3, L5, L6; reuses `lib/tutor/memory.ts`, `log.ts`, `scheduler.ts`. |
 | L14 | Checklist self-marking for written parts | ✅ 2026-11-08 | Built | `answer-checking.md` layer 2; `learning-review.md` §3.4. |
 | L15 | Pacing report, triage, fluency sets | 🟡 fluency sets built 2026-12-25 | Built in part | **Sprints** (`sprints.md`): 90 seconds of one-step calculations on Practice, Exams P and FM, a card for each learning objective's sprints and for what to know first (2026-12-28), times kept in the browser. Next: Exam 5 and MAS-I skills with an account table, then calculator sprints. The pacing report and triage are still proposed: `learning-review.md` §3.5; the data is already in `quiz_sessions`. |
 | L16 | Completion problems (faded worked examples) | ⬜ | Proposed | `learning-review.md` §3.7. |
-| L17 | Placement check when an exam is added | ⬜ | Proposed | `learning-review.md` §3.7. |
+| L17 | Placement test for a new reader | 🟡 Exam FM built 2027-01-02 | Built for Exam FM | §3.4; `learning-review.md` §3.7. `lib/placement.ts`. It sets a starting point and awards no level. Other exams need an easy question per learning objective. |
 | L18 | Ask how the exam went | 🟢 | — | Built 2026-12-13; the migration `20261213_exam_outcomes.sql` is to be applied (until then answers stay in the browser only) with D34's default: a notice on Today (`components/today/ExamOutcomeNotice.tsx`) once an exam date the reader set has gone by, from the published results date where `examSittingDetails.ts` has one (`lib/examOutcome.ts`). Passed / Didn't pass / Didn't sit / Waiting for results (asks again in 14 days, or on the results date) / Rather not say; ✕ asks again in a week. Kept in the browser and `exam_outcomes` (own rows only). A pass is celebrated and offers Mark as passed; Didn't sit offers the date question; Didn't pass asks nothing more. Reading the answers in aggregate is still to do (the §7 outcome row). |
 | L22 | How often a concept is tested | ✅ 2026-11-28 | Built | §3.4. `lib/conceptPapers.ts`, `hooks/usePastPapers.tsx`: **On past papers**, a row of the concept's More menu opening an overlay, for the exam being read for. Not on the objective's card. |
 | L23 | What the examiners said, on the concept page | ✅ 2026-11-28 | Built | §3.4. **Where candidates lost credit**, in the same overlay: `lossPassages`, verbatim, only sentences whose part or own words name the concept, each linked to its question. |
@@ -1979,6 +1987,9 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 
 ## Appendix B: Revision history
 
+- **2027-01-02, the cover holds still on a wide screen (X20).** The maintainer's request: between two
+  pages that open on a cover, the card stays put and takes the next one's size and picture, as a
+  phone's does, and every place's card starts at the same height. Style guide §14.7.
 - **2027-01-02, an added exam's cover flows on through (X20).** The maintainer's request: the art no
   longer folds onto the header. Its bands carry on the way they came in, and the page is already in
   place underneath. Style guide §14.6.

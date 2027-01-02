@@ -2,6 +2,7 @@
 import { defineConfig, loadEnv, type Logger, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { PDFJS_ASSET_DIRS } from './src/lib/pdfjsAssets'
+import { PLACEMENT_EXAMS } from './src/lib/placement'
 import { sharedFormulaPages } from './src/lib/formulaSymbols'
 import { conceptFormulas, formulaCount, sheetMarkdown, wholeSheet } from './src/lib/formulaSheet'
 import path from 'path'
@@ -782,8 +783,8 @@ function formulaPagesPlugin(): Plugin {
 }
 
 // How much of the vault has been fact checked (lib/factCheckCoverage.ts): every
-// content file VERIFY covers — the root syllabus pages, questions/, Concepts/,
-// Resources/ and Assumptions/, as `verify_lib.iter_content_files` lists them —
+// content file VERIFY covers — the root syllabus pages, questions/,
+// comprehension-questions/, Concepts/, Resources/ and Assumptions/, as `verify_lib.iter_content_files` lists them —
 // counted by kind and status. A few hundred bytes, for About › How it's checked.
 async function collectFactCheckCoverage() {
   const files: { path: string; status: ReturnType<typeof verificationStatusOf> }[] = []
@@ -791,7 +792,7 @@ async function collectFactCheckCoverage() {
     if (!name.endsWith('.md') || !isSyllabusPage(name)) continue
     files.push({ path: name, status: verificationStatusOf(await readFile(path.join(REPO_ROOT, name), 'utf8')) })
   }
-  for (const dir of ['questions', 'Concepts', 'Resources', 'Assumptions']) {
+  for (const dir of ['questions', 'comprehension-questions', 'Concepts', 'Resources', 'Assumptions']) {
     const names = await readdir(path.join(REPO_ROOT, dir), { recursive: true }).catch(() => [] as string[])
     for (const name of names) {
       if (!name.endsWith('.md')) continue
@@ -1148,6 +1149,24 @@ function comprehensionQuestionsPlugin(): Plugin {
       }
       const folder = folders[id.slice(FOLDER.length)]
       if (folder) return `export default ${JSON.stringify(folder)}`
+    },
+  }
+}
+
+// The placement test's few questions (lib/placement.ts), apart from their
+// exam's folder above: a new reader's first screen waits for them.
+function placementQuestionsPlugin(): Plugin {
+  const ID = 'virtual:placement-questions'
+  return {
+    name: 'placement-questions',
+    resolveId: (id) => id === ID ? '\0' + id : undefined,
+    load: async (id) => {
+      if (id !== '\0' + ID) return
+      const exams = await Promise.all(Object.entries(PLACEMENT_EXAMS).map(async ([key, exam]) => [
+        key,
+        await Promise.all(exam.steps.map(s => readFile(path.join(REPO_ROOT, 'comprehension-questions', exam.folder, `${s.check}.md`), 'utf-8'))),
+      ]))
+      return `export default ${JSON.stringify(Object.fromEntries(exams))}`
     },
   }
 }
@@ -1632,7 +1651,7 @@ function seoPagesPlugin(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), examPagesPlugin(), examSyllabiPlugin(), wikiContentPlugin(), storeBooksPlugin(), readingRoutesPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), calculatorKeysPlugin(), calculatorQuestionKeysPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionBanksPlugin(), questionCountsPlugin(), formulaCountsPlugin(), formulaPagesPlugin(), factCheckCoveragePlugin(), updatesPlugin(), unaskableConceptsPlugin(), studyPlanDataPlugin(), teamMediaPlugin(), knowledgeGraphPlugin(), learningPathsPlugin(), comprehensionChecksPlugin(), comprehensionQuestionsPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
+  plugins: [react(), examPagesPlugin(), examSyllabiPlugin(), wikiContentPlugin(), storeBooksPlugin(), readingRoutesPlugin(), coworkVaultPlugin(), assumptionBankPlugin(), calculatorKeysPlugin(), calculatorQuestionKeysPlugin(), podcastScriptsPlugin(), resourceTimelinePlugin(), questionBanksPlugin(), questionCountsPlugin(), formulaCountsPlugin(), formulaPagesPlugin(), factCheckCoveragePlugin(), updatesPlugin(), unaskableConceptsPlugin(), studyPlanDataPlugin(), teamMediaPlugin(), knowledgeGraphPlugin(), learningPathsPlugin(), comprehensionChecksPlugin(), comprehensionQuestionsPlugin(), placementQuestionsPlugin(), examGuidesPlugin(), pdfjsAssetsPlugin(), vaultMediaPlugin(), seoPagesPlugin(), aiConnectorAssetsPlugin()],
   resolve: {
     alias: { '@': path.resolve(__dirname, 'src') },
   },

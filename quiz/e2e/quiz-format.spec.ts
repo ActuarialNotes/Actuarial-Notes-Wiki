@@ -198,9 +198,9 @@ test.describe('practice home', () => {
     await expect(page.getByTestId('all-exams')).toBeVisible()
     // An address that names an exam opens it without adding it.
     await page.goto('/?topic=Exam%205')
-    await expect(page.getByTestId('practice-exam')).toContainText('Exam 5')
+    await expect(page.getByTestId('rail-exam')).toContainText('Exam 5')
     // The exam at the top is the switcher, which offers to add the exam being visited.
-    await page.getByTestId('practice-exam').click()
+    await page.getByTestId('rail-exam').click()
     await expect(page.getByTestId('add-exam').or(page.getByRole('dialog', { name: 'Your exams' })).first()).toBeVisible()
     await page.keyboard.press('Escape')
     // The visit left nothing in focus.
@@ -214,7 +214,7 @@ test.describe('practice home', () => {
     const all = page.getByTestId('all-exams')
     await all.getByRole('button', { name: 'CAS' }).click()
     await all.getByRole('link', { name: /^Exam 5\b/ }).click()
-    await expect(page.getByTestId('practice-exam')).toContainText('Exam 5')
+    await expect(page.getByTestId('rail-exam')).toContainText('Exam 5')
     // The visit added nothing.
     await page.goto('/practice/quiz')
     await expect(page.getByTestId('practice-add-exam')).toBeVisible()

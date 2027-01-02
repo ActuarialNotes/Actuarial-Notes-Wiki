@@ -42,7 +42,9 @@ paths:
   date back to today (`components/switcher/PlanForming.tsx`, paced by `lib/planForming.ts`). A **visitor's exams live in the browser**
   (`quiz.browserExams`, read and written by the same context, joined to the account once on
   sign-in), so `useExamProgress` works signed out and Today is open to a visitor. The screens are
-  `components/switcher/`: `ExamSwitcherButton` (the control: logo, name, chevron),
+  `components/switcher/`: `ExamSwitcherButton` (the control: logo, name, chevron;
+  **the phone's alone**: on a wide screen the rail's is the only switcher drawn, and on a visit the
+  button tells it which exam to name, `visit` in `stores/examSwitcher.ts`),
   `ExamSwitcherSheet` (Your exams, with Edit: change date, mark as passed, remove) and
   `AddExamFlow`, mounted once by `ExamSwitcherHost` and opened through `stores/examSwitcher.ts`.
   **Each place reads it and has no chooser of its own:** Today; the exam page (the strip's logo
@@ -63,6 +65,10 @@ paths:
   only exams with a bank) as a visit, never adding it. `ExamScopeSwitch` is still Flashcards',
   Resources' and Add cards' this-exam / all switch. A reader with no exams sees one **Add an exam** row
   (`AddExamPanel`, opening the switcher) on Today, Study Guides and Practice, never the inline flow.
+
+- **A Beta exam is disclosed before it is added** (`BetaExamScreen.tsx`): picked in `AddExamFlow`,
+  from the list, a region or a visited page, it fills the screen with the Beta popup's own words
+  (`BetaExamDetails`) until **I understand** is pressed. Every spec that adds a Beta exam presses it.
 
 - **An added exam's cover fills the screen** (`ExamAddedCover.tsx`, style guide §14.6). `AddExamFlow`
   awaits `useExamAdded().play` after the exam is saved: it resolves with the reader's choice,

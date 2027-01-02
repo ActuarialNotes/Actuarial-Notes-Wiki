@@ -22,10 +22,11 @@
 
 import { Fragment, useContext, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { BadgeCheck, Bookmark, Home, Building2, ChevronDown, ChevronRight, ExternalLink, Globe2, LocateFixed, MapPin, Search, SlidersHorizontal, Star, X } from 'lucide-react'
+import { Bookmark, Home, Building2, ChevronDown, ChevronRight, ExternalLink, Globe2, LocateFixed, MapPin, Search, SlidersHorizontal, Star, X } from 'lucide-react'
 import { CommunityMap, type MapFocus, type MapSite } from '@/components/community/CommunityMap'
 import { ExamProgressContext } from '@/contexts/examProgress'
 import { HeaderBack } from '@/components/nav/Places'
+import { JOB_META_LINE, JobMeta, JobMetaIcon, type JobMetaKind } from '@/components/jobs/JobMeta'
 import { LoadingMark } from '@/components/LoadingMark'
 import { ListPanel, ListRow } from '@/components/ui/ListPanel'
 import { Popup, PopupFoot, PopupTitle } from '@/components/ui/Popup'
@@ -50,21 +51,19 @@ import { useExamCredits } from '@/hooks/useExamCredits'
 import { useJobsFeed } from '@/hooks/useJobsFeed'
 import { useCopyCountry } from '@/hooks/useCopyCountry'
 import { useSavedJobs, useSavedJobsSync } from '@/hooks/useSavedJobs'
-import { useExamSwitcher } from '@/stores/examSwitcher'
 import { copyCountry, countryFlag } from '@/lib/copyPlaces'
-import { examPageIdFromFile } from '@/lib/examMenu'
 import { EXAM_BODIES } from '@/lib/questionPublisher'
 import { wikiRoute } from '@/lib/wikiRoutes'
 import { cityPhoto, photoCredit, postingLogo, type JobCityPhoto } from '@/lib/jobMedia'
 import {
-  AREA_LABEL, JOB_EXAMS, LEVEL_LABEL, choicesIn, companyCounts, filterCounts, filterJobs, filterLabel, groupPlaces, hostOf, jobCities, jobsIn,
-  placeCountries, placesCountry, postedLabel, placeInRegion, regionCounts, postingFrom, postingsCount, readJobFilter, tagPieces, visiblePlaces, writeJobFilter, countryWithoutPostings, remoteJobs,
-  type JobArea, type JobFilter, type JobLevel, type JobPosting, type JobSource,
+  AREA_LABEL, LEVEL_LABEL, applyPlace, choicesIn, companyCounts, filterCounts, filterJobs, filterLabel, groupPlaces, hostOf, isRemote, jobCities, jobsIn,
+  placeCountries, placesCountry, postedLabel, placeInRegion, regionCounts, postingFrom, postingsCount, readJobFilter, tagGroups, visiblePlaces, writeJobFilter, countryWithoutPostings, remoteJobs,
+  type JobArea, type JobFilter, type JobLevel, type JobPosting, type JobSource, type TagKind, type TagPiece,
 } from '@/lib/jobs'
 import {
-  SORT_LABEL, distanceLabel, fitLine, hasReaderExams, isHere, isNearby, jobDistance, jobFit, loadFilterChoice, loadJobsNear, loadSeenJobs, matchJobs, namesFilter,
-  newJobs, postedShort, readJobList, readerExams, readyJobs, rowTags, splitNearby, saveFilterChoice, saveJobsNear, saveSeenJobs, seenAfter, sortChoices, sortJobs, suggestedFilter, suggestionLine,
-  writeJobList, type JobFit, type JobListState, type JobSort, type JobTab, type JobsNear, type ReaderExams,
+  SORT_LABEL, distanceLabel, hasReaderExams, isHere, isNearby, jobDistance, loadFilterChoice, loadJobsNear, loadSeenJobs, matchJobs, namesFilter,
+  newJobs, postedShort, readJobList, readerExams, readyJobs, splitNearby, saveFilterChoice, saveJobsNear, saveSeenJobs, seenAfter, sortChoices, sortJobs, suggestedFilter, suggestionLine,
+  writeJobList, type JobListState, type JobSort, type JobTab, type JobsNear,
 } from '@/lib/jobsDiscover'
 import { RESUME_ENABLED } from '@/lib/featureFlags'
 import { cityChoices, nearestPickCity, readCities, searchCities, type PickCity, type StoredCity } from '@/lib/jobCityList'
@@ -114,28 +113,21 @@ function CityCard({ photo, city, onClose }: { photo: JobCityPhoto; city: string;
   )
 }
 
-/** Where the reader stands against a posting's exams, in words, with a badge when they have them all. */
-function FitLine({ fit }: { fit: JobFit }) {
-  return (
-    <span className="mt-1 flex items-center gap-1.5 text-sm font-semibold leading-snug" data-testid="job-fit" data-fit={fit.kind}>
-      {fit.kind === 'ready' ? <BadgeCheck className="h-4 w-4 shrink-0" aria-hidden /> : <span aria-hidden className="h-2 w-2 shrink-0 rounded-full border-[1.5px] border-foreground" />}
-      {fitLine(fit)}
-    </span>
-  )
-}
-
-/** A row of the posting's facts: its label and its value. */
-function Fact({ label, children }: { label: string; children: ReactNode }) {
+/** A row of the posting's facts: its icon, its label and its value. */
+function Fact({ kind, label, children }: { kind: JobMetaKind; label: string; children: ReactNode }) {
   return (
     <div className="flex min-h-[48px] items-center justify-between gap-4 px-4 py-2.5 text-[15px]">
-      <dt className="shrink-0 font-semibold">{label}</dt>
+      <dt className="flex shrink-0 items-center gap-2.5 font-semibold"><JobMetaIcon kind={kind} />{label}</dt>
       <dd className="min-w-0 text-right">{children}</dd>
     </div>
   )
 }
 
+/** What a posting's words ask for, as its facts label them. */
+const ASK_LABEL: Readonly<Record<TagKind, string>> = { level: 'Level', area: 'Practice area', exams: 'Exams', credentials: 'Credentials', language: 'Language' }
+
 /** Links to the exams' study guides and the credentials' pages, comma-separated. */
-function TagLinks({ pieces }: { pieces: ReturnType<typeof tagPieces> }) {
+function TagLinks({ pieces }: { pieces: readonly TagPiece[] }) {
   return (
     <>
       {pieces.map((p, i) => (
@@ -202,14 +194,14 @@ function FilterPopup({ pool, city, country, sources, filter, onChange, onLeaveCi
         </div>
       )}
       {levels.length > 0 && <section className="flex flex-col gap-2">
-        <h3 className="px-1 text-[17px] font-bold">Level</h3>
+        <h3 className="flex items-center gap-2 px-1 text-[17px] font-bold"><JobMetaIcon kind="level" />Level</h3>
         <div className="flex flex-wrap gap-2">
           {chip(filter.level === null, 'Any', null, () => onChange({ ...filter, level: null }), 'jobs-level-any')}
           {levels.map(l => chip(filter.level === l, LEVEL_LABEL[l], counts.level[l], () => onChange({ ...filter, level: l }), `jobs-level-${l}`))}
         </div>
       </section>}
       {areas.length > 0 && <section className="flex flex-col gap-2">
-        <h3 className="px-1 text-[17px] font-bold">Practice area</h3>
+        <h3 className="flex items-center gap-2 px-1 text-[17px] font-bold"><JobMetaIcon kind="area" />Practice area</h3>
         <div className="flex flex-wrap gap-2">
           {chip(filter.area === null, 'Any', null, () => onChange({ ...filter, area: null }), 'jobs-area-any')}
           {areas.map(a => chip(filter.area === a, AREA_LABEL[a], counts.area[a], () => onChange({ ...filter, area: a }), `jobs-area-${a}`))}
@@ -219,6 +211,7 @@ function FilterPopup({ pool, city, country, sources, filter, onChange, onLeaveCi
         <section className="flex flex-col gap-2">
           <FoldPicker
             name="Location"
+            kind="place"
             value={city ? IN_CITY : filter.region}
             options={[
               { value: null, label: everywhere, count: filterJobs(pool, { ...filter, region: null }).length },
@@ -238,9 +231,10 @@ function FilterPopup({ pool, city, country, sources, filter, onChange, onLeaveCi
         <section className="flex flex-col gap-2">
           <FoldPicker
             name="Company"
+            kind="company"
             value={filter.company ?? null}
             options={[
-              { value: null, label: foldLabel(<Building2 className="h-5 w-5 shrink-0" aria-hidden />, 'Any company'), count: filterJobs(jobs, { ...filter, company: null }).length },
+              { value: null, label: foldLabel(null, 'Any company'), count: filterJobs(jobs, { ...filter, company: null }).length },
               ...companies.map(c => ({ value: c.company, label: foldLabel(companyLogo(c.company), c.company), count: c.count })),
             ]}
             onPick={company => onChange({ ...filter, company })}
@@ -271,13 +265,13 @@ function countryChoices(reader: string): string[] {
  */
 interface FoldOption { value: string | null; label: ReactNode; count: number }
 
-function FoldPicker({ name, value, options, onPick, testId }: { name: string; value: string | null; options: readonly FoldOption[]; onPick: (value: string | null) => void; testId: string }) {
+function FoldPicker({ name, kind, value, options, onPick, testId }: { name: string; kind: JobMetaKind; value: string | null; options: readonly FoldOption[]; onPick: (value: string | null) => void; testId: string }) {
   const [open, setOpen] = useState(false)
   const chosen = options.find(o => o.value === value) ?? options[0]
   return (
     <div className="overflow-hidden rounded-[22px] border border-border" data-testid={`${testId}-picker`}>
       <button type="button" aria-expanded={open} aria-controls={testId} onClick={() => setOpen(o => !o)} className={inkMenuItem(false)} data-testid={`${testId}-toggle`}>
-        <span className="shrink-0 text-[15px] font-normal">{name}</span>
+        <span className="flex shrink-0 items-center gap-2.5 text-[15px] font-normal"><JobMetaIcon kind={kind} />{name}</span>
         <span className="flex min-w-0 flex-1 items-center justify-end gap-2">{chosen.label}</span>
         <ChevronDown className={inkChevron(open)} aria-hidden />
       </button>
@@ -329,7 +323,7 @@ function HeadOfficesPopup({ site, jobs, cityJobs, onSearch, onCity, onClose }: {
     <Popup onClose={onClose} labelledBy="jobs-hq-title">
       <div className="flex flex-col gap-1">
         <PopupTitle id="jobs-hq-title">{site.city}</PopupTitle>
-        <span className="text-[15px]">{site.employers.length === 1 ? '1 head office' : `${site.employers.length} head offices`}</span>
+        <JobMeta kind="company" className="text-[15px]">{site.employers.length === 1 ? '1 head office' : `${site.employers.length} head offices`}</JobMeta>
       </div>
       <ul className="divide-y divide-border rounded-[18px] border border-border" data-testid="jobs-hq-list">
         {site.employers.map(e => {
@@ -425,12 +419,12 @@ function HeadOfficesList({ hqs, near, jobCounts, onPick, onSearch }: {
                     <span aria-hidden className="mx-1 h-[9px] w-[9px] shrink-0 rotate-45 bg-foreground" />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[15px] font-bold leading-snug">{hq.name}</span>
-                      <span className="block truncate text-sm leading-snug">
-                        {hq.city}
-                        {km !== null && <> · <span className="whitespace-nowrap font-semibold">{distanceLabel(km)}</span></>}
+                      <span className={cn(JOB_META_LINE, 'text-sm leading-snug')}>
+                        <JobMeta kind="place">{hq.city}</JobMeta>
+                        {km !== null && <JobMeta kind="distance" className="whitespace-nowrap font-semibold">{distanceLabel(km)}</JobMeta>}
                       </span>
                     </span>
-                    {n > 0 && <span className="shrink-0 whitespace-nowrap text-sm font-semibold tabular-nums" data-testid="jobs-hq-item-jobs">{n === 1 ? '1 job' : `${n} jobs`}</span>}
+                    {n > 0 && <JobMeta kind="jobs" className="shrink-0 whitespace-nowrap text-sm font-semibold tabular-nums" testId="jobs-hq-item-jobs">{n === 1 ? '1 job' : `${n} jobs`}</JobMeta>}
                     <ChevronRight className="h-5 w-5 shrink-0" aria-hidden />
                   </button>
                 </li>
@@ -475,6 +469,7 @@ function WhereToLookPopup({ body, near, gap, onClose }: { body: string | null; n
       </div>
       <FoldPicker
         name="Country"
+        kind="place"
         value={country}
         options={[null, ...choices].map(code => ({
           value: code,
@@ -501,7 +496,10 @@ function WhereToLookPopup({ body, near, gap, onClose }: { body: string | null; n
                 <span className="min-w-0 flex-1">
                   <span className="block text-[17px] font-semibold leading-snug">{place.name}</span>
                   <span className="block text-[15px] leading-snug">{place.description}</span>
-                  <span className="mt-1 block text-sm font-medium">{hostOf(place.url)}{place.entryLevel && ' · Students'}</span>
+                  <span className={cn(JOB_META_LINE, 'mt-1 text-sm font-medium')}>
+                    <JobMeta kind="site">{hostOf(place.url)}</JobMeta>
+                    {place.entryLevel && <JobMeta kind="students">Students</JobMeta>}
+                  </span>
                 </span>
                 <ExternalLink className="mt-1 h-4 w-4 shrink-0" aria-hidden />
               </a>
@@ -580,7 +578,7 @@ function CityPopup({ withJobs, counts, city, readerCountry, onPick, onClear, onC
             return (
               <button key={c.label} type="button" aria-pressed={on} onClick={() => onPick(c)} className={inkMenuItem(on)} data-testid="jobs-city-option">
                 {foldLabel(flag(c.country), c.label)}
-                {count > 0 && <span className={INK_MENU_VALUE}>{count} {count === 1 ? 'job' : 'jobs'}</span>}
+                {count > 0 && <JobMeta kind="jobs" className={INK_MENU_VALUE}>{count} {count === 1 ? 'job' : 'jobs'}</JobMeta>}
                 <span className="flex w-5 shrink-0 justify-center">{on && <CheckMark className="h-5 w-5" label="Your city" />}</span>
               </button>
             )
@@ -600,9 +598,9 @@ function CityPopup({ withJobs, counts, city, readerCountry, onPick, onClear, onC
 
 type Kept = 'saved' | 'applied' | null
 
-/** One posting in the list: who it is from, its title, its tags and its fit; it opens the posting, and its bookmark saves it. */
-function PostingRow({ job, sources, now, isNew, fit, status, gone, distance, nearby, onOpen, onSave, onPoint }: {
-  job: JobPosting; sources: readonly JobSource[]; now: Date; isNew: boolean; fit: JobFit | null; status: Kept; gone: boolean
+/** One posting in the list: who it is from, its title and its tags; it opens the posting, and its bookmark saves it. */
+function PostingRow({ job, sources, now, isNew, status, gone, distance, nearby, onOpen, onSave, onPoint }: {
+  job: JobPosting; sources: readonly JobSource[]; now: Date; isNew: boolean; status: Kept; gone: boolean
   /** How far it is from the reader's city ("40 km"), when one is chosen and the posting has a city. */
   distance: string | null
   /** In the reader's city or a town beside it: the row is marked with a bar and its distance filled. */
@@ -611,9 +609,10 @@ function PostingRow({ job, sources, now, isNew, fit, status, gone, distance, nea
 }) {
   const from = postingFrom(job, sources)
   const posted = postedShort(job.posted, now)
-  const tags = gone ? '' : rowTags(job.tags, fit).map(p => p.text).join(' · ')
+  const tags = gone ? [] : tagGroups(job.tags)
   const where = job.location ?? (job.places.length === 0 ? 'Remote' : null)
-  const mark = status === 'applied' ? 'Applied' : gone ? 'No longer listed' : isNew ? 'New' : null
+  const remote = isRemote(job)
+  const mark = status === 'applied' ? { kind: 'applied', text: 'Applied' } as const : gone ? { kind: 'gone', text: 'No longer listed' } as const : isNew ? { kind: 'new', text: 'New' } as const : null
   return (
     <div
       className="relative flex items-start [&+&]:before:absolute [&+&]:before:left-[62px] [&+&]:before:right-0 [&+&]:before:top-0 [&+&]:before:h-px [&+&]:before:bg-border [&+&]:before:content-['']"
@@ -631,17 +630,20 @@ function PostingRow({ job, sources, now, isNew, fit, status, gone, distance, nea
         <SellerLogo seller={postingLogo(job, from)} size="md" className="mt-0.5 shrink-0" monogramClassName={MONOGRAM} />
         <span className="min-w-0 flex-1">
           <span className="block text-body font-semibold leading-snug">{job.title}</span>
-          <span className="block text-subhead leading-snug">{[from, where].filter(Boolean).join(' · ')}{distance && <> · <span className="whitespace-nowrap font-semibold" data-testid="job-distance">{distance}</span></>}</span>
-          {(mark || tags || posted) && (
-            <span className="mt-0.5 block text-footnote leading-snug">
-              {mark && <span className="font-bold" data-testid={mark === 'New' ? 'job-new' : 'job-mark'}>{mark}</span>}
-              {mark && (tags || posted) && ' · '}
-              {tags && <span data-testid="job-tags">{tags}</span>}
-              {tags && posted && ' · '}
-              {posted}
+          {from && <span className="block text-subhead leading-snug">{from}</span>}
+          {(where || distance) && (
+            <span className={cn(JOB_META_LINE, 'mt-0.5 text-footnote leading-snug')}>
+              {where && <JobMeta kind={remote ? 'remote' : 'place'}>{where}</JobMeta>}
+              {distance && <JobMeta kind="distance" className="whitespace-nowrap font-semibold" testId="job-distance">{distance}</JobMeta>}
             </span>
           )}
-          {fit && <FitLine fit={fit} />}
+          {(mark || tags.length > 0 || posted) && (
+            <span className={cn(JOB_META_LINE, 'mt-0.5 text-footnote leading-snug')}>
+              {mark && <JobMeta kind={mark.kind} className="font-bold" testId={mark.kind === 'new' ? 'job-new' : 'job-mark'}>{mark.text}</JobMeta>}
+              {tags.map(g => <JobMeta key={g.kind} kind={g.kind} testId="job-tag">{g.pieces.map(p => p.text).join(', ')}</JobMeta>)}
+              {posted && <JobMeta kind="posted">{posted}</JobMeta>}
+            </span>
+          )}
         </span>
       </button>
       <button
@@ -699,65 +701,23 @@ function SortMenu({ sort, sorts, onPick, onOpen }: { sort: JobSort; sorts: reado
   )
 }
 
-/** The exams a posting names, each ticked when passed and dashed when not, and the one thing to do about the one left. */
-function YourExams({ job, fit, exams }: { job: JobPosting; fit: JobFit; exams: ReaderExams }) {
-  const openAdd = useExamSwitcher(s => s.openAdd)
-  const named = job.tags.exams ?? []
-  const missing = fit.kind === 'next' && fit.missing ? JOB_EXAMS[fit.missing] ?? null : null
-  return (
-    <section className="flex flex-col gap-3 surface-card rounded-[18px] px-4 py-3.5" data-testid="job-page-fit">
-      <h3 className="text-[15px] font-bold">Your exams</h3>
-      {named.length > 0 && (
-        <ul className="flex flex-wrap gap-1.5">
-          {named.map(id => {
-            const passed = exams.passed.has(id)
-            return (
-              <li key={id} className={`inline-flex h-8 items-center gap-1.5 rounded-full border-[1.5px] border-foreground px-3 text-sm font-bold ${passed ? '' : 'border-dashed'}`} data-passed={passed}>
-                {passed && <CheckMark className="h-4 w-4" />}
-                {JOB_EXAMS[id]?.label ?? id}
-              </li>
-            )
-          })}
-        </ul>
-      )}
-      <p className="text-[15px] font-semibold">{fitLine(fit)}</p>
-      {missing?.page && (exams.studying.has(fit.missing!)
-        ? (
-          <Link to={wikiRoute({ kind: 'exam', name: missing.page })} className={inkMenuItem(false, 'rounded-[14px] bg-foreground/5')} data-testid="job-gap">
-            <span className="min-w-0 flex-1">Study for {missing.label}</span>
-            <ChevronRight className="h-5 w-5 shrink-0" aria-hidden />
-          </Link>
-        ) : (
-          <button type="button" onClick={() => openAdd(examPageIdFromFile(missing.page!))} className={inkMenuItem(false, 'rounded-[14px] bg-foreground/5')} data-testid="job-gap">
-            <span className="min-w-0 flex-1">Add {missing.label} to your exams</span>
-            <ChevronRight className="h-5 w-5 shrink-0" aria-hidden />
-          </button>
-        ))}
-    </section>
-  )
-}
-
 /**
- * One posting, in the list's place: who it is from, the reader's
- * exams against it, what its words ask for, and the way out as the one filled
+ * One posting, in the list's place: who it is from, what its words ask for, and the way out as the one filled
  * button at the foot. Back from the source, the reader is asked whether they
  * applied. Nothing here is more than the feed keeps (docs/jobs.md).
  */
-function PostingDetail({ job, sources, exams, status, gone, backLabel, onBack, onSave, onStatus }: {
-  job: JobPosting; sources: readonly JobSource[]; exams: ReaderExams; status: Kept; gone: boolean
+function PostingDetail({ job, sources, status, gone, backLabel, onBack, onSave, onStatus }: {
+  job: JobPosting; sources: readonly JobSource[]; status: Kept; gone: boolean
   backLabel: string; onBack: () => void; onSave: () => void; onStatus: (status: 'saved' | 'applied' | 'removed') => void
 }) {
-  const fit = jobFit(job, exams)
   const now = useMemo(() => new Date(), [])
   const [ask, setAsk] = useState(false)
   const from = postingFrom(job, sources)
-  const pieces = gone ? [] : tagPieces(job.tags)
-  const area = !gone && job.tags.area ? AREA_LABEL[job.tags.area] : null
-  // "2+ exams", then the exams it names ("Exam 6" names no one guide, so it stays text).
-  const examPieces = pieces.filter(p => p.kind === 'exam' || (p.kind === 'text' && (/^\d+\+ exams?$/.test(p.text) || p.text.startsWith('Exam '))))
-  const designations = pieces.filter(p => p.kind === 'designation')
+  // Each thing its words ask for, under one label; "2+ exams" comes before the exams it names.
+  const asks = gone ? [] : tagGroups(job.tags)
   const posted = postedLabel(job.posted, now).replace(/^Posted /, '')
   const host = hostOf(job.url)
+  const place = applyPlace(job)
   return (
     <div className="flex min-h-0 flex-1 flex-col" data-testid="job-detail">
       <div className="flex shrink-0 items-center justify-between px-2 pt-1">
@@ -787,15 +747,10 @@ function PostingDetail({ job, sources, exams, status, gone, backLabel, onBack, o
           </div>
         </div>
         {gone && <p className="text-[15px] font-semibold" data-testid="job-gone">No longer listed. It may have been filled or taken down; the link may still open.</p>}
-        {fit && <YourExams job={job} fit={fit} exams={exams} />}
         <dl className={cn(OUTLINE_TILE, 'flex flex-col divide-y divide-border overflow-hidden')}>
-          {job.location && <Fact label="Where">{job.location}</Fact>}
-          {!gone && <Fact label="Level">{LEVEL_LABEL[job.tags.level]}</Fact>}
-          {area && <Fact label="Practice area">{area}</Fact>}
-          {examPieces.length > 0 && <Fact label="Exams"><TagLinks pieces={examPieces} /></Fact>}
-          {designations.length > 0 && <Fact label="Credentials"><TagLinks pieces={designations} /></Fact>}
-          {!gone && job.tags.french && <Fact label="Language">French</Fact>}
-          {posted && <Fact label="Posted">{posted}</Fact>}
+          {job.location && <Fact kind={isRemote(job) ? 'remote' : 'place'} label="Where">{job.location}</Fact>}
+          {asks.map(g => <Fact key={g.kind} kind={g.kind} label={ASK_LABEL[g.kind]}>{g.kind === 'language' ? 'French' : <TagLinks pieces={g.pieces} />}</Fact>)}
+          {posted && <Fact kind="posted" label="Posted">{posted}</Fact>}
         </dl>
         <p className="px-1 text-footnote">The full posting, with how to apply, is on {host}.</p>
         {(RESUME_ENABLED || status === 'applied') && (
@@ -820,11 +775,11 @@ function PostingDetail({ job, sources, exams, status, gone, backLabel, onBack, o
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => { if (status !== 'applied') setAsk(true) }}
-          className={buttonVariants({ size: 'main', className: 'w-full gap-2' })}
+          className={cn(buttonVariants({ size: 'main' }), 'w-full gap-2 px-4')}
           data-testid="job-posting-link"
         >
-          {status === 'applied' ? `Open on ${host}` : `Apply on ${host}`}
-          <ExternalLink className="h-4 w-4" aria-hidden />
+          <span className="min-w-0 truncate">{status === 'applied' ? `Open on ${place}` : `Apply on ${place}`}</span>
+          <ExternalLink className="h-4 w-4 shrink-0" aria-hidden />
         </a>
       </div>
     </div>
@@ -1092,7 +1047,6 @@ export default function Jobs() {
       sources={feed.sources}
       now={now}
       isNew={freshIds.has(job.id)}
-      fit={gone ? null : jobFit(job, exams)}
       status={savedStatus(saved, job.id)}
       gone={gone}
       distance={groups && isHere(kmOf(job)) ? null : distanceOf(job)}
@@ -1132,7 +1086,6 @@ export default function Jobs() {
           key={openJob.id}
           job={openJob}
           sources={feed.sources}
-          exams={exams}
           status={savedStatus(saved, openJob.id)}
           gone={feed.status === 'ready' && !byId.has(openJob.id)}
           backLabel={backLabel}
@@ -1193,7 +1146,7 @@ export default function Jobs() {
                 <div className="flex items-center justify-between gap-2">
                   <div className="min-w-0">
                     <h2 className="truncate text-title font-bold">{scope}</h2>
-                    <p className="text-footnote">{scoped.length} {scoped.length === 1 ? 'actuarial job' : 'actuarial jobs'}</p>
+                    <p className="text-footnote"><JobMeta kind="jobs">{scoped.length} {scoped.length === 1 ? 'actuarial job' : 'actuarial jobs'}</JobMeta></p>
                   </div>
                   <button type="button" onClick={clearScope} className={chip(false)} data-testid="jobs-scope-clear">Every city</button>
                 </div>

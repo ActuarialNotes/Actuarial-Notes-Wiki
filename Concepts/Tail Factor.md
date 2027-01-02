@@ -1,13 +1,13 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:c4cbd56eb0dbe9d11739a3fdf3841f76f55fbdec21bbd16806a34201370a6359
+  content_hash: sha256:40d5260af347401062c1b56bdf229b05eed056f3452b24e4cdd2ac28823e1e85
   sources:
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch.7 Step 5-6, PDF pp.95-97 (printed 89-91): tail factor approaches, Thorne on tail leverage, CDF at the last age = tail, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
-  open_findings: 1
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.3 pp.42-43 (PDF pp.48-49); Ch.7 Steps 5-6, pp.89-91 (PDF pp.95-97), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Tail Factor.md
 ---
@@ -20,7 +20,7 @@ A **Tail Factor** is the development factor from the last age observed in a [[De
 
 - $C_{\text{AY},N}$ is the accident year's claims at age $N$.
 
-The tail factor is the [[Cumulative Development Factor|cumulative development factor]] at the last age. When no development is expected after the last age, the tail factor is 1.000. The cumulative factor at an earlier age then includes only the remaining age-to-age factors, and an accident year at the last age is fully developed, with no IBNR. A triangle whose data have stopped developing, such as a report year triangle with no claims reported after its last age, needs no tail.
+The tail factor is the [[Cumulative Development Factor|cumulative development factor]] at the last age. When no development is expected after the last age, the tail factor is 1.000. The cumulative factor at an earlier age then includes only the remaining age-to-age factors, and an accident year at the last age is fully developed, with no IBNR. A triangle whose data have stopped developing needs no tail.
 
 > [!example]- How much IBNR does each give the year? {Example}
 > The oldest accident year has $\$2{,}000{,}000$ of reported claims at 120 months, the last age of the triangle. Two tail factors are considered, 1.030 and 1.050.

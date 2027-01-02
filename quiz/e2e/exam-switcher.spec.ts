@@ -13,6 +13,11 @@ async function stayHere(page: Page) {
   await page.getByTestId('exam-added-cover').getByRole('button', { name: 'Stay here' }).click({ timeout: 30_000 })
 }
 
+/** A Beta exam says what Beta means before its date is asked. */
+async function understandBeta(page: Page) {
+  await page.getByTestId('beta-exam-screen').getByRole('button', { name: 'I understand' }).click()
+}
+
 test.beforeEach(async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-11-23T10:00:00'))
 })
@@ -66,6 +71,7 @@ test('Exam 6 is one row that asks for the region, and offers that region\'s sitt
   await expect(region.getByText('Canada')).toBeVisible()
   await expect(region.getByText('United States')).toBeVisible()
   await region.getByTestId('add-exam-region-6C').click()
+  await understandBeta(page)
 
   const date = page.getByTestId('exam-date')
   await expect(date.getByRole('heading', { name: 'When is your exam?' })).toBeVisible()
@@ -82,6 +88,52 @@ test('Exam 6 is one row that asks for the region, and offers that region\'s sitt
   await expect(page.getByTestId('add-exam-regional-CAS-6')).toContainText('Exam 6C · Canada')
   await page.getByTestId('add-exam-regional-CAS-6').click()
   await expect(page.getByTestId('add-exam-region')).toContainText('Choosing another replaces Exam 6C.')
+})
+
+test('a Beta exam says what Beta means over the whole screen before its date', async ({ page }) => {
+  await page.goto('/dashboard')
+  await page.getByTestId('today-add-exam').click({ timeout: 30_000 })
+  const add = page.getByTestId('add-exam')
+  const beta = page.getByTestId('beta-exam-screen')
+  const fam = add.getByRole('button', { name: /^Exam FAM/ })
+  await fam.click()
+  await expect(beta.getByRole('heading', { name: 'This exam is in Beta' })).toBeVisible()
+  await expect(beta).toContainText('Not everything is fact checked yet')
+  await expect(beta.getByRole('button', { name: 'I understand' })).toBeInViewport({ ratio: 1 })
+  expect(await beta.boundingBox()).toEqual({ x: 0, y: 0, width: 390, height: 844 })
+  await expect(page.getByTestId('exam-date')).toHaveCount(0)
+
+  // Back, and Escape, go to the list and not out of it.
+  await beta.getByRole('button', { name: 'Back' }).click()
+  await expect(beta).toHaveCount(0)
+  await expect(fam).toBeFocused()
+  await fam.click()
+  await page.keyboard.press('Escape')
+  await expect(beta).toHaveCount(0)
+  await expect(add).toBeVisible()
+
+  await fam.click()
+  await understandBeta(page)
+  await expect(beta).toHaveCount(0)
+  await page.getByTestId('exam-date').getByRole('button', { name: 'Add Exam FAM' }).click()
+  await stayHere(page)
+  await expect(page.getByTestId('today-exam')).toHaveAccessibleName('Switch exam, Exam FAM', { timeout: 30_000 })
+
+  // A Beta exam being visited, added from the sheet, says it too.
+  await page.goto('/wiki/exam/Exam+SRM+(SOA)')
+  await page.getByRole('button', { name: /^Switch exam/ }).first().click({ timeout: 30_000 })
+  await page.getByRole('dialog', { name: 'Your exams' }).getByRole('button', { name: 'Add Exam SRM' }).click()
+  await expect(beta).toBeVisible()
+  await beta.getByRole('button', { name: 'Back' }).click()
+  await expect(page.getByRole('dialog', { name: 'Your exams' })).toBeVisible()
+})
+
+test('a finished exam goes straight to its date', async ({ page }) => {
+  await page.goto('/dashboard')
+  await page.getByTestId('today-add-exam').click({ timeout: 30_000 })
+  await page.getByTestId('add-exam').getByRole('button', { name: /^Exam FM\b/ }).click()
+  await expect(page.getByTestId('exam-date')).toBeVisible()
+  await expect(page.getByTestId('beta-exam-screen')).toHaveCount(0)
 })
 
 test('Add an exam is a popup over the page, closed by its Close button or the page behind', async ({ page }) => {
@@ -110,6 +162,7 @@ test('a DISC offers its test window, open now, and with Pro asks which day', asy
   const add = page.getByTestId('add-exam')
   await add.getByRole('button', { name: 'CAS' }).click()
   await add.getByRole('button', { name: /^DISC-DA/ }).click()
+  await understandBeta(page)
   const date = page.getByTestId('exam-date')
   // The 2026 Syllabus of Basic Education's Oct 15 – Dec 15 window, then the two that need none.
   await expect(date.getByRole('radio')).toHaveCount(3)
@@ -132,6 +185,7 @@ test('an exam with no sitting on file offers only Another date and Not sure yet'
   const add = page.getByTestId('add-exam')
   await add.getByRole('button', { name: 'CAS' }).click()
   await add.getByRole('button', { name: /^DISC-DA/ }).click()
+  await understandBeta(page)
   const date = page.getByTestId('exam-date')
   await expect(date.getByRole('radio')).toHaveCount(2)
   await expect(date.getByRole('radio', { name: 'Not sure yet' })).toBeChecked()

@@ -142,7 +142,7 @@ export default function KnowledgeGraph() {
   const [params, setParams] = useSearchParams()
   const back = useBack({ to: '/wiki', label: 'Study Guides' })
   usePageLabel('Knowledge graph')
-  const { syllabi, activeKey } = useExamInFocus()
+  const { syllabi, activeKey, loading: examsLoading } = useExamInFocus()
   const { levelOf } = useConceptLevels()
   const inPlan = useInTodaysPlan()
   const canvas = useRef<KnowledgeGraphHandle>(null)
@@ -553,13 +553,10 @@ export default function KnowledgeGraph() {
             lead={vault ? <span className="truncate text-[17px] font-bold" data-testid="knowledge-graph-scope-name">Knowledge base</span> : undefined}
             examKey={exam?.key ?? null}
             label={exams.length > 1 ? scopeName : exam?.label}
-            visiting={exam && (exams.length > 1 || exam.key !== activeKey) ? scopeName : null}
+            visiting={exam && !examsLoading && (exams.length > 1 || exam.key !== activeKey) ? scopeName : null}
             testId="knowledge-graph-exam"
             className={TOP_ROW_EDGES}
             profile={false}
-            // On a wide screen the rail already names the exam in focus: the row names the exam
-            // only when the graph shows another (a visit, or Exam P for a reader with none).
-            desk={!!exam && exam.key !== activeKey}
           >
             <button type="button" aria-label="Find a concept" className={TOP_BUTTON} onClick={() => setFinding(true)} data-testid="knowledge-graph-find-open">
               <Search className="h-5 w-5" aria-hidden />

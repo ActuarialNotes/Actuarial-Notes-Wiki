@@ -881,5 +881,22 @@ class FrontmatterTests(unittest.TestCase):
                          "Concepts/Loss Development Factor.md")
 
 
+class ComprehensionQuestions(unittest.TestCase):
+    """The Comprehension Check's questions carry a record like the bank's."""
+
+    REL = "comprehension-questions/exam-p/p-cq-001.md"
+
+    def test_they_are_content_files(self):
+        self.assertTrue(V.is_content_file(V.REPO_ROOT / self.REL))
+        self.assertTrue(V.is_question_file(self.REL))
+        self.assertFalse(V.is_question_file("comprehension-checks/exam-p/Set.md"))
+
+    def test_siblings_are_the_same_concepts(self):
+        import verify_context
+
+        self.assertEqual(verify_context.sibling_questions(self.REL, 10), [
+            "comprehension-questions/exam-p/p-cq-002.md", "comprehension-questions/exam-p/p-cq-003.md"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

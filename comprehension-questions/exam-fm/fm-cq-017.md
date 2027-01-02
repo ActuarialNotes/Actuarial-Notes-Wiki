@@ -10,6 +10,17 @@ wiki_link:
   - Concepts/Simple+Interest
 answer: "A"
 points: 1
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:5e3c345a819b90db8ed813e38ef914c90c91947be9c4a5793d38ebcf9df38098
+  sources:
+    - "STAT 3820 lecture notes, Chapter 1 Theory of Interest (Hong Kong Baptist University), §1.4, p.9, sha256:ead9a83aa0e1a2e750636a3df944e55517263d65e62650ba5551b76fee7f4054 — https://www.math.hkbu.edu.hk/~hpeng/stat3820/Chapter_1.pdf"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-017.md
 ---
 
 A fund earns 5% simple interest. How does its effective rate of interest change from one year to the next?

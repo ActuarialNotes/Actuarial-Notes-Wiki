@@ -71,6 +71,7 @@ One thing, one name. Use these exactly.
 | The one exam every place opens on | the **exam in focus** in docs and code; on screen it is never named: the control shows the exam ("Exam P") and the sheet is **Your exams** | active exam, current exam, selected exam |
 | Taking an exam on | **Add an exam** (the screen and the row), **Add Exam P** (the button for one exam); an exam on the list is **Added** | Track, Follow, Enrol, Start studying |
 | An exam just added, over its cover | **Exam P is added**, with **Generate study plan** (Pro's; shown with the Pro tag and disabled without it) and **Stay here** | Continue, Go to Today, Create plan, Not now |
+| Before adding a Beta exam | **This exam is in Beta**, with **I understand** (the maintainer's words) | Accept, Agree, Got it, Continue |
 | The date question | **When is your exam?**, with **Another date** and **Not sure yet** | Target date, Sitting, Exam window (as the question) |
 | Every exam, on Resources and the Store | **All exams**, beside the exam's own name on one switch | Everything, Any exam, All |
 | The sheet's Edit actions | **Change date**, **Mark as passed**, **Remove** | Delete, Complete, Archive |
@@ -89,6 +90,7 @@ One thing, one name. Use these exactly.
 | A concept's level, as a control | the level itself ("Level 2", "New"), which opens **Learning Progress** | Mastery, Progress |
 | The menu beside a concept's level | **More** (Add to Flashcards, Listen, Fact Check) | Actions, Options |
 | The three questions on a concept's page | **Comprehension Check**; **Check** on its button in the foot, "1 of 3" when it is part done; in it **Next**, **Finish**, **Take it again**; a page whose check is done is **Read** | Quiz, Reading check, Quick check, Completed, Done |
+| Finding where a new reader starts | **Find your starting point**; its result is **Start with Loans** (the objective, by its name) | Placement test, Assessment, Diagnostic, your level |
 | The concept after this one | **Next in General Probability** (the objective, by its name) | Up next, Continue |
 | The place for projects, tools and workflows | **Apply** (the page at `/apply`; its three cards **Projects**, **Tools**, **Workflows**, in that order). The fourth of the four places | Practice (that is quizzes), Lab, Workbench |
 | The Apply cards' counts | "1 in progress", "3 briefs"; "20 for Exam 5", "35 tools"; "2 saved" | active, ongoing, "20 tools for Exam 5", "0 for Exam 9" |
@@ -269,6 +271,13 @@ By screen: **Knowledge graph** 2027-01-02 · **Everywhere** 2026-12-26, 2026-12-
   → Explain a formula by naming each figure for what it counts, not with a term and a caption. Read a
   general claim beside the example the screen shows with it. A measure says what it counts, not what we
   hope it means.
+- 2027-01-02 · Practice, the placement test · *The idea is the maintainer's; the flow was seen in a demo
+  ("yes, build"), and these lines are not yet reviewed.* "Find your starting point", "Question 1 of 2
+  or 3", **Not Exam FM?**, **I don’t know**, **Next**. The result: "Start with
+  Loans" ("Start with a mix" past the last), each objective **Answered right**, **Probably fine**,
+  **Start here** or **Later**, "This is only where you start. It doesn’t change your levels.",
+  **First question**, **Start from the beginning**, **Take it again**.
+  → It marks no answer right or wrong as it goes, and never says "test" to the reader.
 - 2027-01-02 · Today, the squares under the bar · *Not yet reviewed.* A level square for each concept
   that moved today has no caption. A screen reader hears "Concepts that levelled up or earned points
   today", then each concept's name and level.

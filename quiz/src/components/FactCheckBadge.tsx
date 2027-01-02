@@ -37,6 +37,8 @@ interface FactCheckBadgeProps {
    * stays in the tooltip, the accessible name and the panel the pill opens.
    */
   undated?: boolean
+  /** The record opened or closed, for a popup that must leave Escape to it (`Popup`'s `suspended`). */
+  onOpenChange?: (open: boolean) => void
 }
 
 export function FactCheckBadge({
@@ -46,8 +48,10 @@ export function FactCheckBadge({
   className,
   compact = false,
   undated = false,
+  onOpenChange,
 }: FactCheckBadgeProps) {
   const [open, setOpen] = useState(false)
+  const show = (next: boolean) => { setOpen(next); onOpenChange?.(next) }
   if (!FACT_CHECK_UI_ENABLED) return null
 
   const badge = factCheckBadge(verification)
@@ -56,7 +60,7 @@ export function FactCheckBadge({
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => show(true)}
         data-sound="click"
         title={`${badge.label}. ${badge.detail}`}
         aria-label={`Fact check: ${badge.label}. ${badge.detail}`}
@@ -73,7 +77,7 @@ export function FactCheckBadge({
 
       <FactCheckDialog
         open={open}
-        onClose={() => setOpen(false)}
+        onClose={() => show(false)}
         verification={verification}
         contentPath={contentPath}
         contentName={contentName}
@@ -115,17 +119,20 @@ function FactCheckSheet({
   // A source from the "Checked against" shelf is read over this sheet, and the
   // reader binds Esc itself — so the sheet hands the key over while a document
   // is up, or one press closed the document *and* the record behind it.
+  // Heard on the document and stopped there, so the press that closes the record
+  // never reaches the concept popup under it, which listens on the window.
   const readingPdf = useIsReadingPdf()
   useEffect(() => {
     if (readingPdf) return
     function onKey(e: KeyboardEvent) {
       if (e.key === 'Escape') {
         e.preventDefault()
+        e.stopPropagation()
         onClose()
       }
     }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
   }, [onClose, readingPdf])
 
   const badge = factCheckBadge(verification)

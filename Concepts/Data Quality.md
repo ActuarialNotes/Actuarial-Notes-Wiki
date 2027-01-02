@@ -1,16 +1,16 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-10
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:4df4e6bf44d2d919198ab7fad5fd5590c0f42dc63acbe4a699e6f1f8acab94ca
+  content_hash: sha256:f1639f9aeb961a4d240f0f3782fa64bf5c060db5cb223704a0e38006d948587c
   sources:
-    - "ASB, ASOP No. 23 Data Quality (Doc. No. 185, Dec. 2016), §2.1 appropriate data, §2.2 audit, §2.5 review, §2.6 sufficient, §3.1-3.6, §3.8(c), §4.1, PDF pp.6-11, sha256:784c57a1379b189b234452dc7fe18d391ae86e7f5fb8815d14d35400eb3e7bdf — https://www.actuarialstandardsboard.org/wp-content/uploads/2017/01/asop023_185.pdf"
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch.3 \"Verification of the Data\", printed p.37 (PDF p.43), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
-    - "CAS PCPA Exam & Project Content Outline v.8 (updated 9.9.2026), Domain A 'Dealing with Data' tasks A1-A4 and readings (ASOP 23, ASOP 56, Grolemund and Wickham), PDF pp.3-4, sha256:e22ce369f08e1feec88b1ed8a9273c67fd585b1c62193ea3105fe1fe8077189f — https://www.casact.org/sites/default/files/2024-05/Exam_PCPA_2025_F_Content_Outlines.pdf"
-    - "CAS Exam 5 Content Outline, Fall 2026, Domain A task 4 and the reading list (ASOPs 12, 13 and 43 only), PDF pp.2-6, sha256:fd8373ae9bbe7e56b93f99cee304c76c1d29a9d0dc7f07e6ed500bd647f41795 — https://www.casact.org/sites/default/files/2026-03/Exam_5_CO_2026_Fall.pdf"
-    - "Board of Governors of the Federal Reserve / OCC, SR 11-7 Supervisory Guidance on Model Risk Management (2011), Section IV/V: 'rigorous assessment of data quality and relevance, and appropriate documentation'; Section VII: documentation 'sufficiently detailed so that parties unfamiliar with a model can understand how the model operates, its limitations, and its key assumptions', sha256:0046c0e4eb705830d43312da000271655000beb2a349e1cc3802815638c62cc0 — https://www.federalreserve.gov/boarddocs/srletters/2011/sr1107a1.pdf"
+    - "ASOP No. 23, Data Quality (ASB, Doc. No. 185, Dec. 2016), §§2.1-2.6, 3.1-3.8, 4.1, PDF pp.6-12, sha256:784c57a1379b189b234452dc7fe18d391ae86e7f5fb8815d14d35400eb3e7bdf — https://www.actuarialstandardsboard.org/wp-content/uploads/2017/01/asop023_185.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 30, 2010), Ch.3 pp.37-38 (PDF 43-44), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "CAS PCPA Exam & Project Content Outline v.9 (updated 10.28.2026), Domain A tasks 1-4, p.4, sha256:74031a4c9fd2246d07fe8eb605bcd849fe544b38e6050bca0c3d01594744e5c6 — https://www.casact.org/sites/default/files/2024-05/Exam_PCPA_2025_F_Content_Outlines.pdf"
+    - "CAS Exam 5 Content Outline v.1 (1 December 2026, effective April/May 2027), Domain A task A.1.4 and the reading list, pp.2-6, sha256:870a25f62582a69a104daedc6d67c28710ee8e31e4d2f79f22c6186ad192d9eb — https://www.casact.org/sites/default/files/2026-03/Exam_5_CO_2026_Fall.pdf"
+    - "Board of Governors of the Federal Reserve / OCC, SR 11-7 Supervisory Guidance on Model Risk Management (2011), PDF p.6, sha256:0046c0e4eb705830d43312da000271655000beb2a349e1cc3802815638c62cc0 — https://www.federalreserve.gov/boarddocs/srletters/2011/sr1107a1.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Data Quality.md
@@ -50,7 +50,11 @@ Reconciliation compares control totals of the data, such as premium, exposures, 
 
 ## Using imperfect data
 
-Data with defects can still be used. Questionable values are investigated before they are changed or excluded, especially if they are material, because a questionable value is not always an incorrect one. A value that cannot be corrected is set to missing rather than deleting its whole record, which would discard the record's other information. A missing or disguised-missing value is handled explicitly, for example with an "unknown" level or a missing-value flag. A spike of records at one round or extreme value, such as 0, 99 or 999, out of line with the rest of a smooth distribution, is a typical sign of a placeholder code. If the data are so inadequate that no adjustment works, the actuary obtains other data, performs only the parts of the assignment the data support, or declines it.
+Data with defects can still be used. Questionable values are investigated before they are changed or excluded, especially if they are material, because a questionable value is not always an incorrect one. A value that cannot be corrected is set to missing rather than deleting its whole record, which would discard the record's other information.
+
+A missing or disguised-missing value is handled explicitly, for example with an "unknown" level or a missing-value flag. A spike of records at one round or extreme value, such as 0, 99 or 999, out of line with the rest of a smooth distribution, is a typical sign of a placeholder code.
+
+If the data are so inadequate that no adjustment works, the actuary obtains other data, performs only the parts of the assignment the data support, with the principal's consent, or declines it.
 
 > [!trap] Requiring an audit of the data
-> ASOP No. 23 asks for a review, not an audit. An answer that has the actuary audit the source data overstates the standard. What it does require is that the review be documented and the data's limitations disclosed.
+> ASOP No. 23 asks for a review, not an audit. An answer that has the actuary audit the source data overstates the standard. What it does require is that the actuary disclose whether the data were reviewed, the reason if they were not, and the data's limitations.

@@ -47,3 +47,38 @@ created: 2026-09-12
 - checks_run: New WC bullet diffed against App. D p.D-1 and the Premium exhibit (p.D-6): col.(3) = [1 + (2 next row)] x (3 next row), 2016 = 1.000 (recomputed 1.035, 1.035 x 1.042 = 1.078, x1.037 = 1.118); col.(4) 6.1% expected wage change; col.(5) composite exposure trend. Whole page re-read; both examples recomputed (1.03^2.5 = 1.0767, 1.06^2.5 = 1.1568, $3.438, 1.0744, $3.702, +7.7%).
 - sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 4 pp. 61-62 (PDF pp. 73-74); Ch. 6 pp. 119-120 (PDF pp. 131-132); App. D pp. D-1-D-2, D-6 (PDF pp. 394-395, 399), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf
 - note: Clean pass on the addition; the rest unchanged since the 2026-09-12 pass.
+
+## [F-002] Inflation in the exposure base is called premium trend under the loss ratio method
+- entry_type: finding
+- author: agent:validate-v1
+- run_id: 2027-01-02T02:21Z/1a50
+- date: 2027-01-02
+- severity: minor
+- status: open
+- locus: section 'Exposure trend in the loss ratio method', first sentence
+- claim: Under the loss ratio method the effect enters through premium trend instead.
+- evidence: Werner & Modlin keep the two apart. Ch.5 pp.81-82 (PDF pp.93-94) call growth in premium from an inflation-sensitive exposure base exposure trend, and premium trend the change from shifts in the policies written. App. D p.D-1 (PDF p.394), a loss ratio indication, adjusts the premium 'to account for exposure trend'. The Premium Trend page makes the same distinction.
+- source_rank: 2
+- proposed_action: Say the effect enters through the premium.
+- applied: true
+- fingerprint: d7dd4845b331
+
+## [F-002/R] Correction applied
+- entry_type: resolution
+- author: agent:validate-v1
+- run_id: 2027-01-02T02:21Z/1a50
+- date: 2027-01-02
+- resolves: F-002
+- status: resolved
+- note: The sentence now reads 'the effect enters through the premium instead.' The explanation after it is unchanged.
+
+## [C-003] Validation pass — verified
+- entry_type: comment
+- author: agent:validate-v1
+- run_id: 2027-01-02T02:21Z/1a50
+- date: 2027-01-02
+- status_set: verified
+- confidence: medium
+- checks_run: Inflation-sensitive bases and sources of the trend against Ch.4 p.61 and Ch.5 pp.81-82; amount of insurance as inflation-sensitive against Ch.6 p.98; projected exposures in the pure premium method against Ch.6 p.119; the workers compensation factors against App. D p.D-1 and the exhibit on p.D-6 (1.035, 1.078, 1.118 reproduced). Recomputed: $53,834,795, $1,850,907, $3.438, 1.0744 and 2.9% a year; 1.0506 and 1.0769; $3.702 and 7.7%.
+- sources_checked: Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.4 pp.61-62 (PDF pp.73-74); Ch.5 pp.81-82 (PDF pp.93-94); Ch.6 pp.98, 119-120 (PDF pp.110, 131-132); App. D pp.D-1 to D-2, D-6 (PDF pp.394-395, 399), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf
+- note: One minor finding opened, fixed and closed. Medium: the examples are the page's own, and the net trend formula is algebra, not a formula Werner & Modlin print.

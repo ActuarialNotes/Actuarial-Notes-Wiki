@@ -159,7 +159,7 @@ def _question_concepts(text: str) -> list[str]:
 
 def impact_weight(rel: str, text: str, weights: dict[str, float]) -> float:
     """How much a wrong fact on this page would cost, 0–100ish."""
-    if rel.startswith("questions/"):
+    if V.is_question_file(rel):
         linked = [weights.get(n.lower(), 0.0) for n in _question_concepts(text)]
         return max(linked) if linked else 0.0
     if rel.startswith("Concepts/"):
@@ -215,7 +215,7 @@ def classify(
         band = BAND_NEVER if status == "in_review" else BAND_FRESH
 
     weight = impact_weight(rel, text, weights)
-    qid = _question_id(text) if rel.startswith("questions/") else None
+    qid = _question_id(text) if V.is_question_file(rel) else None
     hits = max(traffic.get(rel, 0), traffic.get(qid, 0) if qid else 0)
 
     reason = BAND_LABELS[band]
@@ -298,6 +298,9 @@ def _fm(text: str, key: str) -> str:
 def packet_of(rel: str, text: str, links: dict, routes: dict | None,
               exams_of: dict[str, list[str]] | None) -> tuple[str, str]:
     """`(packet key, source URL)` for one target file."""
+    if rel.startswith("comprehension-questions/"):
+        # Written from the concept's page, so checked with the sources that page cites.
+        return f"comprehension questions: {rel.split('/')[1]}", ""
     if rel.startswith("questions/"):
         exam = _fm(text, "originally_exam") or _fm(text, "exam")
         year, session = _fm(text, "year"), _fm(text, "session")

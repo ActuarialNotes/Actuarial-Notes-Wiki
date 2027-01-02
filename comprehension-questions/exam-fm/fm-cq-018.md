@@ -10,6 +10,17 @@ wiki_link:
   - Concepts/Simple+Interest
 answer: "D"
 points: 1
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:c241da7f430a2b330c1de4f199b4b174984b5057da00f4c34729622d82de4555
+  sources:
+    - "STAT 3820 lecture notes, Chapter 1 Theory of Interest (Hong Kong Baptist University), §1.4, p.15; Example 2.1, p.45, sha256:ead9a83aa0e1a2e750636a3df944e55517263d65e62650ba5551b76fee7f4054 — https://www.math.hkbu.edu.hk/~hpeng/stat3820/Chapter_1.pdf"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-018.md
 ---
 
 At the same rate $i$, one fund earns simple interest and another earns compound interest on the same deposit. How do the two compare after half a year?

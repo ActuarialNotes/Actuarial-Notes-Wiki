@@ -88,7 +88,16 @@ FINDING_ID_RE = re.compile(r"^F-\d{3,}$")
 # ─── Content roots ────────────────────────────────────────────────────────────
 
 #: Directories under the vault root whose every `.md` file carries a block.
-CONTENT_DIRS = ("questions", "Concepts", "Resources", "Assumptions")
+CONTENT_DIRS = ("questions", "comprehension-questions", "Concepts", "Resources", "Assumptions")
+
+#: The folders of question files: the bank, and the Comprehension Check's.
+QUESTION_DIRS = ("questions", "comprehension-questions")
+
+
+def is_question_file(rel: str) -> bool:
+    """True for a question file's repo-relative path, in the bank or the Comprehension Check."""
+    return rel.split("/", 1)[0] in QUESTION_DIRS
+
 
 #: A root-level syllabus page's file or page name. An exam is filed as
 #: `Exam <code> (<body>).md`; what a body requires but doesn't call an exam (a

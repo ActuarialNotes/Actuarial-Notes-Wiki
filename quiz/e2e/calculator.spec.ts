@@ -218,4 +218,21 @@ test.describe('the calculator in a quiz', () => {
     await page.getByRole('button', { name: 'Play the keys' }).click()
     await expect(page.getByTestId('calculator-result')).toContainText('E) 202')
   })
+
+  // An iPhone in Safari with its bars showing, a small phone, and one on its side.
+  for (const [width, height] of [[393, 693], [375, 553], [320, 568], [844, 340]]) {
+    test(`the whole calculator fits a ${width} by ${height} phone`, async ({ page }) => {
+      await page.setViewportSize({ width, height })
+      await openQuestion(page)
+      await toggle(page, 'Open the calculator')
+      const calculator = page.getByTestId('calculator')
+      for (const other of ['TI-30XS', 'BA II Plus']) {
+        await expect(calculator).toBeInViewport({ ratio: 1 })
+        expect(await calculator.evaluate(el => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(0)
+        for (const button of await calculator.getByRole('button').all()) await expect(button).toBeInViewport({ ratio: 1 })
+        await key(page, '0').click()
+        await calculator.getByRole('button', { name: `Use the ${other}` }).click()
+      }
+    })
+  }
 })

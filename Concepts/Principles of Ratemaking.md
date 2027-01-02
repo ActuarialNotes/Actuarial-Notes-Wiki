@@ -1,13 +1,13 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-09
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:7cafe5a2a0396a5369c03bbaa44ef402731c0325ffc182c15bea828107e2d67f
+  content_hash: sha256:33f5106456311d41bb1fae32ebac3825cd6855e50cb6b99d193e06d4aeafb1f0
   sources:
     - "CAS Statement of Principles Regarding Property and Casualty Insurance Ratemaking (adopted May 1988; reinstated May 2021), Sections I-IV pp.1-5, sha256:f240ea62dd033aac827c2073e56c0a4061d5c84531e5cf6be02d333a8f9f2140 — https://www.casact.org/sites/default/files/2021-05/Statement-Of-Principles-Ratemaking.pdf"
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.9 p.158 (PDF p.170), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 1 pp.5-7 (PDF pp.17-19); Ch. 7 p.138 (PDF p.150); Ch. 9 p.158 (PDF p.170); Appendix C p.C-7 (PDF p.380), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Principles of Ratemaking.md
@@ -55,8 +55,8 @@ Principle 4 connects the actuarial standard to the statutory one. Most U.S. stat
 
 > [!example]- An actuary omits the profit provision, reasoning that investment income will cover the cost of capital. Which principle does this violate? {Example}
 > - Investment income belongs in the derivation of the target underwriting profit provision, and a long-tail line can support a lower $Q_T$ for that reason.
-> - It cannot justify a zero provision, because capital still has a cost.
-> - The omission **violates Principle 2**.
+> - For some long-tailed lines, investment income may be large enough that an insurer can accept an underwriting loss and still achieve its target total return, so a zero provision is not wrong in itself.
+> - Omitting the provision without determining that the investment income covers the cost of capital **violates Principle 2**.
 
 ## Considerations in ratemaking
 

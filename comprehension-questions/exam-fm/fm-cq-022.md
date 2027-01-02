@@ -10,6 +10,17 @@ wiki_link:
   - Concepts/Accumulation+Function
 answer: "A"
 points: 1
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:882a198b727c6353a6836cea94fcfa0295c1e6fb4877d801144e0278804bf485
+  sources:
+    - "STAT 3820 lecture notes, Chapter 1 Theory of Interest (Hong Kong Baptist University), §1.2, p.4, sha256:ead9a83aa0e1a2e750636a3df944e55517263d65e62650ba5551b76fee7f4054 — https://www.math.hkbu.edu.hk/~hpeng/stat3820/Chapter_1.pdf"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-022.md
 ---
 
 An account has $a(5) = 1.25$. What does that say about the account?

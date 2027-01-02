@@ -10,6 +10,17 @@ wiki_link:
   - Concepts/Interest
 answer: "A"
 points: 1
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:82cc83bd6a47461d926879d5ee5477f7d42608692b85334f584aaafd0c34090d
+  sources:
+    - "Hartman, Theory of Interest Lecture 1: The Growth of Money (Brigham Young University), what is interest, slide 6, and effective rate of interest, slide 14, sha256:578000d3339c0d03ac85cb1bc53369432a213ec462cac4ca2c063c218b6d9b33 — https://hartman.byu.edu/docs/274Files/Stat274_Lecture1.pdf"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-139.md
 ---
 
 You deposit \$200, and a year later the account holds \$230. What is the interest earned over the year?

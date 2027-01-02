@@ -59,6 +59,7 @@ describe('report categories', () => {
   it('tell a question path from a page path', () => {
     expect(isQuestionPath('questions/exam-fm/a.md')).toBe(true)
     expect(isQuestionPath('./questions/exam-fm/a.md')).toBe(true)
+    expect(isQuestionPath('comprehension-questions/exam-fm/a.md')).toBe(true)
     expect(isQuestionPath('Concepts/questions about x.md')).toBe(false)
   })
 

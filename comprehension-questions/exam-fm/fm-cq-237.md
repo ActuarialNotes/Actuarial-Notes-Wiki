@@ -10,6 +10,19 @@ wiki_link:
   - Concepts/Cash+Flow+Matching
 answer: "D"
 points: 1
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:b87d79bdd90a59ef2442d3e23a3ef51d45cc7883aa4f0e325ec108628b2dda61
+  sources:
+    - "SOA Exam FM Sample Solutions (rev. Dec 2026), Q 432, PDF p.112 (Redington immunization requires more rebalancing than cash flow matching), sha256:076a1d2dc907b35831c761e49bd4f2541cbaa513f63ad9e635c68c70aec195f5 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
+    - "SOA Exam FM Sample Questions (rev. Dec 2026), Q 432, PDF p.183, sha256:801a89ce4fa585441c6476f07a7edbbe67f2efaea049321ba1c636d51666065b — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-questions.pdf"
+    - "SOA Exam FM Sample Solutions (rev. Dec 2026), Q 147, PDF p.40 (cash flow matching limits the investment choices), sha256:076a1d2dc907b35831c761e49bd4f2541cbaa513f63ad9e635c68c70aec195f5 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-237.md
 ---
 
 The first portfolio pays exactly each liability on its due date. The second is Redington immunized against the same liabilities. How does the first compare with the second?

@@ -26,6 +26,7 @@ on:
   pull_request:
     paths:
       - 'questions/**'
+      - 'comprehension-questions/**'
       - 'Concepts/**'
       - 'Resources/**'
       - 'Exam *.md'
@@ -51,6 +52,7 @@ on:
     branches: [main]
     paths:
       - 'questions/**'
+      - 'comprehension-questions/**'
       - 'Concepts/**'
       - 'Resources/**'
       - 'Exam *.md'

@@ -10,6 +10,17 @@ wiki_link:
   - Concepts/Accumulation+Function
 answer: "C"
 points: 1
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:366fc9fb7389a0bf4fa7cf596e9fdee1135d87f2a23b83093eebbafaf182f006
+  sources:
+    - "STAT 3820 lecture notes, Chapter 1 Theory of Interest (Hong Kong Baptist University), §1.2, Amount function, p.5, sha256:ead9a83aa0e1a2e750636a3df944e55517263d65e62650ba5551b76fee7f4054 — https://www.math.hkbu.edu.hk/~hpeng/stat3820/Chapter_1.pdf"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-024.md
 ---
 
 An investment of 200 is made at time 0 in a fund with $a(3) = 1.5$. What is the amount function $A(3)$?

@@ -90,7 +90,8 @@ export function Cover({ seed, hue, motif, size = 'tall', className, children, ..
     >
       <CoverArt seed={seed} hue={hue} motif={motif} anchor={size === 'short' ? 'top' : 'centre'} className="-z-20" />
       <div aria-hidden="true" className="cover-shade pointer-events-none absolute inset-0 -z-10" />
-      {children}
+      {/* What is on a place's cover is one piece, so on a wide screen it can keep its size while the card under it changes (`paper-cover-body`, index.css). */}
+      {size === 'short' ? <div className="paper-chrome-cover-body flex flex-1 flex-col [gap:inherit] [justify-content:inherit]">{children}</div> : children}
     </div>
   )
 }

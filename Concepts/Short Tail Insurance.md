@@ -1,14 +1,14 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:9c36c510bea1ad973e1ac62b86ee859ba5dc698c0abe193947e6eaadf8ea3af1
+  content_hash: sha256:c809030612f0615b8931293b6ca01e1b3f5673460591d169f2441396e627b4f0
   sources:
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 2010), Ch. 1 p.15 (PDF p.21); Part 3 intro pp.79-80 (PDF pp.85-86); Ch. 9 p.155 (PDF p.161), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 7 p.138 (PDF p.150), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
-  open_findings: 1
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.1 pp.12, 15 (PDF pp.18, 21); Part 3 intro pp.79-80 (PDF pp.85-86); Ch.7 pp.89, 96 (PDF pp.95, 102); Ch.9 p.155 (PDF p.161); Ch.11 pp.196-198 (PDF pp.202-204); Ch.12 p.265 (PDF p.271), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.6 pp.98, 105 (PDF pp.110, 117); Ch.7 p.138 (PDF p.150), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+  open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Short Tail Insurance.md
 ---
@@ -38,7 +38,7 @@ The development technique is particularly suitable for high-frequency, low-sever
 
 ## Seasonality in short-tail development
 
-Short-tail data are often organized by accident half-year or quarter rather than accident year. Shorter periods show seasonality in development that annual data average together. In Friedland's private passenger collision example, the accident half-years ending in December close a smaller share of their claims by six months than those ending in June, so their 6 to 12 month closed count factors are higher. Each season's factor is then selected from the accident periods of that season.
+Short-tail data can be organized by accident half-year or quarter as well as by accident year. Shorter periods show seasonality in development that annual data average together. In Friedland's private passenger collision example, the accident half-years ending in December close a smaller share of their claims by six months than those ending in June, so their 6 to 12 month closed count factors are higher. Each season's factor is then selected from the accident periods of that season.
 
 ## Catastrophe risk in short-tail lines
 

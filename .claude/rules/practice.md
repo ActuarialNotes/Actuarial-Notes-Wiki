@@ -3,11 +3,11 @@ paths:
   - "quiz/src/pages/{PracticeHome,Landing,Flashcards,Sprint,Sprints}.tsx"
   - "quiz/src/components/{practice,flashcards,sprint,landing}/**"
   - "quiz/src/components/QuizExamInfoButton.tsx"
-  - "quiz/src/lib/{practice,quizBuilder,quizSetup,quizDifficulty,quizBankInfo,sprint,todayDeck,flashcardScope,flashcardDeck,flashcardStudy}*"
+  - "quiz/src/lib/{placement,practice,quizBuilder,quizSetup,quizDifficulty,quizBankInfo,sprint,todayDeck,flashcardScope,flashcardDeck,flashcardStudy}*"
   - "quiz/src/hooks/{useQuizExamScreen,useBuilderPool,useQuizBuilderSettings,usePractice}*"
   - "quiz/src/data/sprintSkills*"
   - "quiz/src/data/sprints/**"
-  - "quiz/e2e/{quiz-format,sprint,flashcard-focus,quiz-shuffle}.spec.ts"
+  - "quiz/e2e/{placement,quiz-format,sprint,flashcard-focus,quiz-shuffle}.spec.ts"
 ---
 
 # Practice's home, the quiz builder, Flashcards and Sprints
@@ -40,6 +40,17 @@ paths:
   are in **More**. `/practice/quiz`, `/papers`, `/flashcards` and `/search` are sheets over Practice (`/project` is a sheet over Apply) (`deskPlace`), each
   with a back arrow to it (`components/practice/PracticeHeader.tsx`) and no phone navigation
   button of its own.
+
+- `placement.ts` — the **placement test** (roadmap L17, 2027-01-02; Exam FM only): what Practice's home
+  opens on for a reader with no exams (`components/practice/PlacementTest.tsx`, lazy), with Add an exam
+  under it. Two or three comprehension questions as a binary search over the learning objectives
+  (`readPlacement`; the answers are kept and the rest replayed), then one exam question
+  (`/quiz?…&placement=1`, which skips the pre-quiz concept list), then the exam date on the results
+  (`ExamDateAsk`, surface `placement`), then the account. It finds a **starting point, never a level**:
+  it writes no mastery, and only turns a free session's Learn to begin there (`fromStart` in
+  `useTodaySession`). That one question isn't credited to the day's session (`placementFirstQuestion`):
+  it covers enough concepts to finish Learn on its own. Browser only. A new exam needs its objectives to build on one another and an easy
+  question on each. `e2e/placement.spec.ts`.
 
 - `quizBuilder.ts` — the **quiz builder** (the Quiz screen, `pages/Landing.tsx`) as data: the
   exams it offers and their track headings (`QUIZ_EXAMS`, `quizTrackGroups`), an exam's

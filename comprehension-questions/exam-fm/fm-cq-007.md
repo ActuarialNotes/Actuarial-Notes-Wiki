@@ -10,6 +10,17 @@ wiki_link:
   - Concepts/Current+Value
 answer: "C"
 points: 1
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:2ddb72cb9afeb85ab3257d0e0949f712ef847499af4c021fabee2e08132e3cbd
+  sources:
+    - "SOA, Notation and terminology used for Exam FM, p.1, Current Value, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-007.md
 ---
 
 Payments are made at times 0, 3 and 6, and their current value at time 4 is wanted. How is each payment moved to time 4?

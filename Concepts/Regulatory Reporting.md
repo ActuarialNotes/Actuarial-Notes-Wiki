@@ -2,15 +2,16 @@
 verification:
   status: verified
   confidence: medium
-  last_checked: 2026-12-25
-  last_checked_by: agent:validate-chk-cap-c2b
-  content_hash: sha256:1ded37deb6432e992345709042e1811982d4950e2e07e190b8743569cc389eac
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:2c563dfdfc4892b894abb86043c32430c7026d2f679d4025391802fceb4fa7b2
   sources:
     - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, 3rd ver. July 2010), Ch. 1 pp. 5, 6 and 9, sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
     - "ASOP No. 36 (ASB, March 2024, Doc. No. 213), sections 3.8 to 3.11 and 3.14, sha256:3bdfe0e5e237233d7333a051b34fa8c1bf805510f0f1dbe8947c52a3cfe14b8b — https://www.actuarialstandardsboard.org/wp-content/uploads/2024/09/asop036_213.pdf"
     - "NAIC, Accounting Practices and Procedures Manual (March 2026), Preamble paragraph 30 (PDF p. 40), sha256:572b86e1e45582656f23d218d4695ba5a102e5f13f00c4cb34ae68e54d3830a0 — https://content.naic.org/sites/default/files/publication-app-manual.pdf"
     - "NAIC, Property and Casualty Insurance Guaranty Association Model Act (#540), sections 2 and 8, sha256:dc6da2405ba511c4310b26d120684d045df8ce5aea850696b0bd2d42e4365a2f — https://content.naic.org/sites/default/files/model-law-540.pdf"
     - "PACICC, Coverage, sha256:f05fbee3573529f16317ac130219a70eb380af8e8af8b19cb6d2c8760b3eb4ee — https://www.pacicc.ca/what-we-do/coverage/"
+    - "Brandt & Maxwell, Risk of Material Adverse Deviation Study Note (CAS, April 2023), pp.3-4, sha256:b03fece4c33a1789e04216db65c461731ec0403c7a8c85dd185fc56ffe2e1a68 — https://www.casact.org/sites/default/files/2023-05/6U_Brandt_Maxwell_RMAD_CAS_Study_Note.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Regulatory Reporting.md
@@ -58,7 +59,13 @@ An opinion covering both direct and assumed reserves and reserves net of recover
 
 The opinion also says whether there are significant risks and uncertainties that could result in material adverse deviation, measured against a materiality standard the actuary chooses, such as a percentage of surplus or the amount that would trigger regulatory action. A significant risk of material adverse deviation exists when
 
-> $$\text{Carried Reserves} + \text{Materiality Standard} \le \text{High Reasonable Estimate}$$
+> $$
+> \begin{aligned}
+> & \text{Significant risk when} \\
+> & \quad \text{Carried Reserves} + \text{Materiality Standard} \\
+> & \quad \le \text{High Reasonable Estimate}
+> \end{aligned}
+> $$
 
 - $\text{High Reasonable Estimate}$ is the top of the actuary's range of reasonable estimates.
 

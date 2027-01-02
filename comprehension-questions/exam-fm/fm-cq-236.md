@@ -10,6 +10,18 @@ wiki_link:
   - Concepts/Cash+Flow+Matching
 answer: "C"
 points: 1
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:2aff3b4a56a9b6a7d6e14ee27ec9cb155d098ddf8adb62cb6d2a0daeac24b3a4
+  sources:
+    - "Hartman, Brigham Young University, Stat 274 Theory of Interest, Lecture 6, cash flow matching, p.35 (work backwards, subtracting coupons from longer bonds), sha256:86520846eb3d579b9ea44776d458b03137e0df8f1ef478d99eb6b87b16218bbf — https://hartman.byu.edu/docs/274Files/Stat274_Lecture6.pdf"
+    - "SOA Exam FM Sample Solutions (rev. Dec 2026), Q 54, PDF p.16, sha256:076a1d2dc907b35831c761e49bd4f2541cbaa513f63ad9e635c68c70aec195f5 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-236.md
 ---
 
 Liabilities due at times 1 and 2 are matched with a 1-year zero-coupon bond and a 2-year bond that pays annual coupons. How much must the 1-year bond pay at maturity?

@@ -252,10 +252,14 @@ foot, the search is a button at the top right, and the reader's city is chosen a
   `CommunityMap`'s `glass` lays a shade in the ground's colour under the title (34px, a cover's size)
   and draws the map's buttons, and the page's own, in a cover's glass. The postings are filled cards
   on the sheet's grey, and an employer with no logo has its initials on a soft tile in the colour of
-  the exam in focus (`SellerLogo`'s `monogramClassName`). A row is three lines: the title; who and
-  where, with the distance; its tags and the day posted ("Dec 28", `postedShort`). The exam the fit
-  line names as the one to go is left out of the tags (`rowTags`). A posting's facts are a filled
-  card, as Your exams is.
+  the exam in focus (`SellerLogo`'s `monogramClassName`). A row is the title; who
+  it is from; where, with the distance; its tags and the day posted ("Dec 28", `postedShort`). A posting's facts
+  are a filled card.
+- **An icon for each detail** (2027-01-02). Every detail Jobs prints is led by the icon of its kind
+  (`components/jobs/JobMeta.tsx`), the same one in a row, a posting's facts, the filter, the head
+  offices and Where to look: a pin for a place, a house for remote, a route for a distance, then
+  level, practice area, exams, credentials, language and the day posted. The icons part a row's
+  details, so no dots do; the tags are grouped by kind (`tagGroups`), one icon a group. A new kind of detail gets its icon there.
 - **All, Saved, Applied** are the list's tabs (`?list=saved`), the one shown solid in the pick; All
   has its count always, Saved and Applied only once there is one. **The sort** under them is a label
   with a chevron that opens its choices (it cycled on a tap until 2027-01-02): **Nearest** (only with a city chosen, and then first), **For you** (only with
@@ -279,16 +283,16 @@ foot, the search is a button at the top right, and the reader's city is chosen a
   the employers, the most postings first, each led by its logo (`companyCounts`, `?company=Intact`);
   a recruiter's posting that names no employer shows only with no company chosen.
 - **A row** leads with **who it is from**, as a logo, then its title, employer and place, its tags
-  on one line (`tagPieces`): "Entry level · Life · 2+ exams · Exam P · ASA", its fit (`fitLine`),
+  (`tagGroups`): Entry level, Life, "2+ exams, Exam P", ASA,
   and New, Applied or when it was posted. Its **bookmark** saves it.
 - A row opens the **posting** in the list's place (`?job=<id>`, so Back closes it and it can be
-  shared): the logo and title (no city photo: that is the city's, on the globe), a **Your exams** card (each exam the posting names
-  as a pill, ticked when passed and dashed when not, the fit in words, and for the one left either *Study for Exam X*,
-  its study guide, or *Add Exam X to your exams*, the exam switcher's Add flow), its facts as one
+  shared): the logo and title (no city photo: that is the city's, on the globe), its facts as one
   outlined list (where, level, practice area, exams, credentials, posted), *Make a resume for this
-  job*, and the way out as the one filled button at the foot, **Apply on <host>**. After it is
+  job*, and the way out as the one filled button at the foot, **Apply on <host>** (a host too long for the button is said as whose site it is, "Apply on SCOR’s site": `applyPlace`). After it is
   pressed the foot asks **Did you apply?**: Yes puts the posting under Applied, Not yet saves it.
-  Nothing on the page is more than the feed keeps.
+  Nothing on the page is more than the feed keeps. **Neither a row nor a posting says how many exams
+  the reader has to go** (the Your exams card and the fit line, removed 2027-01-02: the count was
+  not reliable); the fit only ranks For you and fills the globe's cities.
 - **Where to look** and **Your resume** (while `RESUME_ENABLED` is on) are the rows at the foot of the list. With a city
   chosen, Where to look opens on that city's country. Its country is one row that unfolds every
   country with how many places serve it (`FoldPicker` in `pages/Jobs.tsx`, which the location and

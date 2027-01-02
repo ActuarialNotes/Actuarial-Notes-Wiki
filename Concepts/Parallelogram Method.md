@@ -1,12 +1,12 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:1d1c5222a8dae5c0c19de1ab14c6f40613acd318a1fc0c5938d525064457865f
+  content_hash: sha256:3d80427fad8c9996eae7ae9466aa7f8da7b8219d71aaca14055d85f023fa5da3
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 5 pp. 73-80 (PDF pp. 85-92), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.5 pp.73-80 (PDF pp.85-92), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Parallelogram Method.md
@@ -33,7 +33,14 @@ Werner & Modlin's six steps are:
 
 A calendar year is a unit square: time across, fraction of the policy term earned up. A rate change for policies written on or after a date is a **diagonal** line whose slope is set by the term (steeper for six-month policies). A change forced by law onto policies already in force is a **vertical** line. Areas come from triangles ($\tfrac{1}{2}bh$), parallelograms ($bh$) and trapezoids ($\tfrac{1}{2}(b_1 + b_2)h$). For annual policies, a new level effective a fraction $p$ of the way through a calendar year earns in that year
 
-> $$A_{\text{new}} = \tfrac{1}{2}(1 - p)^2$$
+> $$
+> \begin{aligned}
+> & A_{\text{new}} = \tfrac{1}{2}(1 - p)^2 \\
+> & \text{for annual policies written evenly,} \\
+> & \text{when the change applies to policies} \\
+> & \text{written on or after its date}
+> \end{aligned}
+> $$
 
 - $p$ is the fraction of the year elapsed when the change takes effect.
 

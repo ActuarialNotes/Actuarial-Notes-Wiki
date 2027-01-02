@@ -422,6 +422,8 @@ reader's exams are `exam_progress` rows, as now (`contexts/ExamProgress`).
    adds the exam, makes it the exam in focus and lands on Today in its first-day state.
    *(Since 2027-01-01 the added exam's cover holds the screen first, with **Generate study plan**
    and **Stay here**: style guide §14.6.)*
+   *(Since 2027-01-02 a Beta exam first says what Beta means, over the whole screen, and its date
+   is asked once the reader presses **I understand**: `switcher/BetaExamScreen.tsx`.)*
 
 "Edit" (R10) and the desktop form (a popover from the rail) are not drawn.
 
@@ -1155,9 +1157,10 @@ path is in, where the bar is drawn, which pages draw their own top row, where Le
   visitor), counting the quests ready to collect on Today. It replaced the level badge
   (`LevelBadge`), whose ring of the day's XP is on the profile. A visitor's Today shows it
   beside **Sign in**.
-- **On a wide screen** the rail names the exam in focus, so Today's own switcher is the
-  phone's alone. Practice and the exam page keep theirs: it is the page's title, and on a
-  visit it names an exam the rail doesn't.
+- **On a wide screen** the rail names the exam in focus, and its switcher is the only one
+  drawn: every page's own is the phone's alone (2027-01-02; Practice and the exam page kept
+  theirs until then). On a visit the rail names the exam the page shows, and goes back to the
+  exam in focus when the reader leaves it.
 - **Learn opens on the study guide of the exam in focus** (the canvas's bar links Learn to
   `Exam`), and on Study Guides for a reader with no exam. From another place it returns to
   the page last read in Learn; from inside Learn it goes home; from home it goes up to Study

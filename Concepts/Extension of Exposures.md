@@ -1,13 +1,13 @@
 ---
 verification:
-  status: stale
-  confidence: null
-  last_checked: 2026-10-31
+  status: verified
+  confidence: medium
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:8e890c9c03787694f55b5e42743581e63ab640618526babb444bb3bd3437ad24
+  content_hash: sha256:68148bd783756e21c8215a02b11480fb73c81d7e5b1ed02eee8ec019e3636787
   sources:
-    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch. 5 pp. 71-73, 80 (PDF pp. 83-85, 92), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
-    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Third Version, July 2010), Ch. 3 p. 41 (PDF p. 41), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
+    - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. May 2016), Ch.5 pp.71-73, 80 (PDF pp.83-85, 92); Ch.9 p.165 (PDF p.177), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
+    - "Friedland, Estimating Unpaid Claims Using Basic Techniques (CAS, Version 3, July 2010), Ch.3 p.35 (PDF p.41), sha256:5e9830823346d2001d9bdcebecd0d0d399cac32a9a63d5cf021a6c7f03d50464 — https://www.casact.org/sites/default/files/2021-03/5_Friedland.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Extension of Exposures.md
@@ -33,7 +33,7 @@ The result is [[On Level Premium|on-level premium]] for whatever cohort the poli
 
 ## Accuracy by segment
 
-Extension of exposures is the most accurate current rate level method, given the data. Because each policy is re-rated, changes that differed by class, territory or fee are reflected exactly, and so is the mix of business in the historical period. The premium is on-level *by segment*, which the [[Parallelogram Method|parallelogram method]]'s single average factor cannot deliver, so it is the method needed for [[Classification Ratemaking|classification]] and territorial analyses. The ratio of the re-rated premium to the premium charged is the cohort's implied on-level factor:
+Extension of exposures is the most accurate current rate level method, given the data. Because each policy is re-rated, changes that differed by class, territory or fee are reflected exactly, and so is the mix of business in the historical period. The premium is on-level *by segment*, which the [[Parallelogram Method|parallelogram method]]'s single average factor cannot deliver, so it is the most accurate method for [[Classification Ratemaking|classification]] and territorial analyses. The ratio of the re-rated premium to the premium charged is the cohort's implied on-level factor:
 
 > $$\text{Implied OLF} = \frac{\sum_j P_{\text{current}}(\mathbf{x}_j, e_j)}{\sum_j P_{\text{historical}, j}}$$
 

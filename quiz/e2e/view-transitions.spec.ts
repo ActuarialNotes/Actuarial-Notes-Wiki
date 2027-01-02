@@ -79,7 +79,7 @@ test.describe('tab-switch view transitions', () => {
 
     await page.getByRole('navigation', { name: 'Places' }).getByRole('link', { name: 'Practice' }).click()
     await page.waitForURL(url => url.pathname === '/')
-    await expect(page.getByTestId('practice-exam')).toBeVisible()
+    await expect(page.getByTestId('practice-quiz-open')).toBeVisible()
   })
 
   test('a tap while a move is still drawing is not lost', async ({ page }) => {
@@ -126,7 +126,7 @@ test.describe('tab-switch view transitions', () => {
     expect((await runs())[0]).toBeGreaterThan(300)
   })
 
-  test('on a phone, the cover opens into an exam and shuts on the way back', async ({ page }) => {
+  test('the cover opens into an exam and shuts on the way back', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.addInitScript(() => {
       const w = window as unknown as { __covers: unknown[] }
@@ -170,6 +170,56 @@ test.describe('tab-switch view transitions', () => {
     await expect.poll(async () => (await covers()).slice(1)).toEqual([{ move: 'shut', grows: -1, coverMoves: true, sideways: false }])
   })
 
+  test('on a wide screen, the cover is held between pages that open on one', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.addInitScript(() => {
+      const w = window as unknown as { __held: unknown[] }
+      w.__held = []
+      const original = document.startViewTransition?.bind(document)
+      if (!original) return
+      document.startViewTransition = ((cb: () => void) => {
+        const transition = original(cb)
+        transition.ready.then(() => {
+          const running = document.getAnimations()
+            .map(a => `${(a.effect as KeyframeEffect).pseudoElement} ${(a as CSSAnimation).animationName}`)
+          w.__held.push({
+            move: document.documentElement.dataset.paper,
+            resizes: running.some(r => r.startsWith('::view-transition-group(paper-cover)')),
+            words: running.some(r => r.startsWith('::view-transition-new(paper-cover-body)')),
+          })
+        }, () => {})
+        return transition
+      }) as typeof document.startViewTransition
+    })
+    const held = () => page.evaluate(() => (window as unknown as { __held: unknown[] }).__held)
+    const settled = () => expect.poll(() => page.evaluate(() => ({ ...document.documentElement.dataset }))).toEqual({})
+    const top = async () => (await page.getByTestId('place-cover').boundingBox())!.y
+    await studying(page)
+    await page.goto('/wiki')
+    const learnTop = await top()
+    const main = page.getByRole('main')
+
+    // Study Guides → Resources: a wider card, which the cover grows into.
+    await main.locator('a[href="/wiki/resources"]').click()
+    await expect(page.getByRole('heading', { name: 'Resources', level: 1 })).toBeVisible()
+    await expect.poll(held).toEqual([{ move: 'push', resizes: true, words: true }])
+    await settled()
+    expect(await top()).toBe(learnTop)
+
+    // Another place: the same.
+    await page.getByRole('navigation', { name: 'Places' }).getByRole('link', { name: 'Apply' }).click()
+    await expect(page.getByRole('heading', { name: 'Apply', level: 1 })).toBeVisible()
+    await expect.poll(async () => (await held()).slice(1)).toEqual([{ move: 'next', resizes: true, words: true }])
+    await settled()
+    expect(await top()).toBe(learnTop)
+
+    // A page with no cover: it goes with the page it is on.
+    await page.goto('/wiki')
+    await main.locator('a[href^="/wiki/graph"]').click()
+    await page.waitForURL('**/wiki/graph**')
+    await expect.poll(held).toEqual([{ move: 'push', resizes: false, words: false }])
+  })
+
   test('a popup is drawn leaving, and is gone', async ({ page }) => {
     await studying(page)
     await page.goto('/dashboard')
@@ -200,18 +250,18 @@ test.describe('tab-switch view transitions', () => {
     await studying(page)
     await page.goto('/')
     const places = page.getByRole('navigation', { name: 'Places' })
-    await expect(page.getByTestId('practice-exam')).toBeVisible()
+    await expect(page.getByTestId('practice-quiz-open')).toBeVisible()
 
     // Practice → Learn: the place to the left, open on the exam in focus's study guide.
     await places.getByRole('link', { name: 'Learn' }).click()
     await page.waitForURL('**/wiki/exam/**')
     await expect(page.getByRole('heading', { name: 'Exam P-1', level: 1 })).toBeVisible()
-    // Learn again, from its home: up to Study Guides, that sheet swiped off.
+    // Learn again, from its home: up to Study Guides, the cover folding back up.
     await places.getByRole('link', { name: 'Learn' }).click()
     await page.waitForURL('**/wiki')
     await expect(page.locator('a[data-tour="exam-p"]')).toBeVisible()
-    // Study Guides → the exam's page: a sheet laid on top. The address changes
-    // at the click, but the sheet is laid down only once the page has come
+    // Study Guides → the exam's page: the cover grows down into it. The address changes
+    // at the click, but the page moves only once the page has come
     // (components/PaperRouter.tsx), so the test waits for it too.
     await page.locator('a[data-tour="exam-p"]').click()
     await page.waitForURL('**/wiki/exam/**')
@@ -220,7 +270,7 @@ test.describe('tab-switch view transitions', () => {
     await places.getByRole('link', { name: 'Apply' }).click()
     await page.waitForURL('**/apply')
 
-    await expect.poll(moves).toEqual(['prev', 'pop', 'push', 'next'])
+    await expect.poll(moves).toEqual(['prev', 'shut', 'open', 'next'])
     // Every move has landed, and taken its marks off the root with it.
     await expect.poll(() => page.evaluate(() => ({ ...document.documentElement.dataset }))).toEqual({})
   })

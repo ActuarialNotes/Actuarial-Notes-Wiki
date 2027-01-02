@@ -918,7 +918,7 @@ state is a sheet moving, and *which way* it moves says what kind of change it wa
 | `next` / `prev` | a tab switch | the desk slides: the tab to the right (or left) comes in beside the one going, both sheets moving together over a strip of desk |
 | `push` | a link deeper into a tab (Study Guides → an exam, the quiz builder → a quiz → its review), or a screen deeper on one page (the Quiz tab's exam list → one exam's builder, Quiz Battle's way in → its lobby or a setup → a battle) | a new sheet is laid over from the right, with a shadowed edge; the one it covers slips a little left and shades |
 | `pop` | Back, or a link *up* the tab (the review's "back to the builder"), or a page's own back arrow out of a deeper screen | the top sheet is swiped off to the right, uncovering the one it lay on |
-| `open` / `shut` | on a phone, Study Guides → an exam's page, or Practice → its Quiz screen, and back | nothing moves sideways: the cover the two share grows down to its new height with the page at its foot, or folds back up |
+| `open` / `shut` | Study Guides → an exam's page, or Practice → its Quiz screen, and back | nothing moves sideways: the cover the two share grows down to its new height with the page at its foot, or folds back up |
 | `turn` / `return` | a quiz's Next / Back | the answered question slides off the pile, tipping a little as a pushed page does, and the next rises into place; Back slides it back on |
 | *(dialog)* | a modal opening | the room dims and the sheet settles into place from a little below — the arrival only, never a held exit |
 
@@ -1885,8 +1885,14 @@ black and at full contrast; filled cards are fine everywhere.*
   before): the width of the page's column, rounded as a card with the line colour's edge (its black end would melt into the dark ground), at least 184px tall so the picture
   shows, the title at 44px at its foot. The rail has the exam and the reader, so the top row's
   controls are left off, except the exam on Practice and Quiz. `PLACE_COVER` in
-  `components/ui/Cover.tsx` is both shapes. It moves with its page there: only a phone's cover
-  holds still between places or grows into the next.
+  `components/ui/Cover.tsx` is both shapes, and every place's card starts 32px down.
+- **The card holds still too** (the maintainer's request, 2027-01-02; it slid with its page
+  before). Between two pages that both open on a cover (`coverHeld` in `lib/viewTransition.ts`:
+  add a page to `COVER_PAGES` when it gets one) the card stays put and goes from its old size to
+  its new one over the move's 400ms, on an even curve (`--cover-ease`) rather than the smear cut,
+  whose skipped middle reads as a jump on a card that hardly travels. The new picture lies under
+  the old as it fades, and the words keep their size, the old ones gone before the new show
+  (`paper-cover-body`). To or from a page with no cover, the card goes with its page.
 - **The cover is chrome.** Moving between places, it stays where it is and the pages slide
   under it; only its title cross-fades (`paper-chrome-cover` on a short `Cover`, `paper-cover`
   in `index.css`, beside the top row's own three pieces in §9.1). A short cover's art is a square

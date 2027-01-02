@@ -68,6 +68,32 @@ test.describe('Pro’s plans', () => {
     expect(sent).toEqual([{ plan: 'year', renew: true, invoice: { exam: 'Exam 5 (CAS)', name: 'Ada Lovelace', employer: 'Analytical Mutual', reference: 'PO 1843' } }])
   })
 
+  test('the headline follows where the reader came from, and its feature is the one open', async ({ page }) => {
+    await account(page)
+    for (const [from, headline, row] of [
+      ['', 'Pace your Exam P study plan to your exam date.', 'plan'],
+      ['?for=analytics', 'See where you’re losing marks on Exam P.', 'analytics'],
+      ['?for=history', 'Look back at every Exam P quiz you’ve taken.', 'history'],
+    ]) {
+      await page.goto(`/upgrade${from}`)
+      await expect(page.getByTestId('upgrade-headline')).toHaveText(headline, { timeout: 30_000 })
+      await expect(page.getByTestId('tier-pro').getByRole('button', { expanded: true })).toHaveCount(1)
+      await expect(page.getByTestId(`tier-${row}-detail`)).toBeVisible()
+      await expect(page.getByTestId('tier-pro').getByRole('row').first()).toHaveAttribute('data-testid', `tier-${row}`)
+    }
+    await expect(page).toHaveTitle(/Pro Plans and Prices/)
+
+    // Every one of Pro's rows opens on what it does.
+    for (const row of await page.getByTestId('tier-pro').getByRole('button', { expanded: false }).all()) await expect(row).toBeVisible()
+    await page.getByTestId('tier-email').getByRole('button').click()
+    await expect(page.getByTestId('tier-email-detail')).toContainText('at the hour you choose')
+    await page.getByTestId('tier-voices').getByRole('button').click()
+    await expect(page.getByTestId('tier-voices-detail')).toContainText('a more natural voice')
+    await page.screenshot({ path: 'test-results/upgrade-open.png', fullPage: true })
+    await page.getByTestId('tier-email').getByRole('button').click()
+    await expect(page.getByTestId('tier-email-detail')).toHaveCount(0)
+  })
+
   test('a checkout for another plan than the one picked is not opened', async ({ page }) => {
     await account(page, { pro: false })
     await answer(page, 'stripe-create-checkout', () => ({ url: '/about' }))

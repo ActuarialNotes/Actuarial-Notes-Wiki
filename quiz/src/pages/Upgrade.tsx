@@ -41,11 +41,11 @@ import { cn } from '@/lib/utils'
 
 // What Pro unlocks: each one a thing the app actually gates on `isPro` today,
 // named (`title`), with its payoff in a few words for the table (`line`) and
-// what it does on its card (`body`). Keep this list honest: a benefit belongs
+// what it does where its row opens (`body`). Keep this list honest: a benefit belongs
 // here only once a surface checks for it, and a free feature goes in
 // `FREE_FEATURES` instead. The table's Pro rows are these titles and
 // lines, so each feature has one name on the page, the one the app uses for it,
-// and its facts are said once, on its card. The benefit the reader came from is drawn first (`?for=`,
+// and its facts are said once, where its row opens. The benefit the reader came from is drawn first (`?for=`,
 // lib/upgradeBenefits.ts). The copy follows the app-copy skill
 // (.claude/skills/app-copy/, "Selling Pro").
 //
@@ -58,7 +58,7 @@ interface Benefit {
   title: string
   line: string
   body: string
-  Art: (props: { exam: UpgradeExam | null }) => React.JSX.Element
+  Art?: (props: { exam: UpgradeExam | null }) => React.JSX.Element
 }
 
 const BENEFITS: Benefit[] = [
@@ -110,6 +110,18 @@ const BENEFITS: Benefit[] = [
     line: 'See it on the CAS’s 0 to 10 scale',
     body: 'Finish a CAS Practice Exam and we’ll estimate your grade from the pass marks the CAS has published. You also see the points you lost and the time you spent on each syllabus section.',
     Art: ({ exam }) => <DebriefArt sitting={exam?.gradeSitting} sections={exam?.sections} />,
+  },
+  {
+    id: 'email',
+    title: 'Daily Email',
+    line: 'Your study plan in your inbox',
+    body: 'Get Today’s Study Plan by email, at the hour you choose. On a day with nothing planned, you won’t get one.',
+  },
+  {
+    id: 'voices',
+    title: 'Natural Voices',
+    line: 'In place of your browser’s voice',
+    body: 'Listen reads any concept page aloud. On Free, you hear your browser’s own voice. With Pro, you hear a recording if we’ve made one, and a more natural voice if we haven’t.',
   },
   {
     id: 'project',
@@ -346,8 +358,6 @@ export default function Upgrade({ onClose }: { onClose?: () => void }) {
         <p className="text-[17px] leading-normal" data-testid="upgrade-lead">{headline.lead}</p>
       </div>
 
-      <EveryExamCard examLabel={exam?.label} />
-
       {buying && (
         <OutlineCard className="flex flex-col gap-4">
           {hasPass && <p className="text-[17px] leading-normal" data-testid="upgrade-pass-ends">Your pass ends {starts.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}. If you get another one now, it starts that day.</p>}
@@ -373,42 +383,41 @@ export default function Upgrade({ onClose }: { onClose?: () => void }) {
         </OutlineCard>
       )}
 
+      <EveryExamCard examLabel={exam?.label} />
+
       <OutlineCard className="flex flex-col gap-5">
-        <TierTable pro={benefits} />
+        <TierTable
+          pro={benefits.map(({ id, title, line, body, Art }) => ({
+            id,
+            title,
+            line,
+            detail: (
+              <div className="flex max-w-[520px] flex-col gap-3">
+                <p className="text-[15px] leading-normal">{body}</p>
+                {Art && <Art exam={exam} />}
+              </div>
+            ),
+          }))}
+        />
+        {elsewhere.length > 0 && (
+          <div className="flex flex-col gap-2 border-t border-border pt-4" data-testid="upgrade-elsewhere">
+            <h2 className="text-[15px] font-bold">With Pro on other exams</h2>
+            <ul className="flex flex-col gap-2 text-[15px] leading-snug">
+              {elsewhere.map(({ id, title, line }) => (
+                <li key={id} className="flex items-start gap-3">
+                  <CheckMark className="mt-px h-[18px] w-[18px] text-foreground" />
+                  <span><span className="block font-bold">{title}</span> <span className="block text-[13px]">{line}</span></span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         {isPro && !subLoading && (
           <p className="border-t border-border pt-4 text-[17px] font-semibold" data-testid="upgrade-on-pro">
             You’re on Pro. Thank you.
           </p>
         )}
       </OutlineCard>
-
-      <section className="flex flex-col gap-3" aria-labelledby="upgrade-what">
-        <h2 id="upgrade-what" className="text-title font-bold">What Pro adds</h2>
-        <div className={cn('grid grid-cols-[minmax(0,1fr)] gap-3', onClose ? 'md:grid-cols-2' : 'lg:grid-cols-2')}>
-          {benefits.map(({ id, title, body, Art }) => (
-            <OutlineCard key={id} className="flex min-w-0 flex-col gap-4 p-4">
-              <Art exam={exam} />
-              <div className="flex flex-col gap-1.5 px-1 pb-1">
-                <h3 className="text-[17px] font-bold">{title}</h3>
-                <p className="text-[15px] leading-normal">{body}</p>
-              </div>
-            </OutlineCard>
-          ))}
-        </div>
-        {elsewhere.length > 0 && (
-          <div className="flex flex-col gap-2 pt-3" data-testid="upgrade-elsewhere">
-            <h3 className="text-[15px] font-bold">On other exams</h3>
-            <ul className="flex flex-col gap-2 text-[15px] leading-snug">
-              {elsewhere.map(({ id, title }) => (
-                <li key={id} className="flex items-start gap-3">
-                  <CheckMark className="mt-px h-[18px] w-[18px] text-foreground" />
-                  <span>{title}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </section>
 
       {!isPro && !owesPayment && !subLoading && (
         <section className="flex flex-col gap-2" aria-labelledby="upgrade-code">

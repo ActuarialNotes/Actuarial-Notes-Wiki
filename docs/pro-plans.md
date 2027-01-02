@@ -55,7 +55,7 @@ pick a new plan when theirs ends).
 
 ## Every exam
 
-**Every Exam, One Price** is the Upgrade page's first card (`EveryExamCard.tsx`): a major feature, at the
+**Every Exam, One Price** is the Upgrade page's card under the prices (`EveryExamCard.tsx`): a major feature, at the
 maintainer's request. It shows the ladder's logos and counts
 the other exams out of development: all of them at once pushed the prices off the first screen. Free covers every exam too, so it is
 also the first row of the table, ticked in both columns.
@@ -65,6 +65,15 @@ also the first row of the table, ticked in both columns.
 The Upgrade page's table lists Free beside Pro and says under it: **Everything in Free stays free.** Every
 feature has a name and a short line, and Pro's rows sit on a shaded block. The list is `FREE_FEATURES` in `quiz/src/lib/upgradeBenefits.ts`. Nothing on it may be put
 behind Pro, and a line goes on it only when no surface checks `isPro` for it.
+
+## What the page explains
+
+- **The headline follows where the reader came from** (`?for=`, `upgradeHeadline` in `lib/upgradeExam.ts`).
+  The maintainer asked for that to stay (2027-01-02).
+- The prices come straight after it, then Every Exam, then the table.
+- **Every Pro feature is explained**: its row in the table opens on two or three sentences, and most on a
+  picture to try. The one the reader came for is first and starts open. Free's features get a line each.
+- A feature that is Pro's belongs in `BENEFITS` (`pages/Upgrade.tsx`), or the table isn't the whole list.
 
 ## Invoices
 

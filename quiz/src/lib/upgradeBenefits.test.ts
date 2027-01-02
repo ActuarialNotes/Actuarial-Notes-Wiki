@@ -11,7 +11,7 @@ describe('upgradeBenefits', () => {
 
   it('draws the benefit asked for first and the rest as authored', () => {
     expect(orderBenefits(items, 'grade').map(i => i.id)).toEqual(
-      ['grade', 'plan', 'strategy', 'listen', 'analytics', 'history', 'spreadsheet', 'project'],
+      ['grade', 'plan', 'strategy', 'listen', 'analytics', 'history', 'spreadsheet', 'email', 'voices', 'project'],
     )
   })
 

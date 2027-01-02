@@ -5,13 +5,13 @@
  * tile, "Pace my plan" on Today, Quiz history, a question's spreadsheet, the Practice Exam
  * debrief, a project brief. That reader already knows what they want, so the
  * page leads with it: each link says where it came from (`/upgrade?for=…`,
- * `upgradePath`) and that benefit is drawn first, in the list beside the price
- * and among the cards, and the headline and lead are told for it
+ * `upgradePath`) and that benefit is the first of Pro's rows in the table and
+ * the one already open, and the headline and lead are told for it
  * (`upgradeHeadline` in lib/upgradeExam.ts). A link with no `for`, or one this
  * list doesn't know, keeps the authored order and leads with the plan.
  */
 
-export const UPGRADE_BENEFITS = ['plan', 'strategy', 'listen', 'analytics', 'history', 'spreadsheet', 'grade', 'project'] as const
+export const UPGRADE_BENEFITS = ['plan', 'strategy', 'listen', 'analytics', 'history', 'spreadsheet', 'grade', 'email', 'voices', 'project'] as const
 
 export type UpgradeBenefit = (typeof UPGRADE_BENEFITS)[number]
 
@@ -48,6 +48,8 @@ export const FREE_FEATURES: readonly TierFeature[] = [
   { title: 'Study Guides', line: 'Every guide and concept page' },
   { title: 'Question Bank', line: 'Every practice question' },
   { title: 'Practice Exams', line: 'As long as the real one' },
+  { title: 'Past Papers', line: 'Questions from released exams' },
+  { title: 'Sprints', line: '90 seconds of quick calculations' },
   { title: 'Flashcards', line: 'Build a deck from any concept' },
   { title: 'Formula Sheets', line: 'Print one or save it as a PDF' },
   { title: 'Daily Session', line: 'Fix mistakes, learn and review' },

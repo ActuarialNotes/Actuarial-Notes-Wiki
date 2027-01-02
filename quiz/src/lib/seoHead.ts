@@ -58,7 +58,7 @@ const STATIC_TITLES: Record<string, string> = {
   '/battle': `Quiz Battle | ${SITE_NAME}`,
   '/craft': `Concept Craft | ${SITE_NAME}`,
   '/settings': `Settings | ${SITE_NAME}`,
-  '/upgrade': `Upgrade | ${SITE_NAME}`,
+  '/upgrade': `Pro Plans and Prices | ${SITE_NAME}`,
   '/store': `Actuarial Exam Store | ${SITE_NAME}`,
   '/store/gems': `Gem Shop | ${SITE_NAME}`,
   '/tools': `Actuarial Tools | ${SITE_NAME}`,

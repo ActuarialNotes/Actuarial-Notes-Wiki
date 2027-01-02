@@ -1,4 +1,4 @@
-// Upgrade's first card: one plan covers every exam (docs/pro-plans.md). The
+// Upgrade's card under the prices: one plan covers every exam (docs/pro-plans.md). The
 // logos are the ladder's exams, with a count of the others that can be studied
 // from today (modules and fellowship exams), read off the vault.
 

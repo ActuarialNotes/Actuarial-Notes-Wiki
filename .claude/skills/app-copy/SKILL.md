@@ -153,8 +153,8 @@ One thing, one name. Use these exactly.
 | The assistants | **Claude or ChatGPT** where the connector serves both; **Claude** only where only Claude | AI |
 | An empty filter | "No resources match these filters." | No sources / the current filters |
 | A syllabus change | **Added** | New in |
-| Pro's features | **Today's Study Plan**, **Study Order**, **Daily Podcast**, **Quiz Analysis**, **Quiz History**, **Exam Spreadsheet** (**Pearson VUE Spreadsheet** or **Excel Spreadsheet** for one exam), **Estimated Grade**, **PCPA Rehearsal**, **Research Projects** | Analytics, Insights, Reports |
-| Free's features, on the Upgrade page | **All Exams**, **Study Guides**, **Question Bank**, **Practice Exams**, **Flashcards**, **Formula Sheets**, **Daily Session**, **Concept Levels**, **AI Assistants** | a sentence in place of a name |
+| Pro's features | **Today's Study Plan**, **Study Order**, **Daily Podcast**, **Quiz Analysis**, **Quiz History**, **Exam Spreadsheet** (**Pearson VUE Spreadsheet** or **Excel Spreadsheet** for one exam), **Estimated Grade**, **Daily Email**, **Natural Voices**, **PCPA Rehearsal**, **Research Projects** | Analytics, Insights, Reports |
+| Free's features, on the Upgrade page | **All Exams**, **Study Guides**, **Question Bank**, **Practice Exams**, **Past Papers**, **Sprints**, **Flashcards**, **Formula Sheets**, **Daily Session**, **Concept Levels**, **AI Assistants** | a sentence in place of a name |
 | Spelling | British: levelled, personalised. But **practice** with a *c*, noun and verb (decided 2026-11-15), and **analyze** with a *z* (decided 2026-11-29) | practise, analyse, leveled |
 
 Inside a game (Quiz Battle, Concept Craft), keep the game's own nouns (card,
@@ -166,7 +166,7 @@ in-world word's plain meaning beside it the first time it appears on a screen.
 The shapes of a title, a body, a button, a tooltip, an error and the rest are in
 `docs/writing-style.md`. Two more belong to the app:
 
-- **Pro feature's card:** its name as the title ("Quiz Analysis"); the payoff is its line in the table.
+- **Pro feature's row:** its name ("Quiz Analysis"), the payoff as its line, and what it does where the row opens.
 - **Card title, elsewhere:** a verb and the most specific thing the reader gets: the payoff
   ("Analyze Where You're Losing Marks"), the real-world name ("Practice in the Pearson VUE
   Spreadsheet") or the format ("Listen to Your Study Plan as a Podcast"). A generic verb and
@@ -231,6 +231,13 @@ By screen: **Knowledge graph** 2027-01-02 · **Everywhere** 2026-12-26, 2026-12-
 **Learn** 2026-11-23 · **Sprints** 2026-12-29 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2027-01-02 · Upgrade, explaining every feature · The maintainer approved the plan and added: "make sure
+  the primary headline remains what it is today (context dependent)". Pro's rows open on what each feature
+  does, in place of the cards and "What Pro adds". Daily Email is on the page now (left off 2026-11-29),
+  and Past Papers and Sprints are promised free. The page's title is "Pro Plans and Prices". *Not yet
+  reviewed:* the Daily Email and **Natural Voices** lines; "Questions from released exams"; "90 seconds of
+  quick calculations"; "With Pro on other exams" (was "On other exams").
+  → The headline belongs to what the reader tapped. Explain what is paid for in full, and what is free in a line.
 - 2027-01-02 · Upgrade, a name for every feature · The maintainer: "Give every feature a name. Like
   "Quiz Analysis" and "Quiz History"", and "Highlight pro features in table with background". This
   replaces 2026-11-29's payoff titles ("Know What to Study Each Day"), which are now the short line under

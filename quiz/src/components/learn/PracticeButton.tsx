@@ -24,12 +24,15 @@ export function PracticeButton({
   size = 'main',
   onClick,
   concept,
+  exam,
   target,
   className,
 }: {
   to: string
   /** The concept whose questions a plain click opens over the page. */
   concept?: string
+  /** The bank label a concept's questions start on (`useConceptPractice`). */
+  exam?: string | null
   /** The questions a plain click opens over the page, when not one concept's. */
   target?: PracticeTarget
   children: ReactNode
@@ -46,7 +49,7 @@ export function PracticeButton({
       to={to}
       onClick={e => {
         onClick?.()
-        const opens = target ?? (concept ? conceptTarget(concept) : null)
+        const opens = target ?? (concept ? conceptTarget(concept, exam) : null)
         if (!opens || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
         e.preventDefault()
         openPractice(opens)

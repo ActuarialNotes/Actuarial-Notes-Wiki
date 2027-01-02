@@ -14,7 +14,7 @@ export interface QuestionIndex {
   banks: { dir: string; label: string }[]
   /** Each bank's own question ids, joined by spaces. */
   ids: string[]
-  /** Concept, lower case → [how many questions a quiz on it draws from, then the banks that tag it]. */
+  /** Concept, lower case → a pair for each bank that tags it: the bank, and how many questions a quiz on it in that exam draws from. */
   concepts: Record<string, number[]>
   /** The exam a paper was sat for → the banks its questions are filed in today. */
   papers: Record<string, number[]>
@@ -43,27 +43,26 @@ export interface BankFiles {
 const paperOf = (q: Question) => q.originally_exam?.trim() || q.exam
 
 export function buildQuestionIndex(banks: readonly BankFiles[]): QuestionIndex {
-  const concepts = new Map<string, { count: number; banks: Set<number> }>()
+  const concepts = new Map<string, Map<number, number>>()
   const papers = new Map<string, Set<number>>()
   banks.forEach(({ questions }, i) => {
     for (const q of questions) {
       const paper = paperOf(q)
       if (q.year) papers.set(paper, (papers.get(paper) ?? new Set()).add(i))
-      // `filterQuestions` with a concept alone: served, on a syllabus, answered, and not a second copy.
-      const drawn = !q.shared_from && !q.off_syllabus && !q.no_solution && !hasCriticalFinding(q.verification)
+      // `filterQuestions` with the exam and a concept: served, on its syllabus and answered.
+      const drawn = !q.off_syllabus && !q.no_solution && !hasCriticalFinding(q.verification)
       for (const key of new Set(q.wiki_link.map(linkKey))) {
         if (!key) continue
-        const entry = concepts.get(key) ?? { count: 0, banks: new Set<number>() }
-        entry.banks.add(i)
-        if (drawn) entry.count += 1
-        concepts.set(key, entry)
+        const counts = concepts.get(key) ?? new Map<number, number>()
+        counts.set(i, (counts.get(i) ?? 0) + (drawn ? 1 : 0))
+        concepts.set(key, counts)
       }
     }
   })
   return {
     banks: banks.map(({ dir, label }) => ({ dir, label })),
     ids: banks.map(b => b.questions.filter(q => !q.shared_from).map(q => q.id).join(' ')),
-    concepts: Object.fromEntries([...concepts].map(([key, e]) => [key, [e.count, ...e.banks]])),
+    concepts: Object.fromEntries([...concepts].map(([key, counts]) => [key, [...counts].flat()])),
     papers: Object.fromEntries([...papers].map(([exam, set]) => [exam, [...set]])),
   }
 }
@@ -86,8 +85,8 @@ export function banksFor(index: QuestionIndex, scope: QuestionScope): number[] {
     // A link may write a concept as a slug, so hyphens and spaces are the same here.
     const plain = (s: string) => s.toLowerCase().replace(/-/g, ' ')
     const wanted = plain(scope.concept)
-    for (const [key, [, ...banks]] of Object.entries(index.concepts)) {
-      if (plain(key) === wanted) banks.forEach(i => found.add(i))
+    for (const [key, pairs] of Object.entries(index.concepts)) {
+      if (plain(key) === wanted) pairs.forEach((bank, at) => { if (at % 2 === 0) found.add(bank) })
     }
   }
   if (scope.papers) {
@@ -99,7 +98,25 @@ export function banksFor(index: QuestionIndex, scope: QuestionScope): number[] {
   return [...found].sort((a, b) => a - b)
 }
 
-/** How many questions a quiz on this concept can draw (`filterQuestions` with the concept alone). */
-export function conceptQuestionCount(index: QuestionIndex, concept: string): number {
-  return index.concepts[concept.toLowerCase()]?.[0] ?? 0
+/** One exam's questions on a concept: its bank label (null when no exam has one) and how many a quiz draws from. */
+export interface ConceptPractice {
+  exam: string | null
+  count: number
+}
+
+/**
+ * The exam a concept's Practice starts on: the first of `exams` (bank labels,
+ * best first) with a question on the concept, else the exam with the most.
+ * Always one exam, because an answer counts toward the exam its question is
+ * filed under: a set drawn across exams levels up ones the reader isn't studying.
+ */
+export function conceptPractice(index: QuestionIndex, concept: string, exams: readonly string[]): ConceptPractice {
+  const pairs = index.concepts[concept.toLowerCase()] ?? []
+  const counts = new Map<string, number>()
+  for (let i = 0; i < pairs.length; i += 2) {
+    if (pairs[i + 1]! > 0) counts.set(index.banks[pairs[i]!]!.label, pairs[i + 1]!)
+  }
+  const exam = exams.find(label => counts.has(label))
+    ?? [...counts].reduce<[string, number] | null>((most, c) => (most && most[1] >= c[1] ? most : c), null)?.[0]
+  return exam === undefined ? { exam: null, count: 0 } : { exam, count: counts.get(exam)! }
 }

@@ -5,9 +5,9 @@ import { describe, expect, it } from 'vitest'
 import { conceptExaminerNotes, conceptPaperSeries } from './conceptPapers'
 import { linkKey } from './masteryCredit'
 import { filterQuestions, type Question } from './parser'
-import { loadConceptQuestionCount, loadParsedQuestions, loadQuestions } from './parsedQuestions'
+import { loadConceptPractice, loadParsedQuestions, loadQuestions } from './parsedQuestions'
 import { loadQuestionIndex } from './questionBanks'
-import { banksFor, buildQuestionIndex } from './questionIndex'
+import { banksFor, buildQuestionIndex, conceptPractice } from './questionIndex'
 import { buildQuestionSeoPages, questionNeighbours, questionRuns } from './seoQuestions'
 
 const index = await loadQuestionIndex()
@@ -37,14 +37,21 @@ describe('one bank at a time', () => {
     }
   })
 
-  it('counts a concept as a quiz on it draws', async () => {
-    const drawn = new Map<string, number>()
-    for (const q of filterQuestions(all, {})) {
-      for (const key of new Set(q.wiki_link.map(linkKey))) drawn.set(key, (drawn.get(key) ?? 0) + 1)
+  it("counts a concept as a quiz on it in each exam draws", async () => {
+    for (const { label } of index.banks) {
+      const drawn = new Map<string, number>()
+      for (const q of filterQuestions(byExam.get(label)!, { exam: label })) {
+        for (const key of new Set(q.wiki_link.map(linkKey))) drawn.set(key, (drawn.get(key) ?? 0) + 1)
+      }
+      for (const [c, count] of drawn) expect(conceptPractice(index, c, [label]), `${label}: ${c}`).toEqual({ exam: label, count })
     }
-    for (const c of CONCEPTS) expect(index.concepts[c][0], c).toBe(drawn.get(c) ?? 0)
-    for (const c of some) expect(await loadConceptQuestionCount(c), c).toBe(filterQuestions(all, { concept: c }).length)
-    expect(await loadConceptQuestionCount('No Such Concept')).toBe(0)
+    expect(await loadConceptPractice('No Such Concept', ['Exam 5'])).toEqual({ exam: null, count: 0 })
+  })
+
+  it("starts a question page's concept on that question's exam", async () => {
+    const q = byExam.get('Exam INV-201')!.find(q => q.wiki_link.some(l => linkKey(l) === 'option greeks'))!
+    expect((await loadConceptPractice('Option Greeks', ['Exam ACIA-CAPSTONE'], q.id)).exam).toBe('Exam INV-201')
+    expect((await loadConceptPractice('Option Greeks', ['Exam ACIA-CAPSTONE'])).exam).toBe('Exam ACIA-CAPSTONE')
   })
 
   it('gives a concept every question tagged with it', () => {
@@ -97,7 +104,13 @@ describe('banksFor', () => {
     expect(banksFor(small, {})).toEqual([])
   })
 
-  it('never counts a borrowed copy twice', () => {
-    expect(small.concepts['loss cost']).toEqual([1, 0, 1])
+  it('counts a borrowed copy in the exam that borrows it', () => {
+    expect(small.concepts['loss cost']).toEqual([0, 1, 1, 1])
+  })
+
+  it("starts a concept on one exam, the reader's first choice that tests it", () => {
+    expect(conceptPractice(small, 'Loss Cost', ['Exam 99', 'Exam 6U', 'Exam 5'])).toEqual({ exam: 'Exam 6U', count: 1 })
+    expect(conceptPractice(small, 'Loss Cost', [])).toEqual({ exam: 'Exam 5', count: 1 })
+    expect(conceptPractice(small, 'Nothing', ['Exam 5'])).toEqual({ exam: null, count: 0 })
   })
 })

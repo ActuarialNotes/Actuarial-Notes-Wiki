@@ -37,7 +37,7 @@ import { useStandalonePage } from '@/hooks/useStandalonePage'
 import { StickyFoot } from '@/components/ui/StickyFoot'
 import { backLabel, useBack, usePageLabel, type Back } from '@/hooks/useBack'
 import { markConceptReturn, sessionStore } from '@/lib/conceptReturn'
-import { useConceptQuestionCount } from '@/hooks/usePractice'
+import { useConceptPractice } from '@/hooks/usePractice'
 import { nextInObjective, parseExamPage, type ObjectivePill } from '@/lib/examPage'
 import { conceptPracticeUrl, questionCountLabel } from '@/lib/practiceLaunch'
 import { compareExamLabels } from '@/lib/resourceExams'
@@ -171,7 +171,7 @@ export default function WikiConcept() {
   useEffect(() => { setHeaderBack(back) }, [back, setHeaderBack])
 
   // The foot: a quiz on this concept, when the bank has questions on it.
-  const questionCount = useConceptQuestionCount(status === 'ready' ? conceptName : null)
+  const practiceOn = useConceptPractice(status === 'ready' ? conceptName : null)
   // How often the past papers tested it and what the examiners said: a row of More.
   const pastPapers = usePastPapers(status === 'ready' ? conceptName : null, guide?.syllabus.fileName)
   // Fact Check on the page: the article's text marked by its record, the strip
@@ -184,11 +184,11 @@ export default function WikiConcept() {
   })
   const check = useComprehensionCheck(status === 'ready' ? conceptName : null, {
     size: 'main',
-    practice: questionCount ? close => (
-      <PracticeButton to={conceptPracticeUrl(conceptName)} concept={conceptName} onClick={close}>Practice</PracticeButton>
+    practice: practiceOn?.count ? close => (
+      <PracticeButton to={conceptPracticeUrl(conceptName, practiceOn.exam)} concept={conceptName} exam={practiceOn.exam} onClick={close}>Practice</PracticeButton>
     ) : null,
   })
-  const hasFoot = !!questionCount || !!check.button
+  const hasFoot = !!practiceOn?.count || !!check.button
 
   return (
     <div className="calculator-page flex w-full max-w-2xl flex-col text-foreground" data-testid="concept-page">
@@ -284,11 +284,12 @@ export default function WikiConcept() {
       {hasFoot && (
         <StickyFoot className="-mx-4 -mb-8 mt-6 px-4 sm:mx-0 sm:px-0" innerClassName="max-w-none flex-row">
           {check.button}
-          {!!questionCount && (
+          {!!practiceOn?.count && (
             <PracticeButton
-              to={conceptPracticeUrl(conceptName)}
+              to={conceptPracticeUrl(conceptName, practiceOn.exam)}
               concept={conceptName}
-              aside={questionCountLabel(questionCount)}
+              exam={practiceOn.exam}
+              aside={questionCountLabel(practiceOn.count)}
               // Beside Check on a phone narrower than most, the count gives way to the word.
               className={cn('flex-1', check.button && 'px-4 max-[374px]:[&>span:last-child]:hidden')}
             >

@@ -154,7 +154,7 @@ export function DeckResults({
             <span className="deck-display truncate text-[17px]">{lost}</span>
           </span>
           <Link
-            to={practicePath(lost)}
+            to={practicePath(lost, battle.config.exam)}
             className="flex h-11 shrink-0 items-center rounded-xl bg-white px-3.5 text-sm font-bold text-[var(--deck-ground)] hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
             data-testid="battle-practice"
           >

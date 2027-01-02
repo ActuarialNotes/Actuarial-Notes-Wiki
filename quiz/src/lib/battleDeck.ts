@@ -87,9 +87,9 @@ export function weakestLostTopic(
   return best?.topic ?? null
 }
 
-/** The quiz a lost round's Practice opens: the quiz builder's concept launch. */
-export function practicePath(topic: string): string {
-  return quizLaunchUrl({ kind: 'concept', concept: topic, levels: null }, { mode: 'quiz', reveal: 'during', links: '1', timed: false })
+/** The quiz a lost round's Practice opens: the quiz builder's concept launch, on the battle's exam. */
+export function practicePath(topic: string, exam: string): string {
+  return quizLaunchUrl({ kind: 'concept', concept: topic, exam, levels: null }, { mode: 'quiz', reveal: 'during', links: '1', timed: false })
 }
 
 /** The round's name on a card: "Round 2 of 3", or "Final ×2". */

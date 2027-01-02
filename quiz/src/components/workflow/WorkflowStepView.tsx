@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { ArrowDown, ArrowUp, ChevronRight, ChevronUp, FileText, Trash2, X } from 'lucide-react'
 import { LevelSquare } from '@/components/LevelSquare'
 import { StepCard, type CardMethod, type CardPage, type StepConnect, type StepInputFrom } from '@/components/tools/StepCard'
-import { useConceptQuestionCount } from '@/hooks/usePractice'
+import { useConceptPractice } from '@/hooks/usePractice'
 import { questionCountLabel } from '@/lib/practiceLaunch'
 import { conceptTarget, usePracticeOverlay } from '@/stores/practiceOverlay'
 import type { ConceptLevels } from '@/hooks/useConceptLevels'
@@ -206,15 +206,15 @@ export function WorkflowStepView({
  * tagged with.
  */
 function PracticeRow({ concept }: { concept: string }) {
-  const count = useConceptQuestionCount(concept)
+  const practice = useConceptPractice(concept)
   const openPractice = usePracticeOverlay(s => s.openTarget)
-  if (!count) return null
+  if (!practice?.count) return null
   return (
     <li>
-      <button type="button" onClick={() => openPractice(conceptTarget(concept))} className="flex min-h-12 w-full items-center gap-3 text-left text-[16px] font-semibold hover:bg-foreground/5" data-testid="tool-practice">
+      <button type="button" onClick={() => openPractice(conceptTarget(concept, practice.exam))} className="flex min-h-12 w-full items-center gap-3 text-left text-[16px] font-semibold hover:bg-foreground/5" data-testid="tool-practice">
         <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 shrink-0 fill-current"><path d="M7 4l13 8-13 8z" /></svg>
         <span className="min-w-0 flex-1">Practice</span>
-        <span className="shrink-0 font-normal tabular-nums">{questionCountLabel(count)}</span>
+        <span className="shrink-0 font-normal tabular-nums">{questionCountLabel(practice.count)}</span>
         <ChevronRight className="h-4 w-4 shrink-0" aria-hidden />
       </button>
     </li>

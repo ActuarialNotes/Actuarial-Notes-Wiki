@@ -31,21 +31,21 @@ export interface PracticeTarget {
 interface PracticeOverlayState {
   /** What is showing, or null while closed. */
   target: PracticeTarget | null
-  /** One concept's questions. */
-  open: (concept: string) => void
+  /** One concept's questions, on one exam's bank. */
+  open: (concept: string, exam?: string | null) => void
   /** An exam's, or a set of concepts', questions. */
   openTarget: (target: PracticeTarget) => void
   close: () => void
 }
 
-/** The target a concept's Practice opens. */
-export function conceptTarget(concept: string): PracticeTarget {
-  return { title: conceptLabel(concept), concepts: [concept], practise: true }
+/** The target a concept's Practice opens, on the exam `useConceptPractice` found. */
+export function conceptTarget(concept: string, exam?: string | null): PracticeTarget {
+  return { title: conceptLabel(concept), concepts: [concept], practise: true, ...(exam ? { exam } : {}) }
 }
 
 export const usePracticeOverlay = create<PracticeOverlayState>(set => ({
   target: null,
-  open: concept => set({ target: conceptTarget(concept) }),
+  open: (concept, exam) => set({ target: conceptTarget(concept, exam) }),
   openTarget: target => set({ target }),
   close: () => set({ target: null }),
 }))

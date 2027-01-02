@@ -26,7 +26,7 @@ import { PracticeButton } from '@/components/learn/PracticeButton'
 import { useComprehensionCheck } from '@/hooks/useComprehensionCheck'
 import { ResourceCopyAction } from '@/components/wiki/ResourceMetaCard'
 import type { ResourceMeta } from '@/lib/resourceMeta'
-import { useConceptQuestionCount } from '@/hooks/usePractice'
+import { useConceptPractice } from '@/hooks/usePractice'
 import { conceptPracticeUrl } from '@/lib/practiceLaunch'
 import { usePracticeOverlay } from '@/stores/practiceOverlay'
 import { upgradePath } from '@/lib/upgradeBenefits'
@@ -290,13 +290,13 @@ export function ConceptPopup({ fallback = false, noPractice = false }: {
 
   // The concept the foot's Practice is about: the open page, when it is one.
   const practiceConcept = open && !noPractice && activePage?.kind === 'concept' ? activePage.name : null
-  const practiceCount = useConceptQuestionCount(practiceConcept)
+  const practiceOn = useConceptPractice(practiceConcept)
   // Beside it, the concept's Comprehension Check. The quiz's reader has it too:
   // it opens over the page and leaves nothing.
   const check = useComprehensionCheck(open && activePage?.kind === 'concept' ? activePage.name : null, {
     size: 'foot',
-    practice: practiceConcept && practiceCount ? close => (
-      <PracticeButton to={conceptPracticeUrl(practiceConcept)} concept={practiceConcept} onClick={close}>Practice</PracticeButton>
+    practice: practiceConcept && practiceOn?.count ? close => (
+      <PracticeButton to={conceptPracticeUrl(practiceConcept, practiceOn.exam)} concept={practiceConcept} exam={practiceOn.exam} onClick={close}>Practice</PracticeButton>
     ) : null,
   })
   const checkOpenRef = useRef(false)
@@ -445,11 +445,12 @@ export function ConceptPopup({ fallback = false, noPractice = false }: {
 
   // "Practice": the concept's questions on the search, when the bank has
   // questions on it. Following it leaves the reader.
-  const practice = practiceConcept && practiceCount ? (
+  const practice = practiceConcept && practiceOn?.count ? (
     <PracticeButton
       size="foot"
-      to={conceptPracticeUrl(practiceConcept)}
+      to={conceptPracticeUrl(practiceConcept, practiceOn.exam)}
       concept={practiceConcept}
+      exam={practiceOn.exam}
       className={cn('w-full', check.button && 'flex-1 px-3 max-[359px]:[&>svg]:hidden')}
     >
       Practice

@@ -12,7 +12,7 @@ import { fetchQuestionFilesFromGithub } from '@/lib/github'
 import type { Question } from '@/lib/parser'
 import { withCredit } from '@/lib/partCredit'
 import { fetchAllBankFiles, fetchBankFiles, fetchBorrowedFiles, loadQuestionIndex } from '@/lib/questionBanks'
-import { banksFor, conceptQuestionCount, type QuestionScope } from '@/lib/questionIndex'
+import { banksFor, conceptPractice, type ConceptPractice, type QuestionScope } from '@/lib/questionIndex'
 import { sharedCopies } from '@/lib/sharedQuestions'
 
 /** A bank's own questions, and its copies of the ones it borrows. */
@@ -84,7 +84,17 @@ export async function loadQuestions(scope: QuestionScope): Promise<Question[]> {
   return [...loaded.flatMap(b => b.own), ...loaded.flatMap(b => b.copies)]
 }
 
-/** How many questions a quiz on a concept can draw, without downloading any. */
-export async function loadConceptQuestionCount(concept: string): Promise<number> {
-  return conceptQuestionCount(await loadQuestionIndex(), concept)
+/**
+ * The exam a concept's Practice starts on and its count (`conceptPractice`),
+ * without downloading a question. On a question's own page, `questionId` puts
+ * that question's exam first.
+ */
+export async function loadConceptPractice(
+  concept: string,
+  exams: readonly string[],
+  questionId?: string | null,
+): Promise<ConceptPractice> {
+  const index = await loadQuestionIndex()
+  const own = questionId ? banksFor(index, { ids: [questionId] }).map(i => index.banks[i]!.label) : []
+  return conceptPractice(index, concept, [...own, ...exams])
 }

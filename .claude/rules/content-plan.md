@@ -26,7 +26,9 @@ paths:
   study guides by the fewest pages left to write), the content decisions, and the campaign records (the DISC redesign — one page per
   lettered section, written from the primary documents the course teaches — and Exam 7).
   `publication_readiness.py --hold` (CI, `content-validation.yml`) fails a PR that costs a
-  `ready` exam a structural gate (G2, G3, G6) and warns on the rest. **Leaving development takes
+  `ready` exam a structural gate (G2, G3, G6) or takes a passage off a page that a `ready` exam's
+  answerability record quotes (the quote guard: `relocate --apply`, then `resolve`, in the same PR),
+  and warns on the rest. **Leaving development takes
   the beta bar** (its §1.1a, `--beta <exam>` / `--check-beta <exam>`): concepts covered, three
   different questions a concept, page and bank fact checked, no open critical, the app set up
   (`lib/examSetup.test.ts`); CI holds a promotion to it (`--hold --base`), and

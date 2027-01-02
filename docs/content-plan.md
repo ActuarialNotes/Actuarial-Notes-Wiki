@@ -35,7 +35,10 @@ roadmap review_
 > reach were quoted again from the pages as they read now, and of the run's 2 new items one was quoted from
 > *Moment* and one recorded as not required. No page was edited.
 >
-> **Next: the quote guard (step 2)**, which now protects three ready exams, then **Exam 5** (step 5's order).
+> **The quote guard is built (step 2, 2027-01-02):** `--hold` fails a PR that takes a quoted passage off a
+> page one of the three ready exams relies on (§1.1).
+>
+> **Next: Exam 5** (step 5's order).
 >
 > **MAS-I was chosen first:** 19 lost quotes, 154 pages, and MAS-II and SRM use its pages. The
 > rules of the Oct campaigns still hold (§1.2), and a page edit re-finds its quotes in the same PR
@@ -151,14 +154,17 @@ It gates on what has been **done about** each item, which the vault can show (D2
   about the pages, links and bank) fails the PR. A ready exam owed a **fact check** (G1, G4, G5,
   G7 — an edit makes a page stale by design, and `verify-check.yml` repairs the record) and a
   beta exam below the beta bar print as warnings: the first is a re-check the exam is owed, the
-  second its worklist. **G8** prints as a warning on a ready exam too, since a reworded question
-  re-opens it until the model check runs on it again, which a PR can't do in CI.
-- **Since 7 Dec no exam is `ready`**, so `--hold` raises no error. It holds nothing until an
-  exam is promoted again. A PR that costs P or Exam 7 a structural gate only prints a warning.
-- **What `--hold` missed.** The twelve ready exams lost G4 and G8 to page edits between 6 Nov and
+  second its worklist.
+- **The quote guard** (Phase R, step 2, built 2027-01-02). `--hold` also fails when a passage a
+  ready exam's answerability record quotes is on none of its pages any more. The error lists the
+  passages by page, with the two commands that close them: `answerability_lib.py relocate --exam
+  <exam> --apply` records the safe ones, and `resolve` the rest, or the passage goes back. The rest
+  of **G8** still prints as a warning: a reworded question waits for the model check, which a PR
+  can't run in CI, and so does a passage still on its page but out of a question's reach. A beta
+  exam's lost quotes aren't held; they are Phase R's worklist.
+- **Why it exists.** The twelve ready exams lost G4 and G8 to page edits between 6 Nov and
   7 Dec and CI printed only warnings, which no one read. A fact check going `stale` is meant to be
-  repaired, not blocked, but a quote taken off its page is a fact about the pages, like a link: a
-  quote guard for ready exams is Phase R, step 2.
+  repaired, not blocked, but a quote taken off its page is a fact about the pages, like a link.
 
 ### 1.1a The beta bar (decided 2026-12-22, D53)
 
@@ -895,7 +901,7 @@ only by a decision in §6; a quote guard runs in CI (step 2); `verify_check.py` 
 | Step | What | Tool | Ends with |
 |---|---|---|---|
 | 1 | CI green: link or record plain "stakeholder(s)" on the 16 pages (`syllabus_plain.py record`, or a re-render), and give ATPA's `[[Train-test-validate Set]]` a page it lands on | `syllabus_lint.py`, the script tests | Both green on `main` |
-| 2 | **A quote guard.** Whether a quote is still on its page is a fact the vault shows, so `--hold` (or a check of the PR's changed pages) fails a PR that takes a quoted passage off a page a ready exam reaches, unless the PR re-finds it. Then a page can't lose its quotes unseen again | `answerability_lib.py` | In `content-validation.yml` |
+| 2 | **A quote guard.** Whether a quote is still on its page is a fact the vault shows, so `--hold` (or a check of the PR's changed pages) fails a PR that takes a quoted passage off a page a ready exam reaches, unless the PR re-finds it. Then a page can't lose its quotes unseen again | `publication_readiness.py --hold` | ✅ 2027-01-02, in `content-validation.yml` (§1.1) |
 | 3 | **FM**: *Call Premium* synced and fact checked | `verify_record.py` | FM ready, 8 / 8 |
 | 4 | **The quotes.** `relocate` is done (468). The 1,281 items with a passage to review are read and `resolve`d, bank by bank, by an agent comparing the passage with the requirement's statement, not the old quote. The 787 with nothing close go to a **locator-only run**: `check-answerable` with each item's recorded requirement, asking only where the pages teach it (the locator, on Haiku), which lists nothing afresh (D31). That mode is built: `check-answerable --relocate` | `relocate`, `resolve`, `check-answerable --relocate` | 0 items gone |
 | 5 | **The pages.** 703 stale pages checked again, by reading packet (`verify_route.py`), up the prerequisite chain: P, then MAS-I (whose pages also serve MAS-II, SRM and the ACIA Capstone), then Exam 5, FAM, the DISCs, SRM, MAS-II, Exams 7, 9 and 8. Most need a diff-only pass on wording; a diff since the last pass needs the bytes that were verified, which git holds (`verify_context.py` to show them: to be built) | `verify_route.py`, `verify_record.py` | G4 on all twelve |

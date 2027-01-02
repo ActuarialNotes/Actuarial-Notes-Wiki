@@ -445,6 +445,15 @@ def requirement_state(req: dict, pages: Pages, where: Reach) -> tuple[str, str |
     return ("gone" if places else "missing"), None
 
 
+def lost_places(req: dict) -> list[dict]:
+    """Where a `gone` requirement was last quoted: its resolution's passage, else the check's own, newest first
+    (`relocate --apply` appends a place, so the last is the one that held most recently)."""
+    res = req.get("resolution") or {}
+    places = [res] if res.get("kind") == "taught" else []
+    places += reversed(req.get("places") or [])
+    return [{"page": p.get("page") or "", "quote": p.get("quote") or ""} for p in places]
+
+
 def assess_bank(exam: dict, root: Path = REPO_ROOT, record: dict | None = None) -> dict:
     """G8 for one exam: every served question checked and current, every requirement in reach or not
     required. Returns the counts and every open item, each with what would close it."""
@@ -494,6 +503,8 @@ def assess_bank(exam: dict, root: Path = REPO_ROOT, record: dict | None = None) 
                 item["pages"] = sorted({p["page"] for p in req.get("places") or []
                                         if p.get("page") in pages.paths
                                         and pages.index(p["page"]).find(p.get("quote") or "")[0]})
+            elif state == "gone":
+                item["lost"] = lost_places(req)
             out["open"].append(item)
     out["passes"] = not (out["not_checked"] or out["changed"] or out["errors"] or out["open"])
     return out
@@ -531,6 +542,8 @@ def describe(r: dict) -> list[str]:
         out.append(f"- {len(items)} requirement(s) {WHY[state]}:")
         for item in items:
             where = f" (on {', '.join(item['pages'])})" if item.get("pages") else ""
+            if item.get("lost"):
+                where = f" (was on {', '.join(dict.fromkeys(p['page'] for p in item['lost']))})"
             concept = f" [{item['concept']}]" if item["concept"] and state == "missing" else ""
             out.append(f"    - `{item['item']}`{concept}{where}: {item['statement'][:200]}")
     return out

@@ -1151,7 +1151,7 @@ over `lib/levelSquare.ts`:
 | Level 2 | `bg-level-2`, the grey nearer the text |
 | Level 3 | the text colour, solid |
 | Forgotten | empty, dashed outline in the text colour |
-| In today's study plan | the same square with a 2px outline in the tint (the exam in focus's colour, or the page's exam), 2px off it (`today`). Today's row of concepts that moved today draws it on every square (`outlined`) |
+| In today's study plan | the same square with a 2px outline in the tint (the exam in focus's colour, or the page's exam), 2px off it (`today`) |
 
 `LevelSquares` draws a row of them as one image with one sentence for a screen reader
 (`levelSquaresSummary`); `LevelSquareKey` is the key. Sizes are `xs` (10px, inside a pill),

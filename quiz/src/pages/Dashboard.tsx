@@ -358,12 +358,11 @@ export default function Dashboard() {
   const openSyllabusConcept = useCallback((name: string) => {
     const refs = session.conceptRefs
     const idx = refs.findIndex(r => r.name.toLowerCase() === name.toLowerCase())
-    // A concept the syllabus page doesn't name, moved by one of its questions, goes at the end.
-    const list: WikiEntryRef[] = idx === -1 ? [...refs, { kind: 'concept', name }] : refs
+    if (idx === -1) return
     const walk: WikiEntryRef[] | null = session.view
       ? sessionWalk(session.view).map(n => ({ kind: 'concept' as const, name: n }))
       : null
-    openDashboard(list, walk && walk.length > 0 ? walk : null, 'entire-syllabus', idx === -1 ? refs.length : idx, { studyPlanLabel: "Today's session" })
+    openDashboard(refs, walk && walk.length > 0 ? walk : null, 'entire-syllabus', idx, { studyPlanLabel: "Today's session" })
   }, [session.conceptRefs, session.view, openDashboard])
 
   // ── The weeks: this exam's days studied ─────────────────────────────────
@@ -631,7 +630,7 @@ export default function Dashboard() {
       onFixMissed={session.fixMissed}
       reading={todayReading}
       reveal={reveal}
-      moved={{ concepts: movedToday, onConcept: openSyllabusConcept, current: readingConcept }}
+      moved={{ concepts: movedToday, planned: todayKeys, onConcept: openSyllabusConcept, current: readingConcept }}
       listen={podcast}
       week={weekForCard}
       pace={!isPro && !subscriptionLoading && !previewShown ? { to: upgradePath('plan'), dateLabel: shortDate } : undefined}

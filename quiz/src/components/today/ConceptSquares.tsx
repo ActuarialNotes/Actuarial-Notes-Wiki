@@ -66,7 +66,7 @@ function ConceptTip({ tip, figures }: { tip: Tip; figures: ConceptFigureIndex | 
 }
 
 export function ConceptSquares({
-  names, states, toward, label, today, outlined = false, current, onConcept, size = 'md', className,
+  names, states, toward, label, today, current, onConcept, size = 'md', className,
 }: {
   names: readonly string[]
   states: readonly MasteryState[]
@@ -76,8 +76,6 @@ export function ConceptSquares({
   label?: string
   /** Indexes of the concepts in today's session. */
   today?: ReadonlySet<number>
-  /** Draw every square with the exam's outline, whether or not it is in today's session. */
-  outlined?: boolean
   /** The concept the reader is open on, lower-cased. */
   current?: string | null
   onConcept: (name: string) => void
@@ -126,7 +124,7 @@ export function ConceptSquares({
                 <LevelSquare
                   state={state}
                   size={size}
-                  today={inToday || outlined}
+                  today={inToday}
                   toward={toward?.[i]}
                   decorative
                   className={cn(reading && 'ring-2 ring-foreground ring-offset-2 ring-offset-ground')}

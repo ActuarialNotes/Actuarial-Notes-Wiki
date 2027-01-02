@@ -93,6 +93,8 @@ export interface SessionCardProps {
 
 export interface MovedToday {
   concepts: readonly MovedConcept[]
+  /** Today's concepts, lower-cased: their squares alone wear the exam's outline. */
+  planned: ReadonlySet<string>
   /** Opens a concept, which needn't be one of the session's. */
   onConcept: (name: string) => void
   /** The concept the reader is open on, lower-cased. */
@@ -204,11 +206,11 @@ export function SessionCard({
             names={moved.concepts.map(c => c.name)}
             states={moved.concepts.map(c => c.state)}
             toward={moved.concepts.map(c => c.toward)}
+            today={new Set(moved.concepts.flatMap((c, i) => (moved.planned.has(c.name.toLowerCase()) ? [i] : [])))}
             current={moved.current}
             onConcept={moved.onConcept}
             size="lg"
-            outlined
-            // The outline sits 4px outside each square: in line with the bar, and clear of the next one.
+            // The outline sits 4px outside a square: in line with the bar, and clear of the next one.
             className="gap-3 p-1"
           />
         </div>

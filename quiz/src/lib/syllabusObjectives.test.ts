@@ -82,21 +82,6 @@ describe('conceptsMovedToday', () => {
     ])
   })
 
-  it('includes a concept the syllabus page does not name, once, and one under an alias by its page name', () => {
-    const aliased: WikiExamSyllabus = {
-      ...SYLLABUS,
-      topics: [{ name: 'Bonds', weight: '100%', concepts: [{ name: 'Price', target: 'Bond Price' }, { name: 'Valuation', target: 'Bond Price' }] }],
-    }
-    const records: ConceptMasteryRecord[] = [
-      { ...record('Loan Amortization', 'level1'), points: 1, level_up_at: NOW.toISOString() },
-      { ...record('Bond Price', 'level2'), points: 2, level_up_at: NOW.toISOString() },
-    ]
-    expect(conceptsMovedToday(aliased, records, today)).toEqual([
-      { name: 'Price', state: 'level2', toward: 0 },
-      { name: 'Loan Amortization', state: 'level1', toward: 0 },
-    ])
-  })
-
   it('leaves out a miss, an earlier day, and a Level 3 concept with nothing left to earn', () => {
     const records: ConceptMasteryRecord[] = [
       { ...record('Bayes Theorem', 'level1'), points: 1.5, level_up_at: hoursAgo(72), last_correct_at: hoursAgo(72) },

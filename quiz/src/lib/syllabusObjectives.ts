@@ -102,12 +102,9 @@ export interface MovedConcept {
 }
 
 /**
- * The exam's concepts that levelled up today or earned points toward their
- * next level, in the order they were last answered: in today's plan or not,
- * and on the syllabus page or not. An exam's questions credit concepts its page
- * doesn't name (Loan Amortization on Exam FM), and those level up too. A
- * Level 3 concept answered right again has nothing left to earn, so it is here
- * only on the day it got there.
+ * The syllabus's concepts that levelled up today or earned points toward their
+ * next level, in the order they were last answered. A Level 3 concept answered
+ * right again has nothing left to earn, so it is here only on the day it got there.
  */
 export function conceptsMovedToday(
   syllabus: WikiExamSyllabus,
@@ -116,31 +113,20 @@ export function conceptsMovedToday(
 ): MovedConcept[] {
   const lookup = buildMasteryLookup(examRecords as ConceptMasteryRecord[])
   const isToday = (iso: string | null | undefined) => !!iso && localDayKey(new Date(iso)) === today
-  const moved: (MovedConcept & { at: number })[] = []
-  const add = (name: string, record: ConceptMasteryRecord) => {
-    if (!record.last_correct_at || !isToday(record.last_correct_at)) return
-    const toward = towardNextLevel(record)
-    // A record from before `level_up_at` was kept: its last right answer stands in (lib/mastery.ts).
-    const levelled = isToday(record.level_up_at ?? record.last_correct_at)
-    if (!levelled && toward === 0) return
-    moved.push({ name, state: record.state, toward, at: Date.parse(record.last_correct_at) })
-  }
-  // The syllabus's own concepts first, under the names it gives them; each
-  // record once, though two names can point at it.
-  const seen = new Set<ConceptMasteryRecord>()
+  const moved = new Map<string, MovedConcept & { at: number }>()
   for (const topic of syllabus.topics) {
     for (const c of topic.concepts) {
+      const key = c.name.toLowerCase()
       const record = lookupConceptRecord(lookup, c)
-      if (!record || seen.has(record)) continue
-      seen.add(record)
-      add(c.name, record)
+      if (moved.has(key) || !record?.last_correct_at || !isToday(record.last_correct_at)) continue
+      const toward = towardNextLevel(record)
+      // A record from before `level_up_at` was kept: its last right answer stands in (lib/mastery.ts).
+      const levelled = isToday(record.level_up_at ?? record.last_correct_at)
+      if (!levelled && toward === 0) continue
+      moved.set(key, { name: c.name, state: record.state, toward, at: Date.parse(record.last_correct_at) })
     }
   }
-  const rest = [...lookup.values()].filter(r => !seen.has(r))
-  // One quiz stamps its answers with one time: by name, so they keep their places.
-  rest.sort((a, b) => a.concept_slug.localeCompare(b.concept_slug))
-  for (const record of rest) add(record.concept_slug, record)
-  return moved.sort((a, b) => a.at - b.at).map(({ name, state, toward }) => ({ name, state, toward }))
+  return [...moved.values()].sort((a, b) => a.at - b.at).map(({ name, state, toward }) => ({ name, state, toward }))
 }
 
 /** The closed panel's one line: where today's session is on the syllabus. */

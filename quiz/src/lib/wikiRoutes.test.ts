@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { isSyllabusPage } from './wikiParser'
-import { examDisplayName, headingSlug, hrefToEntryRef, isNonExamRequirement, pathToEntryRef, renamedSyllabusPage, requirementDisplayName, studyGuidesSection, RESOURCES_ROUTE, FROM_SEARCH, remembersWikiPlace } from './wikiRoutes'
+import { examDisplayName, fromSlug, headingSlug, hrefToEntryRef, isNonExamRequirement, pathToEntryRef, renamedSyllabusPage, requirementDisplayName, studyGuidesSection, toSlug, RESOURCES_ROUTE, FROM_SEARCH, remembersWikiPlace } from './wikiRoutes'
 
 describe('syllabus page names', () => {
   it('reads an exam page and a non-exam requirement\'s page as syllabus pages', () => {
@@ -109,6 +109,24 @@ describe('studyGuidesSection', () => {
     expect(studyGuidesSection('/')).toBeNull()
     expect(studyGuidesSection('/wikipedia')).toBeNull()
     expect(studyGuidesSection('/project')).toBeNull()
+  })
+})
+
+describe('slugs', () => {
+  it('closes the bracket an app cut off the end of a pasted link', () => {
+    for (const slug of ['Exam+P-1+(SOA', 'Exam+P-1+%28SOA', 'Exam+P-1+(SOA)', 'Exam+P-1+%28SOA%29']) {
+      expect(fromSlug(slug)).toBe('Exam P-1 (SOA)')
+    }
+  })
+
+  it('leaves every page name in the vault as it is', () => {
+    const root = resolve(__dirname, '../../..')
+    const names = ['', 'Concepts', 'Resources', 'Guides']
+      .flatMap(dir => readdirSync(resolve(root, dir), { recursive: dir !== '', encoding: 'utf8' }))
+      .filter(f => f.endsWith('.md'))
+      .map(f => f.split('/').pop()!.slice(0, -3))
+    expect(names.length).toBeGreaterThan(500)
+    for (const name of names) expect(fromSlug(toSlug(name))).toBe(name)
   })
 })
 

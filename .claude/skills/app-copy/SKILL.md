@@ -88,7 +88,7 @@ One thing, one name. Use these exactly.
 | Starting a quiz from a concept or an objective | **Practice this** (a concept, with "152 questions" beside it on its page); **Practice General Probability** (an objective, by its name) | Start Quiz, Quiz this, Practice now |
 | A concept's level, as a control | the level itself ("Level 2", "New"), which opens **Learning Progress** | Mastery, Progress |
 | The menu beside a concept's level | **More** (Add to Flashcards, Listen, Fact Check) | Actions, Options |
-| The three questions at the end of a concept's page | **Comprehension Check**; its buttons **Start the check**, **Next**, **Finish**, **Take it again**; a page whose check is done is **Read** | Quiz, Reading check, Quick check, Completed, Done |
+| The three questions on a concept's page | **Comprehension Check**; **Check** on its button in the foot, "1 of 3" when it is part done; in it **Next**, **Finish**, **Take it again**; a page whose check is done is **Read** | Quiz, Reading check, Quick check, Completed, Done |
 | The concept after this one | **Next in General Probability** (the objective, by its name) | Up next, Continue |
 | The place for projects, tools and workflows | **Apply** (the page at `/apply`; its three cards **Projects**, **Tools**, **Workflows**, in that order). The fourth of the four places | Practice (that is quizzes), Lab, Workbench |
 | The Apply cards' counts | "1 in progress", "3 briefs"; "20 for Exam 5", "35 tools"; "2 saved" | active, ongoing, "20 tools for Exam 5", "0 for Exam 9" |
@@ -281,6 +281,11 @@ By screen: **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12
   where it said what it uses. Still to do adds "Strict run is on, so a result that rests on one of
   these isn’t shown."
   → No third mark here either: a held step keeps Default or Missing, and the rest is a sentence.
+- 2027-01-02 · Concept page and reader, Check in the foot · *Seen by the maintainer in a demo:* "Looks
+  great!" The button is **Check**, then "1 of 3", then the green tick alone; the sheet's title is
+  **Comprehension Check**. *Not in the demo:* the end of a check says "Read" and "You got all 3
+  questions on Discount Factor right."; "Couldn’t load the questions. Close this and try again."
+  → Replaces the card below and its **Start the check**: opening the check starts it.
 - 2026-12-28 · Concept page and reader, the Comprehension Check · *Not yet reviewed.* The name is
   the maintainer's ("Comprehension Check", a "read checkmark"). The card: "Answer 3 short questions
   on this page to mark it read.", **Start the check**. An answer: "Correct", or "Incorrect. The

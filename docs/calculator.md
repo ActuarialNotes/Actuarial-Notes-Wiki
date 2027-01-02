@@ -29,7 +29,8 @@ away. Pressed, the button becomes:
 - At the end, the screens are compared with the figures printed in the example.
 
 **The calculator** sits at the bottom right of a wide screen, and the page keeps clear of it. On a
-narrow one it is a sheet at the foot: its screen always shows, **Show keypad** opens the keys, and
+narrow one it is a sheet at the foot: its screen always shows, **Show keypad** opens the keys, all
+of them in view at once with nothing to scroll to (on a phone held sideways, beside the screen), and
 the step being pressed is kept in view above it. It is a whole calculator: a reader can ignore the
 steps and use it, with the computer's own number keys too. One is open at a time.
 

@@ -10,6 +10,7 @@ import { cn } from '@/lib/utils'
 import { PATHWAY_RULES, veeRoutes, type CreditRoute, type CreditSource, type VeeId } from '@/data/examCredits'
 import { ACIA_TRACKED, VEE_IDS, pathwaysFor } from '@/lib/examCreditClaims'
 import { routeHeading } from '@/lib/creditGuide'
+import { Fold } from '@/components/ui/Fold'
 
 
 const readOn = (iso: string) =>
@@ -40,7 +41,7 @@ function RouteCard({ route }: { route: CreditRoute }) {
         <span className="flex-1">{routeHeading(route)}</span>
         <ChevronDown className={cn('h-4 w-4 shrink-0 transition-transform', open && 'rotate-180')} aria-hidden="true" />
       </button>
-      {open && (
+      <Fold open={open}>
         <div className="pb-3">
           <p className="text-[15px] leading-snug">{route.words}</p>
           {conditions.length > 0 && (
@@ -50,7 +51,7 @@ function RouteCard({ route }: { route: CreditRoute }) {
           )}
           <SourceLine source={route.source} />
         </div>
-      )}
+      </Fold>
     </li>
   )
 }

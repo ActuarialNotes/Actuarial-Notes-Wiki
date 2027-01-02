@@ -1,3 +1,4 @@
+import { Fold } from '@/components/ui/Fold'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ClosesForConcept } from '@/hooks/useConceptPopup'
 import { ChevronDown, Loader2, TrendingUp } from 'lucide-react'
@@ -161,8 +162,9 @@ export function LearningProgressPanelView({
             </div>
           )}
 
-          {graphVisible && (
-            <>
+          {/* The modal's own space above it is inside the fold, so it opens and closes with it. */}
+          <Fold open={graphVisible} className="!mt-0">
+            <div className="space-y-5 pt-5">
               {/* Graph, with its legend */}
               <div className="rounded-[18px] border border-border px-2 pb-2 pt-3">
                 {attemptDots.length > 0 && (
@@ -195,8 +197,8 @@ export function LearningProgressPanelView({
                 onClearSelection={() => setSelectedQuestionId(null)}
                 conceptName={conceptName}
               />
-            </>
-          )}
+            </div>
+          </Fold>
         </>
       )}
     </div>

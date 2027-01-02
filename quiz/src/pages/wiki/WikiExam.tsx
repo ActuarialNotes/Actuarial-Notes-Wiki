@@ -10,7 +10,7 @@
 import { AnimatedNumber } from '@/components/AnimatedNumber'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, Navigate, useLocation, useParams, useSearchParams } from 'react-router-dom'
-import { ChevronDown, ChevronRight, ChevronUp, Loader2 } from 'lucide-react'
+import { ChevronDown, ChevronRight, Loader2 } from 'lucide-react'
 import { holdInPlace } from '@/lib/scrollAnchor'
 import { sessionStore, takeConceptReturn } from '@/lib/conceptReturn'
 import { bundledWikiFile, fetchWikiFile } from '@/lib/github'
@@ -50,6 +50,7 @@ import { FACT_CHECK_UI_ENABLED } from '@/lib/featureFlags'
 import { buildMasteryLookup, resolveConceptState } from '@/lib/conceptMatch'
 import { objectivePracticeUrl, questionCountLabel } from '@/lib/practiceLaunch'
 import { quizScreenPath } from '@/lib/practiceHome'
+import { Fold } from '@/components/ui/Fold'
 import { StickyFoot } from '@/components/ui/StickyFoot'
 import questionCounts from 'virtual:question-counts'
 import formulaCounts from 'virtual:formula-counts'
@@ -113,7 +114,6 @@ function FootRow({
   onToggle: () => void
   children: ReactNode
 }) {
-  const Chevron = open ? ChevronUp : ChevronDown
   return (
     <div className="border-t border-border" data-foot-row={label}>
       <button
@@ -128,9 +128,9 @@ function FootRow({
       >
         <span className="min-w-0 flex-1">{label}</span>
         {aside}
-        <Chevron className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+        <ChevronDown className={cn('h-4 w-4 shrink-0 transition-transform', open && 'rotate-180')} strokeWidth={2.5} aria-hidden="true" />
       </button>
-      {open && <div className="pb-6">{children}</div>}
+      <Fold open={open}><div className="pb-6">{children}</div></Fold>
     </div>
   )
 }
@@ -251,7 +251,10 @@ function WikiExamPage() {
   // ── The objectives ────────────────────────────────────────────────────────
   const [openIndex, setOpenIndex] = useState<number | null>(() => readOpenObjective(examFileName))
   useEffect(() => { setOpenIndex(readOpenObjective(examFileName)) }, [examFileName])
-  const toggleObjective = useCallback((i: number) => {
+  const toggleObjective = useCallback((i: number, e: React.MouseEvent<HTMLButtonElement>) => {
+    // Opening a card closes the one open above it; the card tapped stays where
+    // it was rather than sliding up past the top of the screen.
+    holdInPlace(e.currentTarget.closest('[data-objective]'))
     setOpenIndex(prev => {
       const next = prev === i ? null : i
       saveOpenObjective(examFileName, next)
@@ -688,16 +691,11 @@ function WikiExamPage() {
                 <div className={cn('flex flex-col', focusing && openIndex !== i && dimmed)}>
                 <ObjectiveCard
                   objective={objective}
+                  index={i}
                   focusing={focusing && openIndex === i}
                   figures={figures?.[i] ?? null}
                   open={openIndex === i}
-                  onToggle={e => {
-                    // Opening a card closes the one open above it; the card
-                    // tapped stays where it was rather than sliding up past
-                    // the top of the screen.
-                    holdInPlace(e.currentTarget.closest('[data-objective]'))
-                    toggleObjective(i)
-                  }}
+                  onToggle={toggleObjective}
                   pillState={pillState}
                   from={wikiExamId}
                   onOpenPill={onOpenPill}

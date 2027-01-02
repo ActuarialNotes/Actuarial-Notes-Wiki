@@ -40,6 +40,8 @@ import { playSound } from '@/lib/soundEngine'
 import { todayISO } from '@/lib/studyPlan'
 import { wikiExamIdToProgressKey } from '@/lib/wikiParser'
 import { cn } from '@/lib/utils'
+import { Fold } from '@/components/ui/Fold'
+import { holdInPlace } from '@/lib/scrollAnchor'
 
 const RESULTS = 60
 
@@ -306,7 +308,7 @@ export function AddCardsSheet({ onClose }: { onClose: () => void }) {
                     <button
                       type="button"
                       aria-expanded={open}
-                      onClick={() => setOpenObjective(open ? null : i)}
+                      onClick={e => { holdInPlace(e.currentTarget); setOpenObjective(open ? null : i) }}
                       data-testid="add-objective"
                       className="flex min-h-14 w-full items-center gap-3 px-1 py-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                     >
@@ -314,7 +316,7 @@ export function AddCardsSheet({ onClose }: { onClose: () => void }) {
                       <span className="shrink-0 text-[15px] tabular-nums">{inDeck} of {names.length}</span>
                       <ChevronDown className={cn('h-4 w-4 shrink-0 transition-transform', open && 'rotate-180')} strokeWidth={2.5} aria-hidden="true" />
                     </button>
-                    {open && (
+                    <Fold open={open}>
                       <div className="flex flex-col gap-3 pb-4">
                         {inDeck < names.length && (
                           // The sheet's one filled button: only one objective is open at a time.
@@ -324,7 +326,7 @@ export function AddCardsSheet({ onClose }: { onClose: () => void }) {
                         )}
                         <ul className={GRID}>{names.map(n => tile(n))}</ul>
                       </div>
-                    )}
+                    </Fold>
                   </div>
                 )
               })}

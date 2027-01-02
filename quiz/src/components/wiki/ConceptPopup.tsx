@@ -302,6 +302,10 @@ export function ConceptPopup({ fallback = false, noPractice = false }: {
   const checkOpenRef = useRef(false)
   checkOpenRef.current = check.open
 
+  // True for the render that opens the pane, and no other.
+  const wasOpen = useRef(false)
+  useEffect(() => { wasOpen.current = open }, [open])
+
   if (!open || !current || !activePage) return null
 
   // A document is the open page: its own page bar and footer stand in for the
@@ -510,6 +514,7 @@ export function ConceptPopup({ fallback = false, noPractice = false }: {
                 <ConceptPagePanel
                   entry={page}
                   focusMode={focusMode}
+                  arriving={!wasOpen.current}
                   onOpenLink={openLinkFrom(i)}
                   onResolved={ref => replacePage(i, ref)}
                   onOpenPdf={openPdfFrom(i)}

@@ -18,6 +18,7 @@ import {
   type PageEdit,
   type PatchLine,
 } from '@/lib/pageEdits'
+import { Fold } from '@/components/ui/Fold'
 
 /**
  * **Edited since the check**: the answer to "why does this need a re-check?",
@@ -130,7 +131,7 @@ function EditRow({ edit, contentPath }: { edit: PageEdit; contentPath: string })
         <ChevronDown className={cn('mt-0.5 h-4 w-4 shrink-0 transition-transform', open && 'rotate-180')} aria-hidden />
       </button>
 
-      {open && (
+      <Fold open={open}>
         <div className="space-y-3 px-3 pb-4">
           {patch.kind === 'loading' && (
             <p className="flex items-center gap-2 text-sm">
@@ -155,7 +156,7 @@ function EditRow({ edit, contentPath }: { edit: PageEdit; contentPath: string })
             </a>
           )}
         </div>
-      )}
+      </Fold>
     </li>
   )
 }

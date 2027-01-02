@@ -9,7 +9,7 @@
  * the page over several frames anyway.
  *
  * `holdInPlace` follows an element for the length of the fold, scrolling the
- * window by however far it has moved, so it stays where it was on screen. The
+ * page (or the popup it is in) by however far it has moved, so it stays where it was on screen. The
  * fold's length is a floor, not the end: what the opened card draws can land
  * later on a slow phone, so the hold lasts until the page has been still for a
  * moment (`holdDone`). A touch, a wheel or a key from the reader ends it: their
@@ -32,11 +32,32 @@ export function holdDone(now: number, lastMove: number, minMs: number): boolean 
   return now >= minMs && now - lastMove >= HOLD_STILL_MS
 }
 
+/** What scrolls `el`: the popup or pane it is in, else the window. */
+function scrollerOf(el: Element): Element | Window {
+  for (let up = el.parentElement; up && up !== document.body && up !== document.documentElement; up = up.parentElement) {
+    const { overflowY } = getComputedStyle(up)
+    if ((overflowY === 'auto' || overflowY === 'scroll') && up.scrollHeight > up.clientHeight) return up
+  }
+  return window
+}
+
+/** How far down whatever holds `el` has been scrolled. */
+export function scrolledBy(el: Element): number {
+  const scroller = scrollerOf(el)
+  return scroller instanceof Element ? scroller.scrollTop : scroller.scrollY
+}
+
+/** Scrolls whatever holds `el` by `shift` pixels, at once. */
+export function scrollWith(el: Element, shift: number): void {
+  if (shift !== 0) scrollerOf(el).scrollBy({ top: shift, behavior: 'instant' })
+}
+
 /** Holds `el` at its present place on screen for at least `ms` (a fold's length), and until the page is still. */
 export function holdInPlace(el: Element | null | undefined, ms = 320): void {
   if (!el || typeof window === 'undefined') return
   const before = el.getBoundingClientRect().top
   const start = performance.now()
+  const scroller = scrollerOf(el)
   let lastMove = 0
   let frame = 0
   const stop = () => {
@@ -49,7 +70,7 @@ export function holdInPlace(el: Element | null | undefined, ms = 320): void {
     const now = performance.now() - start
     const shift = anchorShift(before, el.getBoundingClientRect().top)
     if (shift !== 0) {
-      window.scrollBy({ top: shift, behavior: 'instant' })
+      scroller.scrollBy({ top: shift, behavior: 'instant' })
       lastMove = now
     }
     if (holdDone(now, lastMove, ms)) stop()

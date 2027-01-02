@@ -30,6 +30,7 @@ import { toCsv } from '@/lib/csv'
 import { reviewReport, RUBRIC_EVIDENCE } from '@/lib/pcpaReport'
 import { ANSWER_TEXT } from '@/lib/answerState'
 import { cn } from '@/lib/utils'
+import { Fold } from '@/components/ui/Fold'
 
 /**
  * After submission: what the graders would weigh, as far as a simulator can
@@ -308,7 +309,7 @@ export function ResultsView({
           </span>
           <ChevronDown className={cn('h-5 w-5 shrink-0 transition-transform', notesOpen && 'rotate-180')} />
         </button>
-        {notesOpen && (
+        <Fold open={notesOpen}>
           <div className="space-y-6">
             <div className="space-y-2">
               <h3 className="text-[15px] font-bold">Your sample</h3>
@@ -374,7 +375,7 @@ export function ResultsView({
               </a>
             </div>
           </div>
-        )}
+        </Fold>
       </section>
     </div>
   )

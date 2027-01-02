@@ -36,6 +36,7 @@ import { deliverableIcon, projectFigure, type TeamIcon } from '@/lib/teamMedia'
 import { IconTile, PersonDisc, ProjectPhotoReel, VaultPicture } from './TeamMedia'
 import { coverUrl, figureUrl, sourcePage, useTeamFigures } from './teamPictures'
 import { teamWrites } from '@/hooks/useTeamProjects'
+import { Fold } from '@/components/ui/Fold'
 
 /**
  * Who is changing the project, for a viewer who may (`canEditProject`): their
@@ -429,16 +430,16 @@ function BriefFold({ spec, open, onToggle, sectionRef, children }: {
             <Icon className="h-[22px] w-[22px] shrink-0" strokeWidth={2} aria-hidden />
             <span className="min-w-0 flex-1">
               <span className="block text-[17px] font-semibold">{spec.title}</span>
-              {!open && spec.summary && <span className="mt-0.5 block truncate text-sm font-normal">{spec.summary}</span>}
+              {spec.summary && <Fold as="span" open={!open}><span className="mt-0.5 block truncate text-sm font-normal">{spec.summary}</span></Fold>}
             </span>
             <ChevronDown className={cn('h-4 w-4 shrink-0 transition-transform duration-200', open && 'rotate-180')} strokeWidth={2.5} aria-hidden />
           </button>
         </h2>
-        {open && (
+        <Fold open={open}>
           <div id={bodyId} className="flex flex-col gap-4 border-t border-border p-4 text-[15px] leading-relaxed sm:p-5">
             {children}
           </div>
-        )}
+        </Fold>
       </div>
     </section>
   )

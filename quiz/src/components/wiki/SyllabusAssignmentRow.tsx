@@ -7,6 +7,7 @@ import { examProgressKeyFromFile } from '@/lib/examMenu'
 import type { SyllabusAssignment } from '@/lib/resourceMeta'
 import { readSyllabusReading } from '@/lib/syllabusReading'
 import type { WikiEntryRef } from '@/lib/wikiRoutes'
+import { Fold } from '@/components/ui/Fold'
 
 const ROW_CLASS = cn(
   'group flex w-full items-center gap-3 py-3 text-left transition-colors duration-150',
@@ -73,7 +74,7 @@ export function SyllabusAssignmentRow({
           aria-hidden
         />
       </button>
-      {open && (
+      <Fold open={open}>
         <div
           id={bodyId}
           className={cn('pb-3', compact ? 'pl-[58px] pr-3' : 'pl-[62px] pr-4')}
@@ -84,7 +85,7 @@ export function SyllabusAssignmentRow({
             <ChevronRight className="h-4 w-4" aria-hidden />
           </Button>
         </div>
-      )}
+      </Fold>
     </>
   )
 }

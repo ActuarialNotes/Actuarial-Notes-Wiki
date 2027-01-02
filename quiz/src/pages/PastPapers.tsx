@@ -24,6 +24,7 @@ import { estimateSeconds } from '@/lib/quizSetup'
 import { formatPace, paceForExam } from '@/lib/quizTiming'
 import { cn } from '@/lib/utils'
 import { usePracticeOverlay } from '@/stores/practiceOverlay'
+import { Fold } from '@/components/ui/Fold'
 
 // Past papers (docs/redesign-spec.md §7a.3, canvas `Papers`): one row per
 // sitting of the exam in focus, newest first, the older ones under one row. A
@@ -155,7 +156,7 @@ export default function PastPapers() {
                   aria-hidden="true"
                 />
               </button>
-              {olderOpen && <ul className="row-lines-all flex flex-col">{fold.older.map(paperRow)}</ul>}
+              <Fold open={olderOpen}><ul className="row-lines-all flex flex-col">{fold.older.map(paperRow)}</ul></Fold>
             </li>
           )}
         </ul>

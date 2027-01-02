@@ -61,6 +61,7 @@ import {
   type PathPosition,
   type PathStage,
 } from '@/data/credentialPaths'
+import { Fold } from '@/components/ui/Fold'
 
 type OpenRef = (ref: WikiEntryRef, e: MouseEvent<HTMLAnchorElement>) => void
 
@@ -212,11 +213,11 @@ export function ItemRow({ item, progress, onOpen }: { item: PathItem; progress: 
             ))}
           </div>
         )}
-        {credited && why && (
+        <Fold open={credited && why}>
           <p className="mt-0.5 text-[13px] text-foreground" data-testid="by-credit-rule">
             {claims.map(c => `${requirementName(c.id)}: ${ruleLabel(c.rule)}`).join('. ')}
           </p>
-        )}
+        </Fold>
       </div>
       <ItemStatus progress={progress} credited={credited} open={why} onToggle={() => setWhy(w => !w)} />
       {item.ref ? (
@@ -286,11 +287,11 @@ function Stop({
                 </span>
               )}
             </span>
-            {!open && (
+            <Fold as="span" open={!open}>
               <span className="mt-0.5 line-clamp-2 text-[15px] leading-snug text-foreground">
                 {stage.items.map(i => i.name).join(' · ')}
               </span>
-            )}
+            </Fold>
           </span>
           <ChevronDown
             aria-hidden="true"
@@ -299,7 +300,7 @@ function Stop({
           />
         </button>
 
-        {open && (
+        <Fold open={open}>
           <div id={panelId}>
             <div className="px-4 pb-3 text-[15px] leading-snug text-foreground">
               {stage.ref && !here && (
@@ -325,7 +326,7 @@ function Stop({
               </div>
             )}
           </div>
-        )}
+        </Fold>
       </div>
       {/* The route to the next card, under the stage marks (16 + half of 34). */}
       {!last && (

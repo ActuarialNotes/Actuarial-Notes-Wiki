@@ -47,6 +47,7 @@ import {
   type VerificationLog,
 } from '@/lib/verification'
 import { parseVerificationLog } from '@/lib/verificationParse'
+import { Fold } from '@/components/ui/Fold'
 
 // A question's answerability history reads the exam pages' raw markdown, which
 // no page showing a Fact Check badge should have to load: fetched once the
@@ -408,7 +409,7 @@ function CheckRow({ entry }: { entry: LogEntry }) {
         />
       </button>
 
-      {open && (
+      <Fold open={open}>
         <div className="space-y-3 px-3 pb-4">
           {note && <p className="break-words text-sm leading-relaxed">{note}</p>}
           {checks && (
@@ -423,14 +424,14 @@ function CheckRow({ entry }: { entry: LogEntry }) {
                 What was compared
                 <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', showChecks && 'rotate-180')} aria-hidden />
               </button>
-              {showChecks && (
+              <Fold open={showChecks}>
                 <p className="mt-1.5 break-words text-[13px] leading-relaxed">{checks}</p>
-              )}
+              </Fold>
             </div>
           )}
           {meta && <p className="text-[13px]">{meta}</p>}
         </div>
-      )}
+      </Fold>
     </li>
   )
 }
@@ -482,11 +483,11 @@ function EntryRow({ group }: { group: LogEntryGroup }) {
         />
       </button>
 
-      {open && (
+      <Fold open={open}>
         <div className="px-3 pb-4">
           <EntryDetail group={group} />
         </div>
-      )}
+      </Fold>
     </li>
   )
 }

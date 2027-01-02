@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest'
-import { isThemedFigure, themedFigureSrc } from './figureTheme'
+import { readFileSync, readdirSync } from 'node:fs'
+import path from 'node:path'
+import { figureSize, isThemedFigure, themedFigureSrc } from './figureTheme'
 
 const RAW = 'https://raw.githubusercontent.com/acme/wiki/main'
 
@@ -46,5 +48,20 @@ describe('themedFigureSrc', () => {
     expect(themedFigureSrc(cover, 'dark')).toBe(cover)
     expect(themedFigureSrc(undefined, 'dark')).toBeUndefined()
     expect(themedFigureSrc('', 'dark')).toBe('')
+  })
+})
+
+describe('figureSize', () => {
+  it('is the size every generated figure is drawn at', () => {
+    const dir = path.resolve(__dirname, '../../../Media/Figures')
+    const wrong = readdirSync(dir).filter(f => f.endsWith('.svg')).filter(f => {
+      const { width, height } = figureSize(`/Media/Figures/${f}`)
+      return !readFileSync(path.join(dir, f), 'utf8').slice(0, 400).includes(`width="${width}" height="${height}"`)
+    })
+    expect(wrong).toEqual([])
+  })
+
+  it('says nothing of a picture the generator did not draw', () => {
+    expect(figureSize(`${RAW}/Media/Attachments/exam-5-q14.png`)).toEqual({})
   })
 })

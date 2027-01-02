@@ -8,6 +8,7 @@ import { questionPreview } from '@/lib/questionPreview'
 import { MarkdownText } from '@/components/MarkdownText'
 import type { Question } from '@/lib/parser'
 import { cn } from '@/lib/utils'
+import { Fold } from '@/components/ui/Fold'
 
 /** Paper confetti in the winner's colour and gold. Decorative; gone with reduced motion. */
 export function Confetti({ seat }: { seat: Seat }) {
@@ -70,7 +71,7 @@ export function ReviewRow({ battle, index, question }: { battle: BattleState; in
         </span>
         <ChevronDown className={cn('h-4 w-4 shrink-0 text-muted-foreground transition-transform', !open && '-rotate-90')} aria-hidden />
       </button>
-      {open && question && (
+      {question && <Fold open={open}>
         <div className="px-1 pb-1">
           <BattleQuestionCard
             question={question}
@@ -81,7 +82,7 @@ export function ReviewRow({ battle, index, question }: { battle: BattleState; in
             revealed
           />
         </div>
-      )}
+      </Fold>}
     </li>
   )
 }

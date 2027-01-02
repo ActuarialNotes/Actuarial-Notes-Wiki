@@ -8,7 +8,7 @@ import {
 import { buildContinuousCurve, buildMassPoints } from '@/lib/distributionPlot'
 import { useFiguresCollapsed } from '@/hooks/useFiguresCollapsed'
 import { useTheme } from '@/hooks/useTheme'
-import { isThemedFigure, themedFigureSrc } from '@/lib/figureTheme'
+import { figureSize, isThemedFigure, themedFigureSrc } from '@/lib/figureTheme'
 import { figureLabel, pictureImages } from '@/lib/conceptFigures'
 import { FigureToggleLink } from '@/components/wiki/FigureFold'
 import { OUTLINE_TILE, OUTLINE_TILE_PRESSABLE } from '@/components/ui/OutlineCard'
@@ -224,6 +224,7 @@ export function ConceptImageBanner({ images, onOpen, className }: ConceptImageBa
               // The figure carries both palettes; the URL says which one this
               // reader is in (`lib/figureTheme.ts`).
               src={themedFigureSrc(current.src, theme)}
+              {...figureSize(current.src)}
               alt={current.alt}
               // Capped so a phone still shows the definition below it.
               className="mx-auto max-h-[200px] w-full object-contain"

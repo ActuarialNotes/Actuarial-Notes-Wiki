@@ -449,7 +449,7 @@ for (const from of ['exam=all', 'exam=Exam+P-1']) {
   })
 }
 
-test('an added exam\'s cover holds the screen until the reader picks, then folds into Today\'s', async ({ page }) => {
+test('an added exam\'s cover holds the screen until the reader picks, then leaves Today in place', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.goto('/dashboard')
   await page.getByTestId('today-add-exam').click({ timeout: 30_000 })
@@ -471,8 +471,29 @@ test('an added exam\'s cover holds the screen until the reader picks, then folds
   await page.waitForTimeout(1500)
   await page.keyboard.press('Tab')
   await expect(cover.getByRole('button', { name: 'Stay here' })).toBeFocused()
+  // While the art leaves, the page under it is already Today on the new exam, and stays where it is.
+  await page.evaluate(() => {
+    const seen: string[] = []
+    Object.assign(window, { seen })
+    const look = () => {
+      const art = document.querySelector('.exam-added .cover-draw')
+      if (!art) return
+      // The bands start to go: from here what is underneath can be seen.
+      if (art.getAnimations({ subtree: true }).some(a => a.playbackRate < 0)) {
+        const exam = document.querySelector('[data-testid="today-exam"]')
+        const box = exam?.getBoundingClientRect()
+        seen.push(`${exam?.getAttribute('aria-label')} ${box?.left},${box?.top} ${document.querySelectorAll('[aria-modal="true"]').length}`)
+      }
+      requestAnimationFrame(look)
+    }
+    look()
+  })
   await page.keyboard.press('Enter')
   await expect(cover).toHaveCount(0)
+  const seen = await page.evaluate(() => (window as unknown as { seen: string[] }).seen)
+  expect(seen.length).toBeGreaterThan(1)
+  expect(new Set(seen).size).toBe(1)
+  expect(seen[0]).toMatch(/^Switch exam, Exam P .* 1$/)
   await expect(page.getByTestId('today-exam')).toHaveAccessibleName('Switch exam, Exam P', { timeout: 30_000 })
 })
 

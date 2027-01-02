@@ -2974,7 +2974,8 @@ summary .katex-display,
    by band over the whole screen, each one's delay set on it, in the way its
    design is shaped (below), then the logo and
    the name settle in, and last its two buttons. Until they arrive they are
-   hidden and can't be pressed: they land where "Add Exam P" was. The way out is the component's, since it is measured. */
+   hidden and can't be pressed: they land where "Add Exam P" was. The way
+   out is these same moves played backwards, which the component does. */
 .exam-added { animation: exam-added-fade 120ms ease-out backwards; }
 .cover-draw { animation: cover-draw-settle 900ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
 .cover-draw > path { animation: cover-draw-band 340ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }

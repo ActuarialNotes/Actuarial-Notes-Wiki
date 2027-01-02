@@ -69,8 +69,8 @@ paths:
   `plan` or `stay`, and the flow changes what is underneath. The store resolves `stay` by itself if
   the picture never draws (`EXAM_ADDED_WAIT_MS`), so the flow always goes on. Today's finished-session popup
   waits for it. The
-  fold lands on `.place-cover`, using the numbers of `CoverArt anchor="top"` (130% wide, 34% up):
-  change both together. It holds in every spec that adds an
+  way out is the CSS entrance played backwards (`playBack`), so a change to those keyframes changes
+  both. It waits for the page underneath to be drawn and the popup closed. It holds in every spec that adds an
   exam, motion or not: press *Stay here*. The exam's theme starts beside
   it (`lib/examThemePlayer.ts`, `docs/sound-design.md`) and fades when they pick.
 

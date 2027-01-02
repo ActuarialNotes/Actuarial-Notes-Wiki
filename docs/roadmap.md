@@ -1972,6 +1972,9 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 
 ## Appendix B: Revision history
 
+- **2027-01-02, an added exam's cover leaves the way it came (X20).** The maintainer's request: the
+  art no longer folds onto the header. It plays its arrival backwards, and the page is already in
+  place underneath. Style guide §14.6.
 - **2027-01-01, the exam themes made simple (X20).** The maintainer's request: two to six strikes
   on one wooden bar, where each had been up to four instruments. A series shares one tune, a note higher
   for each exam. The same day, a hall of their own that follows the tune; on 2027-01-02, played on a kalimba, the

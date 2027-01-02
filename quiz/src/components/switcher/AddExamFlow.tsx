@@ -919,8 +919,11 @@ export function AddExamFlow({
   const addExam = useAddExam(onFocus)
   const savePlanChoice = useSavePlanChoice()
   const showAdded = useExamAdded(s => s.play)
-  // Its picture is fetched while the reader chooses, so it is here when the exam is added.
-  useEffect(() => { import('@/components/switcher/ExamAddedCover').catch(() => {}) }, [])
+  // Its picture and its theme are fetched while the reader chooses, so they are here when the exam is added.
+  useEffect(() => {
+    import('@/components/switcher/ExamAddedCover').catch(() => {})
+    import('@/lib/examThemePlayer').then(m => m.prepareExamTheme()).catch(() => {})
+  }, [])
   const [picked, setPicked] = useState<ExamChoice | null>(initial)
   const [step, setStep] = useState<'date' | 'ready' | 'strategy' | 'forming'>('date')
   const [date, setDate] = useState<string | null>(null)
@@ -950,7 +953,10 @@ export function AddExamFlow({
       return
     }
     // The exam's cover holds the screen; what comes next is put in place under it.
+    const theme = import('@/lib/examThemePlayer').catch(() => null)
+    void theme.then(m => m?.playExamTheme(exam.key))
     const choice = await showAdded(exam, elsewhere ? 'here' : 'page')
+    void theme.then(m => m?.stopExamTheme())
     if (choice === 'plan') {
       setDate(examDate)
       setStep(hasReadyStep(examDate) ? 'ready' : 'strategy')

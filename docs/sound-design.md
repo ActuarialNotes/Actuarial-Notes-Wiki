@@ -115,7 +115,8 @@ Arcade) and then two variations on Desk (Crisp, Heavy).
 | `quiz/src/lib/overlaySound.ts` · `quiz/src/components/OverlaySound.tsx` | Every dialog, sheet, menu and the reader heard arriving and leaving: the pure decision (`overlayCue`), and the one observer that asks it. See "Windows, menus and folds". |
 | `quiz/src/hooks/useSoundEffects.ts` | `useSoundEffects()` (settings + `play`), plus `useSoundOnMount` / `useSoundOnToggle` for surfaces whose sound belongs to the surface (a celebration, never a popup's open or close). |
 | `quiz/src/lib/soundtrack.ts` · `soundtrackPlayer.ts` · `soundtrackSwitch.ts` · `components/Soundtrack.tsx` | The soundtrack: the score as pure data, the player, its switch (off by default), and the one component that tells the player the page's mood. See "The soundtrack". |
-| `quiz/src/lib/musicVoices.ts` | The instruments both scores play on (pad, bass, struck bar, pulse, shaker). |
+| `quiz/src/lib/examThemes.ts` · `examThemePlayer.ts` | The tune an added exam plays with its cover. See "The exam themes". |
+| `quiz/src/lib/musicVoices.ts` | The instruments the scores play on; an exam theme is its marimba (pad, bass, struck bar, pulse, shaker). |
 | `SoundSheet` in `quiz/src/components/you/SettingsSheets.tsx` | Settings → Sound: the popup with the on/off switch, the volume and the Soundtrack switch. The row shows the volume, or Off. The sidebar's own sound button went with the redesign's You (`docs/redesign-spec.md` §7b); a quiz's More menu still mutes. |
 
 ## Why it doesn't sound synthesized
@@ -814,6 +815,69 @@ line is recorded, or where the bucket can't be reached, the browser's own voice
 says it, preferring a natural English one (`pickVoice` in `lib/guideVoice.ts`).
 `soundtrackGuide.test.ts` holds the rules: every moment has a line, every line
 is a bridge, short and without an exclamation mark.
+
+## The exam themes
+
+Adding an exam plays its theme while its cover draws in (`style-guide.md` §14.6): a tune of its own
+for each of the 55 exams that can be added. Asked for by the maintainer on 2026-12-30, and made
+simple on 2027-01-01: the first version had up to four instruments and two dozen notes to a theme.
+
+| File | Role |
+| --- | --- |
+| `lib/examThemes.ts` | The score, as data: one line of notes each, a word a step. Pure and tested |
+| `lib/examThemePlayer.ts` | Plays it once on `soundGraph()`, so the volume and the mute are the cues' own, in a hall of its own. Fetched, and the hall built, while the reader chooses |
+
+**A theme is one idea on one instrument.** Two to six notes on a kalimba. Nothing accompanies it
+but the hall. If a new tune needs a second line to make sense, it is the
+wrong tune.
+
+- **On the ladder, each exam has a tune that draws what it is about.** Exam P is a coin: high, low,
+  then the average between them. Exam 5 is the claims triangle: three notes, two, one. The comment
+  above each says what it draws.
+- **Off the ladder, a series is one tune, started a note higher for each exam**, as it is one colour,
+  brighter for each (`EXAM_SERIES`). Write the first exam's tune and the rest follow.
+
+`examThemes.test.ts` holds the rest: every exam with a colour has a theme; the notes are the key's,
+from C4 to A5, where a phone plays them; no two tunes have the same shape; a theme lands 0.55 to
+0.95 s in, as the name settles on the cover, and is over 1.5 s later.
+
+**The place it is played in** (the maintainer's request, 2027-01-01: better sound, a reverb that moves,
+immersive). The tune stayed as simple as it was; what changed is the room around it, all of it in
+`examThemePlayer.ts` and pinned as data in `examThemes.ts`:
+
+- **A hall of its own** (`HALL`, `hallImpulse`): 1.8 s where the cues' study is 0.6 s, its walls
+  further off, and six single reflections ahead of the tail, alternating sides. A theme may have it
+  because it is heard once an exam; a cue heard forty times an hour may not (rule 6's room stays small).
+- **The hall follows the tune.** A note with another close behind it is sent almost dry, so a run is
+  heard as it is played; a note left alone is given to the hall, which fills the quiet after it; the
+  last note gets the most, half of itself (`wet` on each note of `themeNotes`). The hall's return also steps back by
+  half as each note is struck and comes up behind it, and its top end opens from 2.2 to 3.8 kHz once
+  the tune has landed.
+- **The last note echoes once**, quietly, from the far side, darker.
+- **Each note stands where its tine would**, low to the left and high to the right, no further than a
+  third of the way out (`pan`), so a phone's one speaker loses nothing that matters.
+- **No two plays are alike**: each note is up to 4 ms early or late and 4% harder or softer.
+
+**The instrument is a kalimba**, the maintainer's choice by ear on 2027-01-02 from nine built for the
+purpose (five imitations, four synthesizers; the other eight were deleted). A steel tine on a wooden
+box: overtones far off the harmonic series and gone in a tenth of a second, the box answering an
+octave below, and the thumb. It is drawn in `examThemePlayer.ts` and is the themes' alone.
+
+**The ending is kept light** (the same day: on the maintainer's phone the last note's reverb was too
+strong, and the speaker broke up). The last note had been given the whole hall, a loud echo and an
+octave under it, all at once. Now it gets half the hall, a quiet echo and no low note; the hall's
+return is a third lower and opens to 3.8 kHz, not 6.5; and nothing of a theme plays under 200 Hz,
+which a phone can't sound and is only shaken by. Don't add to the ending without a phone in hand.
+
+**Measured, not heard.** Rendered through the engine in Chromium: every theme peaks 2 to 8 dB under
+`complete` (A-weighted, loudest tenth of a second), around the level of `correct`, and never above
+0.14 of full scale. The hall after the last note is 16 to 20 dB under the notes, 8 dB less than
+before it was lightened.
+
+**When it plays.** Once, as the exam is added, motion or not. It fades when the reader picks a button
+on the cover. It is silent with the sound off, under a voice (`audioClaimed`), and while the browser
+is holding audio back, since notes queued then would sound later over something else. The date card
+on a question page and on Today (`ExamDateAsk`) plays neither cover nor theme.
 
 ## Concept Craft
 

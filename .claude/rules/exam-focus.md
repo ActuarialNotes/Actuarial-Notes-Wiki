@@ -71,7 +71,8 @@ paths:
   waits for it. The
   fold lands on `.place-cover`, using the numbers of `CoverArt anchor="top"` (130% wide, 34% up):
   change both together. It holds in every spec that adds an
-  exam, motion or not: press *Stay here*.
+  exam, motion or not: press *Stay here*. The exam's theme starts beside
+  it (`lib/examThemePlayer.ts`, `docs/sound-design.md`) and fades when they pick.
 
 - `bodyFilter.ts` — the **SOA / CAS / CIA picker**: which body's exams a list shows, one stored
   choice with one fallback (the reader's track's body). Until Phase E it rode the title row of

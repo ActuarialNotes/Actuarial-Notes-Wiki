@@ -160,6 +160,9 @@ export const ROOM = {
   floorHz: 260,
 } as const
 
+/** A room's shape, as `roomImpulse` draws it. The exam themes ring in a larger one (`examThemes.ts`). */
+export type RoomShape = { [K in 'preDelay' | 'onset' | 'rt60' | 'brightHz' | 'darkHz']: number }
+
 /**
  * Where the catalogue's sound stops at the bottom, for headphones.
  *
@@ -346,9 +349,10 @@ export function roomImpulse(
   sampleRate: number,
   seconds: number,
   random: () => number = Math.random,
+  room: RoomShape = ROOM,
 ): [Float32Array, Float32Array] {
   const length = Math.max(1, Math.floor(sampleRate * seconds))
-  const delay = Math.min(length, Math.floor(sampleRate * ROOM.preDelay))
+  const delay = Math.min(length, Math.floor(sampleRate * room.preDelay))
   const tailLength = Math.max(1, length - delay)
   // The last 50 ms fade to nothing, so the buffer never ends on a step.
   const release = Math.max(1, Math.floor(sampleRate * 0.05))
@@ -357,15 +361,15 @@ export function roomImpulse(
     let lowpassed = 0
     for (let i = delay; i < length; i++) {
       const t = (i - delay) / sampleRate
-      const cutoff = ROOM.brightHz * Math.pow(ROOM.darkHz / ROOM.brightHz, (i - delay) / tailLength)
+      const cutoff = room.brightHz * Math.pow(room.darkHz / room.brightHz, (i - delay) / tailLength)
       const a = 1 - Math.exp((-2 * Math.PI * cutoff) / sampleRate)
       lowpassed += (random() * 2 - 1 - lowpassed) * a
       // A closing lowpass throws energy away as it closes. Give half of it
       // back (in decibels): the tail still loses its top end faster than its
       // body, as a room does, without the low end swelling as it darkens.
       const body = Math.pow((2 - a) / a, 0.25)
-      const decay = Math.pow(10, (-3 * t) / ROOM.rt60)
-      const onset = Math.min(1, t / ROOM.onset)
+      const decay = Math.pow(10, (-3 * t) / room.rt60)
+      const onset = Math.min(1, t / room.onset)
       const end = Math.min(1, (length - 1 - i) / release)
       data[i] = lowpassed * body * decay * onset * end
     }

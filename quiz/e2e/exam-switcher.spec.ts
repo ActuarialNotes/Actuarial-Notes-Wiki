@@ -476,6 +476,35 @@ test('an added exam\'s cover holds the screen until the reader picks, then folds
   await expect(page.getByTestId('today-exam')).toHaveAccessibleName('Switch exam, Exam P', { timeout: 30_000 })
 })
 
+// Counts the notes the app starts from the moment the exam is added: the theme's, or none.
+for (const sound of ['on', 'off'] as const) {
+  test(`an added exam's theme plays with the sound ${sound}`, async ({ page }) => {
+    await page.addInitScript(on => {
+      localStorage.setItem('actuarial-notes-sounds', String(on))
+      const counted = window as unknown as { notes: number }
+      counted.notes = 0
+      const start = OscillatorNode.prototype.start
+      OscillatorNode.prototype.start = function (when) {
+        counted.notes++
+        start.call(this, when)
+      }
+      // The theme starts just ahead of its cover: count from the press that adds the exam.
+      document.addEventListener('click', e => {
+        if ((e.target as HTMLElement).closest('button')?.textContent === 'Add Exam P') counted.notes = 0
+      }, true)
+    }, sound === 'on')
+    await page.goto('/dashboard')
+    await page.getByTestId('today-add-exam').click({ timeout: 30_000 })
+    await page.getByTestId('add-exam').getByRole('button', { name: /^Exam P\b/ }).click()
+    await page.getByRole('button', { name: 'Add Exam P' }).click()
+    await expect(page.getByTestId('exam-added-cover')).toBeVisible()
+    const notes = () => page.evaluate(() => (window as unknown as { notes: number }).notes)
+    if (sound === 'on') await expect.poll(notes).toBeGreaterThanOrEqual(10)
+    else expect(await notes()).toBe(0)
+    await stayHere(page)
+  })
+}
+
 test('a reader who asked for less motion gets the same choice, and Escape stays', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/dashboard')

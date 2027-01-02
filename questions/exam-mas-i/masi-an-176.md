@@ -12,12 +12,14 @@ wiki_link:
 answer: "A, C"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
   content_hash: sha256:8df2687efa0de2501ee10a962a8398a5f0f16e060ff674108ab1cb45fea23b96
-  sources: []
+  sources:
+    - "Siegrist, Random, Tests in the Normal Model, power functions of the two-sided and right-tailed tests; a larger n or a smaller σ gives a uniformly more powerful test, sha256:fd7bc50171fc51310f41e9132005b66cdbbd31bf507a70a0246394b05a379ab2 — https://www.randomservices.org/random/hypothesis/Normal.html"
+    - "CAS Exam MAS-I Tables, normal distribution table, PDF p.3, sha256:cb5674138a67f7a498b8cc90357144fd121cbcbbc7487f214557b105611a69b4 — https://www.casact.org/sites/default/files/2021-03/masi_tables.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-mas-i/masi-an-176.md

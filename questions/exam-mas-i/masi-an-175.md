@@ -12,12 +12,13 @@ wiki_link:
 answer: "A, B, D"
 points: 1
 verification:
-  status: unverified
-  confidence: null
-  last_checked: null
-  last_checked_by: null
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
   content_hash: sha256:89c08626122843d319904339b45d6f0ca231e7364e77d9f3aece8e392050677b
-  sources: []
+  sources:
+    - "Siegrist, Random, Sufficient, Complete and Ancillary Statistics, Fisher-Neyman factorization; Y = ΣX_i sufficient for a Poisson mean; the sample mean is equivalent to Y and sufficient; the entire data variable is trivially sufficient, sha256:4d7402f2a960ea2b4232e57e4ee5992ac29801b9269f300f17f8e83074d5a0e4 — https://www.randomservices.org/random/point/Sufficient.html"
   open_findings: 0
   open_critical: 0
   log: .verify/questions/exam-mas-i/masi-an-175.md

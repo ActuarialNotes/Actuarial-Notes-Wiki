@@ -1,9 +1,11 @@
 // The problems printed without their answers in an exam's workbook
-// (docs/study-guide-book.md), by concept. The vault's own: none is taken from
+// (docs/study-guide-book.md), by concept: two for each. The vault's own: none is taken from
 // a published question. Every answer is worked out here from the question's
 // figures, never typed, and is printed only in the key at the back.
 //
 // In a question, `\( … \)` is maths and a `$` before a digit is a dollar sign.
+
+import { standardNormalCdf } from '../lib/printBook'
 
 /** How an answer is printed: money, a percentage to two decimals, a number to that many decimals, or words. */
 type Shown = '$' | '%' | number
@@ -404,15 +406,326 @@ const FM: Record<string, Row[]> = {
   ],
 }
 
+const fact = (n: number): number => (n < 2 ? 1 : n * fact(n - 1))
+const choose = (n: number, k: number) => Math.round(fact(n) / fact(k) / fact(n - k))
+const sum = (from: number, to: number, f: (k: number) => number) => Array.from({ length: to - from + 1 }, (_, k) => f(from + k)).reduce((x, y) => x + y, 0)
+const poisson = (mean: number, k: number) => exp(-mean) * mean ** k / fact(k)
+const binomial = (n: number, p: number, k: number) => choose(n, k) * p ** k * (1 - p) ** (n - k)
+/** How many of the 36 rolls of two dice fit. */
+const dice = (fits: (x: number, y: number) => boolean) => sum(1, 6, x => sum(1, 6, y => (fits(x, y) ? 1 : 0)))
+/** The mean of g over a small distribution, `[value, probability]`. */
+const mean = (d: [number, number][], g = (x: number) => x) => d.reduce((t, [x, p]) => t + g(x) * p, 0)
+const variance = (d: [number, number][]) => mean(d, x => x * x) - mean(d) ** 2
+/** P(Z ≤ z), at a z the normal table has. */
+const phi = (z: number) => (z < 0 ? 1 - standardNormalCdf(-z) : standardNormalCdf(z))
+
+const P: Record<string, Row[]> = {
+  // General Probability
+  'Set': [
+    [T`Let \(A = \{1, 3, 5, 7, 9\}\) and \(B = \{3, 4, 5, 6\}\). How many elements are in \(A \cap B\), and how many in \(A \cup B\)?`, [['', 2, 0], ['', 7, 0]]],
+    [T`\(S\) is the whole numbers from 1 to 20, and \(E\) is the multiples of 3 in \(S\). How many elements does \(E^c\) have?`, 20 - 6, 0],
+  ],
+  'Sample Space': [
+    [T`A coin is tossed and then a die is rolled, and both results are recorded. How many outcomes does the sample space have?`, 12, 0],
+    [T`Two dice are rolled and only the sum is recorded. How many outcomes does the sample space have?`, 11, 0],
+  ],
+  'Event': [
+    [T`Two dice are rolled. How many of the 36 outcomes are in the event that the sum is at least 9?`, dice((x, y) => x + y >= 9), 0],
+    [T`A coin is tossed 4 times. How many outcomes are in the event of exactly 2 heads?`, choose(4, 2), 0],
+  ],
+  'Probability': [
+    [T`Two fair dice are rolled. What is the probability that the two numbers differ by exactly 1?`, dice((x, y) => Math.abs(x - y) === 1) / 36, 4],
+    [T`Of 50 claim files, 12 are open, and 5 of the open files are over $10,000. One of the 50 is picked at random. What is the probability that it is open and not over $10,000?`, 7 / 50, 2],
+  ],
+  'Axioms of Probability': [
+    [T`A sample space has outcomes \(a\), \(b\) and \(c\). \(P(\{a\})\) is twice \(P(\{b\})\), and \(P(\{c\}) = 0.1\). What is \(P(\{b\})\)?`, .9 / 3, 1],
+    [T`\(P(N = n) = c\left(\frac{1}{3}\right)^n\) for \(n = 0, 1, 2, \ldots\) What is \(c\)?`, 1 - 1 / 3, 4],
+  ],
+  'Conditional Probability': [
+    [T`Of an insurer's customers, 40% have auto cover, 30% have home cover and 12% have both. Given that a customer has home cover, what is the probability that they have auto cover?`, .12 / .3, 1],
+    [T`Two fair dice are rolled and the sum is 7. What is the probability that at least one of them shows a 2?`, dice((x, y) => x + y === 7 && (x === 2 || y === 2)) / dice((x, y) => x + y === 7), 4],
+  ],
+  'The Law of Total Probability': [
+    [T`20% of drivers are young. A young driver has an accident in a year with probability 0.12, and any other driver with probability 0.05. What is the probability that a driver chosen at random has an accident?`, .2 * .12 + .8 * .05, 3],
+    [T`A fair die is rolled, and then a fair coin is tossed as many times as the die shows. What is the probability of no heads?`, sum(1, 6, k => .5 ** k / 6), 4],
+  ],
+  'Discrete Mathematics': [
+    [T`An insurer offers 6 optional coverages, and a policy may include any of them. How many of the possible policies have at least 2 coverages?`, 2 ** 6 - 1 - 6, 0],
+    [T`An insurer offers 5 optional coverages, and every policy with theft coverage must also have fire coverage. How many policies are allowed?`, 2 ** 5 - 2 ** 3, 0],
+  ],
+  'Set Function': [
+    [T`\(P\) is the probability set function for one roll of a fair die. What number does it assign to \(E = \{1, 2, 6\}\)?`, .5, 1],
+    [T`\(f\) is an additive set function, \(E\) and \(F\) have no element in common, \(f(E) = 2.5\) and \(f(E \cup F) = 7\). What is \(f(F)\)?`, 4.5, 1],
+  ],
+  'Venn Diagram': [
+    [T`Of 200 policyholders, 90 have auto, 70 have home and 30 have both. How many have exactly one of the two?`, 90 + 70 - 60, 0],
+    [T`\(P(E) = 0.5\), \(P(F) = 0.3\) and \(P(E \cap F) = 0.2\). What is the probability that neither event occurs?`, 1 - .6, 1],
+  ],
+  'Set Theory': [
+    [T`\(P(E^c \cap F^c) = 0.35\). What is \(P(E \cup F)\)?`, .65, 2],
+    [T`\(F \subseteq E\), \(P(E) = 0.7\) and \(P(F) = 0.25\). What is the probability that \(E\) occurs and \(F\) does not?`, .45, 2],
+  ],
+  'Combinatorics': [
+    [T`A policy number is 2 different letters followed by 3 digits that may repeat. How many are there, with 26 letters?`, 26 * 25 * 1000, 0],
+    [T`Four letters are put at random into four addressed envelopes, one in each. In how many ways is every letter in the wrong envelope?`, 24 * (1 - 1 + 1 / 2 - 1 / 6 + 1 / 24), 0],
+  ],
+  'Combination': [
+    [T`An auditor picks 4 of 12 files. How many different selections are there?`, choose(12, 4), 0],
+    [T`A committee of 5 is picked at random from 6 actuaries and 4 underwriters. What is the probability that it has exactly 3 actuaries?`, choose(6, 3) * choose(4, 2) / choose(10, 5), 4],
+  ],
+  'Permutation': [
+    [T`In how many ways can a first, a second and a third prize go to 3 of 9 people?`, 9 * 8 * 7, 0],
+    [T`In how many distinct orders can the letters of CLAIMANT be arranged?`, fact(8) / 2, 0],
+  ],
+  'Independent Events': [
+    [T`\(E\) and \(F\) are independent, with \(P(E) = 0.3\) and \(P(F) = 0.5\). What is \(P(E \cup F)\)?`, .3 + .5 - .15, 2],
+    [T`Each of 5 independent policies has a claim with probability 0.1. What is the probability of at least one claim?`, 1 - .9 ** 5, 4],
+  ],
+  'Mutually Exclusive Events': [
+    [T`\(E\) and \(F\) are mutually exclusive, with \(P(E) = 0.25\) and \(P(F) = 0.4\). What is the probability that neither occurs?`, .35, 2],
+    [T`A claim is fire, theft or water, and never two of them. Fire is twice as likely as theft, and water is three times as likely as theft. What is the probability that a claim is fire?`, 2 / 6, 4],
+  ],
+  'Probability Addition Rule': [
+    [T`\(P(E) = 0.6\), \(P(F) = 0.45\) and \(P(E \cup F) = 0.8\). What is \(P(E \cap F)\)?`, .25, 2],
+    [T`A whole number from 1 to 100 is picked at random. What is the probability that it is a multiple of 4 or of 6?`, (25 + 16 - 8) / 100, 2],
+  ],
+  'Probability Multiplication Rule': [
+    [T`70% of claims are reported online, and 20% of those are paid the same day. What is the probability that a claim is reported online and paid the same day?`, .14, 2],
+    [T`Three files are drawn without replacement from 10, of which 4 have errors. What is the probability that all three have errors?`, 4 * 3 * 2 / (10 * 9 * 8), 4],
+  ],
+  'Inclusion-Exclusion Principle': [
+    [T`\(E\), \(F\) and \(G\) each have probability 0.4. Each pair occurs together with probability 0.15, and all three with probability 0.05. What is the probability that at least one occurs?`, 1.2 - .45 + .05, 1],
+    [T`How many whole numbers from 1 to 120 are divisible by 2, 3 or 5?`, 60 + 40 + 24 - 20 - 12 - 8 + 4, 0],
+  ],
+  'Bayes Theorem': [
+    [T`30% of policies are high risk. A high-risk policy has a claim with probability 0.2, and any other policy with probability 0.05. A policy has a claim. What is the probability that it is high risk?`, .06 / (.06 + .035), 4],
+    [T`A fraud test flags 90% of fraudulent claims and 4% of honest ones, and 2% of claims are fraudulent. A claim is flagged. What is the probability that it is fraudulent?`, .018 / (.018 + .0392), 4],
+  ],
+  // Univariate Random Variables
+  'Random Variable': [
+    [T`Two fair dice are rolled, and \(X\) is the larger number, or the common one if they match. What is \(P(X = 4)\)?`, dice((x, y) => Math.max(x, y) === 4) / 36, 4],
+    [T`A fair coin is tossed 3 times, and \(X\) is the number of heads minus the number of tails. What is \(P(X = 1)\)?`, 3 / 8, 3],
+  ],
+  'Discrete Random Variable': [
+    [T`\(X\) has probability function \(f(x) = cx\) for \(x = 1, 2, 3, 4, 5\). What is \(P(X \geq 4)\)?`, 9 / 15, 1],
+    [T`\(N\) is 0, 1, 2 or 3 with probabilities 0.5, 0.25, 0.15 and 0.1. What is \(P(N \geq 2 \mid N \geq 1)\)?`, .25 / .5, 1],
+  ],
+  'Continuous Random Variable': [
+    [T`\(X\) has density \(f(x) = cx^2\) for \(0 < x < 3\). What is \(c\)?`, 1 / 9, 4],
+    [T`\(X\) has density \(f(x) = \frac{3x^2}{8}\) for \(0 < x < 2\). What is \(P(1 < X < 1.5)\)?`, (1.5 ** 3 - 1) / 8, 4],
+  ],
+  'Probability Density Function (PDF)': [
+    [T`\(X\) has density \(f(x) = 3x^{-4}\) for \(x > 1\). What is \(P(X > 2)\)?`, 1 / 8, 3],
+    [T`\(X\) has density \(f(x) = c(4 - x)\) for \(0 < x < 4\). What is \(P(X < 1)\)?`, (4 - .5) / 8, 4],
+  ],
+  'Cumulative Distribution Function (CDF)': [
+    [T`\(F(x) = 1 - \left(\frac{2}{x}\right)^3\) for \(x \geq 2\). What is \(P(3 < X \leq 4)\)?`, (2 / 3) ** 3 - .5 ** 3, 4],
+    [T`\(F(x) = \frac{x^2}{16}\) for \(0 \leq x \leq 4\). What is the density of \(X\) at \(x = 3\)?`, 6 / 16, 3],
+  ],
+  'Expected Value': [
+    [T`\(N\) is 0, 1, 2 or 3 with probabilities 0.4, 0.3, 0.2 and 0.1. What is \(E[N]\)?`, mean([[0, .4], [1, .3], [2, .2], [3, .1]]), 0],
+    [T`\(X\) has density \(f(x) = \frac{x}{8}\) for \(0 < x < 4\). What is \(E[X]\)?`, 64 / 24, 4],
+  ],
+  'Variance': [
+    [T`\(X\) is 1, 2 or 6 with probabilities 0.5, 0.3 and 0.2. What is \(\text{Var}(X)\)?`, variance([[1, .5], [2, .3], [6, .2]]), 2],
+    [T`\(X\) and \(Y\) are independent, with variances 4 and 9. What is \(\text{Var}(2X - Y + 5)\)?`, 4 * 4 + 9, 0],
+  ],
+  'Discrete Univariate Distributions': [
+    [T`A count has probability function \(f(k) = c\,(0.6)^k\) for \(k = 1, 2, 3, \ldots\) What is its mean?`, 1 / .4, 1],
+    [T`A binomial count has mean 6 and variance 4.2. What is the number of trials?`, 6 / (1 - .7), 0],
+  ],
+  'Continuous Univariate Distributions': [
+    [T`\(X\) has a density symmetric about 10, and \(P(X > 14) = 0.2\). What is \(P(6 < X < 14)\)?`, .6, 1],
+    [T`\(X\) has density \(f(x) = c\,x^2(1 - x)\) for \(0 < x < 1\). What is \(c\)?`, 1 / (1 / 3 - 1 / 4), 0],
+  ],
+  'Binomial Distribution': [
+    [T`Each of 8 independent policies has a claim with probability 0.25. What is the probability of exactly 2 claims?`, binomial(8, .25, 2), 4],
+    [T`A binomial count has 10 trials and success probability 0.1. What is the probability of at least 2 successes?`, 1 - binomial(10, .1, 0) - binomial(10, .1, 1), 4],
+  ],
+  'Geometric Distribution': [
+    [T`Each independent inspection finds a fault with probability 0.15. What is the probability that the first fault is found on the 4th inspection?`, .85 ** 3 * .15, 4],
+    [T`In the inspections above, what is the probability that it takes more than 6 inspections to find the first fault?`, .85 ** 6, 4],
+  ],
+  'Hypergeometric Distribution': [
+    [T`Of 15 files, 5 have errors. Four are drawn without replacement. What is the probability that exactly 2 of them have errors?`, choose(5, 2) * choose(10, 2) / choose(15, 4), 4],
+    [T`In the draw above, what is the variance of the number of files with errors?`, 4 * (1 / 3) * (2 / 3) * 11 / 14, 4],
+  ],
+  'Negative Binomial Distribution': [
+    [T`Each independent trial succeeds with probability 0.4. What is the probability that the 3rd success comes on the 6th trial?`, choose(5, 2) * .4 ** 3 * .6 ** 3, 4],
+    [T`In the trials above, what are the mean and the variance of the number of trials needed for the 3rd success?`, [['', 3 / .4, 1], ['', 3 * .6 / .16, 2]]],
+  ],
+  'Poisson Distribution': [
+    [T`Claims arrive as a Poisson process at a rate of 2.5 a week. What is the probability of exactly 4 claims in a week?`, poisson(2.5, 4), 4],
+    [T`For the claims above, what is the probability of at least 2 claims in a 2-week period?`, 1 - poisson(5, 0) - poisson(5, 1), 4],
+  ],
+  'Uniform Discrete': [
+    [T`\(X\) is equally likely to be any whole number from 5 to 16. What are its mean and its variance?`, [['', 10.5, 1], ['', (12 ** 2 - 1) / 12, 4]]],
+    [T`\(X\) is equally likely to be any whole number from 1 to 20. What is \(E[X \mid X > 12]\)?`, 16.5, 1],
+  ],
+  'Beta': [
+    [T`\(X\) has density \(f(x) = 20x^3(1 - x)\) for \(0 < x < 1\). What is \(E[X]\)?`, 4 / 6, 4],
+    [T`\(X\) has a beta distribution with \(\alpha = 2\) and \(\beta = 1\). What is \(P(X > 0.7)\)?`, 1 - .49, 2],
+  ],
+  'Exponential Distribution': [
+    [T`The time to the next claim is exponential with mean 4 days. What is the probability that it is more than 6 days?`, exp(-1.5), 4],
+    [T`A lifetime is exponential, and the probability that it exceeds 2 years is 0.7. Given that it has lasted 3 years, what is the probability that it lasts at least 4 more?`, .49, 2],
+  ],
+  'Gamma': [
+    [T`\(X\) has a gamma distribution with \(\alpha = 3\) and \(\theta = 200\). What are its mean and its standard deviation?`, [['', 600, 0], ['', 200 * Math.sqrt(3), 2]]],
+    [T`Claims arrive as a Poisson process at a rate of 2 a day. What is the probability that the 3rd claim comes more than 2 days from now?`, sum(0, 2, k => poisson(4, k)), 4],
+  ],
+  'Normal Distribution': [
+    [T`\(X\) is normal with mean 50 and standard deviation 8. What is \(P(X > 62)\)?`, 1 - phi(1.5), 4],
+    [T`\(X\) is normal with mean 200 and variance 400. What is \(P(190 < X < 225)\)?`, phi(1.25) - phi(-.5), 4],
+  ],
+  'Uniform Continuous Distribution': [
+    [T`A loss is uniform on \((200, 1000)\). What is the probability that it is between 350 and 600?`, 250 / 800, 4],
+    [T`\(X\) is uniform on \((0, 12)\). What is \(E[X^2]\)?`, 144 / 3, 0],
+  ],
+  'Moment': [
+    [T`\(X\) has density \(f(x) = 2x\) for \(0 < x < 1\). What is its third moment, \(E[X^3]\)?`, 2 / 5, 1],
+    [T`\(X\) is 0, 2 or 5 with probabilities 0.6, 0.3 and 0.1. What is its second moment?`, mean([[0, .6], [2, .3], [5, .1]], x => x * x), 1],
+  ],
+  'Mode': [
+    [T`A count is binomial with 15 trials and success probability 0.3. What is its mode?`, floor(16 * .3), 0],
+    [T`\(X\) has density proportional to \(x^3 e^{-x/200}\) for \(x > 0\). What is its mode?`, 600, 0],
+  ],
+  'Median': [
+    [T`\(X\) has density \(f(x) = \frac{x}{18}\) for \(0 < x < 6\). What is its median?`, Math.sqrt(18), 4],
+    [T`A loss is exponential with median 500. What is its mean?`, 500 / ln(2), 2],
+  ],
+  'Percentile': [
+    [T`\(F(x) = 1 - \left(\frac{100}{x}\right)^2\) for \(x \geq 100\). What is the 75th percentile?`, 200, 0],
+    [T`A count is 0, 1, 2 or 3 with probabilities 0.35, 0.3, 0.2 and 0.15. What is its 80th percentile?`, 2, 0],
+  ],
+  'Standard Deviation': [
+    [T`\(X\) is 0 or 1,000 with probabilities 0.9 and 0.1. What is its standard deviation?`, Math.sqrt(variance([[0, .9], [1000, .1]])), 0],
+    [T`\(X\) is uniform on \((10, 40)\). What is its standard deviation?`, 30 / Math.sqrt(12), 4],
+  ],
+  'Coefficient of Variation': [
+    [T`A loss has mean 400 and second moment 250,000. What is its coefficient of variation?`, Math.sqrt(90000) / 400, 2],
+    [T`\(X\) has a coefficient of variation of 1.5 and a mean of 80. What is the variance of \(X\)?`, 120 ** 2, 0],
+  ],
+  'Insurer': [
+    [T`An insurer has 2,500 independent policies, each with an annual loss of mean 800 and standard deviation 4,000. What is the standard deviation of the average loss per policy?`, 80, 0],
+    [T`For the insurer above, how many policies would bring that standard deviation down to 20?`, 200 ** 2, 0],
+  ],
+  'Policyholder': [
+    [T`A policy has a deductible of 400, pays 80% of the loss above it, and pays at most 5,000. How much of a loss of 3,000 does the policyholder retain?`, 3000 - .8 * 2600, 0],
+    [T`A loss is uniform on \((0, 2000)\), and the policy has a deductible of 500. What is the expected amount the policyholder retains?`, 500 - 500 ** 2 / 4000, 2],
+  ],
+  'Claim': [
+    [T`The number of claims in a year has mean 25, and each claim has mean 3,200, independently of the number. What are the expected aggregate claims?`, 80000, 0],
+    [T`A year's number of claims is Poisson with mean 30. Claim sizes are independent of each other and of the number, with mean 200 and standard deviation 100. What is the standard deviation of aggregate claims?`, Math.sqrt(30 * (200 ** 2 + 100 ** 2)), 2],
+  ],
+  'Policy Information': [
+    [T`A policy has a deductible of 300, pays 75% of the loss above it, and pays at most 6,000. What does the insurer pay on a loss of 2,700, and on a loss of 9,000?`, [['', .75 * 2400, 0], ['', Math.min(6000, .75 * 8700), 0]]],
+    [T`For the policy above, what is the smallest loss on which the insurer pays the maximum?`, 300 + 6000 / .75, 0],
+  ],
+  'Deductible': [
+    [T`A loss is exponential with mean 2,000, and the deductible is 500. What is the expected payment per loss?`, 2000 * exp(-.25), 2],
+    [T`A loss is uniform on \((0, 1000)\). What deductible makes the expected payment per loss 320?`, 1000 - Math.sqrt(640000), 0],
+  ],
+  'Coinsurance Percentage': [
+    [T`An insurer pays 85% of the loss above a deductible of 250. How much of a loss of 1,250 does the policyholder retain?`, 250 + 150, 0],
+    [T`A loss has mean 600 and standard deviation 900, and the insurer pays 70% of every loss. What is the variance of the payment?`, 630 ** 2, 0],
+  ],
+  'Benefit Limit': [
+    [T`A loss is exponential with mean 1,000, and the policy pays it up to a limit of 2,000. What is the expected payment?`, 1000 * (1 - exp(-2)), 2],
+    [T`A loss is uniform on \((0, 800)\), and the policy pays it up to 500. What is the expected payment?`, 500 ** 2 / 1600 + 500 * 3 / 8, 2],
+  ],
+  'Inflation': [
+    [T`This year's losses are exponential with mean 1,000. Inflation raises every loss by 8%. What is the probability that a loss next year exceeds 1,500?`, exp(-1500 / 1080), 4],
+    [T`Losses are uniform on \((0, 1000)\), and the deductible stays at 200. Inflation raises every loss by 10%. What is the expected payment per loss after inflation?`, 900 ** 2 / 2200, 2],
+  ],
+  'Loss Random Variable': [
+    [T`A loss is 0, 1,000 or 6,000 with probabilities 0.7, 0.2 and 0.1, and the deductible is 400. What is the expected payment per loss?`, .2 * 600 + .1 * 5600, 0],
+    [T`A loss has density \(f(x) = \frac{x}{5000}\) for \(0 < x < 100\). What is the probability that it exceeds a deductible of 40?`, 1 - .16, 2],
+  ],
+  'Payment Random Variable': [
+    [T`A loss is uniform on \((0, 1000)\), and the deductible is 250. What is the expected payment on a loss that exceeds the deductible?`, 375, 0],
+    [T`A loss is exponential with mean 800, and the deductible is 400. What is the probability that the payment on a loss is 0?`, 1 - exp(-.5), 4],
+  ],
+  // Multivariate Random Variables
+  'Joint Probability Function': [
+    [T`\(f(x, y) = c(x + y)\) for \(x = 1, 2\) and \(y = 1, 2, 3\). What is \(c\)?`, 1 / 21, 4],
+    [T`For the joint probability function above, what is \(P(X = Y)\)?`, 6 / 21, 4],
+  ],
+  'Marginal Probability Function': [
+    [T`\(f(x, y) = \frac{x + 2y}{30}\) for \(x = 1, 2, 3\) and \(y = 1, 2\). What is \(P(X = 2)\)?`, (4 + 6) / 30, 4],
+    [T`For the joint probability function above, what is \(P(Y = 1)\)?`, (3 + 4 + 5) / 30, 1],
+  ],
+  'Conditional Probability Function': [
+    [T`\(f(0, 0) = 0.4\), \(f(0, 1) = 0.1\), \(f(1, 0) = 0.2\) and \(f(1, 1) = 0.3\), where \(f(x, y)\) is the joint probability function. What is \(P(Y = 1 \mid X = 1)\)?`, .3 / .5, 1],
+    [T`For the joint probability function above, what is \(P(X = 0 \mid Y = 0)\)?`, .4 / .6, 4],
+  ],
+  'Independent Random Variables': [
+    [T`\(X\) and \(Y\) are independent, with \(P(X = 0) = 0.6\) and \(P(Y = 0) = 0.7\), and neither is ever negative. What is \(P(X + Y = 0)\)?`, .42, 2],
+    [T`\(X\) and \(Y\) are independent Poisson counts with means 1.5 and 2.5. What is \(P(X + Y = 3)\)?`, poisson(4, 3), 4],
+  ],
+  'Independent and Identically Distributed': [
+    [T`Each of 2 independent policies has 0, 1 or 2 claims with probabilities 0.6, 0.3 and 0.1. What is the probability of exactly 1 claim in total?`, 2 * .6 * .3, 2],
+    [T`Each \(X_i\) of an i.i.d. sample of 50 has mean 20 and variance 18. What are the mean and the standard deviation of their sum?`, [['', 1000, 0], ['', 30, 0]]],
+  ],
+  'Moments for Joint Distributions': [
+    [T`\((X, Y)\) is \((1, 1)\), \((1, 3)\), \((2, 1)\) or \((2, 3)\) with probabilities 0.1, 0.4, 0.3 and 0.2. What is \(E[XY]\)?`, .1 + 1.2 + .6 + 1.2, 1],
+    [T`For the joint distribution above, what is \(E[Y \mid X = 2]\)?`, (1 * .3 + 3 * .2) / .5, 1],
+  ],
+  'Covariance': [
+    [T`\(X\) and \(Y\) are each 0 or 1, with \(P(X = 1) = 0.4\), \(P(Y = 1) = 0.5\) and \(P(X = 1, Y = 1) = 0.3\). What is \(\text{Cov}(X, Y)\)?`, .3 - .4 * .5, 1],
+    [T`\(\text{Var}(X) = 9\) and \(\text{Cov}(X, Y) = 2\). What is \(\text{Cov}(2X, X + 3Y)\)?`, 2 * 9 + 6 * 2, 0],
+  ],
+  'Multivariate Distribution': [
+    [T`Each of 6 independent claims is small, medium or large with probabilities 0.5, 0.3 and 0.2. What is the probability of 3 small, 2 medium and 1 large?`, 60 * .5 ** 3 * .3 ** 2 * .2, 4],
+    [T`Four policies are drawn without replacement from 5 auto, 4 home and 3 life policies. What is the probability of 2 auto, 1 home and 1 life?`, 10 * 4 * 3 / choose(12, 4), 4],
+  ],
+  'Order Statistics': [
+    [T`Three losses are independent and uniform on \((0, 100)\). What is the probability that the largest is more than 80?`, 1 - .8 ** 3, 3],
+    [T`Four lifetimes are independent and exponential with mean 12. What is the expected value of the smallest?`, 3, 0],
+  ],
+  'Linear Combinations of Random Variables': [
+    [T`\(X\) has mean 5 and variance 4, \(Y\) has mean 3 and variance 9, and \(\text{Cov}(X, Y) = -2\). What are the mean and the variance of \(2X + Y\)?`, [['', 13, 0], ['', 16 + 9 - 8, 0]]],
+    [T`\(X\) and \(Y\) each have variance 10, and \(\text{Var}(X + Y) = 26\). What is \(\text{Cov}(X, Y)\)?`, 3, 0],
+  ],
+  'Joint Cumulative Distribution Function': [
+    [T`\(X\) and \(Y\) take whole-number values, with \(F(2, 3) = 0.7\), \(F(1, 3) = 0.5\), \(F(2, 2) = 0.45\) and \(F(1, 2) = 0.35\). What is \(P(X = 2, Y = 3)\)?`, .7 - .5 - .45 + .35, 1],
+    [T`\((X, Y)\) is \((0, 0)\), \((0, 1)\), \((1, 0)\) or \((1, 2)\) with probabilities 0.3, 0.2, 0.1 and 0.4. What is \(F(1, 1)\)?`, .6, 1],
+  ],
+  'Variance for Conditional and Marginal Distributions': [
+    [T`\((X, Y)\) is \((0, 1)\), \((0, 2)\), \((1, 1)\) or \((1, 4)\) with probabilities 0.2, 0.3, 0.3 and 0.2. What is \(\text{Var}(Y \mid X = 1)\)?`, variance([[1, .6], [4, .4]]), 2],
+    [T`For the joint distribution above, what is the marginal variance of \(Y\)?`, variance([[1, .5], [2, .3], [4, .2]]), 2],
+  ],
+  'Correlation Coefficient': [
+    [T`\(\text{Var}(X) = 16\), \(\text{Var}(Y) = 25\) and \(\text{Var}(X + Y) = 53\). What is the correlation coefficient of \(X\) and \(Y\)?`, (53 - 16 - 25) / 2 / 20, 1],
+    [T`\(X\) and \(Y\) have standard deviations 2 and 5 and correlation coefficient 0.4. What is \(\text{Var}(X + Y)\)?`, 4 + 25 + 8, 0],
+  ],
+  'Probabilities for Linear Combinations': [
+    [T`\(X\) and \(Y\) are independent and normal, with means 20 and 15 and variances 9 and 16. What is \(P(X > Y)\)?`, phi(1), 4],
+    [T`\(X\) and \(Y\) are independent. \(X\) is 0 or 1 with probability 0.5 each, and \(Y\) is 0, 1 or 2 with probabilities 0.2, 0.5 and 0.3. What is \(P(X + 2Y = 3)\)?`, .25, 2],
+  ],
+  'Moments for Linear Combinations': [
+    [T`\(X\) and \(Y\) are independent, with means 10 and 6 and standard deviations 3 and 2. What are the mean and the variance of \(2X - 3Y\)?`, [['', 2, 0], ['', 36 + 36, 0]]],
+    [T`\(X_1, \ldots, X_9\) are independent, each with mean 7 and standard deviation 6. What is the standard deviation of their average?`, 2, 0],
+  ],
+  'Central Limit Theorem': [
+    [T`Each of 100 independent losses has mean 50 and standard deviation 20. What is the approximate probability that their average exceeds 54?`, 1 - phi(2), 4],
+    [T`Each of 225 independent claims has mean 120 and standard deviation 60. What is the approximate probability that their total is less than 28,125?`, phi(1.25), 4],
+  ],
+  'Normal Approximation': [
+    [T`A count is binomial with 100 trials and success probability 0.5. Using the continuity correction, what is the approximate probability of at least 56?`, 1 - phi(1.1), 4],
+    [T`A count is Poisson with mean 25. Using the continuity correction, what is the approximate probability of at most 32?`, phi(1.5), 4],
+  ],
+}
+
 function shown(value: number | string, as?: Shown): string {
   if (typeof value === 'string') return value
   if (as === '%') return `${(value * 100).toFixed(2)}%`
-  if (typeof as === 'number') return value.toFixed(as)
+  if (typeof as === 'number') return value.toLocaleString('en-US', { minimumFractionDigits: as, maximumFractionDigits: as })
   return `${value < 0 ? '−' : ''}$${Math.abs(value).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 }
 
 /** Each exam's problems, by its code ("FM"). An exam with none has no entry. */
-const PROBLEMS: Record<string, Record<string, Row[]>> = { FM }
+const PROBLEMS: Record<string, Record<string, Row[]>> = { P, FM }
 
 export interface PrintedProblem {
   /** Markdown, with the vault's maths and escaped dollars. */

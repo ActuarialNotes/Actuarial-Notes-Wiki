@@ -7,7 +7,7 @@
 //
 // Each folder is an `npm run book` output. Writes box.pdf with 0.125in of
 // bleed. The panel sizes are the books' plus room for the coil; a box maker's
-// own template replaces them (--panel 9.25x11.25x1.5).
+// own template replaces them (--panel 9.25x11.25x1.6).
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { existsSync, readFileSync } from 'node:fs'
@@ -20,7 +20,7 @@ const args = process.argv.slice(2)
 const option = (name, fallback) => { const i = args.indexOf(`--${name}`); return i < 0 ? fallback : args.splice(i, 2)[1] }
 const NAME = option('name', 'Preliminary Actuarial Exam Starter Pack')
 const OUT = path.resolve(option('out', path.join(ROOT, 'book-out/box')))
-const [W, H, D] = option('panel', '9.25x11.25x1.5').split('x').map(Number)
+const [W, H, D] = option('panel', '9.25x11.25x1.6').split('x').map(Number)
 const books = args.map(dir => ({
   ...JSON.parse(readFileSync(path.join(dir, 'book.json'), 'utf8')),
   art: readFileSync(path.join(dir, 'cover-art.svg'), 'utf8'),

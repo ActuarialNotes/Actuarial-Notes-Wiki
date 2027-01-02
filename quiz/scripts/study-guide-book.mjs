@@ -222,8 +222,8 @@ const formulaCount = sheet.reduce((n, o) => n + o.concepts.reduce((m, c) => m + 
 const inline = md => html(md).replace(/^<p>|<\/p>$/g, '')
 /** One run of blocks, flowed into as many pages of three columns as it takes (`layout`). */
 const formulaBlocks = sheet.map(o => `<h2>${esc(o.name)}</h2>${o.concepts.map(c => `<h3><span>${esc(c.name)}</span><i data-page="${conceptAt(c.name)}"></i></h3>${c.formulas.map((f, i) =>
-  `<div class="f${f.main ? ' main' : ''}">${f.section && f.section !== c.formulas[i - 1]?.section ? `<small>${inline(f.section)}</small>` : ''}${tex(`\\displaystyle ${f.tex}`)}</div>`).join('')}`).join('')}`).join('')
-const formulaPage = page('left sheet', '<header><h1 data-ref="formulas">Formula sheet</h1><div class="where">Main formulas are shaded.<br>The number is the concept\'s page.</div></header><div class="three"><div></div><div></div><div></div></div>')
+  `<div class="f${f.main ? ' main' : ''}${i === c.formulas.length - 1 ? ' last' : ''}">${f.section && f.section !== c.formulas[i - 1]?.section ? `<small>${inline(f.section)}</small>` : ''}${tex(`\\displaystyle ${f.tex}`)}</div>`).join('')}`).join('')}`).join('')
+const formulaPage = page('left sheet', '<header><h1 data-ref="formulas">Formula sheet</h1><div class="where">Main formulas are in white.<br>The number is the concept\'s page.</div></header><div class="three"><div></div><div></div><div></div></div>')
 
 /** The answers, a concept at a time, over two facing pages. */
 const half = Math.ceil(concepts.length / 2)
@@ -246,7 +246,7 @@ header .where{font-size:8.5pt;text-align:right;line-height:1.2;white-space:nowra
 .col>*{margin:0;padding-bottom:6pt}
 .notes{flex:1;min-height:0;display:flex;flex-direction:column;margin-top:.1in}
 .notes .bar{display:flex;align-items:baseline;gap:.12in;border-top:1.5pt solid ${INK};padding-top:4pt;flex:none}
-.notes b{color:${INK};font-size:10.5pt;font-weight:700}
+.page>header+.notes .bar{border-top:0}.notes b{color:${INK};font-size:10.5pt;font-weight:700}
 .notes .key{margin-left:auto;font-size:8.3pt;text-align:right}
 .lines{flex:1;min-height:0}.lines div{height:.28in;border-bottom:.6pt solid ${RULE}}
 .work{flex:1;min-height:0;display:grid;grid-template-columns:3.4in 3.4in;gap:.3in;margin-top:.1in;border-top:1.5pt solid ${INK};padding-top:4pt}
@@ -254,7 +254,7 @@ header .where{font-size:8.5pt;text-align:right;line-height:1.2;white-space:nowra
 .q{display:grid;grid-template-columns:12pt 1fr;font-size:8.8pt;line-height:1.27;padding:3pt 0 6pt;flex:1 0 auto}.q>b{color:${INK}}.q .katex{font-size:1.03em}
 .opts{padding-top:2pt;display:grid;gap:1.2pt 6pt}.opts.two{grid-template-columns:1fr 1fr}.opts>div{display:grid;grid-template-columns:11pt 1fr}.opts b{font-weight:600}
 .keyline{position:absolute;bottom:.27in;font-size:8.3pt;max-width:6.6in;white-space:nowrap}.left .keyline{right:.85in}.right .keyline{left:.85in}
-.key-page.plain{padding-top:.5in}.key-page h1{font-size:24pt;margin-bottom:.1in}.answers{columns:2;column-gap:.4in;column-fill:auto;height:9.2in;font-size:8.8pt;line-height:1.28}
+.key-page.plain{padding-top:.5in}.key-page h1{font-size:24pt;margin-bottom:.1in}.answers{columns:2;column-gap:.4in;max-height:9.2in;font-size:8.8pt;line-height:1.28}
 .answers>div{break-inside:avoid;padding-bottom:5.5pt}.answers h3{display:flex;margin:0;font-size:9pt;color:${INK}}.answers h3 i{font-style:normal;color:#000}.answers p span{white-space:nowrap;margin-right:4pt}.answers p b{font-weight:600;color:${INK}}
 .foot{position:absolute;bottom:.27in;font-size:8.5pt;font-weight:600}
 .left .foot{left:.55in}.right .foot{right:.55in}
@@ -304,8 +304,8 @@ kbd{font:600 7.4pt/1 Book;border:.8pt solid ${INK};border-radius:2.5pt;padding:2
 .fs{display:flex;flex-wrap:wrap;gap:5pt 15pt;align-items:center;padding-top:5pt}.fs .katex{font-size:1.22em}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:0 .2in;margin-top:.1in;flex:1;min-height:0}
 .sheet .three,#flow{font-size:calc(var(--k,1)*8.4pt);line-height:1.2}#flow{position:absolute;top:0;left:0;visibility:hidden}
-.sheet h2,#flow h2{font-size:calc(var(--k,1)*11pt);padding:5pt 0 1pt;border-bottom:1.2pt solid ${INK}}.sheet h3,#flow h3{display:flex;margin:0;padding:5pt 0 2pt;font-size:calc(var(--k,1)*8.8pt);font-weight:700}h3 span{flex:1;padding-right:6pt}
-.f{padding:2pt 4pt;overflow:hidden}.f.main{background:${TINT}}.f small{display:block;font-size:calc(var(--k,1)*7.4pt);line-height:1.15;padding:1pt 0 2pt}.f .katex{font-size:1.02em;white-space:nowrap}.f small .katex{font-size:1em}
+.sheet h2,#flow h2{font-size:calc(var(--k,1)*11pt);padding:5pt 0 1pt;border-bottom:1.2pt solid ${INK}}.sheet h3,#flow h3{display:flex;margin:0;padding:3.5pt 5pt 1.5pt;border-top:4pt solid transparent;background:${TINT} padding-box;border-radius:5pt 5pt 0 0/9pt 9pt 0 0;font-size:calc(var(--k,1)*8.8pt);font-weight:700}h3 span{flex:1;padding-right:6pt}
+.f{padding:2pt 5pt;overflow:hidden;background:${TINT}}.f.last{padding-bottom:4.5pt}.f.last,.f.cut{border-radius:0 0 5pt 5pt}.f.main>.katex{display:inline-block;background:#fff;border-radius:3pt;padding:2pt 4pt}.f small{display:block;font-size:calc(var(--k,1)*7.4pt);line-height:1.15;padding:1pt 0 2pt}.f .katex{font-size:1.02em;white-space:nowrap}.f small .katex{font-size:1em}
 .ztable td,.ztable th{text-align:right;padding:1.7pt 5pt;font-size:8.6pt}
 `
 
@@ -397,11 +397,10 @@ function layout({ sources, maxHeight }) {
       lists = cost(first) <= room(on[0]) ? [first, [], ...then.map(i => [i])] : cost(first) <= room(on[1]) ? [[], first, ...then.map(i => [i])] : null
       if (!lists || lists.length !== 4) lists = [[], [], first, then]
     }
+    // No questions on a page: its notes take the width.
+    for (const p of pages) if (!lists[on.indexOf(p)]?.length) { p.querySelector('.ask').remove(); p.querySelector('.work').style.gridTemplateColumns = '1fr' }
     lists.forEach((list, k) => {
       const at = on[k].querySelector('.ask')
-      if (!list.length) { // no questions here: the notes take the width
-        const work = on[k].querySelector('.work'); at.remove(); work.style.gridTemplateColumns = '1fr'
-      }
       list.forEach((i, j) => {
         if (j === 0 || blocks[i].group !== blocks[list[j - 1]].group) { const h = document.createElement('h2'); h.textContent = blocks[i].group; at.append(h) }
         at.append(blocks[i])
@@ -511,19 +510,21 @@ function layout({ sources, maxHeight }) {
     const maths = [...flow.querySelectorAll('.f>.katex')]
     for (const m of maths) m.style.fontSize = ''
     const widths = maths.map(m => m.getBoundingClientRect().width)
-    maths.forEach((m, i) => { if (widths[i] > colWidth - 12) m.style.fontSize = `${1.02 * (colWidth - 12) / widths[i]}em` })
+    maths.forEach((m, i) => { const fit = colWidth - 14, pad = m.parentElement.classList.contains('main') ? 11 : 0; if (widths[i] > fit) m.style.fontSize = `${1.02 * (fit - pad) / (widths[i] - pad)}em` })
     small = maths.filter(m => parseFloat(getComputedStyle(m).fontSize) < 7.3).length
     tall = items.map(b => b.getBoundingClientRect().height)
   }
   /** Fill columns no taller than H; the column each item is in. */
   const fill = H => {
-    let c = 0, used = 0
+    let c = 0, used = 0, name = 0
     const at = []
     for (let i = 0; i < items.length;) {
       let j = i
       while (/^H[23]$/.test(items[j].tagName)) j++ // a heading stays with its first formula
       const h = tall.slice(i, j + 1).reduce((a, b) => a + b, 0)
-      if (used && used + h > H) { c++; used = 0 }
+      if (items[j - 1]?.tagName === 'H3') name = tall[j - 1]
+      // A card that runs on into the next column has its name over it again.
+      if (used && used + h > H) { c++; used = items[i].tagName === 'DIV' ? name : 0 }
       for (; i <= j; i++) at.push(c)
       used += h
     }
@@ -546,7 +547,15 @@ function layout({ sources, maxHeight }) {
     sheetPage = next
     columns.push(...next.querySelectorAll('.three>div'))
   }
-  fill(H).forEach((c, i) => columns[c].append(items[i]))
+  let named = null
+  fill(H).forEach((c, i) => {
+    if (items[i].tagName === 'H3') named = items[i]
+    else if (items[i].tagName === 'DIV' && !columns[c].children.length) {
+      items[i - 1].classList.add('cut')
+      columns[c].append(named.cloneNode(true))
+    }
+    columns[c].append(items[i])
+  })
   flow.remove()
   const all = [...document.querySelectorAll('.page')]
   const pageOf = []
@@ -578,6 +587,16 @@ function layout({ sources, maxHeight }) {
   measure.remove()
   // A long list of concepts is set smaller until its page holds it.
   const short = []
+  // A comma or full stop after maths stays on its line.
+  for (const m of document.querySelectorAll('.ask .katex, .guide .katex')) {
+    const end = m.nextSibling?.nodeType === 3 && m.nextSibling.data.match(/^[,.;:?)]+/)?.[0]
+    if (!end) continue
+    const hold = document.createElement('span')
+    hold.style.whiteSpace = 'nowrap'
+    m.nextSibling.data = m.nextSibling.data.slice(end.length)
+    m.before(hold)
+    hold.append(m, end)
+  }
   // A short topic's guide in larger type, a long one's smaller, down to 8pt.
   for (const g of document.querySelectorAll('.guide')) {
     const foot = g.closest('section').getBoundingClientRect().bottom - 58
@@ -606,7 +625,7 @@ function layout({ sources, maxHeight }) {
 
 /** What the covers tick, and the box: only what is in this book. */
 const included = [`${count} concepts`, `${(book.parts.flatMap(p => p.concepts).map(c => c.markdown).join('\n').match(/^> \[!example\]/gm) ?? []).length} worked examples`,
-  ...(exerciseCount ? [`${exerciseCount} questions to work`] : []), 'Formula sheet', ...(distributions.length ? ['Probability distributions'] : []), referenceName, 'Ruled notes on every spread']
+  ...(exerciseCount ? [`${exerciseCount} questions to work`] : []), 'Formula sheet', distributions.length ? 'Distributions, normal table' : referenceName, 'Ruled notes on every spread']
 /** The app's checkmark (components/CheckMark.tsx): a filled disc and its tick, white so it reads on black. */
 const CHECK = fill => `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="${fill}"/><path d="M6.6 12.4L10.3 16.1L17.4 8.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`
 

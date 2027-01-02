@@ -82,7 +82,7 @@ paths:
 - `docs/study-guide-book.md` — **the printed workbooks** (`npm run book`; Exams P and FM, boxed as the
   *Preliminary Actuarial Exam Starter Pack* by `npm run book:box`; not yet sold): a coil-bound book, a concept to a
   spread with ruled notes at the foot, a formula sheet and distribution pages at the back, typeset from the concept pages
-  (`lib/printBook.ts` and `lib/printDistributions.ts`, pure and tested; `scripts/study-guide-book.mjs`). Exam FM's has five
-  questions a concept beside the notes, unanswered, with a key at the back: its comprehension questions and
+  (`lib/printBook.ts` and `lib/printDistributions.ts`, pure and tested; `scripts/study-guide-book.mjs`). Both have five
+  questions a concept beside the notes, unanswered, with a key at the back: the exam's comprehension questions and
   `data/workbookProblems.ts`, whose answers are computed, never typed. Prints only fact-checked pages and our own figures.
   Its codes print each concept's address, so a concept in a book keeps its URL.

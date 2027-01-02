@@ -1,7 +1,7 @@
 # The printed workbooks
 
 Each is a coil-bound US Letter **workbook** (the maintainer's name for them, 2026-12-27) of one exam's concepts, with ruled notes at
-the foot of every spread and its formula sheet at the back. Exam P (73 concepts, 174 pages) and Exam FM (90 concepts, 216 pages, 450 questions) are ready to print, 2026-12-27. Together, in a box, they are the
+the foot of every spread and its formula sheet at the back. Exam P (73 concepts, 208 pages, 365 questions) and Exam FM (90 concepts, 216 pages, 450 questions) are ready to print, 2027-01-02. Together, in a box, they are the
 **Preliminary Actuarial Exam Starter Pack**. Built, not yet printed or sold.
 
 ```bash
@@ -16,7 +16,7 @@ npm run book:box -- book-out/p book-out/fm         # the box's artwork, from the
 |---|---|
 | Which concepts, in what order, what of a page is printed, the normal table | `quiz/src/lib/printBook.ts` (pure, tested) |
 | The distribution pages: which, their plots | `quiz/src/lib/printDistributions.ts` (pure, tested) |
-| Exam FM's problems and their answers | `quiz/src/data/workbookProblems.ts` (tested) |
+| Both books' problems and their answers | `quiz/src/data/workbookProblems.ts` (tested) |
 | The typesetting and the PDFs | `quiz/scripts/study-guide-book.mjs` |
 | The box's artwork | `quiz/scripts/study-guide-box.mjs` → `box.pdf`: back, edge and front on one sheet, with bleed |
 | Output | `interior.pdf` (trim size, no bleed), `cover-front.pdf`, `cover-back.pdf` (0.125 in bleed), `cover-art.svg`, `book.json` |
@@ -39,15 +39,16 @@ npm run book:box -- book-out/p book-out/fm         # the box's artwork, from the
   page's opening sentence, probability function, mean and variance, and a plot drawn from the simulators' densities. Exam P has 11;
   Exam FM's syllabus has none, so its book has no such pages. A lognormal, Pareto or Weibull isn't drawn yet (`BOOK_DISTRIBUTIONS`), so check
   FAM's and MAS-I's before printing. Moment generating functions aren't printed: Exam P's readings leave them out.
-- **Questions beside the notes** (Exam FM; the maintainer's request, 2026-12-29). The foot of each page is two columns: questions on the left,
-  ruled notes on the right. Every concept has its three comprehension questions (`comprehension-questions/exam-fm/`, the app's own check) and
+- **Questions beside the notes** (the maintainer's request: Exam FM 2026-12-29, Exam P 2027-01-02). The foot of each page is two columns: questions on the left,
+  ruled notes on the right. Every concept has its three comprehension questions (`comprehension-questions/`, the app's own check) and
   two problems to work out, printed without answers; the key is two facing pages at the back. The problems are ours
-  (`quiz/src/data/workbookProblems.ts`): each answer is computed there from the question's figures, never typed, and all 180 were solved
-  again from the cash flows by a second reader who hadn't seen the key. A concept too long to hold them gets a spread for its questions and
-  notes (six do). Another exam's book has them once every concept has questions; until then its notes run the full width.
-  Exam P's concepts all have their comprehension questions since 2027-01-02, so its next build prints them and a key. It has no problems to work out yet.
-- **The formula sheet**, six pages in each: the formula boxes of the book's own concepts in syllabus order (`bookFormulas`, the app's
-  sheet in `formula-sheet.md`), each with its concept's page and the main ones shaded. Its type is as large as an even number of pages holds.
+  (`quiz/src/data/workbookProblems.ts`): each answer is computed there from the question's figures, never typed, and all 326 (146 for
+  Exam P, 180 for Exam FM) were solved again by a second reader who hadn't seen the key. Eight of Exam P's were
+  replaced after that and worked again by hand. A concept too long to hold them gets a spread for its questions and
+  notes (19 do in Exam P, six in Exam FM). Another exam's book has them once every concept has questions; until then its notes run the full width.
+- **The formula sheet**, eight pages in Exam P's and six in Exam FM's: the formula boxes of the book's own concepts in syllabus order (`bookFormulas`, the app's
+  sheet in `formula-sheet.md`), a concept to a card with its page, the main ones in white. A card that runs on
+  into the next column has its name again. Its type is as large as an even number of pages holds.
 - **Check marks on the front cover and the box** say what is inside: `included` in the script, read off the book being built, so a
   cover never ticks what its book lacks.
 - **Before the index**: a page of BA II Plus keys in Exam FM's book, the standard normal table in the others. The keys are the
@@ -81,8 +82,8 @@ The font is Source Sans 3 (SIL Open Font License), which may be embedded in a bo
 
 ### What each printer charges for this book
 
-Read off each printer's own calculator on 2026-12-27 for Exam P at 162 pages, before the distributions and formula sheet were added (it is 174
-now, which at Lulu works out to about US$16.73 in blue and $13.65 in black): letter, 60 lb uncoated, black coil, colour cover
+Read off each printer's own calculator on 2026-12-27 for Exam P at 162 pages, before the distributions and formula sheet were added (it is 208
+now, which at Lulu works out to about US$18.64 in blue and $14.93 in black): letter, 60 lb uncoated, black coil, colour cover
 (gloss laminated at Sure Print and Newprint). A copy, in Canadian dollars, before tax and shipping. US prices at 1.4339, the
 Bank of Canada's rate for 2026-12-24.
 
@@ -122,23 +123,23 @@ Quarto, so a smaller page costs more because the book runs longer. Exam P typese
 
 ## Every exam
 
-The same command makes any exam's book. As drafts on 2026-12-27, at letter size, with Lulu's colour price worked out from
+The same command makes any exam's book. As drafts on 2027-01-02, at letter size, with Lulu's colour price worked out from
 the page counts it quoted (about US$0.056 a page):
 
 | Exam | Pages | Print (US$) | Concepts ready |
 |---|---|---|---|
-| P | 174 | 16.73 | 73 of 73 |
+| P | 208 | 18.64 | 73 of 73 |
 | FM | 216 | 19.09 | 90 of 90 |
-| FAM | 228 | 19.76 | 21 of 86 |
-| SRM | 104 | 12.79 | 0 of 41 |
-| PA | 76 | 11.21 | 1 of 27 |
-| ALTAM | 162 | 16.05 | 15 of 64 |
-| ASTAM | 150 | 15.38 | 6 of 58 |
-| MAS-I | 402 | 29.54 | 22 of 178 |
-| MAS-II | 242 | 20.55 | 2 of 102 |
-| 5 | 368 | 27.63 | 8 of 143 |
-| 6C | 350 | 26.62 | 22 of 159 |
-| 7 | 120 | 13.69 | 4 of 43 |
+| FAM | 232 | 19.99 | 43 of 86 |
+| SRM | 104 | 12.79 | 8 of 41 |
+| PA | 78 | 11.33 | 5 of 27 |
+| ALTAM | 162 | 16.05 | 18 of 64 |
+| ASTAM | 154 | 15.60 | 30 of 58 |
+| MAS-I | 410 | 30.00 | 117 of 178 |
+| MAS-II | 244 | 20.66 | 21 of 102 |
+| 5 | 372 | 27.86 | 131 of 143 |
+| 6C | 352 | 26.74 | 23 of 159 |
+| 7 | 120 | 13.69 | 20 of 43 |
 
 *Ready* is fact checked with no finding open. Still to fix in the typesetter: DISC-IA stops the build (*CGL Coverage A
 Exclusions* has a block taller than a page's column), one formula in Exam 9's book doesn't typeset, the contents and index of Exams 5, 6C and MAS-I run off their one page (and one part's opening page in 6C), and a few tables are wider than
@@ -147,10 +148,10 @@ their column (the build names them).
 ## Box sets
 
 The coil leaves a book no spine to read, so the box carries each exam's tile on its edge. The first is the
-**Preliminary Actuarial Exam Starter Pack**, P and FM: about US$35.80 of printing in a box about 1.5 in wide. The box is black like the
-covers, with both tiles, both covers' pictures and a space for the barcode; its artwork is 9.25 × 11.25 × 1.5 in until a box
+**Preliminary Actuarial Exam Starter Pack**, P and FM: about US$37.73 of printing in a box about 1.6 in wide. The box is black like the
+covers, with both tiles, both covers' pictures and a space for the barcode; its artwork is 9.25 × 11.25 × 1.6 in until a box
 maker's template replaces it (`--panel`). At $76 (15% off two $39 books, plus $10 for the box) it leaves about
-$31 before shipping, with the box and packing **guessed at $8** until a box maker quotes. Books over 300 pages are
+$28 before shipping, with the box and packing **guessed at $8** until a box maker quotes. Books over 300 pages are
 proposed at $49.
 
 | Who boxes it | What it says |
@@ -165,8 +166,8 @@ At **$39**, a proposal (printed ASM and ACTEX manuals start at $189 with their d
 
 | Where | Colour | Black | What it takes |
 |---|---|---|---|
-| Lulu Bookstore (80% after print cost) | about $17.80 | about $20.30 | A listing. No code |
-| Our own checkout, Lulu ships | about $20.09 | about $23.17 | Stripe checkout, Lulu's API, support and tax |
+| Lulu Bookstore (80% after print cost) | about $16.29 | about $19.26 | A listing. No code |
+| Our own checkout, Lulu ships | about $18.18 | about $21.89 | Stripe checkout, Lulu's API, support and tax |
 
 The second row takes off Lulu's fee and an assumed 2.9% + $0.30 card fee. The buyer pays shipping in both.
 
@@ -174,15 +175,16 @@ The second row takes off Lulu's fee and an assumed 2.9% + $0.30 card fee. The bu
 2. **Lulu Bookstore, January 2027**, before registration closes on February 2 for the March 1 to 12 sitting. Linked from
    the Store, Exam P's study guide and its formula sheet, and one email. Those links are the first test of demand.
 3. **April 6 is the next deadline**, for the May 7 to 18 sitting. Judge it after that one: at 50 sold, build our own
-   checkout, which earns about $2.30 more a copy but, more usefully, knows the buyer and can include Pro.
+   checkout, which earns about $1.90 more a copy but, more usefully, knows the buyer and can include Pro.
 4. **At 250 a sitting**, print a batch: Sure Print at 250, Newprint at 500 or more. Exam FM is listed beside Exam P, and the first box is the Starter Pack.
 
 ## Before the first sale
 
 - **The licence.** The text is CC BY-SA 4.0, so anyone may reprint it, though not under our name or logo. The book says so.
 - **The SOA.** Its [terms](https://www.soa.org/legal/about-terms-cond-website/) need permission for its marks and for
-  commercial use of its website's material. The book uses "Exam P" to say what it is for and carries a disclaimer. Have a
-  lawyer look at both.
+  commercial use of its website's material. The book uses "Exam P" to say what it is for and carries a disclaimer. Since
+  2026-12-29 each topic's opening page also prints its Learning Outcomes, which follow the SOA's syllabus nearly word for word.
+  Have a lawyer look at all three before a copy is sold, or put the outcomes in our own words.
 - **Contributors.** Confirm nobody else's text needs crediting by name.
 - **Tax, if sold from Canada.** Registration for GST/HST is required past $30,000 of sales in four quarters. CRA's
   [GI-065](https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/gi-065/point-sale-rebate-on-books.html)

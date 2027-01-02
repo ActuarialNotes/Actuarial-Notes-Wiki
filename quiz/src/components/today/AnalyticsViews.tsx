@@ -24,6 +24,7 @@ import type { WikiTopic } from '@/lib/wikiParser'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { PopupFoot } from '@/components/ui/Popup'
+import { OUTLINE_CARD, OUTLINE_TILE, ROW_CARD } from '@/components/ui/OutlineCard'
 import { LevelSquare } from '@/components/LevelSquare'
 import { levelSquareLabel } from '@/lib/levelSquare'
 import { MarkdownText } from '@/components/MarkdownText'
@@ -49,10 +50,12 @@ function questionMeta(q: Question): string {
 export function BackHeader({ title, onBack, trailing, backLabel = 'Back to Analytics' }: { title: string; onBack: () => void; trailing?: ReactNode; backLabel?: string }) {
   return (
     <div className="flex items-center gap-2">
-      <button type="button" onClick={onBack} aria-label={backLabel} className="-ml-2 rounded-full p-2 hover:bg-muted">
-        <ChevronLeft aria-hidden="true" className="h-5 w-5" />
+      <button type="button" onClick={onBack} aria-label={backLabel} className="-ml-1.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-foreground/10">
+          <ChevronLeft aria-hidden="true" className="h-5 w-5 -translate-x-px" />
+        </span>
       </button>
-      <h3 className="min-w-0 flex-1 text-xl font-bold">{title}</h3>
+      <h3 className="min-w-0 flex-1 text-title font-bold leading-tight">{title}</h3>
       {trailing}
     </div>
   )
@@ -62,13 +65,27 @@ export function BackHeader({ title, onBack, trailing, backLabel = 'Back to Analy
 export function QuestionRow({ question, trailing }: { question: Question; trailing?: ReactNode }) {
   const preview = questionPreview(question, '', 110)
   return (
-    <li className="grid min-h-[60px] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border py-2.5 last:border-b-0">
+    <li className="grid min-h-[60px] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-2.5">
       <span className="flex min-w-0 flex-col gap-0.5">
         <MarkdownText inline className="line-clamp-2 text-[15px] leading-snug">{preview || question.id}</MarkdownText>
         <span className="text-sm text-muted-foreground">{questionMeta(question)}</span>
       </span>
       {trailing}
     </li>
+  )
+}
+
+/** How much of it was right: green along a grey track. `label` says it in words. */
+export function RightBar({ correct, answered, label }: { correct: number; answered: number; label?: string }) {
+  return (
+    <span
+      role={label ? 'img' : undefined}
+      aria-label={label}
+      aria-hidden={label ? undefined : true}
+      className="block h-1.5 w-full overflow-hidden rounded-full bg-border"
+    >
+      {correct > 0 && <span className={cn('block h-full rounded-full', ANSWER_FILL.correct)} style={{ width: `${(100 * correct) / answered}%` }} />}
+    </span>
   )
 }
 
@@ -133,9 +150,8 @@ function ObjectiveCard({ o, state, onConcept }: {
   onConcept?: (name: string) => void
 }) {
   const tried = o.answered > 0
-  const pct = tried ? Math.round((100 * o.correct) / o.answered) : 0
   return (
-    <li className={cn('flex flex-col gap-2.5 rounded-[14px] border p-3.5', tried ? 'border-border' : 'border-dashed border-border')}>
+    <li className={cn(OUTLINE_TILE, 'flex flex-col gap-3 p-4')}>
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
         <span className="line-clamp-3 text-[15px] leading-snug">
           {o.code && <span className="font-bold">{o.code}. </span>}
@@ -147,10 +163,7 @@ function ObjectiveCard({ o, state, onConcept }: {
         </span>
       </div>
       {tried && (
-        <span aria-hidden="true" className="flex h-2 overflow-hidden rounded-[4px] bg-border">
-          <span className="bg-foreground" style={{ width: `${pct}%` }} />
-          <span className={ANSWER_FILL.incorrect} style={{ width: `${100 - pct}%` }} />
-        </span>
+        <RightBar correct={o.correct} answered={o.answered} />
       )}
       {o.concepts.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
@@ -195,25 +208,25 @@ export function SectionView({
   return (
     <div data-testid="analytics-section" className="flex flex-col gap-5">
       <BackHeader title={topic.name} onBack={onBack} trailing={<span className="shrink-0 text-sm">{span} days</span>} />
-      <dl className="grid grid-cols-3 gap-3">
-        <div className="flex flex-col-reverse gap-0.5">
+      <dl className={cn(OUTLINE_CARD, 'grid grid-cols-3 gap-3 p-[18px]')}>
+        <div className="flex flex-col-reverse justify-end gap-0.5">
           <dt className="text-[13px]">marks lost of {share}</dt>
           <dd className="text-[26px] font-bold leading-none tabular-nums">{leak.marksLost === null ? DASH : formatMarks(leak.marksLost)}</dd>
         </div>
-        <div className="flex flex-col-reverse gap-0.5">
+        <div className="flex flex-col-reverse justify-end gap-0.5">
           <dt className="text-[13px]">{leak.correct} of {leak.answered} right</dt>
           <dd className="text-[26px] font-bold leading-none tabular-nums">
             {leak.answered === 0 ? DASH : `${Math.round((100 * leak.correct) / leak.answered)}%`}
           </dd>
         </div>
-        <div className="flex flex-col-reverse gap-0.5">
+        <div className="flex flex-col-reverse justify-end gap-0.5">
           <dt className="text-[13px]">of {plural(standings.length, 'objective')} tried</dt>
           <dd className="text-[26px] font-bold leading-none tabular-nums">{tried}</dd>
         </div>
       </dl>
 
-      <section aria-labelledby="analytics-objectives" className="flex flex-col gap-3 border-t border-border pt-5">
-        <h4 id="analytics-objectives" className="text-base font-semibold">Learning Objectives</h4>
+      <section aria-labelledby="analytics-objectives" className="flex flex-col gap-2.5">
+        <h4 id="analytics-objectives" className="px-1 text-lg font-bold">Learning Objectives</h4>
         <ul className="flex flex-col gap-2.5">
           {standings.map((o, i) => <ObjectiveCard key={`${o.code ?? ''}${i}`} o={o} state={state} onConcept={onConcept} />)}
         </ul>
@@ -293,7 +306,7 @@ export function DayView({ day, rows, questionsById, dayOf, onBack, onPractice, b
         </span>
       </div>
 
-      <div role="group" aria-label="Show" className="flex gap-1.5 border-t border-border pt-5">
+      <div role="group" aria-label="Show" className="flex gap-1.5">
         {tabs.map(t => (
           <button
             key={t.id}
@@ -310,7 +323,7 @@ export function DayView({ day, rows, questionsById, dayOf, onBack, onPractice, b
         ))}
       </div>
 
-      <ul className="flex flex-col">
+      {shown.length > 0 && <ul className={ROW_CARD}>
         {shown.map(q => (
           <QuestionRow
             key={q.questionId}
@@ -323,7 +336,7 @@ export function DayView({ day, rows, questionsById, dayOf, onBack, onPractice, b
             }
           />
         ))}
-      </ul>
+      </ul>}
       {shown.length === 0 && <p className="text-[15px]">No misses this day.</p>}
 
       {missed.length > 0 && (
@@ -356,7 +369,7 @@ export function SlowView({ answers, allowed, per, questionsById, onBack, onPract
       <p className="text-[15px] leading-normal">
         Exam pace: {clock(allowed)} a {per}
       </p>
-      <ul className="flex flex-col">
+      <ul className={ROW_CARD}>
         {answers.map(a => (
           <QuestionRow
             key={a.questionId}

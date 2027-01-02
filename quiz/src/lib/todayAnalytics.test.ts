@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   accuracyColumns, bucketTallies, marksBars, paceLine, paceReadout, scaleColumns, spanFromStored,
   tileColumns, totalMarksLost,
-  chartDayLabel,
+  chartBars, chartDayLabel, daysLabel, nearestBar,
 } from './todayAnalytics'
 import type { AccuracyDay, Tally } from './accuracyTrend'
 import type { PacingResult, SectionLeak } from './performanceAnalytics'
@@ -147,5 +147,39 @@ describe('chartDayLabel', () => {
   it('names today, and the weekday otherwise', () => {
     expect(chartDayLabel('2026-11-29', '2026-11-29')).toBe('Today')
     expect(chartDayLabel('2026-11-24', '2026-11-29')).toBe('Tue')
+  })
+})
+
+describe('chartBars', () => {
+  const row = (d: string, is_correct: boolean) => ({ answered_at: new Date(`${d}T09:00:00`).toISOString(), is_correct })
+
+  it('has a bar a day, the last today, adding up to the answers', () => {
+    const bars = chartBars([row('2026-11-24', true), row('2026-11-24', false), row('2026-11-29', true)], 7, '2026-11-29')
+    expect(bars).toHaveLength(7)
+    expect(bars[0].from).toBe('2026-11-23')
+    expect(bars[1]).toEqual({ from: '2026-11-24', to: '2026-11-24', answered: 2, correct: 1 })
+    expect(bars[6]).toEqual({ from: '2026-11-29', to: '2026-11-29', answered: 1, correct: 1 })
+  })
+
+  it('pools three days a bar over 90', () => {
+    const bars = chartBars([row('2026-11-27', true), row('2026-11-26', true)], 90, '2026-11-29')
+    expect(bars).toHaveLength(30)
+    expect(bars[29]).toEqual({ from: '2026-11-27', to: '2026-11-29', answered: 1, correct: 1 })
+    expect(bars[28]).toMatchObject({ to: '2026-11-26', answered: 1 })
+  })
+})
+
+describe('nearestBar and daysLabel', () => {
+  const t = (answered: number): Tally => ({ answered, correct: 0 })
+
+  it('lands on the nearest bar with answers', () => {
+    expect(nearestBar([t(1), t(0), t(0), t(2)], 1)).toBe(0)
+    expect(nearestBar([t(1), t(0), t(0), t(2)], 2)).toBe(3)
+    expect(nearestBar([t(0)], 0)).toBeNull()
+  })
+
+  it('names one day, or the days from one to another', () => {
+    expect(daysLabel('2026-11-24', '2026-11-24')).toBe('Tue, Nov 24')
+    expect(daysLabel('2026-11-22', '2026-11-24')).toBe('Nov 22 – Nov 24')
   })
 })

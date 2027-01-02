@@ -1,7 +1,8 @@
 // **Analytics** (docs/redesign-spec.md §4.5), an overlay on Today. One
 // question to do next leads (`focusQuestion`), then the figures over 7, 30 or
-// 90 days: the answers as a fraction, or a percentage once there are
-// `ENOUGH_ANSWERS`, and a dot each; the sections; the pace against the exam's.
+// 90 days, each in a filled card: the answers as a fraction, or a percentage
+// once there are `ENOUGH_ANSWERS`, over a bar a day (`AnswersCard.tsx`); the
+// sections; the pace against the exam's.
 // Below the threshold one meter stands in for the figures the answers can't
 // support yet. Wherever it offers questions to do, it offers one. Every figure
 // opens what is behind it: a section its learning objectives, the pace its
@@ -12,7 +13,7 @@
 // (`accuracyTrend.ts`, `performanceAnalytics.ts`, `analyticsInsights.ts`,
 // `todayAnalytics.ts`).
 
-import { useId, useMemo, useState, type CSSProperties } from 'react'
+import { useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { ChevronRight } from 'lucide-react'
 import examPages from 'virtual:exam-pages'
 import { ACCURACY_SPANS, accuracyPercent, spanChange, type AccuracySpan, type AnswerRow } from '@/lib/accuracyTrend'
@@ -21,7 +22,7 @@ import { focusQuestion, repeatMisses, slowestAnswers } from '@/lib/analyticsInsi
 import { paceForExam } from '@/lib/quizTiming'
 import { parseExamPage } from '@/lib/examPage'
 import {
-  ANALYTICS_SPAN_KEY, DOT_LIMIT, ENOUGH_ANSWERS, analyticsGate, answerMarks, paceReadout, paceVerdict,
+  ANALYTICS_SPAN_KEY, DOT_LIMIT, ENOUGH_ANSWERS, analyticsGate, chartBars, paceReadout, paceVerdict,
   sectionRows, spanFromStored, type ChartColumn,
 } from '@/lib/todayAnalytics'
 import { ANSWER_FILL } from '@/lib/answerState'
@@ -33,11 +34,15 @@ import type { WikiExamSyllabus } from '@/lib/wikiParser'
 import { ExamLogo } from '@/components/ExamLogo'
 import { LoadingMark } from '@/components/LoadingMark'
 import { Popup, PopupFoot } from '@/components/ui/Popup'
+import { ListPanel, ListRow } from '@/components/ui/ListPanel'
+import { OUTLINE_CARD, ROW_CARD } from '@/components/ui/OutlineCard'
+import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { CloseButton } from './SyllabusPanel'
 import { FocusQuestionCard } from './FocusQuestion'
 import { useNavigate } from 'react-router-dom'
 import { WrittenAnswersSection, WrittenGroupView, type WrittenGroup } from './WrittenAnswers'
-import { BackHeader, QuestionRow, SectionView, SlowView, TryDots } from './AnalyticsViews'
+import { AnswersCard } from './AnswersCard'
+import { BackHeader, QuestionRow, RightBar, SectionView, SlowView, TryDots } from './AnalyticsViews'
 import { Button } from '@/components/ui/button'
 import type { ConceptMasteryRecord } from '@/lib/mastery'
 import { hasWrittenFeedback, type GradeRecord } from '@/lib/writtenFeedback'
@@ -160,20 +165,6 @@ export function AnswerMarks({ marks, label, small }: { marks: readonly boolean[]
   )
 }
 
-/** A row at the foot of the main view that opens one of its views. */
-function FootRow({ label, value, onOpen }: { label: string; value?: string; onOpen: () => void }) {
-  return (
-    <li>
-      <button type="button" onClick={onOpen} className="flex min-h-[52px] w-full items-center gap-2 border-t border-border text-left">
-        <span className="min-w-0 flex-1 text-base font-semibold">{label}</span>
-        {value && <span className="text-[15px] tabular-nums">{value}</span>}
-        <ChevronRight aria-hidden="true" className="h-4 w-4 shrink-0" />
-      </button>
-    </li>
-  )
-}
-
-
 function plural(n: number, one: string, many = `${one}s`): string {
   return `${n} ${n === 1 ? one : many}`
 }
@@ -185,6 +176,16 @@ function AnalyticsBody({
   const setSpan = (s: AccuracySpan) => { setSpanState(s); saveSpan(s) }
   const [view, setView] = useState<View>({ kind: 'main' })
   const back = () => setView({ kind: 'main' })
+  // A view opens at its top, and going back finds the main view where it was left.
+  const mainScroll = useRef(0)
+  const openView = (v: View) => {
+    mainScroll.current = document.getElementById(titleId)?.closest('[role="dialog"]')?.scrollTop ?? 0
+    setView(v)
+  }
+  useLayoutEffect(() => {
+    const sheet = document.getElementById(titleId)?.closest('[role="dialog"]')
+    if (sheet) sheet.scrollTop = view.kind === 'main' ? mainScroll.current : 0
+  }, [view, titleId])
   const navigate = useNavigate()
   const quizSettings = useQuizBuilderSettings('quiz')
   const showWritten = hasWrittenFeedback(examLabel) && writtenRows !== null
@@ -211,14 +212,15 @@ function AnalyticsBody({
     [spanRows, examQuestions, examLabel],
   )
   const sections = useMemo(() => sectionRows(spanRows, examQuestions, syllabus), [spanRows, examQuestions, syllabus])
-  const marks = useMemo(() => answerMarks(spanRows), [spanRows])
   const page = useMemo(() => {
     const md = syllabus.fileName ? (examPages as Record<string, string>)[`${syllabus.fileName}.md`] : undefined
     return md ? parseExamPage(md) : null
   }, [syllabus.fileName])
 
-  const answered = marks.length
-  const right = marks.filter(Boolean).length
+  const bars = useMemo(() => chartBars(spanRows, span, today), [spanRows, span, today])
+
+  const answered = spanRows.length
+  const right = spanRows.filter(r => r.is_correct).length
   const gate = analyticsGate(answered)
   const percent = accuracyPercent({ answered, correct: right })
   const change = spanChange(trend)
@@ -271,7 +273,7 @@ function AnalyticsBody({
       <div data-testid="analytics-overlay" className="flex flex-col gap-5">
         <h2 id={titleId} className="sr-only">Analytics</h2>
         <BackHeader title="Missed more than once" onBack={back} />
-        <ul className="flex flex-col">
+        <ul className={ROW_CARD}>
           {repeats.map(r => (
             <QuestionRow key={r.questionId} question={examQuestions.get(r.questionId)!} trailing={<TryDots tries={r.tries} />} />
           ))}
@@ -329,165 +331,152 @@ function AnalyticsBody({
   const paceShown = gate.enough && pace
 
   return (
-      <div data-testid="analytics-overlay" className="flex flex-col gap-7">
-        <div className="flex flex-col gap-4">
-          <div className="flex items-center gap-3">
-            <ExamLogo examKey={examKey} size="sm" />
-            <h2 id={titleId} className="min-w-0 flex-1 text-xl font-bold">Analytics</h2>
-            <CloseButton onClose={onClose} />
-          </div>
-          {focus && (
-            <div className="mb-3 rounded-[18px] border-[1.5px] border-foreground p-[18px]">
-              <FocusQuestionCard
-                focus={focus}
-                question={examQuestions.get(focus.questionId)!}
-                onConcept={onConcept}
-                onStart={onClose}
-              />
-            </div>
-          )}
-          <div role="group" aria-label="Days" className="grid grid-cols-3 rounded-full border-[1.5px] border-border p-[3px]">
-            {ACCURACY_SPANS.map(s => (
-              <button
-                key={s}
-                type="button"
-                aria-pressed={s === span}
-                onClick={() => setSpan(s)}
-                className={cn(
-                  'h-9 rounded-full text-sm tabular-nums',
-                  s === span ? 'bg-foreground font-bold text-ground' : 'font-semibold',
-                )}
-              >
-                {s} days
-              </button>
-            ))}
-          </div>
+      <div data-testid="analytics-overlay" className="flex flex-col gap-6">
+        <div className="flex items-center gap-3">
+          <ExamLogo examKey={examKey} size="sm" />
+          <h2 id={titleId} className="min-w-0 flex-1 text-title font-bold leading-tight">Analytics</h2>
+          <CloseButton tonal onClose={onClose} />
         </div>
 
-        {answered === 0 || percent === null ? (
-          <p className="text-[17px]">No answers in these {span} days</p>
-        ) : (
-          <>
-            <section aria-label="How you're doing" data-testid="analytics-headline" className="flex flex-col gap-3">
-              <div className="flex flex-wrap items-baseline gap-x-2.5">
-                <span className="text-[54px] font-bold leading-none tracking-[-0.03em] tabular-nums">
-                  {gate.enough ? `${percent}%` : `${right} of ${answered}`}
-                </span>
-                <span className="text-lg font-medium">right</span>
-                {gate.enough && previousEnough && change !== null && change !== 0 && (
+        {focus && (
+          <div className={cn(OUTLINE_CARD, 'p-[18px]')}>
+            <FocusQuestionCard
+              focus={focus}
+              question={examQuestions.get(focus.questionId)!}
+              onConcept={onConcept}
+              onStart={onClose}
+            />
+          </div>
+        )}
+
+        <div className="flex flex-col gap-3">
+          <SegmentedControl
+            tray
+            size="sm"
+            label="Days"
+            value={String(span)}
+            onChange={v => setSpan(spanFromStored(v))}
+            options={ACCURACY_SPANS.map(s => ({ value: String(s), label: `${s} days` }))}
+            className="tabular-nums"
+          />
+
+          {answered === 0 || percent === null ? (
+            <p className={cn(OUTLINE_CARD, 'p-[18px] text-[17px]')}>No answers in these {span} days</p>
+          ) : (
+            <AnswersCard
+              key={span}
+              bars={bars}
+              right={right}
+              answered={answered}
+              percent={gate.enough ? percent : null}
+              change={gate.enough && previousEnough && change ? { points: change, span } : null}
+            >
+              {!gate.enough && (
+                <div data-testid="analytics-gate" className="flex flex-col gap-2.5 border-t border-border pt-4">
+                  <p className="text-[15px]">{plural(gate.more, 'more answer')} for percentages and pace</p>
                   <span
-                    role="img"
-                    aria-label={`${change > 0 ? 'Up' : 'Down'} ${plural(Math.abs(change), 'point')} on the ${span} days before`}
-                    className={cn('text-lg font-bold tabular-nums', change > 0 ? 'text-answer-correct' : 'text-answer-incorrect')}
+                    role="progressbar"
+                    aria-label="Answers towards the full view"
+                    aria-valuemin={0}
+                    aria-valuemax={ENOUGH_ANSWERS}
+                    aria-valuenow={answered}
+                    className="block h-1.5 overflow-hidden rounded-full bg-border"
                   >
-                    {change > 0 ? '▲' : '▼'}{Math.abs(change)}
+                    <span className="block h-full rounded-full bg-foreground" style={{ width: `${gate.percent}%` }} />
                   </span>
-                )}
-                {gate.enough && <span aria-hidden="true" className="ml-auto text-[15px] tabular-nums">{right}/{answered}</span>}
-              </div>
-              <AnswerMarks marks={marks} label={`${right} of ${answered} right, oldest first`} />
-            </section>
-
-            {!gate.enough && (
-              <div data-testid="analytics-gate" className="flex flex-col gap-2">
-                <p className="text-[15px]">{plural(gate.more, 'more answer')} for percentages and pace</p>
-                <span
-                  role="progressbar"
-                  aria-label="Answers towards the full view"
-                  aria-valuemin={0}
-                  aria-valuemax={ENOUGH_ANSWERS}
-                  aria-valuenow={answered}
-                  className="block h-1.5 overflow-hidden rounded-full bg-border"
-                >
-                  <span className="block h-full bg-foreground" style={{ width: `${gate.percent}%` }} />
-                </span>
-              </div>
-            )}
-
-            {sections.length > 0 && (
-              <section aria-labelledby="analytics-sections" className="flex flex-col">
-                <div className="flex items-baseline gap-2 pb-1">
-                  <h3 id="analytics-sections" className="min-w-0 flex-1 text-base font-semibold">By section</h3>
-                  <span className="text-[13px]">Share of the exam</span>
                 </div>
-                <ul className="flex flex-col">
-                  {sections.map(sec => (
-                    <li key={sec.name} className="border-t border-border first:border-t-0">
-                      <button
-                        type="button"
-                        onClick={() => setView({ kind: 'section', name: sec.name })}
-                        className="flex w-full flex-col gap-2.5 py-3.5 text-left"
-                      >
-                        <span className="flex w-full items-start gap-2">
-                          <span className="min-w-0 flex-1 text-[15px] font-semibold">
-                            {sec.name}
-                            {sec.startHere && (
-                              <span className="ml-2 inline-block whitespace-nowrap rounded-full border-[1.5px] border-foreground px-2 text-[13px] font-bold">
-                                Start here
-                              </span>
-                            )}
+              )}
+            </AnswersCard>
+          )}
+        </div>
+
+        {answered > 0 && sections.length > 0 && (
+          <section aria-labelledby="analytics-sections" className="flex flex-col gap-2.5">
+            <h3 id="analytics-sections" className="px-1 text-lg font-bold">By section</h3>
+            <ul className={ROW_CARD}>
+              {sections.map(sec => (
+                <li key={sec.name}>
+                  <button
+                    type="button"
+                    onClick={() => openView({ kind: 'section', name: sec.name })}
+                    className="flex w-full items-center gap-3 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <span className="flex min-w-0 flex-1 flex-col gap-2.5">
+                      <span className="flex items-baseline gap-3">
+                        <span className="min-w-0 flex-1 text-[17px] font-semibold leading-snug">{sec.name}</span>
+                        {sec.answered > 0 && (
+                          <span className="shrink-0 text-[17px] font-semibold tabular-nums">
+                            {gate.enough && sec.judged ? `${accuracyPercent(sec)}%` : `${sec.correct}/${sec.answered}`}
                           </span>
-                          {sec.weight && <span className="shrink-0 text-[15px] tabular-nums">{sec.weight}</span>}
-                          <ChevronRight aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
-                        </span>
-                        {sec.answered > 0 ? (
-                          <span className="flex w-full items-end gap-3">
-                            <span className="min-w-0 flex-1">
-                              <AnswerMarks marks={sec.marks} label={`${sec.correct} of ${sec.answered} right`} />
-                            </span>
-                            <span aria-hidden={!(gate.enough && sec.judged)} className="shrink-0 text-[15px] font-bold leading-4 tabular-nums">
-                              {gate.enough && sec.judged ? `${accuracyPercent(sec)}%` : `${sec.correct}/${sec.answered}`}
-                            </span>
-                          </span>
-                        ) : (
-                          <span role="img" aria-label="Not practiced" className="block h-4 w-4 rounded-full border-[1.5px] border-border" />
                         )}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
+                      </span>
+                      <RightBar
+                        correct={sec.correct}
+                        answered={sec.answered}
+                        label={sec.answered > 0 ? `${sec.correct} of ${sec.answered} right` : 'Not practiced'}
+                      />
+                      {(sec.weight || sec.startHere) && (
+                        <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] tabular-nums">
+                          {sec.weight && <span>{sec.weight} of the exam</span>}
+                          {sec.startHere && <span className="ml-auto font-bold">Start here</span>}
+                        </span>
+                      )}
+                    </span>
+                    <ChevronRight aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={2.5} />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
-            {paceShown && (
-              <section aria-labelledby="analytics-pace" className="flex flex-col gap-2">
-                <div className="flex items-baseline gap-2">
-                  <h3 id="analytics-pace" className="min-w-0 flex-1 text-base font-semibold">Pace</h3>
-                  <span className="text-[15px] font-semibold">{paceVerdict(pace.median, pace.allowed)}</span>
-                </div>
-                <span aria-hidden="true" className="relative block h-7">
-                  <span className="absolute inset-x-0 top-3 h-1.5 rounded-full bg-border" />
-                  <span className="absolute top-0.5 h-[26px] border-l-2 border-dashed border-foreground/50" style={{ left: `${pace.line.tick}%` }} />
-                  <span className="absolute top-1.5 h-[18px] w-1 -translate-x-1/2 rounded-full bg-foreground" style={{ left: `${pace.line.dot}%` }} />
+        {answered > 0 && paceShown && (
+          <section aria-labelledby="analytics-pace" className="flex flex-col gap-2.5">
+            <h3 id="analytics-pace" className="px-1 text-lg font-bold">Pace</h3>
+            <div className={ROW_CARD}>
+              <div className="flex flex-col gap-3 py-4">
+                <span className="text-title font-bold leading-none">{paceVerdict(pace.median, pace.allowed)}</span>
+                <span aria-hidden="true" className="relative block h-5">
+                  <span className="absolute inset-x-0 top-[7px] h-1.5 overflow-hidden rounded-full bg-border">
+                    <span className="block h-full rounded-full bg-foreground" style={{ width: `${pace.line.dot}%` }} />
+                  </span>
+                  {/* The exam's pace, ringed in the card's own fill so it reads on the bar and off it. */}
+                  <span
+                    className="absolute inset-y-0 w-[3px] -translate-x-1/2 rounded-full bg-foreground ring-2 ring-card"
+                    style={{ left: `${pace.line.tick}%` }}
+                  />
                 </span>
                 <p className="flex justify-between gap-3 text-[15px] tabular-nums">
                   <span>You <b>{clock(pace.median)}</b></span>
                   <span>Exam <b>{clock(pace.allowed)}</b> a {pace.per}</span>
                 </p>
-                {slowest.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => setView({ kind: 'slowest' })}
-                    className="flex min-h-[44px] items-center gap-1.5 self-start text-[15px] font-semibold"
-                  >
-                    Your {slowest.length === 1 ? 'slowest question' : `${slowest.length} slowest questions`}
-                    <ChevronRight aria-hidden="true" className="h-4 w-4" />
-                  </button>
-                )}
-              </section>
-            )}
-
-
-          </>
+              </div>
+              {slowest.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => openView({ kind: 'slowest' })}
+                  className="flex min-h-[52px] items-center gap-2 text-left text-[17px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <span className="min-w-0 flex-1">Your {slowest.length === 1 ? 'slowest question' : `${slowest.length} slowest questions`}</span>
+                  <ChevronRight aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={2.5} />
+                </button>
+              )}
+            </div>
+          </section>
         )}
 
         {(repeats.length > 0 || showWritten) && (
-          <ul className="flex flex-col">
+          <ListPanel>
             {repeats.length > 0 && (
-              <FootRow label="Missed more than once" value={plural(repeats.length, 'question')} onOpen={() => setView({ kind: 'repeats' })} />
+              <ListRow
+                icon
+                title="Missed more than once"
+                trailing={<span className="text-[15px] tabular-nums">{plural(repeats.length, 'question')}</span>}
+                onClick={() => openView({ kind: 'repeats' })}
+              />
             )}
-            {showWritten && <FootRow label="Written answers" onOpen={() => setView({ kind: 'written-all' })} />}
-          </ul>
+            {showWritten && <ListRow icon title="Written answers" onClick={() => openView({ kind: 'written-all' })} />}
+          </ListPanel>
         )}
       </div>
   )

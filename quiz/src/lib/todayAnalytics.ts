@@ -91,6 +91,65 @@ export function accuracyColumns(
   return scaleColumns(bucketTallies(dailyColumns(trend, today), max), height, gap)
 }
 
+/** One bar of the answers chart: a day, or the few days pooled into it. */
+export interface ChartBar extends Tally {
+  /** First and last day it covers (YYYY-MM-DD); the same for a single day. */
+  from: string
+  to: string
+}
+
+/**
+ * The span's answers as bars, oldest first, the last ending today. Counted
+ * from the rows the headline counts, so the bars always add up to it.
+ */
+export function chartBars(
+  rows: readonly Pick<AnswerRow, 'is_correct' | 'answered_at'>[],
+  span: AccuracySpan,
+  today: string,
+  max = MAX_CHART_COLUMNS,
+): ChartBar[] {
+  const byDay = new Map<string, Tally>()
+  for (const r of rows) {
+    const day = localDayKey(new Date(r.answered_at))
+    const t = byDay.get(day) ?? { answered: 0, correct: 0 }
+    t.answered += 1
+    if (r.is_correct) t.correct += 1
+    byDay.set(day, t)
+  }
+  const size = Math.max(1, Math.ceil(span / max))
+  const bars: ChartBar[] = []
+  for (let ago = 0; ago < span; ago += size) {
+    const bar: ChartBar = { from: '', to: '', answered: 0, correct: 0 }
+    for (let i = ago; i < Math.min(span, ago + size); i++) {
+      const d = new Date(`${today}T12:00:00`)
+      d.setDate(d.getDate() - i)
+      const day = localDayKey(d)
+      if (!bar.to) bar.to = day
+      bar.from = day
+      bar.answered += byDay.get(day)?.answered ?? 0
+      bar.correct += byDay.get(day)?.correct ?? 0
+    }
+    bars.unshift(bar)
+  }
+  return bars
+}
+
+/** The bar with answers nearest to `index`: where a finger between two bars lands. Null with no answers. */
+export function nearestBar(bars: readonly Tally[], index: number): number | null {
+  let best: number | null = null
+  bars.forEach((b, i) => {
+    if (b.answered > 0 && (best === null || Math.abs(i - index) < Math.abs(best - index))) best = i
+  })
+  return best
+}
+
+/** Days as the chart names them: "Tue, Nov 24" for one, "Nov 22 – Nov 24" for several. */
+export function daysLabel(from: string, to: string): string {
+  const at = (day: string, options: Intl.DateTimeFormatOptions) => new Date(`${day}T12:00:00`).toLocaleDateString('en-US', options)
+  if (from === to) return at(from, { weekday: 'short', month: 'short', day: 'numeric' })
+  return `${at(from, { month: 'short', day: 'numeric' })} – ${at(to, { month: 'short', day: 'numeric' })}`
+}
+
 /** A 7-day chart's label under a column: "Today", else the weekday ("Tue"). */
 export function chartDayLabel(day: string, today: string): string {
   if (day === today) return 'Today'

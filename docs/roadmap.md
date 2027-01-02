@@ -1167,6 +1167,8 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   and Practice the weakest); *Missed more than once* lists questions still missed after two
   misses; the pace opens the slowest questions; a section not practised offers Start, and a thin
   row says how many more answers it needs instead of a dash. Flows in `e2e/accuracy.spec.ts`.
+  **Redrawn 2027-01-02** (`redesign-spec.md` §4.5): filled cards on the grey ground, a sliding
+  switch for the days, and a bar a day, read by sliding along it, in place of a dot an answer.
 - **L19: the Analytics section, what comes next (proposed 2026-11-03).** Ideas from the Analytics
   review not yet built, roughly in value order; the first six need no new storage.
   1. ~~**Stubborn questions**~~ — built 2026-11-29 as *Missed more than once*, with the rest of

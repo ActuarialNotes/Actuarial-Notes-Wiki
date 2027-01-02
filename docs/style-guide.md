@@ -688,6 +688,10 @@ Option:    h-9 (sm) / h-10 (md) rounded-full, words at rest     role="radio" + a
 Selected:  bg-pick text-pick-foreground font-semibold
 ```
 
+`tray` is the other shape: a grey track with a raised thumb that slides to the choice, every
+option the same width. Use it for a switch over the figures below it (Analytics' days), where a
+solid pick would outweigh them.
+
 Two rules the component enforces for you:
 
 - **The selected option is the pick, never `bg-primary`** (§7.0). Outside an exam the pick

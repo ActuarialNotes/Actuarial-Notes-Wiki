@@ -52,6 +52,12 @@ interface SegmentedControlProps<T extends string> {
    * in space beside a long one that nearly fills its segment.
    */
   fit?: boolean
+  /**
+   * A grey track with a raised thumb that slides to the choice, every option
+   * the same width: for a switch over the figures below it (Analytics' days),
+   * where a solid pick would outweigh them.
+   */
+  tray?: boolean
   /** A cue in place of `select` for picking an option (docs/sound-design.md). */
   sound?: SoundEvent
   className?: string
@@ -73,6 +79,7 @@ export function SegmentedControl<T extends string>({
   size = 'md',
   pill = false,
   fit = false,
+  tray = false,
   sound,
   className,
 }: SegmentedControlProps<T>) {
@@ -109,10 +116,21 @@ export function SegmentedControl<T extends string>({
       className={cn(
         // Ink (style guide §7.0): no tray — the options are words, and the
         // chosen one goes solid in the pick.
-        'flex items-center gap-1',
+        'flex items-center',
+        tray ? 'relative rounded-full bg-foreground/[0.07] p-[3px] dark:bg-foreground/[0.14]' : 'gap-1',
         className,
       )}
     >
+      {tray && (
+        <span
+          aria-hidden="true"
+          className="absolute inset-y-[3px] left-[3px] rounded-full bg-card shadow-[0_1px_4px_rgba(0,0,0,0.18)] transition-transform duration-300 ease-out motion-reduce:transition-none dark:bg-foreground/25"
+          style={{
+            width: `calc((100% - 6px) / ${options.length})`,
+            transform: `translateX(${100 * Math.max(0, options.findIndex(o => o.value === value))}%)`,
+          }}
+        />
+      )}
       {options.map(option => {
         const isActive = option.value === value
         return (
@@ -129,7 +147,7 @@ export function SegmentedControl<T extends string>({
             // the group. This is the standard radiogroup interaction.
             tabIndex={isActive ? 0 : -1}
             onClick={() => onChange(option.value)}
-            style={{ flex: fit ? 'none' : (option.flex ?? 1) }}
+            style={{ flex: fit ? 'none' : (tray ? 1 : option.flex ?? 1) }}
             className={cn(
               'flex min-w-0 items-center justify-center gap-1.5 text-sm font-medium transition-colors',
               'rounded-full',
@@ -137,7 +155,9 @@ export function SegmentedControl<T extends string>({
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background',
               'disabled:pointer-events-none disabled:opacity-40',
               SIZES[size],
-              isActive
+              tray
+                ? cn('relative text-foreground', isActive && 'font-semibold')
+                : isActive
                 ? 'bg-pick font-semibold text-pick-foreground'
                 : 'text-muted-foreground hover:bg-muted hover:text-foreground',
             )}

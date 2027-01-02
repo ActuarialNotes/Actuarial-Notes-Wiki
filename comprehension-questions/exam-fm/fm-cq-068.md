@@ -10,6 +10,18 @@ wiki_link:
   - Concepts/Nominal+Interest+Rate+Convertible+m-thly
 answer: "A"
 points: 1
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:9ef79223d45d3e605c56beb2aec06d94fd519f569c56a7d1e11603ee7b513371
+  sources:
+    - "Cudina, Even More on The Growth of Money (University of Texas at Austin lecture slides), limit of i(m) is the force of interest and i > i(m) > force > d(m) > d, PDF p.32, sha256:6591eba4d7ede26042c195a62720c4cfcc23bf86b8cc92bb452bec92601277da — https://web.ma.utexas.edu/users/mcudina/Sections1_10to12.pdf"
+    - "Cudina, Even More on The Growth of Money (University of Texas at Austin lecture slides), i(m) = m[(1+i)^(1/m) - 1], PDF p.9, sha256:6591eba4d7ede26042c195a62720c4cfcc23bf86b8cc92bb452bec92601277da — https://web.ma.utexas.edu/users/mcudina/Sections1_10to12.pdf"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-068.md
 ---
 
 The effective annual rate is fixed at 6%. What happens to the equivalent nominal rate $i^{(m)}$ as $m$ rises from 2 to 12 and beyond?

@@ -10,6 +10,17 @@ wiki_link:
   - Concepts/Geometric+Progression
 answer: "A"
 points: 1
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:13f54240b5bb0696526fef022c68f3deb5b77b0d8376a40517e088ba50beee66
+  sources:
+    - "OpenStax College Algebra 2e, §9.3, definition of a geometric sequence, sha256:6289b43dbf9ce0deb7dd65c7e7b324196205ea8ea96e1ed390ed5f2adc360554 — https://openstax.org/books/college-algebra-2e/pages/9-3-geometric-sequences"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-130.md
 ---
 
 Which sequence is a geometric progression?

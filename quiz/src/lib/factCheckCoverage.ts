@@ -12,7 +12,7 @@
 
 import type { VerificationStatus } from './verification'
 
-export type CoverageKind = 'questions' | 'concepts' | 'resources' | 'exams' | 'assumptions'
+export type CoverageKind = 'questions' | 'comprehension' | 'concepts' | 'resources' | 'exams' | 'assumptions'
 
 /** A table's three columns of status. */
 export type CoverageColumn = 'checked' | 'recheck' | 'unchecked'
@@ -29,6 +29,7 @@ export interface CoverageRow {
 /** The rows in the order the table draws them. */
 export const COVERAGE_KINDS: readonly { kind: CoverageKind; label: string }[] = [
   { kind: 'questions', label: 'Questions' },
+  { kind: 'comprehension', label: 'Comprehension questions' },
   { kind: 'concepts', label: 'Concept pages' },
   { kind: 'resources', label: 'Resource pages' },
   { kind: 'exams', label: 'Exam pages' },
@@ -49,6 +50,7 @@ export function coverageColumn(status: VerificationStatus): CoverageColumn {
 /** The kind of content a vault path holds, or null for a file that isn't content. */
 export function coverageKind(repoPath: string): CoverageKind | null {
   if (repoPath.startsWith('questions/')) return 'questions'
+  if (repoPath.startsWith('comprehension-questions/')) return 'comprehension'
   if (repoPath.startsWith('Concepts/')) return 'concepts'
   if (repoPath.startsWith('Resources/')) return 'resources'
   if (repoPath.startsWith('Assumptions/')) return 'assumptions'

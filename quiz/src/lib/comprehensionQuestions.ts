@@ -10,9 +10,16 @@
 // others until it is answered right, so a check always ends with the page read.
 
 import type { Question } from './parser'
+import { hasCriticalFinding } from './verification'
 
-/** A concept's questions, in id order (what it is, how it works, what it is not). */
-export async function loadComprehensionQuestions(concept: string): Promise<Question[]> {
+/** A question of a check, and the vault file it is written in, for its fact-check record. */
+export type CheckQuestion = Question & { path: string }
+
+/**
+ * A concept's questions, in id order (what it is, how it works, what it is not).
+ * One with an open critical finding is left out, as it is from a quiz.
+ */
+export async function loadComprehensionQuestions(concept: string): Promise<CheckQuestion[]> {
   const key = concept.toLowerCase()
   const { index, loaders } = await import('virtual:comprehension-questions')
   const folder = index[key]
@@ -21,7 +28,8 @@ export async function loadComprehensionQuestions(concept: string): Promise<Quest
   const [{ default: files }, { parseQuestion }] = await Promise.all([load(), import('./questionParser')])
   return (files[key] ?? [])
     .map(raw => parseQuestion(raw))
-    .filter((q): q is Question => q !== null && q.type === 'multiple-choice' && q.options.length > 1)
+    .filter((q): q is Question => q !== null && q.type === 'multiple-choice' && q.options.length > 1 && !hasCriticalFinding(q.verification))
+    .map(q => ({ ...q, path: `comprehension-questions/${folder}/${q.id}.md` }))
     .sort((a, b) => a.id.localeCompare(b.id))
 }
 

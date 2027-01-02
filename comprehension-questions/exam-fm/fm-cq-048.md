@@ -10,6 +10,17 @@ wiki_link:
   - Concepts/Real+Rate+of+Interest
 answer: "A"
 points: 1
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:01b7e14816ec8182ed7472492f2e21cf4f228d0a67a354a7e7118a4c5775dd01
+  sources:
+    - "Federal Reserve Bank of St. Louis, FRED Blog, Constructing ex ante real interest rates (19 May 2022), exact formula and approximation, sha256:a63480608588e25d7723441c49449435ea071054165283094af9971cefe6c29b — https://fred.stlouisfed.org/blog/2022/05/constructing-ex-ante-real-interest-rates-on-fred/"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-048.md
 ---
 
 The rate of interest is 8% and inflation is 3%, so subtracting gives 5%. How does the exact real rate compare with 5%?

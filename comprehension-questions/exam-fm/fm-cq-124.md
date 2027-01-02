@@ -10,6 +10,18 @@ wiki_link:
   - Concepts/Non-level+Annuities
 answer: "D"
 points: 1
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:957669388868133f3d1fb7bb26748ad43f624a0f58e1e13d636f6c3471a6acb9
+  sources:
+    - "Hartman, Theory of Interest Lecture 2: Equations of Value and Yield Rates (Brigham Young University), net present value as a sum of discounted cash flows, slide 12, sha256:a7b119088fd01ca00a8f684539d89c334ac8252a495b0e318f3c9443d118fadc — https://hartman.byu.edu/docs/274Files/Stat274_Lecture2.pdf"
+    - "Hartman, Theory of Interest Lecture 3: Annuities (Brigham Young University), other non-level annuities, slide 60, sha256:a1dd8de2e2620e96606c71bfd18bda5137526131344366e6d330e63da536f67a — https://hartman.byu.edu/docs/274Files/Stat274_Lecture3.pdf"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-124.md
 ---
 
 Payments of \$500, \$200 and \$800 fall at the ends of years 1, 2 and 3 and follow no pattern. How can their present value be found?

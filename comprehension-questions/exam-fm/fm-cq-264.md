@@ -10,6 +10,18 @@ wiki_link:
   - Concepts/Redington+Immunization
 answer: "D"
 points: 1
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:19e2f133ef2ed2491479cf93763d2e0f75d38026c1bfa4b7849779bc2c2bfcd2
+  sources:
+    - "SOA Exam FM Sample Solutions (rev. Dec 2026), Q 333, PDF p.88 (true for small parallel changes only), sha256:076a1d2dc907b35831c761e49bd4f2541cbaa513f63ad9e635c68c70aec195f5 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
+    - "SOA Exam FM Sample Questions (rev. Dec 2026), Q 333, PDF p.142; Q 432, statement (E), PDF p.183, sha256:801a89ce4fa585441c6476f07a7edbbe67f2efaea049321ba1c636d51666065b — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-questions.pdf"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-264.md
 ---
 
 A Redington-immunized position meets a large, immediate change in the rate. What does the strategy guarantee about the surplus?

@@ -42,7 +42,9 @@ paths:
   per exam folder behind an index of concepts). A check moves no level and records nothing but
   the read mark, which is only ever added: kept in the browser and, signed in, in
   `user_read_concepts` (`lib/readConceptSync.ts`, a union with the server at sign-in, mounted with
-  the flashcard sync). A concept with no questions draws nothing. `e2e/comprehension-check.spec.ts`.
+  the flashcard sync). A concept with no questions draws nothing. The questions are under Fact
+  Check (`docs/verification.md`): an answered one carries its badge, and one with an open critical
+  finding is left out of the check. `e2e/comprehension-check.spec.ts`.
 
 - `syllabusChapters.ts` — the syllabus's **chapters**: which learning objective each stop of
   an exam page's walk belongs to, read off the page's `[!example]` callouts

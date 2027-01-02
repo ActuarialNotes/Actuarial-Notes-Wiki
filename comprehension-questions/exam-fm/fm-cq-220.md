@@ -10,6 +10,17 @@ wiki_link:
   - Concepts/Reinvestment+of+Coupons
 answer: "B"
 points: 1
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:198c6a298e13ee80117f44b035464d3c8da3f8900b1487f332cb43a4513b4f0b
+  sources:
+    - "SOA Exam FM Sample Solutions (rev. Dec 2026), Q 427, PDF p.111 (coupons accumulated at 5.70%, plus the 7,500 redemption value), sha256:076a1d2dc907b35831c761e49bd4f2541cbaa513f63ad9e635c68c70aec195f5 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-220.md
 ---
 
 An investor holds a bond to redemption and invests each coupon, as it is paid, at a rate $j$. What does the investor have at redemption?

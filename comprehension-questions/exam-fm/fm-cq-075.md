@@ -10,6 +10,18 @@ wiki_link:
   - Concepts/Nominal+Discount+Rate+Convertible+m-thly
 answer: "D"
 points: 1
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:22775ac97517a6e09f854fb906ed79230ea0c7459d6671cb723e8860dc70efb2
+  sources:
+    - "Cudina, Even More on The Growth of Money (University of Texas at Austin lecture slides), i > i(m) > d(m) > d for i > 0 and m > 1, PDF p.26, sha256:6591eba4d7ede26042c195a62720c4cfcc23bf86b8cc92bb452bec92601277da — https://web.ma.utexas.edu/users/mcudina/Sections1_10to12.pdf"
+    - "Cudina, Even More on The Growth of Money (University of Texas at Austin lecture slides), force of interest added to the ordering, PDF p.32, sha256:6591eba4d7ede26042c195a62720c4cfcc23bf86b8cc92bb452bec92601277da — https://web.ma.utexas.edu/users/mcudina/Sections1_10to12.pdf"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-075.md
 ---
 
 For one effective annual rate above zero, how does $d^{(12)}$ compare with $i^{(12)}$?

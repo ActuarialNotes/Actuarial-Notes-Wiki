@@ -10,6 +10,18 @@ wiki_link:
   - Concepts/Amortization+of+Premium
 answer: "B"
 points: 1
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:e0cf91ee14e699f334b6862a1dfabb931144be8906cffa8fdc8c1cad4918547d
+  sources:
+    - "Hartman, Stat 274 Theory of Interest, Lecture 5: Bonds (Brigham Young University), book value, BV0 = P and BVn = C, PDF p.14, sha256:de2549f317b673627e1aa6c895eabab46ef789bc91143118baf814b2706ffbfa — https://hartman.byu.edu/docs/274Files/Stat274_Lecture5.pdf"
+    - "Hartman, Stat 274 Theory of Interest, Lecture 5: Bonds (Brigham Young University), bond amortization, PDF p.16, sha256:de2549f317b673627e1aa6c895eabab46ef789bc91143118baf814b2706ffbfa — https://hartman.byu.edu/docs/274Files/Stat274_Lecture5.pdf"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-184.md
 ---
 
 A bond is bought for more than its redemption value. What happens to its book value at each coupon?

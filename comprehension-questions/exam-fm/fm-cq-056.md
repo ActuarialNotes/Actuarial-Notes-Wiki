@@ -10,6 +10,18 @@ wiki_link:
   - Concepts/Fund+Accumulation
 answer: "B"
 points: 1
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:17acd8a41d51afe71276959a69b267f4eebec0f1b6f40807cbfa1d6995a32835
+  sources:
+    - "SOA Exam FM Sample Questions, Q403, PDF p.171, sha256:801a89ce4fa585441c6476f07a7edbbe67f2efaea049321ba1c636d51666065b — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-questions.pdf"
+    - "SOA Exam FM Sample Solutions, Q403, PDF p.106, sha256:076a1d2dc907b35831c761e49bd4f2541cbaa513f63ad9e635c68c70aec195f5 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-056.md
 ---
 
 A deposit of \$1,000 earns 5% a year, and the fund pays the interest out at the end of each year. How much interest does it pay at the end of year 3?

@@ -10,6 +10,19 @@ wiki_link:
   - Concepts/Interest
 answer: "C"
 points: 1
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:1cbce12f84ea94d2b58984f01c19a0ac0a2aae57521e726d82a1ac9149d7b5d5
+  sources:
+    - "SOA Exam FM Sample Questions (rev. Aug 2026), Q 343, interest-only loan, questions PDF p.145, sha256:801a89ce4fa585441c6476f07a7edbbe67f2efaea049321ba1c636d51666065b — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-questions.pdf"
+    - "SOA Exam FM Sample Solutions (rev. Aug 2026), Q 125, balance unchanged while payments equal the interest, solutions PDF p.35, sha256:076a1d2dc907b35831c761e49bd4f2541cbaa513f63ad9e635c68c70aec195f5 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
+    - "Hartman, Theory of Interest Lecture 4: Loans (Brigham Young University), amortization schedule, slide 8, sha256:02c6d2aa2a893b8ae34152d5f06847c32f0f2db6fcb2f98bddca9e5c1b988369 — https://hartman.byu.edu/docs/274Files/Stat274_Lecture4.pdf"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-141.md
 ---
 
 Two \$20,000 loans charge the same rate. The first pays only interest each period and repays the principal at the end, and the second is repaid by level payments. How does the interest paid each period behave?

@@ -19,6 +19,7 @@ test.describe('comprehension check', () => {
     await question.locator('[data-option="A"]').click()
     await expect(check.getByText('Incorrect. The answer is C.')).toBeVisible()
     await expect(check.getByText('Why not the others')).toBeVisible()
+    await expect(check.getByRole('button', { name: /^Fact check:/ })).toBeVisible()
     await check.getByTestId('comprehension-next').click()
 
     // The other two, right; then the missed one again.

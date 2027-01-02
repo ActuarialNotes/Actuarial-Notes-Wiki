@@ -10,6 +10,18 @@ wiki_link:
   - Concepts/Redemption+Value
 answer: "D"
 points: 1
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:86164175f802530dd17128de138085acbff799d943349534478ee9e8d14bec47
+  sources:
+    - "Hartman, Stat 274 Theory of Interest, Lecture 5: Bonds (Brigham Young University), definitions of bond terms, PDF p.3, sha256:de2549f317b673627e1aa6c895eabab46ef789bc91143118baf814b2706ffbfa — https://hartman.byu.edu/docs/274Files/Stat274_Lecture5.pdf"
+    - "Business and Financial Mathematics (eCampusOntario), 7.1 Bond Terminology, Redemption Value and Maturity Date entries, sha256:1884d4f6f12f71438703a746a786426ff10f191028fe6118d293a7da3376de9a — https://ecampusontario.pressbooks.pub/businessfinancialmath/chapter/7-1-bond-terminology/"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-190.md
 ---
 
 A bond with face value 1,000 pays coupons of 30 and is redeemed at 1,050. Which amount is paid once, on the redemption date, in addition to the final coupon?

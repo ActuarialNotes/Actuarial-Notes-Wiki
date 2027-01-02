@@ -10,6 +10,18 @@ wiki_link:
   - Concepts/Payment+Amount
 answer: "C"
 points: 1
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:93c53910e8ecf73447e4ff3d02ee9a14beabb19feef37e38c3ba2dbbc62fecc7
+  sources:
+    - "Hartman, Theory of Interest Lecture 4: Loans (Brigham Young University), interest and principal in payment k, slide 9, sha256:02c6d2aa2a893b8ae34152d5f06847c32f0f2db6fcb2f98bddca9e5c1b988369 — https://hartman.byu.edu/docs/274Files/Stat274_Lecture4.pdf"
+    - "SOA Exam FM Sample Solutions (rev. Aug 2026), Q 33, principal repayments form a geometric sequence, solutions PDF p.11, sha256:076a1d2dc907b35831c761e49bd4f2541cbaa513f63ad9e635c68c70aec195f5 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-116.md
 ---
 
 In a level-payment loan at 5% per period, one payment repays \$100 of principal. How much principal does the next payment repay?

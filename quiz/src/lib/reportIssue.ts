@@ -119,9 +119,9 @@ export const REPORT_CATEGORIES: readonly ReportCategoryOption[] = [
   },
 ]
 
-/** Is this vault path a question-bank file (as opposed to a concept, resource or exam page)? */
+/** Is this vault path a question, in the bank or a Comprehension Check (as opposed to a concept, resource or exam page)? */
 export function isQuestionPath(contentPath: string): boolean {
-  return contentPath.replace(/^\.?\//, '').startsWith('questions/')
+  return /^(?:comprehension-)?questions\//.test(contentPath.replace(/^\.?\//, ''))
 }
 
 /** The categories offered for one piece of content. */

@@ -38,7 +38,7 @@ export function reportPageName(contentPath: string): string {
   const path = contentPath.replace(/^\.?\//, '')
   const file = path.split('/').pop()?.replace(/\.md$/, '') ?? path
   if (isQuestionPath(path)) {
-    const bank = path.match(/^questions\/exam-([^/]+)\//)?.[1]
+    const bank = path.match(/^(?:comprehension-)?questions\/exam-([^/]+)\//)?.[1]
     return bank ? `Exam ${bank.toUpperCase()} · ${file}` : file
   }
   return file
@@ -48,7 +48,8 @@ export function reportPageName(contentPath: string): string {
 export function reportPageLink(contentPath: string): string {
   const path = contentPath.replace(/^\.?\//, '')
   const file = path.split('/').pop()?.replace(/\.md$/, '') ?? path
-  if (isQuestionPath(path)) return `/wiki/question/${encodeURIComponent(file)}`
+  // A comprehension question has no page of its own, and its path doesn't name its concept.
+  if (path.startsWith('questions/')) return `/wiki/question/${encodeURIComponent(file)}`
   const ref = pathToEntryRef(path)
   return ref ? wikiRoute(ref) : `/search?q=${encodeURIComponent(file)}`
 }

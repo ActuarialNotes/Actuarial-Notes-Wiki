@@ -10,6 +10,17 @@ wiki_link:
   - Concepts/Macaulay+Duration
 answer: "B"
 points: 1
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:e8a34991da912da6325343c23f1d6019a6670ea23733f32e1d75b038f88d83ec
+  sources:
+    - "Hartman, Brigham Young University, Stat 274 Theory of Interest, Lecture 6, durations of common cash flows, p.20 (higher coupons mean lower duration), sha256:86520846eb3d579b9ea44776d458b03137e0df8f1ef478d99eb6b87b16218bbf — https://hartman.byu.edu/docs/274Files/Stat274_Lecture6.pdf"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-243.md
 ---
 
 Two bonds have the same term and the same yield, and one pays a higher coupon rate. How do their Macaulay durations compare?

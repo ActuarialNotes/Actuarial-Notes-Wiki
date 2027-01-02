@@ -10,6 +10,18 @@ wiki_link:
   - Concepts/Convertible+m-thly
 answer: "B"
 points: 1
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:1fc5e55f3626f3917f00a31d0f40ec7cfdb2cf4fbaba63486bccbf1a001fd9f7
+  sources:
+    - "SOA Exam FM Sample Solutions, Q15, PDF p.7, sha256:076a1d2dc907b35831c761e49bd4f2541cbaa513f63ad9e635c68c70aec195f5 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
+    - "STAT 3820 lecture notes, Chapter 1 Theory of Interest (Hong Kong Baptist University), §1.7, p.26, sha256:ead9a83aa0e1a2e750636a3df944e55517263d65e62650ba5551b76fee7f4054 — https://www.math.hkbu.edu.hk/~hpeng/stat3820/Chapter_1.pdf"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-036.md
 ---
 
 The rate per conversion period is 3% per half-year, and payments are monthly. Which equation gives the effective rate $j$ per month?

@@ -43,6 +43,8 @@ describe('the comprehension questions', () => {
   it('loads a concept’s three in id order, whatever its case', async () => {
     const qs = await loadComprehensionQuestions('discount factor')
     expect(qs.map(q => q.id)).toEqual(['fm-cq-001', 'fm-cq-002', 'fm-cq-003'])
+    expect(qs[0].path).toBe('comprehension-questions/exam-fm/fm-cq-001.md')
+    expect(qs[0].verification).toBeDefined()
     expect(await loadComprehensionQuestions('No Such Concept')).toEqual([])
   })
 

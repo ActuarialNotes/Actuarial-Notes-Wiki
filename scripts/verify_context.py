@@ -116,6 +116,11 @@ def linked_concepts(rel: str, text: str) -> list[str]:
 BATCH_SUFFIX_RE = re.compile(r"^(.*?)[-_]?(?:q)?\d+$", re.IGNORECASE)
 
 
+def _topic(path: Path) -> str | None:
+    fm_text, _body = V.split_frontmatter(path.read_text(encoding="utf-8"))
+    return _fm_scalar(fm_text or "", "topic")
+
+
 def sibling_questions(rel: str, limit: int) -> list[str]:
     """Other questions imported from the same paper.
 
@@ -124,8 +129,13 @@ def sibling_questions(rel: str, limit: int) -> list[str]:
     mistranscribed across the batch, so the whole batch is worth having in view.
     """
     path = REPO_ROOT / rel
-    if not rel.startswith("questions/") or not path.is_file():
+    if not V.is_question_file(rel) or not path.is_file():
         return []
+    if rel.startswith("comprehension-questions/"):
+        # A concept's three are written together and asked together.
+        topic = _topic(path)
+        return [V.rel_path(p) for p in sorted(path.parent.glob("*.md"))
+                if p != path and _topic(p) == topic][:limit]
     match = BATCH_SUFFIX_RE.match(path.stem)
     if not match or not match.group(1):
         return []
@@ -272,7 +282,9 @@ def build(rel: str, max_concepts: int, max_siblings: int) -> Context:
         ctx.attachments.append(Attachment(
             path=sibling,
             role="sibling",
-            note="imported in the same batch — transcription errors cluster",
+            note="asked with this one in the same check — no stem may give away another's answer"
+            if rel.startswith("comprehension-questions/")
+            else "imported in the same batch — transcription errors cluster",
             text=(REPO_ROOT / sibling).read_text(encoding="utf-8"),
         ))
 

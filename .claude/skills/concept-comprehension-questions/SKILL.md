@@ -113,7 +113,8 @@ The present value of a payment $C$ due at time $t$ is $C\,v^t$ with $v = \frac{1
   it works*, *what it is not*.
 - `wiki_link` is the concept alone, so a right answer counts for that concept and no other.
 - `difficulty: easy`, `points: 1`, `type: multiple-choice`, four options **A–D**.
-- No `year`, `session`, `tags` or `verification:`. The folder is outside Fact Check for now.
+- No `year`, `session` or `tags`. Don't write a `verification:` block by hand:
+  `python3 scripts/verify_check.py --sync` adds it, as *Not fact checked*.
 
 Options:
 
@@ -159,8 +160,9 @@ options and answer from the page; check no stem gives away another's key.
 
 ### 5. Hand over
 
-The questions are AI-written and carry no fact check: the maintainer reviews them before they
-are published. Say per
+Run `python3 scripts/verify_check.py --sync`, then say the questions are AI-written and not fact
+checked until the `validate` agent has checked them against the sources their concept pages cite
+(`docs/verification.md`). The maintainer reviews them before they are published. Say per
 exam how many were written, which concepts got fewer than three and why, and any concept page
 that read as wrong or contradicted itself (a finding for the page, not a question written
 around it).

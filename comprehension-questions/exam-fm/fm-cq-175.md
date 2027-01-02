@@ -10,6 +10,17 @@ wiki_link:
   - Concepts/Bond+Price
 answer: "A"
 points: 1
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:f8ac1794d516de1e90f586f58c9ea510ad5af71e59ca2bb0431bbb1ed8b92873
+  sources:
+    - "Hartman, Stat 274 Theory of Interest, Lecture 5: Bonds (Brigham Young University), price formula and its definition, PDF p.5, sha256:de2549f317b673627e1aa6c895eabab46ef789bc91143118baf814b2706ffbfa — https://hartman.byu.edu/docs/274Files/Stat274_Lecture5.pdf"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-175.md
 ---
 
 A bond will pay coupons and then a redemption value. What is its price at a given yield rate?

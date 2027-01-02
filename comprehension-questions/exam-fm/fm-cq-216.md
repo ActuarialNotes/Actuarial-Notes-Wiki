@@ -10,6 +10,17 @@ wiki_link:
   - Concepts/Call+Price
 answer: "B"
 points: 1
+verification:
+  status: verified
+  confidence: high
+  last_checked: 2027-01-02
+  last_checked_by: agent:validate-v1
+  content_hash: sha256:598878f612cce5537ea378404d80bf0af33be00b0ffd033b47e3467754189c87
+  sources:
+    - "SOA Exam FM Sample Solutions, Q139, PDF p.38, sha256:076a1d2dc907b35831c761e49bd4f2541cbaa513f63ad9e635c68c70aec195f5 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
+  open_findings: 0
+  open_critical: 0
+  log: .verify/comprehension-questions/exam-fm/fm-cq-216.md
 ---
 
 A bond is priced by assuming a call in 3 years, but it is called after 1 year for a different amount. How is the yield the investor earned found?

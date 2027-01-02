@@ -50,7 +50,7 @@ model may simply have made the same mistake the transcriber did.
 ## The `verification:` block
 
 Lives as the last key of the frontmatter of every file under `questions/`,
-`Concepts/`, `Resources/`, and every root-level `Exam *.md`.
+`comprehension-questions/`, `Concepts/`, `Resources/`, and every root-level `Exam *.md`.
 
 ```yaml
 verification:
@@ -279,6 +279,11 @@ turns the marks off.
   asked twice, so they answer in the same place. The row opens the same
   `FactCheckDialog`, which binds Esc itself — the info sheet hands the key over
   while the record is up, so one Esc closes one thing.
+- **Comprehension questions** (`comprehension-questions/`, since 2027-01-02): the badge sits beside
+  *Next* once a question in the Comprehension Check is answered
+  (`components/learn/ComprehensionCheck.tsx`). They are written from a concept's page, so each is
+  checked with the sources that page cites, never against the page itself (rank 4). One with an
+  open critical finding is left out of the check, and the other questions still mark the page read.
 - **Exam pages** — the **Fact Check** item of the exam's action menu, which the
   study guide's title opens (`pages/wiki/WikiExam.tsx` → `ConceptActionMenu`, its
   exam form). An exam page's syllabus is transcribed from the examining body's, so

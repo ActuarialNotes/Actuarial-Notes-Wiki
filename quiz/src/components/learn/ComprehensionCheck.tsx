@@ -8,12 +8,13 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { MarkdownText } from '@/components/MarkdownText'
+import { FactCheckBadge } from '@/components/FactCheckBadge'
 import { Button } from '@/components/ui/button'
 import { OUTLINE_CARD } from '@/components/ui/OutlineCard'
 import { ReadTick } from '@/components/learn/ReadMark'
 import { useIsRead, useReadConcepts } from '@/hooks/useReadConcepts'
 import {
-  advanceCheck, answerCheck, checkDone, isLastAnswer, loadComprehensionQuestions, startCheck, type CheckState,
+  advanceCheck, answerCheck, checkDone, isLastAnswer, loadComprehensionQuestions, startCheck, type CheckQuestion, type CheckState,
 } from '@/lib/comprehensionQuestions'
 import { ANSWER_EDGE, ANSWER_FILL, ANSWER_TEXT } from '@/lib/answerState'
 import type { Question } from '@/lib/parser'
@@ -39,7 +40,7 @@ function Dots({ questions, state }: { questions: readonly Question[]; state: Che
 function QuestionStep({
   question, state, again, last, onAnswer, onNext,
 }: {
-  question: Question
+  question: CheckQuestion
   state: CheckState
   /** The reader missed it earlier and it has come round again. */
   again: boolean
@@ -89,9 +90,12 @@ function QuestionStep({
             {correct ? 'Correct' : `Incorrect. The answer is ${question.answer}.`}
           </p>
           <MarkdownText className="mt-2 text-[15px] leading-relaxed [&_li]:mt-1 [&_p+p]:mt-3 [&_ul]:mt-1.5 [&_ul]:list-disc [&_ul]:pl-5">{question.explanation}</MarkdownText>
-          <Button ref={nextRef} variant="edge" className="mt-4" onClick={onNext} data-testid="comprehension-next">
-            {last ? 'Finish' : 'Next'}
-          </Button>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <Button ref={nextRef} variant="edge" onClick={onNext} data-testid="comprehension-next">
+              {last ? 'Finish' : 'Next'}
+            </Button>
+            <FactCheckBadge verification={question.verification} contentPath={question.path} contentName={question.id} undated />
+          </div>
         </div>
       )}
     </div>
@@ -99,7 +103,7 @@ function QuestionStep({
 }
 
 export function ComprehensionCheck({ concept, className }: { concept: string; className?: string }) {
-  const [questions, setQuestions] = useState<Question[] | null>(null)
+  const [questions, setQuestions] = useState<CheckQuestion[] | null>(null)
   const [state, setState] = useState<CheckState | null>(null)
   const read = useIsRead(concept)
   const markRead = useReadConcepts(s => s.markRead)

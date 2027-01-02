@@ -294,7 +294,7 @@ to §4. Where an item has a former roadmap ID (P0–P4), §4 gives it.
    checks went stale (P4) and the quotes the answerability records cite left the pages. The
    maintainer moved them all to `beta` the same day. To promote each again: re-verify its concept
    pages, re-run `check-answerable` on its bank and close the items, then `--check`. FM is nearest
-   (one concept page, one question). `--hold` only guards structural gates, which is why CI said
+   (one concept page, one question). `--hold` only guarded structural gates then, which is why CI said
    nothing.
    **2026-12-13: the content plan's Phase R** orders the recovery (CI green, a quote guard, FM, the
    quotes, the 703 stale pages, then each exam's leftovers), and adds rule 13: a page edit re-finds

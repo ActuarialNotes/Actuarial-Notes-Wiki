@@ -19,6 +19,8 @@ import { syllabusSummary, type PlanShare, type SyllabusObjective } from '@/lib/s
 import { cn } from '@/lib/utils'
 import { ConceptSquares } from './ConceptSquares'
 import { GainMark, SyllabusBar } from './TodayTiles'
+import { Fold } from '@/components/ui/Fold'
+import { holdInPlace } from '@/lib/scrollAnchor'
 
 export type { SyllabusObjective }
 
@@ -100,7 +102,7 @@ export function SyllabusPanel({
   }, [current, objectives])
 
   return (
-    <section aria-label="Syllabus" className={cn('flex flex-col gap-3', className)}>
+    <section aria-label="Syllabus" className={cn('flex flex-col', className)}>
       <button
         type="button"
         onClick={() => setOpen(o => !o)}
@@ -118,45 +120,43 @@ export function SyllabusPanel({
         </span>
         <ChevronDown className={cn('h-4 w-4 transition-transform', open && 'rotate-180')} strokeWidth={2.5} aria-hidden="true" />
       </button>
-      {!open && <p className="text-[15px]">{syllabusSummary(objectives)}</p>}
-      <div id={bodyId} hidden={!open} className="flex flex-col">
-        {open && (
-          <>
-            {objectives.map((o, i) => {
-              const shown = objective === i
-              return (
-                <section key={o.name} aria-label={o.name} className="border-t border-border first:border-t-0">
-                  <button
-                    type="button"
-                    onClick={() => setObjective(shown ? null : i)}
-                    aria-expanded={shown}
-                    className="flex min-h-[48px] w-full items-center gap-2.5 text-left"
-                  >
-                    <span className="min-w-0 flex-1 text-base font-semibold">{o.name}</span>
-                    {o.today.size > 0 && <span aria-label="In today's session" className="h-2 w-2 shrink-0 rounded-full bg-tint" />}
-                    {o.weight && <span className="shrink-0 text-sm tabular-nums">{o.weight}</span>}
-                    <span className="w-11 shrink-0 text-right text-base font-bold tabular-nums">{o.pct}%</span>
-                    <ChevronDown className={cn('h-4 w-4 shrink-0 transition-transform', shown && 'rotate-180')} strokeWidth={2.5} aria-hidden="true" />
-                  </button>
-                  {shown && (
-                    <div className="flex flex-col gap-3 pb-4">
-                      <ConceptSquares names={o.names} states={o.states} today={o.today} current={current} onConcept={onConcept} size="md" />
-                      <LevelSquareKey />
-                    </div>
-                  )}
-                </section>
-              )
-            })}
-            <Link
-              to={guideTo}
-              className="mt-2 flex min-h-11 items-center gap-1 self-start rounded-lg text-[15px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              {examLabel} study guide
-              <ChevronRight className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
-            </Link>
-          </>
-        )}
-      </div>
+      <Fold open={!open}><p className="pt-3 text-[15px]">{syllabusSummary(objectives)}</p></Fold>
+      <Fold id={bodyId} open={open}>
+        <div className="flex flex-col pt-3">
+          {objectives.map((o, i) => {
+            const shown = objective === i
+            return (
+              <section key={o.name} aria-label={o.name} className="border-t border-border first:border-t-0">
+                <button
+                  type="button"
+                  onClick={e => { holdInPlace(e.currentTarget); setObjective(shown ? null : i) }}
+                  aria-expanded={shown}
+                  className="flex min-h-[48px] w-full items-center gap-2.5 text-left"
+                >
+                  <span className="min-w-0 flex-1 text-base font-semibold">{o.name}</span>
+                  {o.today.size > 0 && <span aria-label="In today's session" className="h-2 w-2 shrink-0 rounded-full bg-tint" />}
+                  {o.weight && <span className="shrink-0 text-sm tabular-nums">{o.weight}</span>}
+                  <span className="w-11 shrink-0 text-right text-base font-bold tabular-nums">{o.pct}%</span>
+                  <ChevronDown className={cn('h-4 w-4 shrink-0 transition-transform', shown && 'rotate-180')} strokeWidth={2.5} aria-hidden="true" />
+                </button>
+                <Fold open={shown}>
+                  <div className="flex flex-col gap-3 pb-4">
+                    <ConceptSquares names={o.names} states={o.states} today={o.today} current={current} onConcept={onConcept} size="md" />
+                    <LevelSquareKey />
+                  </div>
+                </Fold>
+              </section>
+            )
+          })}
+          <Link
+            to={guideTo}
+            className="mt-2 flex min-h-11 items-center gap-1 self-start rounded-lg text-[15px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {examLabel} study guide
+            <ChevronRight className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
+          </Link>
+        </div>
+      </Fold>
     </section>
   )
 }

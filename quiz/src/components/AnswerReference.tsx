@@ -6,6 +6,7 @@ import { SampleChecklist } from '@/components/SampleChecklist'
 import type { ChecklistTicks, PartChecklist, SampleChecklist as SampleChecklistData } from '@/lib/essayChecklist'
 import { askedPhrase } from '@/lib/gradeWords'
 import { cn } from '@/lib/utils'
+import { Fold } from '@/components/ui/Fold'
 
 // The reference a written part reveals once it is answered: the examiners'
 // sample answer, then their report (docs/redesign-spec.md §5.2). Two different
@@ -122,13 +123,13 @@ export function ExaminerReportCard({ markdown, rubric, defaultOpen = false }: {
         <span className="flex-1">Examiner&apos;s report</span>
         <ChevronDown aria-hidden="true" strokeWidth={2.5} className={cn('h-4 w-4 shrink-0 transition-transform', open && 'rotate-180')} />
       </button>
-      {open && (
+      <Fold open={open}>
         <div className="px-4 pb-4">
           {rubric
             ? <SampleChecklist sample={rubric.list} ticked={rubric.ticked} onToggle={rubric.onToggle} />
             : <MarkdownText className={READING_MD_CLASS}>{markdown}</MarkdownText>}
         </div>
-      )}
+      </Fold>
     </section>
   )
 }

@@ -14,6 +14,8 @@ import type { RevealMode } from '@/lib/revealMode'
 import { topicTick } from '@/lib/practiceHome'
 import { cn } from '@/lib/utils'
 import { usePracticeOverlay } from '@/stores/practiceOverlay'
+import { Fold } from '@/components/ui/Fold'
+import { holdInPlace } from '@/lib/scrollAnchor'
 
 /**
  * A Practice popup that ends in its own Start (docs/redesign-spec.md §7a.2,
@@ -167,13 +169,13 @@ export function TopicChoices({
                 type="button"
                 aria-expanded={isOpen}
                 aria-label={`${group.name}: ${isOpen ? 'hide' : 'show'} concepts`}
-                onClick={() => setOpen(isOpen ? null : group.name)}
+                onClick={e => { holdInPlace(e.currentTarget); setOpen(isOpen ? null : group.name) }}
                 className={cn('flex w-11 shrink-0 items-center justify-end', ROW_FOCUS)}
               >
                 <ChevronDown className={cn('h-4 w-4 transition-transform motion-reduce:transition-none', !isOpen && '-rotate-90')} strokeWidth={2.5} aria-hidden="true" />
               </button>
             </div>
-            {isOpen && (
+            <Fold open={isOpen}>
               <div className="flex flex-col pb-2 pl-[38px]">
                 {group.subtopics.map(concept => {
                   const on = selected !== null && (selected.length === 0 || selected.includes(concept))
@@ -195,7 +197,7 @@ export function TopicChoices({
                   )
                 })}
               </div>
-            )}
+            </Fold>
           </div>
         )
       })}

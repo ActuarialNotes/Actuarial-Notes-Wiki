@@ -39,6 +39,18 @@ export function isThemedFigure(src: string): boolean {
   return GENERATED_FIGURE_RE.test(path)
 }
 
+/** Every generated figure is drawn on one canvas, and a test holds them to it (figureTheme.test.ts). */
+const FIGURE_SIZE = { width: 360, height: 366 } as const
+
+/**
+ * The size to give a figure's `<img>`, so the page keeps its place before the
+ * file arrives: without it, everything under the figure dropped once it did.
+ * Nothing for a picture that isn't the generator's.
+ */
+export function figureSize(src: string | undefined): { width?: number; height?: number } {
+  return src && isThemedFigure(src) ? FIGURE_SIZE : {}
+}
+
 /**
  * Name the palette a generated figure should draw itself in.
  *

@@ -9,6 +9,7 @@ import { ExamLogo } from '@/components/ExamLogo'
 import { INFO_CLOSE, InfoSheet } from '@/components/ui/InfoSheet'
 import { GROUP_ACTION_ROW, PublisherChip } from '@/components/ui/infoRows'
 import { useExamVersion } from '@/hooks/useExamVersion'
+import { usePlanChange } from '@/stores/planChange'
 import { examAbout, sittingDetailsFor } from '@/data/examSittingDetails'
 import { sittingKey, sittingVersionLabel, type ExamSitting } from '@/data/examSittings'
 import { sittingTimeline } from '@/lib/sittingTimeline'
@@ -120,9 +121,12 @@ export function ExamSittingInfoDialog({
   const { sittings, selected } = useExamVersion(progressKey)
   const [openingKey, setOpeningKey] = useState(opensOn ? sittingKey(opensOn) : null)
   const sitting = sittings.find(s => sittingKey(s) === openingKey) ?? selected
+  // A new sitting can build the study plan again: the panel waits behind it.
+  const forming = usePlanChange(s => s.forming !== null)
   const closeRef = useRef<HTMLButtonElement>(null)
   useEffect(() => { closeRef.current?.focus() }, [])
   useEffect(() => {
+    if (forming) return
     function onKey(e: KeyboardEvent) {
       if (e.key !== 'Escape') return
       e.preventDefault()
@@ -130,7 +134,7 @@ export function ExamSittingInfoDialog({
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [onClose])
+  }, [onClose, forming])
 
   const today = todayISO()
   const details = sitting ? sittingDetailsFor(progressKey, sitting) : null
@@ -151,6 +155,8 @@ export function ExamSittingInfoDialog({
   const [allSources, setAllSources] = useState(false)
   const { shown: shownSources, hidden: hiddenSources } = sourceRows(sources, allSources)
   const facts = about ? aboutRows(about.facts) : []
+
+  if (forming) return null
 
   return (
     <InfoSheet onClose={onClose} labelledBy="exam-sitting-info-title">

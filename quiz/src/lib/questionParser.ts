@@ -10,6 +10,7 @@ import { verificationFromAttributes } from './verification'
 import { blankKeys, matchKey, readMatches, selectionKey, type AnswerOption, type Difficulty, type Part, type PartType, type Question, type QuestionType } from './parser'
 import { blankCount, blankNumbers } from './fillBlanks'
 import { withCredit } from './partCredit'
+import { inSlices } from './slices'
 
 interface QuestionFrontmatter {
   id?: unknown
@@ -383,22 +384,43 @@ export function parseQuestion(raw: string): Question | null {
   }
 }
 
-/** The bank. With `shared`, the copies served to a second exam are added at the end (lib/sharedQuestions.ts). */
-/** Question files parsed, one question an id. No copies and no `credited` yet. */
-export function parseFiles(rawFiles: readonly string[]): Question[] {
+/** Takes question files one at a time and keeps the first question of each id. */
+function collector(): { result: Question[]; add: (raw: string) => void } {
   const seen = new Set<string>()
   const result: Question[] = []
-  for (const raw of rawFiles) {
-    const q = parseQuestion(raw)
-    if (!q) continue
-    if (seen.has(q.id)) continue
-    seen.add(q.id)
-    result.push(q)
+  return {
+    result,
+    add: raw => {
+      const q = parseQuestion(raw)
+      if (!q || seen.has(q.id)) return
+      seen.add(q.id)
+      result.push(q)
+    },
   }
+}
+
+/**
+ * Question files parsed, one question an id. No copies and no `credited` yet.
+ * In slices: a bank is a hundred milliseconds or more of parsing on a phone,
+ * and it arrives while the reader is using the page.
+ */
+export async function parseFiles(rawFiles: readonly string[]): Promise<Question[]> {
+  const { result, add } = collector()
+  await inSlices(rawFiles, add)
   return result
 }
 
+const finish = (parsed: Question[], shared?: SharedList) =>
+  withCredit(shared ? [...parsed, ...sharedCopies(parsed, shared)] : parsed)
+
+/** The bank, in one go: for tests and scripts. With `shared`, the copies served to a second exam are added at the end (lib/sharedQuestions.ts). */
 export function parseAllQuestions(rawFiles: readonly string[], shared?: SharedList): Question[] {
-  const result = parseFiles(rawFiles)
-  return withCredit(shared ? [...result, ...sharedCopies(result, shared)] : result)
+  const { result, add } = collector()
+  rawFiles.forEach(add)
+  return finish(result, shared)
+}
+
+/** The bank as the app reads it: `parseAllQuestions`, in slices. */
+export async function parseAllQuestionsInSlices(rawFiles: readonly string[], shared?: SharedList): Promise<Question[]> {
+  return finish(await parseFiles(rawFiles), shared)
 }

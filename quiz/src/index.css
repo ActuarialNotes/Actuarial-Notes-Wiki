@@ -2911,39 +2911,37 @@ summary .katex-display,
 }
 
 /* ── Fluid in place ──
-   The small moves inside a page, on the same curve as the page moves.
+   The small moves inside a page, on the same curve as the page moves (a fold
+   has its own, lib/fold.ts).
 
-   .reveal      content that unfolds as it appears and, marked `data-leaving`
-                (hooks/usePresence.ts), folds shut before it is taken away.
-                Its one child is clipped only while it moves, so a focus ring
-                or a menu inside is never cut off at rest.
+   .fold        content that opens and closes under its row
+                (components/ui/Fold.tsx, which sets its height). Clipped only
+                while it moves, so a focus ring or a menu inside is never cut
+                off at rest. With its top above the screen it holds its last
+                lines still instead of its first.
    .bar-fill    a progress bar's fill, which grows to its new width
    .rise-in     something new at the foot of a screen (the answer's feedback,
                 the button that follows Check) settling in from just below */
-.reveal {
-  display: grid;
-  animation: reveal-open 260ms var(--paper-ease);
+.fold {
+  display: flow-root;
+  min-width: 0;
 }
-.reveal > * {
-  min-height: 0;
-  animation: reveal-clip 260ms;
+.fold[hidden] {
+  display: none;
 }
-.reveal[data-leaving] {
-  animation: reveal-close 200ms var(--paper-ease) both;
+.fold-body {
+  display: flow-root;
 }
-.reveal[data-leaving] > * {
+.fold-moving {
   overflow: hidden;
 }
-@keyframes reveal-open {
-  from { grid-template-rows: 0fr; opacity: 0; }
-  to { grid-template-rows: 1fr; }
+.fold-moving[data-hold="end"] {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
 }
-@keyframes reveal-close {
-  from { grid-template-rows: 1fr; }
-  to { grid-template-rows: 0fr; opacity: 0; }
-}
-@keyframes reveal-clip {
-  from, to { overflow: hidden; }
+.fold-moving[data-hold="end"] > .fold-body {
+  flex: none;
 }
 
 .bar-fill {
@@ -3279,9 +3277,6 @@ summary .katex-display,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal,
-  .reveal > *,
-  .reveal[data-leaving],
   .rise-in {
     animation: none;
   }

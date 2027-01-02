@@ -71,6 +71,25 @@ test('Dates and fees on the notice opens the study guide\'s panel on the sitting
   await expect(button).toBeFocused()
 })
 
+test('a sitting undone in the notice\'s panel leaves it on the notice\'s sitting, and a new one plays the new plan', async ({ page }) => {
+  await signIn(page, { pro: true, examProgress: [{ exam_id: 'FM', status: 'in_progress', target_date: '2027-02-15' }] })
+  await page.goto('/?topic=Financial%20Mathematics')
+  await page.getByTestId('registration-nudge').getByRole('button', { name: 'Dates and fees' }).click({ timeout: 20_000 })
+  const panel = page.getByRole('dialog', { name: 'Exam FM-2' })
+  const pickLast = async () => {
+    await panel.getByRole('button', { name: /^Exam version: / }).click()
+    await page.getByRole('option').last().click()
+  }
+  await pickLast()
+  await page.getByRole('button', { name: 'Undo change' }).click()
+  await expect(panel.getByText('December 2026 sitting')).toBeVisible()
+
+  await pickLast()
+  await page.getByRole('button', { name: 'Regenerate study plan' }).click()
+  await expect(page.getByRole('dialog', { name: 'Your study plan' })).toBeVisible()
+  await expect(panel).toBeHidden()
+})
+
 test('Analytics opens over Today and reads the span: a fraction until 20 answers, then the percentage and pace', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/dashboard/analytics')

@@ -14,6 +14,7 @@ import { TickBox } from '@/components/ui/TickBox'
 import { ATTEMPT_DOT_LABEL, attemptDot, questionMetaLine, type QuestionResult } from '@/lib/oneSearch'
 import type { Question } from '@/lib/parser'
 import { matchedRun, questionPreview } from '@/lib/questionPreview'
+import { Fold } from '@/components/ui/Fold'
 import { cn } from '@/lib/utils'
 import { readingStem } from '@/lib/fillBlanks'
 import { creditShort, creditWords, pointsForConcepts } from '@/lib/masteryCredit'
@@ -190,8 +191,8 @@ export const QuestionRow = memo(function QuestionRow({
               <AnswerDot state={dot} decorative />
             </span>
           ) : null}
-          <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
-            {!expanded && <span className="line-clamp-2 text-[16px] leading-[1.45]"><Preview result={result} query={query} /></span>}
+          <span className="flex min-w-0 flex-1 flex-col">
+            <Fold as="span" open={!expanded}><span className="block pb-[3px]"><span className="line-clamp-2 text-[16px] leading-[1.45]"><Preview result={result} query={query} /></span></span></Fold>
             <span className="flex min-w-0 items-baseline gap-2 text-[14px]">
               <span className="min-w-0 truncate">{questionMetaLine(result)}</span>
               {pointConcepts && pointConcepts.length > 0 && (
@@ -217,7 +218,7 @@ export const QuestionRow = memo(function QuestionRow({
           className="mt-1 shrink-0 px-2 text-foreground sm:px-2"
         />
       </div>
-      {expanded && <FullQuestion question={question} />}
+      <Fold open={expanded}><FullQuestion question={question} /></Fold>
     </li>
   )
 })

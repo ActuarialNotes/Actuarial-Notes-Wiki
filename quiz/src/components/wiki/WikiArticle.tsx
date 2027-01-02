@@ -1,4 +1,4 @@
-import { Suspense, createContext, lazy, useCallback, useContext, useMemo, useRef, type ComponentProps, type ReactNode, type RefObject } from 'react'
+import { Suspense, createContext, lazy, useCallback, useContext, useLayoutEffect, useMemo, useRef, type ComponentProps, type ReactNode, type RefObject } from 'react'
 import { openConceptOverlay } from '@/hooks/useConceptPopup'
 import { useNavigate } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
@@ -187,14 +187,22 @@ export function WikiArticle({ markdown, onWikiLink, sourcePath, hideImages, clas
 
   // One place decides what a wiki reference does when clicked: the article's own
   // links and the source-material cards both go through it.
+  // The host's handler is read when a link is pressed, so one written inline
+  // (a new function each render) doesn't typeset the article again.
+  const host = useRef({ onWikiLink, onReadPdf })
+  useLayoutEffect(() => { host.current = { onWikiLink, onReadPdf } })
   const openRef = useCallback((ref: WikiEntryRef, e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault()
-    const suppressed = onWikiLink?.(ref, e)
+    const suppressed = host.current.onWikiLink?.(ref, e)
     if (suppressed === true) return
     // A concept is read over the page it is linked from, never by leaving it.
-    if (ref.kind === 'concept' && !onWikiLink) return openConceptOverlay([ref.name], 0, { raised: true })
+    if (ref.kind === 'concept' && !host.current.onWikiLink) return openConceptOverlay([ref.name], 0, { raised: true })
     navigate(wikiRoute(ref))
-  }, [navigate, onWikiLink])
+  }, [navigate])
+
+  // Undefined where the host reads no documents, so a link opens the app's own reader.
+  const readsPdf = !!onReadPdf
+  const readPdf = useMemo<typeof onReadPdf>(() => (readsPdf ? (...args) => host.current.onReadPdf?.(...args) : undefined), [readsPdf])
 
   const components = useMemo<Components>(() => ({
     ...calloutComponents,
@@ -296,7 +304,7 @@ export function WikiArticle({ markdown, onWikiLink, sourcePath, hideImages, clas
       if (!href) return <a {...rest}>{children}</a>
       const ref = hrefToEntryRef(href)
       // An outside link — and a PDF among them is read in the app.
-      if (!ref) return <ProseLink href={href} onRead={onReadPdf} {...rest}>{children}</ProseLink>
+      if (!ref) return <ProseLink href={href} onRead={readPdf} {...rest}>{children}</ProseLink>
       const route = wikiRoute(ref)
       const exists = isInWikiIndex(ref.kind, ref.name)
       // A `#repeat` fragment (added by rewriteWikilinks for the 2nd+ mention of
@@ -318,7 +326,7 @@ export function WikiArticle({ markdown, onWikiLink, sourcePath, hideImages, clas
         </a>
       )
     },
-  }), [openRef, hideImages, titleBadge, sourceMaterial, objectives, sourceExam, onReadPdf])
+  }), [openRef, hideImages, titleBadge, sourceMaterial, objectives, sourceExam, readPdf])
 
   // The calculator's button at the foot of a concept's worked example, drawn
   // while the example is unfolded.
@@ -337,6 +345,15 @@ export function WikiArticle({ markdown, onWikiLink, sourcePath, hideImages, clas
   // scrolled into view (hooks/useConceptHighlight.ts).
   useConceptHighlight(articleRef, sourcePath)
   useSpotlight(articleRef, spotlightScroll, !!spotlight)
+
+  // The typeset article, kept while its words and links are the same: the page
+  // around it changes often (a question bank arriving, a menu opening), and
+  // typesetting a page of formulas again each time froze the reader.
+  const rehypePlugins = outlineItems ? OUTLINE_REHYPE_PLUGINS : stickyHeadings ? SECTION_REHYPE_PLUGINS : REHYPE_PLUGINS
+  const typeset = useMemo(
+    () => <ReactMarkdown remarkPlugins={remarkPlugins} rehypePlugins={rehypePlugins} components={components}>{processed}</ReactMarkdown>,
+    [remarkPlugins, rehypePlugins, components, processed],
+  )
 
   return (
     <div
@@ -362,13 +379,7 @@ export function WikiArticle({ markdown, onWikiLink, sourcePath, hideImages, clas
     >
       <TitleActionContext.Provider value={titleAction ?? null}>
         <ExampleFootContext.Provider value={exampleFoot}>
-        <ReactMarkdown
-          remarkPlugins={remarkPlugins}
-          rehypePlugins={outlineItems ? OUTLINE_REHYPE_PLUGINS : stickyHeadings ? SECTION_REHYPE_PLUGINS : REHYPE_PLUGINS}
-          components={components}
-        >
-          {processed}
-        </ReactMarkdown>
+        {typeset}
         </ExampleFootContext.Provider>
       </TitleActionContext.Provider>
     </div>

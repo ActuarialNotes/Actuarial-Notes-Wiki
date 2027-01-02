@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, type ReactNode } from 'react'
+import { createContext, memo, useContext, useMemo, type ReactNode } from 'react'
 import type { Components } from 'react-markdown'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
@@ -9,7 +9,7 @@ import { codeComponents, inlineCodeComponents } from '@/components/codeComponent
 import { calloutComponents } from '@/components/calloutComponents'
 import { ProseLink } from '@/components/PdfLinkButton'
 import { normalizeVaultMath } from '@/lib/vaultMath'
-import { themedFigureSrc } from '@/lib/figureTheme'
+import { figureSize, themedFigureSrc } from '@/lib/figureTheme'
 import { ownMediaUrl } from '@/lib/vaultAssets'
 import { IMAGE_TONE_CLASS, questionImageTone } from '@/lib/questionImageTone'
 import { useTheme } from '@/hooks/useTheme'
@@ -91,6 +91,7 @@ const ZoomableImage: Components['img'] = ({ src, alt, title }) => {
   return (
     <img
       src={themedFigureSrc(own, theme)}
+      {...figureSize(own)}
       alt={alt ?? ''}
       title={title}
       data-zoomable=""
@@ -137,7 +138,12 @@ function BlankSlot({ node }: { node?: { properties?: Record<string, unknown> } }
 const inlineBlankComponents = { ...inlineComponents, [BLANK_TAG]: BlankSlot } as Components
 const blockBlankComponents = { ...blockComponents, [BLANK_TAG]: BlankSlot } as Components
 
-export function MarkdownText({ children, className, inline, conceptNames, blank }: Props) {
+/**
+ * Memoised: a page of objectives holds dozens of these, and typesetting them
+ * again each time the page changes for another reason (a card opening, the
+ * reader stepping on) is what held the change up.
+ */
+export const MarkdownText = memo(function MarkdownText({ children, className, inline, conceptNames, blank }: Props) {
   const namesKey = conceptNames?.join('\u0000') ?? ''
   const hasBlanks = !!blank
   const rehypePlugins = useMemo(
@@ -173,4 +179,4 @@ export function MarkdownText({ children, className, inline, conceptNames, blank 
       </BlankContext.Provider>
     </Wrapper>
   )
-}
+})

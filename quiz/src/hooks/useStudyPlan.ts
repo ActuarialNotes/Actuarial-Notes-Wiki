@@ -1,4 +1,5 @@
-// Hook that owns study plan state: config CRUD, daily regeneration, caching.
+// Hook that owns study plan state: reading its config, daily regeneration, caching.
+// The config is changed through hooks/useChangePlan.ts, which asks the reader first.
 //
 // Config persistence priority (highest wins):
 //   1. Supabase exam_progress.study_plan_config  (cross-device, synced via realtime)
@@ -35,7 +36,6 @@ export interface UseStudyPlanResult {
   plan: StudyPlan | null
   config: StudyPlanConfig
   loading: boolean
-  updateConfig: (next: Partial<StudyPlanConfig>) => void
   regenerate: () => void
   replaceTodaysConcepts: (concepts: string[]) => void
 }
@@ -219,20 +219,6 @@ export function useStudyPlan(
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [examId, syllabus?.examId, masteryLoading, config, examDate, tick, serverPlanKey, learning.loading])
 
-  const updateConfig = useCallback((next: Partial<StudyPlanConfig>) => {
-    if (!examId) return
-    setConfig(prev => {
-      // A change to the plan starts its line again today.
-      const merged = restartPlanLine({ ...prev, ...next }, examDate, todayISO())
-      // Write to localStorage immediately (fast local update + offline fallback)
-      saveStudyPlanConfig(examId, merged)
-      // Persist to DB asynchronously for cross-device / cross-browser sync.
-      // The realtime subscription will propagate the change to other open sessions.
-      updateStudyPlanConfig(examId, merged).catch(() => { /* best-effort */ })
-      return merged
-    })
-  }, [examId, examDate, updateStudyPlanConfig])
-
   const regenerate = useCallback(() => {
     forceRegenRef.current = true
     setTick(t => t + 1)
@@ -250,5 +236,5 @@ export function useStudyPlan(
   // never handed back as this one's.
   const stale = !!plan && plan.examId !== examId
 
-  return { plan: stale ? null : plan, config, loading: loading || stale, updateConfig, regenerate, replaceTodaysConcepts }
+  return { plan: stale ? null : plan, config, loading: loading || stale, regenerate, replaceTodaysConcepts }
 }

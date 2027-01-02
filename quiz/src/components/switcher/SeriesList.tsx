@@ -10,6 +10,7 @@ import { BetaMark } from '@/components/BetaMark'
 import { OUTLINE_TILE, ROW_CARD } from '@/components/ui/OutlineCard'
 import { seriesRuns } from '@/lib/examFocus'
 import { cn } from '@/lib/utils'
+import { Fold } from '@/components/ui/Fold'
 
 /** An exam's row: 64px, its line starting past the 34px logo and the gap. */
 export const EXAM_ROW = 'flex min-h-[64px] w-full items-center gap-3.5 py-2 text-left'
@@ -73,13 +74,13 @@ function DevelopmentFold<T>({ track, items, seriesOf, children }: FoldProps<T>) 
         <span className="font-bold tabular-nums">{items.length}</span>
         <ChevronDown className={cn('h-4 w-4 shrink-0 transition-transform', open && 'rotate-180')} strokeWidth={2.5} aria-hidden="true" />
       </button>
-      {open && (
+      <Fold open={open}>
         <div id={listId} className="row-lines flex flex-col">
           {seriesRuns(items, seriesOf).map((run, i) => run.series
             ? <Series key={run.series} name={run.series} inCard>{run.items.map(children)}</Series>
             : <ul key={`plain-${i}`} className="row-lines flex flex-col">{run.items.map(children)}</ul>)}
         </div>
-      )}
+      </Fold>
     </>
   )
 }

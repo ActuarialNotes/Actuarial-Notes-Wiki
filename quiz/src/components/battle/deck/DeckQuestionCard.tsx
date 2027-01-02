@@ -10,6 +10,7 @@ import type { BattlePlayer, Seat } from '@/lib/battle'
 import type { Question } from '@/lib/parser'
 import { formatClock } from '@/lib/quizTiming'
 import { cn } from '@/lib/utils'
+import { Fold } from '@/components/ui/Fold'
 
 // **A round, as a question card** (docs/quiz-battle-redesign.md §3.9): the
 // round's name and its topic as chips in the players' colours, a fuse along
@@ -235,11 +236,11 @@ export function DeckQuestionCard({
             <ChevronDown className={cn('h-4 w-4 transition-transform', !showSolution && '-rotate-90')} aria-hidden />
             {showSolution ? 'Hide solution' : 'Show solution'}
           </button>
-          {showSolution && (
+          <Fold open={showSolution}>
             <div className="mt-3 rounded-xl bg-[var(--deck-card)] p-4">
               <Solution text={question.explanation} />
             </div>
-          )}
+          </Fold>
         </div>
       )}
 

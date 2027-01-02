@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { useFiguresCollapsed } from '@/hooks/useFiguresCollapsed'
 import { useTheme } from '@/hooks/useTheme'
-import { themedFigureSrc } from '@/lib/figureTheme'
+import { figureSize, themedFigureSrc } from '@/lib/figureTheme'
 
 /**
  * Showing and hiding a concept figure, the same way on the concept page and in
@@ -56,6 +56,7 @@ export function ArticleFigure({ src, alt }: { src: string; alt: string }): React
       {!collapsed && (
         <img
           src={themedFigureSrc(src, theme)}
+          {...figureSize(src)}
           alt={alt}
           data-zoomable=""
           className="mt-2 block w-full max-w-[360px] cursor-zoom-in"

@@ -4,7 +4,7 @@ paths:
   - "quiz/src/components/{PaperRouter,OverlayExit,PickSlide,SwipeNav,ArriveIn,AnimatedNumber,NavProgressBar,UpgradeOverlay}*"
   - "quiz/src/components/nav/**"
   - "quiz/src/lib/{places,upgradeOver,viewTransition,pickSlide,flipList,countTween,swipeNav,arrive,motion,sheetDrag,navScrub,routeScrollMemory,navTrail,lazyRoute}*"
-  - "quiz/src/hooks/{useBack,useDragToClose,useStopSheet,useSplitHeight,useFlipList,usePresence,usePageLocation}*"
+  - "quiz/src/hooks/{useBack,useDragToClose,useStopSheet,useSplitHeight,useFlipList,useAfterFirstFrame,usePageLocation}*"
   - "quiz/e2e/{view-transitions,back-loops,home}.spec.ts"
 ---
 
@@ -100,8 +100,8 @@ paths:
   frame whose children arrive in turn — Today's cards and the session card's rows, Practice's and Apply's
   cards and each `PlaceCard`'s lower half; the app's first draw arrives the same way); and on a phone a sideways swipe goes to the place
   beside this one, or turns a quiz's question (`components/SwipeNav.tsx`, read when the finger
-  lifts; `data-no-swipe` opts out). Beside them: `.reveal` with `hooks/usePresence.ts` folds
-  content open and shut, a global rule in `index.css` makes every control give under a press
+  lifts; `data-no-swipe` opts out). Beside them: `<Fold>` (`components/ui/Fold.tsx`) opens and
+  shuts content under a row, on its own even curve and never the smear cut, with its padding inside it, a global rule in `index.css` makes every control give under a press
   (`data-press="none"` for a board), and a sheet let go keeps its speed (`settleMs`,
   `coastHeight`, `rubberBand` in `sheetDrag.ts`). Use these before writing a new animation.
 

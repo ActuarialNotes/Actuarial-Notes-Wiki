@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ChevronDown, History } from 'lucide-react'
+import { Fold } from '@/components/ui/Fold'
 import { cn } from '@/lib/utils'
 import { ANSWER_LABEL } from '@/lib/answerState'
 import { attemptDay, attemptTime, questionAttempts, type QuestionAttempt } from '@/lib/questionHistory'
@@ -63,14 +64,14 @@ export function QuestionHistoryRow({ questionId, current }: {
         </span>
         <ChevronDown className={cn('h-4 w-4 shrink-0 transition-transform', open && 'rotate-180')} aria-hidden />
       </button>
-      {open && attempts.map((attempt, i) => (
+      <Fold open={open}><div className="divide-y divide-border">{attempts.map((attempt, i) => (
         <div key={`${attempt.at}-${i}`} className={cn(ROW, 'pl-6')} data-testid="question-attempt">
           <AnswerDot state={attempt.state} decorative />
           <span className="min-w-0 flex-1">{ANSWER_LABEL[attempt.state]}</span>
           <span className="shrink-0 tabular-nums">{attemptDay(attempt.at, now)}</span>
           <span className="w-14 shrink-0 text-right tabular-nums">{attemptTime(attempt)}</span>
         </div>
-      ))}
+      ))}</div></Fold>
     </>
   )
 }

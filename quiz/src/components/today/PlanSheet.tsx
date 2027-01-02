@@ -17,30 +17,13 @@ import { PlanForming } from '@/components/switcher/PlanForming'
 import { ExamDateStep, ReadyDateStep, StrategyStep, type ExamChoice } from '@/components/switcher/AddExamFlow'
 import { RestAdvice } from '@/components/today/RestAdvice'
 import type { StudyPlan, StudyPlanConfig, TargetStrengthLevel } from '@/lib/studyPlan'
+import { planDateLabel, readyByValue } from '@/lib/planChange'
 import { STRATEGY_LABEL } from '@/lib/studyPlanOrder'
 import type { WikiEntryRef } from '@/lib/wikiRoutes'
 import { nextVacationDay, vacationSummary, vacationTester } from '@/lib/studyVacation'
 
 /** How long a run of study days goes before the sheet suggests a day off. */
 export const REST_NUDGE_DAYS = 14
-
-function shortDate(iso: string): string {
-  return new Date(`${iso}T12:00:00`).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })
-}
-
-/**
- * What the Ready by row says: the date the plan is built to. A ready date that
- * has passed no longer counts (generateStudyPlan plans to the exam date, or a
- * month out with no exam date), so the row shows what the plan uses instead.
- */
-function readyByValue(
-  target: string | null, examDate: string | null, effective: string | null, today: string,
-): string {
-  // A ready date after the exam isn't used (generateStudyPlan builds to the exam).
-  if (target && target > today && (!examDate || target <= examDate)) return shortDate(target)
-  if (examDate && examDate > today) return 'Exam date'
-  return effective && effective > today ? shortDate(effective) : 'Not set'
-}
 
 export function PlanSheet({
   examLabel,
@@ -92,7 +75,7 @@ export function PlanSheet({
       )}
 
       <div className={ROW_CARD}>
-        <Row leading={<RowTile><CalendarDays strokeWidth={2.25} /></RowTile>} label="Exam date" value={examDate ? shortDate(examDate) : 'Not set'} onClick={onExamDate} testId="plan-exam-date" />
+        <Row leading={<RowTile><CalendarDays strokeWidth={2.25} /></RowTile>} label="Exam date" value={examDate ? planDateLabel(examDate) : 'Not set'} onClick={onExamDate} testId="plan-exam-date" />
         <Row
           leading={<RowTile><Flag strokeWidth={2.25} /></RowTile>}
           label="Ready by"

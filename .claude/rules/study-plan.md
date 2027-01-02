@@ -1,7 +1,9 @@
 ---
 paths:
   - "quiz/src/lib/{studyPlan,studyVacation,learningPath,plan}*"
-  - "quiz/src/components/switcher/PlanForming.tsx"
+  - "quiz/src/components/switcher/Plan*.tsx"
+  - "quiz/src/hooks/useChangePlan.ts"
+  - "quiz/src/stores/planChange.ts"
   - "quiz/src/hooks/{useStudyPlan,useLearningPath}*"
   - "quiz/src/components/today/{PlanSheet,VacationSheet,RestAdvice}.tsx"
   - "quiz/scripts/plan-bundle.mjs"
@@ -19,3 +21,7 @@ paths:
   (`PlanForming` with `settled`: every day's concepts, each opening in the reader), and **Study
   vacation**: weekdays and dates the plan books nothing on (`lib/studyVacation.ts`, read by
   `generateStudyPlan`), with *Why plan days off* (`RestAdvice.tsx`) on rest and recall.
+- **A setting a plan is built from is changed only through `hooks/useChangePlan.ts`**: it asks a
+  Pro reader *Regenerate your study plan?* first, and writes nothing until they agree. Never call
+  `updateTargetDate` or `updateStudyPlanConfig` for a change from a screen (Add an exam and a
+  first date are the exceptions).

@@ -52,6 +52,8 @@ import {
 import { loadCiaPrograms, searchCiaCourses, type AccreditedUniversity, type CiaPrograms } from '@/lib/ciaCourses'
 import { cn } from '@/lib/utils'
 import { SourceLine, VeeRouteList } from './CreditWays'
+import { Fold } from '@/components/ui/Fold'
+import { holdInPlace } from '@/lib/scrollAnchor'
 
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
@@ -80,7 +82,7 @@ function Question({ title, children }: { title: string; children: ReactNode }) {
   )
 }
 
-function Fold({ label, children, testId }: { label: string; children: ReactNode; testId?: string }) {
+function FoldRow({ label, children, testId }: { label: string; children: ReactNode; testId?: string }) {
   const [open, setOpen] = useState(false)
   return (
     <div className="border-t border-border" data-testid={testId}>
@@ -93,7 +95,7 @@ function Fold({ label, children, testId }: { label: string; children: ReactNode;
         <span className="flex-1">{label}</span>
         <ChevronDown className={cn('h-4 w-4 shrink-0 transition-transform', open && 'rotate-180')} aria-hidden="true" />
       </button>
-      {open && <div className="pb-3">{children}</div>}
+      <Fold open={open}><div className="pb-3">{children}</div></Fold>
     </div>
   )
 }
@@ -477,11 +479,11 @@ export default function CreditChecker({ onClose }: { onClose: () => void }) {
               <div className={cn(OUTLINE_TILE, 'border-foreground px-4 py-1.5')}>
                 <StepList route={best} courses={best.rule?.id === 'p1-acia' ? tally : null} />
                 {best.rule && (
-                  <Fold label="Who it is for">
+                  <FoldRow label="Who it is for">
                     <p className="text-[15px] leading-snug">{best.rule.eligible}</p>
                     {best.rule.reading && <p className="mt-2 text-sm">How we read it: {best.rule.reading}</p>}
                     <SourceLine source={best.rule.source} />
-                  </Fold>
+                  </FoldRow>
                 )}
               </div>
 
@@ -501,7 +503,7 @@ export default function CreditChecker({ onClose }: { onClose: () => void }) {
                         <ChevronDown className={cn('h-4 w-4 transition-transform', secondOpen && 'rotate-180')} aria-hidden="true" />
                       </span>
                     </button>
-                    {secondOpen && <div className="mt-2"><StepList route={second} courses={second.rule?.id === 'p1-acia' ? tally : null} /></div>}
+                    <Fold open={secondOpen}><div className="mt-2"><StepList route={second} courses={second.rule?.id === 'p1-acia' ? tally : null} /></div></Fold>
                     <Button variant="outline" size="main" className="mt-3 w-full" disabled={busy} onClick={() => void choose(second)} data-testid="route-second-choose" data-sound="mapPin">
                       Make {second.designation} my credential
                     </Button>
@@ -530,9 +532,9 @@ export default function CreditChecker({ onClose }: { onClose: () => void }) {
                 <section className="flex flex-col">
                   <h3 className="mb-1 text-[17px] font-bold">VEEs you don't hold yet</h3>
                   {openVees.map(v => (
-                    <Fold key={v} label={`Ways to get ${requirementName(v)}`} testId={`vee-${v}`}>
+                    <FoldRow key={v} label={`Ways to get ${requirementName(v)}`} testId={`vee-${v}`}>
                       <VeeRouteList requirement={v} />
-                    </Fold>
+                    </FoldRow>
                   ))}
                 </section>
               )}
@@ -574,7 +576,7 @@ export default function CreditChecker({ onClose }: { onClose: () => void }) {
                 const open = openPathway === p.id
                 return (
                   <li key={p.id} className={OUTLINE_TILE} data-testid="pathway-listing">
-                    <button type="button" aria-expanded={open} onClick={() => setOpenPathway(open ? null : p.id)} className={cn('flex w-full items-start gap-3 px-4 py-3 text-left', FOCUS)}>
+                    <button type="button" aria-expanded={open} onClick={e => { holdInPlace(e.currentTarget); setOpenPathway(open ? null : p.id) }} className={cn('flex w-full items-start gap-3 px-4 py-3 text-left', FOCUS)}>
                       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-border text-[11px] font-extrabold">{p.body}</span>
                       <span className="flex min-w-0 flex-1 flex-col gap-1">
                         <span className="flex flex-wrap items-center gap-2">
@@ -585,7 +587,7 @@ export default function CreditChecker({ onClose }: { onClose: () => void }) {
                       </span>
                       <ChevronDown className={cn('mt-2.5 h-4 w-4 shrink-0 transition-transform', open && 'rotate-180')} aria-hidden="true" />
                     </button>
-                    {open && (
+                    <Fold open={open}>
                       <div className="px-4 pb-3 pl-[68px]">
                         <p className={cn(LABEL, 'text-muted-foreground')}>Still required</p>
                         <ul className="mt-1.5 list-disc space-y-1 pl-5 text-[15px] leading-snug">
@@ -593,7 +595,7 @@ export default function CreditChecker({ onClose }: { onClose: () => void }) {
                         </ul>
                         {p.source && <SourceLine source={p.source} />}
                       </div>
-                    )}
+                    </Fold>
                   </li>
                 )
               })}

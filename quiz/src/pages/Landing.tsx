@@ -618,8 +618,8 @@ export default function Landing() {
       <div className={cn(GROUND, 'flex min-h-full flex-col')} data-testid="practice">
         <div className="mx-auto flex w-full max-w-xl flex-col px-5 pb-10 lg:pt-8">
           {/* The exam showing, the way back and the bank, in the study guide's
-              shape. The exam stays on a wide screen too: on a visit it isn't
-              the exam the rail names. The count is the build's, so the cover
+              shape. On a wide screen the rail names the exam, a visited one
+              too. The count is the build's, so the cover
               has its full height before the bank has loaded. */}
           <QuizCover
             examKey={currentExam?.progressKey ?? ''}

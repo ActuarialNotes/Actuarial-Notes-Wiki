@@ -79,7 +79,7 @@ test.describe('tab-switch view transitions', () => {
 
     await page.getByRole('navigation', { name: 'Places' }).getByRole('link', { name: 'Practice' }).click()
     await page.waitForURL(url => url.pathname === '/')
-    await expect(page.getByTestId('practice-exam')).toBeVisible()
+    await expect(page.getByTestId('practice-quiz-open')).toBeVisible()
   })
 
   test('a tap while a move is still drawing is not lost', async ({ page }) => {
@@ -200,7 +200,7 @@ test.describe('tab-switch view transitions', () => {
     await studying(page)
     await page.goto('/')
     const places = page.getByRole('navigation', { name: 'Places' })
-    await expect(page.getByTestId('practice-exam')).toBeVisible()
+    await expect(page.getByTestId('practice-quiz-open')).toBeVisible()
 
     // Practice → Learn: the place to the left, open on the exam in focus's study guide.
     await places.getByRole('link', { name: 'Learn' }).click()

@@ -133,10 +133,12 @@ export function HeaderBack({ back, label, restoreScroll = false, testId }: {
 /**
  * The top row of a place on a phone: the exam showing at the left (the
  * switcher), the profile button at the right, and whatever the page adds
- * before it. With no exam to name, the app's name stands at the left.
+ * before it. With no exam to name, the app's name stands at the left. On a
+ * wide screen the exam is the rail's, and only the way back and the page's
+ * own controls are drawn.
  */
 export function PlaceTopRow({
-  examKey, label, visiting = null, testId, desk = false, profile = true, search = profile, className, children, lead, back,
+  examKey, label, visiting = null, testId, profile = true, search = profile, className, children, lead, back,
 }: {
   /** The way back (`HeaderBack`), before the exam. Drawn at every width. */
   back?: ReactNode
@@ -147,8 +149,6 @@ export function PlaceTopRow({
   label?: string
   visiting?: string | null
   testId?: string
-  /** Keep the exam on a wide screen too, where the rail already names the exam in focus. */
-  desk?: boolean
   profile?: boolean
   /** The search in the header (components/nav/HeaderSearch.tsx). On a wide screen the rail carries it. Drawn with the profile button unless a page says otherwise. */
   search?: boolean
@@ -157,12 +157,12 @@ export function PlaceTopRow({
   children?: ReactNode
 }) {
   return (
-    <div className={cn('flex items-center gap-2', !desk && !children && !back && 'lg:hidden', className)}>
+    <div className={cn('flex items-center gap-2', !children && !back && 'lg:hidden', className)}>
       {back}
       {/* One element carries the name whatever stands in it. A page often
           learns what to show here a frame after it mounts, and a named element
           that is replaced while a move is drawing ends the move on the spot. */}
-      <span className={cn('paper-chrome-lead flex min-w-0 items-center', !(desk && !lead && examKey && label) && 'lg:hidden')}>
+      <span className="paper-chrome-lead flex min-w-0 items-center lg:hidden">
         {lead
           ? lead
           : examKey && label
@@ -252,23 +252,29 @@ export function PlaceBar() {
   )
 }
 
-/** The exam at the head of the rail: the switcher, or the way to add a first exam. */
+/**
+ * The exam at the head of the rail: the switcher, or the way to add a first
+ * exam. The only switcher on a wide screen, so on a visit it names the exam
+ * the page shows (`visit`, stores/examSwitcher.ts), not the one in focus.
+ */
 function RailExam() {
   const { active, activeKey, loading } = useExamInFocus()
   const open = useExamSwitcher(s => s.open)
   const openAdd = useExamSwitcher(s => s.openAdd)
-  if (active && activeKey) {
+  const visit = useExamSwitcher(s => s.visit)
+  const shown = visit ?? (active && activeKey ? { examKey: activeKey, label: active.examLabel, visiting: null } : null)
+  if (shown) {
     return (
       <button
         type="button"
-        onClick={() => open(null)}
+        onClick={() => open(shown.visiting)}
         aria-haspopup="dialog"
-        aria-label={`Switch exam, ${active.examLabel}`}
+        aria-label={`Switch exam, ${shown.label}`}
         data-testid="rail-exam"
         className={cn('mb-[18px] flex h-[52px] w-full min-w-0 items-center gap-2.5 rounded-xl px-2 text-left hover:bg-foreground/10', FOCUS)}
       >
-        <ExamLogo examKey={activeKey} size="md" />
-        <span className="min-w-0 flex-1 truncate text-[17px] font-semibold">{active.examLabel}</span>
+        <ExamLogo examKey={shown.examKey} size="md" />
+        <span className="min-w-0 flex-1 truncate text-[17px] font-semibold">{shown.label}</span>
         <ChevronDown className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
       </button>
     )

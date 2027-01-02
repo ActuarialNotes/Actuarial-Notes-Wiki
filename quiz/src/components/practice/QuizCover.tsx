@@ -47,7 +47,6 @@ export function QuizCover({ examKey, label, visiting = null, status = 'ready', l
       label={label}
       visiting={visiting}
       testId="practice-exam"
-      desk={!!examKey}
       className="lg:mb-auto"
     >
       {tools}

@@ -31,7 +31,6 @@ export function PracticeTopRow({ children }: { children?: ReactNode }) {
       label={active?.examLabel}
       testId="practice-exam"
       className={TOP_ROW_EDGES}
-      desk
     >
       {children}
     </PlaceTopRow>

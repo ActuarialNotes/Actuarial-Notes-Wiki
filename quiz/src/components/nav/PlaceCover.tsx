@@ -20,14 +20,12 @@ export function useExamFamily(): { className: string; style: CSSProperties } {
   return { className: FAMILY, style: familyStyle(examCoverHue(activeKey)) }
 }
 
-export function PlaceCover({ title, testId, back, desk = false, className, children }: {
+export function PlaceCover({ title, testId, back, className, children }: {
   title: string
   /** The exam switcher's test id. */
   testId?: string
   /** The way back (`HeaderBack`), before the exam. */
   back?: ReactNode
-  /** Keep the exam above the title on a wide screen too (Practice). */
-  desk?: boolean
   className?: string
   /** Under the title, on the cover: a search field in glass. */
   children?: ReactNode
@@ -42,7 +40,7 @@ export function PlaceCover({ title, testId, back, desk = false, className, child
       data-testid="place-cover"
       className={cn(PLACE_COVER, 'gap-4 pb-4 pt-3', className)}
     >
-      <PlaceTopRow examKey={activeKey} label={active?.examLabel} testId={testId} back={back} desk={desk} className="lg:mb-auto" />
+      <PlaceTopRow examKey={activeKey} label={active?.examLabel} testId={testId} back={back} className="lg:mb-auto" />
       <h1 className="text-[34px] font-bold leading-none tracking-tight lg:text-[44px]">{title}</h1>
       {children}
     </Cover>

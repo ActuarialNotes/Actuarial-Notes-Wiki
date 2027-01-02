@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-19
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:32143ce3fd48d05e4b27d514d43303a2bcf260badedeab2fd97ca941a7250f32
+  content_hash: sha256:2b3e888cf7c50fbecd5147e6b348f50ece73662cf829316e0cfad4d09943b671
   sources:
     - "Encyclopedia of Mathematics, Set function: a mapping defined on a family of subsets of a set; finitely additive over disjoint elements; a measure with μ(X)=1 is a probability measure, read 2026-12-19, sha256:fb213d1b30a829f5ffa6aea8d1f5e4d6420cdec5a99d23b45a12269629ba77f3 — https://encyclopediaofmath.org/wiki/Set_function"
     - "Zakon, Mathematical Analysis (LibreTexts), §7.4 Set Functions. Additivity. Continuity, Definitions 1-2 (set function = mapping on a set family; additive over finite disjoint unions), read 2026-12-19, sha256:424c37c75d3c366ee9e1a5348590b5d82377e0a47051c4716a86faf7a8a16ccb — https://math.libretexts.org/Bookshelves/Analysis/Mathematical_Analysis_(Zakon)/07%3A_Volume_and_Measure/7.04%3A_Set_Functions._Additivity._Continuity"
@@ -13,6 +13,7 @@ verification:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §1.2 Def. 1.1 (sample space, outcomes, every subset an event), Def. 1.2 (P(E)=Σ m(ω)), Ex. 1.6-1.9, set operations with inclusive 'or' and Fig. 1.7, Thm 1.1 (P(E)≥0, P(Ω)=1, monotonicity, disjoint additivity, complement with proof), Thm 1.2, Thm 1.3, Cor. 1.1, Thm 1.4 with proof 'added twice … subtracted once' and A∩B=∅ reduction (pp.18-24, PDF pp.26-32), read 2026-12-19, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §3.1 A Counting Technique N=n1·n2·…·nr (p.76, PDF p.84); §3.2 Ex. 3.5 subsets of {a,b,c} and Cor. 3.5 a set of n elements has 2^n subsets (pp.93, 104, PDF pp.101, 112); Thm 3.8 Inclusion-Exclusion Principle with sign pattern (p.104, PDF p.112), read 2026-12-19, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "SOA, Probability Exam (Exam P) syllabus, November 2026, Topic 1 General Probability, learning outcomes a-g (PDF p.2), read 2026-12-19, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
+    - "Encyclopedia of Mathematics, Set function: finitely additive, μ(∪E_i) = Σμ(E_i) for every finite collection of disjoint sets, read 2027-01-02, sha256:f0837b49c035b46c87b083b5c26fe0b32de183e06d3831cde807fcf5dbd2ac72 — https://encyclopediaofmath.org/wiki/Set_function"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Set Function.md
@@ -37,7 +38,12 @@ A [[Probability|probability]] $P$ is a set function whose collection is the [[Ev
 
 A set function $f$ is **additive** when, for any two sets $E$ and $F$ in $\mathcal{F}$ with no element in common, the number it assigns to their union is
 
-> $$f(E \cup F) = f(E) + f(F)$$
+> $$
+> \begin{aligned}
+> & f(E \cup F) = f(E) + f(F) \\
+> & \text{if } E \cap F = \varnothing
+> \end{aligned}
+> $$
 
 The number of elements in a set, $|E|$, is an additive set function. So is a probability, whose additivity is the third of the [[Axioms of Probability|axioms of probability]].
 

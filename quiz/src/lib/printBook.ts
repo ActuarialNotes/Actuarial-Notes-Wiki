@@ -9,7 +9,7 @@
 import { keyCaps, parseKeystrokes, type KeyCap } from './calculator/keySequence'
 import { parseExamPage, type ObjectiveLine } from './examPage'
 import { splitFormulaBoxes } from './formulaBoxes'
-import { conceptFormulas, pickSheet, type SheetObjective } from './formulaSheet'
+import { conceptFormulas, isAnotherExams, pickSheet, type SheetObjective } from './formulaSheet'
 import { isSyllabusConcept } from './syllabusChapters'
 import { normalizeVaultMath } from './vaultMath'
 
@@ -44,17 +44,8 @@ export interface Book {
   unchecked: string[]
   /** Concepts the syllabus names with no page to print. */
   missing: string[]
-  /** Concepts whose page is another exam's (`ANOTHER_EXAMS`): said so on a build, never dropped quietly. */
+  /** Concepts whose page is another exam's (`isAnotherExams`): said so on a build, never dropped quietly. */
   leftOut: string[]
-}
-
-/**
- * A concept an exam's syllabus names whose page is written for another exam,
- * and the concept page that teaches it for this one. The Inflation page is
- * insurance claims; Exam FM's inflation is defined on Real Rate of Interest.
- */
-const ANOTHER_EXAMS: Record<string, Record<string, string>> = {
-  FM: { Inflation: 'Real Rate of Interest' },
 }
 
 /** A link in the typeset markdown carries its concept behind this, for the page number beside it. */
@@ -126,7 +117,7 @@ export function buildBook(examMarkdown: string, read: (concept: string) => strin
       const key = name.toLowerCase()
       if (seen.has(key) || !isSyllabusConcept(ref)) continue
       seen.add(key)
-      if (ANOTHER_EXAMS[exam]?.[name]) { book.leftOut.push(name); continue }
+      if (isAnotherExams(o.name, name)) { book.leftOut.push(name); continue }
       const markdown = read(name)
       if (!markdown) { book.missing.push(name); continue }
       if (!isChecked(markdown)) book.unchecked.push(name)

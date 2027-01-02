@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-28
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:784fcf3057b1b73f45d340a951039365e4909606964545d77a0e6b3f0c84a63a
+  content_hash: sha256:2f1f8ea44941a6f19b515d9f0b007ed023f3594e6f54c45bbc0f16400c4ebff6
   sources:
     - "SOA Probability Exam (Exam P) syllabus, January 2027, Topic 2 outcomes e and f: amount an insurance company pays given deductibles, coinsurance percentages, benefit limits and inflation; moments of the loss and payment random variables (PDF p.3); 'Risk and Insurance' concepts expected (PDF pp.1, 7), sha256:252d07fc2b3be499bdee55caaf40f5bd610c2d9593bee2f0428b6614d4e14e2a — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-01-exam-p-syllabus.pdf"
     - "Bahnemann, Distributions for Actuaries (CAS Monograph 2), §2.8 Inflation Effects: Y = tX, t = 1 + r, F_Y(y) = F_X(y/t) eq.2.66, lognormal (mu + log t, sigma) PDF p.80; E[tX; l] = tE[X; l/t] eq.2.67, a fixed limit damps the trend, the leverage disappears when the limit is trended PDF p.81; §5.5 excess of a fixed lower limit, eq.5.19 and Example 5.10, layer trend = trended / untrended - 1 PDF pp.165-166, sha256:d4d172f9646852ab018ae3f0df95e5fbdbfabda4db55d6d4596977ed2eaa3ef8 — https://www.casact.org/sites/default/files/2021-03/8_Bahnemann.pdf"
@@ -14,6 +14,7 @@ verification:
     - "Fisher, McTaggart, Petker & Pettingell, Individual Risk Rating (CAS Study Note, 2019), Exam 8 reading on excess and aggregate charges, sha256:3182cd5d8ebccc92be67a246e61a527acda5b304b823448d99f8a2546ca07b81 — https://www.casact.org/sites/default/files/2021-03/8_Fisher_et_al.pdf"
     - "SOA Exam FM Sample Solutions, Q402 solution (1 + i')(1 + r) = 1 + i (PDF p.105), sha256:156a906e6f00cff0091d214d132c6a6fcb3346331a3debbfa047daeefcc0fe5d — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
     - "SOA Exam FM syllabus, December 2026, Topic 1 outcome a: inflation and real rate of interest, PDF p.2, sha256:b4189b65d60ab3c9250a8bf5ed48a28a8365c92ab7d673aba25d50ee339edb39 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-12-exam-fm-syllabus.pdf"
+    - "Frees et al., Loss Data Analytics (open text), §3.4.3 Coinsurance and Inflation: payment per loss on (1 + r)X with d and u unchanged, u the maximum covered loss, maximum payment α(u − d), E(Y^L) = α(1 + r){E[X ∧ u/(1 + r)] − E[X ∧ d/(1 + r)]}, read 2027-01-02, sha256:263021bf543b04b2881284b38b7dcbd0586b78daec371b88a1eefcd362dff732 — https://openacttexts.github.io/Loss-Data-Analytics/ChapSeverity.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Inflation.md
@@ -81,11 +82,11 @@ When a [[Benefit Limit|benefit limit]] $u$ stays fixed, the [[Limited Expected V
 
 > $$E[X' \wedge u] = (1 + r)\,E\!\left[X \wedge \tfrac{u}{1 + r}\right]$$
 
-The payment rises by less than $r$, because every loss above the limit still pays $u$. The losses above the limit rise by more than $r$. A layer from $d$ to $u$ with a coinsurance percentage $\alpha$ divides both terms by $1 + r$:
+The payment rises by less than $r$, because every loss above the limit still pays $u$. The losses above the limit rise by more than $r$. A payment with a deductible $d$, a coinsurance percentage $\alpha$ and a largest payment of $u$ stops growing at the loss $d + u/\alpha$. Both limits are divided by $1 + r$:
 
 > $$
 > \begin{aligned}
-> E[Y'] = \alpha(1 + r)\Big(&E\big[X \wedge \tfrac{u}{1+r}\big] \\
+> E[Y'] = \alpha(1 + r)\Big(&E\big[X \wedge \tfrac{d + u/\alpha}{1+r}\big] \\
 > &- E\big[X \wedge \tfrac{d}{1+r}\big]\Big)
 > \end{aligned}
 > $$

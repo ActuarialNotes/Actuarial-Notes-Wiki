@@ -163,5 +163,9 @@ Every screen was held to style guide §13.1 and §14.7 after the cover look went
 - **Decided:** a formula sheet and a tool's page are ground, not paper. Fact Check keeps its
   colours.
 
-Left: Data Sources' cover; §4.3 and §4.4 above (Community's and Jobs' underlined tabs are part
+**Jobs, 2027-01-02:** its tabs are solid in the pick, its postings and a posting's facts are filled
+cards, and the globe stands for its cover (`docs/jobs.md`, *The cover look*). Its Filter, Your city,
+Where to look and Head offices lists are still hand-made outlines with three search fields.
+
+Left: Data Sources' cover; §4.3 and §4.4 above (Community's underlined tabs are part
 of §4.3); the type sizes off the ramp (style guide §13.15); Quiz Battle and Concept Craft.

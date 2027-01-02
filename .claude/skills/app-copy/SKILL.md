@@ -70,6 +70,7 @@ One thing, one name. Use these exactly.
 | The day's work on Today | the **session** ("today's session", "your daily session"); free for every account | Today's Study Plan (that is Pro's plan, which paces the session to the exam date) |
 | The one exam every place opens on | the **exam in focus** in docs and code; on screen it is never named: the control shows the exam ("Exam P") and the sheet is **Your exams** | active exam, current exam, selected exam |
 | Taking an exam on | **Add an exam** (the screen and the row), **Add Exam P** (the button for one exam); an exam on the list is **Added** | Track, Follow, Enrol, Start studying |
+| An exam just added, over its cover | **Exam P is added**, with **Generate study plan** (Pro's; shown with the Pro tag and disabled without it) and **Stay here** | Continue, Go to Today, Create plan, Not now |
 | The date question | **When is your exam?**, with **Another date** and **Not sure yet** | Target date, Sitting, Exam window (as the question) |
 | Every exam, on Resources and the Store | **All exams**, beside the exam's own name on one switch | Everything, Any exam, All |
 | The sheet's Edit actions | **Change date**, **Mark as passed**, **Remove** | Delete, Complete, Archive |
@@ -87,7 +88,7 @@ One thing, one name. Use these exactly.
 | Starting a quiz from a concept or an objective | **Practice this** (a concept, with "152 questions" beside it on its page); **Practice General Probability** (an objective, by its name) | Start Quiz, Quiz this, Practice now |
 | A concept's level, as a control | the level itself ("Level 2", "New"), which opens **Learning Progress** | Mastery, Progress |
 | The menu beside a concept's level | **More** (Add to Flashcards, Listen, Fact Check) | Actions, Options |
-| The three questions at the end of a concept's page | **Comprehension Check**; its buttons **Start the check**, **Next**, **Finish**, **Take it again**; a page whose check is done is **Read** | Quiz, Reading check, Quick check, Completed, Done |
+| The three questions on a concept's page | **Comprehension Check**; **Check** on its button in the foot, "1 of 3" when it is part done; in it **Next**, **Finish**, **Take it again**; a page whose check is done is **Read** | Quiz, Reading check, Quick check, Completed, Done |
 | The concept after this one | **Next in General Probability** (the objective, by its name) | Up next, Continue |
 | The place for projects, tools and workflows | **Apply** (the page at `/apply`; its three cards **Projects**, **Tools**, **Workflows**, in that order). The fourth of the four places | Practice (that is quizzes), Lab, Workbench |
 | The Apply cards' counts | "1 in progress", "3 briefs"; "20 for Exam 5", "35 tools"; "2 saved" | active, ongoing, "20 tools for Exam 5", "0 for Exam 9" |
@@ -223,6 +224,19 @@ By screen: **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12
 **Learn** 2026-11-23 · **Sprints** 2026-12-29 · **Apply** 2026-11-23 · **You and Settings** 2026-11-23 ·
 **Games** 2026-11-08 · **Everywhere** 2026-11-15, 2026-11-08.
 
+- 2027-01-02 · Today, the squares under the bar · *Not yet reviewed.* A level square for each concept
+  that moved today has no caption. A screen reader hears "Concepts that levelled up or earned points
+  today", then each concept's name and level.
+- 2027-01-02 · Jobs, the list · *Not yet reviewed.* Under Nearest the list has two headings, "Near
+  Chicago" (the reader's city, by its name) and "Further away". A row's day is "Dec 28" (was "Posted
+  Dec 28"), and "Saved 0" and "Applied 0" are "Saved" and "Applied". The sort's accessible name is
+  "Sorted by Nearest. Change the order".
+  → A heading says a fact once for its rows; a row doesn't repeat it.
+- 2027-01-01 · An added exam's cover · *The maintainer asked for a "generate plan" primary button, "if
+  not [Pro] still show but can't click", and "stay here" as the secondary.* **Generate study plan**,
+  **Stay here**, under "Exam P is added". The plan's last question ends on **Generate study plan**
+  too (was "Add Exam P"). → An exception to leaving out what a reader can't act on: this one
+  locked button is shown on purpose.
 - 2026-12-30 · Workflows, starting from a file · *Not yet reviewed.* An empty workflow: "Start with your
   data" (was "What do you want to work out?"), "Choose a CSV, or paste cells copied from a spreadsheet.",
   **Start without a file**, "Search every calculation". The file: "A claims triangle", "3 accident years,
@@ -267,6 +281,11 @@ By screen: **Everywhere** 2026-12-26, 2026-12-22 (scan) · **Analytics** 2026-12
   where it said what it uses. Still to do adds "Strict run is on, so a result that rests on one of
   these isn’t shown."
   → No third mark here either: a held step keeps Default or Missing, and the rest is a sentence.
+- 2027-01-02 · Concept page and reader, Check in the foot · *Seen by the maintainer in a demo:* "Looks
+  great!" The button is **Check**, then "1 of 3", then the green tick alone; the sheet's title is
+  **Comprehension Check**. *Not in the demo:* the end of a check says "Read" and "You got all 3
+  questions on Discount Factor right."; "Couldn’t load the questions. Close this and try again."
+  → Replaces the card below and its **Start the check**: opening the check starts it.
 - 2026-12-28 · Concept page and reader, the Comprehension Check · *Not yet reviewed.* The name is
   the maintainer's ("Comprehension Check", a "read checkmark"). The card: "Answer 3 short questions
   on this page to mark it read.", **Start the check**. An answer: "Correct", or "Incorrect. The

@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-28
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:fe0bdf10b068fc383b1b47d752f5b5faaff4d48d7a93a3cccb7d3c927d4a2d32
+  content_hash: sha256:cff16ee7ba35e8e8ccaadb265130b21114554ce9974e22564e08e90d553a3dc4
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., GNU FDL), Ch. 6 §6.1, Thm 6.11 E(φ(X)) = integral φ f, PDF pp.233, 278 (printed 225, 270), sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), 4.1 Definitions and Basic Properties of expected value, definitions (discrete, continuous, mixed), change of variables, linearity without independence, increasing property, symmetry E(X)=a, E(X|A), sha256:3228c869ff2a03804690236fc072d1cf7bd9b040855c67156791b50e7d3cfba9 — https://www.randomservices.org/random/expect/Properties.html"
@@ -12,6 +12,7 @@ verification:
     - "SOA Exam C tables (Loss Models Appendix A excerpts), A.3.3.1 Exponential, PDF p.11; Poisson p_0 = e^{-λ}, E[N] = λ, PDF p.14, sha256:cefc3286baa0150b6520455e76104589f1187622212efe05a600926d0bf14e0f — https://www.soa.org/globalassets/assets/files/edu/edu-2009-fall-exam-c-table.pdf"
     - "SOA Exam FAM-L sample solutions (October 2024), Question 6.20, EPV(premiums) = P + P v p_x + P v^2 {}_2p_x, PDF p.44, sha256:68e8cc7c977cb44ab10909508a1c26d7e1cb02ccecee5761abaec1240f85d48f — https://www.soa.org/globalassets/assets/files/edu/2024/fall/solutions/2024-10-exam-fam-l-sample-solutions.pdf"
     - "SOA Probability Exam syllabus, November 2026, Topic 2 Univariate Random Variables, learning outcomes a)-f), PDF p.3, sha256:bed27462961aa988fc66c90fefa34af47ea324e2ab9109889c4e4f8f78d97397 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-11-exam-p-syllabus.pdf"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), 4.9 Expected Value as an Integral: X nonnegative ⇒ E(X) = ∫₀^∞ P(X > x) dx; X with values in N ⇒ E(X) = Σ_{k≥1} P(X ≥ k), read 2027-01-02, sha256:13db7b0f6f791843abcef65cf16e1214b8e745e3f9eeac74e01cc96fa3a032bc — https://www.randomservices.org/random/expect/Integral.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Expected Value.md
@@ -112,13 +113,13 @@ The expected value of $X$ given that $X$ exceeds a value $d$ averages over those
 
 For a random variable $X \geq 0$, the expected value is the area under the survival function $1 - F(x)$:
 
-> $$E[X] = \int_0^{\infty} \big[1 - F(x)\big]\,dx$$
+> $$E[X] = \int_0^{\infty} \big[1 - F(x)\big]\,dx \quad \text{for } X \ge 0$$
 
 - $F$ is the [[Cumulative Distribution Function (CDF)|CDF]] of $X$.
 
 For a count $N$ on $0, 1, 2, \ldots$, the integral becomes a sum:
 
-> $$E[N] = \sum_{k=0}^{\infty} P(N > k)$$
+> $$E[N] = \sum_{k=0}^{\infty} P(N > k) \quad \text{for a count } N$$
 
 > [!example]- A claim costs 0, 100 or 500 with probabilities 0.5, 0.3 and 0.2. What is its expected value from the survival function? {Example}
 > - $1 - F(x) = 0.5$ for $0 \leq x < 100$, because only claims of 100 or 500 exceed $x$.

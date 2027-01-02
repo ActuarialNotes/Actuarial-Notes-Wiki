@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-28
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:43fdac15f93aeffed8cfb3f3b206b3c0d41bfb4fcb44cda9f2993d426297e70b
+  content_hash: sha256:7d7a405a9409dd88e98acc0e50d91e3c0aad3d6699f21d6c5695a4b553fb0cab
   sources:
     - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (probabilitycourse.com), §1.3.2 Probability: Axioms 1-3, third axiom for finitely or countably many disjoint events, read 2026-12-19, sha256:27d1181d9c48f11f0513d200331f1e8171ea381d0e40a2d8d460dfd814d15ee2 — https://www.probabilitycourse.com/chapter1/1_3_2_probability.php"
     - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (probabilitycourse.com), §1.3.3 Finding Probabilities: complement rule, P(∅)=0, P(A)≤1, P(A−B)=P(A)−P(A∩B), inclusion-exclusion n=2, A⊂B ⇒ P(A)≤P(B), each proved from the axioms, read 2026-12-19, sha256:3db4c8fa361d352ef024f812ae63fdc781e28c56014fe18643c8d7e806126ab5 — https://www.probabilitycourse.com/chapter1/1_3_3_finding_probabilities.php"
@@ -15,6 +15,7 @@ verification:
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Ch.1 §2 Events: mutually exclusive events, at most one of which occurs on a run, read 2026-12-28, sha256:510418f107a11631155faaf9854f524c0e241b1319a4bc335ace7a769ee0aec3 — https://www.randomservices.org/random/prob/Events.html"
     - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Ch.1 §3 Probability Measures: the three axioms, countable additivity, complement and increasing properties, read 2026-12-28, sha256:381bc53d4a8e0bf0259a5ce1093eb2d759a56e205c38c362ddb3b1a03879c7e6 — https://www.randomservices.org/random/prob/Probability.html"
     - "SOA, Probability Exam (Exam P) syllabus, January 2027, Topic 1 General Probability, learning outcomes a-g (PDF p.2), read 2026-12-28, sha256:252d07fc2b3be499bdee55caaf40f5bd610c2d9593bee2f0428b6614d4e14e2a — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-01-exam-p-syllabus.pdf"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Ch.1 §3 Probability Measures: countable additivity for a countable, pairwise disjoint collection; A ⊆ B ⇒ P(A) ≤ P(B), read 2027-01-02, sha256:381bc53d4a8e0bf0259a5ce1093eb2d759a56e205c38c362ddb3b1a03879c7e6 — https://www.randomservices.org/random/prob/Probability.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Axioms of Probability.md
@@ -36,7 +37,12 @@ Events are **mutually exclusive** when no two of them can occur together. A die 
 
 The third axiom, **additivity**, states that for any sequence of [[Mutually Exclusive Events|mutually exclusive]] events $E_1, E_2, \ldots$, the probability of their union is the sum of their probabilities:
 
-> $$\displaystyle P\!\left(\bigcup_{i=1}^{\infty} E_i\right) = \sum_{i=1}^{\infty} P(E_i)$$
+> $$
+> \begin{aligned}
+> & P\!\left(\bigcup_{i=1}^{\infty} E_i\right) = \sum_{i=1}^{\infty} P(E_i) \\
+> & \text{for mutually exclusive } E_i
+> \end{aligned}
+> $$
 
 - The sequence may be finite, as with two mutually exclusive events $E$ and $F$, where $P(E \cup F) = P(E) + P(F)$.
 
@@ -73,7 +79,7 @@ The axioms also bound every probability. For every event $E$,
 
 If every outcome of an event $E$ is also in an event $F$, $E \subseteq F$, then
 
-> $$P(E) \leq P(F)$$
+> $$P(E) \leq P(F) \quad \text{if } E \subseteq F$$
 
 The [[Event#Special events|impossible event]] $\varnothing$ has probability $P(\varnothing) = 0$.
 

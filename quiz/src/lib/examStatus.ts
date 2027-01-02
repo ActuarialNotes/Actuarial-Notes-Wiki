@@ -8,8 +8,8 @@ import type { ItemStatus } from '@/data/tracks'
 //   'ready'       — a mature syllabus page plus a full question bank, all of it
 //                   fact checked and every question answerable from its pages:
 //                   every gate of `scripts/publication_readiness.py` passes.
-//                   Exam P, since 2026-12-19, and Exam FM, since
-//                   2026-12-26. The twelve that were (P, FM, FAM,
+//                   Exam P, since 2026-12-19, Exam FM, since
+//                   2026-12-26, and MAS-I, since 2027-01-02. The twelve that were (P, FM, FAM,
 //                   SRM, MAS-I, MAS-II, the three DISCs and Exams 5, 7 and 9)
 //                   went back to beta on 2026-12-07: the concept pages
 //                   rewritten since 2026-11-06 lost their fact checks (G4) and
@@ -42,8 +42,8 @@ export type ExamStatus = 'ready' | 'beta' | 'development'
 
 /** Exams whose material is finished enough to carry no status label at all: each passes all eight
  * gates of `publication_readiness.py --check`. The twelve ready exams went back to beta on 2026-12-07 on G4
- * and G8 (docs/roadmap.md, Lane 3); each comes back once `--check` passes again, Exam P first on 2026-12-19, then Exam FM on 2026-12-26. */
-const READY_EXAMS = new Set<string>(['P', 'FM'])
+ * and G8 (docs/roadmap.md, Lane 3); each comes back once `--check` passes again, Exam P first on 2026-12-19, then Exam FM on 2026-12-26 and MAS-I on 2027-01-02. */
+const READY_EXAMS = new Set<string>(['P', 'FM', 'MAS-I'])
 
 /**
  * Exams that exist only as a syllabus outline so far. Greyed out wherever they
@@ -133,20 +133,21 @@ export const EXAM_STATUS_LABEL: Record<ExamStatus, string | null> = {
 
 /**
  * What a status means, point by point: the Quiz screen's status line unfolds
- * them and the study guide's Beta sheet lists them (`BetaExamInfo`).
+ * them and the study guide's Beta sheet lists them (`BetaExamInfo`),
+ * which draws each one's icon by its `id`.
  */
-export const EXAM_STATUS_POINTS: Record<Exclude<ExamStatus, 'ready'>, readonly { label: string; detail: string }[]> = {
+export const EXAM_STATUS_POINTS = {
   beta: [
-    { label: 'Not everything is fact checked yet', detail: 'Each page and question has a Fact Check that says whether it has been checked against its source.' },
-    { label: 'More is on the way', detail: 'Concept pages, readings and questions are still being written for parts of the syllabus.' },
-    { label: 'When it leaves Beta', detail: 'When every page is written and checked, and every concept has a question.' },
-    { label: 'Found a mistake?', detail: 'Open Fact Check on the page or question and press Report.' },
+    { id: 'checks', label: 'Not everything is fact checked yet', detail: 'Each page and question has a Fact Check that says whether it has been checked against its source.' },
+    { id: 'more', label: 'More is on the way', detail: 'Concept pages, readings and questions are still being written for parts of the syllabus.' },
+    { id: 'leaves', label: 'When it leaves Beta', detail: 'When every page is written and checked, and every concept has a question.' },
+    { id: 'mistake', label: 'Found a mistake?', detail: 'Open Fact Check on the page or question and press Report.' },
   ],
   development: [
-    { label: 'Syllabus outline only', detail: 'The learning objectives and readings are listed. Concept pages are still being written.' },
-    { label: 'No practice questions yet', detail: 'Questions are added once the concept pages they are tagged with exist.' },
+    { id: 'outline', label: 'Syllabus outline only', detail: 'The learning objectives and readings are listed. Concept pages are still being written.' },
+    { id: 'questions', label: 'No practice questions yet', detail: 'Questions are added once the concept pages they are tagged with exist.' },
   ],
-}
+} as const satisfies Record<Exclude<ExamStatus, 'ready'>, readonly { id: string; label: string; detail: string }[]>
 
 /**
  * What the end of a credential-path row offers.

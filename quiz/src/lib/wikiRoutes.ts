@@ -46,8 +46,14 @@ export function toSlug(name: string): string {
   return encodeURIComponent(name.trim()).replace(/%20/g, '+')
 }
 
+/**
+ * The page a slug names. LinkedIn and other apps leave a closing bracket at the
+ * end of a pasted link out of the link, so `Exam+P-1+(SOA` arrives for
+ * `Exam P-1 (SOA)`: a bracket left open at the end is closed.
+ */
 export function fromSlug(slug: string): string {
-  return decodeURIComponent(slug.replace(/\+/g, ' '))
+  const name = decodeURIComponent(slug.replace(/\+/g, ' '))
+  return /\([^()]*$/.test(name) ? `${name.trimEnd()})` : name
 }
 
 export function wikiRoute(ref: WikiEntryRef): string {

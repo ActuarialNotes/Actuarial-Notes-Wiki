@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-28
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:6294fc234773ba4766c489a53a5c2f6e0fbf33087ee5321d551efe0b2632909b
+  content_hash: sha256:5346e85fbd45788a2666b2fbf05cc8fdd8e28f73a19e0ca1cfd1a050d55037f3
   sources:
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §4.1 Examples 4.1-4.2 'We consider E to be the new sample space', derivation c=1/P(E), P(F|E)=P(F∩E)/P(E) with P(E)>0 (pp.133-134, PDF pp.141-142), read 2026-12-19, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §4.1 Def. 4.1 independence P(E|F)=P(E) (p.139, PDF p.147), read 2026-12-19, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
@@ -17,6 +17,8 @@ verification:
     - "FEMA, National Flood Insurance Program (floodsmart.gov), What's Your Flood Risk?, distance to rivers and other flooding sources listed among what sets a building's flood risk, read 2026-12-28, sha256:8eb354434fbb3fe44b9f41021cb5686037281998c68cbf191f3b8c708e2916e2 — https://www.floodsmart.gov/node/4024"
     - "Grinstead & Snell, Introduction to Probability (2nd rev. ed., 2006 GNU FDL version), §4.1 conditional probability with E as the new sample space (pp.133-134, PDF pp.141-142), read 2026-12-28, sha256:763eab9894983ddfd6cd7f84685548d1515a9326a2d9fd015474534460551a5e — https://math.dartmouth.edu/~prob/prob/prob.pdf"
     - "SOA, Probability Exam (Exam P) syllabus, January 2027, Topic 1 General Probability, learning outcomes a-g (PDF p.2), read 2026-12-28, sha256:252d07fc2b3be499bdee55caaf40f5bd610c2d9593bee2f0428b6614d4e14e2a — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-01-exam-p-syllabus.pdf"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), Conditional Probability: for P(B) > 0, A ⊆ B ⇒ P(A | B) = P(A)/P(B), read 2027-01-02, sha256:32cfb9e6dc98cf7d7e99ddef2a57d71822ec0a4ba5374097807f548ea3566079 — https://www.randomservices.org/random/prob/Conditional.html"
+    - "Pishro-Nik, Introduction to Probability, Statistics, and Random Processes (probabilitycourse.com), §1.4.0 Conditional Probability: Axiom 3 for disjoint events given B; P(A | B) = P(A)/P(B) when A is a subset of B, read 2027-01-02, sha256:72699e4ee6aef5388f2daef17d27be9a2a052c2f3a2a62ab9c85d4fd263ed057 — https://www.probabilitycourse.com/chapter1/1_4_0_conditional_probability.php"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Conditional Probability.md
@@ -64,7 +66,7 @@ A statement such as "25% of those who insure a car also insure a home" gives a c
 
 If every outcome of $E$ is also in $F$, $E \subseteq F$, then $E \cap F = E$, and
 
-> $$P(E \mid F) = \frac{P(E)}{P(F)}$$
+> $$P(E \mid F) = \frac{P(E)}{P(F)} \quad \text{if } E \subseteq F$$
 
 > [!example]- A fair die is rolled and shows at least 4. What is the probability that it shows 6? {Example}
 > - Let $E = \{6\}$ and $F = \{4, 5, 6\}$, so $E \subseteq F$.
@@ -74,7 +76,13 @@ If every outcome of $E$ is also in $F$, $E \subseteq F$, then $E \cap F = E$, an
 
 Given $F$, conditional probabilities follow the same rules as probabilities. For [[Mutually Exclusive Events|mutually exclusive]] events $E_1$ and $E_2$, the probability of their union given $F$ is the sum of their conditional probabilities given $F$:
 
-> $$P(E_1 \cup E_2 \mid F) = P(E_1 \mid F) + P(E_2 \mid F)$$
+> $$
+> \begin{aligned}
+> & P(E_1 \cup E_2 \mid F) \\
+> & \quad = P(E_1 \mid F) + P(E_2 \mid F) \\
+> & \text{if } E_1 \cap E_2 = \varnothing
+> \end{aligned}
+> $$
 
 > [!example]- What is the probability that a policyholder with a claim is not middle-aged? {Example}
 > Among policyholders with a claim, 30% are young, 50% are middle-aged and 20% are older.
@@ -85,9 +93,9 @@ Given $F$, conditional probabilities follow the same rules as probabilities. For
 
 ## Conditioning on a random variable
 
-A condition on a [[Random Variable|random variable]] $X$ is an event such as $\{X > a\}$. For $b > a$, the event $\{X > b\}$ is contained in $\{X > a\}$, so
+A condition on a [[Random Variable|random variable]] $X$ is an event such as $\{X > a\}$. For $b \ge a$, the event $\{X > b\}$ is contained in $\{X > a\}$, so
 
-> $$P(X > b \mid X > a) = \frac{P(X > b)}{P(X > a)}$$
+> $$P(X > b \mid X > a) = \frac{P(X > b)}{P(X > a)} \quad \text{for } b \ge a$$
 
 The complement rule still holds inside the condition: $P(X \le b \mid X > a) = 1 - P(X > b \mid X > a)$.
 

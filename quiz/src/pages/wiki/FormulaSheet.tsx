@@ -178,14 +178,17 @@ export default function FormulaSheet() {
                 return (
                   <section key={o.name} className={cn(OUTLINE_CARD, 'overflow-hidden')} data-formula-objective={o.name}>
                     <button type="button" onClick={() => setOpenName(open ? null : o.name)} aria-expanded={open} className={cn('flex min-h-14 w-full items-center gap-3 px-4 py-3 text-left text-[17px] font-bold', FOCUS)}>
-                      <span className="min-w-0 flex-1">{o.name}</span>
+                      <span className="min-w-0 flex-1">
+                        {o.name}
+                        {o.weight && <span className="block text-subhead font-normal">{o.weight} of the exam</span>}
+                      </span>
                       <span className="tabular-nums font-medium">{countFormulas([o])}</span>
                       <Chevron className="h-4 w-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
                     </button>
                     {/* A folded objective still names its concepts to a search engine, which never unfolds one. */}
                     {!open && <ul hidden>{o.concepts.map(c => <li key={c.name}><Link to={wikiRoute({ kind: 'concept', name: c.name })}>{c.name}</Link></li>)}</ul>}
-                    {open && o.concepts.map(c => (
-                      <div key={c.name} className="border-t border-border px-4 pb-3 pt-1" data-formula-concept={c.name} data-focus-title={c.name} data-math-scope>
+                    {open && <div className="flex flex-col gap-2.5 px-2.5 pb-2.5">{o.concepts.map(c => (
+                      <div key={c.name} className="rounded-[14px] bg-ground px-4 pb-3 pt-1.5" data-formula-concept={c.name} data-focus-title={c.name} data-math-scope>
                         <button
                           type="button"
                           onClick={() => openConceptOverlay(names, names.indexOf(c.name))}
@@ -196,12 +199,12 @@ export default function FormulaSheet() {
                         </button>
                         {c.formulas.map((f, i) => (
                           <div key={i}>
-                            {f.section && f.section !== c.formulas[i - 1]?.section && <p className="mt-2 text-sm"><FormulaLabel text={f.section} /></p>}
+                            {f.section && f.section !== c.formulas[i - 1]?.section && <p className="mt-3 text-subhead"><FormulaLabel text={f.section} /></p>}
                             <div className="overflow-x-auto overflow-y-hidden py-1.5" data-math-block><FormulaTex tex={f.tex} /></div>
                           </div>
                         ))}
                       </div>
-                    ))}
+                    ))}</div>}
                   </section>
                 )
               })}

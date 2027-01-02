@@ -2,15 +2,16 @@
 verification:
   status: verified
   confidence: medium
-  last_checked: 2026-12-11
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:5a4c03618320b9d8914a4ff9c0dd1defc1a7337dbf1e23a429ae27adcd7a2c49
+  content_hash: sha256:1cbea15247d3deec8ed027214c4c7a1fb7491eec4a39810bd29f9067bb9cb5a6
   sources:
     - "SOA, Notation and terminology used for Exam FM, p.1, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.143-144, 158-160, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://web.archive.org/web/20110515191344/http://faculty.atu.edu/mfinan/actuarieshall/mainf.pdf"
     - "SOA Financial Mathematics Exam syllabus, December 2026, p.3, sha256:b4189b65d60ab3c9250a8bf5ed48a28a8365c92ab7d673aba25d50ee339edb39 — https://www.soa.org/globalassets/assets/files/edu/2026/fall/syllabi/2026-12-exam-fm-syllabus.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, p.144-147, 157-161, 168, 176-178, 184, 192, 210-213, 218-220, 228-232, 237-239, 268, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://web.archive.org/web/20110515191344/http://faculty.atu.edu/mfinan/actuarieshall/mainf.pdf"
     - "SOA, Notation and terminology used for Exam FM, p.1-2, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
+    - "Alghamdi, ACTU 371 (King Saud University), Chapter 2: Annuities, Theorem, ä_n = (1 − νⁿ)/d and d = i/(1 + i) for i ≠ 0 (PDF p.17), read 2027-01-02, sha256:8f8f11da08f1858aae9b2c613448d9def5a89335f820f838a18b6413e5a02fa4 — https://faculty.ksu.edu.sa/sites/default/files/__ACTU371_CH2MN_5.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Level Annuity.md
@@ -44,9 +45,23 @@ Dividing the present value by the annuity factor gives the [[Level Payment Annui
 
 Solving $\text{PV} = K\,a_{\overline{n}|i}$ for $n$, the number of payments is
 
-> $$n = \frac{-\ln\left(1 - i\,\text{PV}/K\right)}{\ln(1+i)}$$
+> $$
+> \begin{aligned}
+> & \text{If PV} = K\,a_{\overline{n}|i}: \\
+> & n = \frac{-\ln\left(1 - i\,\text{PV}/K\right)}{\ln(1+i)}
+> \end{aligned}
+> $$
 
 - $i\,\text{PV} < K$, or the payments never repay the present value.
+
+For payments at the start of each period, $\text{PV} = K\,\ddot{a}_{\overline{n}|i}$, the discount rate $d$ takes the place of $i$ inside the logarithm, and the number of payments is
+
+> $$
+> \begin{aligned}
+> & \text{If PV} = K\,\ddot{a}_{\overline{n}|i}: \\
+> & n = \frac{-\ln\left(1 - d\,\text{PV}/K\right)}{\ln(1+i)}
+> \end{aligned}
+> $$
 
 When $n$ is not a whole number, the whole part of $n$ is the number of full payments, and a balance is left after the last of them.
 

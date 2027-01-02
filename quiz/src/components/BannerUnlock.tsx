@@ -194,7 +194,7 @@ function BannerUnlockOverlay({ request, award, onClose }: { request: BannerUnloc
               className="mt-6 w-full"
               onClick={wear}
               disabled={wearing || busy}
-              data-sound="none"
+              data-sound="click"
               data-testid="banner-unlock-wear"
               autoFocus
             >

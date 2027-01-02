@@ -22,13 +22,15 @@ paths:
   pointed at rings its city. **The reader's city** is the button at the top left, with its flag: any
   city, with a posting or not (`lib/jobCityList.ts` over `data/jobCities.json`, written by
   `scripts/job-cities.mjs`; never hand-edit it), or Use my location. It filters nothing: the list is
-  every posting, the nearest first, each row with its distance (`jobDistance`). A posting within 25 km of that city
-  (`isNearby`) has a bar down its row's left edge and its distance filled. **The search** is a
+  every posting, the nearest first, each row with its distance (`jobDistance`). Under Nearest the list is two cards,
+  **Near <city>** (within 25 km, `isNearby`, `splitNearby`) and **Further away**; the heading is the only mark.
+  **It is drawn in the cover look** (2027-01-02): the globe stands for the cover (`CommunityMap`'s `glass`: a shade under the title, buttons in glass),
+  postings and a posting's facts are filled cards, a missing logo is a soft tile in the exam's colour, and a row says an exam once (`rowTags`). **The search** is a
   button in the globe's top right corner (`matchJobs`, `?q=`). **A posting is remote or it has a city**
   (`isRemote`: its source says remote, or it names no city): the list's head is **Remote N**
   (`?remote=1`) and **Filter** (a level, a practice area, a location —
   country, province or state, `regionCounts` — and a company, counted over the list it opens on, a tapped city's included, riding the address); then the tabs **All / Saved /
-  Applied** (`?list=`) and the sort, Nearest / For you / Newest (`sortJobs`, `?sort=`). A row's bookmark
+  Applied** (`?list=`, solid in the pick, a count on Saved and Applied only when there is one) and the sort, a label that opens Nearest / For you / Newest (`sortJobs`, `?sort=`). A row's bookmark
   saves it; a row opens the
   posting in the list's place (`?job=<id>`): its logo and title (`lib/jobMedia.ts`: `public/job-logos/`; the city photos,
   `public/job-photos/` by `scripts/job-city-photos.mjs`, are a card over the city's badge on the globe only, `CityCard`), a **Your exams** card with the way to the exam left,

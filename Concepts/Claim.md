@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: high
-  last_checked: 2026-12-28
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:63143b14d03327e06e8d36514aad68b3df639f65b83c5081c00d84ddcf9725a2
+  content_hash: sha256:afb21af74f19d6bc5bd0a060320fbea85130181ae9059c31fa6ae0aa5db771bf
   sources:
     - "SOA Probability Exam (Exam P) syllabus, January 2027, Topic 2 outcomes e and f: amount an insurance company pays given deductibles, coinsurance percentages, benefit limits and inflation; moments of the loss and payment random variables (PDF p.3); 'Risk and Insurance' concepts expected (PDF pp.1, 7), sha256:252d07fc2b3be499bdee55caaf40f5bd610c2d9593bee2f0428b6614d4e14e2a — https://www.soa.org/globalassets/assets/files/edu/2027/spring/syllabi/2027-01-exam-p-syllabus.pdf"
     - "Werner & Modlin, Basic Ratemaking (CAS, 5th ed. 2016), Ch.1 claim: demand to the insurer for indemnification; claimant an insured or a third party alleging injuries or damages covered by the policy; date of loss or accident date; report date; IBNR; open, closed, re-opened (PDF pp.14-15); loss: amount of compensation paid or payable to the claimant under the terms of the policy; case reserve (PDF p.15), sha256:6b214d4db52674df2e83343920c06781e491254bd77f27e32ba312faaff3782c — https://www.casact.org/sites/default/files/2021-03/5_Werner_Modlin.pdf"
@@ -17,6 +17,8 @@ verification:
     - "ISO Homeowners 3 Special Form HO 00 03 05 11 (Munich Re copy), Section I Conditions B.8 signed, sworn proof of loss (PDF p.14); I. Our Option, 30 days, like kind and quality; J. Loss Payment, 60 days after proof of loss and agreement, final judgment or appraisal award (PDF p.16), sha256:327bfafeb851d314170233bed729ffddc9a4dec97a8cfe089bf73f2611bf2685 — https://www.munichre.com/content/dam/munichre/mram/content-pieces/pdfs/binding-autorities-clauses/high-value-homes/HO-00-03-05-11-Homeowners-3_Special-form.pdf"
     - "ISO Building and Personal Property Coverage Form CP 00 10 10 12, Coinsurance and loss payment examples: deductible subtracted, then the lesser of the result and the Limit of Insurance, sha256:b46b0929e7effc6cfcfde0493f5a363dc32053b3afd56632776432f596a1e106 — https://www.propertyinsurancecoveragelaw.com/wp-content/uploads/2017/05/CP00101012-1.pdf"
     - "CAS DISC-IA course outline, 3.d Applying Coinsurance and other Insurance to Value Provisions; 3.e Applying Property Insurance Limits and Deductibles; 5.e Examining HO-3 Property Conditions (PDF pp.2-3), sha256:e9ce8e88d95d49d9154b6aac841f04fec43c68392171d59ca1fca10b058dd50b — https://www.casact.org/sites/default/files/2022-12/DISC_IA.pdf"
+    - "Frees et al., Loss Data Analytics (open text), §5.3: N ~ Poi(λ) gives Var(S_N) = λ(σ² + μ²) = λE(X²), read 2027-01-02, sha256:09489050a45e6eb2ee0d96804458eb22c936a61716227e08ad0398b9cba870d4 — https://openacttexts.github.io/Loss-Data-Analytics/ChapAggLossModels.html"
+    - "Siegrist, Probability, Mathematical Statistics, and Stochastic Processes (randomservices.org), 14.8 Compound Poisson Processes: var(V_t) = (μ² + σ²)rt, read 2027-01-02, sha256:6c5a27a1dc417fbb651a6271f8bb72c6e6f9790ae3c59c781f8f51c29961afd6 — https://www.randomservices.org/random/poisson/Compound.html"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Claim.md
@@ -66,7 +68,7 @@ The total varies because the claim sizes vary and because the count varies. The 
 
 When $N$ is [[Poisson Distribution|Poisson]] with mean $\lambda$, $E[N] = \text{Var}(N) = \lambda$, and the two terms combine into the second moment of a claim:
 
-> $$\text{Var}(S) = \lambda\,E[X^2]$$
+> $$\text{Var}(S) = \lambda\,E[X^2] \quad \text{for Poisson } N$$
 
 > [!example]- What is the standard deviation of the aggregate claims? {Example}
 > Claims arrive as a Poisson count with mean 40 a year. Each claim has mean 5,000 and standard deviation 10,000.

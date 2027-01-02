@@ -19,6 +19,7 @@
  */
 
 import {
+  CLICK_UP_AT,
   DEFAULT_VOLUME,
   SOUND_PATHS,
   SOUND_RECIPES,
@@ -160,6 +161,9 @@ export const ROOM = {
   floorHz: 260,
 } as const
 
+/** A room's shape, as `roomImpulse` draws it. The exam themes ring in a larger one (`examThemes.ts`). */
+export type RoomShape = { [K in 'preDelay' | 'onset' | 'rt60' | 'brightHz' | 'darkHz']: number }
+
 /**
  * Where the catalogue's sound stops at the bottom, for headphones.
  *
@@ -212,8 +216,8 @@ function getCtx(): AudioContext | null {
     }
   }
   // Browsers suspend contexts created before the first gesture, and again when
-  // a tab is backgrounded; resuming is a no-op when already running.
-  if (ctx.state === 'suspended') void ctx.resume().catch(() => {})
+  // a tab is backgrounded (iOS calls a phone call `interrupted`).
+  if (ctx.state !== 'running') void ctx.resume().catch(() => {})
   return ctx
 }
 
@@ -223,8 +227,49 @@ function getCtx(): AudioContext | null {
  * from a timer, not a click — isn't swallowed by the autoplay policy.
  */
 export function unlockSound() {
+  lastGestureAt = Date.now()
   getCtx()
 }
+
+/** When the reader last pressed or typed something; `unlockSound` records it. */
+let lastGestureAt = 0
+
+/** How long after a gesture a suspended context is expected to come back. */
+const RESUME_GRACE_MS = 1000
+
+/**
+ * Whether a cue started now would be heard now. A suspended context's clock
+ * stands still, so cues started on one pile up at the same instant and all
+ * sound together when the next press wakes it. One is only worth starting if a
+ * press has just asked the context to resume.
+ */
+export function canSound(state: string, msSinceGesture: number): boolean {
+  return state === 'running' || msSinceGesture < RESUME_GRACE_MS
+}
+
+/**
+ * Work out the noise and the room while the page is idle. Done on first use
+ * they held up the first press, and on a slow phone the first right answer by
+ * about a tenth of a second. Returns the cancel.
+ */
+export function prepareSound(): () => void {
+  if (typeof window === 'undefined' || unavailable || !soundAudible()) return () => {}
+  const work = () => {
+    noiseData ??= pinkNoise(PREPARED_RATE * NOISE_SECONDS)
+    roomData ??= { rate: PREPARED_RATE, channels: roomImpulse(PREPARED_RATE, REVERB_SECONDS) }
+  }
+  if (typeof window.requestIdleCallback === 'function') {
+    const id = window.requestIdleCallback(work, { timeout: 4000 })
+    return () => window.cancelIdleCallback(id)
+  }
+  const id = window.setTimeout(work, 1500)
+  return () => window.clearTimeout(id)
+}
+
+/** What nearly every device runs at. Another rate works its room out on first use. */
+const PREPARED_RATE = 48_000
+let noiseData: Float32Array | null = null
+let roomData: { rate: number; channels: [Float32Array, Float32Array] } | null = null
 
 /**
  * The transfer curve of the output stage: a straight line up to `knee`, then a
@@ -313,7 +358,7 @@ export function pinkNoise(length: number, random: () => number = Math.random): F
 /** The noise every noise-based cue reads from, built once. */
 function getNoiseBuffer(audio: AudioContext): AudioBuffer {
   if (!noiseBuffer) {
-    const data = pinkNoise(Math.floor(audio.sampleRate * NOISE_SECONDS))
+    const data = noiseData ?? pinkNoise(Math.floor(audio.sampleRate * NOISE_SECONDS))
     noiseBuffer = audio.createBuffer(1, data.length, audio.sampleRate)
     noiseBuffer.getChannelData(0).set(data)
   }
@@ -346,9 +391,10 @@ export function roomImpulse(
   sampleRate: number,
   seconds: number,
   random: () => number = Math.random,
+  room: RoomShape = ROOM,
 ): [Float32Array, Float32Array] {
   const length = Math.max(1, Math.floor(sampleRate * seconds))
-  const delay = Math.min(length, Math.floor(sampleRate * ROOM.preDelay))
+  const delay = Math.min(length, Math.floor(sampleRate * room.preDelay))
   const tailLength = Math.max(1, length - delay)
   // The last 50 ms fade to nothing, so the buffer never ends on a step.
   const release = Math.max(1, Math.floor(sampleRate * 0.05))
@@ -357,15 +403,15 @@ export function roomImpulse(
     let lowpassed = 0
     for (let i = delay; i < length; i++) {
       const t = (i - delay) / sampleRate
-      const cutoff = ROOM.brightHz * Math.pow(ROOM.darkHz / ROOM.brightHz, (i - delay) / tailLength)
+      const cutoff = room.brightHz * Math.pow(room.darkHz / room.brightHz, (i - delay) / tailLength)
       const a = 1 - Math.exp((-2 * Math.PI * cutoff) / sampleRate)
       lowpassed += (random() * 2 - 1 - lowpassed) * a
       // A closing lowpass throws energy away as it closes. Give half of it
       // back (in decibels): the tail still loses its top end faster than its
       // body, as a room does, without the low end swelling as it darkens.
       const body = Math.pow((2 - a) / a, 0.25)
-      const decay = Math.pow(10, (-3 * t) / ROOM.rt60)
-      const onset = Math.min(1, t / ROOM.onset)
+      const decay = Math.pow(10, (-3 * t) / room.rt60)
+      const onset = Math.min(1, t / room.onset)
       const end = Math.min(1, (length - 1 - i) / release)
       data[i] = lowpassed * body * decay * onset * end
     }
@@ -377,7 +423,9 @@ export function roomImpulse(
 function getReverb(audio: AudioContext, dest: AudioNode): ConvolverNode | null {
   if (reverb) return reverb
   try {
-    const [left, right] = roomImpulse(audio.sampleRate, REVERB_SECONDS)
+    const [left, right] = roomData?.rate === audio.sampleRate
+      ? roomData.channels
+      : roomImpulse(audio.sampleRate, REVERB_SECONDS)
     const ir = audio.createBuffer(2, left.length, audio.sampleRate)
     ir.getChannelData(0).set(left)
     ir.getChannelData(1).set(right)
@@ -614,6 +662,18 @@ function heard(event: SoundEvent, kind: 'play' | 'reset') {
  * and safe to call when sound is off, unsupported or throttled: it just
  * returns.
  */
+/** When the button of the press in flight comes back up, on the audio clock. */
+let secondBeatAt = 0
+
+/**
+ * Set a press's second beat `ms` from now. Every cue asked for before then
+ * waits for it, so what a press causes lands with the button coming up and a
+ * press is never heard as three sounds in a row.
+ */
+export function setSecondBeat(ms: number) {
+  if (ctx) secondBeatAt = ctx.currentTime + ms / 1000
+}
+
 export function playSound(event: SoundEvent) {
   if (!soundAudible()) return
   const recipe = SOUND_RECIPES[event]
@@ -632,12 +692,15 @@ export function playSound(event: SoundEvent) {
   }
 
   const audio = getCtx()
-  if (!audio || !master) return
+  if (!audio || !master || !canSound(audio.state, Date.now() - lastGestureAt)) return
   try {
     const { voices, bloom } = advanceCombo(event, recipe)
     // No two plays are quite the same sound — see `playVariation`.
     const variation = playVariation()
-    const t0 = audio.currentTime + 0.001
+    const now = audio.currentTime + 0.001
+    const strikes = event === 'click' || event === 'clickDown'
+    const t0 = strikes ? now : Math.max(now, secondBeatAt)
+    if (event === 'click') secondBeatAt = now + CLICK_UP_AT
     const bus = audio.createGain()
     bus.gain.value = recipe.gain * variation.gain
     let tail: AudioNode = bus
@@ -681,6 +744,15 @@ export function playSound(event: SoundEvent) {
       try { send?.disconnect() } catch { /* ignore */ }
     }, ms)
   } catch { /* ignore */ }
+}
+
+/**
+ * A press the delegated listener can't see (a page shortcut): the click, and
+ * the layer that says what it did, which lands on the click's second beat.
+ */
+export function playPress(layer?: SoundEvent) {
+  playSound('click')
+  if (layer) playSound(layer)
 }
 
 // ---------------------------------------------------------------------------

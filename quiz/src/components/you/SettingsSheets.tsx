@@ -15,7 +15,7 @@ import { buttonVariants } from '@/components/ui/buttonVariants'
 import { Popup, PopupTitle } from '@/components/ui/Popup'
 import { ChoiceRow, SwitchRow } from '@/components/you/rows'
 import { cn } from '@/lib/utils'
-import { holdFollowUps, playSound } from '@/lib/soundEngine'
+import { holdFollowUps, playPress, playSound } from '@/lib/soundEngine'
 import { isGuideOn, isSoundtrackOn, setGuideOn, setSoundtrackOn, subscribeSoundtrack } from '@/lib/soundtrackSwitch'
 import { GUIDE_VOICE_ENABLED, SOUNDTRACK_ENABLED } from '@/lib/featureFlags'
 import type { SoundEvent } from '@/lib/soundConfig'
@@ -123,7 +123,7 @@ export function SoundSheet({ onClose }: { onClose: () => void }) {
           label="Sound effects"
           on={enabled}
           sound="none"
-          onChange={next => { setEnabled(next); if (next) play('toggleOn') }}
+          onChange={next => { setEnabled(next); if (next) playPress('toggleOn') }}
           testId="sound-switch"
         />
         <div className={cn('flex min-h-[56px] items-center gap-3.5', !enabled && 'opacity-40')}>

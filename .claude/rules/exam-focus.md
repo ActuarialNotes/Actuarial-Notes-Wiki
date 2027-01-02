@@ -27,17 +27,19 @@ paths:
   (`switchDestination`): an exam's study guide goes to the chosen exam's guide, and Practice
   opened on `?topic=` drops the topic. Resources, the Store and Quiz history drop
   their Exam filter the same way (`EXAM_FILTER_PARAMS`), a named exam or All exams, and keep the rest. An exam added from Practice lands on Practice, on its
-  quiz setup (`AddExamFlow`'s `to`); added anywhere else it lands on Today. The
+  quiz setup (`AddExamFlow`'s `to`); added anywhere else the reader stays on that page.
+  The page underneath moves to the new exam in the same tick it comes into focus
+  (`useAddExam`'s `onFocus`): a tick later, an address naming another exam has put that one back. It replaces the history entry, so Back can't either. The
   module is also what the sheet lists (`switcherRows`), what Add an exam lists
   (`addExamSections`: ready and beta exams by credential, in-development ones folded; it is the
   full ladder) and which sittings "When is your exam?" offers (`offeredSittings`: rows of
   `data/examSittings.ts`, never made up; a sitting held over a window then asks which day,
-  `windowWeeks` in `lib/planSetup.ts`). With Pro the flow goes on to the plan's own questions —
+  `windowWeeks` in `lib/planSetup.ts`). The exam is then added and its cover holds the screen with **Generate study plan** (Pro's;
+  drawn but disabled without it) and **Stay here**. Generate goes on to the plan's own questions —
   **When do you want to be ready?** (the day before, 1 week or 2 weeks before, or another date)
   and **How do you want to study?** (Recommended path, syllabus order or heaviest topics first) — saves them as the
   exam's study-plan config, builds the plan Today will show and plays it forming, from the ready
-  date back to today (`components/switcher/PlanForming.tsx`, paced by `lib/planForming.ts`). A free
-  reader's flow ends at the date: there is no plan to pace. A **visitor's exams live in the browser**
+  date back to today (`components/switcher/PlanForming.tsx`, paced by `lib/planForming.ts`). A **visitor's exams live in the browser**
   (`quiz.browserExams`, read and written by the same context, joined to the account once on
   sign-in), so `useExamProgress` works signed out and Today is open to a visitor. The screens are
   `components/switcher/`: `ExamSwitcherButton` (the control: logo, name, chevron),
@@ -63,11 +65,14 @@ paths:
   (`AddExamPanel`, opening the switcher) on Today, Study Guides and Practice, never the inline flow.
 
 - **An added exam's cover fills the screen** (`ExamAddedCover.tsx`, style guide §14.6). `AddExamFlow`
-  awaits `useExamAdded().play` after the exam is saved, and changes the page underneath once it
-  resolves. The store owns the timing, so the flow goes on even if the picture never draws. The
-  fold lands on `.place-cover`, using the numbers of `CoverArt anchor="top"` (130% wide, 34% up):
-  change both together. The e2e suite runs with motion on, so it plays in every spec that adds an
-  exam: wait on what comes after it.
+  awaits `useExamAdded().play` after the exam is saved: it resolves with the reader's choice,
+  `plan` or `stay`, and the flow changes what is underneath. The store resolves `stay` by itself if
+  the picture never draws (`EXAM_ADDED_WAIT_MS`), so the flow always goes on. Today's finished-session popup
+  waits for it. The
+  way out carries each band on the way it came in (`COVER_ONWARD`, `lib/coverArt.ts`), so a new
+  direction in the `cover-draw-*` keyframes is changed there too. It waits for the page underneath to be drawn and the popup closed. It holds in every spec that adds an
+  exam, motion or not: press *Stay here*. The exam's theme starts beside
+  it (`lib/examThemePlayer.ts`, `docs/sound-design.md`) and fades when they pick.
 
 - `bodyFilter.ts` — the **SOA / CAS / CIA picker**: which body's exams a list shows, one stored
   choice with one fallback (the reader's track's body). Until Phase E it rode the title row of

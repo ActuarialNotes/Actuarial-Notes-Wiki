@@ -34,6 +34,8 @@ import { sectionsLine, type ReadRow } from '@/lib/readingRoutes'
 import { revealProps } from '@/lib/doneReveal'
 import { highlightOrder, highlightStepMs, highlightTotalMs } from '@/lib/startHighlight'
 import { cn } from '@/lib/utils'
+import type { MovedConcept } from '@/lib/syllabusObjectives'
+import { ConceptSquares } from './ConceptSquares'
 import { PaceMyPlanRow } from './TodayTiles'
 
 const STEP_ICON: Record<SessionStepKind, LucideIcon> = {
@@ -84,7 +86,17 @@ export interface SessionCardProps {
    * card's own check. Drawn ticking off, one after another.
    */
   reveal?: ReadonlyMap<string, number>
+  /** Concepts that levelled up or earned points today, a square each under the bar. Not on another day's plan. */
+  moved?: MovedToday
   className?: string
+}
+
+export interface MovedToday {
+  concepts: readonly MovedConcept[]
+  /** Opens a concept, which needn't be one of the session's. */
+  onConcept: (name: string) => void
+  /** The concept the reader is open on, lower-cased. */
+  current: string | null
 }
 
 export interface SessionReading {
@@ -97,7 +109,7 @@ export interface SessionReading {
 
 export function SessionCard({
   view, onLength, onStart, onWrapUp, launching, onConcept, currentConcept,
-  missedToday, onFixMissed, expanded = false, otherDay, reading, pace, listen, week, reveal, className,
+  missedToday, onFixMissed, expanded = false, otherDay, reading, pace, listen, week, reveal, moved, className,
 }: SessionCardProps) {
   const alone = view.steps.length === 1 && view.steps[0].count <= OPEN_WHEN_ALONE
   const [open, setOpen] = useState<SessionStepKind | 'read' | null>(null)
@@ -183,6 +195,20 @@ export function SessionCard({
           style={{ width: `${sessionPct(view.steps)}%` }}
         />
       </div>
+      )}
+
+      {moved && !otherDay && moved.concepts.length > 0 && (
+        <div data-testid="today-moved" className={cn('transition-opacity', dim && 'opacity-30')}>
+          <ConceptSquares
+            label="Concepts that levelled up or earned points today"
+            names={moved.concepts.map(c => c.name)}
+            states={moved.concepts.map(c => c.state)}
+            toward={moved.concepts.map(c => c.toward)}
+            current={moved.current}
+            onConcept={moved.onConcept}
+            size="lg"
+          />
+        </div>
       )}
 
       {pace && !otherDay && (

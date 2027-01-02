@@ -12,7 +12,7 @@ sound synthesized" below.
 
 The sound is **the desk**. The app already moves like paper on a desk
 (`docs/style-guide.md` §9.1), so every cue is an object on that desk you could
-pick up: a wooden key, a pencil, a sheet of card, a rubber stamp, a brass
+pick up: a mouse button, a pencil, a sheet of card, a rubber stamp, a brass
 latch, a wooden bar, a match, a dish of glass beads, a desk bell. Chosen with
 the maintainer on 2026-11-29 from three playable directions (Desk, Score,
 Arcade) and then two variations on Desk (Crisp, Heavy).
@@ -21,27 +21,32 @@ Arcade) and then two variations on Desk (Crisp, Heavy).
    desk that makes it. A cue with no object behind it is a synthesizer.
 2. **Interface feedback is quiet and short.** A press is a few hundredths of
    a second, dry, and sits under every reward.
-3. **A click is a wooden key; a committing press is a stamp.** `click` is the
-   snap of a key's edge and the hollow knock of the key, a narrow band at
-   750 Hz, with the faintest knock of wood under it (25 ms, too short to be a
-   note). `press` (the solid `Button` variants: Start, Check, Finish, Save,
-   Delete) is a rubber stamp brought down: a low thud gone inside a tenth of a
-   second, the felt of the stamp and the contact of its edge. Only `press`
-   lands with a body; no everyday cue carries a third of its weight.
+3. **One click under everything, and a layer that says what it did.** `click`
+   is a quiet mouse's button, down and back up: the switch snapping over and the button
+   meeting the bottom, then the same switch springing back, lighter and higher
+   (the maintainer, 2027-01-02: "more like … a mouse click, with down and up
+   beat"). Every control plays it,
+   the same one, and a press that changes something adds its own sound on the
+   second beat, as the button comes up: Check adds a latch snapping shut, a grade its
+   pencil mark, Start its wooden note. Two beats, never three. See "The click and its layer". `press` is the one layer with a
+   thump in it; Check had one and lost it (the maintainer, 2027-01-02).
 4. **Ticks are pencil, switches are a latch.** `tick` is a tick drawn in
    pencil, two strokes, the second rising as the lead lifts; `untick` is the
-   same tick rubbed out with the eraser on the pencil's end, two duller rubs
-   falling, so a list of picks says which way each press went. A topic that
+   same tick rubbed out with the eraser on the pencil's end, one duller rub,
+   so a list of picks says which way each press went. A topic that
    ticks every question under it is `tickAll`, the pencil run down a column,
-   and clearing a group or every pick is `untickAll`, the eraser swept across.
+   and clearing a group or every pick is `untickAll`, the eraser dabbed down it.
    The toggles are a
    brass latch: the snap, then the tongue clicking home higher (on) or lower
    (off).
-5. **Paper moves on filtered noise, and lands.** `open`, `close`, `page`,
-   `navigate`, `ruffle` and `shuffle` are noise sweeps with no note in them;
-   `open` and `close` end on the soft knock of the sheet landing. What ends,
-   folds or leaves has a sound as much as what arrives: see "Windows, menus
-   and folds".
+5. **No whooshes.** Nothing sounds like air: no broad band of noise that swells
+   or slides (the maintainer, 2027-01-02). What used to slide now lands: a
+   popup is set down, a menu is a light tap. A page turned is the exception
+   (`PAGE_TURNS`): the sheet sweeps over and falls, and that is "not really a
+   woosh". A page move was nothing but a slide, so `navigate`,
+   `back` and `slide` are silent (they stay as events, which the soundtrack
+   listens for). A pencil stroke is a narrow band, a few hundredths of a second
+   long, and stays. `soundConfig.test.ts` holds every recipe to this.
 6. **Wood for what is frequent, metal for what is rare.** A right answer, a
    collected card, a level-up and a launch are a soft mallet on a wooden bar
    (`bar`): round, short, nothing sustained above 1 kHz, in a small room. The
@@ -51,8 +56,8 @@ Arcade) and then two variations on Desk (Crisp, Heavy).
    gold and silver medals (`medalGold`, `medalSilver`) ring the same bell,
    once a board. Bell partials
    (`BELL_PARTIALS`: 2, 2.76, 5.4) appear nowhere else.
-7. **A right answer is marked, then praised.** `correct` is the pencil tick,
-   then one wooden note. One note, not two: it fires forty times a session.
+7. **A right answer is one note.** `correct` is one
+   wooden note with a pencil's flick on its front edge. One note, not two: it fires forty times a session.
    The ceremonies get a pickup and a landing.
 8. **Mistakes are silent.** There is deliberately no `wrong` cue. A wrong
    answer is already obvious on screen, and buzzing at someone who is studying
@@ -61,8 +66,7 @@ Arcade) and then two variations on Desk (Crisp, Heavy).
    at the pitch the run started from. A quiz run with the answers held back
    for /review (reveal `'end'`) plays no `correct` either; `pages/Quiz.tsx`
    gates it on the reveal. A mistake *fixed* is the one place a past miss is
-   heard: `fix` scribbles the old answer out before `correct` ticks the new
-   one, and only once it is right.
+   heard: `fix` strikes the old answer out under `correct`'s note, and only once it is right.
 9. **Loudness is the hierarchy, measured as it is heard.** `correct` fires
    forty times to `complete`'s one, so it sits under the ceremonies; the
    interface sits under `correct`; `ruffle` sits under everything it repeats
@@ -82,7 +86,7 @@ Arcade) and then two variations on Desk (Crisp, Heavy).
    cleaner on a phone than on headphones. A-weighting, which the loudness
    tests use, rates rumble as quiet, so it never showed there. Three things
    now keep the bottom clean (`FLOOR`, `ROOM` in `soundEngine.ts`): every
-   noise burst is high-passed at 180 Hz, so a `lowpass` slide is really a
+   noise burst is high-passed at 180 Hz, so a `lowpass` burst is really a
    band (the floor sits an octave under every band the catalogue writes,
    and `soundEngine.test.ts` holds it there); the output is high-passed at
    38 Hz, under the stamp's A1; and the room gives nothing back under
@@ -108,14 +112,15 @@ Arcade) and then two variations on Desk (Crisp, Heavy).
 
 | File | Role |
 | --- | --- |
-| `quiz/src/lib/soundConfig.ts` | The catalogue: every cue as plain data (tones, noise sweeps, envelopes, levels). Edit sounds here. |
+| `quiz/src/lib/soundConfig.ts` | The catalogue: every cue as plain data (tones, noise, envelopes, levels). Edit sounds here. |
 | `quiz/src/lib/soundEngine.ts` | One AudioContext for the app, the synth that renders a recipe, the pink noise, the shared room, the soft-clipping output stage, the combo counters, and the enabled/volume store (localStorage-backed). The buffers and the output curve are pure functions (`pinkNoise`, `roomImpulse`, `softClipCurve`), tested in `soundEngine.test.ts`. |
 | `quiz/src/lib/soundInteractions.ts` | Pure decision table: given a description of the pressed element, which cue plays. |
-| `quiz/src/components/SoundEffects.tsx` | Mounted once in `App`. One delegated listener gives every control its press cue (see "When a press counts as a press"), and a change of page its cue (`navigate`, `back`, `slide`); also unlocks the AudioContext on the first gesture. |
+| `quiz/src/components/SoundEffects.tsx` | Mounted once in `App`. One delegated listener gives every control its press cue (see "When a press counts as a press"), and a change of page its event (`navigate`, `back`, `slide`, all silent); also unlocks the AudioContext on the first gesture. |
 | `quiz/src/lib/overlaySound.ts` · `quiz/src/components/OverlaySound.tsx` | Every dialog, sheet, menu and the reader heard arriving and leaving: the pure decision (`overlayCue`), and the one observer that asks it. See "Windows, menus and folds". |
 | `quiz/src/hooks/useSoundEffects.ts` | `useSoundEffects()` (settings + `play`), plus `useSoundOnMount` / `useSoundOnToggle` for surfaces whose sound belongs to the surface (a celebration, never a popup's open or close). |
 | `quiz/src/lib/soundtrack.ts` · `soundtrackPlayer.ts` · `soundtrackSwitch.ts` · `components/Soundtrack.tsx` | The soundtrack: the score as pure data, the player, its switch (off by default), and the one component that tells the player the page's mood. See "The soundtrack". |
-| `quiz/src/lib/musicVoices.ts` | The instruments both scores play on (pad, bass, struck bar, pulse, shaker). |
+| `quiz/src/lib/examThemes.ts` · `examThemePlayer.ts` | The tune an added exam plays with its cover. See "The exam themes". |
+| `quiz/src/lib/musicVoices.ts` | The instruments the scores play on; an exam theme is its marimba (pad, bass, struck bar, pulse, shaker). |
 | `SoundSheet` in `quiz/src/components/you/SettingsSheets.tsx` | Settings → Sound: the popup with the on/off switch, the volume and the Soundtrack switch. The row shows the volume, or Off. The sidebar's own sound button went with the redesign's You (`docs/redesign-spec.md` §7b); a quiz's More menu still mutes. |
 
 ## Why it doesn't sound synthesized
@@ -171,6 +176,63 @@ gains roughly halved to keep each cue at (or a touch under) its old loudness.
 Rendered offline in Chromium and measured against the previous engine, the
 paper and press cues lost 3–8 dB above 5 kHz at matched loudness, and two
 clicks in a row went from identical to about half-correlated.
+
+## The click and its layer
+
+`pressCues` (`lib/soundInteractions.ts`) turns a press into what it plays:
+`click`, then the control's own cue, if it has one. The click is two beats, and
+the layer lands on the second.
+
+**A press is two beats, never three** (the maintainer, 2027-01-02: "it should
+never be 3 sounds in sequence. If there's a layered sound over the click, it
+should arrive on the 2nd beat"). Two things hold that:
+
+- **Everything a press causes waits for the second beat.** The engine knows when
+  the button comes back up (`setSecondBeat` in `soundEngine.ts`), and any cue
+  asked for before then is started at that moment: the layer, and whatever the
+  handler plays (`correct` after Check, `fix` under it, the bell on Finish).
+- **Every cue is one hit.** `asOneHit` (`soundConfig.ts`) draws a recipe's parts
+  together until they land within `ONE_HIT`, so two taps are a chord and a
+  crackle a crunch. Recipes are still written with the parts in order. The
+  exceptions are named in `RUNS_ON`: something won, something that arrives by
+  itself, and a page turning over, which is one movement. `soundConfig.test.ts` holds every other cue to it.
+
+**And a press is an impact, not a beep** (the maintainer, 2027-01-02: "fix the
+resonance … make it sound more physical than digital"). The layers used to be a
+short falling sine, which a phone speaker plays as a synth blip, and some bands
+were narrow enough to whistle. Now a press is made of noise alone: a contact, and
+two wide bands for the body of the thing knocked (`tap`), never tighter than
+`TIGHTEST_Q`. The one tone left is a thud under 300 Hz. Notes belong to what was
+won (`correct`, Full, Start, the bell), on a bar whose upper mode is knocked out
+of it in a twentieth of a second.
+
+What else follows:
+
+- **The two beats are the reader's own.** A mouse plays `clickDown` as the button
+  goes down and `clickUp` when it is let go, so a slow press sounds slow. The up
+  beat waits for `MIN_HOLD_MS` (a trackpad's tap goes down and up in one
+  instant). A finger's press is only known once it is over, so a tap and a key
+  play the whole `click`, its beats `CLICK_UP_AT` apart.
+- **A recipe never contains the click.** It holds only what its moment adds.
+  Measured on the rendered sound (A-weighted, loudest tenth of a second, full
+  volume), the click is at about −39 dB, a press with its layer between about −35 and
+  −24, and a right answer at −24.
+- **A cue played by the handler still needs the click.** A control whose
+  handler calls `playSound` (Got it, Next, Flag) carries `data-sound="click"`,
+  not `"none"`. `"none"` is for a control that makes no sound of its own or
+  closes an overlay that does.
+- **A key press is a press.** A page shortcut (1 to 5, Enter, F, and 1 and 2 on
+  Flashcards) goes through `playPress(layer)`, since the listener only sees the
+  pointer and Enter on a focused control.
+
+What happens because of a press, rather than being one (`correct`, `complete`,
+`levelUp`, a goal), has no click in it. A miss stays silent: Check is heard, the
+verdict isn't, and None and Again say only that the grade was taken.
+
+**Nothing queues.** A browser keeps the sound off until the first press, and a
+cue started before that used to wait and sound with every other one at the first
+tap. `canSound` drops it instead. The noise and the room are worked out while
+the page is idle (`prepareSound`), so the first press doesn't wait for them.
 
 ## When a press counts as a press
 
@@ -316,23 +378,23 @@ rather than bunching notes together.
 
 | Cue | When |
 | --- | --- |
-| `click` | Any button, link or menu item — a wooden key |
+| `click` | Every control, and under every layer below: a mouse button down and up (`clickDown`, `clickUp`) |
 | `press` | A committing action: the solid `Button` variants, or `data-sound="press"`. A rubber stamp |
-| `check` | Check, under a quiz question (the button or Enter): a thump and then a click, the stamp brought down and its catch locking |
-| `select` | Picking one of several — an answer option, a tab, a radio |
+| `check` | Check, under a quiz question (the button or Enter): a small latch snapping shut |
+| `select` | Picking one of several (an answer option, a tab, a radio): the card pushed home, one bright tap |
 | `tick` | Ticking an item in a list of choices — a topic, a concept, a question. A pencil tick |
 | `untick` | Unticking one: the tick rubbed out with the eraser. Played for a box already ticked (`aria-checked`, `aria-pressed`, or `data-checked` on a row with no role), never for a tab or radio pressed again |
 | `tickAll` | Ticking a group at once: a topic row in the quiz setup's Topics. The pencil run down a column |
 | `untickAll` | Clearing a group or every pick: a ticked topic row, the one search's and Practice's **Clear**. The eraser swept across |
 | `toggleOn` / `toggleOff` | Switches, pitched up or down to match |
-| `navigate` | A change of page that lays a sheet over the one being read (`push`) |
-| `back` | Back, or a link up a place: the top sheet lifted off (`pop`). `navigate` falling |
-| `slide` | A move between the four places: the desk pushed sideways (`next` / `prev`) |
-| `open` / `close` | A popup, sheet or the reader sliding in or out, however it was closed. Played by `OverlaySound` |
-| `dismiss` | A sheet pulled off the screen by its handle: flicked off the desk, so it never lands |
-| `lift` / `lay` | A menu or dropdown opening and closing: an index card lifted off the pile and laid back |
+| `navigate` | A change of page that lays a sheet over the one being read (`push`). Silent |
+| `back` | Back, or a link up a place (`pop`). Silent |
+| `slide` | A move between the four places (`next` / `prev`). Silent |
+| `open` / `close` | A popup, sheet or the reader arriving or leaving, however it was closed: a knock, and a lower, firmer one. Played by `OverlaySound` |
+| `dismiss` | A sheet pulled off the screen by its handle: one light tap |
+| `lift` / `lay` | A menu or dropdown opening and closing: a light tap, higher then lower |
 | `unfold` / `fold` | A disclosure folded open or shut (`aria-expanded`, a `<summary>`, a pressed Show more): a paper crease |
-| `discard` | Removing something: a card from the deck, an exam, a workflow or a step, Leave on the Return to quiz pill. Slid into the tray |
+| `discard` | Removing something: a card from the deck, an exam, a workflow or a step, Leave on the Return to quiz pill. Dropped into the tray |
 | `pickUp` / `putDown` | A drag starting and ending: the Deck's reorder, a Concept Craft card dropped on the board |
 | `connect` | A workflow step linked to another as it is added: a wooden peg tapped home |
 | `copy` | Something copied to the clipboard (a link, a value, a brief, a room code): a slip torn off a carbon pad |
@@ -340,17 +402,17 @@ rather than bunching notes together.
 | `fileIn` | A file taken in: a CSV on a workflow (added or replaced), files uploaded into a project. A sheet dropped into the in-tray |
 | `loading` / `loaded` | A wait long enough to show: a desk drawer pulled out, and pushed home when what was waited for arrives. Played by `LoadingSound` — see "Waiting" |
 | `focusOpen` / `focusClose` | An image or an equation brought up to look at, and put away: a loupe set down on the page and lifted off. Played by `OverlaySound` for a `lens` overlay — see "The loupe" |
-| `viewNext` / `viewPrev` | The next or previous image or equation under the loupe: a glossy print slid aside, or back on top |
+| `viewNext` / `viewPrev` | The next or previous image or equation under the loupe: a tap with an answering one |
 | `viewEdge` | An arrow key with nowhere to go, in the loupe or the PDF reader: the print nudged against the end of the stack |
-| `lensIn` / `lensOut` | A zoom step in or out of an image, an equation or a PDF page: the loupe brought closer or drawn back |
+| `lensIn` / `lensOut` | A zoom step in or out of an image, an equation or a PDF page: the loupe's ring turned a stop |
 | `planStroke` / `planForm` | The study plan forming at the end of Add an exam: a pencil stroke per day filled, then an open fifth |
-| `page` | A flick within one surface — a flashcard turning over, a page already open being returned to |
+| `page` | A flick within one surface: a flashcard turning over, a page already open being returned to. The edge flicked and the sheet falling, no slide |
 | `ruffle` | Stepping through a sequence: a Previous / Next footer, or a drag along the position bar above it. The quietest cue in the app — see "Stepping through a sequence" |
 | `shuffle` | Riffling the flashcard deck into a new order, and the quiz card's Shuffle |
 | `draw` | One question dealt onto the quiz card after Shuffle's riffle: one per question drawn, so the run is as long as the draw. Paced by `lib/drawRun.ts` (fitted to about 1.4 s, 28 to 110 ms apart), unthrottled so none is dropped, no note. The list counts up with it; reduced motion shows the draw at once, silent. The pre-quiz New concepts list deals the quiz the same way, one `conceptDeal` card per question, after `begin` |
 | `fileAway` | One finished card going green and collapsing into itself during "Clear Completed Flashcards". Climbs across the sweep — see "The combo" |
 | `correct` | A right answer in a run: quiz, flashcard "Got it". Climbs endlessly across a run — see "The combo". Not the collect check — see "Collecting a card" |
-| `fix` | A past mistake answered right: a question in the Fix mistakes step of Today's session, or in a quiz launched from the results' **Fix these N** or a Practice Exam debrief's section (`fix=1`, `isFixAttempt` in `lib/sessionSteps.ts`). The old answer scribbled out in pencil — scritch, three quick strokes, then scratch, one long one — and `correct` lands `FIX_LEAD_MS` later, still climbing the run. Only where `correct` would play: revealed answers, never a miss |
+| `fix` | A past mistake answered right: a question in the Fix mistakes step of Today's session, or in a quiz launched from the results' **Fix these N** or a Practice Exam debrief's section (`fix=1`, `isFixAttempt` in `lib/sessionSteps.ts`). The old answer struck out in pencil, under `correct`'s own note, which still climbs the run. Only where `correct` would play: revealed answers, never a miss |
 | `addToDeck` | A card filed into the study deck ("Add to Flashcards") |
 | `collect` | A flashcard landing in the deck via the collect ceremony — a lone card; in a grid of several, each landing is a `levelUpStep` rung |
 | `levelUp` | A concept climbing the mastery ladder — a lone one, on the quiz-completion ceremony |
@@ -359,10 +421,10 @@ rather than bunching notes together.
 | `syllabusTick` | One point of the syllabus counted up on the results screen (`components/session/SyllabusGain.tsx`): a tally counter's wheel clicking over, a short wooden note a rung higher per point. Climbs — see "The combo" |
 | `checkOff` | One of Today's ticks landing after a quiz (`hooks/useDoneReveal.ts`): a crisp snap of a wooden checkbox clicking shut and a short wooden note a rung higher per tick, so a session's concepts ticking off one after another climb. A concept's line still has the ruler's `strikeThrough` under it. Climbs — see "The combo" |
 | `reward` | Gems paid out — quest collect, study-plan bonus, a store purchase. Glass beads in a dish |
-| `streak` | The daily streak growing. A match struck |
+| `streak` | The daily streak growing. A candle lit: two wooden notes rising and a crackle |
 | `complete` | A quiz or study session finishing. The book closed, the desk bell rung once |
-| `begin` | Pressing Start Quiz — every button in the app that opens one. The count-in and one struck note |
-| `launch` | The *second* Start Quiz, on the pre-quiz collect gate: the press that puts a question on screen. Finishes `begin`'s phrase |
+| `begin` | Pressing Start Quiz — every button in the app that opens one. The book set down and one struck note |
+| `launch` | The *second* Start Quiz, on the pre-quiz collect gate: the press that puts a question on screen. `begin`'s note with the fifth on top |
 | `study` | Opening the flashcard study view: the Study toggle, a card's "Study" action, "Study again" |
 | `buzz` · `countIn` · `go` · `lockIn` · `opponentIn` · `steal` · `clockTick` · `reaction` · `matchFound` | Quiz Battle's own cues — see "Quiz Battle" below. `clockTick` also sounds once as a Practice Exam's timer turns amber |
 
@@ -385,7 +447,7 @@ sounds like stepping through a reading.
   `OverlaySound` plays it; their close buttons are `data-sound="none"`, so
   putting the loupe away is one sound. A sheet arriving or leaving in the same
   batch outranks it.
-- **Next and previous** are a print slid aside and slid back (`viewNext`,
+- **Next and previous** are a tap each (`viewNext`,
   `viewPrev`), from the arrow keys, the chevrons and the thumbnails alike. The
   arrow buttons are `data-sound="none"` so the step is the one sound.
 - **An arrow key at the end** knocks against the end of the stack
@@ -482,7 +544,7 @@ popups, and `lib/loadingSound.ts` is the decision, pure and tested.
   mark does (`LOADING_HEARD_MS`, 300 ms) before it is heard, so a fast load
   draws nothing and sounds nothing.
 - **`loaded` answers a `loading`.** A wait that was never heard (before the
-  first gesture, under `begin`'s run-up, while a moment's cue holds the
+  first gesture, over `begin`'s note, while a moment's cue holds the
   follow-ups) ends silently too.
 - **A wait the reader left ends silently.** If the page changed under it, the
   move has its own cue.
@@ -500,30 +562,17 @@ Everything else in the catalogue marks a thing that already happened, which is
 why everything else can be a chime. `begin`, `launch` and `study` mark a thing
 about to happen, and that needs a different shape.
 
-**`begin` needs a run-up.** Momentum can only be heard over time, so nothing
-built like a 200 ms acknowledgement will ever feel like a launch. The cue
-spends its first four tenths of a second on the desk: two taps, then the latch
-of the book opening, and only then one wooden note, a D, held. It stops there.
+**`begin` and `launch` are one phrase across two presses.** Start Quiz opens the
+quiz, and when it covers concepts that are still New the collect gate's own
+Start Quiz is what puts a question on screen. The same cue twice made the first
+press sound like it hadn't worked, so they differ: `begin` is the book set down
+with one wooden note, a D, left hanging, and `launch` is that note struck again
+with the **fifth** on top. Not the octave: a quiz is being opened, not
+concluded, and resolving home is `complete`'s shape. A quiz without the gate
+hears only the first.
 
-**`launch` is the other half of it.** Starting a quiz is two presses, not one:
-Start Quiz opens the quiz, and when it covers concepts that are still New the
-collect gate's own Start Quiz is what actually puts a question on screen. Two
-presses a minute apart played the same fanfare twice, which made the first one
-sound like it hadn't worked. So the bugle is split across them. `begin` counts in
-and lands on D; `launch` picks the phrase up a fourth higher and finishes it —
-G, then A, struck and held. Measured across both halves the launch still stops on
-the **fifth**, not the octave: a quiz is being opened, not concluded, and
-resolving home is `complete`'s shape. The unresolved fifth is the entire reason
-it leans forward.
-
-What `launch` deliberately doesn't have is a second run-up. You were counted in
-once already; doing it again would make the gate read as a second beginning
-rather than the end of the first, so it is one tap on the desk under an
-immediate strike, on the same wooden bar.
-
-A quiz without the gate is one press, and hears only the first half: a count-in
-into a single note that doesn't resolve — which is the right shape for a cue
-whose answer is the quiz itself.
+Both had a run-up of taps until 2027-01-02. It put three and four sounds after
+one press, so it went.
 
 **`study` needs to not be a reward.** The tempting move is to reuse a
 celebration cue for the Study button, and it's wrong twice over: opening your own
@@ -533,9 +582,8 @@ it — just an open fifth on wood, the interval with no mood attached — pulled
 (the lowpass is the darkest in the catalogue). It begins with the deck squared off
 on the desk, like the rest of the flashcard family.
 
-All three are pinned by tests — the run-up before the note, the
-split phrase and the fourth that resumes it, the unresolved fifth across both
-halves, the missing third, and the loudness window that keeps them above the
+All three are pinned by tests — the one note and the
+fifth that joins it, the missing third, and the loudness window that keeps them above the
 interface and under `complete`.
 
 ### The session intro
@@ -554,12 +602,11 @@ the desk already has. Nothing new was written for it:
 | Every concept covered, on the closing count | `planForm`, the open fifth |
 | The intro ends, or is skipped | `launch` |
 
-So the intro sits inside the Start phrase: `begin` counts in and leaves its D
-hanging, the questions climb, and `launch` picks the phrase up and lands it on
-the fifth as the first question opens. A skip ends it the same way.
+So the intro sits inside the Start phrase: `begin` leaves its D hanging, the
+questions climb, and `launch` strikes it again with the fifth on top as the first question opens. A skip ends it the same way.
 
-**It keeps time.** Every step lands on a grid of eighths at 84 bpm, the tempo
-`begin`'s taps are spaced on (they are its sixteenths) and the battle music's.
+**It keeps time.** Every step lands on a grid of eighths at 84 bpm, the tempo of
+the battle music.
 The clock runs against when the intro opened, not timer after timer, so a late
 timer never pushes the rest off the beat. The questions drop in a dotted
 sixteenth apart, or a sixteenth or thirty-second when there are many, all
@@ -588,8 +635,8 @@ So it is built to be survived rather than noticed:
 - **The quietest cue in the catalogue** — under the press transient it shares a
   footer with, pinned by a test. If thumbing through a document is the loudest
   thing on screen, the cue is wrong.
-- **Three short brushes, not one sweep.** A single burst repeated quickly reads
-  as a stutter of the same sound; three fanning past under one small swell read
+- **Three short brushes, not one.** A single burst repeated quickly reads
+  as a stutter of the same sound; three flicking past read
   as sheets moving against each other. That is the difference between a drag
   sounding like thumbing a stack and sounding like a machine gun.
 - **Dark and over in 70 ms**, so consecutive stops overlap into a riffle rather
@@ -624,7 +671,7 @@ So the whole flow makes four sounds, one per thing that actually happened:
 
 | | |
 | --- | --- |
-| The modal opens | `open` — the same paper slide every modal in the app gets |
+| The modal opens | `open` — the same knock every modal in the app gets |
 | An option is tapped | `select` — the reader's own press |
 | **The card lands** | **`collect` — the one success chime** |
 | The modal closes | `close` |
@@ -815,6 +862,69 @@ says it, preferring a natural English one (`pickVoice` in `lib/guideVoice.ts`).
 `soundtrackGuide.test.ts` holds the rules: every moment has a line, every line
 is a bridge, short and without an exclamation mark.
 
+## The exam themes
+
+Adding an exam plays its theme while its cover draws in (`style-guide.md` §14.6): a tune of its own
+for each of the 55 exams that can be added. Asked for by the maintainer on 2026-12-30, and made
+simple on 2027-01-01: the first version had up to four instruments and two dozen notes to a theme.
+
+| File | Role |
+| --- | --- |
+| `lib/examThemes.ts` | The score, as data: one line of notes each, a word a step. Pure and tested |
+| `lib/examThemePlayer.ts` | Plays it once on `soundGraph()`, so the volume and the mute are the cues' own, in a hall of its own. Fetched, and the hall built, while the reader chooses |
+
+**A theme is one idea on one instrument.** Two to six notes on a kalimba. Nothing accompanies it
+but the hall. If a new tune needs a second line to make sense, it is the
+wrong tune.
+
+- **On the ladder, each exam has a tune that draws what it is about.** Exam P is a coin: high, low,
+  then the average between them. Exam 5 is the claims triangle: three notes, two, one. The comment
+  above each says what it draws.
+- **Off the ladder, a series is one tune, started a note higher for each exam**, as it is one colour,
+  brighter for each (`EXAM_SERIES`). Write the first exam's tune and the rest follow.
+
+`examThemes.test.ts` holds the rest: every exam with a colour has a theme; the notes are the key's,
+from C4 to A5, where a phone plays them; no two tunes have the same shape; a theme lands 0.55 to
+0.95 s in, as the name settles on the cover, and is over 1.5 s later.
+
+**The place it is played in** (the maintainer's request, 2027-01-01: better sound, a reverb that moves,
+immersive). The tune stayed as simple as it was; what changed is the room around it, all of it in
+`examThemePlayer.ts` and pinned as data in `examThemes.ts`:
+
+- **A hall of its own** (`HALL`, `hallImpulse`): 1.8 s where the cues' study is 0.6 s, its walls
+  further off, and six single reflections ahead of the tail, alternating sides. A theme may have it
+  because it is heard once an exam; a cue heard forty times an hour may not (rule 6's room stays small).
+- **The hall follows the tune.** A note with another close behind it is sent almost dry, so a run is
+  heard as it is played; a note left alone is given to the hall, which fills the quiet after it; the
+  last note gets the most, half of itself (`wet` on each note of `themeNotes`). The hall's return also steps back by
+  half as each note is struck and comes up behind it, and its top end opens from 2.2 to 3.8 kHz once
+  the tune has landed.
+- **The last note echoes once**, quietly, from the far side, darker.
+- **Each note stands where its tine would**, low to the left and high to the right, no further than a
+  third of the way out (`pan`), so a phone's one speaker loses nothing that matters.
+- **No two plays are alike**: each note is up to 4 ms early or late and 4% harder or softer.
+
+**The instrument is a kalimba**, the maintainer's choice by ear on 2027-01-02 from nine built for the
+purpose (five imitations, four synthesizers; the other eight were deleted). A steel tine on a wooden
+box: overtones far off the harmonic series and gone in a tenth of a second, the box answering an
+octave below, and the thumb. It is drawn in `examThemePlayer.ts` and is the themes' alone.
+
+**The ending is kept light** (the same day: on the maintainer's phone the last note's reverb was too
+strong, and the speaker broke up). The last note had been given the whole hall, a loud echo and an
+octave under it, all at once. Now it gets half the hall, a quiet echo and no low note; the hall's
+return is a third lower and opens to 3.8 kHz, not 6.5; and nothing of a theme plays under 200 Hz,
+which a phone can't sound and is only shaken by. Don't add to the ending without a phone in hand.
+
+**Measured, not heard.** Rendered through the engine in Chromium: every theme peaks 2 to 8 dB under
+`complete` (A-weighted, loudest tenth of a second), around the level of `correct`, and never above
+0.14 of full scale. The hall after the last note is 16 to 20 dB under the notes, 8 dB less than
+before it was lightened.
+
+**When it plays.** Once, as the exam is added, motion or not. It fades when the reader picks a button
+on the cover. It is silent with the sound off, under a voice (`audioClaimed`), and while the browser
+is holding audio back, since notes queued then would sound later over something else. The date card
+on a question page and on Today (`ExamDateAsk`) plays neither cover nor theme.
+
 ## Concept Craft
 
 The board (`docs/concept-craft.md`) adds no cues of its own; it says what
@@ -915,7 +1025,7 @@ itself, so a button inside a `data-sound="none"` card still clicks.
 - A route change plays the cue of the move the page draws (`routeCue` in
   `soundInteractions.ts`, over `paperMove`): `navigate` for a push, `back` for
   a pop, `slide` between places, nothing for a redirect. Not in the ~1.4 s
-  after a `begin` (starting a quiz navigates, and a second sweep landing inside
+  after a `begin` (starting a quiz navigates, and a second cue landing inside
   the launch's run-up smears the count-in; `msSinceSound` in `soundEngine.ts`
   is what `SoundEffects` asks), and not while a moment's cue covers it
   (`followUpsHeld`).

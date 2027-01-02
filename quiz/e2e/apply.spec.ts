@@ -119,7 +119,11 @@ test.describe('apply', () => {
     const rows = page.getByTestId('jobs-rows').getByTestId('job-posting')
     await expect(page.getByTestId('jobs-tab-all')).toHaveText('All 4')
     await expect(rows).toHaveCount(4)
-    await expect(rows.first().getByTestId('job-tags')).toHaveText('Experienced · Property and casualty · Exam 5 · ACAS')
+    // The exam the fit line names is said once, there, and not in the tags.
+    await expect(rows.first().getByTestId('job-tags')).toHaveText('Experienced · Property and casualty · ACAS')
+    await expect(rows.first().getByTestId('job-fit')).toHaveText('One exam to go: Exam 5')
+    // Saved and Applied show a count only once there is one.
+    await expect(page.getByTestId('jobs-tab-saved')).toHaveText('Saved')
     await expect(rows.nth(1)).toContainText('Through DW Simpson')
 
     // The search is a button in the globe's top right corner; it narrows the list and the globe, and rides the address.
@@ -320,7 +324,11 @@ test.describe('apply', () => {
     await expect(page.getByTestId('jobs-sort')).toHaveText('For you')
     await expect(rows.first()).toContainText('Senior Actuarial Analyst')
     await expect(rows.first().getByTestId('job-fit')).toHaveText('You have the exam it names')
+    // The order is a label that opens its choices.
     await page.getByTestId('jobs-sort').click()
+    await expect(page.getByTestId('jobs-sort-fit')).toHaveAttribute('aria-checked', 'true')
+    await page.getByTestId('jobs-sort-new').click()
+    await expect(page.getByTestId('jobs-sort-menu')).toHaveCount(0)
     await expect(page.getByTestId('jobs-sort')).toHaveText('Newest')
     await expect(page).toHaveURL(/sort=new/)
 
@@ -378,6 +386,10 @@ test.describe('apply', () => {
     await expect(sheet).toHaveCount(0)
     const map = page.getByTestId('jobs-map').getByTestId('community-map')
     await expect(map).toHaveAttribute('data-view', 'city')
+    // Under Nearest the list is two cards: the reader's city, then the rest.
+    await expect(page.getByTestId('jobs-group-near')).toHaveText('Near Chicago')
+    await expect(page.getByTestId('jobs-group-far')).toHaveText('Further away')
+    await expect(page.getByTestId('jobs-rows').locator('[data-nearby]')).toHaveCount(2)
     // The map is centred on the city, so its badge is in the middle: 2 jobs, and the list is those 2.
     const canvas = map.locator('canvas')
     const box = (await canvas.boundingBox())!

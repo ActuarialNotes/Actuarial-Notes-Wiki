@@ -176,6 +176,11 @@ and an Analytics summary in the right column.
 - Title "Today" and the **session length** control ("25 min", §4.3).
 - A **segmented bar**, one piece per step, each as long as its share of the minutes. Pieces
   fill with the text colour as steps are finished.
+- Under the bar, a **level square for each concept that moved today** (added 2027-01-02): one that
+  levelled up is drawn at its new level, one that only earned points part fills toward its next.
+  In the order they were answered; a square names its concept when pointed at and opens it. Any
+  practice on the exam counts, not only the session's. Nothing is drawn before the first one
+  (`conceptsMovedToday` in `lib/syllabusObjectives.ts`).
 - Up to three **steps**, in the order they are done: **Fix mistakes**, **Learn**, **Review**,
   each with an icon, its name and its count. Fix shows "3 of 15" when more misses are waiting
   than fit. A step with nothing in it is not shown.
@@ -415,6 +420,8 @@ reader's exams are `exam_progress` rows, as now (`contexts/ExamProgress`).
    tables (`data/examSittings.ts`), "Another date" and "Not sure yet". Dates are transcribed,
    never constructed; an exam with no sittings on file offers only the last two. Confirming
    adds the exam, makes it the exam in focus and lands on Today in its first-day state.
+   *(Since 2027-01-01 the added exam's cover holds the screen first, with **Generate study plan**
+   and **Stay here**: style guide §14.6.)*
 
 "Edit" (R10) and the desktop form (a popover from the rail) are not drawn.
 

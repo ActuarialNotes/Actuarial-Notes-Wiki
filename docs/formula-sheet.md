@@ -26,7 +26,15 @@ callout (an example, a trap) is not a formula box.
   often says when the formula holds.
 - **A formula written on two pages prints once**, under the first of them on *this* sheet. The
   repeats are dropped after the filter, so hiding a concept the reader knows never hides a formula
-  of one they don't.
+  of one they don't. A *Mean and variance* section is the exception: it prints whole unless all of it
+  has printed, so the uniform distribution keeps its mean (2027-01-02).
+- **A condition has to be in the heading.** The sheet prints a formula and its `##` heading, not the
+  sentence before it. A formula that holds only in one case gets a section named for the case
+  (*Macaulay duration of a bond bought at par*), or carries the condition in its box.
+  In a box, a condition with an equals sign (*for g = i*) goes on its own line of an `aligned`: after a
+  `\quad` it is read as a second formula and dropped as a repeat.
+- **Another exam's formulas stay off** where a page teaches a different use of the word:
+  Inflation on Exam FM (`isAnotherExams`, which the printed book uses too).
 - **A page with a critical issue open** (docs/verification.md) is left off, and the sheet names it.
   The screen also says how many of its concept pages are fact checked.
 - An exam whose pages hold no formula has no button.
@@ -48,10 +56,16 @@ Both are remembered in the browser (`formula-sheet:choice`).
 (`components/PdfViewerPanel.tsx`), whose Download button saves it as `Exam FM formula sheet.pdf`
 (2026-12-26; it was the browser's print dialog). `lib/formulaPdf.ts` copies the sheet the browser
 has already typeset off screen: each word at its place in KaTeX's own fonts, each rule, each root
-sign and brace as its path. The text is real text. It is black on white in either theme, three
-columns, Letter or A4 by the reader's country, with the learning objectives as bookmarks, which
+sign and brace as its path. The text is real text. It is black on white in either theme, with each concept on
+a pale grey card, three columns, Letter or A4 by the reader's country, with the learning objectives as bookmarks, which
 the viewer's page bar is cut at.
 
+- **A concept is a card** (2027-01-01). One up to 35% of a column tall is never split
+  (`KEEP_WHOLE`); a longer one that runs on into another column is two cards, its name over each.
+  The card's colour, corners and padding are read from `.formula-print-card`.
+- **Short formulas under one heading share a line** where they fit (`.formula-print-run`).
+- **A sheet prints up to 6% smaller where that saves a page** (`placeToFit`), and at full size
+  otherwise.
 - Off screen the sheet is drawn at ten times its printed size (`--fp`, `SCREEN_SCALE`): a browser
   rounds a font's height and a rule's thickness to whole pixels, which shows at 8pt. Change the two
   together.
@@ -76,15 +90,18 @@ objective and concept.
 ## Printing
 
 The paper hangs off `<body>` beside the app, and `@media print` drops the app, so the browser's own
-Print on this page gives the sheet alone. Two traps:
+Print on this page gives the sheet alone. Three traps:
 
 - The columns are on an inner box. On the body itself, Chromium prints one page and silently drops
   the rest.
+- The cards need `print-color-adjust: exact`, or the browser prints them white. The browser's own
+  Print can't repeat a split concept's name; the PDF does.
 - A long formula breaks at its operators, so don't set `white-space: nowrap` on it: that shrank 72
   of Exam 5's main formulas, one to 43%. Only what still doesn't fit is shrunk, in steps, off the
-  page before printing.
+  page before printing. It is measured against the line it sits on (`.formula-print-run`), not
+  its own box: that box is as wide as the formula, so a rounded pixel shrank it to nothing.
 
-Pages on US Letter, Main / All: Exam P 2 / 6, Exam 5 3 / 6, MAS-I 4 / 12.
+Pages on US Letter, Main / All: Exam P 2 / 6, Exam FM 2 / 5, Exam 5 3 / 7, MAS-I 4 / 13.
 
 ## Not built
 

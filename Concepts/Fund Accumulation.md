@@ -2,9 +2,9 @@
 verification:
   status: verified
   confidence: medium
-  last_checked: 2026-12-11
+  last_checked: 2027-01-02
   last_checked_by: agent:validate-v1
-  content_hash: sha256:73199d5e274f88d21366fc9c1f02f94e203e534baa6b8161464d11c1bac109ba
+  content_hash: sha256:7c8f77ff5868fa46564098097668ce8435f94d66bf05c3e54afb6280422f5802
   sources:
     - "SOA, Notation and terminology used for Exam FM, p.1, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
     - "SOA, Notation and terminology used for Exam FM, p.2, sha256:f6cfa778c3c08d8118ff41f1cda86eda553cf5542b73ade914082fa55a292a0c — https://www.soa.org/globalassets/assets/Files/Edu/2019/exam-fm-notation-terminology2.pdf"
@@ -14,6 +14,8 @@ verification:
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2011), §32 interest reinvested at a different rate, PDF p.292-293, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://web.archive.org/web/20110515191344/http://faculty.atu.edu/mfinan/actuarieshall/mainf.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets (Arkansas Tech, 2011), §26 (Is)_n, PDF p.235, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://web.archive.org/web/20110515191344/http://faculty.atu.edu/mfinan/actuarieshall/mainf.pdf"
     - "Finan, A Basic Course in the Theory of Interest and Derivatives Markets, pp.292-294, sha256:41664968f8b6dcf60e4af92ed71bad63eda94dded40bc63e619fd3c2755efa93 — https://web.archive.org/web/20110515191344/http://faculty.atu.edu/mfinan/actuarieshall/mainf.pdf"
+    - "SOA Exam FM Sample Solutions, Q171: deposits at the end of each year, 100(25) + 9(s_25|0.08 − 25)/0.08 (PDF p.45), read 2027-01-02, sha256:076a1d2dc907b35831c761e49bd4f2541cbaa513f63ad9e635c68c70aec195f5 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
+    - "SOA Exam FM Sample Solutions, Q178: deposits at the start of each year, 10X + 0.12X(s_11|0.08 − 11)/0.08 (PDF p.47), read 2027-01-02, sha256:076a1d2dc907b35831c761e49bd4f2541cbaa513f63ad9e635c68c70aec195f5 — https://www.soa.org/globalassets/assets/files/edu/2018/2018-10-exam-fm-sample-solutions.pdf"
   open_findings: 0
   open_critical: 0
   log: .verify/Concepts/Fund Accumulation.md
@@ -64,13 +66,23 @@ When $j = i$ this is $K(1+i)^n$. A deposit earning [[Simple Interest|simple inte
 
 When level deposits $K$ earn rate $i$ and the interest is paid out and reinvested at rate $j$, the balance on which interest is paid grows by $K$ with each deposit. The interest payments are $iK, 2iK, 3iK, \ldots$, an [[Arithmetic Progression|arithmetic progression]]. For $n$ deposits at the end of each period, the first interest payment is one period after the first deposit, and the total at time $n$ is
 
-> $$\text{AV}_n = nK + iK\,\frac{s_{\overline{n}|j} - n}{j}$$
+> $$
+> \begin{aligned}
+> & \text{Deposits at the end of each period:} \\
+> & \text{AV}_n = nK + iK\,\frac{s_{\overline{n}|j} - n}{j}
+> \end{aligned}
+> $$
 
 - $\frac{s_{\overline{n}|j} - n}{j}$ is the accumulated value at time $n$ of payments $0, 1, \ldots, n-1$ at times $1, \ldots, n$.
 
 For $n$ deposits at the start of each period, there are $n$ interest payments $iK, \ldots, niK$ at times $1, \ldots, n$, and the total is
 
-> $$\text{AV}_n = nK + iK\,\frac{s_{\overline{n+1}|j} - (n+1)}{j}$$
+> $$
+> \begin{aligned}
+> & \text{Deposits at the start of each period:} \\
+> & \text{AV}_n = nK + iK\,\frac{s_{\overline{n+1}|j} - (n+1)}{j}
+> \end{aligned}
+> $$
 
 > [!example]- What is the total at the end of year 5? {Example}
 > $\$1{,}000$ is deposited at the end of each year for 5 years into a fund paying 6%. The interest is paid out each year and reinvested at 4%.

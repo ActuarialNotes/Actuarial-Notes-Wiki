@@ -65,7 +65,7 @@ import { parseVerification } from '@/lib/verificationParse'
 import { buildWikiIndex, isInWikiIndex } from '@/lib/wikiIndex'
 import { useExamInFocus } from '@/hooks/useExamInFocus'
 import { ExamSwitcherButton } from '@/components/switcher/ExamSwitcherButton'
-import { Cover } from '@/components/ui/Cover'
+import { Cover, PLACE_COVER } from '@/components/ui/Cover'
 import { HeaderBack, PlaceTopRow } from '@/components/nav/Places'
 import { useIsMobile } from '@/hooks/useIsMobile'
 import { examCoverHue, examCoverMotif } from '@/lib/examCover'
@@ -619,98 +619,65 @@ function WikiExamPage() {
 
       {page && (
         <>
-          {/* On a phone the header is the exam's cover (style guide §14.7): the top row in
-              glass, then the title, the syllabus and the buttons, all over the picture. */}
-          {phone ? (
-            <Cover
-              seed={progressKey}
-              motif={examCoverMotif(progressKey)}
-              hue={examCoverHue(progressKey)}
-              size="short"
-              data-testid="exam-cover"
-              className={cn('place-cover dark -mt-8 mx-[calc(50%_-_50vw)] gap-[18px] px-5 pb-5 pt-3', dimmed)}
-            >
-              <PlaceTopRow lead={pageIcon} back={<HeaderBack back={back} restoreScroll />} />
-              <header className="flex flex-col gap-[18px] pt-2">
-            <div className="flex flex-col gap-1.5">
-              <h1 data-focus-title={title} className="text-[30px] font-bold leading-tight tracking-tight">{title}</h1>
-              {subjectLine && <p className="text-base">{subjectLine}</p>}
-              {sizeLine && <p className="text-base">{sizeLine}</p>}
-            </div>
+          {/* The header is the exam's cover (style guide §14.7): the title, the syllabus and the
+              buttons over the picture, under the top row in glass on a phone. A wide screen has
+              the exam and the way back in the bar above. */}
+          {/* Two gaps down the page: 20px between groups, 10px inside one. The cover's foot is half
+              of a 20, since in dark it runs into the ground. */}
+          <Cover
+            seed={progressKey}
+            motif={examCoverMotif(progressKey)}
+            hue={examCoverHue(progressKey)}
+            size="short"
+            data-testid="exam-cover"
+            className={cn(PLACE_COVER, 'gap-[18px] pb-2.5 pt-3 max-lg:-mt-8', dimmed)}
+          >
+            {phone && <PlaceTopRow lead={pageIcon} back={<HeaderBack back={back} restoreScroll />} />}
+            <header className="flex flex-col gap-5 pt-2">
+              <div className="flex flex-col gap-1.5">
+                <h1 data-focus-title={title} className="text-[30px] font-bold leading-tight tracking-tight lg:text-[40px]">{title}</h1>
+                {subjectLine && <p className="text-base">{subjectLine}</p>}
+                {sizeLine && <p className="text-base">{sizeLine}</p>}
+              </div>
 
-            {isMine && (<div
-              role="img"
-              aria-label={[
-                `${syllabusPct}% of the syllabus covered`,
-                examState === 'completed' ? 'passed' : daysLeft !== null && daysLeft >= 0 ? `${daysLeft} ${daysLeft === 1 ? 'day' : 'days'} left` : null,
-              ].filter(Boolean).join(', ')}
-              data-testid="exam-syllabus"
-              className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3.5"
-            >
-              <span className="text-2xl font-bold tabular-nums"><AnimatedNumber value={syllabusPct} />%</span>
-              <SyllabusBar pct={syllabusPct} thick />
-              <span className="text-[15px] tabular-nums">
-                {examState === 'completed'
-                  ? 'Passed'
-                  : daysLeft !== null && daysLeft >= 0
-                    ? `${daysLeft} ${daysLeft === 1 ? 'day' : 'days'}`
-                    : null}
-              </span>
-            </div>)}
+              {isMine && (<div
+                role="img"
+                aria-label={[
+                  `${syllabusPct}% of the syllabus covered`,
+                  examState === 'completed' ? 'passed' : daysLeft !== null && daysLeft >= 0 ? `${daysLeft} ${daysLeft === 1 ? 'day' : 'days'} left` : null,
+                ].filter(Boolean).join(', ')}
+                data-testid="exam-syllabus"
+                className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3.5"
+              >
+                <span className="text-2xl font-bold tabular-nums"><AnimatedNumber value={syllabusPct} />%</span>
+                <SyllabusBar pct={syllabusPct} thick />
+                <span className="text-[15px] tabular-nums">
+                  {examState === 'completed'
+                    ? 'Passed'
+                    : daysLeft !== null && daysLeft >= 0
+                      ? `${daysLeft} ${daysLeft === 1 ? 'day' : 'days'}`
+                      : null}
+                </span>
+              </div>)}
 
-            <div className="cover-actions flex flex-wrap gap-2.5">
-              <ExamSyllabusButton examId={wikiExamId} examLabel={title} labelled />
-              <ExamSittingInfoButton progressKey={progressKey} wikiExamId={wikiExamId} examLabel={title} labelled />
-              <FormulaSheetButton examFile={examFileName} formulas={formulas} />
-            </div>
-              </header>
-            </Cover>
-          ) : (
-          <header className={cn('flex flex-col gap-[18px] px-1', dimmed)}>
-            <div className="flex flex-col gap-1.5">
-              <h1 data-focus-title={title} className="text-[30px] font-bold leading-tight tracking-tight">{title}</h1>
-              {subjectLine && <p className="text-base">{subjectLine}</p>}
-              {sizeLine && <p className="text-base">{sizeLine}</p>}
-            </div>
-
-            {isMine && (<div
-              role="img"
-              aria-label={[
-                `${syllabusPct}% of the syllabus covered`,
-                examState === 'completed' ? 'passed' : daysLeft !== null && daysLeft >= 0 ? `${daysLeft} ${daysLeft === 1 ? 'day' : 'days'} left` : null,
-              ].filter(Boolean).join(', ')}
-              data-testid="exam-syllabus"
-              className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3.5"
-            >
-              <span className="text-2xl font-bold tabular-nums"><AnimatedNumber value={syllabusPct} />%</span>
-              <SyllabusBar pct={syllabusPct} thick />
-              <span className="text-[15px] tabular-nums">
-                {examState === 'completed'
-                  ? 'Passed'
-                  : daysLeft !== null && daysLeft >= 0
-                    ? `${daysLeft} ${daysLeft === 1 ? 'day' : 'days'}`
-                    : null}
-              </span>
-            </div>)}
-
-            <div className="cover-actions flex flex-wrap gap-2.5">
-              <ExamSyllabusButton examId={wikiExamId} examLabel={title} labelled />
-              <ExamSittingInfoButton progressKey={progressKey} wikiExamId={wikiExamId} examLabel={title} labelled />
-              <FormulaSheetButton examFile={examFileName} formulas={formulas} />
-            </div>
-          </header>
-          )}
+              <div className="cover-actions flex flex-wrap gap-2.5">
+                <ExamSyllabusButton examId={wikiExamId} examLabel={title} labelled />
+                <ExamSittingInfoButton progressKey={progressKey} wikiExamId={wikiExamId} examLabel={title} labelled />
+                <FormulaSheetButton examFile={examFileName} formulas={formulas} />
+              </div>
+            </header>
+          </Cover>
 
           {/* What the exam is, before what is on it. */}
           {notes.about && (
-            <div className={cn('surface-card corner-card mt-6 rounded-[22px] px-4 [&>*:first-child]:border-t-0', dimmed)} data-testid="exam-about">
+            <div className={cn('surface-card corner-card mt-2.5 rounded-[22px] px-4 [&>*:first-child]:border-t-0', dimmed)} data-testid="exam-about">
               <FootRow label={notes.about.title} open={openRow === notes.about.title} onToggle={() => toggleRow(notes.about!.title)}>
                 <WikiArticle markdown={notes.about.markdown} onWikiLink={onWikiLink} className="text-foreground" />
               </FootRow>
             </div>
           )}
 
-          <div className="-mx-1 mt-[26px] flex flex-col gap-2.5 sm:mx-0">
+          <div className="-mx-1 mt-2.5 flex flex-col gap-2.5 sm:mx-0">
             {page.objectives.map((objective, i) => (
               <div key={`${objective.name}-${i}`} className="contents">
                 {objective.part && objective.part !== partOf(i - 1) && (
@@ -738,7 +705,7 @@ function WikiExamPage() {
             ))}
           </div>
 
-          <div className={cn('surface-card corner-card mt-4 flex flex-col rounded-[22px] px-4 [&>*:first-child]:border-t-0', page.objectives.length === 0 && 'mt-6', dimmed)}>
+          <div className={cn('surface-card corner-card mt-2.5 flex flex-col rounded-[22px] px-4 [&>*:first-child]:border-t-0', dimmed)}>
             {sourceMaterial && sourceMaterial.entries.length > 0 && (
               <FootRow
                 label="Readings"

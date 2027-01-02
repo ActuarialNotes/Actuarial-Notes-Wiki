@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { FLOOR, ROOM, pinkNoise, roomImpulse, softClipCurve } from './soundEngine'
+import {
+  canSound, FLOOR, ROOM, pinkNoise, roomImpulse, softClipCurve } from './soundEngine'
 import { SOUND_RECIPES } from './soundConfig'
 
 /** A seeded stand-in for Math.random, so the buffers are the same every run. */
@@ -27,6 +28,19 @@ function brightness(data: Float32Array, from = 1, to = data.length): number {
   for (let i = Math.max(1, from); i < to; i++) change += (data[i] - data[i - 1]) ** 2
   return change / energy(data, from, to)
 }
+
+describe('canSound', () => {
+  it('starts nothing on a context no press has woken, so cues never pile up for the first tap', () => {
+    expect(canSound('suspended', Infinity)).toBe(false)
+    expect(canSound('suspended', 5000)).toBe(false)
+    expect(canSound('interrupted', 5000)).toBe(false)
+  })
+
+  it('plays the press that wakes it, and anything once it runs', () => {
+    expect(canSound('suspended', 0)).toBe(true)
+    expect(canSound('running', Infinity)).toBe(true)
+  })
+})
 
 describe('pinkNoise', () => {
   const white = Float32Array.from({ length: 48000 }, seeded(3)).map(x => x * 2 - 1)

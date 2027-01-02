@@ -294,7 +294,7 @@ to §4. Where an item has a former roadmap ID (P0–P4), §4 gives it.
    checks went stale (P4) and the quotes the answerability records cite left the pages. The
    maintainer moved them all to `beta` the same day. To promote each again: re-verify its concept
    pages, re-run `check-answerable` on its bank and close the items, then `--check`. FM is nearest
-   (one concept page, one question). `--hold` only guards structural gates, which is why CI said
+   (one concept page, one question). `--hold` only guarded structural gates then, which is why CI said
    nothing.
    **2026-12-13: the content plan's Phase R** orders the recovery (CI green, a quote guard, FM, the
    quotes, the 703 stale pages, then each exam's leftovers), and adds rule 13: a page edit re-finds
@@ -474,6 +474,12 @@ order below stands.
   the ones beside it.
 _Contributors add items here in a PR. The maintainer ranks them at the next review._
 
+- **X: one click under every press, and no whooshes (the maintainer's request, built 2027-01-02).**
+  Every control plays the same click, a press that changes something adds its own sound as the
+  button comes back up, and every sliding-air sound but a page turning is gone; page moves are silent (`sound-design.md`, *The click and its
+  layer*). The session bell rings once, after the quiz is saved. Not built: a sound when a save or an
+  upload fails, and counting how often sound is turned off.
+
 - **G13: printed workbooks (proposed 2026-12-27; Exam P's and FM's files built the same day).** A coil-bound book of an
   exam's concepts, a spread each, with ruled notes at the foot, a formula sheet and distribution pages at the back, and in Exam FM's five questions a concept beside the notes, typeset from the vault by `npm run book`. Printed on
   demand by Lulu and sold first through its bookstore. Letter size; the same command makes every exam's
@@ -554,9 +560,10 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   infrastructure, social cohesion).
 
 - **Comprehension Check (the maintainer's request, 2026-12-28; built for Exam FM the same day).**
-  Three short, easy questions at the end of each concept's page that check the reader understood
+  Three short, easy questions on each concept's page that check the reader understood
   it; getting all three right marks the page read, with a tick on its title and on its pill on the
-  exam page. The questions are `comprehension-questions/<exam-id>/`, apart from the question bank
+  exam page. Moved from the end of the page to the foot, beside Practice, and the tick made a green
+  disc (the maintainer's request, 2027-01-02). The questions are `comprehension-questions/<exam-id>/`, apart from the question bank
   (no quiz draws one, no level moves), written by the `concept-comprehension-questions` skill; the
   read mark syncs through `user_read_concepts`. AI-written, outside Fact Check and awaiting the
   maintainer's review. Open: the other exams (Exam P next), whether Today's Learn step should use
@@ -581,7 +588,7 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
   Workflows only**, which approved accounts alone see (D1), because its starting page is a library
   where colour and icons help a reader find one thing among dozens, the redesign (X11) is a month old with its consistency backlog open, and a cover costs
   a third of a phone's screen on pages opened every day. Steps:
-  1. ✅ **The pieces** (`lib/coverArt.ts` with ten cover designs, `lib/familyColor.ts`,
+  1. ✅ **The pieces** (`lib/coverArt.ts` with ten cover designs, twenty since 2027-01-01, `lib/familyColor.ts`,
      `components/ui/Cover.tsx`, `IconTile.tsx`, `FilledCard.tsx`), shown at `/design/base`. No
      screen a reader sees has changed.
   2. ✅ **Workflows' starting page** (`components/workflow/WorkflowLibrary.tsx`, 2026-12-29): the
@@ -610,7 +617,9 @@ _Contributors add items here in a PR. The maintainer ranks them at the next revi
      Notifications, Resume, Jobs, a project's brief, About, Community's city card and the exam
      switcher draw the filled surface; menus take the sheet's edge; the Store and Tools open on a
      cover on a phone; a tool's page is one filled card; Settings' rows have icons; the Quiz screen
-     has the study guide's cover, growing out of Practice's, and Start at its foot. Open: Data
+     has the study guide's cover, growing out of Practice's, and Start at its foot. **Jobs,
+     2027-01-02:** the globe stands for its cover, and its postings are filled cards grouped by
+     distance (`jobs.md`, *The cover look*). Open: Data
      Sources' cover; folding `FilledCard` and `todayLook.ts` into the one surface; one layout
      for back and title and one for a picked tab (`redesign-consistency-review.md` §4.3, §4.4);
      the feedback and results screens, Classes and Team projects have not been looked at.
@@ -1591,7 +1600,7 @@ gates through `--hold` in CI.
 | C17 | Study guides for every SOA and CAS requirement | ✅ 2026-10-18 | — | Pages for Exams 6I and 6T, the three VEEs, the SOA's PAF, ASF, FAP and DMAC modules (`syllabus_extract.py`'s module reader), the APC, the FAC and the CAS's Course on Professionalism, all `development`, with a `Resources/Books/` page for each new reading. Each credential's Study Guides list files them under *Modules and Courses* and *VEE Credits* (`NON_EXAM_SECTIONS` in `data/tracks.ts`); the FSA's list puts what every pathway shares first and groups its six pathways below it. Not covered: the Joint Board's EA exams on the FSA catalogue; 6T's version menu still lists the CAS-6 windows, which the AICT's exams don't follow. |
 
 | C19 | The CIA's own route to Fellowship | ✅ 2026-10-19 | — | 29 study guides transcribed from the CIA's syllabi by a CIA reader in `syllabus_extract.py`: ACIA Modules 1 and 2 and the ACIA Capstone Exam (its background readings linked by ISBN), and for each of the five FCIA tracks (PC, ILA, GB, RET, FIE) its two modules and three exams, F3BNK the banking option — all `development`, with a `Resources/Books/` page for each of the six syllabus documents and for Boudreault & Renaud and McDonald. ACIA and FCIA credential tracks (`data/tracks.ts`, the FCIA's five tracks as pathways) and a **CIA** choice on the Study Guides tab's two pages (`GuideBody` in `lib/bodyFilter.ts`). Not covered: the CIA Professionalism Workshop and the APLC (no syllabus published), the FCIA and Capstone exam dates, questions; and the exam pages now put ~85 kB gzip more into first paint (`virtual:exam-pages`), leaving 16 kB of the budget. |
-| C20 | Answerability: a content check, then the gate G8 | 🟡 G8 built 2026-10-25 | **Now** | `simulations/check-answerable` merges each run into a committed record per bank (`simulations/answerability/<bank>.json`), and `publication_readiness.py` re-reads it in code as **G8** (`scripts/answerability_lib.py`, D29): every served question checked since its text last changed, every requirement quoted on a page in reach (tagged, one link away, or a prerequisite exam's page) or recorded not required. MAS-II's record was rebuilt from its report: 74 of 141 answerable, 141 items open. P and FM pass (30 Oct). MAS-I passes (30 Oct): 281 of 281 answerable, 8 / 8 gates, awaiting promotion. Exam 7 and the DISCs: partly run. The runs and items ride Phase 2 (steps 0–10). |
+| C20 | Answerability: a content check, then the gate G8 | 🟡 G8 built 2026-10-25 | **Now** | `simulations/check-answerable` merges each run into a committed record per bank (`simulations/answerability/<bank>.json`), and `publication_readiness.py` re-reads it in code as **G8** (`scripts/answerability_lib.py`, D29): every served question checked since its text last changed, every requirement quoted on a page in reach (tagged, one link away, or a prerequisite exam's page) or recorded not required. MAS-II's record was rebuilt from its report: 74 of 141 answerable, 141 items open. P and FM pass (30 Oct). MAS-I passes (30 Oct): 281 of 281 answerable, 8 / 8 gates, awaiting promotion. Exam 7 and the DISCs: partly run. The runs and items ride Phase 2 (steps 0–10). Since 2027-01-02 `--hold` fails a PR that takes a quoted passage off a ready exam's page (the quote guard). |
 | C21 | Every concept page in the standard shape | ✅ 2026-12-18, every page (`shape_check.py`: 1,432 of 1,434; two left for the maintainer) | Proposed (§3.4) | Content plan §3.3a. **2026-11-06: the short shape** (Exam P, MAS-I and Exam 5 converted) staled every converted page and moved the quotes G8 reads, and by 2026-12-07 no exam was ready; the content plan's Phase R restores them, and rule 13 keeps the next conversion from doing it again. 26 of 1,298 exam-linked concept pages had the full shape. Exam P batch: 24 pages restructured (opening order, idea card, the two closing sections; headings kept, every answerability quote verbatim) and re-verified by different agents, ~60k tokens a page; then rewritten to the skill's new sentence rules (the page's own terms, one clause a sentence) and re-checked, the same day. Left: 49 more Exam P pages, then FM, the 14 broken pages, the rest. **2026-12-18:** every page measured and closed: 750 long example titles split, 12 pre-November pages rewritten, 116 sentences split; 9 pages verified → stale; 286 answerability items re-quoted, none newly open (content plan §3.3a). |
 | C23 | **The missing concept pages, in waves** | 🟡 Waves 1 and 2 of 4 written, 23 Dec; every SOA guide complete, 26 Dec | Now | Content plan §3.3b, asked for by the maintainer. 1,008 linked concepts had no page; wave 1 is 38 pages and completes the links of 15 guides (6U, 6T, COP, APC, FAC, VEE-MS and nine FSA courses). Wave 2 is 69 pages and completes 12 more (GH-101, GH-201C, GH-301, GI-302, ASF, CP-321, CP-341, INV-101, RET-201, CFE-201, F2PC, VEE-AF): 27 of 84. Next: wave 3, 229 pages for 15 more. |
 
@@ -1970,6 +1979,40 @@ ls Concepts/*.md | wc -l; python3 -c "import sys; sys.path.insert(0, 'scripts');
 
 ## Appendix B: Revision history
 
+- **2027-01-02, an added exam's cover flows on through (X20).** The maintainer's request: the art no
+  longer folds onto the header. Its bands carry on the way they came in, and the page is already in
+  place underneath. Style guide §14.6.
+- **2027-01-02, the quote guard (Phase R, step 2).** `publication_readiness.py --hold` fails a PR
+  that takes a passage off a page when a ready exam's answerability record quotes it, lists the
+  passages by page, and prints the commands that find them again. It holds P, FM and MAS-I. Exam 5 is next.
+- **2027-01-02, MAS-I ready again (Phase R).** `publication_readiness.py --check MAS-I`: 8 / 8. G7:
+  its last six questions fact checked, no findings. G8: 17 questions run through `check-answerable`
+  ($0.74), and 21 requirements quoted again from the pages as they read now, with no page edited.
+  MAS-I is in `READY_EXAMS` and `exam_catalog.json`. The quote guard (step 2) is next, then Exam 5.
+- **2027-01-01, the exam themes made simple (X20).** The maintainer's request: two to six strikes
+  on one wooden bar, where each had been up to four instruments. A series shares one tune, a note higher
+  for each exam. The same day, a hall of their own that follows the tune; on 2027-01-02, played on a kalimba, the
+  maintainer's choice of nine, with a lighter ending that a phone's speaker can play. `sound-design.md`, "The exam themes".
+- **2027-01-01, an arrival for each cover design (X20).** The maintainer asked whether the designs
+  had animations to match. They had one between them, the bands rising. Now each arrives in the
+  way it is shaped, in six moves: rise, sweep, grow, spin, open and drop. It plays where the one
+  move did, on an added exam's screen. Style guide §14.1.
+- **2027-01-01, twenty cover designs, and one for every exam (X20).** The maintainer's request: a
+  review of the exams' covers and ten more designs. The review found 38 pairs of exams of a near colour
+  wearing the same design (Exam P and Exam FM among them), a dot of ground at the centre of three
+  designs, and three whose subject fell outside the slice a short cover shows. Ten designs added;
+  `bell`, `fan` and `dunes` redrawn; every exam's design chosen so that none within 52° of hue
+  share one. Style guide §14.1 and §14.6.
+- **2027-01-01, an added exam's cover holds and offers a study plan (X20).** The maintainer's
+  request: **Generate study plan** (shown but not pressable without Pro) and **Stay here**. Pro's
+  two plan questions moved after it. Style guide §14.6.
+- **2027-01-01, covers follow the theme (X20).** The maintainer's request: in light mode a cover is
+  soft bands on white with black text, on every screen size. Dark is unchanged. Style guide §14.1.
+- **2026-12-30, a theme for each exam (X20).** The maintainer's request: an added exam plays a short
+  tune of its own with its cover, 55 in all. `sound-design.md`, "The exam themes".
+- **2026-12-30, the covers on a wide screen (X20).** The maintainer's request: Today, Practice,
+  Quiz, Study Guides, an exam's page, Resources, Apply, the Store and Tools open on their cover on
+  a desktop too, as a card in the page's column. Style guide §14.7.
 - **2026-12-29, the credential path takes the cover look (X20).** The maintainer's request: a
   designation's page is the grey ground, with a filled card for each stage. Style guide §13.7.
 - **2026-12-29, an added exam opens with its cover (X20).** The maintainer's request: the exam's

@@ -1002,6 +1002,7 @@ motion.
 | **Numbers count** | A figure counts to its new value. | `components/AnimatedNumber.tsx` (`lib/countTween.ts`), inside `tabular-nums`. A bar's fill takes `.bar-fill`. |
 | **A list rearranges** | After a filter, a search or a tab, the items that stay slide to their new places on the smear cut and new ones fade in. Every list a reader narrows does it: the one search and Practice's, the Resources shelf, an exam's readings, the Store, the Tools screen, Data Sources and All exams. | `hooks/useFlipList.ts` on the list, given a signature that changes with the filter (not with a row being opened), and `data-flip="<key>"` on each item, unique within the list (`lib/flipList.ts`). A section's heading can carry one too, so it moves with its rows; never put one on an item's ancestor, or it moves twice. |
 | **A sheet has weight** | A sheet let go keeps the speed it was thrown at, a resize carries a little further, and a pull past its tallest gives and springs back. | Nothing: `hooks/useDragToClose.ts` over `lib/sheetDrag.ts` (`settleMs`, `coastHeight`, `rubberBand`). |
+| **The search grows out of its button** | On a phone, the magnifier in the top row widens into the search's field while the results rise from the foot of the screen; closing runs it backwards. On a wide screen, or with the header scrolled away, the search settles in as a dialog does. | Nothing: `SearchOverlay` in `App.tsx` over `lib/searchGrow.ts`, drawn in `index.css`. Something new pinned to the search's screen takes `.search-rise`, so it comes up with the results. |
 | **A swipe moves the desk** | On a phone, a sideways swipe on a page with the place bar goes to the place beside it; in a quiz it turns the question (forward only once answered, never to finish). | `components/SwipeNav.tsx` over `lib/swipeNav.ts`. It reads the swipe when the finger lifts and then draws the ordinary move; the page does not follow the finger. Anything that uses a sideways drag itself is left alone, and `data-no-swipe` opts a subtree out. |
 | **Something new at the foot** | The button that follows Check settles in from just below. | `.rise-in`. |
 | **What loads late arrives** | A page is never ready in one piece: the session is built, the subscription is read, a lazy card lands. Each piece that comes after the page was drawn fades and rises into place in its own turn, top to bottom, 70 ms apart (held back at most 420 ms; nothing off screen waits). What is there as a page slides in rides its sheet instead; the app's first draw, after the start-up screen, has no sheet to ride and arrives the same way. Today, Practice and Apply use it: a place card's lower half (the last quiz, the flashcard squares, recent tools, the attempt in progress) carries it in `PlaceCard`. | `data-arrive` on the element, or `data-arrive="cascade"` on a frame: the frame fades and each child rises, whenever it is added, so a placeholder swapped for its card arrives. `components/ArriveIn.tsx` (mounted once in `App`) over `lib/arrive.ts`. An empty placeholder takes no turn. |
@@ -1308,6 +1309,10 @@ Built with Phase D (`docs/redesign-spec.md` §7), in `components/learn/`:
   outlined control; it opens Learning Progress.
 - **The Practice button** (`PracticeButton.tsx`): the screen's filled action, 58px on a page
   and 52px in the reader's foot, with a count set lighter beside its label.
+- **The read mark** (`ReadMark.tsx`): a disc filled with the correct answer's green, its tick in
+  the ground colour, for a concept whose Comprehension Check the reader got right. Right answers
+  earn it, so it takes their green. After the concept's name on its own page (24px; never in the reader's header), on its pill (18px), in the
+  foot (28px) and at the end of the check (80px).
 - **A labelled header button** (`LABELLED_HEADER_BUTTON` in `ExamSyllabusButton.tsx`): 44px,
   outlined in the text colour, an icon and its words.
 - **Example and trap cards** (`MarkdownCallout.tsx`) are outlines on every surface: the
@@ -1481,7 +1486,8 @@ rest scrolls, so it is never a scroll away (2026-12-14). Two pieces, one shape:
   `StartPopup` is the same shape.
 
 What goes in it: the filled button, then at most one outlined one under it (a source sheet's
-Cancel). Nothing else but a line of 13–15px text that belongs to the button
+Cancel). A concept is the one exception: its **Check** is outlined and to the left of Practice, on
+the same line, and shrinks to the read mark once the page is read. Nothing else but a line of 13–15px text that belongs to the button
 (the Analytics "…first" line).
 
 Where it is used: the concept page, a tool's page and the exam page (**Practice**: on the exam
@@ -1667,27 +1673,70 @@ drawn on a tool's own page**, which is the same editor given `page`: every piece
 
 ### 14.1 The cover
 
-`components/ui/Cover.tsx`. Dark band art with the place's title, one line and its search over it.
-A cover is black in both themes, so what sits on it is white.
+`components/ui/Cover.tsx`. Band art with the place's title, one line and its search over it. A cover
+follows the theme (the maintainer's request, 2027-01-01; it was black in both before): in light, the
+bands at 60% on white with black text; in dark, full-strength bands on black with white text. The
+60% is the most that keeps black text at 4.5:1 on every band at every hue (`coverArt.test.ts`).
+`COVER_GROUND` is the ground and the text colour together.
 
 | Part | Piece | Rule |
 |---|---|---|
 | Art | `CoverArt`, from `lib/coverArt.ts` | 22 bands within 26° of the family's hue, with fine white lines on their edges. Drawn from a name: the same name, design and hue give the same picture on every device. It shows no data, and a screen reader skips it |
-| Shade | `.cover-shade` | A dark gradient over the art, heaviest at the foot, so white text clears any band |
+| Shade | `.cover-shade` | A gradient over the art in the theme's ground, heaviest at the foot, so the text clears any band |
 | Tall | `<Cover size="tall">` | Opens a place or an exam: at least 270px on a phone, 340px wider. Holds the title (46px and up, bold), one line, and the search |
 | Short | `<Cover size="short">` | As tall as what is on it. Today's (§14.6) |
 | Strip | `CoverStrip` | 60px of art across the top of a card, with the card's icon tile sitting across its lower edge |
-| Glass | `COVER_GLASS` (`.cover-glass`) | The search row, a tag or a round button on a cover: white at 16%, blurred. A reader who asked for less transparency gets a solid grey |
-| The action | `COVER_ACTION` | A cover's filled button is white in both themes. It is still the screen's one filled button (§13.4) |
+| Glass | `COVER_GLASS` (`.cover-glass`) | The search row, a tag or a round button on a cover: blurred, white at 55% with a faint dark edge in light and white at 16% in dark (`--cover-glass`). A reader who asked for less transparency gets it solid |
+| The action | `COVER_ACTION` | A cover's filled button is the app's: black, white in dark. It is still the screen's one filled button (§13.4) |
 
-**Ten designs** (`COVER_MOTIFS`): `squeeze`, `storm`, `weave`, `rings`, `dunes`, `fan`, `petals`,
-`horizon`, `cascade` and `bell`. Give a thing the design that suits it when there is one (`bell`
-for distributions, `cascade` for a development triangle). Otherwise leave `motif` out and
-`coverMotifFor` picks one from the name, the same one each time. Things in one family share a hue
-and are told apart by their design, so colour goes on meaning the family.
+**Twenty designs** (`COVER_MOTIFS`; ten at first, ten added 2027-01-01):
+
+| Kind | Designs |
+|---|---|
+| Grown from a point | `storm` (a spiral), `rings`, `petals`, `orbit` (ovals that turn), `tumble` (rounded squares that turn), `nest` (circles crowded to one side) |
+| A sheet across the cover | `squeeze`, `weave`, `dunes`, `cascade` (steps), `stream` (lines parting round a stone), `chevron` (folds), `survival` (one long fall) |
+| A mound | `horizon`, `bell`, `drift` (a hump that crosses the page), `crest` (a wave about to break) |
+| Its own shape | `fan` (rays from a corner), `curtain` (the one design that runs down the cover), `saddle` (a column that flares along a floor) |
+
+Give a thing the design that suits it when there is one (`bell` for distributions, `cascade` for a
+development triangle, `survival` for a survival model, `drift` for a time series). Otherwise leave
+`motif` out and `coverMotifFor` picks one from the name, the same one each time. Things in one
+family share a hue and are told apart by their design, so colour goes on meaning the family: two
+things of a near hue never take the same design (§14.6 holds the exams to it).
+
+**Each design arrives in the way it is shaped** (`COVER_MOVES`, 2027-01-01; one move before, the
+bands rising). It plays once, where a cover is first drawn with `drawIn`: an added exam's screen
+(§14.6), and leaves by carrying on the same way (`COVER_ONWARD`). The bands come one after another, 18ms apart, and the fine lines fade in last.
+
+| Move | What the bands do | Designs |
+|---|---|---|
+| `rise` | Come up from below | `horizon`, `bell`, `drift`, `crest`, `dunes` |
+| `sweep` | Come in from the left | `squeeze`, `weave`, `cascade`, `stream`, `chevron`, `survival` |
+| `grow` | Grow from the design's point | `rings`, `petals`, `nest`, `saddle` |
+| `spin` | Turn in about the design's point, the way the design turns | `storm`, `orbit`, `tumble` |
+| `open` | Swing out from the fan's corner | `fan` |
+| `drop` | Fall from the top | `curtain` |
+
+The point is the design's own for that name (`origin` on the artwork, with `turn` for the way it
+turns), handed to the stylesheet as `--cover-origin` and `--cover-turn`. A reader who asked for
+less motion gets none of it. A new design names its move in `COVER_MOVES`, and returns an
+`origin` if the move needs one.
 
 A new design is one function in `MOTIFS` that maps a band's edge and a distance along it to a
-point. `coverArt.test.ts` holds each one to 22 closed bands that land on the square.
+point. `coverArt.test.ts` holds each one to 22 closed bands that land on the square. Three rules
+came out of the review of the first ten (2027-01-01):
+
+- **Draw for the slice a short cover shows.** The art is a 1400 square, but a place's cover shows
+  only about rows 476 to 830 of it and columns 161 to 1239, on a phone (122px of a 390px screen)
+  and on a wide screen's card alike; an exam's page shows down to row 1200. A design whose
+  subject is above or below that is a plain gradient on the screens opened most. `bell`, `fan`
+  and `dunes` were redrawn for it: the bell's peaks were above the slice, and only its flanks
+  showed.
+- **No hole in the middle.** A design that grows from a point starts at radius 0. The first ones
+  started at 26 to 36, and the ground showed through as a dot (a white one in the light theme).
+- **Edges don't cross.** A band is the area between two edges. Where one edge overtakes the next
+  the band folds over itself, so a design that turns or leans does it slowly enough that each
+  edge stays outside the last.
 
 ### 14.2 The family colour
 
@@ -1765,7 +1814,7 @@ takes its classes from `components/today/todayLook.ts`, so the screen is one loo
 
 | Part | With the flag off | With the cover |
 |---|---|---|
-| The top of the screen, on a phone | `PlaceTopRow` (the exam switcher, the search, the profile button) and `DaysLeft` (the days, the date, Edit plan) on the ground | The same on `<Cover size="short">` in the exam's hue (`examCoverHue`), all in white. The switcher is a glass pill, the search and the profile button glass rounds (`.today-cover` in `index.css`), the date a glass chip with a calendar, Edit plan a glass round with its icon alone. The days are 60px. Nothing is added to it |
+| The top of the screen, on a phone | `PlaceTopRow` (the exam switcher, the search, the profile button) and `DaysLeft` (the days, the date, Edit plan) on the ground | The same on `<Cover size="short">` in the exam's hue (`examCoverHue`). The switcher is a glass pill, the search and the profile button glass rounds (`.today-cover` in `index.css`), the date a glass chip with a calendar, Edit plan a glass round with its icon alone. The days are 60px. Nothing is added to it |
 | The ground and the cards | `OutlineCard` on `--ground` | `FilledCard` on `SHELF_GROUND`: the day's card, the notices above it, the plan's preview, the tiles, Quiz history. A Pro feature a free reader sees keeps a dashed edge |
 | The session's length | The value, underlined | An outlined pill with a chevron |
 | The session's bar | One bar | A piece a step, each as long as its share of the session, filling in `--tint` |
@@ -1777,25 +1826,44 @@ takes its classes from `components/today/todayLook.ts`, so the screen is one loo
 - **The test is the one Today has:** Start is on the first screen of a 390 × 844 phone
   (`e2e/today-cover.spec.ts`, for Exam P and Exam 5). A notification above the session still
   pushes it down, as it does with the flag off.
-- **A cover design for each exam** (`lib/examCover.ts`), chosen once and kept, so an exam is known
-  by its picture as well as its colour: Exam P horizon, MAS-I bell, Exam 5 cascade, Exam 9 dunes.
-  An exam not chosen yet gets `coverMotifFor(examKey)`.
+- **A cover design for each exam** (`EXAM_COVER_MOTIFS` in `lib/examCover.ts`), chosen once and
+  kept, so an exam is known by its picture as well as its colour. Every exam with a colour has
+  one (2027-01-01; four did before, and the other 51 took the one their key picked). **No two
+  exams within 52° of each other on the colour wheel share a design**: a cover's bands run 26° to
+  either side of its hue, so two covers closer than that share colours, and the same design would
+  make them one picture. That was so of 38 pairs, among them Exam P and Exam FM (both `horizon`),
+  FAM and MAS-II, Exam 5 and Exam 6, and four pairs inside a series, whose exams share one hue
+  exactly. Each design is worn by two or three exams. Chosen for the subject: Exam P `horizon`,
+  MAS-I `bell`, Exam 5 `cascade`, Exam 9 `dunes`, ALTAM `survival`, SRM `drift`. A new exam takes
+  a design no exam near its hue has (`examCover.test.ts` names the clash); until it is listed it
+  gets `coverMotifFor(examKey)`.
 - **An exam added opens with its cover** (`components/switcher/ExamAddedCover.tsx`, timed by
-  `stores/examAdded.ts`). The art draws in band by band over the whole screen, with the exam's
-  logo and name (1.1s), then folds up onto the cover of Today or Practice (0.64s), landing on the
-  same picture. The fold is one unbroken ease and not §9's smear cut, which reads as a snap on
-  art that fills the screen (the maintainer, 2026-12-29). On a wide screen, or with a popup still open (the study plan
-  forming, *Go to Today*), it fades. A tap, Escape, Enter or Space ends it, and a reader who
-  asked for less motion doesn't see it. It is longer than §9's 700ms because it plays once an
-  exam. The date card on a question page and on Today (`ExamDateAsk`) doesn't play it: the reader
+  `stores/examAdded.ts`). The art draws in band by band over the whole screen, in the way its
+  design is shaped (§14.1: Exam P's horizon rises, Exam FM's sheet sweeps in), with the exam's
+  logo, its name and *is added*, and **holds** (the maintainer, 2027-01-01) until the reader picks
+  one of two buttons at its foot: **Generate study plan**, filled, which goes on to the plan's own
+  questions and is drawn with the Pro tag but can't be pressed without Pro; or **Stay here**,
+  outlined, which goes back to the page. The buttons arrive last and can't be pressed before they
+  do, because they land where *Add Exam P* was. **It flows on
+  through** (the maintainer, 2027-01-02): nothing turns back. The logo, the name and the buttons rise
+  on at the press, then the bands, first in and first out, keep going the way they came: what rose
+  rises off, what swept in from the left sweeps out to the right, what grew grows past the screen and
+  what turned turns on. The ground clears with them (0.62s), and the page is already in its place
+  underneath, header and all. Nothing travels to the header; the fold onto the page's cover that did
+  is gone. It is the same over the plan's questions and on every page and width. Escape
+  and the browser's Back stay; a tap on the art does nothing. A reader who asked for less motion gets
+  the same screen, still.
+  The exam's theme plays as the art draws in (`sound-design.md`, "The exam themes").
+  The date card on a question page and on Today (`ExamDateAsk`) doesn't play it: the reader
   is in the middle of something.
 - **Red and green exams.** On Exam 9 the step tiles and the days studied are red, on the same
   screen as the Analytics chart's red. Not looked at in the app yet: if a red Fix mistakes tile
   reads as *incorrect*, the tiles go back to plain icons for every exam and the cover carries
   the colour alone.
-- **A wide screen** has no cover (the rail carries the exam and the reader): it takes the grey
-  ground, the filled cards, the icon tiles and the week's card. Its right-hand column is still
-  drawn straight on the ground. The scroll-up bar (§13.14) is unchanged.
+- **A wide screen** has the cover too (the maintainer's request, 2026-12-30): a card over both
+  columns, with the days left, the date and Edit plan (its words shown) at its foot. The exam and
+  the reader stay on the rail. Start is on the first screen of a 1280 × 800 window
+  (`e2e/wide-cover.spec.ts`). The right-hand column is still drawn straight on the ground. The scroll-up bar (§13.14) is unchanged.
 
 ### 14.7 The look, app-wide
 
@@ -1806,23 +1874,30 @@ black and at full contrast; filled cards are fine everywhere.*
 |---|---|---|
 | Grey ground, filled cards | Every screen that is not paper (§13.1) | `OUTLINE_CARD`, `OUTLINE_TILE`, `ListPanel` |
 | Paper: white, outlined cards | A question and its feedback, a concept, a resource, the concept popup, the PDF reader | `.on-paper` |
-| A place's cover, on a phone | Practice, Learn's home, Resources and Apply, as Today has | `components/nav/PlaceCover.tsx` |
+| A place's cover | Practice, Learn's home, Resources and Apply, as Today has | `components/nav/PlaceCover.tsx` |
 | Icon tiles in the colour of the exam in focus | The cards of Practice's and Apply's homes (`PlaceCard`, solid), the rows of Learn's Explore list and of You (soft) | `IconTile`, `useExamFamily()` on the screen's root |
 | You's rows as grouped cards | `/you` | `RowGroup`, with `Row`'s `icon` |
 
 - **A place's cover stands where its top row and title stood**, so it adds no height: the top
   row in glass (`.place-cover` in `index.css`, which Today's cover uses too) and the title at
-  34px. Its picture and colour are the exam in focus's (`lib/examCover.ts`). On a wide screen
-  there is no cover: the rail has the exam and the reader, and the title is text on the ground.
+  34px. Its picture and colour are the exam in focus's (`lib/examCover.ts`).
+- **On a wide screen the cover is a card** (the maintainer's request, 2026-12-30; it had none
+  before): the width of the page's column, rounded as a card with the line colour's edge (its black end would melt into the dark ground), at least 184px tall so the picture
+  shows, the title at 44px at its foot. The rail has the exam and the reader, so the top row's
+  controls are left off, except the exam on Practice and Quiz. `PLACE_COVER` in
+  `components/ui/Cover.tsx` is both shapes. It moves with its page there: only a phone's cover
+  holds still between places or grows into the next.
 - **The cover is chrome.** Moving between places, it stays where it is and the pages slide
   under it; only its title cross-fades (`paper-chrome-cover` on a short `Cover`, `paper-cover`
   in `index.css`, beside the top row's own three pieces in §9.1). A short cover's art is a square
   pinned to its top edge, so a taller cover shows the same picture and more of it.
-- **An exam's page opens on its cover too** (`pages/wiki/WikiExam.tsx`, on a phone): the top
-  row, the title, the subject and size lines, the syllabus bar and the Official syllabus and
-  Dates and fees buttons, with the Formula sheet's full-width button in the same style under them (glass, `.cover-actions`), are all over the picture, in that exam's own
+- **An exam's page opens on its cover too** (`pages/wiki/WikiExam.tsx`): the top
+  row (on a phone), the title, the subject and size lines, the syllabus bar and the Official syllabus and
+  Dates and fees buttons, with the Formula sheet's full-width button in the same style under them
+  (glass, `.cover-actions`), are all over the picture, in that exam's own
   colour and design. It is the same cover grown taller, so coming from another place it stays
   put and shows more of the picture, and from Study Guides it grows down into it (`open`, §9.1).
+  Down the page there are two gaps: 20px between groups, 10px inside one (the buttons, the cards).
 - **The Quiz screen opens the same way** (`components/practice/QuizCover.tsx`, 2026-12-29, the
   maintainer's request): the Beta line, then the cover with the top row, *Quiz*, the number of
   questions and a glass **Question bank** button, which was the Info tool in the top row and cut
@@ -1840,10 +1915,10 @@ black and at full contrast; filled cards are fine everywhere.*
   paper and has no icon tile on it.
 - **A menu's edge is the line colour too** (`INK_MENU`, 2026-12-29): every dropdown and More
   menu has the sheet's 1px `--border` edge and the card's shadow.
-- **The Store and Tools open on a cover on a phone** (2026-12-29): `PlaceCover` with a back
-  arrow and the search in glass under the title (`components/nav/CoverSearch.tsx`). A wide
-  screen keeps their search bar.
-- **Resources opens on Study Guides' cover on a phone** (2026-12-29): `PlaceCover` with a back
+- **The Store and Tools open on a cover** (2026-12-29): `PlaceCover` with a back
+  arrow and, on a phone, the search in glass under the title (`components/nav/CoverSearch.tsx`). A
+  wide screen keeps their search bar, above the cover.
+- **Resources opens on Study Guides' cover** (2026-12-29): `PlaceCover` with a back
   arrow, the filters on the ground under it. Its arrow, like an exam page's, always leads to
   Study Guides (`LEARN_HOME_ONLY` in `lib/navTrail.ts`), never to the place the reader came from.
 - **A tool's page is one filled card** on the ground, so a box to type in is grey on white

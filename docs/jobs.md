@@ -216,9 +216,11 @@ foot, the search is a button at the top right, and the reader's city is chosen a
   the popup opens; never hand-edit it), **Use my location** (the nearest city to where the browser
   says the reader is; only the city is kept) and **Clear my city**. Choosing a city filters nothing:
   the globe turns to it, the list is still every posting, sorted **Nearest** (`sortChoices` puts it
-  first), and each row says how far its nearest city is ("620 km", `jobDistance`, `distanceLabel`). A posting within 25 km of the
-  reader's city (`NEARBY_KM`, `isNearby`) is marked: a bar down the row's left edge, a light wash and its
-  distance filled.
+  first), and each row says how far its nearest city is ("620 km", `jobDistance`, `distanceLabel`). Under Nearest the list is
+  **two cards** (2027-01-02, `splitNearby`): **Near <city>**, the postings within 25 km of the reader's
+  city (`NEARBY_KM`, `isNearby`), then **Further away**. The heading is the only mark (a bar, a wash and
+  a filled distance said it three times before), and a row under one leaves out "Here" (`isHere`).
+  Under another sort, or with no posting nearby, the list is one card.
   Remote postings have no distance and come after every posting with a city. The city is kept on
   this browser (`actuarial_jobs_near_v1`).
 - **A posting is remote or it has a city** (`isRemote`). Remote is what its source calls remote
@@ -243,11 +245,20 @@ foot, the search is a button at the top right, and the reader's city is chosen a
 - **The search** is a round button in the globe's top right corner, beside its full-screen button;
   it opens into a field across the top (title, company, city, level, area, exam or credential;
   every word must be found, accents and case aside: `matchJobs`, `?q=`), and its ✕ clears and closes it.
-- **The list's head** is two chips: **Remote N** and **Filter** (a third, *Ready for me*, was
+- **The list's head**, under the tabs, is two outlined chips: **Remote N** and **Filter** (a third, *Ready for me*, was
   removed on 2026-12-28; the globe still fills the cities it would have kept, `readyJobs`). The
   count under the title counts what the globe marks after all of them.
-- **All, Saved, Applied** are the list's tabs (`?list=saved`), each with its count, and **the sort**
-  beside them cycles **Nearest** (only with a city chosen, and then first), **For you** (only with
+- **The cover look** (2027-01-02, style guide §14.7). The globe stands for the place's cover:
+  `CommunityMap`'s `glass` lays a shade in the ground's colour under the title (34px, a cover's size)
+  and draws the map's buttons, and the page's own, in a cover's glass. The postings are filled cards
+  on the sheet's grey, and an employer with no logo has its initials on a soft tile in the colour of
+  the exam in focus (`SellerLogo`'s `monogramClassName`). A row is three lines: the title; who and
+  where, with the distance; its tags and the day posted ("Dec 28", `postedShort`). The exam the fit
+  line names as the one to go is left out of the tags (`rowTags`). A posting's facts are a filled
+  card, as Your exams is.
+- **All, Saved, Applied** are the list's tabs (`?list=saved`), the one shown solid in the pick; All
+  has its count always, Saved and Applied only once there is one. **The sort** under them is a label
+  with a chevron that opens its choices (it cycled on a tap until 2027-01-02): **Nearest** (only with a city chosen, and then first), **For you** (only with
   exams: `recommendJobs`' score) and **Newest** (`sortJobs`, `sortChoices`, `?sort=`). With no city
   and no exams the list is Newest and there is no sort button.
 - **Set for you**: until the reader picks a filter themselves, the list opens on the one their

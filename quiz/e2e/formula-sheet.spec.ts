@@ -40,6 +40,13 @@ test('the study guide leads to its formula sheet, which opens on Main formulas',
   await expect(page.getByTestId('exam-page')).toBeVisible()
 })
 
+test('a link whose closing bracket was cut off still opens the sheet', async ({ page }) => {
+  await studying(page)
+  await page.goto('/wiki/formulas/Exam+P-1+(SOA')
+  await expect(page.getByRole('heading', { name: 'Exam P formula sheet' })).toBeVisible()
+  await expect(page.locator('[data-formula-objective]').first()).toBeVisible()
+})
+
 test("Know and Don't know yet split at Level 2, and a concept opens in the reader", async ({ page }) => {
   await studying(page)
   await page.addInitScript(() => {
@@ -122,7 +129,7 @@ test("the browser's own Print prints the sheet alone, every page of it", async (
 
   // Nothing is wider than its column.
   const wide = await page.locator('.formula-print-tex').evaluateAll(boxes =>
-    boxes.filter(b => b.scrollWidth > b.clientWidth).length)
+    boxes.filter(b => b.scrollWidth > b.parentElement!.clientWidth).length)
   expect(wide).toBe(0)
 
   await page.emulateMedia({ media: 'print' })

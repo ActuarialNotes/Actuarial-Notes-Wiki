@@ -16,7 +16,7 @@
 // Kept out of `lib/jobs.ts`, which Apply's home reads, so it rides only in the
 // Jobs chunk. Pure but for the two storage wrappers at the foot.
 
-import { AREA_LABEL, JOB_EXAMS, LEVEL_LABEL, NO_FILTER, filterJobs, isRemote, readJobFilter, type JobArea, type JobFilter, type JobLevel, type JobPosting } from './jobs'
+import { AREA_LABEL, JOB_EXAMS, LEVEL_LABEL, NO_FILTER, filterJobs, isRemote, postedLabel, readJobFilter, tagPieces, type JobArea, type JobFilter, type JobLevel, type JobPosting, type JobTags, type TagPiece } from './jobs'
 import { foldText } from './appSearch'
 
 /** The exam a posting names (`JOB_EXAMS`' id) for an exam progress key: `CAS-5` → `5`, `FM` → `FM`. */
@@ -206,10 +206,43 @@ export function isNearby(d: number | null): boolean {
   return d !== null && d <= NEARBY_KM
 }
 
+/** Within 5 km of the reader's city, which a row calls "Here". */
+export function isHere(d: number | null): boolean {
+  return d !== null && d < 5
+}
+
 /** A distance in a row: "Here" within 5 km, "40 km", "1,200 km" (to the nearest 10 past 100). */
 export function distanceLabel(d: number): string {
-  if (d < 5) return 'Here'
+  if (isHere(d)) return 'Here'
   return `${(d < 100 ? Math.round(d) : Math.round(d / 10) * 10).toLocaleString('en-US')} km`
+}
+
+/**
+ * The list under Nearest, in two groups: the postings in the reader's city or a
+ * town beside it, then the rest, each in the order it came in. A remote posting
+ * has no distance and is with the rest.
+ */
+export function splitNearby<T>(rows: readonly T[], km: (row: T) => number | null): { near: T[]; far: T[] } {
+  const near: T[] = []
+  const far: T[] = []
+  for (const row of rows) (isNearby(km(row)) ? near : far).push(row)
+  return { near, far }
+}
+
+/**
+ * A row's tags beside its fit line: the exam the fit line names as the one to
+ * go is left out of the tags, so the row says it once.
+ */
+export function rowTags(tags: JobTags, fit: JobFit | null): TagPiece[] {
+  const pieces = tagPieces(tags)
+  const missing = fit?.kind === 'next' && fit.missing ? JOB_EXAMS[fit.missing]?.label ?? null : null
+  return missing ? pieces.filter(p => p.text !== missing) : pieces
+}
+
+/** A row's posted day without the word: "Dec 28", "Today", "Yesterday". */
+export function postedShort(posted: string | null, now: Date): string {
+  const label = postedLabel(posted, now).replace(/^Posted /, '')
+  return label ? label[0].toUpperCase() + label.slice(1) : ''
 }
 
 /** The words for where the filter came from: "Set from your exams: 2 passed, studying MAS-I". */

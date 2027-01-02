@@ -1,7 +1,7 @@
 // The exam page's way to its formula sheet (docs/formula-sheet.md): a button in
 // the header drawn as the thing it opens, a printed page, with what is on it.
 // Its look is the Official syllabus button's (`LABELLED_HEADER_BUTTON`), taller and
-// full width: outlined on a wide screen, glass on a phone's cover (`.cover-actions`).
+// full width, and glass on the exam's cover (`.cover-actions`).
 
 import { Link } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'

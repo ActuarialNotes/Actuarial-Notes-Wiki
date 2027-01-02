@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   NO_FILTER, choicesIn, companyCounts, countryWithoutPostings, filterCounts, filterJobs, regionCounts, regionName, regionOf, filterLabel, groupPlaces, hostOf, jobCities, jobsIn, parseJobsFeed, parseTags, postedLabel, postingFrom,
-  placeCountries, placesCountry, postingsCount, remoteJobs, readJobFilter, servesCountry, tagPieces, unplacedJobs, visiblePlaces, writeJobFilter,
+  placeCountries, placesCountry, postingsCount, remoteJobs, readJobFilter, servesCountry, tagGroups, tagPieces, unplacedJobs, visiblePlaces, writeJobFilter,
   type JobPlace, type JobPosting,
 } from './jobs'
 
@@ -229,6 +229,14 @@ describe('tags and filters', () => {
     expect(readJobFilter(new URLSearchParams('company=%20')).company).toBeNull()
     expect(writeJobFilter(new URLSearchParams(), { ...NO_FILTER, company: 'Aviva' }).toString()).toBe('company=Aviva')
     expect(filterLabel({ ...NO_FILTER, level: 'entry', company: 'Intact' })).toBe('Entry level · Intact')
+  })
+
+  it('groups a posting’s tags by what they say, leaving out what it doesn’t', () => {
+    const said = (tags: Parameters<typeof tagGroups>[0]) => tagGroups(tags).map(g => [g.kind, g.pieces.map(p => p.text).join(', ')])
+    expect(said({ level: 'student', area: 'pc', examCount: 2, exams: ['P', '6'], designations: ['ACAS'], french: true })).toEqual([
+      ['level', 'Co-op or internship'], ['area', 'Property and casualty'], ['exams', '2+ exams, Exam P, Exam 6'], ['credentials', 'ACAS'], ['language', 'In French'],
+    ])
+    expect(said({ level: 'entry' })).toEqual([['level', 'Entry level']])
   })
 
   it('prints the tags in reading order, an exam and a designation as links', () => {

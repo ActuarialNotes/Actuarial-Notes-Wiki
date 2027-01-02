@@ -1,6 +1,7 @@
 ---
 paths:
   - "quiz/src/pages/{Jobs,Resume}.tsx"
+  - "quiz/src/components/jobs/**"
   - "quiz/src/lib/{job,employerHqs,resume}*"
   - "quiz/src/hooks/{useJobsFeed,useSavedJobs}.ts"
   - "quiz/src/data/{job,employerHqs}*"
@@ -25,7 +26,7 @@ paths:
   every posting, the nearest first, each row with its distance (`jobDistance`). Under Nearest the list is two cards,
   **Near <city>** (within 25 km, `isNearby`, `splitNearby`) and **Further away**; the heading is the only mark.
   **It is drawn in the cover look** (2027-01-02): the globe stands for the cover (`CommunityMap`'s `glass`: a shade under the title, buttons in glass),
-  postings and a posting's facts are filled cards, a missing logo is a soft tile in the exam's colour, and a row says an exam once (`rowTags`). **The search** is a
+  postings and a posting's facts are filled cards, a missing logo is a soft tile in the exam's colour. **Every detail is led by its kind's icon** (`components/jobs/JobMeta.tsx`). **The search** is a
   button in the globe's top right corner (`matchJobs`, `?q=`). **A posting is remote or it has a city**
   (`isRemote`: its source says remote, or it names no city): the list's head is **Remote N**
   (`?remote=1`) and **Filter** (a level, a practice area, a location —
@@ -33,12 +34,12 @@ paths:
   Applied** (`?list=`, solid in the pick, a count on Saved and Applied only when there is one) and the sort, a label that opens Nearest / For you / Newest (`sortJobs`, `?sort=`). A row's bookmark
   saves it; a row opens the
   posting in the list's place (`?job=<id>`): its logo and title (`lib/jobMedia.ts`: `public/job-logos/`; the city photos,
-  `public/job-photos/` by `scripts/job-city-photos.mjs`, are a card over the city's badge on the globe only, `CityCard`), a **Your exams** card with the way to the exam left,
-  its facts, and **Apply on <host>** at the foot, after which it asks *Did you apply?*. **Saved and Applied
+  `public/job-photos/` by `scripts/job-city-photos.mjs`, are a card over the city's badge on the globe only, `CityCard`),
+  its facts (never how many exams the reader has to go: removed 2027-01-02, the count was not reliable), and **Apply on <host>** at the foot, after which it asks *Did you apply?*. **Saved and Applied
   are kept on the account** (`lib/jobsSaved.ts`, `hooks/useSavedJobs.ts`, `user_saved_jobs`: one row a
   posting, the later change winning, a removal kept as a record). Each row prints the
   posting's **tags**, an exam linking to its study guide and a designation to its credential page
-  (`tagPieces`, `JOB_EXAMS`, `JOB_DESIGNATIONS`). The postings are `quiz/api/jobs-feed.js` (about 570 since 2026-12-21): employers'
+  (`tagPieces`, `tagGroups`, `JOB_EXAMS`, `JOB_DESIGNATIONS`). The postings are `quiz/api/jobs-feed.js` (about 570 since 2026-12-21): employers'
   Greenhouse, Ashby and Lever boards, some forty employers' own careers sites read through the sitemap
   each publishes (a page's schema.org JobPosting, or a SuccessFactors page's meta tags: `site(…)` and
   `rmk(…)` in `api/_jobs/sources.js`), four recruiters the same way, and Adzuna's API where the

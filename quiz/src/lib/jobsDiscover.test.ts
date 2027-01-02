@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { JobPosting, JobTags } from './jobs'
-import { recommendJobs, readerLevels, readerAreas, fitLine, fittingJobs, hasReaderExams, jobExamId, jobFit, matchJobs, newJobs, readJobList, readerExams, readyJobs, seenAfter, sortChoices, sortJobs, writeJobList, distanceLabel, isHere, isNearby, jobDistance, parseNear, postedShort, rowTags, splitNearby } from './jobsDiscover'
+import { recommendJobs, readerLevels, readerAreas, fitLine, fittingJobs, hasReaderExams, jobExamId, jobFit, matchJobs, newJobs, readJobList, readerExams, readyJobs, seenAfter, sortChoices, sortJobs, writeJobList, distanceLabel, isHere, isNearby, jobDistance, parseNear, postedShort, splitNearby } from './jobsDiscover'
 
 const job = (id: string, tags: Partial<JobTags> = {}): JobPosting => ({
   id, title: id, employer: 'Acme', source: 'x', url: 'https://x.test', posted: null, location: null, places: [], remote: false,
@@ -117,14 +117,6 @@ describe('set for you', () => {
     const km = (n: number | null) => n
     expect(splitNearby([3, 40, null, 25, 900], km)).toEqual({ near: [3, 25], far: [40, null, 900] })
     expect(splitNearby([], km)).toEqual({ near: [], far: [] })
-  })
-
-  it('leaves the exam the fit line names out of a row’s tags', () => {
-    const tags: JobTags = { level: 'experienced', area: 'pc', exams: ['5'], designations: ['ACAS'] }
-    const texts = (fit: Parameters<typeof rowTags>[1]) => rowTags(tags, fit).map(p => p.text)
-    expect(texts(null)).toEqual(['Experienced', 'Property and casualty', 'Exam 5', 'ACAS'])
-    expect(texts({ kind: 'next', have: 0, of: 1, missing: '5', studyingMissing: false })).toEqual(['Experienced', 'Property and casualty', 'ACAS'])
-    expect(texts({ kind: 'ready', have: 1, of: 1, missing: null, studyingMissing: false })).toEqual(['Experienced', 'Property and casualty', 'Exam 5', 'ACAS'])
   })
 
   it('prints a row’s posted day without the word', () => {

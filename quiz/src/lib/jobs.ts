@@ -533,3 +533,18 @@ export function tagPieces(tags: JobTags): TagPiece[] {
   if (tags.french) out.push({ kind: 'text', text: 'In French' })
   return out
 }
+
+/** The same pieces grouped by what they say, in the same order, so each group is led by one icon. */
+export type TagKind = 'level' | 'area' | 'exams' | 'credentials' | 'language'
+
+export function tagGroups(tags: JobTags): { kind: TagKind; pieces: TagPiece[] }[] {
+  const only = (t: Partial<JobTags>) => tagPieces({ level: tags.level, ...t }).slice(1)
+  const groups: { kind: TagKind; pieces: TagPiece[] }[] = [
+    { kind: 'level', pieces: tagPieces({ level: tags.level }) },
+    { kind: 'area', pieces: only({ area: tags.area }) },
+    { kind: 'exams', pieces: only({ examCount: tags.examCount, exams: tags.exams }) },
+    { kind: 'credentials', pieces: only({ designations: tags.designations }) },
+    { kind: 'language', pieces: only({ french: tags.french }) },
+  ]
+  return groups.filter(g => g.pieces.length > 0)
+}

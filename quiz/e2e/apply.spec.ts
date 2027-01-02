@@ -119,9 +119,11 @@ test.describe('apply', () => {
     const rows = page.getByTestId('jobs-rows').getByTestId('job-posting')
     await expect(page.getByTestId('jobs-tab-all')).toHaveText('All 4')
     await expect(rows).toHaveCount(4)
-    // The exam the fit line names is said once, there, and not in the tags.
-    await expect(rows.first().getByTestId('job-tags')).toHaveText('Experienced · Property and casualty · ACAS')
-    await expect(rows.first().getByTestId('job-fit')).toHaveText('One exam to go: Exam 5')
+    // A row prints what the posting names, and never counts the reader's exams against it.
+    await expect(rows.first().getByTestId('job-tag')).toHaveText(['Experienced', 'Property and casualty', 'Exam 5', 'ACAS'])
+    await expect(rows.first()).not.toContainText('to go')
+    // Every detail is led by its icon.
+    for (const meta of await rows.first().locator('[data-meta]').all()) await expect(meta.locator('svg')).toHaveCount(1)
     // Saved and Applied show a count only once there is one.
     await expect(page.getByTestId('jobs-tab-saved')).toHaveText('Saved')
     await expect(rows.nth(1)).toContainText('Through DW Simpson')
@@ -154,6 +156,7 @@ test.describe('apply', () => {
     const job = page.getByTestId('job-detail')
     await expect(job.getByTestId('job-page')).toContainText('Acme Insurance')
     await expect(job.getByTestId('jobs-city-photo')).toHaveCount(0)
+    await expect(job.locator('dt svg')).toHaveCount(await job.locator('dt').count())
     await expect(job.getByRole('link', { name: 'ACAS' })).toHaveAttribute('href', /\/wiki\/concept\/Associate\+of\+the\+Casualty/)
     await expect(job.getByTestId('job-posting-link')).toHaveAttribute('href', 'https://careers.casact.org/jobs/1')
     await expect(job.getByTestId('job-posting-link')).toHaveAttribute('target', '_blank')
@@ -320,10 +323,9 @@ test.describe('apply', () => {
     await expect(rows).toHaveCount(4)
     await expect(page.getByTestId('jobs-rows').getByTestId('job-new')).toHaveCount(3)
 
-    // For you: with exams the list opens on the posting that names Exam 5, saying why.
+    // For you: with exams the list opens on the posting that names Exam 5.
     await expect(page.getByTestId('jobs-sort')).toHaveText('For you')
     await expect(rows.first()).toContainText('Senior Actuarial Analyst')
-    await expect(rows.first().getByTestId('job-fit')).toHaveText('You have the exam it names')
     // The order is a label that opens its choices.
     await page.getByTestId('jobs-sort').click()
     await expect(page.getByTestId('jobs-sort-fit')).toHaveAttribute('aria-checked', 'true')
@@ -335,9 +337,10 @@ test.describe('apply', () => {
     // A city with a posting every named exam of which is passed is filled on the globe.
     await expect(page.getByTestId('jobs-legend')).toBeVisible()
 
-    // A posting's page says what the reader has against it.
+    // A posting's page prints the exams it names, and no count of the reader's own against them.
     await rows.first().getByTestId('job-open').click()
-    await expect(page.getByTestId('job-page-fit')).toContainText('Exam 5')
+    await expect(page.getByTestId('job-detail')).toContainText('Exam 5')
+    await expect(page.getByRole('heading', { name: 'Your exams' })).toHaveCount(0)
     await page.getByTestId('job-back').click()
 
     // The reader's own choice of filter stands on the next visit.

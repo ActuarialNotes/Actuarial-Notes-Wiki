@@ -2,7 +2,7 @@
 
 Roadmap L27, built 2026-12-25. One exam's formulas in syllabus order, narrowed to the ones the
 reader knows or doesn't know yet, and opened as a PDF in the app's own viewer, which downloads it. At `/wiki/formulas/<exam page>`,
-opened from the **Formula sheet** row at the foot of the exam's study guide. Free, and open to a
+opened from the **Formula sheet** button in the header of the exam's study guide (a row at its foot until 2026-12-31). Free, and open to a
 visitor.
 
 | Piece | Where |
@@ -11,7 +11,7 @@ visitor.
 | The screen | `quiz/src/pages/wiki/FormulaSheet.tsx` (lazy) |
 | The paper, typeset off screen | `quiz/src/components/learn/FormulaPrintSheet.tsx`, `.formula-print` in `index.css` |
 | The PDF | `quiz/src/lib/formulaPdf.ts` (fetched by the button) |
-| The row on the exam page | `quiz/src/pages/wiki/WikiExam.tsx`, its count from `virtual:formula-counts` (worked out by the build) |
+| The button on the exam page | `quiz/src/components/learn/FormulaSheetButton.tsx`, a small printed page and the number of formulas; its count from `virtual:formula-counts` (worked out by the build) |
 | Tests | `formulaSheet.test.ts`, `formulaPdf.test.ts`, `formulaSheetVault.test.ts` (every formula of every exam typesets, in shapes the PDF can draw), `e2e/formula-sheet.spec.ts` |
 
 ## What is on it
@@ -37,7 +37,7 @@ callout (an example, a trap) is not a formula box.
   Inflation on Exam FM (`isAnotherExams`, which the printed book uses too).
 - **A page with a critical issue open** (docs/verification.md) is left off, and the sheet names it.
   The screen also says how many of its concept pages are fact checked.
-- An exam whose pages hold no formula has no row.
+- An exam whose pages hold no formula has no button.
 
 ## The two choices
 

@@ -196,7 +196,7 @@ export function wholeSheet(examMarkdown: string, read: (concept: string) => stri
   return { ...sheet, objectives: pickSheet(sheet, 'all', 'all', () => 'new') }
 }
 
-/** Every formula of an exam's sheet: what the study guide's row counts (`virtual:formula-counts`). */
+/** Every formula of an exam's sheet: what the study guide's button counts (`virtual:formula-counts`). */
 export function formulaCount(examMarkdown: string, read: (concept: string) => string | undefined): number {
   return countFormulas(wholeSheet(examMarkdown, read).objectives)
 }

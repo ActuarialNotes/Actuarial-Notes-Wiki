@@ -1,5 +1,5 @@
 // An exam's formula sheet (docs/formula-sheet.md): `/wiki/formulas/<exam
-// page>`, a row at the foot of the exam's study guide. Free, and open to a
+// page>`, a button in the header of the exam's study guide. Free, and open to a
 // visitor. What is on it is `lib/formulaSheet.ts`, read off the bundled
 // concept pages; its PDF is made here (`lib/formulaPdf.ts`) and read in the
 // app's own viewer.

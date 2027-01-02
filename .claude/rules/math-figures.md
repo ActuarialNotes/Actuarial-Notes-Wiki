@@ -34,7 +34,7 @@ paths:
   either side of one that shares a paragraph with prose or with more lines of working.
 
 - `docs/formula-sheet.md` — an exam's **Formula sheet** (`/wiki/formulas/<exam page>`, lazy, free; a
-  row at the foot of the exam page): every formula box of its concept pages in syllabus order, All /
+  button in the exam page's header, `components/learn/FormulaSheetButton.tsx`): every formula box of its concept pages in syllabus order, All /
   Know (Level 2 up) / Don't know yet, Main formulas (the default) or All formulas. **Open PDF**
   makes the PDF in the browser (`lib/formulaPdf.ts`, read off the sheet the browser typeset) and opens it in the
   app's PDF viewer, which downloads it, with the logo and name on every page. Each exam's sheet is a search result of its own (`formulaSheetSeo`; docs/seo.md). Derived, nothing authored (`lib/formulaSheet.ts`, pure and tested); the paper is

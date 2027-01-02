@@ -3,14 +3,19 @@ import { test, expect } from './test'
 import { studying } from './fixtures/visitor'
 
 // An exam's formula sheet (docs/formula-sheet.md): opened from the study
-// guide's foot, signed out, filtered, opened as a PDF in the app's
+// guide's header, signed out, filtered, opened as a PDF in the app's
 // viewer, and printed as the sheet alone.
 const EXAM = '/wiki/exam/Exam+P-1+(SOA)'
 
 test('the study guide leads to its formula sheet, which opens on Main formulas', async ({ page }) => {
   await studying(page)
   await page.goto(EXAM)
-  await page.getByTestId('exam-formula-sheet').click()
+  const button = page.getByTestId('exam-formula-sheet')
+  await expect(button).toHaveText(/^Formula sheet\d+ formulas$/)
+  // In the header, over what the exam is and its objectives.
+  const top = async (l: typeof button) => (await l.boundingBox())!.y
+  expect(await top(button)).toBeLessThan(await top(page.locator('[data-objective]').first()))
+  await button.click()
   await expect(page).toHaveURL(/\/wiki\/formulas\//)
   await expect(page.getByRole('heading', { name: 'Exam P formula sheet' })).toBeVisible()
   await expect(page.getByRole('radio', { name: 'Main formulas' })).toBeChecked()
